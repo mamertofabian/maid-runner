@@ -1,0 +1,169 @@
+{
+  "manifest_path": "manifests/bump-version-2.29.1.manifest.yaml",
+  "manifest_hash": "sha256-contract:9d233894e9f30f8b83165a64dfd9e830038c3df3d6f4ccf35cb9b3957af87c63",
+  "test_hashes": {
+    "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+    "tests/integration/test_release_2_29_1.py": "sha256-pyast:v2:7ec0ee2b67182a8cd374017b20d111a3805f2e448e8a01463d08c786b466a9fb"
+  },
+  "created_at": "2026-12-02T10:21:59.439809+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:bda901a81be23c4538e59361695179fe8a49d0cf1f4c26b89c740bd55e37b377",
+      "prior_test_hashes": {
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+        "tests/integration/test_release_2_29_1.py": "sha256-pyast:v2:7ec0ee2b67182a8cd374017b20d111a3805f2e448e8a01463d08c786b466a9fb"
+      },
+      "revised_at": "2026-12-02T10:22:00.747094+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/bump-version-2.29.1.manifest.yaml -> manifests/bump-version-2.29.1.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-02T10:22:00.381853+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_release_2_29_1.py tests/integration/test_library_api.py",
+        "exit_code": 1,
+        "output_tail": "        )\nE       AssertionError: assert '[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...HEAD' in '# Changelog\\n\\nAll notable changes to this project will be documented in this file.\\n\\nThe format is based on [Keep a...n/maid-runner/compare/v2.5.2...v2.6.0\\n[2.5.2]: https://github.com/mamertofabian/maid-runner/compare/v2.5.1...v2.5.2\\n'\n\ntests/integration/test_release_2_29_1.py:72: AssertionError\n______________________ test_roadmap_reports_patch_version ______________________\n\n    def test_roadmap_reports_patch_version() -> None:\n        roadmap = (_ROOT / \"docs/ROADMAP.md\").read_text()\n    \n>       assert \"**Current Version:** 2.29.1\" in roadmap\nE       AssertionError: assert '**Current Version:** 2.29.1' in '# MAID Runner Roadmap\\n\\n**Project:** MAID Runner - validation framework for Manifest-driven AI Development\\n**Status...should name the owning lane, current evidence, and the next\\nmanifest or spec needed to make the work implementable.\\n'\n\ntests/integration/test_release_2_29_1.py:89: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_release_2_29_1.py::test_package_lock_and_cli_report_2_29_1\nFAILED tests/integration/test_release_2_29_1.py::test_changelog_places_patch_release_after_empty_unreleased_section\nFAILED tests/integration/test_release_2_29_1.py::test_release_notes_cover_hook_permission_fixes_and_upgrade_note\nFAILED tests/integration/test_release_2_29_1.py::test_changelog_compare_links_point_at_2_29_1\nFAILED tests/integration/test_release_2_29_1.py::test_roadmap_reports_patch_version\n5 failed, 29 passed in 0.50s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_release_2_29_1.py:test_changelog_compare_links_point_at_2_29_1",
+      "tests/integration/test_release_2_29_1.py:test_changelog_compare_links_point_at_2_29_1:kind=test_function",
+      "tests/integration/test_release_2_29_1.py:test_changelog_compare_links_point_at_2_29_1:returns=None",
+      "tests/integration/test_release_2_29_1.py:test_changelog_places_patch_release_after_empty_unreleased_section",
+      "tests/integration/test_release_2_29_1.py:test_changelog_places_patch_release_after_empty_unreleased_section:kind=test_function",
+      "tests/integration/test_release_2_29_1.py:test_changelog_places_patch_release_after_empty_unreleased_section:returns=None",
+      "tests/integration/test_release_2_29_1.py:test_package_lock_and_cli_report_2_29_1",
+      "tests/integration/test_release_2_29_1.py:test_package_lock_and_cli_report_2_29_1:kind=test_function",
+      "tests/integration/test_release_2_29_1.py:test_package_lock_and_cli_report_2_29_1:returns=None",
+      "tests/integration/test_release_2_29_1.py:test_release_notes_cover_hook_permission_fixes_and_upgrade_note",
+      "tests/integration/test_release_2_29_1.py:test_release_notes_cover_hook_permission_fixes_and_upgrade_note:kind=test_function",
+      "tests/integration/test_release_2_29_1.py:test_release_notes_cover_hook_permission_fixes_and_upgrade_note:returns=None",
+      "tests/integration/test_release_2_29_1.py:test_roadmap_reports_patch_version",
+      "tests/integration/test_release_2_29_1.py:test_roadmap_reports_patch_version:kind=test_function",
+      "tests/integration/test_release_2_29_1.py:test_roadmap_reports_patch_version:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_release_2_29_1.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/__version__.py",
+        "manifests/bump-version-2.29.0.manifest.yaml",
+        "manifests/fix-harness-hook-permission-contracts.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml",
+        "tests/integration/test_library_api.py"
+      ],
+      "scope": [
+        ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+        "CHANGELOG.md",
+        "docs/ROADMAP.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "delete": [
+        "tests/integration/test_release_2_29_0.py"
+      ],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_release_2_29_1.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_package_lock_and_cli_report_2_29_1",
+              "description": "pyproject.toml, editable uv.lock, maid_runner.__version__, and maid --version all report 2.29.1.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changelog_places_patch_release_after_empty_unreleased_section",
+              "description": "CHANGELOG.md places ## [2.29.1] - 2026-12-02 after an empty ## [Unreleased] section and before [2.29.0].",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_release_notes_cover_hook_permission_fixes_and_upgrade_note",
+              "description": "The 2.29.1 Fixed section covers the Antigravity auto-approval fix, the Claude --format claude hook (with $CLAUDE_PROJECT_DIR launcher, init --force migration, and older-maid exit 2 upgrade note), and the shared AGENTS.md block.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changelog_compare_links_point_at_2_29_1",
+              "description": "[Unreleased] compares v2.29.1...HEAD, [2.29.1] compares v2.29.0...v2.29.1, and [2.29.0] is preserved.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_roadmap_reports_patch_version",
+              "description": "docs/ROADMAP.md reports Current Version 2.29.1, Last Updated 2026-12-02, and maid 2.29.1.",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/integration/test_library_api.py",
+        "maid_runner/__version__.py",
+        "manifests/bump-version-2.29.0.manifest.yaml",
+        "manifests/fix-harness-hook-permission-contracts.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "pyproject.toml",
+          "reason": "Advance the packaged project version to 2.29.1."
+        },
+        {
+          "path": "uv.lock",
+          "reason": "Regenerate editable package metadata for 2.29.1."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "reason": "Record the 2.29.1 patch release notes and update comparison links."
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Synchronize the documented current CLI version and date."
+        },
+        {
+          "path": ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+          "reason": "Refresh the existing broad lock after replacing its version-pinned release test."
+        }
+      ],
+      "delete": [
+        {
+          "path": "tests/integration/test_release_2_29_0.py",
+          "reason": "Replace the superseded test that pins 2.29.0 as the current version."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/integration/test_library_api.py",
+      "tests/integration/test_release_2_29_1.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_release_2_29_1.py tests/integration/test_library_api.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,115 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Prepare maid-runner 2.29.1 patch version metadata for the scope-check hook permission fixes
+type: fix
+created: "2026-12-02T10:22:00Z"
+supersedes:
+  - bump-version-2.29.0
+description: |
+  Advance published v2.29.0 to patch version 2.29.1 for the security and
+  correctness fixes in fix-harness-hook-permission-contracts (commit eae941fe):
+  Antigravity scope-check no longer emits "decision": "allow" (which agy treats
+  as automatic approval), Claude Code receives a valid --format claude hook
+  contract, and Codex and Antigravity share one combined AGENTS.md block.
+  Keep pyproject metadata, the editable uv lock, runtime and CLI version,
+  roadmap, and changelog links aligned.
+
+  The CHANGELOG entry carries the upgrade note promised by the fix manifest:
+  re-run `maid init --tool claude --force` to migrate settings, and keep the
+  `maid` on PATH at least as new as the release that wrote the hook, because
+  an older `maid` rejects `--format claude` with exit 2, which Claude Code
+  treats as a block.
+
+  Supersede bump-version-2.29.0 and replace its version-pinned release test
+  with tests/integration/test_release_2_29_1.py. The website download stats
+  change (4901f479) only touched the website and README and is not listed as
+  a package change. Refresh snapshot-cli-commands--main-2's lock through
+  `maid plan revise --preserve-red-evidence` after replacing the release test.
+temptations:
+  - risk: "Do not update only pyproject.toml while leaving uv.lock, CLI output, CHANGELOG.md, or docs/ROADMAP.md stale."
+    instead: "Regenerate uv.lock through uv and validate package, lock, __version__, maid --version, changelog, and roadmap together."
+  - risk: "Do not rewrite the published 2.29.0 changelog section to hide its now-superseded Antigravity output description."
+    instead: "Leave [2.29.0] as published and describe the corrected behavior in the [2.29.1] Fixed entries."
+  - risk: "Do not keep tests/integration/test_release_2_29_0.py or hand-edit plan-lock JSON."
+    instead: "Delete the superseded release test and refresh snapshot-cli-commands--main-2 via maid plan revise."
+files:
+  create:
+    - path: tests/integration/test_release_2_29_1.py
+      artifacts:
+        - kind: test_function
+          name: test_package_lock_and_cli_report_2_29_1
+          args: []
+          returns: None
+          description: "pyproject.toml, editable uv.lock, maid_runner.__version__, and maid --version all report 2.29.1."
+        - kind: test_function
+          name: test_changelog_places_patch_release_after_empty_unreleased_section
+          args: []
+          returns: None
+          description: "CHANGELOG.md places ## [2.29.1] - 2026-12-02 after an empty ## [Unreleased] section and before [2.29.0]."
+        - kind: test_function
+          name: test_release_notes_cover_hook_permission_fixes_and_upgrade_note
+          args: []
+          returns: None
+          description: "The 2.29.1 Fixed section covers the Antigravity auto-approval fix, the Claude --format claude hook (with $CLAUDE_PROJECT_DIR launcher, init --force migration, and older-maid exit 2 upgrade note), and the shared AGENTS.md block."
+        - kind: test_function
+          name: test_changelog_compare_links_point_at_2_29_1
+          args: []
+          returns: None
+          description: "[Unreleased] compares v2.29.1...HEAD, [2.29.1] compares v2.29.0...v2.29.1, and [2.29.0] is preserved."
+        - kind: test_function
+          name: test_roadmap_reports_patch_version
+          args: []
+          returns: None
+          description: "docs/ROADMAP.md reports Current Version 2.29.1, Last Updated 2026-12-02, and maid 2.29.1."
+  scope:
+    - path: pyproject.toml
+      reason: "Advance the packaged project version to 2.29.1."
+    - path: uv.lock
+      reason: "Regenerate editable package metadata for 2.29.1."
+    - path: CHANGELOG.md
+      reason: "Record the 2.29.1 patch release notes and update comparison links."
+    - path: docs/ROADMAP.md
+      reason: "Synchronize the documented current CLI version and date."
+    - path: .maid/plan-locks/snapshot-cli-commands--main-2.lock.json
+      reason: "Refresh the existing broad lock after replacing its version-pinned release test."
+  delete:
+    - path: tests/integration/test_release_2_29_0.py
+      reason: "Replace the superseded test that pins 2.29.0 as the current version."
+  read:
+    - tests/integration/test_library_api.py
+    - maid_runner/__version__.py
+    - manifests/bump-version-2.29.0.manifest.yaml
+    - manifests/fix-harness-hook-permission-contracts.manifest.yaml
+    - manifests/snapshot-cli-commands--main-2.manifest.yaml
+validate:
+  - ["uv", "run", "python", "-m", "pytest", "-q", "tests/integration/test_release_2_29_1.py", "tests/integration/test_library_api.py"]
+outcome:
+  status: completed
+  completed_at: "2026-12-02T19:05:00+08:00"
+  summary: "Prepared maid-runner 2.29.1 patch metadata on release/v2.next: pyproject.toml, uv.lock, runtime and CLI version, CHANGELOG.md (Fixed entries plus Claude upgrade note), and docs/ROADMAP.md."
+  rationale: "The scope-check hook permission fixes (eae941fe) are backward-compatible bug and security fixes on top of published v2.29.0, warranting a SemVer patch release."
+  lessons:
+    - lesson_type: release-version-consistency
+      summary: "After uv lock during a version bump, resync with `uv sync --group dev --group docs`; a plain `uv sync` drops the docs group and the Sphinx reference test fails for environment reasons."
+      tags: [release, uv, environment]
+      paths:
+        - uv.lock
+        - tests/test_api_reference_docs.py
+  review_notes:
+    - source: implementation-reviewer-bump-version-2.29.1
+      severity: info
+      summary: "Independent read-only review returned ready with no blocking findings; verified version mirrors, the one-line uv.lock change, CHANGELOG accuracy against eae941fe, compare links, and the untouched published 2.29.0 section."
+  validation:
+    - command: [uv, run, maid, validate, manifests/bump-version-2.29.1.manifest.yaml, --mode, implementation]
+      status: passed
+      summary: "Implementation validation passed."
+    - command: [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_29_1.py, tests/integration/test_library_api.py]
+      status: passed
+      summary: "34 passed."
+    - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD, --summary]
+      status: passed
+      summary: "Handoff verify passed 9 stages with 0 blocking findings."
