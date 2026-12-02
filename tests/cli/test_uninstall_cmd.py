@@ -265,7 +265,7 @@ def test_init_uninstall_removes_all_owned_agent_payloads_and_guidance(
     maid_entry = next(
         entry
         for entry in merged_settings["hooks"]["PreToolUse"]
-        if "maid hook scope-check --stdin" in _commands(entry)
+        if "maid hook scope-check --stdin --format claude" in _commands(entry)
     )
     maid_entry["hooks"].append(
         {"type": "command", "command": "python sibling-user-hook.py"}
@@ -298,7 +298,7 @@ def test_init_uninstall_removes_all_owned_agent_payloads_and_guidance(
     assert custom.read_text() == "keep custom\n"
     settings = json.loads(claude_settings.read_text())
     assert settings["permissions"] == {"allow": ["Bash(pytest:*)"]}
-    assert "maid hook scope-check --stdin" not in _commands(settings)
+    assert "maid hook scope-check --stdin --format claude" not in _commands(settings)
     assert "python user-hook.py" in _commands(settings)
     assert "python sibling-user-hook.py" in _commands(settings)
     assert unrelated_empty in settings["hooks"]["PreToolUse"]

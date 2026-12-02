@@ -20,6 +20,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MAID_SECTION_START = "<!-- BEGIN MAID RUNNER -->"
 MAID_SECTION_END = "<!-- END MAID RUNNER -->"
 SCOPE_CHECK_COMMAND = "maid hook scope-check --stdin"
+CLAUDE_SCOPE_CHECK_COMMAND = "maid hook scope-check --stdin --format claude"
 
 
 def _commands_from_hook_payload(payload: object) -> list[str]:
@@ -89,7 +90,7 @@ def test_init_claude_installs_scope_check_hook_settings(
     settings = json.loads((tmp_path / ".claude" / "settings.json").read_text())
     pre_tool_use = settings["hooks"]["PreToolUse"]
     assert _contains_write_edit_matcher(pre_tool_use)
-    assert SCOPE_CHECK_COMMAND in _commands_from_hook_payload(pre_tool_use)
+    assert CLAUDE_SCOPE_CHECK_COMMAND in _commands_from_hook_payload(pre_tool_use)
 
 
 def test_init_claude_merges_existing_settings_without_clobbering(
@@ -146,7 +147,7 @@ def test_init_claude_merges_existing_settings_without_clobbering(
     pre_tool_use = settings["hooks"]["PreToolUse"]
     assert any(entry.get("matcher") == "Read" for entry in pre_tool_use)
     assert _contains_write_edit_matcher(pre_tool_use)
-    assert SCOPE_CHECK_COMMAND in _commands_from_hook_payload(pre_tool_use)
+    assert CLAUDE_SCOPE_CHECK_COMMAND in _commands_from_hook_payload(pre_tool_use)
 
 
 def test_init_cursor_installs_scope_check_hook_payload(

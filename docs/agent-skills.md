@@ -63,10 +63,15 @@ manifest loads from the project root's `manifests/` directory, paths that resolv
 project root are allowed with reason `outside-project-root` in both modes,
 because no repository manifest governs them.
 
-`maid init` installs the hook wiring through managed payloads. Claude PreToolUse settings handle write/edit tool events.
-Antigravity `.agents/hooks.json` wires `maid hook scope-check --stdin --format antigravity` for Antigravity write/edit tools.
+`maid init` installs the hook wiring through managed payloads. Claude PreToolUse settings handle write/edit tool events
+with `maid hook scope-check --stdin --format claude`, which prints nothing on allow
+and blocks with exit 2 on deny.
+Antigravity `.agents/hooks.json` wires `maid hook scope-check --stdin --format antigravity` for Antigravity write/edit tools;
+it returns a `deny` decision for out-of-scope writes and no decision otherwise, so
+Antigravity's own write review still applies.
 Cursor `hooks.json` and Codex managed `AGENTS.md` guidance cover pre-edit scope
-checks.
+checks. When both Codex and Antigravity are installed, `AGENTS.md` carries one
+combined MAID block with guidance for each tool.
 
 The hook is advisory edit-time infrastructure. maid verify changed-scope checks remain the authoritative handoff evidence.
 Hook decisions add no `ErrorCode` entries.

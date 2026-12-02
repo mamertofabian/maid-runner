@@ -2,15 +2,15 @@
   "manifest_path": "manifests/fix-windows-uninstall-portability.manifest.yaml",
   "manifest_hash": "sha256-contract:fcea26d1e52ce7259031d944691b04809017c5a4b1bd2c2c74e66b9ae98a07db",
   "test_hashes": {
-    "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:9f10a769ca952c8e8937e91ee7958f0c0a33588f3c34164be90bd8a50755e16a",
+    "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
     "tests/cli/test_init_pre_commit.py": "sha256-pyast:v2:bd68b26313b5bb0a75fca238a193d6ba20ef6741b6278da67d2a1aa48c38a8c4",
-    "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:88cb6702106d5609e1f2cf316a15a6343c168808a16b21adfc510c6868de9a03",
-    "tests/cli/test_skills_install.py": "sha256-pyast:v2:ab8e74883b7e3bfba5194a97a2e8ae91f6c87b47ed56ef00289cd6a68e67d54d",
+    "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+    "tests/cli/test_skills_install.py": "sha256-pyast:v2:efaeda0150ab0d4292b938689448b05d25cec76cb72793267b1d0dd130f2a4bc",
     "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:9201960074589cd41cbb1d3d8bd82f68ba93664e7cd56239183ca100e58eea15",
-    "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:ded2a1de2df0bff6b0032246fa5f5a67679e6d8ac9d3f89080d3432d9fd219ff"
+    "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10"
   },
   "created_at": "2026-08-10T23:47:52.859935+00:00",
-  "revision": 10,
+  "revision": 11,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:e40b2887292e6459c660588ab0b2d8a4511e26b3c02f9e1e54db05901fb56f9d",
@@ -235,6 +235,28 @@
       },
       "revised_at": "2026-08-11T00:50:49.172728+00:00",
       "reason": "Normalize Black formatting in the nested rollback behavioral tests without changing their contract.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:fcea26d1e52ce7259031d944691b04809017c5a4b1bd2c2c74e66b9ae98a07db",
+      "prior_test_hashes": {
+        "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:9f10a769ca952c8e8937e91ee7958f0c0a33588f3c34164be90bd8a50755e16a",
+        "tests/cli/test_init_pre_commit.py": "sha256-pyast:v2:bd68b26313b5bb0a75fca238a193d6ba20ef6741b6278da67d2a1aa48c38a8c4",
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:88cb6702106d5609e1f2cf316a15a6343c168808a16b21adfc510c6868de9a03",
+        "tests/cli/test_skills_install.py": "sha256-pyast:v2:ab8e74883b7e3bfba5194a97a2e8ae91f6c87b47ed56ef00289cd6a68e67d54d",
+        "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:9201960074589cd41cbb1d3d8bd82f68ba93664e7cd56239183ca100e58eea15",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:ded2a1de2df0bff6b0032246fa5f5a67679e6d8ac9d3f89080d3432d9fd219ff"
+      },
+      "revised_at": "2026-12-02T09:54:16.242621+00:00",
+      "reason": "Refresh test hashes after fix-harness-hook-permission-contracts updated shared hook/init test assertions",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],
@@ -901,6 +923,7 @@
     ],
     "validate_commands": [
       "uv run python -m pytest -q tests/cli/test_uninstall_cmd.py tests/cli/test_uninstall_windows_portability.py tests/cli/test_skills_install.py tests/cli/test_init_hook_payloads.py tests/cli/test_init_pre_commit.py tests/cli/test_init_payload_portability.py"
-    ]
+    ],
+    "acceptance_commands": []
   }
 }

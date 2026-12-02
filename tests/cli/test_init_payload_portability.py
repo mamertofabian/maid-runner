@@ -105,7 +105,10 @@ def test_init_uses_existing_project_maid_wrapper_for_generated_hooks(
     hook = pre_commit["repos"][0]["hooks"][0]
     assert hook["entry"].startswith("scripts/maid verify ")
     settings = json.loads((tmp_path / ".claude" / "settings.json").read_text())
-    assert "./scripts/maid hook scope-check --stdin" in _hook_commands(settings)
+    assert (
+        '"$CLAUDE_PROJECT_DIR"/scripts/maid hook scope-check --stdin --format claude'
+        in _hook_commands(settings)
+    )
 
 
 def test_force_reinit_migrates_bare_scope_hook_to_project_wrapper(
@@ -134,7 +137,13 @@ def test_force_reinit_migrates_bare_scope_hook_to_project_wrapper(
 
     settings = json.loads(settings_path.read_text())
     commands = _hook_commands(settings)
-    assert commands.count("./scripts/maid hook scope-check --stdin") == 1
+    assert (
+        commands.count(
+            '"$CLAUDE_PROJECT_DIR"/scripts/maid hook scope-check --stdin --format claude'
+        )
+        == 1
+    )
+    assert "maid hook scope-check --stdin --format claude" not in commands
     assert "maid hook scope-check --stdin" not in commands
     assert commands.count("python user-scope-audit.py") == 1
     assert empty_user_entry in settings["hooks"]["PreToolUse"]

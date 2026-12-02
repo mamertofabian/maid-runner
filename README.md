@@ -186,7 +186,7 @@ section in `AGENTS.md`.
 | `maid assess` | Recommend an advisory verify profile from deterministic change signals | `--since`, `--base-ref`, `--json` |
 | `maid plan lock\|revise\|status <manifest>` | Tamper-evident plan locks over a manifest and its behavioral tests | `--legacy-baseline --reason` (tracked legacy lock), `--reason` (revise), `--stash-implementation`, `--preserve-red-evidence`, `--json` (status), `--project-root` |
 | `maid task start\|stop\|status` | Manage the active task manifest pointer in `.maid/active-manifest` | `start <manifest-path>`, `status --json` |
-| `maid hook scope-check` | Check whether a file path is inside the active task manifest scope | `--path <file-path>`, `--stdin`, `--strict`, `--format default\|antigravity` |
+| `maid hook scope-check` | Check whether a file path is inside the active task manifest scope | `--path <file-path>`, `--stdin`, `--strict`, `--format default\|antigravity\|claude` |
 | `maid benchmark [project ...]` | Run local benchmark timings for MAID validation gates | `--manifest-dir`, `--command-prefix`, `--repeat`, `--json-output`, `--markdown-output`, `--json` |
 | `maid incident capture\|update\|list` | Store and review caller-asserted gaming incident records | `capture --manifest <path> --packet <path> --rejected-diff <path> --tags <comma-list>`, `update <incident-path> --chosen-diff <path>`, `list --tag <tag> --json` |
 | `maid snapshot <file>` | Generate manifest from existing code | `--output-dir`, `--output`, `--with-tests`, `--force`, `--dry-run`, `--json` |
@@ -296,10 +296,32 @@ is fast advisory infrastructure only: maid verify changed-scope checks remain
 the authoritative handoff evidence, and hook decisions do not add `ErrorCode`
 entries.
 
-Hook wiring is installed by `maid init` payloads. Claude receives PreToolUse settings for write/edit tool events.
-Antigravity receives `.agents/hooks.json` wired to `maid hook scope-check --stdin --format antigravity` (which parses Antigravity `toolCall.args` and stdin `cwd`, prints protojson-safe `{"decision", "reason"}`, and exits 0).
+Agent harnesses that interpret a hook's output as a permission decision use a
+harness-specific `--format` so an in-scope write never auto-approves the tool
+call:
+
+- `--format claude` follows Claude Code's command-hook protocol: allow prints
+  nothing and exits 0 (Claude's normal permission flow continues), deny prints
+  the reason on stderr and exits 2 (blocks the write), and internal errors print
+  the reason on stderr and exit 1 (non-blocking), or 2 under `--strict`.
+- `--format antigravity` always exits 0. Deny prints
+  `{"decision": "deny", "reason": "..."}`. Fail-open internal errors print only
+  `{"reason": "internal-error: ..."}`, and other outcomes print `{}`, because
+  Antigravity treats `"decision": "allow"` as an automatic approval that skips
+  its own write review. The project root comes from stdin `cwd`, then
+  `workspacePaths[0]`, because Antigravity runs hooks from `.agents/`.
+
+Hook wiring is installed by `maid init` payloads. Claude receives PreToolUse settings for write/edit tool events
+running `maid hook scope-check --stdin --format claude` (or
+`"$CLAUDE_PROJECT_DIR"/scripts/maid ...` when the repository has a
+`scripts/maid` launcher). Re-run `maid init --tool claude --force` to migrate
+older settings. The `maid` that runs the hook must be at least the version that
+wrote it: an older `maid` rejects `--format claude` with exit 2, which Claude
+Code treats as a block on every write.
+Antigravity receives `.agents/hooks.json` wired to `maid hook scope-check --stdin --format antigravity`.
 Cursor receives `hooks.json`, and Codex receives managed `AGENTS.md` guidance
-for the same pre-edit decision semantics.
+for the same pre-edit decision semantics. Codex and Antigravity share one
+managed `AGENTS.md` block that covers every installed tool.
 
 Run `maid howto --section commands` for detailed usage and examples. For common
 failure modes, see [docs/troubleshooting.md](docs/troubleshooting.md) or run

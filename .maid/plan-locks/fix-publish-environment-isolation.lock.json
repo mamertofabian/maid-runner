@@ -14,12 +14,12 @@
     "tests/core/test_runtime_evidence.py": "sha256-pyast:v2:356622fef7d9d1375a02c221061a95e4b302dd10ca585a83fab278a486d3c635",
     "tests/test_api_reference_docs.py": "sha256-pyast:v2:c17c116e77b442fb9ae01e22653adc9d9c52c4de7e35025e5b02950bffb792a7",
     "tests/core/test_descriptor_tree_removal_compatibility.py": "sha256-pyast:v2:eb89f65b5e234b9fb0f7e37170144332d48cbfea53715ceef4e807bdb14e9a47",
-    "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:ded2a1de2df0bff6b0032246fa5f5a67679e6d8ac9d3f89080d3432d9fd219ff",
+    "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
     "tests/cli/test_legacy_pre_commit_markers.py": "sha256-pyast:v2:c25bb46b34e97c406d55c0dfbea975db6a9b45c9722e00b43e1c4a9ca48ef22f",
     "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:9201960074589cd41cbb1d3d8bd82f68ba93664e7cd56239183ca100e58eea15"
   },
   "created_at": "2026-10-02T13:46:47.053335+00:00",
-  "revision": 10,
+  "revision": 11,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:9be40ee3408c0d26f362e8adcdd6b43d00565b4ee849cff3733657f26de1a700",
@@ -280,6 +280,37 @@
         "validate_commands_removed": [
           "uv run python -m pytest -q tests/core/test_descriptor_tree_removal_compatibility.py tests/cli/test_uninstall_cmd.py tests/cli/test_legacy_pre_commit_markers.py tests/cli/test_uninstall_windows_portability.py"
         ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a54d843a06c26d69edfdfd8c10a95591d7f38eb5755a0367c28dddb24ee23981",
+      "prior_test_hashes": {
+        "tests/ci/test_publish_environment_isolation.py": "sha256-pyast:v2:198601a64efa355af63d4ef1777a90ec30eead0ba2595469c48698fd40d1ddc1",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/core/test_knockout_snapshot.py": "sha256-pyast:v2:235da5154eb612bdd088aee7a4dfeb9df1ff32dca5352ce6c486e7e66e5d0aa6",
+        "tests/core/test_artifact_coverage_fallback_workers.py": "sha256-pyast:v2:58209da5bac256e1da44871ab1a283a0fea3560f2403a95a490481e8eb89b6b8",
+        "tests/core/test_knockout_snapshot_template.py": "sha256-pyast:v2:4dc08f1cc7886ba96a6c50cc9f4fbe1b6f20f84bc547b52075afacf361688eb7",
+        "tests/ci/test_maid_workflow_environment_isolation.py": "sha256-pyast:v2:f72a0e581e1a4ead89f9183283394a396eeb2b67e29d367c736d3e8fd6732ed3",
+        "tests/ci/test_github_pytest_worker_wiring.py": "sha256-pyast:v2:f65474540ec582b71d0e09ceecc097b2f836d668564053b16080a31e367f01cb",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:108b2c75b4e9a4d96460c9f93fb9cd6096360cf44ab4b4cf5002ee2e2874ab64",
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/core/test_runtime_evidence.py": "sha256-pyast:v2:356622fef7d9d1375a02c221061a95e4b302dd10ca585a83fab278a486d3c635",
+        "tests/test_api_reference_docs.py": "sha256-pyast:v2:c17c116e77b442fb9ae01e22653adc9d9c52c4de7e35025e5b02950bffb792a7",
+        "tests/core/test_descriptor_tree_removal_compatibility.py": "sha256-pyast:v2:eb89f65b5e234b9fb0f7e37170144332d48cbfea53715ceef4e807bdb14e9a47",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:ded2a1de2df0bff6b0032246fa5f5a67679e6d8ac9d3f89080d3432d9fd219ff",
+        "tests/cli/test_legacy_pre_commit_markers.py": "sha256-pyast:v2:c25bb46b34e97c406d55c0dfbea975db6a9b45c9722e00b43e1c4a9ca48ef22f",
+        "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:9201960074589cd41cbb1d3d8bd82f68ba93664e7cd56239183ca100e58eea15"
+      },
+      "revised_at": "2026-12-02T09:54:17.553286+00:00",
+      "reason": "Refresh test hashes after fix-harness-hook-permission-contracts updated shared hook/init test assertions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
       }
     }
   ],

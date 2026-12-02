@@ -266,7 +266,8 @@ def test_init_antigravity_installs_agents_skills_hooks_and_shared_agents_md(
     )
     assert main(argv[1:]) == 0
     allow_out = json.loads(capsys.readouterr().out.strip())
-    assert allow_out == {"decision": "allow", "reason": "in-scope"}
+    # Non-deny outcomes omit `decision` so Antigravity keeps its own write review.
+    assert allow_out == {}
 
     monkeypatch.setattr(
         "sys.stdin",
