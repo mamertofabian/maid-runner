@@ -173,12 +173,24 @@ svg {
   font-weight: 600;
 }
 
+.primary-nav > a {
+  white-space: nowrap;
+}
+
 .primary-nav > a:not(.nav-github) {
   transition: color 180ms ease;
 }
 
 .primary-nav > a:not(.nav-github):hover {
   color: var(--text);
+}
+
+.primary-nav > a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .nav-github {
@@ -1676,7 +1688,12 @@ body.js .primary-nav.is-open {
   }
 
   .primary-nav {
-    gap: 18px;
+    gap: 12px;
+  }
+
+  .nav-github {
+    gap: 7px;
+    padding: 10px 12px;
   }
 
   .hero-grid {
@@ -1702,6 +1719,12 @@ body.js .primary-nav.is-open {
 @media (max-width: 820px) {
   .nav-wrap {
     min-height: 68px;
+  }
+
+  /* Undo the tablet-band tightening; the stacked menu has room. */
+  .nav-github {
+    gap: 9px;
+    padding: 11px 17px;
   }
 
   body.js .nav-toggle {
@@ -2088,3 +2111,1123 @@ body.js .primary-nav.is-open {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Benchmarks page and homepage benchmark card. Uses only the existing
+   breakpoints; wide tables scroll inside their own labelled regions. */
+.practice-benchmark-card {
+  margin-bottom: 18px;
+}
+
+.benchmarks-hero {
+  padding: 64px 0 8px;
+}
+
+.benchmarks-eyebrow {
+  margin: 0 0 12px;
+  color: var(--cyan-bright);
+  font-size: var(--type-meta);
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.benchmarks-hero h1 {
+  max-width: 820px;
+  margin: 0 0 20px;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 750;
+  letter-spacing: var(--track-display);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.benchmarks-intro,
+.benchmarks-prose {
+  max-width: 760px;
+}
+
+.benchmarks-intro p,
+.benchmarks-prose p,
+.benchmarks-prose li {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: var(--type-prose);
+  line-height: 1.6;
+}
+
+.benchmarks-intro strong,
+.benchmarks-prose strong {
+  color: var(--text);
+}
+
+.benchmarks-intro code {
+  color: var(--cyan-bright);
+  font-size: var(--type-body);
+}
+
+.benchmarks-intro .benchmarks-prompt {
+  padding: 14px 18px;
+  border-left: 3px solid var(--cyan-deep);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.benchmarks-prose ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.benchmarks-prose li {
+  margin-bottom: 8px;
+}
+
+.benchmarks-section .container > .benchmarks-table-region + .benchmarks-table-region {
+  margin-top: 26px;
+}
+
+.benchmarks-table-region {
+  max-width: 100%;
+  margin: 0 0 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.benchmarks-table-region:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.benchmarks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmarks-table caption {
+  padding: 14px 16px 10px;
+  color: var(--text-muted);
+  font-size: var(--type-body);
+  text-align: left;
+}
+
+.benchmarks-table th,
+.benchmarks-table td {
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.benchmarks-table thead th {
+  color: var(--text);
+  font-size: var(--type-meta);
+  font-weight: 700;
+  background: var(--surface-raised);
+}
+
+.benchmarks-table tbody th {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.benchmarks-table td {
+  color: var(--text-muted);
+}
+
+.benchmarks-table[data-table="checks"] td:nth-child(3) {
+  min-width: 280px;
+  white-space: normal;
+}
+
+@media (max-width: 560px) {
+  .benchmarks-hero {
+    padding-top: 40px;
+  }
+
+  .benchmarks-table th,
+  .benchmarks-table td {
+    padding: 8px 10px;
+  }
+}
+
+/* Benchmarks charts. HTML and CSS rather than scaled SVG, so chart text
+   keeps the type floor on phones. Family colors are the dataviz reference
+   dark slots, validated all-pairs against this surface (CVD and normal
+   vision); colors follow the family, never the rank. */
+.bench-chart {
+  --family-claude: #e76624;
+  --family-gemini: #338ced;
+  --family-gpt: #00a888;
+  --bench-single: #27d7ff;
+  --bench-before: #71818b;
+  --bench-track: rgba(166, 179, 186, 0.12);
+  --bench-grid: #1d2a32;
+  margin: 0;
+  padding: 24px 24px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.bench-chart + .bench-chart-notes {
+  margin: 14px 0 44px;
+}
+
+.bench-chart-title {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.bench-chart-subtitle {
+  max-width: 720px;
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+/* Legend below each plot: series toggles. Without JavaScript they are
+   plain labels. */
+.bench-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+.bench-legend-toggle,
+.bench-legend-static,
+.bench-show-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-meta);
+  line-height: 1.2;
+  text-align: left;
+  user-select: none;
+}
+
+.bench-legend-static {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+body.js .bench-legend-toggle {
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+body.js .bench-legend-toggle:hover {
+  border-color: var(--line-bright);
+  background: var(--surface-raised);
+}
+
+body.no-js .bench-run-toggle {
+  cursor: default;
+}
+
+body.no-js .bench-legend-toggle {
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
+}
+
+.bench-legend-toggle:focus-visible,
+.bench-show-all:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bench-legend-toggle .bench-swatch {
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.bench-legend-toggle[aria-pressed="false"] {
+  border-style: dashed;
+  color: var(--text-dim);
+}
+
+.bench-legend-toggle[aria-pressed="false"] > span:last-child {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-dim);
+}
+
+.bench-legend-toggle[aria-pressed="false"] .bench-swatch {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text-dim);
+}
+
+.bench-legend-toggle[aria-pressed="mixed"] .bench-swatch {
+  background-image: linear-gradient(135deg, transparent 50%, var(--surface) 50%);
+  box-shadow: inset 0 0 0 1px var(--text-dim);
+}
+
+.bench-show-all {
+  border-color: rgba(39, 215, 255, 0.45);
+  background: rgba(39, 215, 255, 0.08);
+  color: var(--focus);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bench-show-all:hover {
+  background: rgba(39, 215, 255, 0.16);
+}
+
+.bench-show-all[hidden] {
+  display: none;
+}
+
+.bench-legend-hint {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: var(--type-label);
+}
+
+body.no-js .bench-legend-hint {
+  display: none;
+}
+
+.bench-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--bench-single);
+}
+
+.bench-swatch[data-family="claude"],
+.bench-bar-row[data-family="claude"] .bench-bar,
+.bench-dot[data-family="claude"] {
+  background: var(--family-claude);
+}
+
+.bench-swatch[data-family="gemini"],
+.bench-bar-row[data-family="gemini"] .bench-bar,
+.bench-dot[data-family="gemini"] {
+  background: var(--family-gemini);
+}
+
+.bench-swatch[data-family="gpt"],
+.bench-bar-row[data-family="gpt"] .bench-bar,
+.bench-dot[data-family="gpt"] {
+  background: var(--family-gpt);
+}
+
+.bench-swatch-from {
+  border-radius: 50%;
+  background: var(--bench-before);
+}
+
+.bench-swatch-to {
+  border-radius: 50%;
+  background: var(--bench-single);
+}
+
+.bench-bars {
+  display: grid;
+  gap: 6px;
+}
+
+.bench-bar-row,
+.bench-dumbbell-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 14px;
+  min-height: 26px;
+}
+
+.bench-bar-label {
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--type-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bench-bars-checks .bench-bar-row {
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) 4.5rem;
+}
+
+.bench-bars-checks .bench-bar-label {
+  white-space: normal;
+}
+
+.bench-bar-track,
+.bench-dumbbell-track {
+  position: relative;
+  display: block;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--bench-track);
+}
+
+.bench-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--bench-single);
+}
+
+.bench-bar-value {
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bench-dumbbell-track {
+  border-radius: 7px;
+}
+
+.bench-dumbbell-line {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  background: var(--line-bright);
+  transform: translateY(-50%);
+}
+
+.bench-dumbbell-from,
+.bench-dumbbell-to {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bench-dumbbell-from {
+  background: var(--bench-before);
+}
+
+.bench-dumbbell-to {
+  background: var(--bench-single);
+}
+
+.bench-scatter-frame {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+}
+
+.bench-axis-y {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-tick-y {
+  position: absolute;
+  right: 8px;
+  transform: translateY(50%);
+}
+
+.bench-scatter {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  height: 300px;
+  margin: 8px 8px 0 0;
+  border-bottom: 1px solid var(--bench-grid);
+  border-left: 1px solid var(--bench-grid);
+  background-image: linear-gradient(var(--bench-grid) 1px, transparent 1px);
+  background-size: 100% 33.333%;
+}
+
+.bench-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.bench-axis-x {
+  position: relative;
+  grid-row: 2;
+  grid-column: 2;
+  height: 22px;
+  margin-right: 8px;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-tick-x {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+}
+
+.bench-tick-x:first-child {
+  transform: none;
+}
+
+.bench-axis-title {
+  grid-row: 3;
+  grid-column: 2;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  text-align: center;
+}
+
+.bench-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-deep);
+}
+
+.bench-details > summary {
+  padding: 16px 20px;
+  color: var(--text);
+  font-size: var(--type-prose);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bench-details > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bench-details[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.benchmarks-subsection {
+  padding: 24px 20px 8px;
+}
+
+.benchmarks-subsection h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 820px) {
+  .bench-bar-row,
+  .bench-dumbbell-row,
+  .bench-bars-checks .bench-bar-row {
+    grid-template-columns: minmax(0, 1fr) 4rem;
+    gap: 4px 10px;
+  }
+
+  .bench-bar-label {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 560px) {
+  .bench-chart {
+    padding: 18px 14px 14px;
+  }
+
+  .bench-scatter {
+    height: 220px;
+  }
+
+  .benchmarks-subsection {
+    padding: 20px 12px 6px;
+  }
+}
+
+.benchmarks-hero + .benchmarks-summary {
+  padding-top: 12px;
+}
+
+.benchmarks-summary h2 {
+  margin-bottom: 18px;
+}
+
+.bench-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.bench-stat {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.bench-stat-value {
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.bench-stat-label {
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  line-height: 1.4;
+}
+
+.bench-summary p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-body);
+}
+
+.benchmarks-charts {
+  padding-top: 12px;
+}
+
+.bench-bars-baseline .bench-bar-track::after {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: var(--baseline);
+  width: 2px;
+  background: var(--text-dim);
+  content: "";
+}
+
+.bench-swatch-baseline {
+  width: 2px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--text-dim);
+}
+
+@media (max-width: 820px) {
+  .bench-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bench-bar-row[data-baseline="pass"] .bench-bar {
+  background: var(--bench-before);
+}
+
+.bench-swatch-muted {
+  background: var(--bench-before);
+}
+
+.bench-dumbbell-same .bench-dumbbell-to {
+  box-shadow: 0 0 0 3px var(--bench-before);
+}
+
+/* Criteria chart: one line per completed run across the scoring criteria.
+   Lines are SVG with non-scaling strokes; every label is HTML so it keeps
+   the type floor. Narrow screens scroll the chart sideways in its region. */
+.bench-parallel-scroll {
+  margin: 0 0 14px;
+  overflow-x: auto;
+}
+
+.bench-parallel-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Side padding leaves room for the value markers on the edge columns, so
+   they never stick out and add a sideways scrollbar. */
+.bench-parallel {
+  min-width: 760px;
+  padding: 0 8px;
+}
+
+.bench-axis-names,
+.bench-axis-ends {
+  position: relative;
+}
+
+.bench-axis-names {
+  height: 3.4rem;
+}
+
+.bench-axis-ends {
+  height: 1.4rem;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-axis-name,
+.bench-axis-end {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.bench-axis-name {
+  bottom: 6px;
+  width: 7.5rem;
+  color: var(--text);
+  font-size: var(--type-meta);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.bench-axis-end {
+  top: 2px;
+}
+
+.bench-parallel-plot {
+  position: relative;
+  height: 320px;
+}
+
+.bench-parallel-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bench-axis-line {
+  stroke: var(--line-bright);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.bench-line {
+  fill: none;
+  stroke: var(--bench-single);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+
+.bench-line[data-family="claude"] {
+  stroke: var(--family-claude);
+}
+
+.bench-line[data-family="gemini"] {
+  stroke: var(--family-gemini);
+}
+
+.bench-line[data-family="gpt"] {
+  stroke: var(--family-gpt);
+}
+
+.bench-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  cursor: pointer;
+  pointer-events: stroke;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-active-run] .bench-line,
+body.no-js .bench-parallel-plot svg:has(.bench-hit:hover) .bench-line {
+  opacity: 0.15;
+}
+
+[data-active-run] .bench-line.is-active,
+body.no-js .bench-parallel-plot svg .bench-line:has(+ .bench-hit:hover) {
+  opacity: 1;
+  stroke-width: 3.5;
+}
+
+.bench-runs-caption {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+.bench-parallel-runs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-run-toggle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--type-meta);
+  text-align: left;
+  cursor: pointer;
+}
+
+body.no-js .bench-run-toggle:hover,
+.bench-run-toggle.is-previewed {
+  border-color: var(--line-bright);
+  background: var(--surface-raised);
+}
+
+.bench-run-toggle {
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.bench-run-toggle .bench-swatch {
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.bench-run-toggle[aria-pressed="false"] {
+  opacity: 0.6;
+}
+
+.bench-run-toggle[aria-pressed="false"] > span:nth-child(2) {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-dim);
+}
+
+.bench-run-toggle[aria-pressed="false"] .bench-swatch {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text-dim);
+}
+
+.bench-run-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.bench-run-score {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .bench-parallel-runs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .bench-parallel-runs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Edge columns sit on the chart's edges: align their labels inward. */
+.bench-axis-name:first-child,
+.bench-axis-end:first-child {
+  transform: none;
+  text-align: left;
+}
+
+.bench-axis-name:last-child,
+.bench-axis-end:last-child {
+  transform: translateX(-100%);
+  text-align: right;
+}
+
+/* Value markers where the highlighted run crosses each column. */
+.bench-vertices {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bench-vertex {
+  --vertex: var(--bench-single);
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--vertex);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vertex) 30%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.bench-vertex[data-family="claude"] {
+  --vertex: var(--family-claude);
+}
+
+.bench-vertex[data-family="gemini"] {
+  --vertex: var(--family-gemini);
+}
+
+.bench-vertex[data-family="gpt"] {
+  --vertex: var(--family-gpt);
+}
+
+[data-active-run] .bench-vertex.is-active {
+  opacity: 1;
+}
+
+/* Hover focus on the bar and dot charts: the mark under the pointer stays
+   bright and the rest step back. */
+.bench-bar-row,
+.bench-dumbbell-row {
+  transition: opacity 150ms ease;
+}
+
+.bench-chart.has-hover .bench-bar-row:not(.is-hovered),
+.bench-chart.has-hover .bench-dumbbell-row:not(.is-hovered) {
+  opacity: 0.4;
+}
+
+.bench-chart.has-hover .bench-dot:not(.is-hovered) {
+  opacity: 0.3;
+}
+
+.bench-bar-row.is-hovered .bench-bar,
+.bench-dumbbell-row.is-hovered .bench-dumbbell-track {
+  box-shadow: 0 0 0 1px rgba(244, 247, 248, 0.18);
+}
+
+.bench-dot {
+  transition:
+    opacity 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.bench-dot::before {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  content: "";
+}
+
+.bench-dot.is-hovered {
+  z-index: 1;
+  box-shadow: 0 0 0 5px rgba(244, 247, 248, 0.16);
+}
+
+body.js .bench-bar-row,
+body.js .bench-dumbbell-row,
+body.js .bench-dot {
+  cursor: default;
+}
+
+/* Hidden series keep their place, so the legend below never moves out
+   from under the pointer between clicks; shown again, they fade in. */
+.bench-mark.is-filtered {
+  visibility: hidden;
+  /* .bench-hit uses pointer-events: stroke, which ignores visibility. */
+  pointer-events: none;
+}
+
+.bench-dumbbell-row:has(.is-filtered) .bench-dumbbell-line {
+  visibility: hidden;
+}
+
+.bench-mark.is-revealing {
+  animation: bench-reveal 220ms ease-out;
+}
+
+@keyframes bench-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+.bench-chart[data-empty] .bench-bars {
+  position: relative;
+}
+
+.bench-chart[data-empty] :is(.bench-bars, .bench-scatter, .bench-parallel-plot)::before {
+  position: absolute;
+  inset: 40% 0 auto;
+  z-index: 1;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  text-align: center;
+  content: "Every series is hidden. Use Show all below to bring them back.";
+}
+
+/* The shared chart tooltip card. */
+.bench-tooltip {
+  --tip-accent: #27d7ff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 14px 14px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 247, 248, 0.12);
+  border-radius: 12px;
+  background: rgba(10, 17, 23, 0.94);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: var(--type-meta);
+  line-height: 1.4;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  transition: opacity 120ms ease-out;
+  animation: bench-tip-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bench-tooltip[hidden] {
+  display: none;
+}
+
+.bench-tooltip::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tip-accent);
+  content: "";
+}
+
+.bench-tooltip[data-family="claude"] {
+  --tip-accent: #e76624;
+}
+
+.bench-tooltip[data-family="gemini"] {
+  --tip-accent: #338ced;
+}
+
+.bench-tooltip[data-family="gpt"] {
+  --tip-accent: #00a888;
+}
+
+.bench-tooltip[data-tone="muted"] {
+  --tip-accent: #71818b;
+}
+
+.bench-tooltip-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bench-tooltip-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--tip-accent);
+}
+
+.bench-tooltip-title {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-ui);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bench-tooltip-subtitle {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+.bench-tooltip-lead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tip-accent) 14%, transparent);
+}
+
+.bench-tooltip-lead-value {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.bench-tooltip-lead-label {
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+.bench-tooltip-rows {
+  display: grid;
+  margin: 0;
+}
+
+.bench-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(244, 247, 248, 0.07);
+}
+
+.bench-tooltip-row:first-child {
+  border-top: 0;
+}
+
+.bench-tooltip-row dt {
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+.bench-tooltip-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@keyframes bench-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+

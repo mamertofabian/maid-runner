@@ -4,10 +4,10 @@
   "test_hashes": {
     "tests/ci/test_claude_sync.py": "sha256-pyast:v2:dd725b112d49b41e4cfd445c297ddc3501f7ffeb650e3f710508fac09f2bc4c4",
     "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667",
-    "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:a37a1ddf42f3785f54a1b665ae6494cce248b7531152925b399d9a53674528c2"
+    "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212"
   },
   "created_at": "2026-11-26T05:07:21.631151+00:00",
-  "revision": 5,
+  "revision": 6,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:5ae3b9cd16000262dd44630e36703e96934f74a67b88af9dbf2d96e8bc3f5ae0",
@@ -110,6 +110,25 @@
       },
       "revised_at": "2026-11-26T05:31:02.222177+00:00",
       "reason": "Add behavioral assertions for shared AGENTS.md single-tool uninstall isolation and top-level maid-scope-check hook boundary",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:0d70dce000623abe4b1dffbd91f5c044ea53aac76d78cf68d9a332be28a1fb35",
+      "prior_test_hashes": {
+        "tests/ci/test_claude_sync.py": "sha256-pyast:v2:dd725b112d49b41e4cfd445c297ddc3501f7ffeb650e3f710508fac09f2bc4c4",
+        "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:a37a1ddf42f3785f54a1b665ae6494cce248b7531152925b399d9a53674528c2"
+      },
+      "revised_at": "2026-12-02T09:54:15.149931+00:00",
+      "reason": "Refresh test hashes after fix-harness-hook-permission-contracts updated shared hook/init test assertions",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

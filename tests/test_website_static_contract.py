@@ -318,7 +318,10 @@ def test_static_fallback_and_search_metadata_target_canonical_domain() -> None:
         for element in root.iter()
         if element.tag.rsplit("}", 1)[-1] == "loc"
     }
-    assert locations == {"https://maidrunner.dev/"}
+    assert locations == {
+        "https://maidrunner.dev/",
+        "https://maidrunner.dev/benchmarks/",
+    }
 
 
 def test_vercel_is_the_only_declared_website_deployment() -> None:

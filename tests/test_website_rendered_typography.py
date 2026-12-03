@@ -20,6 +20,8 @@ WEBSITE = ROOT / "website"
 
 INDEX = "/index.html"
 NOT_FOUND = "/404.html"
+BENCHMARKS = "/benchmarks/"
+PAGES = (INDEX, NOT_FOUND, BENCHMARKS)
 
 # Both edges and the middle of every stylesheet breakpoint band
 # (<=560, <=820, <=1000, wide), plus small-phone and large-desktop widths.
@@ -71,11 +73,21 @@ BODY_COPY_SELECTORS = {
         ".quickstart-copy p",
     ),
     NOT_FOUND: (".not-found p:not(.not-found-code)",),
+    BENCHMARKS: (
+        ".benchmarks-intro p",
+        ".benchmarks-prose p",
+        ".benchmarks-prose li",
+    ),
 }
 # The violet label inside each problem answer is a label, held to the 12px floor.
 BODY_COPY_LABELS = ".problem-answer span"
 
 DISPLAY_HEADING_SELECTORS = (".hero h1", ".section h2", ".final-cta h2")
+HEADING_SELECTORS = {
+    INDEX: DISPLAY_HEADING_SELECTORS,
+    NOT_FOUND: DISPLAY_HEADING_SELECTORS,
+    BENCHMARKS: (".benchmarks-hero h1", ".section h2"),
+}
 
 SMALL_CAPS_FEATURES = ("smcp", "c2sc", "pcap", "c2pc")
 
@@ -217,13 +229,11 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def _scenarios() -> list[Scenario]:
     scenarios = [
-        Scenario(path, width, "desktop")
-        for path in (INDEX, NOT_FOUND)
-        for width in VIEWPORT_WIDTHS
+        Scenario(path, width, "desktop") for path in PAGES for width in VIEWPORT_WIDTHS
     ]
     scenarios += [
         Scenario(path, width, mode)
-        for path in (INDEX, NOT_FOUND)
+        for path in PAGES
         for width, mode in (
             (390, "touch"),
             (390, "no-js"),
@@ -233,7 +243,7 @@ def _scenarios() -> list[Scenario]:
         )
     ]
     # A landscape phone: short viewport, touch input.
-    scenarios += [Scenario(path, 844, "touch", 390) for path in (INDEX, NOT_FOUND)]
+    scenarios += [Scenario(path, 844, "touch", 390) for path in PAGES]
     scenarios.append(Scenario(INDEX, 390, "nav-open"))
     return scenarios
 
@@ -249,7 +259,6 @@ def _measure_all(website: Path) -> dict[Scenario, dict]:
     origin = f"http://127.0.0.1:{server.server_address[1]}"
     arguments = {
         "bodyLabels": BODY_COPY_LABELS,
-        "headingSelectors": list(DISPLAY_HEADING_SELECTORS),
     }
     measurements: dict[Scenario, dict] = {}
     try:
@@ -286,6 +295,7 @@ def _measure_all(website: Path) -> dict[Scenario, dict]:
                         {
                             **arguments,
                             "bodySelectors": list(BODY_COPY_SELECTORS[scenario.path]),
+                            "headingSelectors": list(HEADING_SELECTORS[scenario.path]),
                         },
                     )
                     context.close()
@@ -396,9 +406,9 @@ def test_display_headings_render_with_balanced_wrapping() -> None:
     rendered = _rendered()
 
     for scenario, page in rendered.items():
-        if scenario.path != INDEX:
+        if scenario.path not in (INDEX, BENCHMARKS):
             continue
-        for selector in DISPLAY_HEADING_SELECTORS:
+        for selector in HEADING_SELECTORS[scenario.path]:
             headings = page["headings"][selector]
             unbalanced = [
                 heading

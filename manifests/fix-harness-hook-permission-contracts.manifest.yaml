@@ -1,0 +1,539 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: "Stop scope-check hooks from auto-approving Antigravity writes, emit a valid Claude Code hook contract, and keep Codex and Antigravity AGENTS.md guidance from overwriting each other"
+type: fix
+created: "2026-12-02T09:51:17Z"
+supersedes:
+  - antigravity-hook-scope-check-envelope
+metadata:
+  bug_report: "~/.maid/bug-report/20261202-171500-atomsphere-init-hooks-agents-md.md"
+  tags:
+    - hooks
+    - antigravity
+    - claude
+    - codex
+    - init
+    - security
+  priority: high
+description: |
+  Fixes three verified defects from the 2026-12-02 atomsphere bug report.
+
+  1. Antigravity auto-approval (security). `maid hook scope-check --format
+     antigravity` printed `{"decision": "allow", ...}` for in-scope,
+     no-active-task, outside-project-root, and fail-open outcomes. The hook
+     contract embedded in `agy` 1.5.20 defines `"allow"` as "Automatically
+     allow the tool execution", so every matched write skipped Antigravity's
+     own permission/diff review. The agy 1.0.16 changelog states that empty
+     decision strings returned by pre-tool hooks are handled safely, so
+     non-deny outcomes now omit `decision` entirely: normal outcomes print `{}`
+     and fail-open internal errors print `{"reason": "internal-error: ..."}`
+     so the failure reason is carried in the hook output (whether agy shows a
+     reason without a decision was not probed in a live agy session). Out-of-scope and `--strict` fail-closed
+     outcomes still print `{"decision": "deny", "reason": ...}`. Exit code stays
+     0 in every case. `"ask"` was rejected because it would add prompts for
+     writes the user already allowlisted.
+     When stdin has no `cwd` (absent or null), the project root now falls
+     back to the harness-supplied `workspacePaths[0]` (explicit harness data,
+     not directory walking) before `.`, because Antigravity runs hooks from
+     `.agents/`. `workspacePaths` absent, null, or `[]` falls back to `.`
+     (previous behavior); a non-list value or a first element that is not a
+     non-empty string is an internal error, matching malformed `cwd` handling.
+
+  2. Claude Code schema violation. The default format prints a top-level
+     `"decision": "allow"`, which Claude Code 2.1.332 rejects ("top-level
+     decision is the legacy approve|block field"). A new `--format claude`
+     follows Claude's command-hook protocol: allow prints nothing and exits 0
+     (normal permission flow, no auto-approval via
+     `permissionDecision: allow`), deny prints the reason on stderr and exits
+     2 (blocking), and internal errors print the reason on stderr and exit 1
+     (non-blocking, visible) or 2 under `--strict`. The packaged Claude
+     settings hook becomes `maid hook scope-check --stdin --format claude`, and
+     the project-launcher rewrite becomes
+     `"$CLAUDE_PROJECT_DIR"/scripts/maid hook scope-check --stdin --format claude`
+     so the hook does not depend on the session working directory. Legacy
+     commands remain recognized so `init --force` migrates and `init
+     --uninstall` removes them. The default format is unchanged because Codex
+     guidance and other callers rely on its JSON and 0/2/1 exit codes.
+     Version-skew consequence (accepted, documented): an older `maid` on PATH
+     rejects `--format claude` with an argparse usage error and exit 2, which
+     Claude Code treats as a block, so Write/Edit fails closed and visibly
+     until the PATH `maid` is upgraded to the release that wrote the settings.
+     An explicit format flag was kept over envelope auto-detection because
+     auto-detection would silently change default-format output for every
+     Claude-shaped caller (including the packaged Cursor payload). README
+     carries the upgrade note; the 2.29.1 release CHANGELOG entry (separate
+     version-bump manifest) repeats it.
+
+  3. Shared AGENTS.md block clobbering. `init --tool codex` and `init --tool
+     antigravity` both replaced the single `<!-- BEGIN MAID RUNNER -->` block
+     with tool-specific text, so the last init silently removed the other
+     tool's instructions. Init now renders one combined block for every
+     installed AGENTS.md owner (`.codex/manifest.json` and/or
+     `.agents/manifest.json`), and uninstalling one owner re-renders the block
+     for the remaining owner instead of leaving stale guidance. Uninstalling
+     a tool whose payload is not installed leaves AGENTS.md untouched.
+
+  Supersedes `antigravity-hook-scope-check-envelope` because its contract
+  pinned `{"decision": "allow"}` output; its test module is carried forward
+  with the same test function names and updated assertions. Shared init and
+  uninstall test modules that pinned the old Claude command or Antigravity
+  allow output are updated, and their existing plan locks are refreshed with
+  `maid plan revise --no-run --preserve-red-evidence`.
+
+  Out of scope: Codex also loading repo `.agents/skills` (Codex reads both
+  `.codex/skills` and `.agents/skills`), and the Cursor hooks payload.
+temptations:
+  - risk: "Do not walk parent directories looking for .git or .maid when the hook runs from .agents/ without stdin cwd."
+    instead: "Use only explicit harness data: stdin cwd, then workspacePaths[0], then the process working directory."
+  - risk: "Do not switch Antigravity non-deny outcomes to \"ask\" or keep \"allow\" with a different reason."
+    instead: "Omit the decision key for non-deny outcomes; print {} normally and {\"reason\": ...} for fail-open internal errors; keep deny unchanged."
+  - risk: "Do not change the default format, and do not emit hookSpecificOutput.permissionDecision \"allow\" for Claude (it bypasses Claude's permission prompts)."
+    instead: "Add an explicit --format claude: exit 0 with empty stdout for allow, exit 2 with the reason on stderr for deny; point the packaged Claude settings hook at it."
+  - risk: "Do not hand-edit .maid/plan-locks JSON to make edited shared tests pass verification."
+    instead: "Refresh affected locks with uv run maid plan revise <manifest> --no-run --preserve-red-evidence."
+  - risk: "Do not split AGENTS.md into per-tool marker pairs that break existing uninstall marker parsing."
+    instead: "Keep one marker pair and render a combined body from the installed owners."
+files:
+  create:
+    - path: tests/cli/test_hook_harness_permission_contract.py
+      artifacts:
+        - kind: test_function
+          name: test_build_parser_accepts_claude_hook_format
+          args: []
+          returns: None
+          description: "`maid hook scope-check --format claude` parses."
+        - kind: test_function
+          name: test_antigravity_format_omits_decision_for_in_scope_and_no_task
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Antigravity no-active-task and in-scope outcomes print {} and exit 0."
+        - kind: test_function
+          name: test_antigravity_format_denies_out_of_scope_write
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Antigravity out-of-scope writes still print decision deny naming the active manifest."
+        - kind: test_function
+          name: test_antigravity_format_fail_open_error_reports_reason_without_decision
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Fail-open internal errors under --format antigravity print only an internal-error reason, never decision allow."
+        - kind: test_function
+          name: test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths
+          args:
+            - name: repo
+              type: Path
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Without stdin cwd, workspacePaths[0] is the project root even when the hook runs from an unrelated directory."
+        - kind: test_function
+          name: test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths
+          args:
+            - name: repo
+              type: Path
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "When both are present, stdin cwd wins over workspacePaths[0]."
+        - kind: test_function
+          name: test_antigravity_malformed_workspace_paths_is_internal_error
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+            - name: workspace_paths
+              type: object
+          returns: None
+          description: "A non-list workspacePaths or a first element that is not a non-empty string is an internal error (deny under --strict)."
+        - kind: test_function
+          name: test_antigravity_empty_workspace_paths_falls_back_to_process_cwd
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "An empty workspacePaths list falls back to the process working directory."
+        - kind: test_function
+          name: test_claude_format_outside_project_root_allows_silently
+          args:
+            - name: repo
+              type: Path
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Claude writes outside the project root exit 0 with empty stdout even under --strict."
+        - kind: test_function
+          name: test_claude_format_strict_without_active_task_blocks
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Claude --strict with no active task exits 2 with no-active-task on stderr."
+        - kind: test_function
+          name: test_claude_format_allows_silently
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Claude in-scope writes exit 0 with empty stdout and stderr."
+        - kind: test_function
+          name: test_claude_format_blocks_out_of_scope_with_stderr_reason
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Claude out-of-scope writes exit 2 with empty stdout and the scope reason on stderr."
+        - kind: test_function
+          name: test_claude_format_internal_error_is_nonblocking_unless_strict
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Claude internal errors exit 1 with stderr reason, or 2 under --strict, with empty stdout."
+        - kind: test_function
+          name: test_cmd_hook_claude_format_no_active_task_allows_silently
+          args:
+            - name: repo
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "cmd_hook with parsed --format claude args and no active task exits 0 with empty stdout."
+    - path: tests/cli/test_init_harness_hooks_and_shared_guidance.py
+      artifacts:
+        - kind: test_function
+          name: test_init_claude_installs_claude_format_scope_hook
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "init --tool claude installs exactly `maid hook scope-check --stdin --format claude`, and running it on a Claude envelope prints nothing."
+        - kind: test_function
+          name: test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+          returns: None
+          description: "With scripts/maid, init --force replaces the legacy ./scripts/maid hook with the $CLAUDE_PROJECT_DIR claude-format command once and keeps user hooks."
+        - kind: test_function
+          name: test_uninstall_claude_removes_claude_format_scope_hook
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+          returns: None
+          description: "init --uninstall --tool claude removes the claude-format launcher hook and keeps user settings."
+        - kind: test_function
+          name: test_uninstall_claude_removes_legacy_scope_hook_commands
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: legacy_command
+              type: str
+          returns: None
+          description: "init --uninstall --tool claude removes legacy bare and ./scripts/maid scope-check commands and keeps user hooks."
+        - kind: test_function
+          name: test_combined_agents_md_block_is_idempotent_and_uses_project_launcher
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+          returns: None
+          description: "Re-running both inits leaves the combined block byte-identical, with one heading per tool and ./scripts/maid command examples."
+        - kind: test_function
+          name: test_codex_and_antigravity_share_one_combined_agents_md_block
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: order
+              type: tuple[str, str]
+          returns: None
+          description: "In either init order, AGENTS.md keeps one marker block containing both Codex and Antigravity guidance and preserves user text."
+        - kind: test_function
+          name: test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: removed
+              type: str
+            - name: kept_heading
+              type: str
+            - name: removed_heading
+              type: str
+          returns: None
+          description: "Uninstalling either Codex or Antigravity while the other remains re-renders the block (through the digest-checked uninstall operation) with only the remaining tool's guidance."
+        - kind: test_function
+          name: test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Uninstalling Codex when only Antigravity is installed leaves AGENTS.md byte-identical and reports no managed-block change."
+        - kind: test_function
+          name: test_init_single_agents_md_owner_renders_only_its_guidance
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+          returns: None
+          description: "A Codex-only init renders only Codex guidance."
+  edit:
+    - path: maid_runner/cli/commands/hook.py
+      artifacts:
+        - kind: function
+          name: cmd_hook
+          args:
+            - name: args
+              type: argparse.Namespace
+          returns: int
+          description: "Handle `maid hook scope-check` for legacy, Claude, and Antigravity stdin envelopes (project root from stdin cwd, then Antigravity workspacePaths[0], then `.`). Output formats: default (`{\"decision\", \"reason\", \"active_manifest\"}`, exit 0/2/1), antigravity (deny prints `{\"decision\": \"deny\", \"reason\"}`, fail-open internal errors print `{\"reason\"}`, other outcomes print `{}`, always exit 0), and claude (allow: no output, exit 0; deny: stderr reason, exit 2; internal error: stderr reason, exit 1, or 2 under --strict)."
+    - path: maid_runner/cli/commands/_main.py
+      artifacts:
+        - kind: function
+          name: build_parser
+          args: []
+          returns: argparse.ArgumentParser
+          description: "Parser registers `--format` (`default`, `antigravity`, or `claude`; default `default`) on `maid hook scope-check`."
+        - kind: function
+          name: main
+          args:
+            - name: argv
+              type: list[str] | None
+              default: None
+          returns: int
+          description: "CLI dispatches `maid hook scope-check` including `--format` to `cmd_hook`."
+    - path: tests/cli/test_hook_antigravity_envelope.py
+      artifacts:
+        - kind: test_function
+          name: test_build_parser_registers_hook_scope_check_format_option
+          args: []
+          returns: None
+          description: "Parser exposes --format on hook scope-check, defaulting to default and rejecting unknown values."
+        - kind: test_function
+          name: test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Antigravity envelopes from .agents/ with stdin cwd print {} for in-scope paths and decision deny for out-of-scope paths, exit 0."
+        - kind: test_function
+          name: test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Antigravity envelopes under the default format keep {decision, reason, active_manifest} and exit 0/2."
+        - kind: test_function
+          name: test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "Outside-root paths print {} while a subdirectory cwd that does not own the manifest still denies under --strict."
+        - kind: test_function
+          name: test_scope_check_antigravity_format_no_active_task_and_internal_errors
+          args:
+            - name: tmp_path
+              type: Path
+            - name: monkeypatch
+              type: pytest.MonkeyPatch
+            - name: capsys
+              type: pytest.CaptureFixture[str]
+          returns: None
+          description: "No active task prints {} (deny under --strict); internal errors print only a reason when failing open and decision deny under --strict; exit 0 throughout."
+  scope:
+    - path: maid_runner/cli/commands/init.py
+      reason: "Claude launcher command, legacy hook recognition, combined AGENTS.md rendering, and uninstall re-rendering for the remaining owner."
+    - path: .claude/settings.json
+      reason: "Repo Claude settings hook uses --format claude (sync source for the packaged payload)."
+    - path: maid_runner/claude/settings.json
+      reason: "Packaged Claude settings hook uses --format claude."
+    - path: tests/cli/test_init_antigravity_payload.py
+      reason: "End-to-end Antigravity hook assertion now expects {} for in-scope writes."
+    - path: tests/cli/test_init_hook_payloads.py
+      reason: "Claude settings assertions expect the claude-format command; Cursor assertions unchanged."
+    - path: tests/cli/test_init_payload_portability.py
+      reason: "Launcher assertions expect the $CLAUDE_PROJECT_DIR claude-format command."
+    - path: tests/cli/test_uninstall_cmd.py
+      reason: "Uninstall fixture locates the claude-format scope hook."
+    - path: README.md
+      reason: "Document --format claude, the Antigravity non-deny output, and the upgrade note for older maid on PATH."
+    - path: docs/agent-skills.md
+      reason: "Document the Claude hook format and combined AGENTS.md guidance."
+    - path: .maid/plan-locks/snapshot-cli-commands--main-2.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/antigravity-init-payload.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/069-03-wire-hooks-into-init-payloads.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/add-owned-payload-uninstall.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-init-guidance-project-launcher.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-windows-uninstall-portability.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-init-gitignore-maid-cache.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-init-payload-portability.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-windows-init-portability.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-init-uninstall-legacy-precommit-markers.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/fix-publish-environment-isolation.lock.json
+      reason: "Refresh test hashes for edited shared test modules."
+    - path: .maid/plan-locks/antigravity-hook-scope-check-envelope.lock.json
+      reason: "Refresh test hashes if the superseded manifest's lock is still checked."
+  read:
+    - manifests/antigravity-hook-scope-check-envelope.manifest.yaml
+    - manifests/antigravity-init-payload.manifest.yaml
+    - manifests/fix-claude-scope-check-stdin-envelope.manifest.yaml
+    - manifests/069-03-wire-hooks-into-init-payloads.manifest.yaml
+    - maid_runner/core/scope_check.py
+    - maid_runner/core/active_task.py
+    - maid_runner/antigravity/hooks.json
+    - tests/cli/test_hook_cmd.py
+    - tests/cli/test_hook_claude_stdin_envelope.py
+    - tests/core/test_scope_check_outside_project_root.py
+    - tests/test_edit_time_scope_docs.py
+validate:
+  - uv run python -m pytest -q tests/cli/test_hook_harness_permission_contract.py tests/cli/test_hook_antigravity_envelope.py
+  - uv run python -m pytest -q tests/cli/test_init_harness_hooks_and_shared_guidance.py
+  - uv run python -m pytest -q tests/cli/test_hook_cmd.py tests/cli/test_hook_claude_stdin_envelope.py tests/core/test_scope_check_outside_project_root.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_hook_payloads.py tests/cli/test_init_payload_portability.py tests/cli/test_uninstall_cmd.py tests/test_edit_time_scope_docs.py
+  - uv run python -m pytest -q tests/test_claude_skill_distribution.py tests/test_learning_loop_init_payload.py tests/test_implement_draft_skill_guidance.py tests/test_manifest_outcome_docs.py tests/test_run_review_skill_guidance.py tests/ci/test_publish_workflow.py tests/cli/test_main.py tests/test_agent_payload_distribution.py
+  - uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode behavioral --quiet
+  - uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode schema --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-02T18:30:00+08:00"
+  summary: "Antigravity scope-check no longer auto-approves writes (non-deny outcomes omit decision), a new --format claude follows Claude Code's exit-code hook protocol and is wired into the packaged Claude settings (with $CLAUDE_PROJECT_DIR launcher and legacy-command migration/removal), and Codex/Antigravity share one combined AGENTS.md block that is re-rendered for the remaining owner on uninstall."
+  rationale: "Verified against agy 1.5.20's embedded hook contract (decision allow = automatic approval) and Claude Code 2.1.332's hook-output validator (top-level decision must be approve|block). Omitting the decision keeps each harness's own permission flow; deny still blocks natively. Default format stays unchanged for Codex and other callers."
+  lessons:
+    - lesson_type: design
+      summary: "A hook allow outcome must map to the harness's no-opinion signal, not its explicit approve value: Antigravity decision allow and Claude permissionDecision allow both bypass the harness's own permission review."
+      tags: [hooks, security, antigravity, claude]
+      paths:
+        - maid_runner/cli/commands/hook.py
+    - lesson_type: validation
+      summary: "Init tests that need git-ignored generated payloads (maid_runner/claude/manifest.json) must sit in a separate validate command from knockout-target behavioral tests, or knockout baselines fail with E712 in the isolated snapshot."
+      tags: [knockout, generated-files, testing]
+      paths:
+        - manifests/fix-harness-hook-permission-contracts.manifest.yaml
+        - tests/cli/test_init_harness_hooks_and_shared_guidance.py
+    - lesson_type: workflow
+      summary: "maid plan revise --stash-implementation fails and leaves a stash plus staged index when a scope file is tracked under a git-ignored directory; recapture red by stashing tracked implementation paths manually (bug report filed 2026-12-02)."
+      tags: [plan-lock, red-evidence, stash]
+      paths:
+        - maid_runner/claude/settings.json
+  review_notes:
+    - source: plan-reviewer-fix-harness-hook-permission-contracts-r1
+      severity: blocking
+      summary: "Plan review flagged a workspacePaths test that directory walking could pass and missing version-skew rationale for --format claude; both fixed (unrelated-cwd test, cwd precedence, malformed/empty workspacePaths rules, README upgrade note) before lock."
+    - source: implementation-reviewer-fix-harness-hook-permission-contracts-r1
+      severity: blocking
+      summary: "Implementation review flagged an inaccurate CHANGELOG claim and an absent-owner uninstall regression that rewrote AGENTS.md and reported it as preserved; both fixed with a new byte-identity test."
+    - source: implementation-reviewer-fix-harness-hook-permission-contracts-r2
+      severity: info
+      summary: "Focused re-review returned ready with no new findings; Cursor payload still using the default format remains an out-of-scope follow-up."
+  validation:
+    - command: [uv, run, maid, validate, manifests/fix-harness-hook-permission-contracts.manifest.yaml, --mode, implementation]
+      status: passed
+      summary: "Implementation validation passed."
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: "All active manifest validation commands passed (0 failures)."
+    - command: [uv, run, python, -m, pytest, tests/, -q, -n, auto]
+      status: passed
+      summary: "6615 passed, 20 skipped."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, HEAD, --summary]
+      status: passed
+      summary: "Deep verify passed all 11 stages including knockout after splitting the init tests into their own validate command."

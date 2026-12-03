@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.29.1] - 2026-12-02
+
+### Fixed
+- **Antigravity scope-check no longer auto-approves writes** — `maid hook scope-check --format antigravity` printed `"decision": "allow"` for in-scope, no-active-task, outside-project-root, and fail-open outcomes, which Antigravity treats as an automatic approval that skips its own write review. Non-deny outcomes now omit the decision (`{}`, or `{"reason": ...}` for fail-open internal errors), so Antigravity's normal permission flow applies; out-of-scope and `--strict` denies still block. When stdin has no `cwd`, the project root comes from the first `workspacePaths` entry instead of the `.agents/` hook directory.
+- **Claude Code scope-check hook output** — The installed Claude hook printed a top-level `"decision": "allow"`, which Claude Code rejects. New `--format claude` follows Claude's hook exit codes (allow: no output, exit 0; deny: reason on stderr, exit 2; internal error: exit 1, or 2 under `--strict`), and `maid init --tool claude` installs it, using `"$CLAUDE_PROJECT_DIR"/scripts/maid` when a project launcher exists. Run `maid init --tool claude --force` to migrate existing settings. Keep the `maid` on PATH at least at 2.29.1: an older `maid` rejects `--format claude` with exit 2, which Claude Code treats as a block on every write.
+- **Shared Codex and Antigravity `AGENTS.md` guidance** — `maid init --tool codex` and `maid init --tool antigravity` no longer overwrite each other's managed block; `AGENTS.md` carries one combined block for every installed tool, and uninstalling one tool re-renders the block for the tool that remains. Re-running init no longer adds a blank line after the block.
+
 ## [2.29.0] - 2026-11-26
 
 ### Added
@@ -1406,7 +1413,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.0...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...HEAD
+[2.29.1]: https://github.com/mamertofabian/maid-runner/compare/v2.29.0...v2.29.1
 [2.29.0]: https://github.com/mamertofabian/maid-runner/compare/v2.28.1...v2.29.0
 [2.28.1]: https://github.com/mamertofabian/maid-runner/compare/v2.28.0...v2.28.1
 [2.28.0]: https://github.com/mamertofabian/maid-runner/compare/v2.27.6...v2.28.0

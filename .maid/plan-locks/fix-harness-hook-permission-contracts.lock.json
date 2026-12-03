@@ -1,0 +1,1190 @@
+{
+  "manifest_path": "manifests/fix-harness-hook-permission-contracts.manifest.yaml",
+  "manifest_hash": "sha256-contract:89900ff3993b542276ba9d106bbeefc23d10376d68845254d1a682bdd8af20f9",
+  "test_hashes": {
+    "tests/cli/test_hook_cmd.py": "sha256-pyast:v2:c484f5375975de7596a7f37f29fc21a70515623e414d01c5094e9902aa8bc641",
+    "tests/cli/test_hook_claude_stdin_envelope.py": "sha256-pyast:v2:7936c4221a97ac52546b95165b94f82474e6d1438fa027382e51b69c0a851b02",
+    "tests/core/test_scope_check_outside_project_root.py": "sha256-pyast:v2:b1e9592ad9e780a89cea7a54784b47424eebce4d80af75cac30ac9e2195a0d5e",
+    "tests/test_edit_time_scope_docs.py": "sha256-pyast:v2:1f95ab35c3c413f290d0952810d4d5f1f940ddb957db892d2832a90147cd0160",
+    "tests/cli/test_hook_harness_permission_contract.py": "sha256-pyast:v2:0a41c335dac537f47436fd21ad33a497be06a156e7659446292a54bef313ea92",
+    "tests/cli/test_init_harness_hooks_and_shared_guidance.py": "sha256-pyast:v2:dc5262bdb532e65ff1d102b1eb886cd14a42abe7c792a47c2d6b311cf1029680",
+    "tests/cli/test_hook_antigravity_envelope.py": "sha256-pyast:v2:4eeff9c55fa1b11a7c48eab2bfcfda358e1b7932ad49ac4de3462db3d89e2a61",
+    "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+    "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
+    "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+    "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+    "tests/test_claude_skill_distribution.py": "sha256-pyast:v2:de7cd68bf62fb90661da3358c497acbc78a055332f5b3bc9ffc2aa905c56c300",
+    "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+    "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+    "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
+    "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
+    "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+    "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
+    "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
+  },
+  "created_at": "2026-12-02T09:51:05.398374+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:23559038f15440ff630dc201a08d81ab03f39f7c857b4ce1b9be005a39bd391f",
+      "prior_test_hashes": {
+        "tests/cli/test_hook_cmd.py": "sha256-pyast:v2:c484f5375975de7596a7f37f29fc21a70515623e414d01c5094e9902aa8bc641",
+        "tests/cli/test_hook_claude_stdin_envelope.py": "sha256-pyast:v2:7936c4221a97ac52546b95165b94f82474e6d1438fa027382e51b69c0a851b02",
+        "tests/core/test_scope_check_outside_project_root.py": "sha256-pyast:v2:b1e9592ad9e780a89cea7a54784b47424eebce4d80af75cac30ac9e2195a0d5e",
+        "tests/test_edit_time_scope_docs.py": "sha256-pyast:v2:1f95ab35c3c413f290d0952810d4d5f1f940ddb957db892d2832a90147cd0160",
+        "tests/cli/test_hook_harness_permission_contract.py": "sha256-pyast:v2:0a41c335dac537f47436fd21ad33a497be06a156e7659446292a54bef313ea92",
+        "tests/cli/test_init_harness_hooks_and_shared_guidance.py": "sha256-pyast:v2:bbae15c0faa96bc5560c36114007229b9ac0037fd88ae76b8a071388c7de9095",
+        "tests/cli/test_hook_antigravity_envelope.py": "sha256-pyast:v2:4eeff9c55fa1b11a7c48eab2bfcfda358e1b7932ad49ac4de3462db3d89e2a61",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+        "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+        "tests/test_claude_skill_distribution.py": "sha256-pyast:v2:de7cd68bf62fb90661da3358c497acbc78a055332f5b3bc9ffc2aa905c56c300",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+        "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
+        "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
+        "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
+      },
+      "revised_at": "2026-12-02T09:51:18.198069+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-harness-hook-permission-contracts.manifest.yaml -> manifests/fix-harness-hook-permission-contracts.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode behavioral --quiet",
+          "uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode schema --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/fix-harness-hook-permission-contracts.manifest.yaml --mode behavioral --quiet",
+          "uv run maid validate manifests/drafts/fix-harness-hook-permission-contracts.manifest.yaml --mode schema --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d140212a908cb782ad99bf0dff380582ed471a6aaa0eaf0bd38d6dace34f668f",
+      "prior_test_hashes": {
+        "tests/cli/test_hook_cmd.py": "sha256-pyast:v2:c484f5375975de7596a7f37f29fc21a70515623e414d01c5094e9902aa8bc641",
+        "tests/cli/test_hook_claude_stdin_envelope.py": "sha256-pyast:v2:7936c4221a97ac52546b95165b94f82474e6d1438fa027382e51b69c0a851b02",
+        "tests/core/test_scope_check_outside_project_root.py": "sha256-pyast:v2:b1e9592ad9e780a89cea7a54784b47424eebce4d80af75cac30ac9e2195a0d5e",
+        "tests/test_edit_time_scope_docs.py": "sha256-pyast:v2:1f95ab35c3c413f290d0952810d4d5f1f940ddb957db892d2832a90147cd0160",
+        "tests/cli/test_hook_harness_permission_contract.py": "sha256-pyast:v2:0a41c335dac537f47436fd21ad33a497be06a156e7659446292a54bef313ea92",
+        "tests/cli/test_init_harness_hooks_and_shared_guidance.py": "sha256-pyast:v2:bbae15c0faa96bc5560c36114007229b9ac0037fd88ae76b8a071388c7de9095",
+        "tests/cli/test_hook_antigravity_envelope.py": "sha256-pyast:v2:4eeff9c55fa1b11a7c48eab2bfcfda358e1b7932ad49ac4de3462db3d89e2a61",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+        "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+        "tests/test_claude_skill_distribution.py": "sha256-pyast:v2:de7cd68bf62fb90661da3358c497acbc78a055332f5b3bc9ffc2aa905c56c300",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+        "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
+        "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
+        "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
+      },
+      "revised_at": "2026-12-02T09:58:52.967009+00:00",
+      "reason": "Give parametrized uninstall test whitespace-free ids so knockout focused nodeid commands run",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d140212a908cb782ad99bf0dff380582ed471a6aaa0eaf0bd38d6dace34f668f",
+      "prior_test_hashes": {
+        "tests/cli/test_hook_cmd.py": "sha256-pyast:v2:c484f5375975de7596a7f37f29fc21a70515623e414d01c5094e9902aa8bc641",
+        "tests/cli/test_hook_claude_stdin_envelope.py": "sha256-pyast:v2:7936c4221a97ac52546b95165b94f82474e6d1438fa027382e51b69c0a851b02",
+        "tests/core/test_scope_check_outside_project_root.py": "sha256-pyast:v2:b1e9592ad9e780a89cea7a54784b47424eebce4d80af75cac30ac9e2195a0d5e",
+        "tests/test_edit_time_scope_docs.py": "sha256-pyast:v2:1f95ab35c3c413f290d0952810d4d5f1f940ddb957db892d2832a90147cd0160",
+        "tests/cli/test_hook_harness_permission_contract.py": "sha256-pyast:v2:0a41c335dac537f47436fd21ad33a497be06a156e7659446292a54bef313ea92",
+        "tests/cli/test_init_harness_hooks_and_shared_guidance.py": "sha256-pyast:v2:75b0b5567c10f337dee7a89b95026a8f25d59dcfcd8321f7a0915a2120b5b37f",
+        "tests/cli/test_hook_antigravity_envelope.py": "sha256-pyast:v2:4eeff9c55fa1b11a7c48eab2bfcfda358e1b7932ad49ac4de3462db3d89e2a61",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+        "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+        "tests/test_claude_skill_distribution.py": "sha256-pyast:v2:de7cd68bf62fb90661da3358c497acbc78a055332f5b3bc9ffc2aa905c56c300",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+        "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
+        "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
+        "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
+      },
+      "revised_at": "2026-12-02T10:00:30.758063+00:00",
+      "reason": "Split snapshot-compatible hook tests from init tests that need git-ignored generated Claude payloads so knockout baselines run; red recaptured against pre-implementation hook/parser/init code",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/cli/test_hook_harness_permission_contract.py tests/cli/test_hook_antigravity_envelope.py",
+          "uv run python -m pytest -q tests/cli/test_init_harness_hooks_and_shared_guidance.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/cli/test_hook_harness_permission_contract.py tests/cli/test_init_harness_hooks_and_shared_guidance.py tests/cli/test_hook_antigravity_envelope.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b639a680a8c31b8f47cb88444b2709b577a3ffe92f87634e9d694a079145e29a",
+      "prior_test_hashes": {
+        "tests/cli/test_hook_cmd.py": "sha256-pyast:v2:c484f5375975de7596a7f37f29fc21a70515623e414d01c5094e9902aa8bc641",
+        "tests/cli/test_hook_claude_stdin_envelope.py": "sha256-pyast:v2:7936c4221a97ac52546b95165b94f82474e6d1438fa027382e51b69c0a851b02",
+        "tests/core/test_scope_check_outside_project_root.py": "sha256-pyast:v2:b1e9592ad9e780a89cea7a54784b47424eebce4d80af75cac30ac9e2195a0d5e",
+        "tests/test_edit_time_scope_docs.py": "sha256-pyast:v2:1f95ab35c3c413f290d0952810d4d5f1f940ddb957db892d2832a90147cd0160",
+        "tests/cli/test_hook_harness_permission_contract.py": "sha256-pyast:v2:0a41c335dac537f47436fd21ad33a497be06a156e7659446292a54bef313ea92",
+        "tests/cli/test_init_harness_hooks_and_shared_guidance.py": "sha256-pyast:v2:75b0b5567c10f337dee7a89b95026a8f25d59dcfcd8321f7a0915a2120b5b37f",
+        "tests/cli/test_hook_antigravity_envelope.py": "sha256-pyast:v2:4eeff9c55fa1b11a7c48eab2bfcfda358e1b7932ad49ac4de3462db3d89e2a61",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+        "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+        "tests/test_claude_skill_distribution.py": "sha256-pyast:v2:de7cd68bf62fb90661da3358c497acbc78a055332f5b3bc9ffc2aa905c56c300",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+        "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
+        "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
+        "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
+      },
+      "revised_at": "2026-12-02T10:07:50.108017+00:00",
+      "reason": "Implementation review: correct upgrade-note claim; add absent-owner uninstall test",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched",
+          "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+          "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+          "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:arg=tmp_path:type=Path:default=None",
+          "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:kind=test_function",
+          "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-02T10:00:41.887300+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_hook_harness_permission_contract.py tests/cli/test_hook_antigravity_envelope.py",
+        "exit_code": 1,
+        "output_tail": "/home/atomrem/projects/codefrost-dev/maid-runner/tests/cli/test_hook_antigravity_envelope.py:299: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_build_parser_accepts_claude_hook_format\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_format_omits_decision_for_in_scope_and_no_task\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_format_fail_open_error_reports_reason_without_decision\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_malformed_workspace_paths_is_internal_error[workspace_paths0]\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_malformed_workspace_paths_is_internal_error[workspace_paths1]\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_malformed_workspace_paths_is_internal_error[workspace_paths2]\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_antigravity_malformed_workspace_paths_is_internal_error[repo]\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_claude_format_allows_silently\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_claude_format_blocks_out_of_scope_with_stderr_reason\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_claude_format_internal_error_is_nonblocking_unless_strict\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_cmd_hook_claude_format_no_active_task_allows_silently\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_claude_format_outside_project_root_allows_silently\nFAILED tests/cli/test_hook_harness_permission_contract.py::test_claude_format_strict_without_active_task_blocks\nFAILED tests/cli/test_hook_antigravity_envelope.py::test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd\nFAILED tests/cli/test_hook_antigravity_envelope.py::test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard\nFAILED tests/cli/test_hook_antigravity_envelope.py::test_scope_check_antigravity_format_no_active_task_and_internal_errors\n17 failed, 5 passed in 1.56s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_init_harness_hooks_and_shared_guidance.py",
+        "exit_code": 1,
+        "output_tail": "  Created: docs/manifest-outcome-records.md\n  Created: manifests/drafts/README.md\n  Current: .pre-commit-config.yaml\n  Current: .gitignore\n  Updated: .agents/\n  Updated: AGENTS.md\n  Ensure your Git hook runner invokes .pre-commit-config.yaml (standard setup: pre-commit install).\n  If core.hooksPath is configured, keep its dispatcher and have it run the project pre-commit configuration.\n\nNext steps:\n  maid howto quickstart\n=========================== short test summary info ============================\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_init_claude_installs_claude_format_scope_hook\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_uninstall_claude_removes_claude_format_scope_hook\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_codex_and_antigravity_share_one_combined_agents_md_block[order0]\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_codex_and_antigravity_share_one_combined_agents_md_block[order1]\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance[remove-antigravity]\nFAILED tests/cli/test_init_harness_hooks_and_shared_guidance.py::test_combined_agents_md_block_is_idempotent_and_uses_project_launcher\n7 failed, 4 passed in 0.68s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_hook_cmd.py tests/cli/test_hook_claude_stdin_envelope.py tests/core/test_scope_check_outside_project_root.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_hook_payloads.py tests/cli/test_init_payload_portability.py tests/cli/test_uninstall_cmd.py tests/test_edit_time_scope_docs.py",
+        "exit_code": 1,
+        "output_tail": "  Created: manifests/\n  Created: manifests/drafts/\n  Created: .maidrc.yaml\n  Created: docs/draft-manifest-workflow.md\n  Created: docs/manifest-outcome-records.md\n  Created: manifests/drafts/README.md\n  Current: .pre-commit-config.yaml\n  Current: .gitignore\n  Updated: .cursor/\n  Ensure your Git hook runner invokes .pre-commit-config.yaml (standard setup: pre-commit install).\n  If core.hooksPath is configured, keep its dispatcher and have it run the project pre-commit configuration.\n\nNext steps:\n  maid howto quickstart\n=========================== short test summary info ============================\nFAILED tests/cli/test_init_antigravity_payload.py::test_init_antigravity_installs_agents_skills_hooks_and_shared_agents_md\nFAILED tests/cli/test_init_payload_portability.py::test_init_uses_existing_project_maid_wrapper_for_generated_hooks\nFAILED tests/cli/test_init_payload_portability.py::test_force_reinit_migrates_bare_scope_hook_to_project_wrapper\nFAILED tests/cli/test_uninstall_cmd.py::test_init_uninstall_removes_all_owned_agent_payloads_and_guidance\n4 failed, 46 passed in 2.03s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_claude_skill_distribution.py tests/test_learning_loop_init_payload.py tests/test_implement_draft_skill_guidance.py tests/test_manifest_outcome_docs.py tests/test_run_review_skill_guidance.py tests/ci/test_publish_workflow.py tests/cli/test_main.py tests/test_agent_payload_distribution.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 76%]\n......................                                                   [100%]\n94 passed in 1.29s",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode schema --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/_main.py:function:build_parser",
+      "maid_runner/cli/commands/_main.py:function:build_parser:kind=function",
+      "maid_runner/cli/commands/_main.py:function:build_parser:returns=argparse.ArgumentParser",
+      "maid_runner/cli/commands/_main.py:function:main",
+      "maid_runner/cli/commands/_main.py:function:main:arg=argv:type=list[str] | None:default=None",
+      "maid_runner/cli/commands/_main.py:function:main:kind=function",
+      "maid_runner/cli/commands/_main.py:function:main:returns=int",
+      "maid_runner/cli/commands/hook.py:function:cmd_hook",
+      "maid_runner/cli/commands/hook.py:function:cmd_hook:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/hook.py:function:cmd_hook:kind=function",
+      "maid_runner/cli/commands/hook.py:function:cmd_hook:returns=int",
+      "tests/cli/test_hook_antigravity_envelope.py:test_build_parser_registers_hook_scope_check_format_option",
+      "tests/cli/test_hook_antigravity_envelope.py:test_build_parser_registers_hook_scope_check_format_option:kind=test_function",
+      "tests/cli/test_hook_antigravity_envelope.py:test_build_parser_registers_hook_scope_check_format_option:returns=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd:kind=test_function",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd:returns=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract:kind=test_function",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract:returns=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_no_active_task_and_internal_errors",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_no_active_task_and_internal_errors:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_no_active_task_and_internal_errors:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_no_active_task_and_internal_errors:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_no_active_task_and_internal_errors:kind=test_function",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_no_active_task_and_internal_errors:returns=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard:kind=test_function",
+      "tests/cli/test_hook_antigravity_envelope.py:test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_empty_workspace_paths_falls_back_to_process_cwd",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_empty_workspace_paths_falls_back_to_process_cwd:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_empty_workspace_paths_falls_back_to_process_cwd:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_empty_workspace_paths_falls_back_to_process_cwd:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_empty_workspace_paths_falls_back_to_process_cwd:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_empty_workspace_paths_falls_back_to_process_cwd:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_denies_out_of_scope_write",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_denies_out_of_scope_write:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_denies_out_of_scope_write:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_denies_out_of_scope_write:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_denies_out_of_scope_write:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_denies_out_of_scope_write:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_fail_open_error_reports_reason_without_decision",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_fail_open_error_reports_reason_without_decision:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_fail_open_error_reports_reason_without_decision:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_fail_open_error_reports_reason_without_decision:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_fail_open_error_reports_reason_without_decision:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_fail_open_error_reports_reason_without_decision:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_omits_decision_for_in_scope_and_no_task",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_omits_decision_for_in_scope_and_no_task:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_omits_decision_for_in_scope_and_no_task:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_omits_decision_for_in_scope_and_no_task:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_omits_decision_for_in_scope_and_no_task:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_format_omits_decision_for_in_scope_and_no_task:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error:arg=workspace_paths:type=object:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_malformed_workspace_paths_is_internal_error:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_build_parser_accepts_claude_hook_format",
+      "tests/cli/test_hook_harness_permission_contract.py:test_build_parser_accepts_claude_hook_format:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_build_parser_accepts_claude_hook_format:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_allows_silently",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_allows_silently:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_allows_silently:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_allows_silently:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_allows_silently:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_allows_silently:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_blocks_out_of_scope_with_stderr_reason",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_blocks_out_of_scope_with_stderr_reason:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_blocks_out_of_scope_with_stderr_reason:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_blocks_out_of_scope_with_stderr_reason:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_blocks_out_of_scope_with_stderr_reason:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_blocks_out_of_scope_with_stderr_reason:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_internal_error_is_nonblocking_unless_strict",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_internal_error_is_nonblocking_unless_strict:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_internal_error_is_nonblocking_unless_strict:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_internal_error_is_nonblocking_unless_strict:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_internal_error_is_nonblocking_unless_strict:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_internal_error_is_nonblocking_unless_strict:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_outside_project_root_allows_silently:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_strict_without_active_task_blocks",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_strict_without_active_task_blocks:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_strict_without_active_task_blocks:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_strict_without_active_task_blocks:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_strict_without_active_task_blocks:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_claude_format_strict_without_active_task_blocks:returns=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_cmd_hook_claude_format_no_active_task_allows_silently",
+      "tests/cli/test_hook_harness_permission_contract.py:test_cmd_hook_claude_format_no_active_task_allows_silently:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_cmd_hook_claude_format_no_active_task_allows_silently:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_cmd_hook_claude_format_no_active_task_allows_silently:arg=repo:type=Path:default=None",
+      "tests/cli/test_hook_harness_permission_contract.py:test_cmd_hook_claude_format_no_active_task_allows_silently:kind=test_function",
+      "tests/cli/test_hook_harness_permission_contract.py:test_cmd_hook_claude_format_no_active_task_allows_silently:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_codex_and_antigravity_share_one_combined_agents_md_block",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_codex_and_antigravity_share_one_combined_agents_md_block:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_codex_and_antigravity_share_one_combined_agents_md_block:arg=order:type=tuple[str, str]:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_codex_and_antigravity_share_one_combined_agents_md_block:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_codex_and_antigravity_share_one_combined_agents_md_block:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_codex_and_antigravity_share_one_combined_agents_md_block:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_combined_agents_md_block_is_idempotent_and_uses_project_launcher",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_combined_agents_md_block_is_idempotent_and_uses_project_launcher:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_combined_agents_md_block_is_idempotent_and_uses_project_launcher:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_combined_agents_md_block_is_idempotent_and_uses_project_launcher:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_combined_agents_md_block_is_idempotent_and_uses_project_launcher:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_installs_claude_format_scope_hook",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_installs_claude_format_scope_hook:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_installs_claude_format_scope_hook:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_installs_claude_format_scope_hook:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_installs_claude_format_scope_hook:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_installs_claude_format_scope_hook:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_single_agents_md_owner_renders_only_its_guidance",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_single_agents_md_owner_renders_only_its_guidance:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_single_agents_md_owner_renders_only_its_guidance:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_single_agents_md_owner_renders_only_its_guidance:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_init_single_agents_md_owner_renders_only_its_guidance:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_claude_format_scope_hook",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_claude_format_scope_hook:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_claude_format_scope_hook:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_claude_format_scope_hook:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_claude_format_scope_hook:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_legacy_scope_hook_commands",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_legacy_scope_hook_commands:arg=legacy_command:type=str:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_legacy_scope_hook_commands:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_legacy_scope_hook_commands:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_legacy_scope_hook_commands:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstall_claude_removes_legacy_scope_hook_commands:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:arg=capsys:type=pytest.CaptureFixture[str]:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:returns=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:arg=kept_heading:type=str:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:arg=removed:type=str:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:arg=removed_heading:type=str:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:kind=test_function",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_hook_harness_permission_contract.py",
+        "tests/cli/test_init_harness_hooks_and_shared_guidance.py"
+      ],
+      "edit": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/hook.py",
+        "tests/cli/test_hook_antigravity_envelope.py"
+      ],
+      "read": [
+        "maid_runner/antigravity/hooks.json",
+        "maid_runner/core/active_task.py",
+        "maid_runner/core/scope_check.py",
+        "manifests/069-03-wire-hooks-into-init-payloads.manifest.yaml",
+        "manifests/antigravity-hook-scope-check-envelope.manifest.yaml",
+        "manifests/antigravity-init-payload.manifest.yaml",
+        "manifests/fix-claude-scope-check-stdin-envelope.manifest.yaml",
+        "tests/cli/test_hook_claude_stdin_envelope.py",
+        "tests/cli/test_hook_cmd.py",
+        "tests/core/test_scope_check_outside_project_root.py",
+        "tests/test_edit_time_scope_docs.py"
+      ],
+      "scope": [
+        ".claude/settings.json",
+        ".maid/plan-locks/069-03-wire-hooks-into-init-payloads.lock.json",
+        ".maid/plan-locks/add-owned-payload-uninstall.lock.json",
+        ".maid/plan-locks/antigravity-hook-scope-check-envelope.lock.json",
+        ".maid/plan-locks/antigravity-init-payload.lock.json",
+        ".maid/plan-locks/fix-init-gitignore-maid-cache.lock.json",
+        ".maid/plan-locks/fix-init-guidance-project-launcher.lock.json",
+        ".maid/plan-locks/fix-init-payload-portability.lock.json",
+        ".maid/plan-locks/fix-init-uninstall-legacy-precommit-markers.lock.json",
+        ".maid/plan-locks/fix-publish-environment-isolation.lock.json",
+        ".maid/plan-locks/fix-windows-init-portability.lock.json",
+        ".maid/plan-locks/fix-windows-uninstall-portability.lock.json",
+        ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+        "README.md",
+        "docs/agent-skills.md",
+        "maid_runner/claude/settings.json",
+        "maid_runner/cli/commands/init.py",
+        "tests/cli/test_init_antigravity_payload.py",
+        "tests/cli/test_init_hook_payloads.py",
+        "tests/cli/test_init_payload_portability.py",
+        "tests/cli/test_uninstall_cmd.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_hook_harness_permission_contract.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_build_parser_accepts_claude_hook_format",
+              "description": "`maid hook scope-check --format claude` parses.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_format_omits_decision_for_in_scope_and_no_task",
+              "description": "Antigravity no-active-task and in-scope outcomes print {} and exit 0.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_format_denies_out_of_scope_write",
+              "description": "Antigravity out-of-scope writes still print decision deny naming the active manifest.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_format_fail_open_error_reports_reason_without_decision",
+              "description": "Fail-open internal errors under --format antigravity print only an internal-error reason, never decision allow.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_stdin_without_cwd_resolves_root_from_workspace_paths",
+              "description": "Without stdin cwd, workspacePaths[0] is the project root even when the hook runs from an unrelated directory.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_stdin_cwd_takes_precedence_over_workspace_paths",
+              "description": "When both are present, stdin cwd wins over workspacePaths[0].",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_malformed_workspace_paths_is_internal_error",
+              "description": "A non-list workspacePaths or a first element that is not a non-empty string is an internal error (deny under --strict).",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                },
+                {
+                  "name": "workspace_paths",
+                  "type": "object"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_antigravity_empty_workspace_paths_falls_back_to_process_cwd",
+              "description": "An empty workspacePaths list falls back to the process working directory.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claude_format_outside_project_root_allows_silently",
+              "description": "Claude writes outside the project root exit 0 with empty stdout even under --strict.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claude_format_strict_without_active_task_blocks",
+              "description": "Claude --strict with no active task exits 2 with no-active-task on stderr.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claude_format_allows_silently",
+              "description": "Claude in-scope writes exit 0 with empty stdout and stderr.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claude_format_blocks_out_of_scope_with_stderr_reason",
+              "description": "Claude out-of-scope writes exit 2 with empty stdout and the scope reason on stderr.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claude_format_internal_error_is_nonblocking_unless_strict",
+              "description": "Claude internal errors exit 1 with stderr reason, or 2 under --strict, with empty stdout.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cmd_hook_claude_format_no_active_task_allows_silently",
+              "description": "cmd_hook with parsed --format claude args and no active task exits 0 with empty stdout.",
+              "args": [
+                {
+                  "name": "repo",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_init_harness_hooks_and_shared_guidance.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_init_claude_installs_claude_format_scope_hook",
+              "description": "init --tool claude installs exactly `maid hook scope-check --stdin --format claude`, and running it on a Claude envelope prints nothing.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_init_claude_launcher_hook_uses_project_dir_and_migrates_legacy",
+              "description": "With scripts/maid, init --force replaces the legacy ./scripts/maid hook with the $CLAUDE_PROJECT_DIR claude-format command once and keeps user hooks.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_uninstall_claude_removes_claude_format_scope_hook",
+              "description": "init --uninstall --tool claude removes the claude-format launcher hook and keeps user settings.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_uninstall_claude_removes_legacy_scope_hook_commands",
+              "description": "init --uninstall --tool claude removes legacy bare and ./scripts/maid scope-check commands and keeps user hooks.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "legacy_command",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_combined_agents_md_block_is_idempotent_and_uses_project_launcher",
+              "description": "Re-running both inits leaves the combined block byte-identical, with one heading per tool and ./scripts/maid command examples.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_codex_and_antigravity_share_one_combined_agents_md_block",
+              "description": "In either init order, AGENTS.md keeps one marker block containing both Codex and Antigravity guidance and preserves user text.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "order",
+                  "type": "tuple[str, str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_uninstalling_one_agents_md_owner_keeps_only_remaining_tool_guidance",
+              "description": "Uninstalling either Codex or Antigravity while the other remains re-renders the block (through the digest-checked uninstall operation) with only the remaining tool's guidance.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "removed",
+                  "type": "str"
+                },
+                {
+                  "name": "kept_heading",
+                  "type": "str"
+                },
+                {
+                  "name": "removed_heading",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched",
+              "description": "Uninstalling Codex when only Antigravity is installed leaves AGENTS.md byte-identical and reports no managed-block change.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_init_single_agents_md_owner_renders_only_its_guidance",
+              "description": "A Codex-only init renders only Codex guidance.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/cli/commands/hook.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_hook",
+              "description": "Handle `maid hook scope-check` for legacy, Claude, and Antigravity stdin envelopes (project root from stdin cwd, then Antigravity workspacePaths[0], then `.`). Output formats: default (`{\"decision\", \"reason\", \"active_manifest\"}`, exit 0/2/1), antigravity (deny prints `{\"decision\": \"deny\", \"reason\"}`, fail-open internal errors print `{\"reason\"}`, other outcomes print `{}`, always exit 0), and claude (allow: no output, exit 0; deny: stderr reason, exit 2; internal error: stderr reason, exit 1, or 2 under --strict).",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "build_parser",
+              "description": "Parser registers `--format` (`default`, `antigravity`, or `claude`; default `default`) on `maid hook scope-check`.",
+              "returns": "argparse.ArgumentParser"
+            },
+            {
+              "kind": "function",
+              "name": "main",
+              "description": "CLI dispatches `maid hook scope-check` including `--format` to `cmd_hook`.",
+              "args": [
+                {
+                  "name": "argv",
+                  "type": "list[str] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_hook_antigravity_envelope.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_build_parser_registers_hook_scope_check_format_option",
+              "description": "Parser exposes --format on hook scope-check, defaulting to default and rejecting unknown values.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd",
+              "description": "Antigravity envelopes from .agents/ with stdin cwd print {} for in-scope paths and decision deny for out-of-scope paths, exit 0.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scope_check_antigravity_envelope_default_format_preserves_legacy_contract",
+              "description": "Antigravity envelopes under the default format keep {decision, reason, active_manifest} and exit 0/2.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_guard",
+              "description": "Outside-root paths print {} while a subdirectory cwd that does not own the manifest still denies under --strict.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scope_check_antigravity_format_no_active_task_and_internal_errors",
+              "description": "No active task prints {} (deny under --strict); internal errors print only a reason when failing open and decision deny under --strict; exit 0 throughout.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                },
+                {
+                  "name": "capsys",
+                  "type": "pytest.CaptureFixture[str]"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/antigravity-hook-scope-check-envelope.manifest.yaml",
+        "manifests/antigravity-init-payload.manifest.yaml",
+        "manifests/fix-claude-scope-check-stdin-envelope.manifest.yaml",
+        "manifests/069-03-wire-hooks-into-init-payloads.manifest.yaml",
+        "maid_runner/core/scope_check.py",
+        "maid_runner/core/active_task.py",
+        "maid_runner/antigravity/hooks.json",
+        "tests/cli/test_hook_cmd.py",
+        "tests/cli/test_hook_claude_stdin_envelope.py",
+        "tests/core/test_scope_check_outside_project_root.py",
+        "tests/test_edit_time_scope_docs.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/init.py",
+          "reason": "Claude launcher command, legacy hook recognition, combined AGENTS.md rendering, and uninstall re-rendering for the remaining owner."
+        },
+        {
+          "path": ".claude/settings.json",
+          "reason": "Repo Claude settings hook uses --format claude (sync source for the packaged payload)."
+        },
+        {
+          "path": "maid_runner/claude/settings.json",
+          "reason": "Packaged Claude settings hook uses --format claude."
+        },
+        {
+          "path": "tests/cli/test_init_antigravity_payload.py",
+          "reason": "End-to-end Antigravity hook assertion now expects {} for in-scope writes."
+        },
+        {
+          "path": "tests/cli/test_init_hook_payloads.py",
+          "reason": "Claude settings assertions expect the claude-format command; Cursor assertions unchanged."
+        },
+        {
+          "path": "tests/cli/test_init_payload_portability.py",
+          "reason": "Launcher assertions expect the $CLAUDE_PROJECT_DIR claude-format command."
+        },
+        {
+          "path": "tests/cli/test_uninstall_cmd.py",
+          "reason": "Uninstall fixture locates the claude-format scope hook."
+        },
+        {
+          "path": "README.md",
+          "reason": "Document --format claude, the Antigravity non-deny output, and the upgrade note for older maid on PATH."
+        },
+        {
+          "path": "docs/agent-skills.md",
+          "reason": "Document the Claude hook format and combined AGENTS.md guidance."
+        },
+        {
+          "path": ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/antigravity-init-payload.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/069-03-wire-hooks-into-init-payloads.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/add-owned-payload-uninstall.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-init-guidance-project-launcher.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-windows-uninstall-portability.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-init-gitignore-maid-cache.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-init-payload-portability.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-windows-init-portability.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-init-uninstall-legacy-precommit-markers.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/fix-publish-environment-isolation.lock.json",
+          "reason": "Refresh test hashes for edited shared test modules."
+        },
+        {
+          "path": ".maid/plan-locks/antigravity-hook-scope-check-envelope.lock.json",
+          "reason": "Refresh test hashes if the superseded manifest's lock is still checked."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/ci/test_publish_workflow.py",
+      "tests/cli/test_hook_antigravity_envelope.py",
+      "tests/cli/test_hook_claude_stdin_envelope.py",
+      "tests/cli/test_hook_cmd.py",
+      "tests/cli/test_hook_harness_permission_contract.py",
+      "tests/cli/test_init_antigravity_payload.py",
+      "tests/cli/test_init_harness_hooks_and_shared_guidance.py",
+      "tests/cli/test_init_hook_payloads.py",
+      "tests/cli/test_init_payload_portability.py",
+      "tests/cli/test_main.py",
+      "tests/cli/test_uninstall_cmd.py",
+      "tests/core/test_scope_check_outside_project_root.py",
+      "tests/test_agent_payload_distribution.py",
+      "tests/test_claude_skill_distribution.py",
+      "tests/test_edit_time_scope_docs.py",
+      "tests/test_implement_draft_skill_guidance.py",
+      "tests/test_learning_loop_init_payload.py",
+      "tests/test_manifest_outcome_docs.py",
+      "tests/test_run_review_skill_guidance.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_hook_harness_permission_contract.py tests/cli/test_hook_antigravity_envelope.py",
+      "uv run python -m pytest -q tests/cli/test_init_harness_hooks_and_shared_guidance.py",
+      "uv run python -m pytest -q tests/cli/test_hook_cmd.py tests/cli/test_hook_claude_stdin_envelope.py tests/core/test_scope_check_outside_project_root.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_hook_payloads.py tests/cli/test_init_payload_portability.py tests/cli/test_uninstall_cmd.py tests/test_edit_time_scope_docs.py",
+      "uv run python -m pytest -q tests/test_claude_skill_distribution.py tests/test_learning_loop_init_payload.py tests/test_implement_draft_skill_guidance.py tests/test_manifest_outcome_docs.py tests/test_run_review_skill_guidance.py tests/ci/test_publish_workflow.py tests/cli/test_main.py tests/test_agent_payload_distribution.py",
+      "uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode behavioral --quiet",
+      "uv run maid validate manifests/fix-harness-hook-permission-contracts.manifest.yaml --mode schema --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

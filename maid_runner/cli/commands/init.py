@@ -85,6 +85,13 @@ _AGENT_TARGETS = {
 }
 
 
+_AGENTS_MD_OWNERS = ("codex", "antigravity")
+_CLAUDE_SCOPE_CHECK_COMMAND = "maid hook scope-check --stdin --format claude"
+_CLAUDE_LAUNCHER_SCOPE_CHECK_COMMAND = (
+    '"$CLAUDE_PROJECT_DIR"/scripts/maid hook scope-check --stdin --format claude'
+)
+
+
 @dataclass(frozen=True)
 class _UninstallOperation:
     path: Path
@@ -343,7 +350,28 @@ def _plan_agent_uninstall(
         )
         removed.append(manifest_label)
 
-    if guidance_relative is not None and not _has_remaining_guidance_owner(
+    if guidance_relative is None:
+        return
+    remaining_owners = (
+        _installed_agents_md_owners(project_root, frozenset(selected_tools))
+        if tool in _AGENTS_MD_OWNERS
+        else []
+    )
+    if remaining_owners:
+        if os.path.lexists(manifest_path):
+            # Re-render the shared block for the tools that stay installed; the
+            # rewrite is not a removal, so it is not added to the report.
+            _plan_marker_cleanup(
+                project_root,
+                guidance_relative,
+                _MAID_SECTION_START,
+                _MAID_SECTION_END,
+                operations,
+                [],
+                [],
+                replacement=_render_agents_md_guidance(project_root, remaining_owners),
+            )
+    elif not _has_remaining_guidance_owner(
         project_root, tool, guidance_relative, selected_tools
     ):
         _plan_marker_cleanup(
@@ -580,7 +608,10 @@ def _plan_marker_cleanup(
     operations: list[_UninstallOperation],
     removed: list[str],
     missing: list[str],
+    *,
+    replacement: str = "",
 ) -> None:
+    """Remove a managed marker block, or replace it when ``replacement`` is set."""
     path = project_root / relative
     label = relative.as_posix()
     if not os.path.lexists(path):
@@ -612,7 +643,7 @@ def _plan_marker_cleanup(
     if is_pre_commit_block:
         _assert_pre_commit_marker_ownership(text, path, starts[0], ends[0])
     start, end = _managed_marker_span(text, starts[0], ends[0])
-    updated = text[:start] + text[end:]
+    updated = text[:start] + replacement + text[end:]
     operations.append(
         _new_uninstall_operation(
             path, updated.encode("utf-8"), expected_source=original
@@ -1333,17 +1364,63 @@ def _install_agent_payload(
         return
 
     if tool == "claude":
-        section = _render_claude_md_section(manifest)
-    elif tool == "antigravity":
-        section = _render_antigravity_agents_md_section(manifest)
+        section = _for_project_launcher(
+            _render_claude_md_section(manifest), project_root
+        )
     else:
-        section = _render_agents_md_section(manifest)
+        section = _render_agents_md_guidance(
+            project_root, _installed_agents_md_owners(project_root)
+        )
+    _update_marked_guidance(project_root / guidance_file_name, section)
+
+
+def _for_project_launcher(section: str, project_root: Path) -> str:
     if (project_root / "scripts" / "maid").is_file():
         # Adapt only freshly rendered command examples, before merging user text.
         section = section.replace("`uv run maid ", "`./scripts/maid ").replace(
             "`maid ", "`./scripts/maid "
         )
-    _update_marked_guidance(project_root / guidance_file_name, section)
+    return section
+
+
+def _installed_agents_md_owners(
+    project_root: Path, excluded: frozenset[str] = frozenset()
+) -> list[str]:
+    """Return installed tools that share the AGENTS.md managed block."""
+    return [
+        tool
+        for tool in _AGENTS_MD_OWNERS
+        if tool not in excluded
+        and os.path.lexists(project_root / _AGENT_TARGETS[tool][0] / "manifest.json")
+    ]
+
+
+def _render_agents_md_guidance(project_root: Path, owners: list[str]) -> str:
+    """Render one AGENTS.md block covering every installed AGENTS.md owner.
+
+    Codex and Antigravity share AGENTS.md, so each init or uninstall renders a
+    combined block instead of replacing the other tool's guidance.
+    """
+    bodies = []
+    agent_text = ""
+    for owner in owners:
+        manifest = _agent_manifest(owner)
+        if owner == "codex":
+            bodies.append(_render_codex_agents_md_body(manifest))
+            agent_text = _render_codex_agent_metadata_text(manifest)
+        else:
+            bodies.append(_render_antigravity_agents_md_body(manifest))
+    section = (
+        f"{_MAID_SECTION_START}\n"
+        "## MAID Runner\n\n"
+        f"Instruction payload version: {INSTRUCTION_PAYLOAD_VERSION}\n\n"
+        + "".join(bodies)
+        + f"{_render_validator_plugin_guidance()}"
+        f"{_render_draft_outcome_guidance()}"
+        f"{agent_text}\n"
+        f"{_MAID_SECTION_END}\n"
+    )
+    return _for_project_launcher(section, project_root)
 
 
 def _read_existing_agent_manifest(target_dir: Path) -> dict:
@@ -1455,6 +1532,8 @@ def _is_maid_scope_check_command(value: object) -> bool:
     return value in {
         "maid hook scope-check --stdin",
         "./scripts/maid hook scope-check --stdin",
+        _CLAUDE_SCOPE_CHECK_COMMAND,
+        _CLAUDE_LAUNCHER_SCOPE_CHECK_COMMAND,
         "maid hook scope-check --stdin --format antigravity",
         "../scripts/maid hook scope-check --stdin --format antigravity",
     }
@@ -1545,8 +1624,8 @@ def _settings_for_project_launcher(settings: dict, project_root: Path) -> dict:
 
     def rewrite(value: object) -> None:
         if isinstance(value, dict):
-            if value.get("command") == "maid hook scope-check --stdin":
-                value["command"] = "./scripts/maid hook scope-check --stdin"
+            if value.get("command") == _CLAUDE_SCOPE_CHECK_COMMAND:
+                value["command"] = _CLAUDE_LAUNCHER_SCOPE_CHECK_COMMAND
             for child in value.values():
                 rewrite(child)
         elif isinstance(value, list):
@@ -1574,7 +1653,14 @@ def _update_marked_guidance(path: Path, section: str) -> None:
     if _MAID_SECTION_START in content and _MAID_SECTION_END in content:
         before, rest = content.split(_MAID_SECTION_START, 1)
         _, after = rest.split(_MAID_SECTION_END, 1)
-        path.write_text(before.rstrip() + "\n\n" + section + after)
+        # The rendered section already ends with a newline; drop the one that
+        # followed the old end marker so repeated inits stay byte-identical.
+        if after.startswith("\r\n"):
+            after = after[2:]
+        elif after.startswith("\n"):
+            after = after[1:]
+        prefix = before.rstrip() + "\n\n" if before.strip() else ""
+        path.write_text(prefix + section + after)
         return
 
     separator = "\n\n" if content.strip() else ""
@@ -1608,18 +1694,9 @@ def _render_claude_md_section(manifest: dict) -> str:
     )
 
 
-def _render_agents_md_section(manifest: dict) -> str:
+def _render_codex_agents_md_body(manifest: dict) -> str:
     skills = ", ".join(f"`{name}`" for name in manifest["skills"]["distributable"])
-    agent_count = len(manifest.get("skill_agents", {}).get("distributable", []))
-    agent_text = (
-        f"\n\nInstalled Codex skill-local agent metadata files: {agent_count}."
-        if agent_count
-        else ""
-    )
     return (
-        f"{_MAID_SECTION_START}\n"
-        "## MAID Runner\n\n"
-        f"Instruction payload version: {INSTRUCTION_PAYLOAD_VERSION}\n\n"
         "### MAID Codex Skills Workflow\n"
         "Use the installed MAID Codex skills for manifest-driven development: "
         f"{skills}.\n\n"
@@ -1633,19 +1710,19 @@ def _render_agents_md_section(manifest: dict) -> str:
         "`maid hook scope-check --path <file>` and treat exit code 2 as "
         "out-of-scope. This pre-edit hook check is advisory and does not "
         "replace `maid verify` changed-scope validation.\n\n"
-        f"{_render_validator_plugin_guidance()}"
-        f"{_render_draft_outcome_guidance()}"
-        f"{agent_text}\n"
-        f"{_MAID_SECTION_END}\n"
     )
 
 
-def _render_antigravity_agents_md_section(manifest: dict) -> str:
+def _render_codex_agent_metadata_text(manifest: dict) -> str:
+    agent_count = len(manifest.get("skill_agents", {}).get("distributable", []))
+    if not agent_count:
+        return ""
+    return f"\n\nInstalled Codex skill-local agent metadata files: {agent_count}."
+
+
+def _render_antigravity_agents_md_body(manifest: dict) -> str:
     skills = ", ".join(f"`{name}`" for name in manifest["skills"]["distributable"])
     return (
-        f"{_MAID_SECTION_START}\n"
-        "## MAID Runner\n\n"
-        f"Instruction payload version: {INSTRUCTION_PAYLOAD_VERSION}\n\n"
         "### MAID Antigravity Skills Workflow\n"
         "Use the installed MAID Antigravity skills under `.agents/skills/` for "
         f"manifest-driven development: {skills}.\n\n"
@@ -1655,13 +1732,11 @@ def _render_antigravity_agents_md_section(manifest: dict) -> str:
         "When continuing from `manifests/drafts/*.manifest.yaml`, use "
         "`maid-implement-draft` to harden, lock, promote, implement, review, "
         "and capture Outcome.\n\n"
-        "Edit-time scope enforcement is wired through `.agents/hooks.json` "
-        "using `maid hook scope-check --stdin --format antigravity`. This "
+        "Antigravity edit-time scope enforcement is wired through "
+        "`.agents/hooks.json` using "
+        "`maid hook scope-check --stdin --format antigravity`. This "
         "pre-edit hook check is advisory and does not replace `maid verify` "
         "changed-scope validation.\n\n"
-        f"{_render_validator_plugin_guidance()}"
-        f"{_render_draft_outcome_guidance()}\n"
-        f"{_MAID_SECTION_END}\n"
     )
 
 

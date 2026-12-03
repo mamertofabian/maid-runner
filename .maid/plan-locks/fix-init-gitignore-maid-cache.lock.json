@@ -2,10 +2,10 @@
   "manifest_path": "manifests/fix-init-gitignore-maid-cache.manifest.yaml",
   "manifest_hash": "sha256-contract:fc405a674873462a405a6bacaf70b2bc1af5d430631040b22bd1aec20ba07c50",
   "test_hashes": {
-    "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:dd65b53bd7df51414718770fcc73646db987b0d30c782be73dcc31cd10d79ea0"
+    "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a"
   },
   "created_at": "2026-09-02T03:09:31.458881+00:00",
-  "revision": 4,
+  "revision": 5,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:85d6676dd213f4016f988248c6cf15520738ad26acc3cda358ab49430866da61",
@@ -52,6 +52,23 @@
       },
       "revised_at": "2026-09-02T03:14:32.798821+00:00",
       "reason": "capture Outcome after approved implementation review",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:fc405a674873462a405a6bacaf70b2bc1af5d430631040b22bd1aec20ba07c50",
+      "prior_test_hashes": {
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:dd65b53bd7df51414718770fcc73646db987b0d30c782be73dcc31cd10d79ea0"
+      },
+      "revised_at": "2026-12-02T09:54:16.474460+00:00",
+      "reason": "Refresh test hashes after fix-harness-hook-permission-contracts updated shared hook/init test assertions",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

@@ -907,9 +907,9 @@ def _register_hook_parser(sub: argparse._SubParsersAction) -> None:
     )
     scope_check.add_argument(
         "--format",
-        choices=["default", "antigravity"],
+        choices=["default", "antigravity", "claude"],
         default="default",
-        help="Output contract format for hook decisions (default or antigravity)",
+        help="Output contract format for hook decisions (default, antigravity, or claude)",
     )
 
 

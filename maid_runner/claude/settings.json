@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "maid hook scope-check --stdin"
+            "command": "maid hook scope-check --stdin --format claude"
           }
         ]
       }

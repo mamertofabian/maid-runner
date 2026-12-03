@@ -121,8 +121,8 @@ def test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd(
         payload = _parse_single_json_line(capsys.readouterr().out)
 
         assert exit_code == 0
-        assert set(payload) == {"decision", "reason"}
-        assert payload == {"decision": "allow", "reason": "in-scope"}
+        # Non-deny outcomes omit `decision` so Antigravity keeps its own write review.
+        assert payload == {}
 
     # Relative target path must resolve against stdin `cwd`, not process CWD (`.agents/`).
     monkeypatch.setattr(
@@ -138,7 +138,7 @@ def test_scope_check_accepts_antigravity_pretooluse_envelopes_with_cwd(
     rel_exit = main(["hook", "scope-check", "--stdin", "--format", "antigravity"])
     rel_payload = _parse_single_json_line(capsys.readouterr().out)
     assert rel_exit == 0
-    assert rel_payload == {"decision": "allow", "reason": "in-scope"}
+    assert rel_payload == {}
 
     monkeypatch.setattr(
         "sys.stdin",
@@ -246,10 +246,7 @@ def test_scope_check_antigravity_format_respects_outside_root_and_subdir_cwd_gua
         == 0
     )
     outside_payload = _parse_single_json_line(capsys.readouterr().out)
-    assert outside_payload == {
-        "decision": "allow",
-        "reason": "outside-project-root",
-    }
+    assert outside_payload == {}
 
     # Subdirectory cwd does not own manifests/, so undeclared repo files must still deny under --strict.
     monkeypatch.setenv(
@@ -299,10 +296,7 @@ def test_scope_check_antigravity_format_no_active_task_and_internal_errors(
         ),
     )
     assert main(["hook", "scope-check", "--stdin", "--format", "antigravity"]) == 0
-    assert _parse_single_json_line(capsys.readouterr().out) == {
-        "decision": "allow",
-        "reason": "no-active-task",
-    }
+    assert _parse_single_json_line(capsys.readouterr().out) == {}
 
     monkeypatch.setattr(
         "sys.stdin",
@@ -341,10 +335,7 @@ def test_scope_check_antigravity_format_no_active_task_and_internal_errors(
         ),
     )
     assert main(["hook", "scope-check", "--stdin", "--format", "antigravity"]) == 0
-    assert _parse_single_json_line(capsys.readouterr().out) == {
-        "decision": "allow",
-        "reason": "no-active-task",
-    }
+    assert _parse_single_json_line(capsys.readouterr().out) == {}
     monkeypatch.chdir(agents_dir)
 
     # Malformed envelopes: empty Path, missing path keys, empty/whitespace/falsy/non-string cwd.
@@ -385,8 +376,7 @@ def test_scope_check_antigravity_format_no_active_task_and_internal_errors(
         monkeypatch.setattr("sys.stdin", io.StringIO(bad_envelope))
         assert main(["hook", "scope-check", "--stdin", "--format", "antigravity"]) == 0
         fail_open = _parse_single_json_line(capsys.readouterr().out)
-        assert set(fail_open) == {"decision", "reason"}
-        assert fail_open["decision"] == "allow"
+        assert set(fail_open) == {"reason"}
         assert fail_open["reason"].startswith("internal-error:")
 
         monkeypatch.setattr("sys.stdin", io.StringIO(bad_envelope))
@@ -422,8 +412,7 @@ def test_scope_check_antigravity_format_no_active_task_and_internal_errors(
     )
     assert main(["hook", "scope-check", "--stdin", "--format", "antigravity"]) == 0
     missing_open = _parse_single_json_line(capsys.readouterr().out)
-    assert set(missing_open) == {"decision", "reason"}
-    assert missing_open["decision"] == "allow"
+    assert set(missing_open) == {"reason"}
     assert missing_open["reason"].startswith("internal-error:")
 
     monkeypatch.setattr(
@@ -470,8 +459,7 @@ def test_scope_check_antigravity_format_no_active_task_and_internal_errors(
     )
     assert main(["hook", "scope-check", "--stdin", "--format", "antigravity"]) == 0
     corrupt_payload = _parse_single_json_line(capsys.readouterr().out)
-    assert set(corrupt_payload) == {"decision", "reason"}
-    assert corrupt_payload["decision"] == "allow"
+    assert set(corrupt_payload) == {"reason"}
     assert corrupt_payload["reason"].startswith("internal-error:")
 
     # Programmatic invalid format falls through internal-error handling cleanly.

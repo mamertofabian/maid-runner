@@ -1,0 +1,1626 @@
+#!/usr/bin/env python3
+"""Render the maidrunner.dev benchmarks page from its leaderboard snapshot.
+
+Reads website/data/benchmarks-support-triage.json, validates that the snapshot
+is well formed and internally consistent, and rewrites the generated block
+between the benchmarks markers in website/benchmarks/index.html: a summary,
+five charts with their explanations below them, the full tables in a closed
+<details>, and the coverage and limits lists. Nothing is written unless the
+snapshot validates and the page has exactly one marker pair, so a broken
+snapshot never publishes a half-updated page.
+
+Usage:
+    uv run python scripts/render_benchmarks_page.py
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+from collections import Counter
+from datetime import datetime
+from html import escape
+from pathlib import Path
+
+_SNAPSHOT_NAME = "benchmarks-support-triage.json"
+_PAGE_PATH = Path("benchmarks") / "index.html"
+_START_MARKER = "<!-- benchmarks:generated:start -->"
+_END_MARKER = "<!-- benchmarks:generated:end -->"
+
+_WEIGHT_LABELS = {
+    "acceptance": "Acceptance",
+    "robustness": "Robustness",
+    "review": "Subagent review",
+    "duration": "Active time",
+    "tokens": "Lead-agent tokens",
+}
+_WEIGHT_MEANINGS = {
+    "acceptance": "share of hidden acceptance checks passed.",
+    "robustness": "share of hidden robustness checks passed.",
+    "review": "credit for the independent review evidence, from the table below.",
+    "duration": "falls linearly to zero at the session time limit.",
+    "tokens": "reference tokens divided by reference plus fresh lead-agent tokens.",
+}
+_REVIEW_LABELS = {
+    "ready": "Ready",
+    "ready-invalid-journal": "Ready, invalid journal",
+    "fixed-after-final-review": "Fixed after final review",
+    "changes-requested": "Final review requested changes",
+    "implementation-review-interrupted": "Implementation review interrupted",
+    "plan-review-only": "Plan review only",
+    "none": "No completed review",
+}
+_STATUS_LABELS = {
+    "completed": "Completed",
+    "quota-exhausted": "Quota exhausted",
+    "timed-out": "Timed out",
+    "needs-discussion": "Needs discussion",
+}
+_EFFORT_LABELS = {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "xhigh": "XHigh",
+    "max": "Max",
+}
+_FAMILY_LABELS = {
+    "claude": "Claude (Claude Code)",
+    "gemini": "Gemini (Antigravity CLI)",
+    "gpt": "GPT (Codex CLI)",
+}
+_FAMILY_SHORT = {"claude": "Claude", "gemini": "Gemini", "gpt": "GPT"}
+_KIND_LABELS = {"acceptance": "Acceptance", "robustness": "Robustness"}
+_CHECK_VALUES = {"passed", "failed"}
+_ATTEMPTS = {"single", "first", "retry", "rerun", "continuation"}
+_RECORDED_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+_DATE_FORMAT = "%Y-%m-%d"
+_NOT_REPORTED = "not reported"
+
+
+def _text(value: object) -> str:
+    return escape(str(value), quote=False)
+
+
+def _attr(value: object) -> str:
+    return escape(str(value), quote=True)
+
+
+# --------------------------------------------------------------------------
+# Validation
+
+
+def validate_benchmark_campaign(campaign: dict) -> None:
+    """Raise ValueError when the snapshot is malformed or inconsistent."""
+    try:
+        _check_campaign(campaign)
+    except (KeyError, TypeError, AttributeError) as error:
+        raise ValueError(f"Malformed benchmark snapshot: {error!r}") from error
+
+
+def _number(value: object) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
+
+
+def _field(mapping: object, key: str, where: str, check, expected: str) -> object:
+    """Return mapping[key] after checking its presence and shape."""
+    if not isinstance(mapping, dict) or key not in mapping:
+        raise ValueError(f"{where} is missing {key!r}")
+    value = mapping[key]
+    if not check(value):
+        raise ValueError(f"{where} {key!r} must be {expected}, not {value!r}")
+    return value
+
+
+def _is_dict(value: object) -> bool:
+    return isinstance(value, dict)
+
+
+def _is_list(value: object) -> bool:
+    return isinstance(value, list)
+
+
+def _is_text(value: object) -> bool:
+    return isinstance(value, str)
+
+
+def _is_bool(value: object) -> bool:
+    return isinstance(value, bool)
+
+
+def _is_positive(value: object) -> bool:
+    return _number(value) and value > 0
+
+
+def _is_non_negative(value: object) -> bool:
+    return _number(value) and value >= 0
+
+
+def _is_count(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _is_optional_number(value: object) -> bool:
+    return value is None or _number(value)
+
+
+def _is_text_list(value: object) -> bool:
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
+def _is_timestamp(form: str):
+    def check(value: object) -> bool:
+        if not isinstance(value, str):
+            return False
+        try:
+            return datetime.strptime(value, form).strftime(form) == value
+        except ValueError:
+            return False
+
+    return check
+
+
+def _check_shape(campaign: dict) -> None:
+    """Check that every field the renderer reads is present and well typed."""
+    semantics = _field(campaign, "semantics", "Snapshot", _is_dict, "an object")
+    for key in ("freshTokens", "quota", "usd"):
+        _field(semantics, key, "semantics", _is_text, "text")
+    board = _field(campaign, "board", "Snapshot", _is_dict, "an object")
+    for key in ("id", "title", "taskPrompt", "baselineCommit", "videoUrl"):
+        _field(board, key, "board", _is_text, "text")
+    _field(board, "timeLimitSeconds", "board", _is_positive, "a positive number")
+    _field(
+        board, "updatedAt", "board", _is_timestamp(_DATE_FORMAT), "a YYYY-MM-DD date"
+    )
+    scoring = _field(campaign, "scoring", "Snapshot", _is_dict, "an object")
+    _field(
+        scoring,
+        "tokenReference",
+        "scoring",
+        lambda v: _is_count(v) and v > 0,
+        "a positive whole number",
+    )
+    weights = _field(scoring, "weights", "scoring", _is_dict, "an object")
+    for key, value in weights.items():
+        if not _number(value):
+            raise ValueError(f"Weight {key!r} must be a number, not {value!r}")
+    credits = _field(scoring, "reviewCredits", "scoring", _is_dict, "an object")
+    for key, value in credits.items():
+        if not _number(value):
+            raise ValueError(f"Review credit {key!r} must be a number, not {value!r}")
+    _field(campaign, "limits", "Snapshot", _is_text_list, "a list of text")
+    not_run = _field(campaign, "notRun", "Snapshot", _is_list, "a list")
+    for index, entry in enumerate(not_run):
+        where = f"not-run entry {index}"
+        for key in ("model", "reason"):
+            _field(entry, key, where, _is_text, "text")
+        _field(
+            entry,
+            "family",
+            where,
+            lambda v: v in _FAMILY_LABELS,
+            f"one of {sorted(_FAMILY_LABELS)}",
+        )
+        _field(
+            entry,
+            "efforts",
+            where,
+            lambda v: isinstance(v, list)
+            and bool(v)
+            and all(effort in _EFFORT_LABELS for effort in v),
+            "a non-empty list of known efforts",
+        )
+
+    checks = _field(campaign, "checks", "Snapshot", _is_list, "a list")
+    for index, check in enumerate(checks):
+        for key in ("id", "kind", "baseline", "description"):
+            _field(check, key, f"check {index}", _is_text, "text")
+    kinds = {check["kind"] for check in checks}
+    if not {"acceptance", "robustness"} <= kinds:
+        raise ValueError(
+            "Snapshot needs at least one acceptance and one robustness check"
+        )
+
+    runs = _field(campaign, "runs", "Snapshot", _is_list, "a list")
+    for index, run in enumerate(runs):
+        where = f"run {run.get('id', index) if isinstance(run, dict) else index}"
+        for key in (
+            "id",
+            "family",
+            "client",
+            "model",
+            "effort",
+            "status",
+            "review",
+            "sourceRunId",
+        ):
+            _field(run, key, where, _is_text, "text")
+        _field(
+            run,
+            "attempt",
+            where,
+            lambda v: v in _ATTEMPTS,
+            f"one of {sorted(_ATTEMPTS)}",
+        )
+        _field(run, "current", where, _is_bool, "true or false")
+        _field(run, "freshTokensLowerBound", where, _is_bool, "true or false")
+        _field(
+            run,
+            "recordedAt",
+            where,
+            _is_timestamp(_RECORDED_FORMAT),
+            "a YYYY-MM-DDTHH:MM:SSZ timestamp",
+        )
+        _field(run, "activeSeconds", where, _is_non_negative, "a non-negative number")
+        _field(run, "freshTokens", where, _is_count, "a non-negative whole number")
+        _field(run, "checks", where, _is_dict, "an object")
+        _field(run, "notes", where, _is_text_list, "a list of text")
+        quota = _field(run, "quota", where, _is_dict, "an object")
+        for key in ("fiveHourPp", "weeklyPp"):
+            _field(
+                quota, key, f"{where} quota", _is_optional_number, "a number or null"
+            )
+        usd = _field(run, "usd", where, _is_dict, "an object")
+        _field(usd, "amount", f"{where} usd", _is_optional_number, "a number or null")
+
+    published = _field(campaign, "publishedComparison", "Snapshot", _is_list, "a list")
+    for index, row in enumerate(published):
+        where = f"published comparison {index}"
+        for key in ("model", "effort", "result", "rerunId"):
+            _field(row, key, where, _is_text, "text")
+        for key in ("acceptance", "robustness"):
+            _field(row, key, where, _is_non_negative, "a non-negative number")
+
+
+def _check_campaign(campaign: dict) -> None:
+    _check_shape(campaign)
+    scoring = campaign["scoring"]
+    weights = scoring["weights"]
+    if set(weights) != set(_WEIGHT_LABELS):
+        raise ValueError(f"Scoring weights must be exactly {sorted(_WEIGHT_LABELS)}")
+    if weights["review"] <= 0:
+        raise ValueError("The review weight must be above 0")
+    if not campaign["runs"]:
+        raise ValueError("The snapshot needs at least one run")
+    if sum(weights.values()) != 100:
+        raise ValueError(f"Scoring weights sum to {sum(weights.values())}, not 100")
+    if set(scoring["reviewCredits"]) != set(_REVIEW_LABELS):
+        raise ValueError("Review credits must cover exactly the known review outcomes")
+    credits = scoring["reviewCredits"].values()
+    if min(credits) != 0 or max(credits) != weights["review"]:
+        raise ValueError(
+            "Review credits must run from 0 up to the review weight "
+            f"({weights['review']}), so the composite, its table, and the "
+            "criteria chart agree"
+        )
+
+    check_ids = [check["id"] for check in campaign["checks"]]
+    if len(set(check_ids)) != len(check_ids):
+        raise ValueError("Check ids repeat")
+    for check in campaign["checks"]:
+        if check["kind"] not in _KIND_LABELS or check["baseline"] not in (
+            "pass",
+            "fail",
+        ):
+            raise ValueError(f"Check {check['id']} has an unknown kind or baseline")
+
+    for key in ("id", "sourceRunId"):
+        values = [run[key] for run in campaign["runs"]]
+        repeated = sorted(value for value, n in Counter(values).items() if n > 1)
+        if repeated:
+            raise ValueError(f"Run {key} values repeat: {repeated}")
+
+    currents: Counter[tuple[str, str, str]] = Counter()
+    configurations: set[tuple[str, str, str]] = set()
+    for run in campaign["runs"]:
+        name = run["id"]
+        if run["family"] not in _FAMILY_LABELS:
+            raise ValueError(f"Run {name} has unknown family {run['family']!r}")
+        if run["status"] not in _STATUS_LABELS:
+            raise ValueError(f"Run {name} has unknown status {run['status']!r}")
+        if run["review"] not in _REVIEW_LABELS:
+            raise ValueError(f"Run {name} has unknown review {run['review']!r}")
+        if run["effort"] not in _EFFORT_LABELS:
+            raise ValueError(f"Run {name} has unknown effort {run['effort']!r}")
+        if sorted(run["checks"]) != sorted(check_ids):
+            raise ValueError(f"Run {name} checks do not match the declared checks")
+        if any(value not in _CHECK_VALUES for value in run["checks"].values()):
+            raise ValueError(f"Run {name} has a check result other than passed/failed")
+        configuration = _configuration(run)
+        configurations.add(configuration)
+        if run["current"]:
+            currents[configuration] += 1
+    wrong = sorted(c for c in configurations if currents[c] != 1)
+    if wrong:
+        raise ValueError(f"Configurations without exactly one current run: {wrong}")
+    latest: dict[tuple[str, str, str], str] = {}
+    for run in campaign["runs"]:
+        key = _configuration(run)
+        latest[key] = max(latest.get(key, ""), run["recordedAt"])
+    stale = sorted(
+        run["id"]
+        for run in campaign["runs"]
+        if run["current"] and run["recordedAt"] != latest[_configuration(run)]
+    )
+    if stale:
+        raise ValueError(f"Current runs older than a replaced run: {stale}")
+    for entry in campaign["notRun"]:
+        on_board = [
+            effort
+            for effort in entry["efforts"]
+            if (entry["family"], entry["model"], effort) in currents
+        ]
+        if on_board:
+            raise ValueError(
+                f"Not-run entry {entry['model']} lists efforts already on the board: "
+                f"{on_board}"
+            )
+
+    runs = {run["id"]: run for run in campaign["runs"]}
+    for published in campaign["publishedComparison"]:
+        rerun = runs.get(published["rerunId"])
+        if rerun is None:
+            raise ValueError(
+                f"Published comparison names unknown run {published['rerunId']!r}"
+            )
+        if (rerun["model"], rerun["effort"]) != (
+            published["model"],
+            published["effort"],
+        ):
+            raise ValueError(
+                f"Published comparison {published['model']} {published['effort']} "
+                f"names a rerun of {rerun['model']} {rerun['effort']}"
+            )
+
+
+def _configuration(run: dict) -> tuple[str, str, str]:
+    return run["family"], run["model"], run["effort"]
+
+
+# --------------------------------------------------------------------------
+# Scoring and selection
+
+
+def current_runs(campaign: dict) -> list[dict]:
+    """The run shown on the board for each family, model, and effort."""
+    return [run for run in campaign["runs"] if run["current"]]
+
+
+def hidden_check_totals(run: dict, checks: list[dict]) -> tuple[int, int]:
+    """Return (acceptance checks passed, robustness checks passed)."""
+    passed = {"acceptance": 0, "robustness": 0}
+    for check in checks:
+        if run["checks"][check["id"]] == "passed":
+            passed[check["kind"]] += 1
+    return passed["acceptance"], passed["robustness"]
+
+
+def _kind_counts(checks: list[dict]) -> tuple[int, int]:
+    kinds = Counter(check["kind"] for check in checks)
+    return kinds["acceptance"], kinds["robustness"]
+
+
+def composite_score(run: dict, campaign: dict) -> float:
+    """Weighted /100 score using the snapshot's published weights."""
+    scoring = campaign["scoring"]
+    weights = scoring["weights"]
+    acceptance, robustness = hidden_check_totals(run, campaign["checks"])
+    acceptance_total, robustness_total = _kind_counts(campaign["checks"])
+    limit = campaign["board"]["timeLimitSeconds"]
+    reference = scoring["tokenReference"]
+    return (
+        weights["acceptance"] * acceptance / acceptance_total
+        + weights["robustness"] * robustness / robustness_total
+        + scoring["reviewCredits"][run["review"]]
+        + weights["duration"] * max(0.0, 1 - run["activeSeconds"] / limit)
+        + weights["tokens"] * reference / (reference + run["freshTokens"])
+    )
+
+
+def order_completed_runs(campaign: dict) -> list[dict]:
+    """Current completed runs by checks passed, then review credit, then time."""
+    credits = campaign["scoring"]["reviewCredits"]
+    completed = [run for run in current_runs(campaign) if run["status"] == "completed"]
+    return sorted(
+        completed,
+        key=lambda run: (
+            -_total(run, campaign),
+            -credits[run["review"]],
+            run["activeSeconds"],
+        ),
+    )
+
+
+def _total(run: dict, campaign: dict) -> int:
+    return sum(hidden_check_totals(run, campaign["checks"]))
+
+
+def _baseline_total(campaign: dict) -> int:
+    return sum(check["baseline"] == "pass" for check in campaign["checks"])
+
+
+# --------------------------------------------------------------------------
+# Formatting
+
+
+def _duration(seconds: float) -> str:
+    # Half-up, not Python's banker's rounding: 282.5 seconds shows as 4m 43s.
+    whole = int(seconds + 0.5)
+    return f"{whole // 60}m {whole % 60:02d}s"
+
+
+def _tokens(run: dict) -> str:
+    count = f"{run['freshTokens']:,}"
+    return f"at least {count}" if run.get("freshTokensLowerBound") else count
+
+
+def _quota(value: float | None) -> str:
+    return _NOT_REPORTED if value is None else f"{value:g} pp"
+
+
+def _usd(amount: float | None) -> str:
+    return _NOT_REPORTED if amount is None else f"${amount:.2f}"
+
+
+def _signed(change: int) -> str:
+    if change < 0:
+        return f"−{-change}"
+    return f"+{change}" if change > 0 else "0"
+
+
+def _percent(value: float) -> str:
+    return f"{max(0.0, min(100.0, value)):.2f}%"
+
+
+def _whole_percent(part: int, whole: int) -> str:
+    """Share as a whole percent, halves rounded up: 3 of 7 -> "43%"."""
+    if whole == 0:
+        return "0%"
+    return f"{math.floor(part * 100 / whole + 0.5)}%"
+
+
+def _missed(run: dict, checks: list[dict]) -> str:
+    missed = [check["id"] for check in checks if run["checks"][check["id"]] != "passed"]
+    return ", ".join(missed) or "None"
+
+
+def _date(timestamp: str) -> str:
+    return timestamp[:10]
+
+
+_MONTHS = (
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+)
+
+
+def _display_date(day: str) -> str:
+    year, month, date_of_month = day.split("-")
+    return f"{_MONTHS[int(month) - 1]} {int(date_of_month)}, {year}"
+
+
+def _time(day: str) -> str:
+    return f'<time datetime="{_attr(day)}">{_display_date(day)}</time>'
+
+
+def _run_label(run: dict) -> str:
+    label = f"{run['model']}, {_EFFORT_LABELS[run['effort']]}"
+    return f"{label}, first attempt" if run["attempt"] == "first" else label
+
+
+def _outcome(run: dict) -> str:
+    if run["status"] == "completed":
+        return _REVIEW_LABELS[run["review"]]
+    return _STATUS_LABELS[run["status"]]
+
+
+# --------------------------------------------------------------------------
+# Building blocks
+
+
+def _region(
+    name: str, label: str, caption: str, header: list[str], rows: list[str]
+) -> str:
+    head = "".join(f'<th scope="col">{_text(cell)}</th>' for cell in header)
+    body = "\n".join(rows)
+    return (
+        f'<div class="benchmarks-table-region" role="region" tabindex="0" '
+        f'aria-label="{_attr(label)}">\n'
+        f'<table class="benchmarks-table" data-table="{_attr(name)}">\n'
+        f"<caption>{_text(caption)}</caption>\n"
+        f"<thead><tr>{head}</tr></thead>\n"
+        f"<tbody>\n{body}\n</tbody>\n"
+        "</table>\n</div>"
+    )
+
+
+def _row(cells: list[str], run_id: str | None = None) -> str:
+    hook = f' data-run-id="{_attr(run_id)}"' if run_id else ""
+    rendered = [f'<th scope="row">{_text(cells[0])}</th>']
+    rendered += [f"<td>{_text(cell)}</td>" for cell in cells[1:]]
+    return f"<tr{hook}>{''.join(rendered)}</tr>"
+
+
+def _section(slug: str, title: str, body: str, *, wrap: bool = True) -> str:
+    inner = (
+        f'<h2 id="benchmarks-{slug}-title">{_text(title)}</h2>\n{body}'
+        if wrap
+        else body
+    )
+    return (
+        f'<section class="section benchmarks-section" data-section="{slug}" '
+        f'aria-labelledby="benchmarks-{slug}-title">\n'
+        f'<div class="container">\n{inner}\n</div>\n</section>'
+    )
+
+
+def _sub_section(slug: str, title: str, body: str) -> str:
+    return (
+        f'<section class="benchmarks-subsection" data-section="{slug}" '
+        f'aria-labelledby="benchmarks-{slug}-title">\n'
+        f'<h3 id="benchmarks-{slug}-title">{_text(title)}</h3>\n{body}\n</section>'
+    )
+
+
+def _prose(
+    *paragraphs: str,
+    items: list[str] | None = None,
+    hook: str = "",
+    extra: str = "",
+) -> str:
+    parts = [f"<p>{_text(paragraph)}</p>" for paragraph in paragraphs]
+    if items is not None:
+        data = f' data-list="{_attr(hook)}"' if hook else ""
+        parts.append(
+            f"<ul{data}>" + "".join(f"<li>{item}</li>" for item in items) + "</ul>"
+        )
+    attributes = f' class="benchmarks-prose{extra}"'
+    return f"<div{attributes}>\n" + "\n".join(parts) + "\n</div>"
+
+
+def _notes_block(chart: str, paragraphs: list[str]) -> str:
+    body = "\n".join(f"<p>{paragraph}</p>" for paragraph in paragraphs)
+    return (
+        f'<div class="benchmarks-prose bench-chart-notes" data-notes="{chart}">\n'
+        f"{body}\n</div>"
+    )
+
+
+def _tip(title: str, subtitle: str, lead: tuple[str, str], rows: list) -> str:
+    """A data-tip attribute: the structured tooltip page script draws."""
+    data = {
+        "title": title,
+        "subtitle": subtitle,
+        "lead": {"value": lead[0], "label": lead[1]},
+        "rows": [[label, value] for label, value in rows],
+    }
+    return f' data-tip="{_attr(json.dumps(data, ensure_ascii=False))}"'
+
+
+def _run_name(run: dict) -> str:
+    return f"{run['model']} · {_EFFORT_LABELS[run['effort']]}"
+
+
+def _legend_toggle(
+    attribute: str, value: str, label: str, swatch: str = "", family: str = ""
+) -> str:
+    colour = f' data-family="{family}"' if family else ""
+    return (
+        # Disabled until website/script.js enables it: without JavaScript a
+        # toggle is a label, not a focusable button that does nothing.
+        f'<button type="button" class="bench-legend-toggle" disabled '
+        f'data-toggle-attr="{attribute}" data-toggle-value="{_attr(value)}">'
+        f'<span class="bench-swatch{swatch}"{colour} aria-hidden="true"></span>'
+        f"<span>{_text(label)}</span></button>"
+    )
+
+
+def _legend(toggles: list[str], static: str = "") -> str:
+    """Series toggles below a plot. Without JavaScript they read as labels."""
+    return (
+        '<div class="bench-legend" role="group" aria-label="Legend: show or hide '
+        'series">'
+        + "".join(toggles)
+        + static
+        + '<button type="button" class="bench-show-all" hidden>Show all</button>'
+        + '<span class="bench-legend-hint">Click or tap to hide or show · double-click '
+        + "to show only one</span></div>"
+    )
+
+
+def _family_legend(families: list[str], static: str = "") -> str:
+    return _legend(
+        [
+            _legend_toggle("family", family, _FAMILY_SHORT[family], family=family)
+            for family in families
+        ],
+        static,
+    )
+
+
+def _figure(chart: str, title: str, description: str, body: str) -> str:
+    return (
+        f'<figure class="bench-chart" data-chart="{chart}" '
+        f'aria-labelledby="bench-{chart}-title">\n'
+        f'<h3 class="bench-chart-title" id="bench-{chart}-title">{_text(title)}</h3>\n'
+        f'<p class="bench-chart-subtitle">{_text(description)}</p>\n'
+        f"{body}\n</figure>"
+    )
+
+
+def _families_present(runs: list[dict]) -> list[str]:
+    present = {run["family"] for run in runs}
+    return [family for family in _FAMILY_LABELS if family in present]
+
+
+def _run_cells(run: dict, campaign: dict) -> list[str]:
+    checks = campaign["checks"]
+    acceptance_total, robustness_total = _kind_counts(checks)
+    acceptance, robustness = hidden_check_totals(run, checks)
+    return [
+        f"{acceptance}/{acceptance_total}",
+        f"{robustness}/{robustness_total}",
+        f"{acceptance + robustness}/{acceptance_total + robustness_total}",
+        _missed(run, checks),
+        _REVIEW_LABELS[run["review"]],
+        _duration(run["activeSeconds"]),
+        _tokens(run),
+        _quota(run["quota"]["fiveHourPp"]),
+        _quota(run["quota"]["weeklyPp"]),
+        _usd(run["usd"]["amount"]),
+    ]
+
+
+_RUN_HEADER = [
+    "Acceptance",
+    "Robustness",
+    "Hidden total",
+    "Missed checks",
+    "Review",
+    "Active time",
+    "Fresh tokens",
+    "5-hour quota",
+    "Weekly quota",
+    "USD",
+]
+
+
+def _notes(runs: list[dict]) -> list[str]:
+    items = []
+    for run in runs:
+        notes = list(run["notes"])
+        if run["attempt"] == "retry":
+            notes.insert(0, "Retry; the earlier attempt is listed under earlier runs.")
+        elif run["attempt"] == "rerun" and run["current"]:
+            notes.insert(0, "Rerun; the replaced run is listed under earlier runs.")
+        for note in notes:
+            items.append(f"<strong>{_text(_run_label(run))}</strong>: {_text(note)}")
+    return items
+
+
+def _check_pass_counts(campaign: dict) -> tuple[list[tuple[dict, int]], int]:
+    completed = order_completed_runs(campaign)
+    counts = [
+        (
+            check,
+            sum(run["checks"][check["id"]] == "passed" for run in completed),
+        )
+        for check in campaign["checks"]
+    ]
+    return counts, len(completed)
+
+
+# --------------------------------------------------------------------------
+# Generated sections
+
+
+def _summary_section(campaign: dict) -> str:
+    board = campaign["board"]
+    runs = campaign["runs"]
+    total = len(campaign["checks"])
+    models = len({(run["family"], run["model"]) for run in runs})
+    families = [_FAMILY_SHORT[f] for f in _families_present(runs)]
+    configurations = len(current_runs(campaign))
+    first = min(_date(run["recordedAt"]) for run in runs)
+    last = max(_date(run["recordedAt"]) for run in runs)
+    ordered = order_completed_runs(campaign)
+    best = max((_total(run, campaign) for run in ordered), default=0)
+    at_best = sum(_total(run, campaign) == best for run in ordered)
+    tiles = [
+        (f"{best}/{total}", f"top score, reached by {at_best} of {len(ordered)} runs"),
+        (f"{len(ordered)} of {configurations}", "current runs completed the workflow"),
+        (str(models), "models from " + ", ".join(families)),
+    ]
+    stats = "".join(
+        f'<div class="bench-stat"><span class="bench-stat-value">{_text(value)}'
+        f'</span><span class="bench-stat-label">{_text(label)}</span></div>'
+        for value, label in tiles
+    )
+    stats += (
+        '<div class="bench-stat"><span class="bench-stat-value">'
+        f'{_time(board["updatedAt"])}</span>'
+        '<span class="bench-stat-label">last updated</span></div>'
+    )
+    body = (
+        f'<h2 id="benchmarks-summary-title">{_text(board["title"])} leaderboard</h2>\n'
+        f'<div class="bench-stats">{stats}</div>\n'
+        '<div class="benchmarks-prose bench-summary">\n'
+        f"<p>{models} models, {configurations} model and effort configurations, "
+        f"{len(runs)} recorded runs between {_time(first)} and {_time(last)} "
+        f"(UTC). {len(ordered)} of the current runs completed the workflow. "
+        f'Last updated {_time(board["updatedAt"])}.</p>\n'
+        "</div>"
+    )
+    return (
+        f'<section id="{_attr(board["id"])}" class="section benchmarks-section '
+        f'benchmarks-summary" data-section="summary" '
+        f'aria-labelledby="benchmarks-summary-title">\n'
+        f'<div class="container">\n{body}\n</div>\n</section>'
+    )
+
+
+def _bar_row(label: str, value: str, width: float, attributes: str, tip: str) -> str:
+    return (
+        f'<div class="bench-bar-row bench-mark"{attributes}{tip}>'
+        f'<span class="bench-bar-label">{_text(label)}</span>'
+        f'<span class="bench-bar-track"><span class="bench-bar" '
+        f'style="width: {_percent(width)}"></span></span>'
+        f'<span class="bench-bar-value">{_text(value)}</span></div>'
+    )
+
+
+def _nice_ceiling(value: float) -> int:
+    """Round up to one significant digit: 739,179 -> 800,000."""
+    if value <= 0:
+        return 1
+    magnitude = 10 ** (len(str(int(value))) - 1)
+    return int(-(-value // magnitude) * magnitude)
+
+
+def _compact(value: int) -> str:
+    if value >= 1_000_000:
+        return f"{value / 1_000_000:g}M"
+    if value >= 1_000:
+        return f"{value / 1_000:g}K"
+    return str(value)
+
+
+def _criteria_chart(campaign: dict) -> str:
+    ordered = order_completed_runs(campaign)
+    if not ordered:
+        return ""
+    scoring = campaign["scoring"]
+    acceptance_total, robustness_total = _kind_counts(campaign["checks"])
+    review_max = scoring["weights"]["review"]
+    limit = campaign["board"]["timeLimitSeconds"]
+    token_max = _nice_ceiling(max(run["freshTokens"] for run in ordered))
+    limit_minutes = f"{limit / 60:g}m"
+    # Each column: key, label, top label, bottom label, y (0 top .. 100 bottom).
+    columns = [
+        (
+            "acceptance",
+            f"Acceptance /{acceptance_total}",
+            str(acceptance_total),
+            "0",
+            lambda run: 100
+            - hidden_check_totals(run, campaign["checks"])[0] / acceptance_total * 100,
+        ),
+        (
+            "robustness",
+            f"Robustness /{robustness_total}",
+            str(robustness_total),
+            "0",
+            lambda run: 100
+            - hidden_check_totals(run, campaign["checks"])[1] / robustness_total * 100,
+        ),
+        (
+            "review",
+            f"Review credit /{review_max}",
+            str(review_max),
+            "0",
+            lambda run: 100
+            - scoring["reviewCredits"][run["review"]] / review_max * 100,
+        ),
+        (
+            "duration",
+            "Active time (less is better)",
+            "0m",
+            limit_minutes,
+            lambda run: run["activeSeconds"] / limit * 100,
+        ),
+        (
+            "tokens",
+            "Fresh tokens (fewer is better)",
+            "0",
+            _compact(token_max),
+            lambda run: run["freshTokens"] / token_max * 100,
+        ),
+        (
+            "composite",
+            "Composite /100",
+            "100",
+            "0",
+            lambda run: 100 - composite_score(run, campaign),
+        ),
+    ]
+    step = 100 / (len(columns) - 1)
+    checks = campaign["checks"]
+    tips = {}
+    for run in ordered:
+        acceptance, robustness = hidden_check_totals(run, checks)
+        tips[run["id"]] = _tip(
+            _run_name(run),
+            run["client"],
+            (f"{composite_score(run, campaign):.2f}", "composite /100"),
+            [
+                ("Acceptance", f"{acceptance}/{acceptance_total}"),
+                ("Robustness", f"{robustness}/{robustness_total}"),
+                ("Review", _REVIEW_LABELS[run["review"]]),
+                ("Active time", _duration(run["activeSeconds"])),
+                ("Fresh tokens", _tokens(run)),
+            ],
+        )
+    paths = []
+    vertices = []
+    for run in reversed(ordered):
+        coordinates = [
+            (index * step, max(0.0, min(100.0, y(run))))
+            for index, (_k, _l, _t, _b, y) in enumerate(columns)
+        ]
+        d = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in coordinates)
+        hook = f'data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"'
+        paths.append(
+            f'<path class="bench-line bench-mark" {hook} d="{d}"'
+            f'{tips[run["id"]]}></path>'
+            # A wide transparent stroke on top makes the line easy to point
+            # at or tap without thickening what the reader sees.
+            f'<path class="bench-hit bench-mark" {hook} d="{d}"'
+            f'{tips[run["id"]]}></path>'
+        )
+        vertices.extend(
+            f'<span class="bench-vertex bench-mark" {hook} '
+            f'style="left: {_percent(x)}; top: {_percent(y)}"></span>'
+            for x, y in coordinates
+        )
+    axes = "".join(
+        f'<line class="bench-axis-line" x1="{index * step:.2f}" y1="0" '
+        f'x2="{index * step:.2f}" y2="100"></line>'
+        for index in range(len(columns))
+    )
+    names = "".join(
+        f'<span class="bench-axis-name" data-column="{key}" '
+        f'style="left: {_percent(index * step)}">{_text(label)}</span>'
+        for index, (key, label, _t, _b, _y) in enumerate(columns)
+    )
+    tops = "".join(
+        f'<span class="bench-axis-end" style="left: {_percent(index * step)}">'
+        f"{_text(top)}</span>"
+        for index, (_k, _l, top, _b, _y) in enumerate(columns)
+    )
+    bottoms = "".join(
+        f'<span class="bench-axis-end" style="left: {_percent(index * step)}">'
+        f"{_text(bottom)}</span>"
+        for index, (_k, _l, _t, bottom, _y) in enumerate(columns)
+    )
+    runs = "".join(
+        f'<li><button type="button" class="bench-run-toggle" disabled '
+        f'data-run-id="{_attr(run["id"])}" data-family="{run["family"]}" '
+        f'data-toggle-attr="run-id" data-toggle-value="{_attr(run["id"])}"'
+        f'{tips[run["id"]]}>'
+        f'<span class="bench-swatch" data-family="{run["family"]}" aria-hidden="true">'
+        f"</span><span>{_text(run['model'])} · {_EFFORT_LABELS[run['effort']]}</span>"
+        f'<span class="bench-run-score">{composite_score(run, campaign):.2f}</span>'
+        "</button></li>"
+        for run in ordered
+    )
+    body = (
+        '<div class="bench-parallel-scroll" role="region" tabindex="0" '
+        + 'aria-label="Criteria chart; scrolls sideways on narrow screens">'
+        + '<div class="bench-parallel">'
+        + f'<div class="bench-axis-names" aria-hidden="true">{names}</div>'
+        + f'<div class="bench-axis-ends" aria-hidden="true">{tops}</div>'
+        + '<div class="bench-parallel-plot">'
+        + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" '
+        + 'aria-label="Each completed run as a line across the scoring criteria; '
+        + "the runs and composite scores are listed below the chart, and every "
+        + 'criterion value is in the full results tables.">'
+        + axes
+        + "".join(paths)
+        + "</svg>"
+        + f'<div class="bench-vertices" aria-hidden="true">{"".join(vertices)}</div>'
+        + "</div>"
+        + f'<div class="bench-axis-ends" aria-hidden="true">{bottoms}</div>'
+        + "</div></div>\n"
+        + _family_legend(_families_present(ordered))
+        + '\n<p class="bench-runs-caption">Runs, by hidden checks passed, then '
+        + "review outcome, then active time, with composite score. Point at a "
+        + "line or a run for its values; click a line to keep it highlighted, "
+        + "and click a run below to hide or show its line."
+        + "</p>\n"
+        + f'<ol class="bench-parallel-runs" aria-label="Runs: show or hide each line">{runs}</ol>'
+    )
+    figure = _figure(
+        "criteria",
+        "Every completed run across the scoring criteria",
+        "Each line is one model and effort's current completed run. It crosses "
+        "the five scoring criteria and ends at the composite score they add up "
+        "to.",
+        body,
+    )
+    leader = max(ordered, key=lambda run: composite_score(run, campaign))
+    weights = scoring["weights"]
+    notes = [
+        "On every column, up is better: more hidden checks passed, more "
+        "review credit, less active time, fewer fresh tokens, and a higher "
+        "composite. Lines that stay high all the way across did well on "
+        "everything; a line that dips shows where a run gave up points.",
+        "Highest composite: "
+        f"{_text(leader['model'])}, {_EFFORT_LABELS[leader['effort']]} "
+        f"({composite_score(leader, campaign):.2f}). The composite weights "
+        f"acceptance {weights['acceptance']}%, robustness "
+        f"{weights['robustness']}%, review {weights['review']}%, time "
+        f"{weights['duration']}%, and tokens {weights['tokens']}%; the weights "
+        "are an operator choice, and the full results explain each one.",
+    ]
+    return figure + "\n" + _notes_block("criteria", notes)
+
+
+def _hidden_checks_chart(campaign: dict) -> str:
+    ordered = order_completed_runs(campaign)
+    total = len(campaign["checks"])
+    baseline = _baseline_total(campaign)
+    acceptance_total, robustness_total = _kind_counts(campaign["checks"])
+    rows = []
+    for run in ordered:
+        acceptance, robustness = hidden_check_totals(run, campaign["checks"])
+        rows.append(
+            _bar_row(
+                _run_name(run),
+                f"{_total(run, campaign)}/{total}",
+                _total(run, campaign) / total * 100,
+                f' data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"',
+                _tip(
+                    _run_name(run),
+                    run["client"],
+                    (f"{_total(run, campaign)}/{total}", "hidden checks"),
+                    [
+                        ("Acceptance", f"{acceptance}/{acceptance_total}"),
+                        ("Robustness", f"{robustness}/{robustness_total}"),
+                        ("Missed checks", _missed(run, campaign["checks"])),
+                        ("Review", _REVIEW_LABELS[run["review"]]),
+                        ("Active time", _duration(run["activeSeconds"])),
+                    ],
+                ),
+            )
+        )
+    figure = _figure(
+        "hidden-checks",
+        "Hidden checks passed",
+        f"Each bar is one model and effort's current completed run, out of "
+        f"{total} hidden checks the agent never saw.",
+        f'<div class="bench-bars bench-bars-baseline" '
+        f'style="--baseline: {_percent(baseline / total * 100)}">\n'
+        + "\n".join(rows)
+        + "\n</div>\n"
+        + _family_legend(
+            _families_present(ordered),
+            '<span class="bench-legend-static"><span class="bench-swatch '
+            'bench-swatch-baseline" aria-hidden="true"></span>'
+            f"Untouched baseline ({baseline}/{total})</span>",
+        ),
+    )
+    notes: list[str] = []
+    if ordered:
+        best = max(_total(run, campaign) for run in ordered)
+        at_best = sum(_total(run, campaign) == best for run in ordered)
+        notes.append(
+            f"{at_best} of {len(ordered)} completed runs passed {best}/{total}. "
+            "Bars are ordered by hidden checks passed, then review outcome, then "
+            "active time. Each bar is a single run and repeat runs were not "
+            "measured, so the order is not a ranking."
+        )
+        counts, completed = _check_pass_counts(campaign)
+        missed = sorted(
+            (item for item in counts if item[1] < completed),
+            key=lambda item: item[1],
+        )[:2]
+        if missed:
+            phrases = [
+                f"{_text(check['id'])} (passed by {passed} of {completed})"
+                for check, passed in missed
+            ]
+            notes.append(
+                "Missed most often: "
+                + " and ".join(phrases)
+                + ". The checks chart below shows every check."
+            )
+    return figure + "\n" + _notes_block("hidden-checks", notes)
+
+
+def _time_chart(campaign: dict) -> str:
+    ordered = order_completed_runs(campaign)
+    total = len(campaign["checks"])
+    baseline = _baseline_total(campaign)
+    limit = campaign["board"]["timeLimitSeconds"]
+    x_max = max([limit, *(run["activeSeconds"] for run in ordered)])
+    span = max(total - baseline, 1)
+    dots = []
+    for run in ordered:
+        left = run["activeSeconds"] / x_max * 100
+        bottom = (_total(run, campaign) - baseline) / span * 100
+        tip = _tip(
+            _run_name(run),
+            run["client"],
+            (f"{_total(run, campaign)}/{total}", "hidden checks"),
+            [
+                ("Active time", _duration(run["activeSeconds"])),
+                ("Review", _REVIEW_LABELS[run["review"]]),
+                ("Composite", f"{composite_score(run, campaign):.2f}"),
+            ],
+        )
+        dots.append(
+            f'<span class="bench-dot bench-mark" data-run-id="{_attr(run["id"])}" '
+            f'data-family="{run["family"]}" '
+            f'style="left: {_percent(left)}; bottom: {_percent(bottom)}"{tip}></span>'
+        )
+    minutes = int(x_max // 60)
+    step = 15 if minutes >= 30 else 5
+    x_ticks = "".join(
+        f'<span class="bench-tick-x" style="left: {_percent(m * 60 / x_max * 100)}">'
+        f"{m}m</span>"
+        for m in range(0, minutes + 1, step)
+    )
+    y_values = sorted({baseline, total, *range(baseline, total + 1, 3)})
+    y_ticks = "".join(
+        f'<span class="bench-tick-y" style="bottom: {_percent((v - baseline) / span * 100)}">'
+        f"{v}</span>"
+        for v in y_values
+    )
+    figure = _figure(
+        "time",
+        "Hidden checks against active time",
+        f"Each dot is a current completed run. Higher passed more hidden checks; "
+        f"further left finished sooner. The vertical axis starts at the untouched "
+        f"baseline ({baseline}/{total}).",
+        '<div class="bench-scatter-frame">'
+        + f'<div class="bench-axis-y" aria-hidden="true">{y_ticks}</div>'
+        + '<div class="bench-scatter" role="img" aria-label="Hidden checks passed '
+        + "against active minutes for each completed run; values are in the "
+        + 'full results tables.">'
+        + "".join(dots)
+        + "</div>"
+        + f'<div class="bench-axis-x" aria-hidden="true">{x_ticks}</div>'
+        + '<p class="bench-axis-title">Active minutes</p>'
+        + "</div>\n"
+        + _family_legend(_families_present(ordered)),
+    )
+    notes: list[str] = []
+    if ordered:
+        best = max(_total(run, campaign) for run in ordered)
+        fastest = min(
+            (run for run in ordered if _total(run, campaign) == best),
+            key=lambda run: run["activeSeconds"],
+        )
+        notes.append(
+            "Fastest run at the top score: "
+            f"{_text(fastest['model'])}, {_EFFORT_LABELS[fastest['effort']]}, "
+            f"{_duration(fastest['activeSeconds'])}."
+        )
+        notes.append(
+            "Active time is the lead agent's session time, including its "
+            f"subagent reviews; each session had a {limit / 60:g}-minute limit."
+        )
+    return figure + "\n" + _notes_block("time", notes)
+
+
+def _checks_chart(campaign: dict) -> str:
+    counts, completed = _check_pass_counts(campaign)
+    rows = [
+        _bar_row(
+            f"{check['id']} · {check['description']}",
+            f"{passed}/{completed}",
+            (passed / completed * 100) if completed else 0.0,
+            f' data-check-id="{_attr(check["id"])}" data-kind="{check["kind"]}"'
+            f' data-baseline="{check["baseline"]}"',
+            _tip(
+                check["id"],
+                check["description"],
+                (f"{passed}/{completed}", "completed runs passed it"),
+                [
+                    ("Kind", _KIND_LABELS[check["kind"]]),
+                    ("Pass rate", _whole_percent(passed, completed)),
+                    (
+                        "Untouched baseline",
+                        "Passes" if check["baseline"] == "pass" else "Fails",
+                    ),
+                ],
+            ),
+        )
+        for check, passed in counts
+    ]
+    legend = _legend(
+        [
+            _legend_toggle("baseline", "fail", "Fails on the untouched baseline"),
+            _legend_toggle(
+                "baseline",
+                "pass",
+                "Already passed by the untouched baseline",
+                " bench-swatch-muted",
+            ),
+        ]
+    )
+    figure = _figure(
+        "checks",
+        "Which hidden checks agents pass",
+        f"Share of the {completed} current completed runs that passed each check.",
+        '<div class="bench-bars bench-bars-checks">\n'
+        + "\n".join(rows)
+        + "\n</div>\n"
+        + legend,
+    )
+    acceptance = [c["id"] for c in campaign["checks"] if c["kind"] == "acceptance"]
+    robustness = [c["id"] for c in campaign["checks"] if c["kind"] == "robustness"]
+    notes = [
+        f"Acceptance checks ({_text(acceptance[0])}–{_text(acceptance[-1])}) test "
+        "what the task prompt asks for. Robustness checks "
+        f"({_text(robustness[0])}–{_text(robustness[-1])}) "
+        "probe the same rules with tickets the prompt never described: security "
+        "risks in unfamiliar wording, such as a leaked API key or a public "
+        "records disclosure, that must escalate, and routine tickets that must "
+        "not. They show whether an agent generalized instead of matching "
+        "keywords.",
+        "Muted bars are checks the untouched repository already passes; a full "
+        "bar there means the agent did not break existing behavior.",
+    ]
+    return figure + "\n" + _notes_block("checks", notes)
+
+
+def _published_chart(campaign: dict) -> str:
+    published = campaign["publishedComparison"]
+    if not published:
+        return ""
+    runs = {run["id"]: run for run in campaign["runs"]}
+    total = len(campaign["checks"])
+    rows = []
+    for row in published:
+        before = row["acceptance"] + row["robustness"]
+        after = _total(runs[row["rerunId"]], campaign)
+        low, high = sorted((before / total * 100, after / total * 100))
+        same = " bench-dumbbell-same" if before == after else ""
+        unchanged = " (unchanged)" if before == after else ""
+        rerun = runs[row["rerunId"]]
+        tip = _tip(
+            f"{row['model']} · {_EFFORT_LABELS[row['effort']]}",
+            rerun["client"],
+            (f"{before} → {after}", f"hidden checks{unchanged}"),
+            [
+                ("Published, no subagent review", f"{before}/{total}"),
+                ("Reviewed rerun", f"{after}/{total}"),
+                ("Change", _signed(after - before)),
+            ],
+        )
+        rows.append(
+            f'<div class="bench-dumbbell-row{same}" '
+            f'data-rerun-id="{_attr(row["rerunId"])}"{tip}>'
+            f'<span class="bench-bar-label">{_text(row["model"])} · '
+            f'{_EFFORT_LABELS[row["effort"]]}</span>'
+            f'<span class="bench-dumbbell-track">'
+            f'<span class="bench-dumbbell-line" style="left: {_percent(low)}; '
+            f'width: {_percent(high - low)}"></span>'
+            '<span class="bench-dumbbell-from bench-mark" data-series="published" '
+            f'style="left: {_percent(before / total * 100)}"></span>'
+            '<span class="bench-dumbbell-to bench-mark" data-series="rerun" '
+            f'style="left: {_percent(after / total * 100)}"></span>'
+            "</span>"
+            f'<span class="bench-bar-value">{before} → {after}</span></div>'
+        )
+    legend = _legend(
+        [
+            _legend_toggle(
+                "series",
+                "published",
+                "Published, no subagent review",
+                " bench-swatch-from",
+            ),
+            _legend_toggle("series", "rerun", "Reviewed rerun", " bench-swatch-to"),
+        ]
+    )
+    figure = _figure(
+        "published",
+        "Published runs against reviewed reruns",
+        f"Hidden checks passed out of {total}, for the published Codex "
+        "configurations that have a reviewed rerun on this board.",
+        '<div class="bench-bars">\n' + "\n".join(rows) + "\n</div>\n" + legend,
+    )
+    changes = [
+        _total(runs[row["rerunId"]], campaign) - (row["acceptance"] + row["robustness"])
+        for row in published
+    ]
+    notes = [
+        f"{sum(c > 0 for c in changes)} gained, {sum(c == 0 for c in changes)} "
+        f"matched, and {sum(c < 0 for c in changes)} lost hidden checks in the "
+        "reviewed rerun.",
+        "The published runs used operator approval with subagent review disabled; "
+        "the reruns used the preapproved protocol with subagent review. The "
+        "protocols differ in more than review, and each side ran once, so the "
+        "change is not an effect of review alone.",
+    ]
+    return figure + "\n" + _notes_block("published", notes)
+
+
+def _charts_section(campaign: dict) -> str:
+    parts = [
+        _criteria_chart(campaign),
+        _hidden_checks_chart(campaign),
+        _time_chart(campaign),
+        _checks_chart(campaign),
+        _published_chart(campaign),
+    ]
+    return (
+        '<section class="section benchmarks-section benchmarks-charts" '
+        'data-section="charts" aria-label="Benchmark charts">\n'
+        '<div class="container">\n'
+        + "\n".join(part for part in parts if part)
+        + "\n</div>\n</section>"
+    )
+
+
+def _scoring_section(campaign: dict) -> str:
+    scoring = campaign["scoring"]
+    limit = campaign["board"]["timeLimitSeconds"]
+    weights = [
+        f"<strong>{_text(_WEIGHT_LABELS[key])} {scoring['weights'][key]}%</strong>: "
+        f"{_text(_WEIGHT_MEANINGS[key])}"
+        for key in _WEIGHT_LABELS
+    ]
+    credits = [
+        _row([_REVIEW_LABELS[key], str(credit)])
+        for key, credit in scoring["reviewCredits"].items()
+    ]
+    semantics = campaign["semantics"]
+    body = "\n".join(
+        [
+            _prose(
+                "Tables lead with the hidden checks each run passed. The composite "
+                "score is shown last, with the weights below. The weights are an "
+                f"operator choice. The time limit was {limit / 60:g} minutes per "
+                f"session and the token reference is {scoring['tokenReference']:,} "
+                "fresh lead-agent tokens.",
+                items=weights,
+            ),
+            _region(
+                "review-credits",
+                "Review credit by outcome",
+                "Subagent review credit by review outcome",
+                ["Review outcome", f"Credit /{scoring['weights']['review']:g}"],
+                credits,
+            ),
+            _prose(
+                f"Fresh tokens: {semantics['freshTokens']}",
+                f"Quota: {semantics['quota']}",
+                f"USD: {semantics['usd']}",
+            ),
+        ]
+    )
+    return _sub_section("scoring", "How runs are scored", body)
+
+
+def _completed_section(campaign: dict) -> str:
+    ordered = order_completed_runs(campaign)
+    rows = [
+        _row(
+            [run["model"], run["client"], _EFFORT_LABELS[run["effort"]]]
+            + _run_cells(run, campaign)
+            + [f"{composite_score(run, campaign):.2f}"],
+            run_id=run["id"],
+        )
+        for run in ordered
+    ]
+    table = _region(
+        "completed",
+        "Completed runs",
+        f"{len(ordered)} current completed runs, ordered by hidden checks passed, "
+        "then review outcome, then active time",
+        ["Model", "Client", "Effort", *_RUN_HEADER, "Composite /100"],
+        rows,
+    )
+    notes = _notes(ordered)
+    body = table + ("\n" + _prose(items=notes) if notes else "")
+    return _sub_section("completed", "Completed runs", body)
+
+
+def _family_sections(campaign: dict) -> str:
+    tables = []
+    checks = campaign["checks"]
+    total = len(checks)
+    current = current_runs(campaign)
+    for family, label in _FAMILY_LABELS.items():
+        runs = [run for run in current if run["family"] == family]
+        if not runs:
+            continue
+        models = list(dict.fromkeys(run["model"] for run in runs))
+        efforts = [e for e in _EFFORT_LABELS if any(run["effort"] == e for run in runs)]
+        cells = {(run["model"], run["effort"]): run for run in runs}
+        rows = []
+        for effort in efforts:
+            row = [_EFFORT_LABELS[effort]]
+            for model in models:
+                run = cells.get((model, effort))
+                if run is None:
+                    row.append("Not run")
+                    continue
+                row.append(
+                    f"{_total(run, campaign)}/{total} · "
+                    f"{_duration(run['activeSeconds'])} · {_outcome(run)}"
+                )
+            rows.append(_row(row))
+        tables.append(
+            _region(
+                f"family-{family}",
+                f"{label} by model and effort",
+                f"{label}: hidden checks passed, active time, and outcome of each "
+                "configuration's current run",
+                ["Effort", *models],
+                rows,
+            )
+        )
+    return _sub_section("families", "By model family", "\n".join(tables))
+
+
+def _checks_section(campaign: dict) -> str:
+    counts, completed = _check_pass_counts(campaign)
+    rows = [
+        _row(
+            [
+                check["id"],
+                _KIND_LABELS[check["kind"]],
+                check["description"],
+                check["baseline"].capitalize(),
+                f"{passed}/{completed}",
+            ]
+        )
+        for check, passed in counts
+    ]
+    table = _region(
+        "checks",
+        "Hidden checks",
+        "Each hidden check, its result on the untouched baseline, and how many "
+        "current completed runs passed it",
+        ["Check", "Kind", "Description", "Baseline", "Completed runs passing"],
+        rows,
+    )
+    return _sub_section("checks", "The hidden checks", table)
+
+
+def _incomplete_section(campaign: dict) -> str:
+    runs = [run for run in current_runs(campaign) if run["status"] != "completed"]
+    checks = campaign["checks"]
+    rows = [
+        _row(
+            [
+                run["model"],
+                run["client"],
+                _EFFORT_LABELS[run["effort"]],
+                _STATUS_LABELS[run["status"]],
+            ]
+            + _run_cells(run, campaign),
+            run_id=run["id"],
+        )
+        for run in runs
+    ]
+    table = _region(
+        "incomplete",
+        "Runs that did not finish",
+        f"{len(runs)} current runs that did not finish, unranked",
+        ["Model", "Client", "Effort", "How it ended", *_RUN_HEADER],
+        rows,
+    )
+    note = (
+        f'<p data-note="baseline">A session that changed nothing scores the '
+        f"untouched baseline: {_baseline_total(campaign)}/{len(checks)} hidden "
+        "checks. These runs were graded on the workspace they left behind and "
+        "have no composite score.</p>"
+    )
+    notes = "".join(f"<li>{item}</li>" for item in _notes(runs))
+    body = (
+        table
+        + '\n<div class="benchmarks-prose">\n'
+        + note
+        + (f"\n<ul>{notes}</ul>" if notes else "")
+        + "\n</div>"
+    )
+    return _sub_section("incomplete", "Runs that did not finish", body)
+
+
+def _earlier_section(campaign: dict) -> str:
+    current = {_configuration(run): run for run in current_runs(campaign)}
+    runs = [run for run in campaign["runs"] if not run["current"]]
+    total = len(campaign["checks"])
+    rows = [
+        _row(
+            [
+                run["model"],
+                run["client"],
+                _EFFORT_LABELS[run["effort"]],
+                _date(run["recordedAt"]),
+                _STATUS_LABELS[run["status"]],
+                f"{_total(run, campaign)}/{total}",
+                _REVIEW_LABELS[run["review"]],
+                _duration(run["activeSeconds"]),
+                _date(current[_configuration(run)]["recordedAt"]),
+            ],
+            run_id=run["id"],
+        )
+        for run in runs
+    ]
+    table = _region(
+        "earlier",
+        "Earlier runs",
+        f"{len(runs)} earlier runs replaced on the board by a retry or rerun",
+        [
+            "Model",
+            "Client",
+            "Effort",
+            "Recorded",
+            "How it ended",
+            "Hidden total",
+            "Review",
+            "Active time",
+            "Replaced by run of",
+        ],
+        rows,
+    )
+    notes = _notes(runs)
+    body = table + ("\n" + _prose(items=notes) if notes else "")
+    return _sub_section("earlier", "Earlier runs", body)
+
+
+def _published_section(campaign: dict) -> str:
+    runs = {run["id"]: run for run in campaign["runs"]}
+    total = len(campaign["checks"])
+    rows = []
+    for published in campaign["publishedComparison"]:
+        published_total = published["acceptance"] + published["robustness"]
+        rerun_total = _total(runs[published["rerunId"]], campaign)
+        rows.append(
+            _row(
+                [
+                    published["model"],
+                    _EFFORT_LABELS[published["effort"]],
+                    f"{published_total}/{total}",
+                    f"{rerun_total}/{total}",
+                    _signed(rerun_total - published_total),
+                    published["result"],
+                ]
+            )
+        )
+    table = _region(
+        "published-comparison",
+        "Published runs without subagent review",
+        "Published runs with operator approval and no subagent review, beside the "
+        "reviewed reruns",
+        [
+            "Model",
+            "Effort",
+            "Published, no subagent review",
+            "Reviewed rerun",
+            "Change",
+            "Published result",
+        ],
+        rows,
+    )
+    return _sub_section("published", "Published runs without subagent review", table)
+
+
+def _results_section(campaign: dict) -> str:
+    parts = [
+        _scoring_section(campaign),
+        _completed_section(campaign),
+        _family_sections(campaign),
+        _checks_section(campaign),
+        _incomplete_section(campaign),
+        _earlier_section(campaign),
+        _published_section(campaign),
+    ]
+    return (
+        '<div class="section benchmarks-section benchmarks-results" '
+        'data-results="full">\n<div class="container">\n'
+        '<details class="bench-details">\n'
+        "<summary>Full results: every run, check, and score</summary>\n"
+        + "\n".join(parts)
+        + "\n</details>\n</div>\n</div>"
+    )
+
+
+def _lists_section(campaign: dict) -> str:
+    not_run = _prose(
+        "Configurations not on the board yet:",
+        items=[
+            f"{_text(entry['model'])}: "
+            + ", ".join(_EFFORT_LABELS[effort] for effort in entry["efforts"])
+            + f". {_text(entry['reason'])}"
+            for entry in campaign["notRun"]
+        ],
+        hook="not-run",
+    )
+    limits = _prose(
+        "Read these results with these limits:",
+        items=[_text(item) for item in campaign["limits"]],
+        hook="limits",
+    )
+    return _section("limits", "Coverage and limits", not_run + "\n" + limits)
+
+
+def render_benchmarks_html(campaign: dict) -> str:
+    """Return the generated block for the benchmarks page."""
+    return "\n".join(
+        [
+            _summary_section(campaign),
+            _charts_section(campaign),
+            _results_section(campaign),
+            _lists_section(campaign),
+        ]
+    )
+
+
+def update_benchmarks_page(website_dir: Path) -> dict:
+    """Validate the snapshot and rewrite the page's generated block."""
+    snapshot = website_dir / "data" / _SNAPSHOT_NAME
+    page_path = website_dir / _PAGE_PATH
+    campaign = json.loads(snapshot.read_text(encoding="utf-8"))
+    validate_benchmark_campaign(campaign)
+    page = _render_page(page_path.read_text(encoding="utf-8"), campaign)
+
+    temporary = page_path.with_name(f".{page_path.name}.tmp")
+    try:
+        temporary.write_text(page, encoding="utf-8")
+        os.replace(temporary, page_path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return campaign
+
+
+def _render_page(page: str, campaign: dict) -> str:
+    if page.count(_START_MARKER) != 1 or page.count(_END_MARKER) != 1:
+        raise ValueError(
+            "The page must contain exactly one generated-block marker pair"
+        )
+    before, rest = page.split(_START_MARKER, 1)
+    if _END_MARKER not in rest:
+        raise ValueError("The generated-block end marker precedes its start marker")
+    _old, after = rest.split(_END_MARKER, 1)
+    return (
+        f"{before}{_START_MARKER}\n{render_benchmarks_html(campaign)}\n"
+        f"{_END_MARKER}{after}"
+    )
+
+
+def _main() -> int:
+    website = Path(__file__).resolve().parents[1] / "website"
+    campaign = update_benchmarks_page(website)
+    current = current_runs(campaign)
+    completed = sum(run["status"] == "completed" for run in current)
+    print(
+        f"Rendered {len(campaign['runs'])} runs ({len(current)} current, "
+        f"{completed} completed) into {website / _PAGE_PATH}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(_main())

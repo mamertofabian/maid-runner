@@ -1,7 +1,54 @@
 # Website deployment
 
 The MAID Runner website is a dependency-free static site deployed by Vercel.
-Its only indexable public URL is `https://maidrunner.dev/`.
+Its indexable public URLs are `https://maidrunner.dev/` (the homepage,
+`index.html`) and `https://maidrunner.dev/benchmarks/` (the benchmarks page,
+`benchmarks/index.html`). The benchmarks page's data block is generated from
+`data/benchmarks-support-triage.json` by
+`uv run python scripts/render_benchmarks_page.py`; edit the JSON, not the
+generated HTML.
+
+## Adding a benchmark run
+
+The benchmarks page is a living leaderboard for the maid-bench Support Triage
+task. When a new model ships, record it with maid-bench, then add the
+recording from this checkout:
+
+```bash
+uv run python scripts/import_benchmark_run.py /path/to/maid-bench/recording \
+  --model-name "Claude Opus 6" --five-hour-pp 12 --weekly-pp 2
+```
+
+The importer reads the recording's `summary.json` (hidden checks, active
+time, review status, and Claude's reported cost) and its lead-agent tokens. For
+Claude it sums every result event in the run's `agent/events.jsonl`, because
+`summary.json` keeps only the last interaction. It makes the run current for
+its model and effort, moves a run it replaces to the earlier runs table,
+removes that model and effort from the not-run list, sets "Last updated", and
+re-renders the page.
+
+Use the exact display name already on the board when you rerun a model
+("Claude Opus 5.5", not "claude opus 5.5"); a name that differs only in
+spelling is rejected, and a genuinely new name starts a new board entry. Quota readings come
+from the operator's maid-bench `quota.tsv`; omit the flags when there is no
+reading and the page shows "not reported".
+
+A run whose `run_status` is `complete` and whose review status is `ready` or
+`fixed-after-final-review` imports as a completed run. Anything else is
+ambiguous, so the importer stops until you pass `--status` (completed,
+quota-exhausted, timed-out, needs-discussion) and `--review`, plus `--note`
+text that explains how the run ended. A recording without a usage receipt (for
+example after a timeout) needs `--fresh-tokens N`, with `--tokens-lower-bound`
+when N is only a floor. An older recording cannot replace a newer current run.
+Run the website tests after an import; the page test pins only the originally
+transcribed runs, so imports need no test edits.
+
+A run that continued in a second session (for example after a quota stop) is
+one board entry, and the importer reads one recording at a time. Add it by
+editing `data/benchmarks-support-triage.json`: the continuation's final
+`grade.results` as `checks`, cumulative `activeSeconds` and `freshTokens`,
+`attempt` set to `continuation`, and a note naming both sessions. Then run
+`uv run python scripts/render_benchmarks_page.py` and the website tests.
 
 ## Vercel project settings
 
@@ -54,8 +101,8 @@ cannot enforce that external setting.
 
 ## Rendered typography tests
 
-`tests/test_website_rendered_typography.py` renders `index.html` and
-`404.html` in headless Chromium and checks the type floor the browser
+`tests/test_website_rendered_typography.py` renders `index.html`,
+`404.html`, and `benchmarks/index.html` in headless Chromium and checks the type floor the browser
 actually applies: no text below 12px, explanatory copy at 15px or larger,
 tracking no tighter than -0.04em, and balanced display headings, across
 phone, tablet, desktop, touch, no-JavaScript, and reduced-motion scenarios.

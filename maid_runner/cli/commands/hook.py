@@ -11,7 +11,7 @@ from maid_runner.core.active_task import resolve_active_manifest
 from maid_runner.core.scope_check import ScopeCheckDecision, scope_check_path
 
 
-_VALID_HOOK_FORMATS = frozenset({"default", "antigravity"})
+_VALID_HOOK_FORMATS = frozenset({"default", "antigravity", "claude"})
 _ANTIGRAVITY_ARG_PATH_KEYS = ("Path", "TargetFile", "path", "file_path")
 
 
@@ -54,26 +54,59 @@ def cmd_hook(args: argparse.Namespace) -> int:
             reason=f"internal-error: {type(exc).__name__}: {exc}",
             active_manifest=active_manifest,
         )
-        print(_serialize_decision(decision, output_format))
-        return 0 if output_format == "antigravity" else 1
+        return _emit_decision(decision, output_format, internal_error=True)
 
-    print(_serialize_decision(decision, output_format))
+    return _emit_decision(
+        decision,
+        output_format,
+        internal_error=decision.reason.startswith("internal-error:"),
+    )
+
+
+def _emit_decision(
+    decision: ScopeCheckDecision, output_format: str, *, internal_error: bool
+) -> int:
     if output_format == "antigravity":
+        print(json.dumps(_antigravity_payload(decision, internal_error)))
         return 0
-    if decision.reason.startswith("internal-error:"):
+    if output_format == "claude":
+        return _emit_claude_decision(decision, internal_error)
+    print(json.dumps(asdict(decision)))
+    if internal_error:
         return 1
     return 0 if decision.decision == "allow" else 2
 
 
-def _serialize_decision(decision: ScopeCheckDecision, output_format: str) -> str:
-    if output_format == "antigravity":
-        return json.dumps(
-            {
-                "decision": decision.decision,
-                "reason": decision.reason,
-            }
-        )
-    return json.dumps(asdict(decision))
+def _antigravity_payload(
+    decision: ScopeCheckDecision, internal_error: bool
+) -> dict[str, str]:
+    """Build an Antigravity PreToolUse result that never auto-approves.
+
+    Antigravity treats ``"decision": "allow"`` as an automatic approval that
+    skips its own write review, so non-deny outcomes omit ``decision`` and
+    leave Antigravity's normal permission flow in place.
+    """
+    if decision.decision == "deny":
+        return {"decision": "deny", "reason": decision.reason}
+    if internal_error:
+        return {"reason": decision.reason}
+    return {}
+
+
+def _emit_claude_decision(decision: ScopeCheckDecision, internal_error: bool) -> int:
+    """Follow Claude Code's command-hook exit-code protocol.
+
+    Exit 0 with no output keeps Claude's normal permission flow, exit 2 blocks
+    the tool call and feeds stderr back, and exit 1 is a visible non-blocking
+    error.
+    """
+    if decision.decision == "deny":
+        print(f"maid scope-check: {decision.reason}", file=sys.stderr)
+        return 2
+    if internal_error:
+        print(f"maid scope-check: {decision.reason}", file=sys.stderr)
+        return 1
+    return 0
 
 
 def _resolve_hook_inputs(args: argparse.Namespace) -> tuple[str, str]:
@@ -92,12 +125,28 @@ def _resolve_hook_inputs(args: argparse.Namespace) -> tuple[str, str]:
 
 
 def _stdin_project_root(payload: object) -> str:
-    if not isinstance(payload, dict) or "cwd" not in payload or payload["cwd"] is None:
+    if not isinstance(payload, dict):
         return "."
+    if payload.get("cwd") is None:
+        return _workspace_paths_root(payload.get("workspacePaths"))
     cwd = payload["cwd"]
     if not isinstance(cwd, str) or not cwd.strip():
         raise ValueError("stdin JSON object cwd field must be a non-empty string")
     return cwd
+
+
+def _workspace_paths_root(workspace_paths: object) -> str:
+    """Use Antigravity's explicit workspace root when stdin carries no cwd."""
+    if workspace_paths is None or workspace_paths == []:
+        return "."
+    if not isinstance(workspace_paths, list):
+        raise ValueError("stdin JSON object workspacePaths field must be a list")
+    first = workspace_paths[0]
+    if not isinstance(first, str) or not first.strip():
+        raise ValueError(
+            "stdin JSON object workspacePaths[0] must be a non-empty string"
+        )
+    return first
 
 
 def _stdin_payload_path(payload: object) -> object:
