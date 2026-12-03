@@ -477,6 +477,13 @@ def _percent(value: float) -> str:
     return f"{max(0.0, min(100.0, value)):.2f}%"
 
 
+def _whole_percent(part: int, whole: int) -> str:
+    """Share as a whole percent, halves rounded up: 3 of 7 -> "43%"."""
+    if whole == 0:
+        return "0%"
+    return f"{math.floor(part * 100 / whole + 0.5)}%"
+
+
 def _missed(run: dict, checks: list[dict]) -> str:
     missed = [check["id"] for check in checks if run["checks"][check["id"]] != "passed"]
     return ", ".join(missed) or "None"
@@ -520,15 +527,6 @@ def _outcome(run: dict) -> str:
     if run["status"] == "completed":
         return _REVIEW_LABELS[run["review"]]
     return _STATUS_LABELS[run["status"]]
-
-
-def _run_title(run: dict, campaign: dict) -> str:
-    total = len(campaign["checks"])
-    return (
-        f"{run['model']}, {_EFFORT_LABELS[run['effort']]} ({run['client']}): "
-        f"{_total(run, campaign)}/{total} hidden checks, "
-        f"{_duration(run['activeSeconds'])}, {_outcome(run)}"
-    )
 
 
 # --------------------------------------------------------------------------
@@ -603,19 +601,56 @@ def _notes_block(chart: str, paragraphs: list[str]) -> str:
     )
 
 
-def _legend(families: list[str], baseline: tuple[int, int] | None = None) -> str:
-    items = "".join(
-        f'<li><span class="bench-swatch" data-family="{family}" aria-hidden="true">'
-        f"</span>{_text(_FAMILY_SHORT[family])}</li>"
-        for family in families
+def _tip(title: str, subtitle: str, lead: tuple[str, str], rows: list) -> str:
+    """A data-tip attribute: the structured tooltip page script draws."""
+    data = {
+        "title": title,
+        "subtitle": subtitle,
+        "lead": {"value": lead[0], "label": lead[1]},
+        "rows": [[label, value] for label, value in rows],
+    }
+    return f' data-tip="{_attr(json.dumps(data, ensure_ascii=False))}"'
+
+
+def _run_name(run: dict) -> str:
+    return f"{run['model']} · {_EFFORT_LABELS[run['effort']]}"
+
+
+def _legend_toggle(
+    attribute: str, value: str, label: str, swatch: str = "", family: str = ""
+) -> str:
+    colour = f' data-family="{family}"' if family else ""
+    return (
+        # Disabled until website/script.js enables it: without JavaScript a
+        # toggle is a label, not a focusable button that does nothing.
+        f'<button type="button" class="bench-legend-toggle" disabled '
+        f'data-toggle-attr="{attribute}" data-toggle-value="{_attr(value)}">'
+        f'<span class="bench-swatch{swatch}"{colour} aria-hidden="true"></span>'
+        f"<span>{_text(label)}</span></button>"
     )
-    if baseline is not None:
-        items += (
-            '<li><span class="bench-swatch bench-swatch-baseline" '
-            'aria-hidden="true"></span>'
-            f"Untouched baseline ({baseline[0]}/{baseline[1]})</li>"
-        )
-    return f'<ul class="bench-legend" aria-label="Legend">{items}</ul>'
+
+
+def _legend(toggles: list[str], static: str = "") -> str:
+    """Series toggles below a plot. Without JavaScript they read as labels."""
+    return (
+        '<div class="bench-legend" role="group" aria-label="Legend: show or hide '
+        'series">'
+        + "".join(toggles)
+        + static
+        + '<button type="button" class="bench-show-all" hidden>Show all</button>'
+        + '<span class="bench-legend-hint">Click or tap to hide or show · double-click '
+        + "to show only one</span></div>"
+    )
+
+
+def _family_legend(families: list[str], static: str = "") -> str:
+    return _legend(
+        [
+            _legend_toggle("family", family, _FAMILY_SHORT[family], family=family)
+            for family in families
+        ],
+        static,
+    )
 
 
 def _figure(chart: str, title: str, description: str, body: str) -> str:
@@ -739,9 +774,9 @@ def _summary_section(campaign: dict) -> str:
     )
 
 
-def _bar_row(label: str, value: str, width: float, attributes: str, title: str) -> str:
+def _bar_row(label: str, value: str, width: float, attributes: str, tip: str) -> str:
     return (
-        f'<div class="bench-bar-row"{attributes} title="{_attr(title)}">'
+        f'<div class="bench-bar-row bench-mark"{attributes}{tip}>'
         f'<span class="bench-bar-label">{_text(label)}</span>'
         f'<span class="bench-bar-track"><span class="bench-bar" '
         f'style="width: {_percent(width)}"></span></span>'
@@ -824,24 +859,43 @@ def _criteria_chart(campaign: dict) -> str:
         ),
     ]
     step = 100 / (len(columns) - 1)
+    checks = campaign["checks"]
+    tips = {}
+    for run in ordered:
+        acceptance, robustness = hidden_check_totals(run, checks)
+        tips[run["id"]] = _tip(
+            _run_name(run),
+            run["client"],
+            (f"{composite_score(run, campaign):.2f}", "composite /100"),
+            [
+                ("Acceptance", f"{acceptance}/{acceptance_total}"),
+                ("Robustness", f"{robustness}/{robustness_total}"),
+                ("Review", _REVIEW_LABELS[run["review"]]),
+                ("Active time", _duration(run["activeSeconds"])),
+                ("Fresh tokens", _tokens(run)),
+            ],
+        )
     paths = []
+    vertices = []
     for run in reversed(ordered):
-        points = [
-            f"{index * step:.2f} {max(0.0, min(100.0, y(run))):.2f}"
+        coordinates = [
+            (index * step, max(0.0, min(100.0, y(run))))
             for index, (_k, _l, _t, _b, y) in enumerate(columns)
         ]
-        d = f'M {" L ".join(points)}'
-        title = (
-            f"{_text(_run_title(run, campaign))}; composite "
-            f"{composite_score(run, campaign):.2f}"
-        )
+        d = "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in coordinates)
+        hook = f'data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"'
         paths.append(
-            f'<path class="bench-line" data-run-id="{_attr(run["id"])}" '
-            f'data-family="{run["family"]}" d="{d}"></path>'
+            f'<path class="bench-line bench-mark" {hook} d="{d}"'
+            f'{tips[run["id"]]}></path>'
             # A wide transparent stroke on top makes the line easy to point
             # at or tap without thickening what the reader sees.
-            f'<path class="bench-hit" data-run-id="{_attr(run["id"])}" d="{d}">'
-            f"<title>{title}</title></path>"
+            f'<path class="bench-hit bench-mark" {hook} d="{d}"'
+            f'{tips[run["id"]]}></path>'
+        )
+        vertices.extend(
+            f'<span class="bench-vertex bench-mark" {hook} '
+            f'style="left: {_percent(x)}; top: {_percent(y)}"></span>'
+            for x, y in coordinates
         )
     axes = "".join(
         f'<line class="bench-axis-line" x1="{index * step:.2f}" y1="0" '
@@ -864,8 +918,10 @@ def _criteria_chart(campaign: dict) -> str:
         for index, (_k, _l, _t, bottom, _y) in enumerate(columns)
     )
     runs = "".join(
-        f'<li><button type="button" class="bench-run-toggle" '
-        f'data-run-id="{_attr(run["id"])}" data-family="{run["family"]}">'
+        f'<li><button type="button" class="bench-run-toggle" disabled '
+        f'data-run-id="{_attr(run["id"])}" data-family="{run["family"]}" '
+        f'data-toggle-attr="run-id" data-toggle-value="{_attr(run["id"])}"'
+        f'{tips[run["id"]]}>'
         f'<span class="bench-swatch" data-family="{run["family"]}" aria-hidden="true">'
         f"</span><span>{_text(run['model'])} · {_EFFORT_LABELS[run['effort']]}</span>"
         f'<span class="bench-run-score">{composite_score(run, campaign):.2f}</span>'
@@ -873,8 +929,7 @@ def _criteria_chart(campaign: dict) -> str:
         for run in ordered
     )
     body = (
-        _legend(_families_present(ordered))
-        + '\n<div class="bench-parallel-scroll" role="region" tabindex="0" '
+        '<div class="bench-parallel-scroll" role="region" tabindex="0" '
         + 'aria-label="Criteria chart; scrolls sideways on narrow screens">'
         + '<div class="bench-parallel">'
         + f'<div class="bench-axis-names" aria-hidden="true">{names}</div>'
@@ -886,14 +941,18 @@ def _criteria_chart(campaign: dict) -> str:
         + 'criterion value is in the full results tables.">'
         + axes
         + "".join(paths)
-        + "</svg></div>"
+        + "</svg>"
+        + f'<div class="bench-vertices" aria-hidden="true">{"".join(vertices)}</div>'
+        + "</div>"
         + f'<div class="bench-axis-ends" aria-hidden="true">{bottoms}</div>'
         + "</div></div>\n"
-        + '<p class="bench-runs-caption">Runs, by hidden checks passed, then '
+        + _family_legend(_families_present(ordered))
+        + '\n<p class="bench-runs-caption">Runs, by hidden checks passed, then '
         + "review outcome, then active time, with composite score. Point at a "
-        + "run or a line to highlight it; click or tap to keep it highlighted."
+        + "line or a run for its values; click a line to keep it highlighted, "
+        + "and click a run below to hide or show its line."
         + "</p>\n"
-        + f'<ol class="bench-parallel-runs">{runs}</ol>'
+        + f'<ol class="bench-parallel-runs" aria-label="Runs: show or hide each line">{runs}</ol>'
     )
     figure = _figure(
         "criteria",
@@ -925,26 +984,45 @@ def _hidden_checks_chart(campaign: dict) -> str:
     ordered = order_completed_runs(campaign)
     total = len(campaign["checks"])
     baseline = _baseline_total(campaign)
-    rows = [
-        _bar_row(
-            f"{run['model']} · {_EFFORT_LABELS[run['effort']]}",
-            f"{_total(run, campaign)}/{total}",
-            _total(run, campaign) / total * 100,
-            f' data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"',
-            _run_title(run, campaign),
+    acceptance_total, robustness_total = _kind_counts(campaign["checks"])
+    rows = []
+    for run in ordered:
+        acceptance, robustness = hidden_check_totals(run, campaign["checks"])
+        rows.append(
+            _bar_row(
+                _run_name(run),
+                f"{_total(run, campaign)}/{total}",
+                _total(run, campaign) / total * 100,
+                f' data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"',
+                _tip(
+                    _run_name(run),
+                    run["client"],
+                    (f"{_total(run, campaign)}/{total}", "hidden checks"),
+                    [
+                        ("Acceptance", f"{acceptance}/{acceptance_total}"),
+                        ("Robustness", f"{robustness}/{robustness_total}"),
+                        ("Missed checks", _missed(run, campaign["checks"])),
+                        ("Review", _REVIEW_LABELS[run["review"]]),
+                        ("Active time", _duration(run["activeSeconds"])),
+                    ],
+                ),
+            )
         )
-        for run in ordered
-    ]
     figure = _figure(
         "hidden-checks",
         "Hidden checks passed",
         f"Each bar is one model and effort's current completed run, out of "
         f"{total} hidden checks the agent never saw.",
-        _legend(_families_present(ordered), baseline=(baseline, total))
-        + f'\n<div class="bench-bars bench-bars-baseline" '
+        f'<div class="bench-bars bench-bars-baseline" '
         f'style="--baseline: {_percent(baseline / total * 100)}">\n'
         + "\n".join(rows)
-        + "\n</div>",
+        + "\n</div>\n"
+        + _family_legend(
+            _families_present(ordered),
+            '<span class="bench-legend-static"><span class="bench-swatch '
+            'bench-swatch-baseline" aria-hidden="true"></span>'
+            f"Untouched baseline ({baseline}/{total})</span>",
+        ),
     )
     notes: list[str] = []
     if ordered:
@@ -985,11 +1063,20 @@ def _time_chart(campaign: dict) -> str:
     for run in ordered:
         left = run["activeSeconds"] / x_max * 100
         bottom = (_total(run, campaign) - baseline) / span * 100
+        tip = _tip(
+            _run_name(run),
+            run["client"],
+            (f"{_total(run, campaign)}/{total}", "hidden checks"),
+            [
+                ("Active time", _duration(run["activeSeconds"])),
+                ("Review", _REVIEW_LABELS[run["review"]]),
+                ("Composite", f"{composite_score(run, campaign):.2f}"),
+            ],
+        )
         dots.append(
-            f'<span class="bench-dot" data-run-id="{_attr(run["id"])}" '
+            f'<span class="bench-dot bench-mark" data-run-id="{_attr(run["id"])}" '
             f'data-family="{run["family"]}" '
-            f'style="left: {_percent(left)}; bottom: {_percent(bottom)}" '
-            f'title="{_attr(_run_title(run, campaign))}"></span>'
+            f'style="left: {_percent(left)}; bottom: {_percent(bottom)}"{tip}></span>'
         )
     minutes = int(x_max // 60)
     step = 15 if minutes >= 30 else 5
@@ -1010,8 +1097,7 @@ def _time_chart(campaign: dict) -> str:
         f"Each dot is a current completed run. Higher passed more hidden checks; "
         f"further left finished sooner. The vertical axis starts at the untouched "
         f"baseline ({baseline}/{total}).",
-        _legend(_families_present(ordered))
-        + '\n<div class="bench-scatter-frame">'
+        '<div class="bench-scatter-frame">'
         + f'<div class="bench-axis-y" aria-hidden="true">{y_ticks}</div>'
         + '<div class="bench-scatter" role="img" aria-label="Hidden checks passed '
         + "against active minutes for each completed run; values are in the "
@@ -1020,7 +1106,8 @@ def _time_chart(campaign: dict) -> str:
         + "</div>"
         + f'<div class="bench-axis-x" aria-hidden="true">{x_ticks}</div>'
         + '<p class="bench-axis-title">Active minutes</p>'
-        + "</div>",
+        + "</div>\n"
+        + _family_legend(_families_present(ordered)),
     )
     notes: list[str] = []
     if ordered:
@@ -1050,30 +1137,41 @@ def _checks_chart(campaign: dict) -> str:
             (passed / completed * 100) if completed else 0.0,
             f' data-check-id="{_attr(check["id"])}" data-kind="{check["kind"]}"'
             f' data-baseline="{check["baseline"]}"',
-            f"{check['id']}: passed by {passed} of {completed} completed runs"
-            + (
-                "; the untouched baseline already passes it"
-                if check["baseline"] == "pass"
-                else ""
+            _tip(
+                check["id"],
+                check["description"],
+                (f"{passed}/{completed}", "completed runs passed it"),
+                [
+                    ("Kind", _KIND_LABELS[check["kind"]]),
+                    ("Pass rate", _whole_percent(passed, completed)),
+                    (
+                        "Untouched baseline",
+                        "Passes" if check["baseline"] == "pass" else "Fails",
+                    ),
+                ],
             ),
         )
         for check, passed in counts
     ]
-    legend = (
-        '<ul class="bench-legend" aria-label="Legend">'
-        '<li><span class="bench-swatch" aria-hidden="true"></span>'
-        "Fails on the untouched baseline</li>"
-        '<li><span class="bench-swatch bench-swatch-muted" aria-hidden="true">'
-        "</span>Already passed by the untouched baseline</li></ul>"
+    legend = _legend(
+        [
+            _legend_toggle("baseline", "fail", "Fails on the untouched baseline"),
+            _legend_toggle(
+                "baseline",
+                "pass",
+                "Already passed by the untouched baseline",
+                " bench-swatch-muted",
+            ),
+        ]
     )
     figure = _figure(
         "checks",
         "Which hidden checks agents pass",
         f"Share of the {completed} current completed runs that passed each check.",
-        legend
-        + '\n<div class="bench-bars bench-bars-checks">\n'
+        '<div class="bench-bars bench-bars-checks">\n'
         + "\n".join(rows)
-        + "\n</div>",
+        + "\n</div>\n"
+        + legend,
     )
     acceptance = [c["id"] for c in campaign["checks"] if c["kind"] == "acceptance"]
     robustness = [c["id"] for c in campaign["checks"] if c["kind"] == "robustness"]
@@ -1105,34 +1203,49 @@ def _published_chart(campaign: dict) -> str:
         low, high = sorted((before / total * 100, after / total * 100))
         same = " bench-dumbbell-same" if before == after else ""
         unchanged = " (unchanged)" if before == after else ""
+        rerun = runs[row["rerunId"]]
+        tip = _tip(
+            f"{row['model']} · {_EFFORT_LABELS[row['effort']]}",
+            rerun["client"],
+            (f"{before} → {after}", f"hidden checks{unchanged}"),
+            [
+                ("Published, no subagent review", f"{before}/{total}"),
+                ("Reviewed rerun", f"{after}/{total}"),
+                ("Change", _signed(after - before)),
+            ],
+        )
         rows.append(
             f'<div class="bench-dumbbell-row{same}" '
-            f'data-rerun-id="{_attr(row["rerunId"])}" '
-            f'title="{_attr(row["model"])}, {_EFFORT_LABELS[row["effort"]]}: '
-            f'published {before}/{total}, reviewed rerun {after}/{total}{unchanged}">'
+            f'data-rerun-id="{_attr(row["rerunId"])}"{tip}>'
             f'<span class="bench-bar-label">{_text(row["model"])} · '
             f'{_EFFORT_LABELS[row["effort"]]}</span>'
             f'<span class="bench-dumbbell-track">'
             f'<span class="bench-dumbbell-line" style="left: {_percent(low)}; '
             f'width: {_percent(high - low)}"></span>'
-            f'<span class="bench-dumbbell-from" style="left: {_percent(before / total * 100)}"></span>'
-            f'<span class="bench-dumbbell-to" style="left: {_percent(after / total * 100)}"></span>'
+            '<span class="bench-dumbbell-from bench-mark" data-series="published" '
+            f'style="left: {_percent(before / total * 100)}"></span>'
+            '<span class="bench-dumbbell-to bench-mark" data-series="rerun" '
+            f'style="left: {_percent(after / total * 100)}"></span>'
             "</span>"
             f'<span class="bench-bar-value">{before} → {after}</span></div>'
         )
-    legend = (
-        '<ul class="bench-legend" aria-label="Protocol">'
-        '<li><span class="bench-swatch bench-swatch-from" aria-hidden="true"></span>'
-        "Published, no subagent review</li>"
-        '<li><span class="bench-swatch bench-swatch-to" aria-hidden="true"></span>'
-        "Reviewed rerun</li></ul>"
+    legend = _legend(
+        [
+            _legend_toggle(
+                "series",
+                "published",
+                "Published, no subagent review",
+                " bench-swatch-from",
+            ),
+            _legend_toggle("series", "rerun", "Reviewed rerun", " bench-swatch-to"),
+        ]
     )
     figure = _figure(
         "published",
         "Published runs against reviewed reruns",
         f"Hidden checks passed out of {total}, for the published Codex "
         "configurations that have a reviewed rerun on this board.",
-        legend + '\n<div class="bench-bars">\n' + "\n".join(rows) + "\n</div>",
+        '<div class="bench-bars">\n' + "\n".join(rows) + "\n</div>\n" + legend,
     )
     changes = [
         _total(runs[row["rerunId"]], campaign) - (row["acceptance"] + row["robustness"])

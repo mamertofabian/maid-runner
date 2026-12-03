@@ -892,6 +892,17 @@ def _with_class(marks: list[dict], name: str) -> list[dict]:
     return [mark for mark in marks if name in (mark.get("class") or "").split()]
 
 
+def _tip(mark: dict) -> dict:
+    """The structured tooltip a chart mark carries in data-tip."""
+    raw = mark.get("data-tip")
+    assert raw, mark
+    return json.loads(raw)
+
+
+def _tip_text(mark: dict) -> str:
+    return json.dumps(_tip(mark), ensure_ascii=False)
+
+
 def _percent(style: str | None, prop: str) -> float:
     match = re.search(rf"(?:^|;)\s*{prop}:\s*([\d.]+)%", style or "")
     assert match, (prop, style)
@@ -956,7 +967,7 @@ def test_render_hidden_checks_chart_draws_one_bar_per_current_completed_run() ->
         75.0,
         50.0,
     ]
-    assert all(row.get("title") for row in rows)
+    assert all(_tip(row)["title"] for row in rows)
     legend = _visible(
         html.split('data-chart="hidden-checks"', 1)[1].split("</figure>", 1)[0]
     )
@@ -1073,7 +1084,7 @@ def test_render_time_chart_places_runs_by_time_and_checks() -> None:
     assert _percent(dots["d"]["style"], "bottom") == pytest.approx(50.0, abs=0.01)
     assert _percent(dots["h"]["style"], "bottom") == pytest.approx(0.0, abs=0.01)
     assert dots["a"]["data-family"] == "claude"
-    assert "Model A" in (dots["a"].get("title") or "")
+    assert _tip(dots["a"])["title"] == "Model A · High"
 
 
 def test_render_check_chart_shows_pass_rate_per_check() -> None:
@@ -1108,8 +1119,8 @@ def test_render_published_chart_connects_published_and_rerun_scores() -> None:
     assert [row["data-rerun-id"] for row in rows] == ["b"]
     assert _percent(before[0]["style"], "left") == pytest.approx(100.0, abs=0.01)
     assert _percent(after[0]["style"], "left") == pytest.approx(75.0, abs=0.01)
-    assert "4/4" in (rows[0].get("title") or "")
-    assert "3/4" in (rows[0].get("title") or "")
+    assert "4/4" in _tip_text(rows[0])
+    assert "3/4" in _tip_text(rows[0])
     assert "bench-dumbbell-same" not in (rows[0].get("class") or "")
 
 
@@ -1124,7 +1135,7 @@ def test_render_published_chart_marks_unchanged_scores() -> None:
 
     # Equal scores would hide one marker under the other; the row says so.
     assert "bench-dumbbell-same" in (row.get("class") or "").split()
-    assert "unchanged" in (row.get("title") or "")
+    assert "unchanged" in _tip_text(row)
 
 
 def test_render_explains_each_chart_below_it() -> None:
@@ -1264,3 +1275,201 @@ def test_update_benchmarks_page_leaves_page_untouched_on_failure(
             pytest.fail(f"updated the page despite: {name}")
 
         assert page_path.read_text(encoding="utf-8") == original, name
+
+
+def _figure_markup(html: str, chart: str) -> str:
+    return html.split(f'data-chart="{chart}"', 1)[1].split("</figure>", 1)[0]
+
+
+_CHARTS = ("criteria", "hidden-checks", "time", "checks", "published")
+
+
+def test_render_charts_carry_no_native_tooltips() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    html = render_benchmarks_html(_campaign())
+    marks = _marks(html)
+
+    # Native title tooltips appear only after a delay; the page draws its own.
+    for chart in _CHARTS:
+        figure = _figure_markup(html, chart)
+        assert " title=" not in figure, chart
+        assert "<title>" not in figure, chart
+        assert all("title" not in mark for mark in marks[chart]), chart
+
+
+def test_render_run_marks_carry_structured_tooltips() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    marks = _marks(render_benchmarks_html(_campaign()))
+    composite_tip = {
+        "title": "Model A · High",
+        "subtitle": "Claude Code",
+        "lead": {"value": "97.67", "label": "composite /100"},
+        "rows": [
+            ["Acceptance", "2/2"],
+            ["Robustness", "2/2"],
+            ["Review", "Ready"],
+            ["Active time", "10m 00s"],
+            ["Fresh tokens", "100,000"],
+        ],
+    }
+
+    criteria = [m for m in marks["criteria"] if m.get("data-run-id") == "a"]
+    for name in ("bench-line", "bench-hit", "bench-run-toggle"):
+        (mark,) = _with_class(criteria, name)
+        assert _tip(mark) == composite_tip, name
+    (row,) = [
+        r
+        for r in _with_class(marks["hidden-checks"], "bench-bar-row")
+        if r["data-run-id"] == "a"
+    ]
+    assert _tip(row) == {
+        "title": "Model A · High",
+        "subtitle": "Claude Code",
+        "lead": {"value": "4/4", "label": "hidden checks"},
+        "rows": [
+            ["Acceptance", "2/2"],
+            ["Robustness", "2/2"],
+            ["Missed checks", "None"],
+            ["Review", "Ready"],
+            ["Active time", "10m 00s"],
+        ],
+    }
+    (dot,) = [
+        d for d in _with_class(marks["time"], "bench-dot") if d["data-run-id"] == "a"
+    ]
+    assert _tip(dot) == {
+        "title": "Model A · High",
+        "subtitle": "Claude Code",
+        "lead": {"value": "4/4", "label": "hidden checks"},
+        "rows": [
+            ["Active time", "10m 00s"],
+            ["Review", "Ready"],
+            ["Composite", "97.67"],
+        ],
+    }
+
+
+def test_render_check_and_published_marks_carry_structured_tooltips() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    marks = _marks(render_benchmarks_html(_campaign()))
+    check = _with_class(marks["checks"], "bench-bar-row")[0]
+    published = _with_class(marks["published"], "bench-dumbbell-row")[0]
+
+    # H1 passed by 3 of the 7 current completed runs: 42.86%, shown whole.
+    assert _tip(check) == {
+        "title": "H1",
+        "subtitle": "First acceptance check.",
+        "lead": {"value": "3/7", "label": "completed runs passed it"},
+        "rows": [
+            ["Kind", "Acceptance"],
+            ["Pass rate", "43%"],
+            ["Untouched baseline", "Fails"],
+        ],
+    }
+    assert _tip(published) == {
+        "title": "Model B · High",
+        "subtitle": "Antigravity CLI",
+        "lead": {"value": "4 → 3", "label": "hidden checks"},
+        "rows": [
+            ["Published, no subagent review", "4/4"],
+            ["Reviewed rerun", "3/4"],
+            ["Change", "−1"],
+        ],
+    }
+
+
+def test_render_tooltips_escape_snapshot_text() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    campaign = _campaign()
+    # Rename run a and a0, the earlier run it replaced, so the board stays valid.
+    for run in campaign["runs"]:
+        if run["id"] in ("a", "a0"):
+            run["model"] = 'Model "A" <b>'
+
+    html = render_benchmarks_html(campaign)
+    marks = _marks(html)
+    (row,) = [
+        r
+        for r in _with_class(marks["hidden-checks"], "bench-bar-row")
+        if r["data-run-id"] == "a"
+    ]
+
+    assert _tip(row)["title"] == 'Model "A" <b> · High'
+    assert "<b>" not in _figure_markup(html, "hidden-checks")
+
+
+_EXPECTED_TOGGLES = {
+    "criteria": [("family", "claude"), ("family", "gemini"), ("family", "gpt")]
+    + [("run-id", run) for run in ("a", "d", "f", "i", "b", "g", "h")],
+    "hidden-checks": [("family", "claude"), ("family", "gemini"), ("family", "gpt")],
+    "time": [("family", "claude"), ("family", "gemini"), ("family", "gpt")],
+    "checks": [("baseline", "fail"), ("baseline", "pass")],
+    "published": [("series", "published"), ("series", "rerun")],
+}
+
+
+def test_render_legends_sit_below_each_plot_as_series_toggles() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    html = render_benchmarks_html(_campaign())
+    marks = _marks(html)
+
+    for chart, expected in _EXPECTED_TOGGLES.items():
+        toggles = [m for m in marks[chart] if m.get("data-toggle-attr")]
+        series = _with_class(marks[chart], "bench-mark")
+        assert all(t["tag"] == "button" for t in toggles), chart
+        assert all(t.get("type") == "button" for t in toggles), chart
+        # Inert until the page script enables them: no focusable dead buttons.
+        assert all("disabled" in t for t in toggles), chart
+        assert [
+            (t["data-toggle-attr"], t["data-toggle-value"]) for t in toggles
+        ] == expected, chart
+        # Every toggle controls at least one mark, and every mark has a toggle.
+        for toggle in toggles:
+            attribute = "data-" + toggle["data-toggle-attr"]
+            assert any(
+                m.get(attribute) == toggle["data-toggle-value"] for m in series
+            ), (chart, toggle)
+        for mark in series:
+            assert any(
+                mark.get("data-" + t["data-toggle-attr"]) == t["data-toggle-value"]
+                for t in toggles
+            ), (chart, mark)
+        # The legend follows the plot: it is read after the marks it labels.
+        figure = _figure_markup(html, chart)
+        assert figure.index('class="bench-legend') > figure.rindex("bench-mark"), chart
+
+
+def test_render_published_markers_are_series_marks() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    marks = _marks(render_benchmarks_html(_campaign()))["published"]
+
+    (before,) = _with_class(marks, "bench-dumbbell-from")
+    (after,) = _with_class(marks, "bench-dumbbell-to")
+    assert "bench-mark" in before["class"].split()
+    assert before["data-series"] == "published"
+    assert "bench-mark" in after["class"].split()
+    assert after["data-series"] == "rerun"
+
+
+def test_render_criteria_chart_marks_each_runs_value_on_every_column() -> None:
+    from scripts.render_benchmarks_page import render_benchmarks_html
+
+    marks = _marks(render_benchmarks_html(_campaign()))["criteria"]
+    vertices = _with_class(marks, "bench-vertex")
+    line = {m["data-run-id"]: m for m in _with_class(marks, "bench-line")}["a"]
+
+    assert len(vertices) == 7 * 6
+    own = [v for v in vertices if v["data-run-id"] == "a"]
+    assert all(v["data-family"] == "claude" for v in own)
+    points = [
+        tuple(float(n) for n in point.split()) for point in line["d"][2:].split(" L ")
+    ]
+    assert [
+        (_percent(v["style"], "left"), _percent(v["style"], "top")) for v in own
+    ] == pytest.approx(points, abs=0.01)

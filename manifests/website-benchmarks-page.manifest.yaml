@@ -127,7 +127,7 @@ description: |
          data-notes="..."> (the user asked for explanations below charts):
          - criteria (first; the user asked for one unified chart): a
            parallel-coordinates chart with one SVG <path class="bench-line">
-           per current completed run (data-run-id, data-family, a <title>),
+           per current completed run (data-run-id, data-family),
            drawn in reverse order_completed_runs order so leading runs sit
            on top, crossing six columns (.bench-axis-name data-column
            acceptance, robustness, review, duration, tokens, composite) at
@@ -139,29 +139,28 @@ description: |
            freshTokens/token axis*100 for tokens (the axis is the largest
            plotted count rounded up to one significant digit, labelled
            compactly, e.g. "800K"), and 100 - composite. The path d is
-           "M x y L x y ..." with two decimals. Axis names and end values are
+           "M x y L x y ..." with two decimals. Each run also has one HTML
+           .bench-vertex (data-run-id, data-family) per column at style
+           left/top = that point, shown while the run is highlighted. Axis
+           names and end values are
            HTML (so they keep the type floor); the chart sits in a labelled,
-           focusable role="region" that scrolls sideways on narrow screens,
+           focusable role="region" that scrolls sideways on narrow screens
+           (and never on screens wide enough for it, edge markers included),
            and axis labels never overlap. A run list of <button
            class="bench-run-toggle" data-run-id> items, in
            order_completed_runs order with model, effort, and composite,
-           labels the lines. Each line has a wide transparent
+           labels the lines below the chart. Each line has a wide transparent
            <path class="bench-hit"> on top as its pointer and tap target.
-           website/script.js previews a run on mouse hover or keyboard
-           (focus-visible) focus and pins it on click or tap (a second click
-           unpins, keeping any preview still in place); pointer and focus
-           previews are tracked separately so one ending never erases the
-           other; previews fall back to
-           the pinned run, taps and clicks never preview, so a run tapped off
-           loses its highlight and pressed look, and
-           aria-pressed reflects only the pinned run (data-active-run on the
-           figure, is-active on its line, others dimmed). Without
+           Hovering a line or run button, or keyboard (focus-visible) focus
+           on a run button, highlights the run (data-active-run on the
+           figure, is-active on its line, others dimmed); clicking or tapping
+           a line pins it until a second click on it, a click or tap
+           elsewhere, or Escape. Without
            JavaScript a line still highlights under the pointer through CSS. Notes say "up is
            better" on every column and name the highest composite with the
            weights, which are an operator choice.
          - hidden-checks: one .bench-bar-row per current completed run in
-           order_completed_runs order (data-run-id, data-family, title with
-           the run's details), a .bench-bar whose style width is the hidden
+           order_completed_runs order (data-run-id, data-family), a .bench-bar whose style width is the hidden
            total over all checks, and the "N/M" value at the bar end; a
            legend names each family present. Notes state "{k} of {n}
            completed runs passed {best}/{M}" and "Missed most often: {id}
@@ -170,7 +169,7 @@ description: |
            bar is a single run" with repeat runs not measured, so the order is
            not a ranking.
          - time: a .bench-dot per current completed run (data-run-id,
-           data-family, title) placed with style left = activeSeconds /
+           data-family) placed with style left = activeSeconds /
            max(timeLimitSeconds, slowest plotted run) and bottom = (hidden
            total - baseline total) / (check count - baseline total),
            clamped to 0-100%; axis labels in minutes and checks. Notes
@@ -182,14 +181,70 @@ description: |
            muted, with the legend item "Already passed by the untouched
            baseline", so a full bar there is not read as an achievement.
          - published: one .bench-dumbbell-row per published comparison
-           (data-rerun-id, title with both totals), a .bench-dumbbell-from
-           at left = published total / M and a .bench-dumbbell-to at the
+           (data-rerun-id), a .bench-dumbbell-from (data-series published)
+           at left = published total / M and a .bench-dumbbell-to (data-series rerun) at the
            reviewed rerun's total / M, with a legend; equal totals add the
-           class bench-dumbbell-same and "(unchanged)" to the title, because
+           class bench-dumbbell-same and "(unchanged)" to the tooltip, because
            one marker would otherwise hide the other. Notes say the
            protocols differ in more than review.
-         Percentages are written with two decimals ("75.00%"). Marks carry
-         a title attribute for hover, and every value is also in the tables.
+         Percentages are written with two decimals ("75.00%").
+         Tooltips and legend toggles (the user asked for an immediate,
+         formatted tooltip instead of the browser's delayed native one, and
+         for toggling items from the labels below a chart): no chart
+         element has a title attribute or an SVG <title>. Every hover target
+         carries data-tip, a JSON object {"title", "subtitle", "lead":
+         {"value", "label"}, "rows": [[label, value], ...]}. Run marks
+         (criteria lines, hit paths, and run buttons; hidden-checks rows;
+         time dots) are titled "{model} · {Effort}" with the client as
+         subtitle. Criteria: lead the composite, "composite /100"; rows
+         Acceptance, Robustness, Review, Active time, Fresh tokens.
+         Hidden-checks: lead "N/M", "hidden checks"; rows Acceptance,
+         Robustness, Missed checks, Review, Active time. Time: lead "N/M",
+         "hidden checks"; rows Active time, Review, Composite. Checks rows:
+         title the id, subtitle the description, lead "p/n", "completed
+         runs passed it"; rows Kind, Pass rate (whole percent, half up),
+         Untouched baseline (Passes|Fails). Published rows: titled like run
+         marks with the rerun's client, lead "{before} → {after}", "hidden
+         checks" (plus " (unchanged)" when equal); rows "Published, no
+         subagent review", "Reviewed rerun", Change. Every value is
+         formatted as in the tables and the tooltip text is escaped.
+         Series marks carry class bench-mark: criteria lines, hit paths,
+         and vertices; hidden-checks and checks rows; time dots; published
+         markers. Each chart's legend follows its plot (it sits below it)
+         as a .bench-legend group of <button type="button" disabled
+         class="bench-legend-toggle" data-toggle-attr data-toggle-value>
+         that controls the bench-mark elements whose data-{attr} equals
+         the value: family (in family order) for criteria, hidden-checks,
+         and time; baseline fail then pass for checks; series published
+         then rerun for the published chart. The hidden-checks baseline
+         stays a static legend item. Each criteria run button is also a
+         toggle (data-toggle-attr "run-id"). website/script.js:
+           - shows one shared <div class="bench-tooltip" role="tooltip">
+             (position fixed, rounded, no transition delay, at most 0.2s
+             fade) built with textContent: .bench-tooltip-title,
+             .bench-tooltip-subtitle, .bench-tooltip-lead-value and
+             -label, and .bench-tooltip-row dt/dd pairs. It opens at once
+             on mouse hover beside the pointer (never under it), on
+             keyboard focus of a run button, and on tap; it always stays
+             inside the viewport; it closes when the pointer leaves, on
+             Escape, on a tap elsewhere, when its mark leaves the viewport,
+             and (when pinned) on a toggle in another chart; hidden marks,
+             and rows whose series marks are all hidden, show none.
+             Hovering the label of a hidden run shows its card without
+             dimming the chart.
+           - toggles are rendered disabled and the script enables them, so
+             without JavaScript they are not focusable dead buttons. Hidden
+             marks keep their place (visibility hidden) so the legend never
+             moves out from under the pointer between clicks, and take no
+             pointer events, so a hidden line never blocks lines beneath it;
+           - a legend toggle hides its marks when all are shown and
+             otherwise shows them all; aria-pressed is "true" when all its
+             marks are shown, "false" when none are, and "mixed" between; a
+             double-click shows only that toggle's marks; a .bench-show-all
+             button is visible while anything in the chart is hidden.
+         Without JavaScript the toggles are inert labels, a criteria line
+         still highlights under the pointer through CSS, and every value
+         is in the tables.
       3. Full results: a <details> (closed) whose <summary> opens the
          tables: scoring weights and review credits, the completed table,
          one model-by-effort matrix per family, the checks table, the
@@ -361,8 +416,8 @@ temptations:
     instead: "Change the snapshot with scripts/import_benchmark_run.py or by editing the JSON, then run `uv run python scripts/render_benchmarks_page.py`; the parity test compares the page to render_benchmarks_html."
   - risk: "Do not let the importer guess a run's outcome or display name."
     instead: "Map only ready and fixed-after-final-review automatically; require --status and --review otherwise, and require --model-name."
-  - risk: "Do not draw charts as scaled SVG text, color by rank, or add new media queries to fit phones."
-    instead: "Build charts from HTML and CSS with family colors from the validated palette, using only the existing breakpoints; the browser tests check type floors and horizontal overflow."
+  - risk: "Do not draw charts as scaled SVG text, color by rank, add new media queries to fit phones, show tooltips through native titles or innerHTML, or hide toggled series with opacity alone."
+    instead: "Build charts from HTML and CSS with family colors from the validated palette and only the existing breakpoints; build the tooltip from data-tip JSON with textContent; hide toggled marks with visibility so the layout and the legend never move, and never re-sort or repaint the survivors."
   - risk: "Do not weaken the shared website tests beyond the sitemap set and the added page path."
     instead: "Limit shared-test edits to those two additions and reconcile dependent locks with --preserve-red-evidence."
 files:
@@ -378,7 +433,7 @@ files:
     - path: website/sitemap.xml
       reason: "List https://maidrunner.dev/benchmarks/ beside the homepage."
     - path: website/script.js
-      reason: "Progressive hover and focus highlighting for the criteria chart's run list and lines."
+      reason: "Chart interaction: the shared tooltip card for every chart, criteria-run highlighting and pinning, and the legend series toggles."
     - path: website/README.md
       reason: "Name both indexable URLs, the page path, and how to add a benchmark run."
     - path: tests/test_website_static_contract.py
@@ -634,6 +689,34 @@ files:
             - name: tmp_path
               type: Path
           returns: None
+        - kind: test_function
+          name: test_render_charts_carry_no_native_tooltips
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_run_marks_carry_structured_tooltips
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_check_and_published_marks_carry_structured_tooltips
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_tooltips_escape_snapshot_text
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_legends_sit_below_each_plot_as_series_toggles
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_published_markers_are_series_marks
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_criteria_chart_marks_each_runs_value_on_every_column
+          args: []
+          returns: None
     - path: tests/test_import_benchmark_run.py
       artifacts:
         - kind: test_function
@@ -765,7 +848,75 @@ files:
           args: []
           returns: None
         - kind: test_function
-          name: test_criteria_chart_pins_a_run_on_tap_and_click
+          name: test_chart_tooltip_opens_at_once_on_hover
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_chart_tooltip_stays_inside_the_viewport_at_the_edge
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_criteria_line_hover_shows_the_run_tooltip
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_chart_tooltip_follows_keyboard_focus_and_escape
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_legend_labels_hide_and_show_a_family
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_legend_double_click_shows_only_that_series_until_show_all
+          args:
+            - name: chart
+              type: str
+            - name: marks
+              type: str
+            - name: attribute
+              type: str
+            - name: value
+              type: str
+          returns: None
+        - kind: test_function
+          name: test_criteria_run_labels_toggle_single_lines
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_legend_labels_toggle_check_and_protocol_series
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_criteria_chart_pins_a_line_on_click_and_tap
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_legend_stays_under_the_pointer_when_series_hide
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_hidden_run_label_hover_keeps_the_chart_undimmed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_criteria_run_label_mouse_hover_shows_its_tooltip
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_pinned_tooltip_closes_when_its_mark_leaves_the_screen
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_criteria_chart_fits_without_a_scrollbar_on_wide_screens
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_hidden_criteria_line_does_not_block_lines_beneath_it
           args: []
           returns: None
   read:
@@ -786,8 +937,8 @@ validate:
   - uv run maid validate manifests/website-benchmarks-page.manifest.yaml --mode schema --quiet
 outcome:
   status: completed
-  completed_at: "2026-12-03T07:10:00Z"
-  summary: "maidrunner.dev gains https://maidrunner.dev/benchmarks/, a living, chart-first leaderboard of the maid-bench Support Triage task. website/data/benchmarks-support-triage.json holds 24 runs (21 current, 17 completed) transcribed from maid-bench scoreboards and usage receipts; scripts/render_benchmarks_page.py validates it and renders a summary with stat tiles, five charts each followed by its explanation (a unified parallel-coordinates criteria chart with one line per completed run, hidden checks per run with the untouched-baseline marker, checks against active time, pass rate per hidden check, and published no-review runs against reviewed reruns), full results tables in a closed details block, and coverage and limits. scripts/import_benchmark_run.py adds a new maid-bench recording in one command, replacing a model and effort's earlier run while keeping it as history, and refuses to guess outcomes or tokens. The homepage gains a Benchmarks nav link and a MAID in practice card; the sitemap and website README list the new page and the add-a-run workflow."
+  completed_at: "2026-12-03T10:30:00Z"
+  summary: "maidrunner.dev gains https://maidrunner.dev/benchmarks/, a living, chart-first leaderboard of the maid-bench Support Triage task. website/data/benchmarks-support-triage.json holds 24 runs (21 current, 17 completed) transcribed from maid-bench scoreboards and usage receipts; scripts/render_benchmarks_page.py validates it and renders a summary with stat tiles, five charts each followed by its explanation (a unified parallel-coordinates criteria chart with one line per completed run, hidden checks per run with the untouched-baseline marker, checks against active time, pass rate per hidden check, and published no-review runs against reviewed reruns), full results tables in a closed details block, and coverage and limits. scripts/import_benchmark_run.py adds a new maid-bench recording in one command, replacing a model and effort's earlier run while keeping it as history, and refuses to guess outcomes or tokens. The homepage gains a Benchmarks nav link and a MAID in practice card; the sitemap and website README list the new page and the add-a-run workflow. A follow-up revision (lock revisions 17-23, user request) replaced native title tooltips with one shared, instant tooltip card built from data-tip JSON (opens beside the mouse, above a tap or a focused run label, stays in the viewport, pins on click), moved every legend below its plot as series toggles (click to hide or show, double-click to show only one, Show all, mixed state for partly hidden families, criteria run labels toggle single lines), added value markers where a highlighted run crosses each column, and removed a 4px sideways scrollbar the edge markers had added to the criteria chart."
   rationale: "The user asked for a page they can update whenever a new model ships and for charts with explanations below them, because tables alone go unread. Raw hidden-check counts lead and the operator-weighted composite stays secondary, incomplete runs stay unranked, and every number that changes with an update is generated from the snapshot so the page cannot go stale."
   lessons:
     - lesson_type: validation
@@ -829,6 +980,16 @@ outcome:
       paths:
         - website/script.js
         - tests/test_website_benchmarks_page.py
+    - lesson_type: testing
+      summary: "Interaction bugs in the tooltip and toggle revision were all geometry: collapsing hidden bar rows moved the legend so a second click or a double-click missed it, an explicit pointer-events: stroke kept hidden SVG hit paths catching the pointer despite visibility hidden, and edge markers overflowed the scroll region by 4px. Each passed state-only tests; browser tests that check positions (the legend box before and after a click, elementFromPoint under a hidden line, scrollWidth against clientWidth) caught them."
+      tags:
+        - website
+        - charts
+        - interaction
+      paths:
+        - website/styles.css
+        - website/script.js
+        - tests/test_website_benchmarks_page.py
   review_notes:
     - source: plan-review-subagent
       severity: ready
@@ -836,22 +997,25 @@ outcome:
     - source: implementation-review-subagent
       severity: ready
       summary: "Ten implementation review rounds. Findings fixed along the way: wrong campaign dates (Nov 24 to Nov 28-30 UTC), a nav wrap at 821-851px, unescaped check ids, the Claude token undercount, imports of older recordings replacing newer runs, stale not-run entries, a lost time-chart test, touch and aria-pressed behavior, and silent zeroing of malformed usage. The final review (revision 15) returned Ready to merge."
+    - source: implementation-review-subagent
+      severity: ready
+      summary: "Tooltip and legend-toggle revision: three fresh implementation reviews. Round 1 found the legend jump that inverted double-click on the bar charts (blocking), pinned cards stuck after scrolling away, and hidden-run hover dimming the chart; round 2 found hidden criteria hit paths still catching the pointer (blocking). All were fixed test-first. Round 3 (revision 23) returned Ready to merge; its nits (no-JS cursor on run labels, a fade that could stop replaying, an unlabelled run list) were fixed after it."
     - source: deferred-follow-ups
       severity: ready
       summary: "Advisory, not done: move publishedComparison.rerunId to a rerun when one replaces the compared run (today the comparison stays with the original reviewed rerun); reject --tokens-lower-bound without --fresh-tokens; show composites of lower-bound-token runs as upper bounds; consider recording the MAID Runner version per run."
   validation:
     - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_page_render.py, tests/test_import_benchmark_run.py, tests/test_website_benchmarks_page.py, tests/test_website_static_contract.py, tests/test_website_rendered_typography.py, tests/test_website_google_analytics.py, tests/test_website_distilled_story.py, tests/test_website_practice_mobile.py, tests/test_practice_stats_update.py, tests/test_website_download_stats.py, tests/test_website_hero_refusal.py, tests/test_website_install_section.py, tests/test_bootstrap_installers.py]
       status: passed
-      summary: "123 passed on the final tree; red evidence at lock revision 15 was red=True."
+      summary: "139 passed after the tooltip and toggle revision (render and page tests 70); red evidence was red=True at lock revisions 17, 20 and 23, each captured before the matching fix."
     - command: [uv, run, maid, verify, --profile, handoff, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, HEAD, --summary]
       status: passed
-      summary: "PASS, 0 blocking, 9 stages; only the pre-existing E307 warning for maid_runner/core/ts_compiler_resolver.cjs. The user asked for targeted verify profiles instead of deep; an earlier deep verify (revision 6) passed all 11 stages including knockout and artifact coverage."
+      summary: "PASS, 0 blocking, 9 stages on the final tree; only the pre-existing E307 warning for maid_runner/core/ts_compiler_resolver.cjs. The user asked for targeted verify profiles instead of deep; an earlier deep verify (revision 6) passed all 11 stages including knockout and artifact coverage."
     - command: [uv, run, maid, validate]
       status: passed
-      summary: "740 manifests, 0 failed."
+      summary: "364 passed, 0 failed, 376 skipped (superseded)."
     - command: [uv, run, maid, test]
       status: passed
       summary: "338 commands passed, 0 failed."
     - command: [uv, run, python, -m, pytest, tests/, -q, -n, auto]
       status: passed
-      summary: "6678 passed, 20 skipped."
+      summary: "6702 passed, 20 skipped after the tooltip and toggle revision."

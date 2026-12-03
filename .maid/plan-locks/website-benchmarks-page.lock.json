@@ -1,6 +1,6 @@
 {
   "manifest_path": "manifests/website-benchmarks-page.manifest.yaml",
-  "manifest_hash": "sha256-contract:27df557c440958c7e2c7a9bbdf0381e2df753095b2b4a5ff4b236d22bc5a1208",
+  "manifest_hash": "sha256-contract:7ed8d01ed92c484eac9d75f5df565fcb34645c474552286ca1d67b5ed0abb8b0",
   "test_hashes": {
     "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
     "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
@@ -10,14 +10,14 @@
     "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
     "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
     "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
-    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4a60695e9bbd5d866b2d6212a85595ad8f210cc0fda2cf14ffa91e40d68ce0a4",
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
     "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
-    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:249f58778c560e77196ce84e963ff5289dd811985dca071c04ba85fd3838b1e9",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f0434bada17f7367cef1ad70964557e1a006e7c2c5a3fcd45962ea69974d42de",
     "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
     "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
   },
   "created_at": "2026-12-03T03:30:06.110570+00:00",
-  "revision": 16,
+  "revision": 24,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:84f55026dd3f01f2d559e41f431cac7e49e7a58aa95937a09e99376683335aaa",
@@ -647,16 +647,329 @@
         "validate_commands_added": [],
         "validate_commands_removed": []
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:27df557c440958c7e2c7a9bbdf0381e2df753095b2b4a5ff4b236d22bc5a1208",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4a60695e9bbd5d866b2d6212a85595ad8f210cc0fda2cf14ffa91e40d68ce0a4",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:249f58778c560e77196ce84e963ff5289dd811985dca071c04ba85fd3838b1e9",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:01:41.437890+00:00",
+      "reason": "Charts get an instant structured tooltip instead of native titles, and legends below each plot become series toggles (user request)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8ac38f8d530a26825a89134eeae409f5436076e09079402a5e7e1d651b8c2a7b",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:c7116cdbf5e7613cf5becd8eb1d8dd2d62add6a2663a5c60c32cdc1d0c51f0e0",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:0281abcba9b50b4883ac5dafcc6e3cc8f92da64ccbceeeeb733bbe3bcf63702e",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:05:17.558052+00:00",
+      "reason": "Declare the new tooltip and legend-toggle test functions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_benchmarks_page_render.py:test_render_charts_carry_no_native_tooltips",
+          "tests/test_benchmarks_page_render.py:test_render_charts_carry_no_native_tooltips:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_charts_carry_no_native_tooltips:returns=None",
+          "tests/test_benchmarks_page_render.py:test_render_check_and_published_marks_carry_structured_tooltips",
+          "tests/test_benchmarks_page_render.py:test_render_check_and_published_marks_carry_structured_tooltips:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_check_and_published_marks_carry_structured_tooltips:returns=None",
+          "tests/test_benchmarks_page_render.py:test_render_criteria_chart_marks_each_runs_value_on_every_column",
+          "tests/test_benchmarks_page_render.py:test_render_criteria_chart_marks_each_runs_value_on_every_column:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_criteria_chart_marks_each_runs_value_on_every_column:returns=None",
+          "tests/test_benchmarks_page_render.py:test_render_legends_sit_below_each_plot_as_series_toggles",
+          "tests/test_benchmarks_page_render.py:test_render_legends_sit_below_each_plot_as_series_toggles:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_legends_sit_below_each_plot_as_series_toggles:returns=None",
+          "tests/test_benchmarks_page_render.py:test_render_published_markers_are_series_marks",
+          "tests/test_benchmarks_page_render.py:test_render_published_markers_are_series_marks:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_published_markers_are_series_marks:returns=None",
+          "tests/test_benchmarks_page_render.py:test_render_run_marks_carry_structured_tooltips",
+          "tests/test_benchmarks_page_render.py:test_render_run_marks_carry_structured_tooltips:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_run_marks_carry_structured_tooltips:returns=None",
+          "tests/test_benchmarks_page_render.py:test_render_tooltips_escape_snapshot_text",
+          "tests/test_benchmarks_page_render.py:test_render_tooltips_escape_snapshot_text:kind=test_function",
+          "tests/test_benchmarks_page_render.py:test_render_tooltips_escape_snapshot_text:returns=None",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_follows_keyboard_focus_and_escape",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_follows_keyboard_focus_and_escape:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_follows_keyboard_focus_and_escape:returns=None",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_at_once_on_hover",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_at_once_on_hover:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_at_once_on_hover:returns=None",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere:returns=None",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_stays_inside_the_viewport_at_the_edge",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_stays_inside_the_viewport_at_the_edge:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_chart_tooltip_stays_inside_the_viewport_at_the_edge:returns=None",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_line_on_click_and_tap",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_line_on_click_and_tap:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_line_on_click_and_tap:returns=None",
+          "tests/test_website_benchmarks_page.py:test_criteria_line_hover_shows_the_run_tooltip",
+          "tests/test_website_benchmarks_page.py:test_criteria_line_hover_shows_the_run_tooltip:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_criteria_line_hover_shows_the_run_tooltip:returns=None",
+          "tests/test_website_benchmarks_page.py:test_criteria_run_labels_toggle_single_lines",
+          "tests/test_website_benchmarks_page.py:test_criteria_run_labels_toggle_single_lines:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_criteria_run_labels_toggle_single_lines:returns=None",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:returns=None",
+          "tests/test_website_benchmarks_page.py:test_legend_labels_hide_and_show_a_family",
+          "tests/test_website_benchmarks_page.py:test_legend_labels_hide_and_show_a_family:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_legend_labels_hide_and_show_a_family:returns=None",
+          "tests/test_website_benchmarks_page.py:test_legend_labels_toggle_check_and_protocol_series",
+          "tests/test_website_benchmarks_page.py:test_legend_labels_toggle_check_and_protocol_series:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_legend_labels_toggle_check_and_protocol_series:returns=None"
+        ],
+        "artifacts_removed": [
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_run_on_tap_and_click",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_run_on_tap_and_click:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_run_on_tap_and_click:returns=None"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7607edc917dc539cdc6afa83af8bec238297e11a8d0544838fddaacc62edf711",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:c7116cdbf5e7613cf5becd8eb1d8dd2d62add6a2663a5c60c32cdc1d0c51f0e0",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:0281abcba9b50b4883ac5dafcc6e3cc8f92da64ccbceeeeb733bbe3bcf63702e",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:12:31.822311+00:00",
+      "reason": "Test fixes found during implementation: keep the renamed escape-test board valid, tap an unoverlapped dot on phones",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7607edc917dc539cdc6afa83af8bec238297e11a8d0544838fddaacc62edf711",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:e7494ffdcfe4f731a94a8a1376e5ebc682d0e66e3a0099038296e25f476740b6",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:c8285aa450ecae96ccce6dd6e484ca0a23bec66b39ddb686fbd5e01206ed0f09",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:37:27.133924+00:00",
+      "reason": "Review fixes: stable legend layout for toggles, pinned card closes off-screen, hidden-run hover, inert no-JS toggles",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_website_benchmarks_page.py:test_criteria_run_label_mouse_hover_shows_its_tooltip",
+          "tests/test_website_benchmarks_page.py:test_criteria_run_label_mouse_hover_shows_its_tooltip:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_criteria_run_label_mouse_hover_shows_its_tooltip:returns=None",
+          "tests/test_website_benchmarks_page.py:test_hidden_run_label_hover_keeps_the_chart_undimmed",
+          "tests/test_website_benchmarks_page.py:test_hidden_run_label_hover_keeps_the_chart_undimmed:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_hidden_run_label_hover_keeps_the_chart_undimmed:returns=None",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=attribute:type=str:default=None",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=chart:type=str:default=None",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=marks:type=str:default=None",
+          "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=value:type=str:default=None",
+          "tests/test_website_benchmarks_page.py:test_legend_stays_under_the_pointer_when_series_hide",
+          "tests/test_website_benchmarks_page.py:test_legend_stays_under_the_pointer_when_series_hide:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_legend_stays_under_the_pointer_when_series_hide:returns=None",
+          "tests/test_website_benchmarks_page.py:test_pinned_tooltip_closes_when_its_mark_leaves_the_screen",
+          "tests/test_website_benchmarks_page.py:test_pinned_tooltip_closes_when_its_mark_leaves_the_screen:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_pinned_tooltip_closes_when_its_mark_leaves_the_screen:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5aadb35647470f3dd91cdbafcf90607ddbe3476262d952d96687738e258a1182",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:3f4c5e3707daeaecb06a90d55fbef4685dc8a10a486a3474d538e0628123745f",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:40:41.018959+00:00",
+      "reason": "Keyboard-focus test scrolls its target into view, as real keyboard focus does",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5aadb35647470f3dd91cdbafcf90607ddbe3476262d952d96687738e258a1182",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:9f5dccb83f3704f87e32e974e100242c8c89d3b4176baab19f164aaa8a5c7a17",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:50:06.479831+00:00",
+      "reason": "User report: criteria chart shows a horizontal scrollbar; edge value markers overflow the region",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_fits_without_a_scrollbar_on_wide_screens",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_fits_without_a_scrollbar_on_wide_screens:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_criteria_chart_fits_without_a_scrollbar_on_wide_screens:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:421ac4be8d78070e70119244af74e871ebe9b87ec7eb2721f23c629c0776255a",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:77fd62a30d619e294469ca3e702b3669ccb9291ad247320c97143069f8a956ba",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T09:52:01.548971+00:00",
+      "reason": "Review: hidden criteria hit paths still catch the pointer; plus the scrollbar report",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_website_benchmarks_page.py:test_hidden_criteria_line_does_not_block_lines_beneath_it",
+          "tests/test_website_benchmarks_page.py:test_hidden_criteria_line_does_not_block_lines_beneath_it:kind=test_function",
+          "tests/test_website_benchmarks_page.py:test_hidden_criteria_line_does_not_block_lines_beneath_it:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7ed8d01ed92c484eac9d75f5df565fcb34645c474552286ca1d67b5ed0abb8b0",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:8505b5513ffc4e6af5f3c7212fc9dea086a79f3d50b1ae02bac3d4d2e74b2da5",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f0434bada17f7367cef1ad70964557e1a006e7c2c5a3fcd45962ea69974d42de",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-03T10:06:44.682837+00:00",
+      "reason": "Outcome for the tooltip and legend-toggle revision; run-list label nit",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
     }
   ],
   "red_evidence": {
     "red": true,
-    "captured_at": "2026-12-03T06:32:18.225705+00:00",
+    "captured_at": "2026-12-03T09:53:16.769112+00:00",
     "commands": [
       {
         "command": "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_static_contract.py tests/test_website_rendered_typography.py tests/test_website_google_analytics.py tests/test_website_distilled_story.py tests/test_website_practice_mobile.py tests/test_practice_stats_update.py tests/test_website_download_stats.py tests/test_website_hero_refusal.py tests/test_website_install_section.py tests/test_bootstrap_installers.py",
         "exit_code": 1,
-        "output_tail": "FAILED tests/test_import_benchmark_run.py::test_import_benchmark_run_rejects_unreadable_event_streams\nFAILED tests/test_import_benchmark_run.py::test_import_benchmark_run_rejects_result_events_without_usage\nFAILED tests/test_import_benchmark_run.py::test_import_benchmark_run_uses_explicit_tokens_without_reading_events\nFAILED tests/test_import_benchmark_run.py::test_run_from_summary_reports_incomplete_usage_as_a_value_error\nFAILED tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot\nFAILED tests/test_website_benchmarks_page.py::test_published_snapshot_validates_and_keeps_the_transcribed_runs\nFAILED tests/test_website_benchmarks_page.py::test_published_snapshot_matches_transcribed_campaign_values\nFAILED tests/test_website_benchmarks_page.py::test_benchmarks_page_uses_site_shell_and_canonical_url\nFAILED tests/test_website_benchmarks_page.py::test_benchmarks_page_leads_with_charts_and_explains_method_below\nFAILED tests/test_website_benchmarks_page.py::test_published_summary_reports_board_dates_and_update\nFAILED tests/test_website_benchmarks_page.py::test_homepage_links_benchmarks_from_nav_and_practice_section\nFAILED tests/test_website_benchmarks_page.py::test_sitemap_and_deployment_docs_list_both_indexable_urls\nFAILED tests/test_website_benchmarks_page.py::test_benchmarks_page_never_scrolls_horizontally\nFAILED tests/test_website_benchmarks_page.py::test_primary_nav_links_stay_on_one_line\nFAILED tests/test_website_benchmarks_page.py::test_criteria_chart_highlights_the_run_a_reader_points_at\nFAILED tests/test_website_benchmarks_page.py::test_criteria_chart_pins_a_run_on_tap_and_click\nFAILED tests/test_website_static_contract.py::test_static_fallback_and_search_metadata_target_canonical_domain\nFAILED tests/test_website_rendered_typography.py::test_body_copy_renders_at_the_reading_floor\nFAILED tests/test_website_rendered_typography.py::test_display_headings_render_with_balanced_wrapping\n65 failed, 58 passed in 101.28s (0:01:41)",
+        "output_tail": "            # Every 7/7 run starts at the same point as the hidden, top-most line.\n            point = page.evaluate(_LINE_START_SCRIPT, hidden)\n            page.mouse.move(*point)\n            under = page.evaluate(\n                \"\"\"([x, y]) => {\n                  const element = document.elementFromPoint(x, y);\n                  return element && element.dataset ? element.dataset.runId || null : null;\n                }\"\"\",\n                point,\n            )\n            tip = _tooltip(page)\n    \n>       assert under is not None and under != hidden\nE       AssertionError: assert ('claude-opus-medium' is not None and 'claude-opus-medium' != 'claude-opus-medium')\n\ntests/test_website_benchmarks_page.py:1391: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_website_benchmarks_page.py::test_criteria_chart_fits_without_a_scrollbar_on_wide_screens\nFAILED tests/test_website_benchmarks_page.py::test_hidden_criteria_line_does_not_block_lines_beneath_it\n2 failed, 145 passed in 70.21s (0:01:10)",
         "classification": "red"
       },
       {
@@ -671,15 +984,6 @@
         "output_tail": "",
         "classification": "not_red"
       }
-    ],
-    "sibling_dirty_paths": [
-      ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
-      ".maid/plan-locks/website-dated-practice-stats.lock.json",
-      ".maid/plan-locks/website-distill-why-section.lock.json",
-      ".maid/plan-locks/website-download-stats.lock.json",
-      ".maid/plan-locks/website-hero-real-refusal.lock.json",
-      ".maid/plan-locks/website-install-trust.lock.json",
-      ".maid/plan-locks/website-polish-practice-mobile.lock.json"
     ]
   },
   "legacy_baseline": null,
@@ -774,6 +1078,12 @@
       "tests/test_benchmarks_page_render.py:test_order_completed_runs_sorts_by_checks_review_then_time",
       "tests/test_benchmarks_page_render.py:test_order_completed_runs_sorts_by_checks_review_then_time:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_order_completed_runs_sorts_by_checks_review_then_time:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_charts_carry_no_native_tooltips",
+      "tests/test_benchmarks_page_render.py:test_render_charts_carry_no_native_tooltips:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_charts_carry_no_native_tooltips:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_check_and_published_marks_carry_structured_tooltips",
+      "tests/test_benchmarks_page_render.py:test_render_check_and_published_marks_carry_structured_tooltips:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_check_and_published_marks_carry_structured_tooltips:returns=None",
       "tests/test_benchmarks_page_render.py:test_render_check_chart_shows_pass_rate_per_check",
       "tests/test_benchmarks_page_render.py:test_render_check_chart_shows_pass_rate_per_check:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_check_chart_shows_pass_rate_per_check:returns=None",
@@ -789,6 +1099,9 @@
       "tests/test_benchmarks_page_render.py:test_render_criteria_chart_labels_axes_and_lists_every_run",
       "tests/test_benchmarks_page_render.py:test_render_criteria_chart_labels_axes_and_lists_every_run:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_criteria_chart_labels_axes_and_lists_every_run:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_criteria_chart_marks_each_runs_value_on_every_column",
+      "tests/test_benchmarks_page_render.py:test_render_criteria_chart_marks_each_runs_value_on_every_column:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_criteria_chart_marks_each_runs_value_on_every_column:returns=None",
       "tests/test_benchmarks_page_render.py:test_render_criteria_chart_scales_every_column_so_up_is_better",
       "tests/test_benchmarks_page_render.py:test_render_criteria_chart_scales_every_column_so_up_is_better:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_criteria_chart_scales_every_column_so_up_is_better:returns=None",
@@ -810,6 +1123,9 @@
       "tests/test_benchmarks_page_render.py:test_render_keeps_incomplete_runs_in_a_separate_unranked_table",
       "tests/test_benchmarks_page_render.py:test_render_keeps_incomplete_runs_in_a_separate_unranked_table:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_keeps_incomplete_runs_in_a_separate_unranked_table:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_legends_sit_below_each_plot_as_series_toggles",
+      "tests/test_benchmarks_page_render.py:test_render_legends_sit_below_each_plot_as_series_toggles:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_legends_sit_below_each_plot_as_series_toggles:returns=None",
       "tests/test_benchmarks_page_render.py:test_render_lists_completed_runs_with_raw_counts_before_composite",
       "tests/test_benchmarks_page_render.py:test_render_lists_completed_runs_with_raw_counts_before_composite:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_lists_completed_runs_with_raw_counts_before_composite:returns=None",
@@ -828,6 +1144,12 @@
       "tests/test_benchmarks_page_render.py:test_render_published_chart_marks_unchanged_scores",
       "tests/test_benchmarks_page_render.py:test_render_published_chart_marks_unchanged_scores:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_published_chart_marks_unchanged_scores:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_published_markers_are_series_marks",
+      "tests/test_benchmarks_page_render.py:test_render_published_markers_are_series_marks:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_published_markers_are_series_marks:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_run_marks_carry_structured_tooltips",
+      "tests/test_benchmarks_page_render.py:test_render_run_marks_carry_structured_tooltips:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_run_marks_carry_structured_tooltips:returns=None",
       "tests/test_benchmarks_page_render.py:test_render_shows_missing_quota_and_usd_as_not_reported",
       "tests/test_benchmarks_page_render.py:test_render_shows_missing_quota_and_usd_as_not_reported:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_shows_missing_quota_and_usd_as_not_reported:returns=None",
@@ -837,6 +1159,9 @@
       "tests/test_benchmarks_page_render.py:test_render_time_chart_places_runs_by_time_and_checks",
       "tests/test_benchmarks_page_render.py:test_render_time_chart_places_runs_by_time_and_checks:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_time_chart_places_runs_by_time_and_checks:returns=None",
+      "tests/test_benchmarks_page_render.py:test_render_tooltips_escape_snapshot_text",
+      "tests/test_benchmarks_page_render.py:test_render_tooltips_escape_snapshot_text:kind=test_function",
+      "tests/test_benchmarks_page_render.py:test_render_tooltips_escape_snapshot_text:returns=None",
       "tests/test_benchmarks_page_render.py:test_render_uses_snapshot_weights_and_review_credits",
       "tests/test_benchmarks_page_render.py:test_render_uses_snapshot_weights_and_review_credits:kind=test_function",
       "tests/test_benchmarks_page_render.py:test_render_uses_snapshot_weights_and_review_credits:returns=None",
@@ -922,18 +1247,67 @@
       "tests/test_website_benchmarks_page.py:test_benchmarks_page_uses_site_shell_and_canonical_url",
       "tests/test_website_benchmarks_page.py:test_benchmarks_page_uses_site_shell_and_canonical_url:kind=test_function",
       "tests/test_website_benchmarks_page.py:test_benchmarks_page_uses_site_shell_and_canonical_url:returns=None",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_follows_keyboard_focus_and_escape",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_follows_keyboard_focus_and_escape:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_follows_keyboard_focus_and_escape:returns=None",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_at_once_on_hover",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_at_once_on_hover:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_at_once_on_hover:returns=None",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere:returns=None",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_stays_inside_the_viewport_at_the_edge",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_stays_inside_the_viewport_at_the_edge:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_chart_tooltip_stays_inside_the_viewport_at_the_edge:returns=None",
       "tests/test_website_benchmarks_page.py:test_criteria_chart_axis_labels_never_overlap",
       "tests/test_website_benchmarks_page.py:test_criteria_chart_axis_labels_never_overlap:kind=test_function",
       "tests/test_website_benchmarks_page.py:test_criteria_chart_axis_labels_never_overlap:returns=None",
+      "tests/test_website_benchmarks_page.py:test_criteria_chart_fits_without_a_scrollbar_on_wide_screens",
+      "tests/test_website_benchmarks_page.py:test_criteria_chart_fits_without_a_scrollbar_on_wide_screens:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_criteria_chart_fits_without_a_scrollbar_on_wide_screens:returns=None",
       "tests/test_website_benchmarks_page.py:test_criteria_chart_highlights_the_run_a_reader_points_at",
       "tests/test_website_benchmarks_page.py:test_criteria_chart_highlights_the_run_a_reader_points_at:kind=test_function",
       "tests/test_website_benchmarks_page.py:test_criteria_chart_highlights_the_run_a_reader_points_at:returns=None",
-      "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_run_on_tap_and_click",
-      "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_run_on_tap_and_click:kind=test_function",
-      "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_run_on_tap_and_click:returns=None",
+      "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_line_on_click_and_tap",
+      "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_line_on_click_and_tap:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_criteria_chart_pins_a_line_on_click_and_tap:returns=None",
+      "tests/test_website_benchmarks_page.py:test_criteria_line_hover_shows_the_run_tooltip",
+      "tests/test_website_benchmarks_page.py:test_criteria_line_hover_shows_the_run_tooltip:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_criteria_line_hover_shows_the_run_tooltip:returns=None",
+      "tests/test_website_benchmarks_page.py:test_criteria_run_label_mouse_hover_shows_its_tooltip",
+      "tests/test_website_benchmarks_page.py:test_criteria_run_label_mouse_hover_shows_its_tooltip:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_criteria_run_label_mouse_hover_shows_its_tooltip:returns=None",
+      "tests/test_website_benchmarks_page.py:test_criteria_run_labels_toggle_single_lines",
+      "tests/test_website_benchmarks_page.py:test_criteria_run_labels_toggle_single_lines:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_criteria_run_labels_toggle_single_lines:returns=None",
+      "tests/test_website_benchmarks_page.py:test_hidden_criteria_line_does_not_block_lines_beneath_it",
+      "tests/test_website_benchmarks_page.py:test_hidden_criteria_line_does_not_block_lines_beneath_it:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_hidden_criteria_line_does_not_block_lines_beneath_it:returns=None",
+      "tests/test_website_benchmarks_page.py:test_hidden_run_label_hover_keeps_the_chart_undimmed",
+      "tests/test_website_benchmarks_page.py:test_hidden_run_label_hover_keeps_the_chart_undimmed:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_hidden_run_label_hover_keeps_the_chart_undimmed:returns=None",
       "tests/test_website_benchmarks_page.py:test_homepage_links_benchmarks_from_nav_and_practice_section",
       "tests/test_website_benchmarks_page.py:test_homepage_links_benchmarks_from_nav_and_practice_section:kind=test_function",
       "tests/test_website_benchmarks_page.py:test_homepage_links_benchmarks_from_nav_and_practice_section:returns=None",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=attribute:type=str:default=None",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=chart:type=str:default=None",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=marks:type=str:default=None",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:arg=value:type=str:default=None",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_legend_double_click_shows_only_that_series_until_show_all:returns=None",
+      "tests/test_website_benchmarks_page.py:test_legend_labels_hide_and_show_a_family",
+      "tests/test_website_benchmarks_page.py:test_legend_labels_hide_and_show_a_family:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_legend_labels_hide_and_show_a_family:returns=None",
+      "tests/test_website_benchmarks_page.py:test_legend_labels_toggle_check_and_protocol_series",
+      "tests/test_website_benchmarks_page.py:test_legend_labels_toggle_check_and_protocol_series:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_legend_labels_toggle_check_and_protocol_series:returns=None",
+      "tests/test_website_benchmarks_page.py:test_legend_stays_under_the_pointer_when_series_hide",
+      "tests/test_website_benchmarks_page.py:test_legend_stays_under_the_pointer_when_series_hide:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_legend_stays_under_the_pointer_when_series_hide:returns=None",
+      "tests/test_website_benchmarks_page.py:test_pinned_tooltip_closes_when_its_mark_leaves_the_screen",
+      "tests/test_website_benchmarks_page.py:test_pinned_tooltip_closes_when_its_mark_leaves_the_screen:kind=test_function",
+      "tests/test_website_benchmarks_page.py:test_pinned_tooltip_closes_when_its_mark_leaves_the_screen:returns=None",
       "tests/test_website_benchmarks_page.py:test_primary_nav_links_stay_on_one_line",
       "tests/test_website_benchmarks_page.py:test_primary_nav_links_stay_on_one_line:kind=test_function",
       "tests/test_website_benchmarks_page.py:test_primary_nav_links_stay_on_one_line:returns=None",
@@ -1382,6 +1756,41 @@
                 }
               ],
               "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_charts_carry_no_native_tooltips",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_run_marks_carry_structured_tooltips",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_check_and_published_marks_carry_structured_tooltips",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_tooltips_escape_snapshot_text",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_legends_sit_below_each_plot_as_series_toggles",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_published_markers_are_series_marks",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_criteria_chart_marks_each_runs_value_on_every_column",
+              "returns": "None"
             }
           ]
         },
@@ -1570,7 +1979,100 @@
             },
             {
               "kind": "test_function",
-              "name": "test_criteria_chart_pins_a_run_on_tap_and_click",
+              "name": "test_chart_tooltip_opens_at_once_on_hover",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_chart_tooltip_stays_inside_the_viewport_at_the_edge",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criteria_line_hover_shows_the_run_tooltip",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_chart_tooltip_follows_keyboard_focus_and_escape",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legend_labels_hide_and_show_a_family",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legend_double_click_shows_only_that_series_until_show_all",
+              "args": [
+                {
+                  "name": "chart",
+                  "type": "str"
+                },
+                {
+                  "name": "marks",
+                  "type": "str"
+                },
+                {
+                  "name": "attribute",
+                  "type": "str"
+                },
+                {
+                  "name": "value",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criteria_run_labels_toggle_single_lines",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legend_labels_toggle_check_and_protocol_series",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criteria_chart_pins_a_line_on_click_and_tap",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legend_stays_under_the_pointer_when_series_hide",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_run_label_hover_keeps_the_chart_undimmed",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criteria_run_label_mouse_hover_shows_its_tooltip",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pinned_tooltip_closes_when_its_mark_leaves_the_screen",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criteria_chart_fits_without_a_scrollbar_on_wide_screens",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_criteria_line_does_not_block_lines_beneath_it",
               "returns": "None"
             }
           ]
@@ -1612,7 +2114,7 @@
         },
         {
           "path": "website/script.js",
-          "reason": "Progressive hover and focus highlighting for the criteria chart's run list and lines."
+          "reason": "Chart interaction: the shared tooltip card for every chart, criteria-run highlighting and pinning, and the legend series toggles."
         },
         {
           "path": "website/README.md",

@@ -5,6 +5,7 @@ the site's shared shell, is linked from the homepage, is listed as an
 indexable URL, and never forces horizontal page scrolling on phones.
 """
 
+import contextlib
 import functools
 import html
 import http.server
@@ -14,6 +15,8 @@ import threading
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 WEBSITE = ROOT / "website"
@@ -848,7 +851,10 @@ def test_criteria_chart_axis_labels_never_overlap() -> None:
     assert all(not found for found in overlaps.values()), overlaps
 
 
-def test_criteria_chart_pins_a_run_on_tap_and_click() -> None:
+@contextlib.contextmanager
+def _benchmarks_page(**context_options):
+    """Serve the website locally and yield the benchmarks page in headless
+    Chromium, with every request outside the local origin blocked."""
     from playwright.sync_api import sync_playwright
 
     handler = functools.partial(_QuietHandler, directory=str(WEBSITE))
@@ -856,24 +862,12 @@ def test_criteria_chart_pins_a_run_on_tap_and_click() -> None:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     origin = f"http://127.0.0.1:{server.server_address[1]}"
-    state = """() => {
-      const chart = document.querySelector('[data-chart="criteria"]');
-      return {
-        active: chart.dataset.activeRun || null,
-        pressed: [...chart.querySelectorAll('.bench-run-toggle[aria-pressed="true"]')]
-          .map((button) => button.dataset.runId),
-      };
-    }"""
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             try:
-                touch = browser.new_context(
-                    viewport={"width": 390, "height": 900},
-                    is_mobile=True,
-                    has_touch=True,
-                )
-                touch.route(
+                context = browser.new_context(**context_options)
+                context.route(
                     "**/*",
                     lambda route: (
                         route.continue_()
@@ -881,112 +875,519 @@ def test_criteria_chart_pins_a_run_on_tap_and_click() -> None:
                         else route.abort()
                     ),
                 )
-                page = touch.new_page()
+                page = context.new_page()
                 page.goto(origin + "/benchmarks/", wait_until="load")
-                chart = page.locator('[data-chart="criteria"]')
-                chart.locator('button[data-run-id="gpt-6-1-terra-max"]').tap()
-                after_button_tap = page.evaluate(state)
-                line = chart.locator('.bench-hit[data-run-id="claude-opus-medium"]')
-                line.scroll_into_view_if_needed()
-                # Tap where the line starts, in screen coordinates.
-                point = page.evaluate(
-                    """() => {
-                      const path = document.querySelector(
-                        '[data-chart="criteria"] .bench-hit[data-run-id="claude-opus-medium"]'
-                      );
-                      const start = path.getPointAtLength(0);
-                      const screen = new DOMPoint(start.x, start.y).matrixTransform(
-                        path.getScreenCTM()
-                      );
-                      return [screen.x + 3, screen.y + 3];
-                    }"""
-                )
-                page.touchscreen.tap(*point)
-                after_line_tap = page.evaluate(state)
-                touch.close()
-
-                desktop = browser.new_context(viewport={"width": 1280, "height": 900})
-                desktop.route(
-                    "**/*",
-                    lambda route: (
-                        route.continue_()
-                        if route.request.url.startswith(origin)
-                        else route.abort()
-                    ),
-                )
-                page = desktop.new_page()
-                page.goto(origin + "/benchmarks/", wait_until="load")
-                button = page.locator(
-                    '[data-chart="criteria"] button[data-run-id="claude-sonnet-medium"]'
-                )
-                button.click()
-                page.mouse.move(5, 5)
-                after_click = page.evaluate(state)
-                button.click()
-                page.mouse.move(5, 5)
-                after_second_click = page.evaluate(state)
-                # Unpinning the run under the pointer keeps its hover preview.
-                button.hover()
-                button.click()
-                button.click()
-                still_previewed = page.evaluate(state)
-                # Moving focus from another button must not erase the hover
-                # preview either.
-                other = page.locator(
-                    '[data-chart="criteria"] button[data-run-id="gpt-6-1-terra-max"]'
-                )
-                other.click()
-                other.click()
-                button.hover()
-                button.click()
-                button.click()
-                after_focus_moves = page.evaluate(state)
-                desktop.close()
-
-                # On touch, a button tapped off must not keep a pressed look.
-                touch = browser.new_context(
-                    viewport={"width": 390, "height": 900},
-                    is_mobile=True,
-                    has_touch=True,
-                )
-                touch.route(
-                    "**/*",
-                    lambda route: (
-                        route.continue_()
-                        if route.request.url.startswith(origin)
-                        else route.abort()
-                    ),
-                )
-                page = touch.new_page()
-                page.goto(origin + "/benchmarks/", wait_until="load")
-                toggle = page.locator(
-                    '[data-chart="criteria"] button[data-run-id="claude-haiku-high"]'
-                )
-                resting = toggle.evaluate("(b) => getComputedStyle(b).backgroundColor")
-                toggle.tap()
-                toggle.tap()
-                tapped_off = toggle.evaluate(
-                    "(b) => getComputedStyle(b).backgroundColor"
-                )
-                touch.close()
+                yield page
+                context.close()
             finally:
                 browser.close()
     finally:
         server.shutdown()
         server.server_close()
 
-    assert after_button_tap == {
-        "active": "gpt-6-1-terra-max",
-        "pressed": ["gpt-6-1-terra-max"],
-    }
-    assert after_line_tap["active"] == "claude-opus-medium"
-    assert after_line_tap["pressed"] == ["claude-opus-medium"]
-    # A click pins the run after the pointer leaves; a second click unpins.
-    assert after_click == {
-        "active": "claude-sonnet-medium",
-        "pressed": ["claude-sonnet-medium"],
-    }
-    assert after_second_click == {"active": None, "pressed": []}
-    assert still_previewed == {"active": "claude-sonnet-medium", "pressed": []}
-    assert after_focus_moves == {"active": "claude-sonnet-medium", "pressed": []}
-    assert tapped_off == resting
+
+_DESKTOP = {"viewport": {"width": 1280, "height": 900}}
+_TOUCH = {
+    "viewport": {"width": 390, "height": 900},
+    "is_mobile": True,
+    "has_touch": True,
+}
+
+_TOOLTIP_SCRIPT = """
+() => {
+  const tips = document.querySelectorAll('.bench-tooltip');
+  const tip = tips[0];
+  if (!tip) {
+    return { count: 0, visible: false };
+  }
+  const style = getComputedStyle(tip);
+  const box = tip.getBoundingClientRect();
+  const text = (selector) => {
+    const element = tip.querySelector(selector);
+    return element ? element.textContent.trim() : null;
+  };
+  return {
+    count: tips.length,
+    visible: !tip.hidden && style.display !== 'none' && style.visibility !== 'hidden',
+    role: tip.getAttribute('role'),
+    position: style.position,
+    radius: parseFloat(style.borderTopLeftRadius),
+    delays: style.transitionDelay.split(',').map((d) => parseFloat(d)),
+    durations: style.transitionDuration.split(',').map((d) => parseFloat(d)),
+    title: text('.bench-tooltip-title'),
+    subtitle: text('.bench-tooltip-subtitle'),
+    lead: [text('.bench-tooltip-lead-value'), text('.bench-tooltip-lead-label')],
+    rows: [...tip.querySelectorAll('.bench-tooltip-row')].map((row) => [
+      row.querySelector('dt').textContent.trim(),
+      row.querySelector('dd').textContent.trim(),
+    ]),
+    box: { left: box.left, top: box.top, right: box.right, bottom: box.bottom },
+    viewport: [document.documentElement.clientWidth, window.innerHeight],
+  };
+}
+"""
+
+_LINE_START_SCRIPT = """
+(runId) => {
+  const path = document.querySelector(
+    `[data-chart="criteria"] .bench-hit[data-run-id="${runId}"]`
+  );
+  const start = path.getPointAtLength(0);
+  const screen = new DOMPoint(start.x, start.y).matrixTransform(path.getScreenCTM());
+  return [screen.x + 3, screen.y + 3];
+}
+"""
+
+
+def _tooltip(page) -> dict:
+    return page.evaluate(_TOOLTIP_SCRIPT)
+
+
+def _inside(box: dict, viewport: list[float]) -> bool:
+    return (
+        box["left"] >= 0
+        and box["top"] >= 0
+        and box["right"] <= viewport[0]
+        and box["bottom"] <= viewport[1]
+    )
+
+
+def test_chart_tooltip_opens_at_once_on_hover() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        row = page.locator(
+            '[data-chart="hidden-checks"] .bench-bar-row[data-run-id="claude-opus-medium"]'
+        )
+        row.scroll_into_view_if_needed()
+        row.hover()
+        # Read straight after the pointer arrives: no wait, no delay.
+        on_row = _tooltip(page)
+        native = row.get_attribute("title")
+        pointer = row.bounding_box()
+        page.mouse.move(5, 5)
+        after_leave = _tooltip(page)
+
+    assert on_row["count"] == 1
+    assert on_row["visible"] is True
+    assert on_row["role"] == "tooltip"
+    assert on_row["position"] == "fixed"
+    assert on_row["radius"] >= 6
+    assert all(delay == 0 for delay in on_row["delays"])
+    assert all(duration <= 0.2 for duration in on_row["durations"])
+    assert on_row["title"] == "Claude Opus 5.5 · Medium"
+    assert on_row["subtitle"] == "Claude Code"
+    assert on_row["lead"] == ["13/15", "hidden checks"]
+    assert ["Review", "Ready"] in on_row["rows"]
+    assert native is None
+    assert _inside(on_row["box"], on_row["viewport"])
+    # It sits beside the pointer, not under it.
+    centre = (pointer["x"] + pointer["width"] / 2, pointer["y"] + pointer["height"] / 2)
+    box = on_row["box"]
+    assert not (
+        box["left"] <= centre[0] <= box["right"]
+        and box["top"] <= centre[1] <= box["bottom"]
+    )
+    assert after_leave["visible"] is False
+
+
+def test_chart_tooltip_stays_inside_the_viewport_at_the_edge() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        rightmost = page.evaluate(
+            """() => [...document.querySelectorAll('[data-chart="time"] .bench-dot')]
+              .sort((a, b) => parseFloat(b.style.left) - parseFloat(a.style.left))[0]
+              .dataset.runId"""
+        )
+        dot = page.locator(f'[data-chart="time"] .bench-dot[data-run-id="{rightmost}"]')
+        dot.scroll_into_view_if_needed()
+        dot.hover()
+        state = _tooltip(page)
+
+    assert state["visible"] is True
+    assert state["lead"][1] == "hidden checks"
+    assert [row[0] for row in state["rows"]] == ["Active time", "Review", "Composite"]
+    assert _inside(state["box"], state["viewport"])
+
+
+def test_criteria_line_hover_shows_the_run_tooltip() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
+        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        page.mouse.move(*point)
+        state = _tooltip(page)
+        active = page.evaluate(
+            """() => document.querySelector('[data-chart="criteria"]').dataset.activeRun || null"""
+        )
+        vertices = page.evaluate(
+            """() => [...document.querySelectorAll(
+                '[data-chart="criteria"] .bench-vertex[data-run-id="claude-opus-medium"]'
+              )].filter((v) => getComputedStyle(v).opacity === '1').length"""
+        )
+
+    assert state["visible"] is True
+    assert state["title"] == "Claude Opus 5.5 · Medium"
+    assert state["lead"] == ["91.58", "composite /100"]
+    assert active == "claude-opus-medium"
+    assert vertices == 6
+
+
+def test_chart_tooltip_follows_keyboard_focus_and_escape() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        toggle = page.locator(
+            '[data-chart="criteria"] .bench-run-toggle[data-run-id="gpt-6-1-terra-max"]'
+        )
+        # Keyboard focus scrolls its target into view; programmatic focus in
+        # headless Chromium does not, and off-screen marks get no card.
+        toggle.scroll_into_view_if_needed()
+        toggle.focus()
+        focused = _tooltip(page)
+        page.keyboard.press("Escape")
+        escaped = _tooltip(page)
+
+    assert focused["visible"] is True
+    assert focused["title"] == "GPT-6.1 Terra · Max"
+    assert _inside(focused["box"], focused["viewport"])
+    assert escaped["visible"] is False
+
+
+def test_chart_tooltip_opens_on_tap_and_closes_on_a_tap_elsewhere() -> None:
+    with _benchmarks_page(**_TOUCH) as page:
+        # The rightmost dot: no neighbour overlaps it on a phone, and its card
+        # must still fit inside the viewport.
+        rightmost = page.evaluate(
+            """() => [...document.querySelectorAll('[data-chart="time"] .bench-dot')]
+              .sort((a, b) => parseFloat(b.style.left) - parseFloat(a.style.left))[0]
+              .dataset.runId"""
+        )
+        dot = page.locator(f'[data-chart="time"] .bench-dot[data-run-id="{rightmost}"]')
+        expected = json.loads(dot.get_attribute("data-tip"))["title"]
+        dot.scroll_into_view_if_needed()
+        dot.tap()
+        tapped = _tooltip(page)
+        page.locator('[data-chart="time"] .bench-chart-title').tap()
+        elsewhere = _tooltip(page)
+
+    assert tapped["visible"] is True
+    assert tapped["title"] == expected
+    assert _inside(tapped["box"], tapped["viewport"])
+    assert elsewhere["visible"] is False
+
+
+def _toggle(page, chart: str, attribute: str, value: str):
+    return page.locator(
+        f'[data-chart="{chart}"] [data-toggle-attr="{attribute}"]'
+        f'[data-toggle-value="{value}"]'
+    )
+
+
+def _shown(page, chart: str, selector: str) -> list[str]:
+    """data-run-id (or data-check-id) of the visible marks matching selector."""
+    return page.evaluate(
+        """([chart, selector]) => [...document.querySelectorAll(
+              `[data-chart="${chart}"] ${selector}`
+            )].filter((mark) => mark.getClientRects().length > 0
+              && getComputedStyle(mark).visibility !== 'hidden')
+             .map((mark) => mark.dataset.runId || mark.dataset.checkId || mark.dataset.series)""",
+        [chart, selector],
+    )
+
+
+def test_legend_labels_hide_and_show_a_family() -> None:
+    from playwright.sync_api import expect
+
+    with _benchmarks_page(**_DESKTOP) as page:
+        chart = "hidden-checks"
+        rows = f'[data-chart="{chart}"] .bench-bar-row'
+        everyone = _shown(page, chart, ".bench-bar-row")
+        gemini = _toggle(page, chart, "family", "gemini")
+        gemini.scroll_into_view_if_needed()
+        gemini.click()
+        expect(page.locator(f'{rows}[data-family="gemini"]').first).to_be_hidden()
+        without = _shown(page, chart, ".bench-bar-row")
+        pressed_off = gemini.get_attribute("aria-pressed")
+        show_all = page.locator(f'[data-chart="{chart}"] .bench-show-all')
+        reset_visible = show_all.is_visible()
+        gemini.click()
+        expect(page.locator(f'{rows}[data-family="gemini"]').first).to_be_visible()
+        restored = _shown(page, chart, ".bench-bar-row")
+        pressed_on = gemini.get_attribute("aria-pressed")
+        reset_after = show_all.is_visible()
+
+    gemini_ids = [run for run in everyone if run.startswith("gemini")]
+    assert gemini_ids
+    assert without == [run for run in everyone if run not in gemini_ids]
+    assert pressed_off == "false"
+    assert reset_visible is True
+    assert restored == everyone
+    assert pressed_on == "true"
+    assert reset_after is False
+
+
+@pytest.mark.parametrize(
+    ("chart", "marks", "attribute", "value"),
+    [
+        ("time", ".bench-dot", "family", "claude"),
+        ("hidden-checks", ".bench-bar-row", "family", "gpt"),
+        ("checks", ".bench-bar-row", "baseline", "pass"),
+    ],
+)
+def test_legend_double_click_shows_only_that_series_until_show_all(
+    chart: str, marks: str, attribute: str, value: str
+) -> None:
+    from playwright.sync_api import expect
+
+    with _benchmarks_page(**_DESKTOP) as page:
+        everyone = _shown(page, chart, marks)
+        own = _shown(page, chart, f'{marks}[data-{attribute}="{value}"]')
+        toggle = _toggle(page, chart, attribute, value)
+        toggle.scroll_into_view_if_needed()
+        toggle.dblclick()
+        expect(
+            page.locator(
+                f'[data-chart="{chart}"] {marks}:not([data-{attribute}="{value}"])'
+            ).first
+        ).to_be_hidden()
+        only = _shown(page, chart, marks)
+        pressed = [
+            (t.get_attribute("data-toggle-value"), t.get_attribute("aria-pressed"))
+            for t in page.locator(
+                f'[data-chart="{chart}"] .bench-legend [data-toggle-attr="{attribute}"]'
+            ).all()
+        ]
+        page.locator(f'[data-chart="{chart}"] .bench-show-all').click()
+        expect(page.locator(f'[data-chart="{chart}"] {marks}').first).to_be_visible()
+        restored = _shown(page, chart, marks)
+
+    assert own and own != everyone
+    assert only == own
+    assert pressed == [
+        (name, "true" if name == value else "false") for name, _ in pressed
+    ]
+    assert restored == everyone
+
+
+def test_legend_stays_under_the_pointer_when_series_hide() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        boxes = {}
+        for chart, attribute, value in (
+            ("hidden-checks", "family", "claude"),
+            ("checks", "baseline", "pass"),
+        ):
+            toggle = _toggle(page, chart, attribute, value)
+            toggle.scroll_into_view_if_needed()
+            before = toggle.bounding_box()
+            toggle.click()
+            boxes[chart] = (before, toggle.bounding_box())
+
+    # A second click must land on the same label, so hiding never moves it.
+    for chart, (before, after) in boxes.items():
+        assert after["y"] == pytest.approx(before["y"], abs=1), chart
+        assert after["x"] == pytest.approx(before["x"], abs=1), chart
+
+
+def test_hidden_run_label_hover_keeps_the_chart_undimmed() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        run = "claude-opus-medium"
+        label = _toggle(page, "criteria", "run-id", run)
+        label.click()
+        label.hover()
+        state = page.evaluate(
+            """(run) => {
+              const chart = document.querySelector('[data-chart="criteria"]');
+              const other = chart.querySelector('.bench-line[data-run-id="gpt-6-1-terra-max"]');
+              return {
+                active: chart.dataset.activeRun || null,
+                otherOpacity: parseFloat(getComputedStyle(other).opacity),
+              };
+            }""",
+            run,
+        )
+        tip = _tooltip(page)
+
+    assert state["active"] is None
+    assert state["otherOpacity"] > 0.5
+    assert tip["visible"] is True
+    assert tip["title"] == "Claude Opus 5.5 · Medium"
+
+
+def test_criteria_run_label_mouse_hover_shows_its_tooltip() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        label = page.locator(
+            '[data-chart="criteria"] .bench-run-toggle[data-run-id="gemini-argon-high"]'
+        )
+        label.hover()
+        tip = _tooltip(page)
+        active = page.evaluate(
+            """() => document.querySelector('[data-chart="criteria"]').dataset.activeRun || null"""
+        )
+
+    assert tip["visible"] is True
+    assert tip["title"] == "Gemini 4 Argon · High"
+    assert tip["lead"][1] == "composite /100"
+    assert active == "gemini-argon-high"
+
+
+def test_pinned_tooltip_closes_when_its_mark_leaves_the_screen() -> None:
+    visible = """() => {
+      const tip = document.querySelector('.bench-tooltip');
+      return !!tip && !tip.hidden;
+    }"""
+    with _benchmarks_page(**_DESKTOP) as page:
+        page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
+        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        page.mouse.click(*point)
+        page.mouse.move(5, 5)
+        pinned = page.evaluate(visible)
+        page.mouse.wheel(0, 3000)
+        page.wait_for_function("() => window.scrollY > 0")
+        page.wait_for_timeout(200)
+        scrolled_away = page.evaluate(visible)
+
+    with _benchmarks_page(**_TOUCH) as page:
+        dot = page.locator('[data-chart="time"] .bench-dot').last
+        dot.scroll_into_view_if_needed()
+        dot.tap()
+        tapped = page.evaluate(visible)
+        run_label = _toggle(page, "criteria", "run-id", "claude-haiku-high")
+        run_label.scroll_into_view_if_needed()
+        run_label.tap()
+        other_chart = page.evaluate(visible)
+
+    assert pinned is True
+    assert scrolled_away is False
+    assert tapped is True
+    # A toggle in another chart clears the pin instead of keeping the card.
+    assert other_chart is False
+
+
+def test_criteria_run_labels_toggle_single_lines() -> None:
+    from playwright.sync_api import expect
+
+    with _benchmarks_page(**_DESKTOP) as page:
+        chart = "criteria"
+        run = "claude-opus-medium"
+        line = page.locator(f'[data-chart="{chart}"] .bench-line[data-run-id="{run}"]')
+        label = _toggle(page, chart, "run-id", run)
+        family = _toggle(page, chart, "family", "claude")
+        label.click()
+        expect(line).to_be_hidden()
+        run_pressed = label.get_attribute("aria-pressed")
+        family_pressed = family.get_attribute("aria-pressed")
+        others = _shown(page, chart, '.bench-line[data-family="claude"]')
+        family.click()
+        expect(line).to_be_visible()
+        after_family = (
+            label.get_attribute("aria-pressed"),
+            family.get_attribute("aria-pressed"),
+        )
+
+    assert run_pressed == "false"
+    assert family_pressed == "mixed"
+    assert others and run not in others
+    assert after_family == ("true", "true")
+
+
+def test_legend_labels_toggle_check_and_protocol_series() -> None:
+    from playwright.sync_api import expect
+
+    with _benchmarks_page(**_DESKTOP) as page:
+        passing = _toggle(page, "checks", "baseline", "pass")
+        passing.scroll_into_view_if_needed()
+        passing.click()
+        expect(
+            page.locator(
+                '[data-chart="checks"] .bench-bar-row[data-baseline="pass"]'
+            ).first
+        ).to_be_hidden()
+        checks = _shown(page, "checks", ".bench-bar-row")
+        rerun = _toggle(page, "published", "series", "rerun")
+        rerun.scroll_into_view_if_needed()
+        rerun.click()
+        expect(
+            page.locator('[data-chart="published"] .bench-dumbbell-to').first
+        ).to_be_hidden()
+        published = _shown(
+            page, "published", ".bench-dumbbell-from, .bench-dumbbell-to"
+        )
+
+    baseline_passes = [
+        c["id"] for c in _snapshot()["checks"] if c["baseline"] == "pass"
+    ]
+    assert checks and not set(checks) & set(baseline_passes)
+    assert published and set(published) == {"published"}
+
+
+def test_criteria_chart_pins_a_line_on_click_and_tap() -> None:
+    state = """() => ({
+      active: document.querySelector('[data-chart="criteria"]').dataset.activeRun || null,
+      tip: (() => {
+        const tip = document.querySelector('.bench-tooltip');
+        return !!tip && !tip.hidden;
+      })(),
+    })"""
+    with _benchmarks_page(**_DESKTOP) as page:
+        page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
+        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        page.mouse.click(*point)
+        page.mouse.move(5, 5)
+        pinned = page.evaluate(state)
+        page.keyboard.press("Escape")
+        escaped = page.evaluate(state)
+        page.mouse.click(*point)
+        page.mouse.click(*point)
+        page.mouse.move(5, 5)
+        unpinned = page.evaluate(state)
+
+    with _benchmarks_page(**_TOUCH) as page:
+        page.locator(
+            '[data-chart="criteria"] .bench-parallel-scroll'
+        ).scroll_into_view_if_needed()
+        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        page.touchscreen.tap(*point)
+        tapped = page.evaluate(state)
+        page.locator('[data-chart="criteria"] .bench-chart-title').tap()
+        tapped_off = page.evaluate(state)
+
+    assert pinned == {"active": "claude-opus-medium", "tip": True}
+    assert escaped == {"active": None, "tip": False}
+    assert unpinned == {"active": None, "tip": False}
+    assert tapped == {"active": "claude-opus-medium", "tip": True}
+    assert tapped_off == {"active": None, "tip": False}
+
+
+def test_criteria_chart_fits_without_a_scrollbar_on_wide_screens() -> None:
+    overflow = {}
+    for width in (1000, 1280, 1440):
+        with _benchmarks_page(viewport={"width": width, "height": 900}) as page:
+            overflow[width] = page.evaluate(
+                """() => {
+                  const region = document.querySelector('.bench-parallel-scroll');
+                  return region.scrollWidth - region.clientWidth;
+                }"""
+            )
+
+    # Wide enough for the whole chart: nothing, not even an edge marker,
+    # may stick out and add a sideways scrollbar.
+    assert overflow == {1000: 0, 1280: 0, 1440: 0}
+
+
+def test_hidden_criteria_line_does_not_block_lines_beneath_it() -> None:
+    with _benchmarks_page(**_DESKTOP) as page:
+        hidden = "claude-opus-medium"
+        label = _toggle(page, "criteria", "run-id", hidden)
+        label.click()
+        page.mouse.move(5, 5)
+        page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
+        # Every 7/7 run starts at the same point as the hidden, top-most line.
+        point = page.evaluate(_LINE_START_SCRIPT, hidden)
+        page.mouse.move(*point)
+        under = page.evaluate(
+            """([x, y]) => {
+              const element = document.elementFromPoint(x, y);
+              return element && element.dataset ? element.dataset.runId || null : null;
+            }""",
+            point,
+        )
+        tip = _tooltip(page)
+
+    assert under is not None and under != hidden
+    assert tip["visible"] is True
+    assert tip["title"] != "Claude Opus 5.5 · Medium"

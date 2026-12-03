@@ -2294,21 +2294,123 @@ body.js .primary-nav.is-open {
   line-height: 1.5;
 }
 
+/* Legend below each plot: series toggles. Without JavaScript they are
+   plain labels. */
 .bench-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 0 0 16px;
-  padding: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
   color: var(--text-muted);
   font-size: var(--type-meta);
-  list-style: none;
 }
 
-.bench-legend li {
+.bench-legend-toggle,
+.bench-legend-static,
+.bench-show-all {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-meta);
+  line-height: 1.2;
+  text-align: left;
+  user-select: none;
+}
+
+.bench-legend-static {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+body.js .bench-legend-toggle {
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+body.js .bench-legend-toggle:hover {
+  border-color: var(--line-bright);
+  background: var(--surface-raised);
+}
+
+body.no-js .bench-run-toggle {
+  cursor: default;
+}
+
+body.no-js .bench-legend-toggle {
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
+}
+
+.bench-legend-toggle:focus-visible,
+.bench-show-all:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bench-legend-toggle .bench-swatch {
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+}
+
+.bench-legend-toggle[aria-pressed="false"] {
+  border-style: dashed;
+  color: var(--text-dim);
+}
+
+.bench-legend-toggle[aria-pressed="false"] > span:last-child {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-dim);
+}
+
+.bench-legend-toggle[aria-pressed="false"] .bench-swatch {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text-dim);
+}
+
+.bench-legend-toggle[aria-pressed="mixed"] .bench-swatch {
+  background-image: linear-gradient(135deg, transparent 50%, var(--surface) 50%);
+  box-shadow: inset 0 0 0 1px var(--text-dim);
+}
+
+.bench-show-all {
+  border-color: rgba(39, 215, 255, 0.45);
+  background: rgba(39, 215, 255, 0.08);
+  color: var(--focus);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.bench-show-all:hover {
+  background: rgba(39, 215, 255, 0.16);
+}
+
+.bench-show-all[hidden] {
+  display: none;
+}
+
+.bench-legend-hint {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: var(--type-label);
+}
+
+body.no-js .bench-legend-hint {
+  display: none;
 }
 
 .bench-swatch {
@@ -2663,9 +2765,11 @@ body.js .primary-nav.is-open {
   outline-offset: 2px;
 }
 
+/* Side padding leaves room for the value markers on the edge columns, so
+   they never stick out and add a sideways scrollbar. */
 .bench-parallel {
   min-width: 760px;
-  padding: 0 2px;
+  padding: 0 8px;
 }
 
 .bench-axis-names,
@@ -2705,6 +2809,7 @@ body.js .primary-nav.is-open {
 }
 
 .bench-parallel-plot {
+  position: relative;
   height: 320px;
 }
 
@@ -2794,10 +2899,38 @@ body.no-js .bench-parallel-plot svg .bench-line:has(+ .bench-hit:hover) {
 }
 
 body.no-js .bench-run-toggle:hover,
-.bench-run-toggle.is-previewed,
-.bench-run-toggle[aria-pressed="true"] {
+.bench-run-toggle.is-previewed {
   border-color: var(--line-bright);
   background: var(--surface-raised);
+}
+
+.bench-run-toggle {
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.bench-run-toggle .bench-swatch {
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.bench-run-toggle[aria-pressed="false"] {
+  opacity: 0.6;
+}
+
+.bench-run-toggle[aria-pressed="false"] > span:nth-child(2) {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-dim);
+}
+
+.bench-run-toggle[aria-pressed="false"] .bench-swatch {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text-dim);
 }
 
 .bench-run-toggle:focus-visible {
@@ -2834,3 +2967,267 @@ body.no-js .bench-run-toggle:hover,
   transform: translateX(-100%);
   text-align: right;
 }
+
+/* Value markers where the highlighted run crosses each column. */
+.bench-vertices {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bench-vertex {
+  --vertex: var(--bench-single);
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--vertex);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vertex) 30%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.bench-vertex[data-family="claude"] {
+  --vertex: var(--family-claude);
+}
+
+.bench-vertex[data-family="gemini"] {
+  --vertex: var(--family-gemini);
+}
+
+.bench-vertex[data-family="gpt"] {
+  --vertex: var(--family-gpt);
+}
+
+[data-active-run] .bench-vertex.is-active {
+  opacity: 1;
+}
+
+/* Hover focus on the bar and dot charts: the mark under the pointer stays
+   bright and the rest step back. */
+.bench-bar-row,
+.bench-dumbbell-row {
+  transition: opacity 150ms ease;
+}
+
+.bench-chart.has-hover .bench-bar-row:not(.is-hovered),
+.bench-chart.has-hover .bench-dumbbell-row:not(.is-hovered) {
+  opacity: 0.4;
+}
+
+.bench-chart.has-hover .bench-dot:not(.is-hovered) {
+  opacity: 0.3;
+}
+
+.bench-bar-row.is-hovered .bench-bar,
+.bench-dumbbell-row.is-hovered .bench-dumbbell-track {
+  box-shadow: 0 0 0 1px rgba(244, 247, 248, 0.18);
+}
+
+.bench-dot {
+  transition:
+    opacity 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.bench-dot::before {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  content: "";
+}
+
+.bench-dot.is-hovered {
+  z-index: 1;
+  box-shadow: 0 0 0 5px rgba(244, 247, 248, 0.16);
+}
+
+body.js .bench-bar-row,
+body.js .bench-dumbbell-row,
+body.js .bench-dot {
+  cursor: default;
+}
+
+/* Hidden series keep their place, so the legend below never moves out
+   from under the pointer between clicks; shown again, they fade in. */
+.bench-mark.is-filtered {
+  visibility: hidden;
+  /* .bench-hit uses pointer-events: stroke, which ignores visibility. */
+  pointer-events: none;
+}
+
+.bench-dumbbell-row:has(.is-filtered) .bench-dumbbell-line {
+  visibility: hidden;
+}
+
+.bench-mark.is-revealing {
+  animation: bench-reveal 220ms ease-out;
+}
+
+@keyframes bench-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+.bench-chart[data-empty] .bench-bars {
+  position: relative;
+}
+
+.bench-chart[data-empty] :is(.bench-bars, .bench-scatter, .bench-parallel-plot)::before {
+  position: absolute;
+  inset: 40% 0 auto;
+  z-index: 1;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  text-align: center;
+  content: "Every series is hidden. Use Show all below to bring them back.";
+}
+
+/* The shared chart tooltip card. */
+.bench-tooltip {
+  --tip-accent: #27d7ff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 14px 14px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 247, 248, 0.12);
+  border-radius: 12px;
+  background: rgba(10, 17, 23, 0.94);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: var(--type-meta);
+  line-height: 1.4;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  transition: opacity 120ms ease-out;
+  animation: bench-tip-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bench-tooltip[hidden] {
+  display: none;
+}
+
+.bench-tooltip::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tip-accent);
+  content: "";
+}
+
+.bench-tooltip[data-family="claude"] {
+  --tip-accent: #e76624;
+}
+
+.bench-tooltip[data-family="gemini"] {
+  --tip-accent: #338ced;
+}
+
+.bench-tooltip[data-family="gpt"] {
+  --tip-accent: #00a888;
+}
+
+.bench-tooltip[data-tone="muted"] {
+  --tip-accent: #71818b;
+}
+
+.bench-tooltip-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.bench-tooltip-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--tip-accent);
+}
+
+.bench-tooltip-title {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-ui);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bench-tooltip-subtitle {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+.bench-tooltip-lead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 10px 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tip-accent) 14%, transparent);
+}
+
+.bench-tooltip-lead-value {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.bench-tooltip-lead-label {
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+.bench-tooltip-rows {
+  display: grid;
+  margin: 0;
+}
+
+.bench-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(244, 247, 248, 0.07);
+}
+
+.bench-tooltip-row:first-child {
+  border-top: 0;
+}
+
+.bench-tooltip-row dt {
+  color: var(--text-muted);
+  font-size: var(--type-label);
+}
+
+.bench-tooltip-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@keyframes bench-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+
