@@ -117,3 +117,73 @@
     });
   });
 })();
+
+(() => {
+  // Criteria chart: pointing at or focusing a run (its list button or its
+  // line) highlights that line and dims the rest. Without JavaScript the
+  // chart still highlights a line under the pointer through CSS.
+  // Click or tap pins a run (aria-pressed reflects only the pin); a second
+  // click unpins it. Mouse hover and keyboard focus preview a run on top of
+  // the pin and are tracked separately, so one ending never erases the
+  // other. Taps and clicks never preview, so a run tapped off loses its
+  // highlight.
+  document.querySelectorAll('[data-chart="criteria"]').forEach((chart) => {
+    const lines = [...chart.querySelectorAll(".bench-line")];
+    const hits = [...chart.querySelectorAll(".bench-hit")];
+    const toggles = [...chart.querySelectorAll(".bench-run-toggle")];
+    let pinned = null;
+    let pointerPreview = null;
+    let focusPreview = null;
+
+    const render = () => {
+      const preview = pointerPreview || focusPreview;
+      const runId = preview || pinned;
+      if (runId) {
+        chart.dataset.activeRun = runId;
+      } else {
+        delete chart.dataset.activeRun;
+      }
+      lines.forEach((line) => {
+        line.classList.toggle("is-active", line.dataset.runId === runId);
+      });
+      toggles.forEach((toggle) => {
+        toggle.setAttribute("aria-pressed", String(toggle.dataset.runId === pinned));
+        toggle.classList.toggle("is-previewed", toggle.dataset.runId === preview);
+      });
+    };
+
+    [...toggles, ...hits].forEach((element) => {
+      element.addEventListener("click", () => {
+        pinned = pinned === element.dataset.runId ? null : element.dataset.runId;
+        render();
+      });
+      element.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") {
+          pointerPreview = element.dataset.runId;
+          render();
+        }
+      });
+      element.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse" && pointerPreview === element.dataset.runId) {
+          pointerPreview = null;
+          render();
+        }
+      });
+    });
+    toggles.forEach((toggle) => {
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.addEventListener("focus", () => {
+        if (toggle.matches(":focus-visible")) {
+          focusPreview = toggle.dataset.runId;
+          render();
+        }
+      });
+      toggle.addEventListener("blur", () => {
+        if (focusPreview === toggle.dataset.runId) {
+          focusPreview = null;
+          render();
+        }
+      });
+    });
+  });
+})();

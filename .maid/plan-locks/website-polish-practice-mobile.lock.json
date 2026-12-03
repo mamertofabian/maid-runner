@@ -1,15 +1,15 @@
 {
   "manifest_path": "manifests/website-polish-practice-mobile.manifest.yaml",
-  "manifest_hash": "sha256-contract:bd1e0a4daa2ecc541304a57666b41c4b734f5f52b0cb66eac361d528c0acfa68",
+  "manifest_hash": "sha256-contract:15ddf9bd1161d3388799f28a840c691e92afaf94c66fa2e8ed4d439db363bac9",
   "test_hashes": {
     "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
-    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:e5c2f19cda149ab54adb560cf6dbe0217992465f59aeff0510795ef85f5056fc",
-    "tests/test_website_static_contract.py": "sha256-pyast:v2:8b3dd4990d3962ddd8f8830be5a8fb676128b3848f2dd86fe78e118f225b2f18",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
     "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
     "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287"
   },
   "created_at": "2026-10-08T12:45:50.753366+00:00",
-  "revision": 2,
+  "revision": 3,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:68e40e496256bb70b1d8be57f66197a9f7eb6281ae2e0d24926de8cb87e6a2de",
@@ -36,6 +36,27 @@
           "uv run maid validate manifests/drafts/website-polish-practice-mobile.manifest.yaml --mode behavioral --quiet",
           "uv run maid validate manifests/drafts/website-polish-practice-mobile.manifest.yaml --mode schema --quiet"
         ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:bd1e0a4daa2ecc541304a57666b41c4b734f5f52b0cb66eac361d528c0acfa68",
+      "prior_test_hashes": {
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:e5c2f19cda149ab54adb560cf6dbe0217992465f59aeff0510795ef85f5056fc",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:8b3dd4990d3962ddd8f8830be5a8fb676128b3848f2dd86fe78e118f225b2f18",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287"
+      },
+      "revised_at": "2026-12-03T03:31:25.027864+00:00",
+      "reason": "accept approved shared-test change from website-benchmarks-page (sitemap set gains /benchmarks/; typography renders /benchmarks/)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
       }
     }
   ],

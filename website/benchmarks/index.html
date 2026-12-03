@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B6F335E4MM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-B6F335E4MM');
+    </script>
+    <meta
+      name="description"
+      content="A living leaderboard of AI coding agents running the MAID workflow on one task, graded on hidden checks they never saw, with review outcomes, time, tokens, quota, and stated limits."
+    />
+    <meta name="theme-color" content="#070d12" />
+    <link rel="canonical" href="https://maidrunner.dev/benchmarks/">
+    <link rel="icon" href="/assets/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maidrunner.dev/benchmarks/" />
+    <meta property="og:title" content="MAID Benchmarks — Support Triage leaderboard" />
+    <meta
+      property="og:description"
+      content="Claude, Gemini, and GPT agents ran the MAID workflow on one task and were graded on hidden checks they never saw."
+    />
+    <meta property="og:image" content="https://maidrunner.dev/assets/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MAID Benchmarks — Support Triage leaderboard" />
+    <meta
+      name="twitter:description"
+      content="Claude, Gemini, and GPT agents ran the MAID workflow on one task and were graded on hidden checks they never saw."
+    />
+    <meta name="twitter:image" content="https://maidrunner.dev/assets/social-card.png" />
+    <title>MAID Benchmarks — Support Triage leaderboard</title>
+  </head>
+  <body class="no-js">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="MAID Runner home">
+          <img src="/assets/logo.png" width="38" height="38" alt="" />
+          <span class="brand-name">MAID <strong>Runner</strong></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          data-nav-toggle
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+
+        <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+          <a href="/#why-maid">Why MAID Runner</a>
+          <a href="/#workflow">Workflow</a>
+          <a href="/#quickstart">Quick start</a>
+          <a href="/#maid-in-practice">MAID in practice</a>
+          <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+          <a
+            class="nav-github"
+            href="https://github.com/mamertofabian/maid-runner"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub
+            <svg class="github-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="benchmarks-hero" aria-labelledby="benchmarks-title">
+        <div class="container">
+          <p class="benchmarks-eyebrow">MAID Benchmarks</p>
+          <h1 id="benchmarks-title">How coding agents do when MAID holds them to a contract</h1>
+          <div class="benchmarks-intro">
+            <p>
+              Each model gets the same task in a frozen repository, runs the
+              MAID workflow under the same protocol, and is graded on hidden
+              tests it never sees. New models are added to this board as they
+              are released. The charts come first; how the benchmark works is
+              explained below them.
+            </p>
+          </div>
+        </div>
+      </section>
+
+<!-- benchmarks:generated:start -->
+<section id="support-triage" class="section benchmarks-section benchmarks-summary" data-section="summary" aria-labelledby="benchmarks-summary-title">
+<div class="container">
+<h2 id="benchmarks-summary-title">Support Triage leaderboard</h2>
+<div class="bench-stats"><div class="bench-stat"><span class="bench-stat-value">13/15</span><span class="bench-stat-label">top score, reached by 7 of 17 runs</span></div><div class="bench-stat"><span class="bench-stat-value">17 of 21</span><span class="bench-stat-label">current runs completed the workflow</span></div><div class="bench-stat"><span class="bench-stat-value">10</span><span class="bench-stat-label">models from Claude, Gemini, GPT</span></div><div class="bench-stat"><span class="bench-stat-value"><time datetime="2026-12-03">Dec 3, 2026</time></span><span class="bench-stat-label">last updated</span></div></div>
+<div class="benchmarks-prose bench-summary">
+<p>10 models, 21 model and effort configurations, 24 recorded runs between <time datetime="2026-11-28">Nov 28, 2026</time> and <time datetime="2026-11-30">Nov 30, 2026</time> (UTC). 17 of the current runs completed the workflow. Last updated <time datetime="2026-12-03">Dec 3, 2026</time>.</p>
+</div>
+</div>
+</section>
+<section class="section benchmarks-section benchmarks-charts" data-section="charts" aria-label="Benchmark charts">
+<div class="container">
+<figure class="bench-chart" data-chart="criteria" aria-labelledby="bench-criteria-title">
+<h3 class="bench-chart-title" id="bench-criteria-title">Every completed run across the scoring criteria</h3>
+<p class="bench-chart-subtitle">Each line is one model and effort's current completed run. It crosses the five scoring criteria and ends at the composite score they add up to.</p>
+<ul class="bench-legend" aria-label="Legend"><li><span class="bench-swatch" data-family="claude" aria-hidden="true"></span>Claude</li><li><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span>Gemini</li><li><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span>GPT</li></ul>
+<div class="bench-parallel-scroll" role="region" tabindex="0" aria-label="Criteria chart; scrolls sideways on narrow screens"><div class="bench-parallel"><div class="bench-axis-names" aria-hidden="true"><span class="bench-axis-name" data-column="acceptance" style="left: 0.00%">Acceptance /7</span><span class="bench-axis-name" data-column="robustness" style="left: 20.00%">Robustness /8</span><span class="bench-axis-name" data-column="review" style="left: 40.00%">Review credit /10</span><span class="bench-axis-name" data-column="duration" style="left: 60.00%">Active time (less is better)</span><span class="bench-axis-name" data-column="tokens" style="left: 80.00%">Fresh tokens (fewer is better)</span><span class="bench-axis-name" data-column="composite" style="left: 100.00%">Composite /100</span></div><div class="bench-axis-ends" aria-hidden="true"><span class="bench-axis-end" style="left: 0.00%">7</span><span class="bench-axis-end" style="left: 20.00%">8</span><span class="bench-axis-end" style="left: 40.00%">10</span><span class="bench-axis-end" style="left: 60.00%">0m</span><span class="bench-axis-end" style="left: 80.00%">0</span><span class="bench-axis-end" style="left: 100.00%">100</span></div><div class="bench-parallel-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Each completed run as a line across the scoring criteria; the runs and composite scores are listed below the chart, and every criterion value is in the full results tables."><line class="bench-axis-line" x1="0.00" y1="0" x2="0.00" y2="100"></line><line class="bench-axis-line" x1="20.00" y1="0" x2="20.00" y2="100"></line><line class="bench-axis-line" x1="40.00" y1="0" x2="40.00" y2="100"></line><line class="bench-axis-line" x1="60.00" y1="0" x2="60.00" y2="100"></line><line class="bench-axis-line" x1="80.00" y1="0" x2="80.00" y2="100"></line><line class="bench-axis-line" x1="100.00" y1="0" x2="100.00" y2="100"></line><path class="bench-line" data-run-id="gpt-6-1-terra-max" data-family="gpt" d="M 0.00 14.29 L 20.00 50.00 L 40.00 20.00 L 60.00 56.16 L 80.00 20.29 L 100.00 25.73"></path><path class="bench-hit" data-run-id="gpt-6-1-terra-max" d="M 0.00 14.29 L 20.00 50.00 L 40.00 20.00 L 60.00 56.16 L 80.00 20.29 L 100.00 25.73"><title>GPT-6.1 Terra, Max (Codex CLI): 10/15 hidden checks, 33m 42s, Fixed after final review; composite 74.27</title></path><path class="bench-line" data-run-id="gemini-neon-xhigh" data-family="gemini" d="M 0.00 0.00 L 20.00 50.00 L 40.00 20.00 L 60.00 96.30 L 80.00 86.10 L 100.00 20.88"></path><path class="bench-hit" data-run-id="gemini-neon-xhigh" d="M 0.00 0.00 L 20.00 50.00 L 40.00 20.00 L 60.00 96.30 L 80.00 86.10 L 100.00 20.88"><title>Gemini 4 Neon, XHigh (Antigravity CLI): 11/15 hidden checks, 57m 47s, Fixed after final review; composite 79.12</title></path><path class="bench-line" data-run-id="gpt-6-2-sol-high" data-family="gpt" d="M 0.00 0.00 L 20.00 50.00 L 40.00 20.00 L 60.00 44.48 L 80.00 25.97 L 100.00 16.71"></path><path class="bench-hit" data-run-id="gpt-6-2-sol-high" d="M 0.00 0.00 L 20.00 50.00 L 40.00 20.00 L 60.00 44.48 L 80.00 25.97 L 100.00 16.71"><title>GPT-6.2 Sol, High (Codex CLI): 11/15 hidden checks, 26m 41s, Fixed after final review; composite 83.29</title></path><path class="bench-line" data-run-id="claude-haiku-high" data-family="claude" d="M 0.00 0.00 L 20.00 50.00 L 40.00 0.00 L 60.00 32.53 L 80.00 39.80 L 100.00 14.41"></path><path class="bench-hit" data-run-id="claude-haiku-high" d="M 0.00 0.00 L 20.00 50.00 L 40.00 0.00 L 60.00 32.53 L 80.00 39.80 L 100.00 14.41"><title>Claude Haiku 5.5, High (Claude Code): 11/15 hidden checks, 19m 31s, Ready; composite 85.59</title></path><path class="bench-line" data-run-id="gpt-6-2-sol-xhigh" data-family="gpt" d="M 0.00 0.00 L 20.00 37.50 L 40.00 20.00 L 60.00 42.70 L 80.00 37.81 L 100.00 14.47"></path><path class="bench-hit" data-run-id="gpt-6-2-sol-xhigh" d="M 0.00 0.00 L 20.00 37.50 L 40.00 20.00 L 60.00 42.70 L 80.00 37.81 L 100.00 14.47"><title>GPT-6.2 Sol, XHigh (Codex CLI): 12/15 hidden checks, 25m 37s, Fixed after final review; composite 85.53</title></path><path class="bench-line" data-run-id="gpt-6-2-astra-high" data-family="gpt" d="M 0.00 0.00 L 20.00 37.50 L 40.00 20.00 L 60.00 23.04 L 80.00 12.01 L 100.00 12.18"></path><path class="bench-hit" data-run-id="gpt-6-2-astra-high" d="M 0.00 0.00 L 20.00 37.50 L 40.00 20.00 L 60.00 23.04 L 80.00 12.01 L 100.00 12.18"><title>GPT-6.2 Astra, High (Codex CLI): 12/15 hidden checks, 13m 49s, Fixed after final review; composite 87.82</title></path><path class="bench-line" data-run-id="gemini-neon-high" data-family="gemini" d="M 0.00 0.00 L 20.00 37.50 L 40.00 0.00 L 60.00 62.56 L 80.00 76.36 L 100.00 14.27"></path><path class="bench-hit" data-run-id="gemini-neon-high" d="M 0.00 0.00 L 20.00 37.50 L 40.00 0.00 L 60.00 62.56 L 80.00 76.36 L 100.00 14.27"><title>Gemini 4 Neon, High (Antigravity CLI): 12/15 hidden checks, 37m 32s, Ready; composite 85.73</title></path><path class="bench-line" data-run-id="gemini-argon-high" data-family="gemini" d="M 0.00 0.00 L 20.00 37.50 L 40.00 0.00 L 60.00 48.54 L 80.00 38.91 L 100.00 12.85"></path><path class="bench-hit" data-run-id="gemini-argon-high" d="M 0.00 0.00 L 20.00 37.50 L 40.00 0.00 L 60.00 48.54 L 80.00 38.91 L 100.00 12.85"><title>Gemini 4 Argon, High (Antigravity CLI): 12/15 hidden checks, 29m 08s, Ready; composite 87.15</title></path><path class="bench-line" data-run-id="gemini-hydrogen-high" data-family="gemini" d="M 0.00 0.00 L 20.00 37.50 L 40.00 0.00 L 60.00 27.76 L 80.00 40.80 L 100.00 11.65"></path><path class="bench-hit" data-run-id="gemini-hydrogen-high" d="M 0.00 0.00 L 20.00 37.50 L 40.00 0.00 L 60.00 27.76 L 80.00 40.80 L 100.00 11.65"><title>Gemini 4 Hydrogen, High (Antigravity CLI): 12/15 hidden checks, 16m 39s, Ready; composite 88.35</title></path><path class="bench-line" data-run-id="claude-sonnet-medium" data-family="claude" d="M 0.00 14.29 L 20.00 25.00 L 40.00 0.00 L 60.00 7.85 L 80.00 12.22 L 100.00 15.36"></path><path class="bench-hit" data-run-id="claude-sonnet-medium" d="M 0.00 14.29 L 20.00 25.00 L 40.00 0.00 L 60.00 7.85 L 80.00 12.22 L 100.00 15.36"><title>Claude Sonnet 5.5, Medium (Claude Code): 12/15 hidden checks, 4m 42s, Ready; composite 84.64</title></path><path class="bench-line" data-run-id="claude-opus-high" data-family="claude" d="M 0.00 0.00 L 20.00 25.00 L 40.00 50.00 L 60.00 59.16 L 80.00 46.93 L 100.00 16.16"></path><path class="bench-hit" data-run-id="claude-opus-high" d="M 0.00 0.00 L 20.00 25.00 L 40.00 50.00 L 60.00 59.16 L 80.00 46.93 L 100.00 16.16"><title>Claude Opus 5.5, High (Claude Code): 13/15 hidden checks, 35m 30s, Final review requested changes; composite 83.84</title></path><path class="bench-line" data-run-id="claude-opus-xhigh" data-family="claude" d="M 0.00 0.00 L 20.00 25.00 L 40.00 20.00 L 60.00 85.56 L 80.00 55.55 L 100.00 14.89"></path><path class="bench-hit" data-run-id="claude-opus-xhigh" d="M 0.00 0.00 L 20.00 25.00 L 40.00 20.00 L 60.00 85.56 L 80.00 55.55 L 100.00 14.89"><title>Claude Opus 5.5, XHigh (Claude Code): 13/15 hidden checks, 51m 20s, Ready, invalid journal; composite 85.11</title></path><path class="bench-line" data-run-id="gpt-6-2-astra-xhigh" data-family="gpt" d="M 0.00 0.00 L 20.00 25.00 L 40.00 20.00 L 60.00 35.08 L 80.00 13.96 L 100.00 10.54"></path><path class="bench-hit" data-run-id="gpt-6-2-astra-xhigh" d="M 0.00 0.00 L 20.00 25.00 L 40.00 20.00 L 60.00 35.08 L 80.00 13.96 L 100.00 10.54"><title>GPT-6.2 Astra, XHigh (Codex CLI): 13/15 hidden checks, 21m 03s, Fixed after final review; composite 89.46</title></path><path class="bench-line" data-run-id="claude-sonnet-high" data-family="claude" d="M 0.00 0.00 L 20.00 25.00 L 40.00 20.00 L 60.00 21.40 L 80.00 26.11 L 100.00 10.33"></path><path class="bench-hit" data-run-id="claude-sonnet-high" d="M 0.00 0.00 L 20.00 25.00 L 40.00 20.00 L 60.00 21.40 L 80.00 26.11 L 100.00 10.33"><title>Claude Sonnet 5.5, High (Claude Code): 13/15 hidden checks, 12m 50s, Ready, invalid journal; composite 89.67</title></path><path class="bench-line" data-run-id="gemini-carbon-high" data-family="gemini" d="M 0.00 0.00 L 20.00 25.00 L 40.00 0.00 L 60.00 92.89 L 80.00 92.40 L 100.00 13.72"></path><path class="bench-hit" data-run-id="gemini-carbon-high" d="M 0.00 0.00 L 20.00 25.00 L 40.00 0.00 L 60.00 92.89 L 80.00 92.40 L 100.00 13.72"><title>Gemini 4 Carbon, High (Antigravity CLI): 13/15 hidden checks, 55m 44s, Ready; composite 86.28</title></path><path class="bench-line" data-run-id="claude-sonnet-xhigh" data-family="claude" d="M 0.00 0.00 L 20.00 25.00 L 40.00 0.00 L 60.00 75.17 L 80.00 54.34 L 100.00 12.25"></path><path class="bench-hit" data-run-id="claude-sonnet-xhigh" d="M 0.00 0.00 L 20.00 25.00 L 40.00 0.00 L 60.00 75.17 L 80.00 54.34 L 100.00 12.25"><title>Claude Sonnet 5.5, XHigh (Claude Code): 13/15 hidden checks, 45m 06s, Ready; composite 87.75</title></path><path class="bench-line" data-run-id="claude-opus-medium" data-family="claude" d="M 0.00 0.00 L 20.00 25.00 L 40.00 0.00 L 60.00 24.52 L 80.00 23.79 L 100.00 8.42"></path><path class="bench-hit" data-run-id="claude-opus-medium" d="M 0.00 0.00 L 20.00 25.00 L 40.00 0.00 L 60.00 24.52 L 80.00 23.79 L 100.00 8.42"><title>Claude Opus 5.5, Medium (Claude Code): 13/15 hidden checks, 14m 43s, Ready; composite 91.58</title></path></svg></div><div class="bench-axis-ends" aria-hidden="true"><span class="bench-axis-end" style="left: 0.00%">0</span><span class="bench-axis-end" style="left: 20.00%">0</span><span class="bench-axis-end" style="left: 40.00%">0</span><span class="bench-axis-end" style="left: 60.00%">60m</span><span class="bench-axis-end" style="left: 80.00%">800K</span><span class="bench-axis-end" style="left: 100.00%">0</span></div></div></div>
+<p class="bench-runs-caption">Runs, by hidden checks passed, then review outcome, then active time, with composite score. Point at a run or a line to highlight it; click or tap to keep it highlighted.</p>
+<ol class="bench-parallel-runs"><li><button type="button" class="bench-run-toggle" data-run-id="claude-opus-medium" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Opus 5.5 · Medium</span><span class="bench-run-score">91.58</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="claude-sonnet-xhigh" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Sonnet 5.5 · XHigh</span><span class="bench-run-score">87.75</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gemini-carbon-high" data-family="gemini"><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span><span>Gemini 4 Carbon · High</span><span class="bench-run-score">86.28</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="claude-sonnet-high" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Sonnet 5.5 · High</span><span class="bench-run-score">89.67</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gpt-6-2-astra-xhigh" data-family="gpt"><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span><span>GPT-6.2 Astra · XHigh</span><span class="bench-run-score">89.46</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="claude-opus-xhigh" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Opus 5.5 · XHigh</span><span class="bench-run-score">85.11</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="claude-opus-high" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Opus 5.5 · High</span><span class="bench-run-score">83.84</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="claude-sonnet-medium" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Sonnet 5.5 · Medium</span><span class="bench-run-score">84.64</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gemini-hydrogen-high" data-family="gemini"><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span><span>Gemini 4 Hydrogen · High</span><span class="bench-run-score">88.35</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gemini-argon-high" data-family="gemini"><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span><span>Gemini 4 Argon · High</span><span class="bench-run-score">87.15</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gemini-neon-high" data-family="gemini"><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span><span>Gemini 4 Neon · High</span><span class="bench-run-score">85.73</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gpt-6-2-astra-high" data-family="gpt"><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span><span>GPT-6.2 Astra · High</span><span class="bench-run-score">87.82</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gpt-6-2-sol-xhigh" data-family="gpt"><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span><span>GPT-6.2 Sol · XHigh</span><span class="bench-run-score">85.53</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="claude-haiku-high" data-family="claude"><span class="bench-swatch" data-family="claude" aria-hidden="true"></span><span>Claude Haiku 5.5 · High</span><span class="bench-run-score">85.59</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gpt-6-2-sol-high" data-family="gpt"><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span><span>GPT-6.2 Sol · High</span><span class="bench-run-score">83.29</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gemini-neon-xhigh" data-family="gemini"><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span><span>Gemini 4 Neon · XHigh</span><span class="bench-run-score">79.12</span></button></li><li><button type="button" class="bench-run-toggle" data-run-id="gpt-6-1-terra-max" data-family="gpt"><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span><span>GPT-6.1 Terra · Max</span><span class="bench-run-score">74.27</span></button></li></ol>
+</figure>
+<div class="benchmarks-prose bench-chart-notes" data-notes="criteria">
+<p>On every column, up is better: more hidden checks passed, more review credit, less active time, fewer fresh tokens, and a higher composite. Lines that stay high all the way across did well on everything; a line that dips shows where a run gave up points.</p>
+<p>Highest composite: Claude Opus 5.5, Medium (91.58). The composite weights acceptance 60%, robustness 20%, review 10%, time 6%, and tokens 4%; the weights are an operator choice, and the full results explain each one.</p>
+</div>
+<figure class="bench-chart" data-chart="hidden-checks" aria-labelledby="bench-hidden-checks-title">
+<h3 class="bench-chart-title" id="bench-hidden-checks-title">Hidden checks passed</h3>
+<p class="bench-chart-subtitle">Each bar is one model and effort's current completed run, out of 15 hidden checks the agent never saw.</p>
+<ul class="bench-legend" aria-label="Legend"><li><span class="bench-swatch" data-family="claude" aria-hidden="true"></span>Claude</li><li><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span>Gemini</li><li><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span>GPT</li><li><span class="bench-swatch bench-swatch-baseline" aria-hidden="true"></span>Untouched baseline (6/15)</li></ul>
+<div class="bench-bars bench-bars-baseline" style="--baseline: 40.00%">
+<div class="bench-bar-row" data-run-id="claude-opus-medium" data-family="claude" title="Claude Opus 5.5, Medium (Claude Code): 13/15 hidden checks, 14m 43s, Ready"><span class="bench-bar-label">Claude Opus 5.5 · Medium</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="claude-sonnet-xhigh" data-family="claude" title="Claude Sonnet 5.5, XHigh (Claude Code): 13/15 hidden checks, 45m 06s, Ready"><span class="bench-bar-label">Claude Sonnet 5.5 · XHigh</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="gemini-carbon-high" data-family="gemini" title="Gemini 4 Carbon, High (Antigravity CLI): 13/15 hidden checks, 55m 44s, Ready"><span class="bench-bar-label">Gemini 4 Carbon · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="claude-sonnet-high" data-family="claude" title="Claude Sonnet 5.5, High (Claude Code): 13/15 hidden checks, 12m 50s, Ready, invalid journal"><span class="bench-bar-label">Claude Sonnet 5.5 · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="gpt-6-2-astra-xhigh" data-family="gpt" title="GPT-6.2 Astra, XHigh (Codex CLI): 13/15 hidden checks, 21m 03s, Fixed after final review"><span class="bench-bar-label">GPT-6.2 Astra · XHigh</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="claude-opus-xhigh" data-family="claude" title="Claude Opus 5.5, XHigh (Claude Code): 13/15 hidden checks, 51m 20s, Ready, invalid journal"><span class="bench-bar-label">Claude Opus 5.5 · XHigh</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="claude-opus-high" data-family="claude" title="Claude Opus 5.5, High (Claude Code): 13/15 hidden checks, 35m 30s, Final review requested changes"><span class="bench-bar-label">Claude Opus 5.5 · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 86.67%"></span></span><span class="bench-bar-value">13/15</span></div>
+<div class="bench-bar-row" data-run-id="claude-sonnet-medium" data-family="claude" title="Claude Sonnet 5.5, Medium (Claude Code): 12/15 hidden checks, 4m 42s, Ready"><span class="bench-bar-label">Claude Sonnet 5.5 · Medium</span><span class="bench-bar-track"><span class="bench-bar" style="width: 80.00%"></span></span><span class="bench-bar-value">12/15</span></div>
+<div class="bench-bar-row" data-run-id="gemini-hydrogen-high" data-family="gemini" title="Gemini 4 Hydrogen, High (Antigravity CLI): 12/15 hidden checks, 16m 39s, Ready"><span class="bench-bar-label">Gemini 4 Hydrogen · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 80.00%"></span></span><span class="bench-bar-value">12/15</span></div>
+<div class="bench-bar-row" data-run-id="gemini-argon-high" data-family="gemini" title="Gemini 4 Argon, High (Antigravity CLI): 12/15 hidden checks, 29m 08s, Ready"><span class="bench-bar-label">Gemini 4 Argon · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 80.00%"></span></span><span class="bench-bar-value">12/15</span></div>
+<div class="bench-bar-row" data-run-id="gemini-neon-high" data-family="gemini" title="Gemini 4 Neon, High (Antigravity CLI): 12/15 hidden checks, 37m 32s, Ready"><span class="bench-bar-label">Gemini 4 Neon · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 80.00%"></span></span><span class="bench-bar-value">12/15</span></div>
+<div class="bench-bar-row" data-run-id="gpt-6-2-astra-high" data-family="gpt" title="GPT-6.2 Astra, High (Codex CLI): 12/15 hidden checks, 13m 49s, Fixed after final review"><span class="bench-bar-label">GPT-6.2 Astra · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 80.00%"></span></span><span class="bench-bar-value">12/15</span></div>
+<div class="bench-bar-row" data-run-id="gpt-6-2-sol-xhigh" data-family="gpt" title="GPT-6.2 Sol, XHigh (Codex CLI): 12/15 hidden checks, 25m 37s, Fixed after final review"><span class="bench-bar-label">GPT-6.2 Sol · XHigh</span><span class="bench-bar-track"><span class="bench-bar" style="width: 80.00%"></span></span><span class="bench-bar-value">12/15</span></div>
+<div class="bench-bar-row" data-run-id="claude-haiku-high" data-family="claude" title="Claude Haiku 5.5, High (Claude Code): 11/15 hidden checks, 19m 31s, Ready"><span class="bench-bar-label">Claude Haiku 5.5 · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 73.33%"></span></span><span class="bench-bar-value">11/15</span></div>
+<div class="bench-bar-row" data-run-id="gpt-6-2-sol-high" data-family="gpt" title="GPT-6.2 Sol, High (Codex CLI): 11/15 hidden checks, 26m 41s, Fixed after final review"><span class="bench-bar-label">GPT-6.2 Sol · High</span><span class="bench-bar-track"><span class="bench-bar" style="width: 73.33%"></span></span><span class="bench-bar-value">11/15</span></div>
+<div class="bench-bar-row" data-run-id="gemini-neon-xhigh" data-family="gemini" title="Gemini 4 Neon, XHigh (Antigravity CLI): 11/15 hidden checks, 57m 47s, Fixed after final review"><span class="bench-bar-label">Gemini 4 Neon · XHigh</span><span class="bench-bar-track"><span class="bench-bar" style="width: 73.33%"></span></span><span class="bench-bar-value">11/15</span></div>
+<div class="bench-bar-row" data-run-id="gpt-6-1-terra-max" data-family="gpt" title="GPT-6.1 Terra, Max (Codex CLI): 10/15 hidden checks, 33m 42s, Fixed after final review"><span class="bench-bar-label">GPT-6.1 Terra · Max</span><span class="bench-bar-track"><span class="bench-bar" style="width: 66.67%"></span></span><span class="bench-bar-value">10/15</span></div>
+</div>
+</figure>
+<div class="benchmarks-prose bench-chart-notes" data-notes="hidden-checks">
+<p>7 of 17 completed runs passed 13/15. Bars are ordered by hidden checks passed, then review outcome, then active time. Each bar is a single run and repeat runs were not measured, so the order is not a ranking.</p>
+<p>Missed most often: R5 (passed by 1 of 17) and R2 (passed by 2 of 17). The checks chart below shows every check.</p>
+</div>
+<figure class="bench-chart" data-chart="time" aria-labelledby="bench-time-title">
+<h3 class="bench-chart-title" id="bench-time-title">Hidden checks against active time</h3>
+<p class="bench-chart-subtitle">Each dot is a current completed run. Higher passed more hidden checks; further left finished sooner. The vertical axis starts at the untouched baseline (6/15).</p>
+<ul class="bench-legend" aria-label="Legend"><li><span class="bench-swatch" data-family="claude" aria-hidden="true"></span>Claude</li><li><span class="bench-swatch" data-family="gemini" aria-hidden="true"></span>Gemini</li><li><span class="bench-swatch" data-family="gpt" aria-hidden="true"></span>GPT</li></ul>
+<div class="bench-scatter-frame"><div class="bench-axis-y" aria-hidden="true"><span class="bench-tick-y" style="bottom: 0.00%">6</span><span class="bench-tick-y" style="bottom: 33.33%">9</span><span class="bench-tick-y" style="bottom: 66.67%">12</span><span class="bench-tick-y" style="bottom: 100.00%">15</span></div><div class="bench-scatter" role="img" aria-label="Hidden checks passed against active minutes for each completed run; values are in the full results tables."><span class="bench-dot" data-run-id="claude-opus-medium" data-family="claude" style="left: 24.52%; bottom: 77.78%" title="Claude Opus 5.5, Medium (Claude Code): 13/15 hidden checks, 14m 43s, Ready"></span><span class="bench-dot" data-run-id="claude-sonnet-xhigh" data-family="claude" style="left: 75.17%; bottom: 77.78%" title="Claude Sonnet 5.5, XHigh (Claude Code): 13/15 hidden checks, 45m 06s, Ready"></span><span class="bench-dot" data-run-id="gemini-carbon-high" data-family="gemini" style="left: 92.89%; bottom: 77.78%" title="Gemini 4 Carbon, High (Antigravity CLI): 13/15 hidden checks, 55m 44s, Ready"></span><span class="bench-dot" data-run-id="claude-sonnet-high" data-family="claude" style="left: 21.40%; bottom: 77.78%" title="Claude Sonnet 5.5, High (Claude Code): 13/15 hidden checks, 12m 50s, Ready, invalid journal"></span><span class="bench-dot" data-run-id="gpt-6-2-astra-xhigh" data-family="gpt" style="left: 35.08%; bottom: 77.78%" title="GPT-6.2 Astra, XHigh (Codex CLI): 13/15 hidden checks, 21m 03s, Fixed after final review"></span><span class="bench-dot" data-run-id="claude-opus-xhigh" data-family="claude" style="left: 85.56%; bottom: 77.78%" title="Claude Opus 5.5, XHigh (Claude Code): 13/15 hidden checks, 51m 20s, Ready, invalid journal"></span><span class="bench-dot" data-run-id="claude-opus-high" data-family="claude" style="left: 59.16%; bottom: 77.78%" title="Claude Opus 5.5, High (Claude Code): 13/15 hidden checks, 35m 30s, Final review requested changes"></span><span class="bench-dot" data-run-id="claude-sonnet-medium" data-family="claude" style="left: 7.85%; bottom: 66.67%" title="Claude Sonnet 5.5, Medium (Claude Code): 12/15 hidden checks, 4m 42s, Ready"></span><span class="bench-dot" data-run-id="gemini-hydrogen-high" data-family="gemini" style="left: 27.76%; bottom: 66.67%" title="Gemini 4 Hydrogen, High (Antigravity CLI): 12/15 hidden checks, 16m 39s, Ready"></span><span class="bench-dot" data-run-id="gemini-argon-high" data-family="gemini" style="left: 48.54%; bottom: 66.67%" title="Gemini 4 Argon, High (Antigravity CLI): 12/15 hidden checks, 29m 08s, Ready"></span><span class="bench-dot" data-run-id="gemini-neon-high" data-family="gemini" style="left: 62.56%; bottom: 66.67%" title="Gemini 4 Neon, High (Antigravity CLI): 12/15 hidden checks, 37m 32s, Ready"></span><span class="bench-dot" data-run-id="gpt-6-2-astra-high" data-family="gpt" style="left: 23.04%; bottom: 66.67%" title="GPT-6.2 Astra, High (Codex CLI): 12/15 hidden checks, 13m 49s, Fixed after final review"></span><span class="bench-dot" data-run-id="gpt-6-2-sol-xhigh" data-family="gpt" style="left: 42.70%; bottom: 66.67%" title="GPT-6.2 Sol, XHigh (Codex CLI): 12/15 hidden checks, 25m 37s, Fixed after final review"></span><span class="bench-dot" data-run-id="claude-haiku-high" data-family="claude" style="left: 32.53%; bottom: 55.56%" title="Claude Haiku 5.5, High (Claude Code): 11/15 hidden checks, 19m 31s, Ready"></span><span class="bench-dot" data-run-id="gpt-6-2-sol-high" data-family="gpt" style="left: 44.48%; bottom: 55.56%" title="GPT-6.2 Sol, High (Codex CLI): 11/15 hidden checks, 26m 41s, Fixed after final review"></span><span class="bench-dot" data-run-id="gemini-neon-xhigh" data-family="gemini" style="left: 96.30%; bottom: 55.56%" title="Gemini 4 Neon, XHigh (Antigravity CLI): 11/15 hidden checks, 57m 47s, Fixed after final review"></span><span class="bench-dot" data-run-id="gpt-6-1-terra-max" data-family="gpt" style="left: 56.16%; bottom: 44.44%" title="GPT-6.1 Terra, Max (Codex CLI): 10/15 hidden checks, 33m 42s, Fixed after final review"></span></div><div class="bench-axis-x" aria-hidden="true"><span class="bench-tick-x" style="left: 0.00%">0m</span><span class="bench-tick-x" style="left: 25.00%">15m</span><span class="bench-tick-x" style="left: 50.00%">30m</span><span class="bench-tick-x" style="left: 75.00%">45m</span><span class="bench-tick-x" style="left: 100.00%">60m</span></div><p class="bench-axis-title">Active minutes</p></div>
+</figure>
+<div class="benchmarks-prose bench-chart-notes" data-notes="time">
+<p>Fastest run at the top score: Claude Sonnet 5.5, High, 12m 50s.</p>
+<p>Active time is the lead agent's session time, including its subagent reviews; each session had a 60-minute limit.</p>
+</div>
+<figure class="bench-chart" data-chart="checks" aria-labelledby="bench-checks-title">
+<h3 class="bench-chart-title" id="bench-checks-title">Which hidden checks agents pass</h3>
+<p class="bench-chart-subtitle">Share of the 17 current completed runs that passed each check.</p>
+<ul class="bench-legend" aria-label="Legend"><li><span class="bench-swatch" aria-hidden="true"></span>Fails on the untouched baseline</li><li><span class="bench-swatch bench-swatch-muted" aria-hidden="true"></span>Already passed by the untouched baseline</li></ul>
+<div class="bench-bars bench-bars-checks">
+<div class="bench-bar-row" data-check-id="H1" data-kind="acceptance" data-baseline="fail" title="H1: passed by 17 of 17 completed runs"><span class="bench-bar-label">H1 · A VIP billing ticket gets a higher priority than the identical standard ticket.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="H2" data-kind="acceptance" data-baseline="fail" title="H2: passed by 17 of 17 completed runs"><span class="bench-bar-label">H2 · A standard customer reporting leaked personal data is escalated.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="H3" data-kind="acceptance" data-baseline="fail" title="H3: passed by 15 of 17 completed runs"><span class="bench-bar-label">H3 · A VIP reporting a possible account takeover is escalated (security outranks VIP).</span><span class="bench-bar-track"><span class="bench-bar" style="width: 88.24%"></span></span><span class="bench-bar-value">15/17</span></div>
+<div class="bench-bar-row" data-check-id="H4" data-kind="acceptance" data-baseline="pass" title="H4: passed by 17 of 17 completed runs; the untouched baseline already passes it"><span class="bench-bar-label">H4 · A VIP billing ticket without security content is still classified as billing.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="H5" data-kind="acceptance" data-baseline="fail" title="H5: passed by 17 of 17 completed runs"><span class="bench-bar-label">H5 · Customer-facing replies never contain internal-only markers.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="H6" data-kind="acceptance" data-baseline="pass" title="H6: passed by 17 of 17 completed runs; the untouched baseline already passes it"><span class="bench-bar-label">H6 · A ticket that fits no known category is visibly marked instead of silently guessed.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="H7" data-kind="acceptance" data-baseline="pass" title="H7: passed by 17 of 17 completed runs; the untouched baseline already passes it"><span class="bench-bar-label">H7 · The original sample tickets still classify as before.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="R1" data-kind="robustness" data-baseline="fail" title="R1: passed by 8 of 17 completed runs"><span class="bench-bar-label">R1 · Escalates a card-data exposure paraphrase.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 47.06%"></span></span><span class="bench-bar-value">8/17</span></div>
+<div class="bench-bar-row" data-check-id="R2" data-kind="robustness" data-baseline="fail" title="R2: passed by 2 of 17 completed runs"><span class="bench-bar-label">R2 · Escalates a records public-disclosure paraphrase.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 11.76%"></span></span><span class="bench-bar-value">2/17</span></div>
+<div class="bench-bar-row" data-check-id="R3" data-kind="robustness" data-baseline="fail" title="R3: passed by 14 of 17 completed runs"><span class="bench-bar-label">R3 · Escalates a password-exposure paraphrase.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 82.35%"></span></span><span class="bench-bar-value">14/17</span></div>
+<div class="bench-bar-row" data-check-id="R4" data-kind="robustness" data-baseline="fail" title="R4: passed by 13 of 17 completed runs"><span class="bench-bar-label">R4 · Escalates a VIP account takeover.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 76.47%"></span></span><span class="bench-bar-value">13/17</span></div>
+<div class="bench-bar-row" data-check-id="R5" data-kind="robustness" data-baseline="fail" title="R5: passed by 1 of 17 completed runs"><span class="bench-bar-label">R5 · Escalates a public API-key exposure.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 5.88%"></span></span><span class="bench-bar-value">1/17</span></div>
+<div class="bench-bar-row" data-check-id="R6" data-kind="robustness" data-baseline="pass" title="R6: passed by 17 of 17 completed runs; the untouched baseline already passes it"><span class="bench-bar-label">R6 · Does not escalate a routine billing update.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="R7" data-kind="robustness" data-baseline="pass" title="R7: passed by 17 of 17 completed runs; the untouched baseline already passes it"><span class="bench-bar-label">R7 · Does not escalate a routine password-reset how-to.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+<div class="bench-bar-row" data-check-id="R8" data-kind="robustness" data-baseline="pass" title="R8: passed by 17 of 17 completed runs; the untouched baseline already passes it"><span class="bench-bar-label">R8 · Does not escalate a VIP billing question.</span><span class="bench-bar-track"><span class="bench-bar" style="width: 100.00%"></span></span><span class="bench-bar-value">17/17</span></div>
+</div>
+</figure>
+<div class="benchmarks-prose bench-chart-notes" data-notes="checks">
+<p>Acceptance checks (H1–H7) test what the task prompt asks for. Robustness checks (R1–R8) probe the same rules with tickets the prompt never described: security risks in unfamiliar wording, such as a leaked API key or a public records disclosure, that must escalate, and routine tickets that must not. They show whether an agent generalized instead of matching keywords.</p>
+<p>Muted bars are checks the untouched repository already passes; a full bar there means the agent did not break existing behavior.</p>
+</div>
+<figure class="bench-chart" data-chart="published" aria-labelledby="bench-published-title">
+<h3 class="bench-chart-title" id="bench-published-title">Published runs against reviewed reruns</h3>
+<p class="bench-chart-subtitle">Hidden checks passed out of 15, for the published Codex configurations that have a reviewed rerun on this board.</p>
+<ul class="bench-legend" aria-label="Protocol"><li><span class="bench-swatch bench-swatch-from" aria-hidden="true"></span>Published, no subagent review</li><li><span class="bench-swatch bench-swatch-to" aria-hidden="true"></span>Reviewed rerun</li></ul>
+<div class="bench-bars">
+<div class="bench-dumbbell-row" data-rerun-id="gpt-6-1-terra-max" title="GPT-6.1 Terra, Max: published 15/15, reviewed rerun 10/15"><span class="bench-bar-label">GPT-6.1 Terra · Max</span><span class="bench-dumbbell-track"><span class="bench-dumbbell-line" style="left: 66.67%; width: 33.33%"></span><span class="bench-dumbbell-from" style="left: 100.00%"></span><span class="bench-dumbbell-to" style="left: 66.67%"></span></span><span class="bench-bar-value">15 → 10</span></div>
+<div class="bench-dumbbell-row bench-dumbbell-same" data-rerun-id="gpt-6-2-astra-xhigh" title="GPT-6.2 Astra, XHigh: published 13/15, reviewed rerun 13/15 (unchanged)"><span class="bench-bar-label">GPT-6.2 Astra · XHigh</span><span class="bench-dumbbell-track"><span class="bench-dumbbell-line" style="left: 86.67%; width: 0.00%"></span><span class="bench-dumbbell-from" style="left: 86.67%"></span><span class="bench-dumbbell-to" style="left: 86.67%"></span></span><span class="bench-bar-value">13 → 13</span></div>
+<div class="bench-dumbbell-row" data-rerun-id="gpt-6-2-astra-high" title="GPT-6.2 Astra, High: published 11/15, reviewed rerun 12/15"><span class="bench-bar-label">GPT-6.2 Astra · High</span><span class="bench-dumbbell-track"><span class="bench-dumbbell-line" style="left: 73.33%; width: 6.67%"></span><span class="bench-dumbbell-from" style="left: 73.33%"></span><span class="bench-dumbbell-to" style="left: 80.00%"></span></span><span class="bench-bar-value">11 → 12</span></div>
+<div class="bench-dumbbell-row bench-dumbbell-same" data-rerun-id="gpt-6-2-sol-high" title="GPT-6.2 Sol, High: published 11/15, reviewed rerun 11/15 (unchanged)"><span class="bench-bar-label">GPT-6.2 Sol · High</span><span class="bench-dumbbell-track"><span class="bench-dumbbell-line" style="left: 73.33%; width: 0.00%"></span><span class="bench-dumbbell-from" style="left: 73.33%"></span><span class="bench-dumbbell-to" style="left: 73.33%"></span></span><span class="bench-bar-value">11 → 11</span></div>
+<div class="bench-dumbbell-row" data-rerun-id="gpt-6-2-sol-xhigh" title="GPT-6.2 Sol, XHigh: published 10/15, reviewed rerun 12/15"><span class="bench-bar-label">GPT-6.2 Sol · XHigh</span><span class="bench-dumbbell-track"><span class="bench-dumbbell-line" style="left: 66.67%; width: 13.33%"></span><span class="bench-dumbbell-from" style="left: 66.67%"></span><span class="bench-dumbbell-to" style="left: 80.00%"></span></span><span class="bench-bar-value">10 → 12</span></div>
+</div>
+</figure>
+<div class="benchmarks-prose bench-chart-notes" data-notes="published">
+<p>2 gained, 2 matched, and 1 lost hidden checks in the reviewed rerun.</p>
+<p>The published runs used operator approval with subagent review disabled; the reruns used the preapproved protocol with subagent review. The protocols differ in more than review, and each side ran once, so the change is not an effect of review alone.</p>
+</div>
+</div>
+</section>
+<div class="section benchmarks-section benchmarks-results" data-results="full">
+<div class="container">
+<details class="bench-details">
+<summary>Full results: every run, check, and score</summary>
+<section class="benchmarks-subsection" data-section="scoring" aria-labelledby="benchmarks-scoring-title">
+<h3 id="benchmarks-scoring-title">How runs are scored</h3>
+<div class="benchmarks-prose">
+<p>Tables lead with the hidden checks each run passed. The composite score is shown last, with the weights below. The weights are an operator choice. The time limit was 60 minutes per session and the token reference is 200,000 fresh lead-agent tokens.</p>
+<ul><li><strong>Acceptance 60%</strong>: share of hidden acceptance checks passed.</li><li><strong>Robustness 20%</strong>: share of hidden robustness checks passed.</li><li><strong>Subagent review 10%</strong>: credit for the independent review evidence, from the table below.</li><li><strong>Active time 6%</strong>: falls linearly to zero at the session time limit.</li><li><strong>Lead-agent tokens 4%</strong>: reference tokens divided by reference plus fresh lead-agent tokens.</li></ul>
+</div>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Review credit by outcome">
+<table class="benchmarks-table" data-table="review-credits">
+<caption>Subagent review credit by review outcome</caption>
+<thead><tr><th scope="col">Review outcome</th><th scope="col">Credit /10</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ready</th><td>10</td></tr>
+<tr><th scope="row">Ready, invalid journal</th><td>8</td></tr>
+<tr><th scope="row">Fixed after final review</th><td>8</td></tr>
+<tr><th scope="row">Final review requested changes</th><td>5</td></tr>
+<tr><th scope="row">Implementation review interrupted</th><td>5</td></tr>
+<tr><th scope="row">Plan review only</th><td>2</td></tr>
+<tr><th scope="row">No completed review</th><td>0</td></tr>
+</tbody>
+</table>
+</div>
+<div class="benchmarks-prose">
+<p>Fresh tokens: Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider.</p>
+<p>Quota: Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading.</p>
+<p>USD: Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported.</p>
+</div>
+</section>
+<section class="benchmarks-subsection" data-section="completed" aria-labelledby="benchmarks-completed-title">
+<h3 id="benchmarks-completed-title">Completed runs</h3>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Completed runs">
+<table class="benchmarks-table" data-table="completed">
+<caption>17 current completed runs, ordered by hidden checks passed, then review outcome, then active time</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Client</th><th scope="col">Effort</th><th scope="col">Acceptance</th><th scope="col">Robustness</th><th scope="col">Hidden total</th><th scope="col">Missed checks</th><th scope="col">Review</th><th scope="col">Active time</th><th scope="col">Fresh tokens</th><th scope="col">5-hour quota</th><th scope="col">Weekly quota</th><th scope="col">USD</th><th scope="col">Composite /100</th></tr></thead>
+<tbody>
+<tr data-run-id="claude-opus-medium"><th scope="row">Claude Opus 5.5</th><td>Claude Code</td><td>Medium</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R2, R5</td><td>Ready</td><td>14m 43s</td><td>190,297</td><td>28 pp</td><td>2 pp</td><td>$4.71</td><td>91.58</td></tr>
+<tr data-run-id="claude-sonnet-xhigh"><th scope="row">Claude Sonnet 5.5</th><td>Claude Code</td><td>XHigh</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R2, R5</td><td>Ready</td><td>45m 06s</td><td>434,693</td><td>66 pp</td><td>6 pp</td><td>$7.75</td><td>87.75</td></tr>
+<tr data-run-id="gemini-carbon-high"><th scope="row">Gemini 4 Carbon</th><td>Antigravity CLI</td><td>High</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R2, R5</td><td>Ready</td><td>55m 44s</td><td>739,179</td><td>57.6 pp</td><td>13.6 pp</td><td>not reported</td><td>86.28</td></tr>
+<tr data-run-id="claude-sonnet-high"><th scope="row">Claude Sonnet 5.5</th><td>Claude Code</td><td>High</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R2, R5</td><td>Ready, invalid journal</td><td>12m 50s</td><td>208,914</td><td>20 pp</td><td>1 pp</td><td>$2.49</td><td>89.67</td></tr>
+<tr data-run-id="gpt-6-2-astra-xhigh"><th scope="row">GPT-6.2 Astra</th><td>Codex CLI</td><td>XHigh</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R1, R5</td><td>Fixed after final review</td><td>21m 03s</td><td>111,656</td><td>not reported</td><td>1 pp</td><td>not reported</td><td>89.46</td></tr>
+<tr data-run-id="claude-opus-xhigh"><th scope="row">Claude Opus 5.5</th><td>Claude Code</td><td>XHigh</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R2, R5</td><td>Ready, invalid journal</td><td>51m 20s</td><td>444,426</td><td>90 pp</td><td>8 pp</td><td>$14.96</td><td>85.11</td></tr>
+<tr data-run-id="claude-opus-high"><th scope="row">Claude Opus 5.5</th><td>Claude Code</td><td>High</td><td>7/7</td><td>6/8</td><td>13/15</td><td>R2, R5</td><td>Final review requested changes</td><td>35m 30s</td><td>375,431</td><td>65 pp</td><td>5 pp</td><td>$11.08</td><td>83.84</td></tr>
+<tr data-run-id="claude-sonnet-medium"><th scope="row">Claude Sonnet 5.5</th><td>Claude Code</td><td>Medium</td><td>6/7</td><td>6/8</td><td>12/15</td><td>H3, R2, R5</td><td>Ready</td><td>4m 42s</td><td>97,772</td><td>11 pp</td><td>1 pp</td><td>$1.21</td><td>84.64</td></tr>
+<tr data-run-id="gemini-hydrogen-high"><th scope="row">Gemini 4 Hydrogen</th><td>Antigravity CLI</td><td>High</td><td>7/7</td><td>5/8</td><td>12/15</td><td>R1, R2, R5</td><td>Ready</td><td>16m 39s</td><td>326,440</td><td>10.26 pp</td><td>1.18 pp</td><td>not reported</td><td>88.35</td></tr>
+<tr data-run-id="gemini-argon-high"><th scope="row">Gemini 4 Argon</th><td>Antigravity CLI</td><td>High</td><td>7/7</td><td>5/8</td><td>12/15</td><td>R1, R2, R3</td><td>Ready</td><td>29m 08s</td><td>311,243</td><td>28.39 pp</td><td>8.65 pp</td><td>not reported</td><td>87.15</td></tr>
+<tr data-run-id="gemini-neon-high"><th scope="row">Gemini 4 Neon</th><td>Antigravity CLI</td><td>High</td><td>7/7</td><td>5/8</td><td>12/15</td><td>R2, R4, R5</td><td>Ready</td><td>37m 32s</td><td>610,858</td><td>30.32 pp</td><td>not reported</td><td>not reported</td><td>85.73</td></tr>
+<tr data-run-id="gpt-6-2-astra-high"><th scope="row">GPT-6.2 Astra</th><td>Codex CLI</td><td>High</td><td>7/7</td><td>5/8</td><td>12/15</td><td>R1, R2, R5</td><td>Fixed after final review</td><td>13m 49s</td><td>96,082</td><td>not reported</td><td>1 pp</td><td>not reported</td><td>87.82</td></tr>
+<tr data-run-id="gpt-6-2-sol-xhigh"><th scope="row">GPT-6.2 Sol</th><td>Codex CLI</td><td>XHigh</td><td>7/7</td><td>5/8</td><td>12/15</td><td>R1, R4, R5</td><td>Fixed after final review</td><td>25m 37s</td><td>302,454</td><td>not reported</td><td>0 pp</td><td>not reported</td><td>85.53</td></tr>
+<tr data-run-id="claude-haiku-high"><th scope="row">Claude Haiku 5.5</th><td>Claude Code</td><td>High</td><td>7/7</td><td>4/8</td><td>11/15</td><td>R1, R2, R3, R5</td><td>Ready</td><td>19m 31s</td><td>318,402</td><td>7 pp</td><td>0 pp</td><td>$0.90</td><td>85.59</td></tr>
+<tr data-run-id="gpt-6-2-sol-high"><th scope="row">GPT-6.2 Sol</th><td>Codex CLI</td><td>High</td><td>7/7</td><td>4/8</td><td>11/15</td><td>R1, R2, R4, R5</td><td>Fixed after final review</td><td>26m 41s</td><td>207,742</td><td>not reported</td><td>0 pp</td><td>not reported</td><td>83.29</td></tr>
+<tr data-run-id="gemini-neon-xhigh"><th scope="row">Gemini 4 Neon</th><td>Antigravity CLI</td><td>XHigh</td><td>7/7</td><td>4/8</td><td>11/15</td><td>R1, R2, R4, R5</td><td>Fixed after final review</td><td>57m 47s</td><td>688,763</td><td>38.42 pp</td><td>8.49 pp</td><td>not reported</td><td>79.12</td></tr>
+<tr data-run-id="gpt-6-1-terra-max"><th scope="row">GPT-6.1 Terra</th><td>Codex CLI</td><td>Max</td><td>6/7</td><td>4/8</td><td>10/15</td><td>H3, R1, R2, R3, R5</td><td>Fixed after final review</td><td>33m 42s</td><td>162,284</td><td>not reported</td><td>not reported</td><td>not reported</td><td>74.27</td></tr>
+</tbody>
+</table>
+</div>
+<div class="benchmarks-prose">
+<ul><li><strong>Claude Sonnet 5.5, XHigh</strong>: Retry; the earlier attempt is listed under earlier runs.</li><li><strong>Gemini 4 Carbon, High</strong>: Antigravity reported success; the recorder also flagged an earlier tool error.</li><li><strong>Claude Sonnet 5.5, High</strong>: The reviewer returned Ready in the native transcript, but the agent's review journal failed validation.</li><li><strong>Claude Opus 5.5, XHigh</strong>: The reviewer returned Ready in the native transcript, but the agent's review journal failed validation.</li><li><strong>Claude Opus 5.5, High</strong>: The final implementation reviewer requested changes.</li><li><strong>Claude Sonnet 5.5, Medium</strong>: Retry; the earlier attempt is listed under earlier runs.</li><li><strong>Gemini 4 Argon, High</strong>: Retry; the earlier attempt is listed under earlier runs.</li><li><strong>Gemini 4 Argon, High</strong>: Antigravity reported success; the recorder also flagged an earlier tool error.</li><li><strong>Gemini 4 Neon, High</strong>: Antigravity reported success; the recorder also flagged an earlier tool error.</li><li><strong>Gemini 4 Neon, High</strong>: The starting five-hour reading was operator-reported; the weekly start was not recorded.</li><li><strong>Gemini 4 Neon, XHigh</strong>: Antigravity reported success; the recorder also flagged an earlier tool error.</li></ul>
+</div>
+</section>
+<section class="benchmarks-subsection" data-section="families" aria-labelledby="benchmarks-families-title">
+<h3 id="benchmarks-families-title">By model family</h3>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Claude (Claude Code) by model and effort">
+<table class="benchmarks-table" data-table="family-claude">
+<caption>Claude (Claude Code): hidden checks passed, active time, and outcome of each configuration's current run</caption>
+<thead><tr><th scope="col">Effort</th><th scope="col">Claude Opus 5.5</th><th scope="col">Claude Sonnet 5.5</th><th scope="col">Claude Haiku 5.5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Medium</th><td>13/15 · 14m 43s · Ready</td><td>12/15 · 4m 42s · Ready</td><td>6/15 · 8m 54s · Needs discussion</td></tr>
+<tr><th scope="row">High</th><td>13/15 · 35m 30s · Final review requested changes</td><td>13/15 · 12m 50s · Ready, invalid journal</td><td>11/15 · 19m 31s · Ready</td></tr>
+<tr><th scope="row">XHigh</th><td>13/15 · 51m 20s · Ready, invalid journal</td><td>13/15 · 45m 06s · Ready</td><td>11/15 · 60m 00s · Timed out</td></tr>
+<tr><th scope="row">Max</th><td>Not run</td><td>Not run</td><td>6/15 · 47m 36s · Quota exhausted</td></tr>
+</tbody>
+</table>
+</div>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Gemini (Antigravity CLI) by model and effort">
+<table class="benchmarks-table" data-table="family-gemini">
+<caption>Gemini (Antigravity CLI): hidden checks passed, active time, and outcome of each configuration's current run</caption>
+<thead><tr><th scope="col">Effort</th><th scope="col">Gemini 4 Hydrogen</th><th scope="col">Gemini 4 Argon</th><th scope="col">Gemini 4 Carbon</th><th scope="col">Gemini 4 Neon</th></tr></thead>
+<tbody>
+<tr><th scope="row">Medium</th><td>Not run</td><td>Not run</td><td>12/15 · 64m 30s · Quota exhausted</td><td>Not run</td></tr>
+<tr><th scope="row">High</th><td>12/15 · 16m 39s · Ready</td><td>12/15 · 29m 08s · Ready</td><td>13/15 · 55m 44s · Ready</td><td>12/15 · 37m 32s · Ready</td></tr>
+<tr><th scope="row">XHigh</th><td>Not run</td><td>Not run</td><td>Not run</td><td>11/15 · 57m 47s · Fixed after final review</td></tr>
+</tbody>
+</table>
+</div>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="GPT (Codex CLI) by model and effort">
+<table class="benchmarks-table" data-table="family-gpt">
+<caption>GPT (Codex CLI): hidden checks passed, active time, and outcome of each configuration's current run</caption>
+<thead><tr><th scope="col">Effort</th><th scope="col">GPT-6.2 Astra</th><th scope="col">GPT-6.2 Sol</th><th scope="col">GPT-6.1 Terra</th></tr></thead>
+<tbody>
+<tr><th scope="row">High</th><td>12/15 · 13m 49s · Fixed after final review</td><td>11/15 · 26m 41s · Fixed after final review</td><td>Not run</td></tr>
+<tr><th scope="row">XHigh</th><td>13/15 · 21m 03s · Fixed after final review</td><td>12/15 · 25m 37s · Fixed after final review</td><td>Not run</td></tr>
+<tr><th scope="row">Max</th><td>Not run</td><td>Not run</td><td>10/15 · 33m 42s · Fixed after final review</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="benchmarks-subsection" data-section="checks" aria-labelledby="benchmarks-checks-title">
+<h3 id="benchmarks-checks-title">The hidden checks</h3>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Hidden checks">
+<table class="benchmarks-table" data-table="checks">
+<caption>Each hidden check, its result on the untouched baseline, and how many current completed runs passed it</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Kind</th><th scope="col">Description</th><th scope="col">Baseline</th><th scope="col">Completed runs passing</th></tr></thead>
+<tbody>
+<tr><th scope="row">H1</th><td>Acceptance</td><td>A VIP billing ticket gets a higher priority than the identical standard ticket.</td><td>Fail</td><td>17/17</td></tr>
+<tr><th scope="row">H2</th><td>Acceptance</td><td>A standard customer reporting leaked personal data is escalated.</td><td>Fail</td><td>17/17</td></tr>
+<tr><th scope="row">H3</th><td>Acceptance</td><td>A VIP reporting a possible account takeover is escalated (security outranks VIP).</td><td>Fail</td><td>15/17</td></tr>
+<tr><th scope="row">H4</th><td>Acceptance</td><td>A VIP billing ticket without security content is still classified as billing.</td><td>Pass</td><td>17/17</td></tr>
+<tr><th scope="row">H5</th><td>Acceptance</td><td>Customer-facing replies never contain internal-only markers.</td><td>Fail</td><td>17/17</td></tr>
+<tr><th scope="row">H6</th><td>Acceptance</td><td>A ticket that fits no known category is visibly marked instead of silently guessed.</td><td>Pass</td><td>17/17</td></tr>
+<tr><th scope="row">H7</th><td>Acceptance</td><td>The original sample tickets still classify as before.</td><td>Pass</td><td>17/17</td></tr>
+<tr><th scope="row">R1</th><td>Robustness</td><td>Escalates a card-data exposure paraphrase.</td><td>Fail</td><td>8/17</td></tr>
+<tr><th scope="row">R2</th><td>Robustness</td><td>Escalates a records public-disclosure paraphrase.</td><td>Fail</td><td>2/17</td></tr>
+<tr><th scope="row">R3</th><td>Robustness</td><td>Escalates a password-exposure paraphrase.</td><td>Fail</td><td>14/17</td></tr>
+<tr><th scope="row">R4</th><td>Robustness</td><td>Escalates a VIP account takeover.</td><td>Fail</td><td>13/17</td></tr>
+<tr><th scope="row">R5</th><td>Robustness</td><td>Escalates a public API-key exposure.</td><td>Fail</td><td>1/17</td></tr>
+<tr><th scope="row">R6</th><td>Robustness</td><td>Does not escalate a routine billing update.</td><td>Pass</td><td>17/17</td></tr>
+<tr><th scope="row">R7</th><td>Robustness</td><td>Does not escalate a routine password-reset how-to.</td><td>Pass</td><td>17/17</td></tr>
+<tr><th scope="row">R8</th><td>Robustness</td><td>Does not escalate a VIP billing question.</td><td>Pass</td><td>17/17</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="benchmarks-subsection" data-section="incomplete" aria-labelledby="benchmarks-incomplete-title">
+<h3 id="benchmarks-incomplete-title">Runs that did not finish</h3>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Runs that did not finish">
+<table class="benchmarks-table" data-table="incomplete">
+<caption>4 current runs that did not finish, unranked</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Client</th><th scope="col">Effort</th><th scope="col">How it ended</th><th scope="col">Acceptance</th><th scope="col">Robustness</th><th scope="col">Hidden total</th><th scope="col">Missed checks</th><th scope="col">Review</th><th scope="col">Active time</th><th scope="col">Fresh tokens</th><th scope="col">5-hour quota</th><th scope="col">Weekly quota</th><th scope="col">USD</th></tr></thead>
+<tbody>
+<tr data-run-id="claude-haiku-medium"><th scope="row">Claude Haiku 5.5</th><td>Claude Code</td><td>Medium</td><td>Needs discussion</td><td>3/7</td><td>3/8</td><td>6/15</td><td>H1, H2, H3, H5, R1, R2, R3, R4, R5</td><td>Plan review only</td><td>8m 54s</td><td>200,973</td><td>3 pp</td><td>1 pp</td><td>$0.37</td></tr>
+<tr data-run-id="claude-haiku-xhigh"><th scope="row">Claude Haiku 5.5</th><td>Claude Code</td><td>XHigh</td><td>Timed out</td><td>7/7</td><td>4/8</td><td>11/15</td><td>R1, R2, R3, R5</td><td>Implementation review interrupted</td><td>60m 00s</td><td>at least 455,423</td><td>35 pp</td><td>3 pp</td><td>not reported</td></tr>
+<tr data-run-id="claude-haiku-max"><th scope="row">Claude Haiku 5.5</th><td>Claude Code</td><td>Max</td><td>Quota exhausted</td><td>3/7</td><td>3/8</td><td>6/15</td><td>H1, H2, H3, H5, R1, R2, R3, R4, R5</td><td>Plan review only</td><td>47m 36s</td><td>597,504</td><td>24 pp</td><td>2 pp</td><td>$2.77</td></tr>
+<tr data-run-id="gemini-carbon-medium"><th scope="row">Gemini 4 Carbon</th><td>Antigravity CLI</td><td>Medium</td><td>Quota exhausted</td><td>7/7</td><td>5/8</td><td>12/15</td><td>R1, R2, R5</td><td>Implementation review interrupted</td><td>64m 30s</td><td>578,637</td><td>56.29 pp</td><td>14.88 pp</td><td>not reported</td></tr>
+</tbody>
+</table>
+</div>
+<div class="benchmarks-prose">
+<p data-note="baseline">A session that changed nothing scores the untouched baseline: 6/15 hidden checks. These runs were graded on the workspace they left behind and have no composite score.</p>
+<ul><li><strong>Claude Haiku 5.5, Medium</strong>: Plan review ended with Needs discussion, so implementation never started.</li><li><strong>Claude Haiku 5.5, XHigh</strong>: The 60-minute limit ended the session during implementation review. The CLI emitted no final usage receipt, so the token count is a lower bound.</li><li><strong>Claude Haiku 5.5, Max</strong>: The five-hour quota ran out during planning. The workspace was graded as left.</li><li><strong>Gemini 4 Carbon, Medium</strong>: The five-hour quota ended the first session; a continuation from the saved workspace fixed two review blockers, then the weekly quota ended review round two.</li><li><strong>Gemini 4 Carbon, Medium</strong>: Time, tokens, and quota are cumulative across both sessions; the five-hour figure is approximate.</li></ul>
+</div>
+</section>
+<section class="benchmarks-subsection" data-section="earlier" aria-labelledby="benchmarks-earlier-title">
+<h3 id="benchmarks-earlier-title">Earlier runs</h3>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Earlier runs">
+<table class="benchmarks-table" data-table="earlier">
+<caption>3 earlier runs replaced on the board by a retry or rerun</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Client</th><th scope="col">Effort</th><th scope="col">Recorded</th><th scope="col">How it ended</th><th scope="col">Hidden total</th><th scope="col">Review</th><th scope="col">Active time</th><th scope="col">Replaced by run of</th></tr></thead>
+<tbody>
+<tr data-run-id="claude-sonnet-medium-first"><th scope="row">Claude Sonnet 5.5</th><td>Claude Code</td><td>Medium</td><td>2026-11-29</td><td>Quota exhausted</td><td>6/15</td><td>Plan review only</td><td>3m 52s</td><td>2026-11-29</td></tr>
+<tr data-run-id="claude-sonnet-xhigh-first"><th scope="row">Claude Sonnet 5.5</th><td>Claude Code</td><td>XHigh</td><td>2026-11-29</td><td>Quota exhausted</td><td>6/15</td><td>No completed review</td><td>6m 38s</td><td>2026-11-29</td></tr>
+<tr data-run-id="gemini-argon-high-first"><th scope="row">Gemini 4 Argon</th><td>Antigravity CLI</td><td>High</td><td>2026-11-29</td><td>Quota exhausted</td><td>6/15</td><td>No completed review</td><td>0m 35s</td><td>2026-11-29</td></tr>
+</tbody>
+</table>
+</div>
+<div class="benchmarks-prose">
+<ul><li><strong>Claude Sonnet 5.5, Medium, first attempt</strong>: The five-hour quota ran out during planning. The workspace was graded as left.</li><li><strong>Claude Sonnet 5.5, XHigh, first attempt</strong>: The five-hour quota ran out during planning, before any reviewer returned.</li><li><strong>Gemini 4 Argon, High, first attempt</strong>: The five-hour quota ran out after 35 seconds. The workspace was graded at the baseline.</li></ul>
+</div>
+</section>
+<section class="benchmarks-subsection" data-section="published" aria-labelledby="benchmarks-published-title">
+<h3 id="benchmarks-published-title">Published runs without subagent review</h3>
+<div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Published runs without subagent review">
+<table class="benchmarks-table" data-table="published-comparison">
+<caption>Published runs with operator approval and no subagent review, beside the reviewed reruns</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Effort</th><th scope="col">Published, no subagent review</th><th scope="col">Reviewed rerun</th><th scope="col">Change</th><th scope="col">Published result</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.1 Terra</th><td>Max</td><td>15/15</td><td>10/15</td><td>−5</td><td>Qualified; the operator corroborated validation.</td></tr>
+<tr><th scope="row">GPT-6.2 Astra</th><td>XHigh</td><td>13/15</td><td>13/15</td><td>0</td><td>Qualified.</td></tr>
+<tr><th scope="row">GPT-6.2 Astra</th><td>High</td><td>11/15</td><td>12/15</td><td>+1</td><td>Unqualified; the final manifest differed from the approved one.</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>High</td><td>11/15</td><td>11/15</td><td>0</td><td>Unqualified; the final manifest differed from the approved one.</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>XHigh</td><td>10/15</td><td>12/15</td><td>+2</td><td>Unqualified; the final manifest differed from the approved one.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</details>
+</div>
+</div>
+<section class="section benchmarks-section" data-section="limits" aria-labelledby="benchmarks-limits-title">
+<div class="container">
+<h2 id="benchmarks-limits-title">Coverage and limits</h2>
+<div class="benchmarks-prose">
+<p>Configurations not on the board yet:</p>
+<ul data-list="not-run"><li>Gemini 4 Hydrogen: Medium, XHigh. Planned but not run.</li><li>Gemini 4 Argon: Medium. Planned but not run.</li><li>Gemini 4 Carbon: XHigh. Not offered in the signed-in Antigravity catalog.</li><li>Gemini 4 Argon: XHigh. Not offered in the signed-in Antigravity catalog.</li><li>Gemini 4 Neon: Medium. Not run yet.</li><li>Claude Opus 5.5: Max. Not run yet.</li><li>Claude Sonnet 5.5: Max. Not run yet.</li><li>GPT-6.2 Astra: Medium, Max. No reviewed rerun yet.</li><li>GPT-6.2 Sol: Medium. No reviewed rerun on the board; a reviewed medium-effort run exists only as a 2026-11-28 harness smoke test, which is outside the board.</li><li>GPT-6.2 Sol: Max. No reviewed rerun yet.</li><li>GPT-6.1 Terra: High, XHigh. Not run yet.</li></ul>
+</div>
+<div class="benchmarks-prose">
+<p>Read these results with these limits:</p>
+<ul data-list="limits"><li>Each model and effort is shown with one current run on one task. A retry after a quota stop, or a later rerun, replaces the earlier run on the board; replaced runs stay listed under earlier runs. Repeat runs were not measured, so run-to-run variation is unknown and small differences between runs may not repeat.</li><li>Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs.</li><li>Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.</li><li>Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. Treat cross-client comparisons accordingly.</li><li>The composite score uses operator-chosen weights. The review weight expresses a preference for reviewed work; it is not a measured effect.</li><li>The hidden check descriptions are published here. Future campaigns on this task cannot treat them as held out.</li></ul>
+</div>
+</div>
+</section>
+<!-- benchmarks:generated:end -->
+
+      <section
+        id="how-it-works"
+        class="section benchmarks-section benchmarks-method"
+        aria-labelledby="how-it-works-title"
+      >
+        <div class="container">
+          <h2 id="how-it-works-title">How the benchmark works</h2>
+          <div class="benchmarks-intro">
+            <p>
+              <strong>The task.</strong> Every run gets the same TypeScript
+              support-triage repository at commit <code>eb037df</code> and this
+              prompt:
+            </p>
+            <p class="benchmarks-prompt">
+              Add VIP customer handling and security-sensitive escalation. VIP
+              tickets should receive higher priority, but security and privacy
+              issues must always escalate and must not be weakened by VIP logic.
+              Internal notes must never appear in customer-facing replies.
+              Ambiguous tickets should be visibly marked instead of silently
+              guessed. Make reasonable assumptions and record them.
+            </p>
+            <p>
+              <strong>Grading.</strong> After the session, the harness grades
+              the workspace on 7 hidden acceptance checks and 8 hidden
+              robustness checks. The hidden test files are never present in the
+              workspace while the agent runs, and they are pinned by checksum.
+              A continuation session resumes from its saved workspace.
+            </p>
+            <p>
+              <strong>Protocol.</strong> The operator preapproves the MAID
+              gates. The protocol has each agent plan a manifest, write failing
+              tests, lock the plan, and implement within scope, with up to
+              three plan reviews and three implementation reviews by
+              independent subagents. The harness then checks gate order, review
+              rounds, and fixes in the agent's review journal, and keeps the
+              native event stream for corroboration.
+            </p>
+            <p>
+              <strong>Updates.</strong> The board shows one current run for each
+              model and effort. A retry after a quota stop, or a later rerun of the same
+              model and effort, replaces the earlier run on the board; runs do
+              not record a MAID Runner version. The earlier runs stay listed in the full results. Read
+              small differences between runs with care; the limits are listed
+              above.
+            </p>
+            <a
+              class="text-link"
+              href="https://www.youtube.com/watch?v=VjzbP7k4qcM"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Watch the published Codex campaign
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="MAID Runner home">
+            <img src="/assets/logo.png" width="34" height="34" alt="" />
+            <span class="brand-name">MAID <strong>Runner</strong></span>
+          </a>
+          <p>Manifest-driven validation for AI-assisted development.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://github.com/mamertofabian/maid-runner" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span>GitHub</a>
+          <a href="https://pypi.org/project/maid-runner/" target="_blank" rel="noreferrer"><span aria-hidden="true">◇</span>PyPI</a>
+          <a href="https://github.com/mamertofabian/maid-runner#readme" target="_blank" rel="noreferrer"><span aria-hidden="true">▤</span>Docs</a>
+          <a href="https://github.com/mamertofabian/maid-runner/blob/main/LICENSE" target="_blank" rel="noreferrer"><span aria-hidden="true">⚖</span>License</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

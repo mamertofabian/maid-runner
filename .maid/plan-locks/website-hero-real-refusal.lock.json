@@ -1,15 +1,15 @@
 {
   "manifest_path": "manifests/website-hero-real-refusal.manifest.yaml",
-  "manifest_hash": "sha256-contract:cabcda922396ebba787f8959df08433054c63f64e6232fb00dce4baf94d93362",
+  "manifest_hash": "sha256-contract:0dd957d2d633aaa3180e5a5a2f365db1382d1b0474ec1f1e1f033d7bc195967e",
   "test_hashes": {
     "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
-    "tests/test_website_static_contract.py": "sha256-pyast:v2:8b3dd4990d3962ddd8f8830be5a8fb676128b3848f2dd86fe78e118f225b2f18",
-    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:e5c2f19cda149ab54adb560cf6dbe0217992465f59aeff0510795ef85f5056fc",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
     "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
     "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b"
   },
   "created_at": "2026-10-08T14:55:55.568340+00:00",
-  "revision": 6,
+  "revision": 7,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:09e6c4d16a574efb37257f6842eeba10304cc04abae33ac45e865436dd70b6e0",
@@ -114,6 +114,27 @@
       },
       "revised_at": "2026-10-08T15:32:01.823539+00:00",
       "reason": "implementation re-review lows: real-run test drops inherited PYTEST_/MAID_ environment variables",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cabcda922396ebba787f8959df08433054c63f64e6232fb00dce4baf94d93362",
+      "prior_test_hashes": {
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:8b3dd4990d3962ddd8f8830be5a8fb676128b3848f2dd86fe78e118f225b2f18",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:e5c2f19cda149ab54adb560cf6dbe0217992465f59aeff0510795ef85f5056fc",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b"
+      },
+      "revised_at": "2026-12-03T03:31:24.543238+00:00",
+      "reason": "accept approved shared-test change from website-benchmarks-page (sitemap set gains /benchmarks/; typography renders /benchmarks/)",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

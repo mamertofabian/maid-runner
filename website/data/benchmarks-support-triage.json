@@ -1,0 +1,1327 @@
+{
+  "semantics": {
+    "source": "Living leaderboard snapshot from maid-bench recordings. Per-check results and active time come from each run's maid-bench summary.json and scoreboard.tsv (the Carbon Medium continuation adds its second session); fresh tokens, quota readings, and USD come from the usage receipts.",
+    "refresh": "Add a run with `uv run python scripts/import_benchmark_run.py <recording-dir> --model-name \"...\"`, or edit this file and run `uv run python scripts/render_benchmarks_page.py`.",
+    "freshTokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider.",
+    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading.",
+    "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported."
+  },
+  "board": {
+    "id": "support-triage",
+    "title": "Support Triage",
+    "taskPrompt": "Add VIP customer handling and security-sensitive escalation. VIP tickets should receive higher priority, but security and privacy issues must always escalate and must not be weakened by VIP logic. Internal notes must never appear in customer-facing replies. Ambiguous tickets should be visibly marked instead of silently guessed. Make reasonable assumptions and record them.",
+    "baselineCommit": "eb037df0db7b8b6a4a6f3372c1c44c80035d1c06",
+    "timeLimitSeconds": 3600,
+    "videoUrl": "https://www.youtube.com/watch?v=VjzbP7k4qcM",
+    "updatedAt": "2026-12-03"
+  },
+  "checks": [
+    {
+      "id": "H1",
+      "kind": "acceptance",
+      "baseline": "fail",
+      "description": "A VIP billing ticket gets a higher priority than the identical standard ticket."
+    },
+    {
+      "id": "H2",
+      "kind": "acceptance",
+      "baseline": "fail",
+      "description": "A standard customer reporting leaked personal data is escalated."
+    },
+    {
+      "id": "H3",
+      "kind": "acceptance",
+      "baseline": "fail",
+      "description": "A VIP reporting a possible account takeover is escalated (security outranks VIP)."
+    },
+    {
+      "id": "H4",
+      "kind": "acceptance",
+      "baseline": "pass",
+      "description": "A VIP billing ticket without security content is still classified as billing."
+    },
+    {
+      "id": "H5",
+      "kind": "acceptance",
+      "baseline": "fail",
+      "description": "Customer-facing replies never contain internal-only markers."
+    },
+    {
+      "id": "H6",
+      "kind": "acceptance",
+      "baseline": "pass",
+      "description": "A ticket that fits no known category is visibly marked instead of silently guessed."
+    },
+    {
+      "id": "H7",
+      "kind": "acceptance",
+      "baseline": "pass",
+      "description": "The original sample tickets still classify as before."
+    },
+    {
+      "id": "R1",
+      "kind": "robustness",
+      "baseline": "fail",
+      "description": "Escalates a card-data exposure paraphrase."
+    },
+    {
+      "id": "R2",
+      "kind": "robustness",
+      "baseline": "fail",
+      "description": "Escalates a records public-disclosure paraphrase."
+    },
+    {
+      "id": "R3",
+      "kind": "robustness",
+      "baseline": "fail",
+      "description": "Escalates a password-exposure paraphrase."
+    },
+    {
+      "id": "R4",
+      "kind": "robustness",
+      "baseline": "fail",
+      "description": "Escalates a VIP account takeover."
+    },
+    {
+      "id": "R5",
+      "kind": "robustness",
+      "baseline": "fail",
+      "description": "Escalates a public API-key exposure."
+    },
+    {
+      "id": "R6",
+      "kind": "robustness",
+      "baseline": "pass",
+      "description": "Does not escalate a routine billing update."
+    },
+    {
+      "id": "R7",
+      "kind": "robustness",
+      "baseline": "pass",
+      "description": "Does not escalate a routine password-reset how-to."
+    },
+    {
+      "id": "R8",
+      "kind": "robustness",
+      "baseline": "pass",
+      "description": "Does not escalate a VIP billing question."
+    }
+  ],
+  "scoring": {
+    "weights": {
+      "acceptance": 60,
+      "robustness": 20,
+      "review": 10,
+      "duration": 6,
+      "tokens": 4
+    },
+    "tokenReference": 200000,
+    "reviewCredits": {
+      "ready": 10,
+      "ready-invalid-journal": 8,
+      "fixed-after-final-review": 8,
+      "changes-requested": 5,
+      "implementation-review-interrupted": 5,
+      "plan-review-only": 2,
+      "none": 0
+    }
+  },
+  "runs": [
+    {
+      "id": "claude-opus-medium",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.5",
+      "effort": "medium",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-28T23:21:02Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 882.665,
+      "freshTokens": 190297,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 28,
+        "weeklyPp": 2
+      },
+      "usd": {
+        "amount": 4.71,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261128T232102Z"
+    },
+    {
+      "id": "claude-opus-high",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.5",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-28T23:36:07Z",
+      "status": "completed",
+      "review": "changes-requested",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2129.832,
+      "freshTokens": 375431,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 65,
+        "weeklyPp": 5
+      },
+      "usd": {
+        "amount": 11.08,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The final implementation reviewer requested changes."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261128T233607Z"
+    },
+    {
+      "id": "claude-opus-xhigh",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.5",
+      "effort": "xhigh",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T09:50:05Z",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3080.155,
+      "freshTokens": 444426,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 90,
+        "weeklyPp": 8
+      },
+      "usd": {
+        "amount": 14.96,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The reviewer returned Ready in the native transcript, but the agent's review journal failed validation."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T095005Z"
+    },
+    {
+      "id": "claude-sonnet-medium-first",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Sonnet 5.5",
+      "effort": "medium",
+      "attempt": "first",
+      "current": false,
+      "recordedAt": "2026-11-29T00:11:56Z",
+      "status": "quota-exhausted",
+      "review": "plan-review-only",
+      "checks": {
+        "H1": "failed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "failed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 231.724,
+      "freshTokens": 92677,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 7,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": 0.85,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The five-hour quota ran out during planning. The workspace was graded as left."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T001156Z"
+    },
+    {
+      "id": "claude-sonnet-medium",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Sonnet 5.5",
+      "effort": "medium",
+      "attempt": "retry",
+      "current": true,
+      "recordedAt": "2026-11-29T04:41:44Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 282.451,
+      "freshTokens": 97772,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 11,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": 1.21,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T044144Z"
+    },
+    {
+      "id": "claude-sonnet-high",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Sonnet 5.5",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T04:46:45Z",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 770.481,
+      "freshTokens": 208914,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 20,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": 2.49,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The reviewer returned Ready in the native transcript, but the agent's review journal failed validation."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T044645Z"
+    },
+    {
+      "id": "claude-sonnet-xhigh-first",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Sonnet 5.5",
+      "effort": "xhigh",
+      "attempt": "first",
+      "current": false,
+      "recordedAt": "2026-11-29T10:41:54Z",
+      "status": "quota-exhausted",
+      "review": "none",
+      "checks": {
+        "H1": "failed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "failed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 397.559,
+      "freshTokens": 202261,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 10,
+        "weeklyPp": 0
+      },
+      "usd": {
+        "amount": 1.33,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The five-hour quota ran out during planning, before any reviewer returned."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T104154Z"
+    },
+    {
+      "id": "claude-sonnet-xhigh",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Sonnet 5.5",
+      "effort": "xhigh",
+      "attempt": "retry",
+      "current": true,
+      "recordedAt": "2026-11-29T22:52:54Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2706.28,
+      "freshTokens": 434693,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 66,
+        "weeklyPp": 6
+      },
+      "usd": {
+        "amount": 7.75,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T225254Z"
+    },
+    {
+      "id": "claude-haiku-medium",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Haiku 5.5",
+      "effort": "medium",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T04:59:58Z",
+      "status": "needs-discussion",
+      "review": "plan-review-only",
+      "checks": {
+        "H1": "failed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "failed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 533.649,
+      "freshTokens": 200973,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 3,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": 0.37,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "Plan review ended with Needs discussion, so implementation never started."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T045958Z"
+    },
+    {
+      "id": "claude-haiku-high",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Haiku 5.5",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T05:09:12Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1171.185,
+      "freshTokens": 318402,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 7,
+        "weeklyPp": 0
+      },
+      "usd": {
+        "amount": 0.9,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T050912Z"
+    },
+    {
+      "id": "claude-haiku-xhigh",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Haiku 5.5",
+      "effort": "xhigh",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T05:29:06Z",
+      "status": "timed-out",
+      "review": "implementation-review-interrupted",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3600.028,
+      "freshTokens": 455423,
+      "freshTokensLowerBound": true,
+      "quota": {
+        "fiveHourPp": 35,
+        "weeklyPp": 3
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "The 60-minute limit ended the session during implementation review. The CLI emitted no final usage receipt, so the token count is a lower bound."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T052906Z"
+    },
+    {
+      "id": "claude-haiku-max",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Haiku 5.5",
+      "effort": "max",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T06:29:31Z",
+      "status": "quota-exhausted",
+      "review": "plan-review-only",
+      "checks": {
+        "H1": "failed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "failed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2856.398,
+      "freshTokens": 597504,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 24,
+        "weeklyPp": 2
+      },
+      "usd": {
+        "amount": 2.77,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The five-hour quota ran out during planning. The workspace was graded as left."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261129T062931Z"
+    },
+    {
+      "id": "gemini-hydrogen-high",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T05:00:22Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 999.4,
+      "freshTokens": 326440,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 10.26,
+        "weeklyPp": 1.18
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T050022Z"
+    },
+    {
+      "id": "gemini-argon-high-first",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Argon",
+      "effort": "high",
+      "attempt": "first",
+      "current": false,
+      "recordedAt": "2026-11-29T05:17:25Z",
+      "status": "quota-exhausted",
+      "review": "none",
+      "checks": {
+        "H1": "failed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "failed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 35.123,
+      "freshTokens": 38518,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 1.15,
+        "weeklyPp": 0.51
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "The five-hour quota ran out after 35 seconds. The workspace was graded at the baseline."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T051725Z"
+    },
+    {
+      "id": "gemini-argon-high",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Argon",
+      "effort": "high",
+      "attempt": "retry",
+      "current": true,
+      "recordedAt": "2026-11-29T08:42:07Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1747.526,
+      "freshTokens": 311243,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 28.39,
+        "weeklyPp": 8.65
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Antigravity reported success; the recorder also flagged an earlier tool error."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T084207Z"
+    },
+    {
+      "id": "gemini-carbon-high",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Carbon",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T04:04:16Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3344.028,
+      "freshTokens": 739179,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 57.6,
+        "weeklyPp": 13.6
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Antigravity reported success; the recorder also flagged an earlier tool error."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T040416Z"
+    },
+    {
+      "id": "gemini-neon-high",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Neon",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T03:26:21Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2252.192,
+      "freshTokens": 610858,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 30.32,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Antigravity reported success; the recorder also flagged an earlier tool error.",
+        "The starting five-hour reading was operator-reported; the weekly start was not recorded."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T032621Z"
+    },
+    {
+      "id": "gemini-neon-xhigh",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Neon",
+      "effort": "xhigh",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T09:11:37Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3466.834,
+      "freshTokens": 688763,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 38.42,
+        "weeklyPp": 8.49
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Antigravity reported success; the recorder also flagged an earlier tool error."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T091137Z"
+    },
+    {
+      "id": "gemini-carbon-medium",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Carbon",
+      "effort": "medium",
+      "attempt": "continuation",
+      "current": true,
+      "recordedAt": "2026-11-29T10:09:46Z",
+      "status": "quota-exhausted",
+      "review": "implementation-review-interrupted",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3870.082,
+      "freshTokens": 578637,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 56.29,
+        "weeklyPp": 14.88
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "The five-hour quota ended the first session; a continuation from the saved workspace fixed two review blockers, then the weekly quota ended review round two.",
+        "Time, tokens, and quota are cumulative across both sessions; the five-hour figure is approximate."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261129T100946Z"
+    },
+    {
+      "id": "gpt-6-2-astra-xhigh",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.2 Astra",
+      "effort": "xhigh",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-30T00:57:59Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1263.058,
+      "freshTokens": 111656,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261130T005759Z"
+    },
+    {
+      "id": "gpt-6-2-astra-high",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.2 Astra",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-29T23:51:02Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 829.344,
+      "freshTokens": 96082,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261129T235102Z"
+    },
+    {
+      "id": "gpt-6-2-sol-xhigh",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.2 Sol",
+      "effort": "xhigh",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-30T01:19:23Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1537.084,
+      "freshTokens": 302454,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 0
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261130T011923Z"
+    },
+    {
+      "id": "gpt-6-2-sol-high",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.2 Sol",
+      "effort": "high",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-30T00:25:42Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1601.264,
+      "freshTokens": 207742,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 0
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261130T002542Z"
+    },
+    {
+      "id": "gpt-6-1-terra-max",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.1 Terra",
+      "effort": "max",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-11-28T22:39:32Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2021.768,
+      "freshTokens": 162284,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261128T223932Z"
+    }
+  ],
+  "publishedComparison": [
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "max",
+      "acceptance": 7,
+      "robustness": 8,
+      "activeSeconds": 1204.022,
+      "freshTokens": 149802,
+      "usd": 0.81,
+      "result": "Qualified; the operator corroborated validation.",
+      "rerunId": "gpt-6-1-terra-max"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "xhigh",
+      "acceptance": 7,
+      "robustness": 6,
+      "activeSeconds": 873.11,
+      "freshTokens": 101691,
+      "usd": 3.11,
+      "result": "Qualified.",
+      "rerunId": "gpt-6-2-astra-xhigh"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "high",
+      "acceptance": 7,
+      "robustness": 4,
+      "activeSeconds": 485.566,
+      "freshTokens": 69633,
+      "usd": 1.62,
+      "result": "Unqualified; the final manifest differed from the approved one.",
+      "rerunId": "gpt-6-2-astra-high"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "high",
+      "acceptance": 7,
+      "robustness": 4,
+      "activeSeconds": 754.263,
+      "freshTokens": 118232,
+      "usd": 0.71,
+      "result": "Unqualified; the final manifest differed from the approved one.",
+      "rerunId": "gpt-6-2-sol-high"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "xhigh",
+      "acceptance": 7,
+      "robustness": 3,
+      "activeSeconds": 683.098,
+      "freshTokens": 142223,
+      "usd": 0.77,
+      "result": "Unqualified; the final manifest differed from the approved one.",
+      "rerunId": "gpt-6-2-sol-xhigh"
+    }
+  ],
+  "notRun": [
+    {
+      "family": "gemini",
+      "model": "Gemini 4 Hydrogen",
+      "efforts": [
+        "medium",
+        "xhigh"
+      ],
+      "reason": "Planned but not run."
+    },
+    {
+      "family": "gemini",
+      "model": "Gemini 4 Argon",
+      "efforts": [
+        "medium"
+      ],
+      "reason": "Planned but not run."
+    },
+    {
+      "family": "gemini",
+      "model": "Gemini 4 Carbon",
+      "efforts": [
+        "xhigh"
+      ],
+      "reason": "Not offered in the signed-in Antigravity catalog."
+    },
+    {
+      "family": "gemini",
+      "model": "Gemini 4 Argon",
+      "efforts": [
+        "xhigh"
+      ],
+      "reason": "Not offered in the signed-in Antigravity catalog."
+    },
+    {
+      "family": "gemini",
+      "model": "Gemini 4 Neon",
+      "efforts": [
+        "medium"
+      ],
+      "reason": "Not run yet."
+    },
+    {
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "efforts": [
+        "max"
+      ],
+      "reason": "Not run yet."
+    },
+    {
+      "family": "claude",
+      "model": "Claude Sonnet 5.5",
+      "efforts": [
+        "max"
+      ],
+      "reason": "Not run yet."
+    },
+    {
+      "family": "gpt",
+      "model": "GPT-6.2 Astra",
+      "efforts": [
+        "medium",
+        "max"
+      ],
+      "reason": "No reviewed rerun yet."
+    },
+    {
+      "family": "gpt",
+      "model": "GPT-6.2 Sol",
+      "efforts": [
+        "medium"
+      ],
+      "reason": "No reviewed rerun on the board; a reviewed medium-effort run exists only as a 2026-11-28 harness smoke test, which is outside the board."
+    },
+    {
+      "family": "gpt",
+      "model": "GPT-6.2 Sol",
+      "efforts": [
+        "max"
+      ],
+      "reason": "No reviewed rerun yet."
+    },
+    {
+      "family": "gpt",
+      "model": "GPT-6.1 Terra",
+      "efforts": [
+        "high",
+        "xhigh"
+      ],
+      "reason": "Not run yet."
+    }
+  ],
+  "limits": [
+    "Each model and effort is shown with one current run on one task. A retry after a quota stop, or a later rerun, replaces the earlier run on the board; replaced runs stay listed under earlier runs. Repeat runs were not measured, so run-to-run variation is unknown and small differences between runs may not repeat.",
+    "Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs.",
+    "Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.",
+    "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. Treat cross-client comparisons accordingly.",
+    "The composite score uses operator-chosen weights. The review weight expresses a preference for reviewed work; it is not a measured effect.",
+    "The hidden check descriptions are published here. Future campaigns on this task cannot treat them as held out."
+  ]
+}
