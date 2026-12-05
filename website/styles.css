@@ -2259,10 +2259,14 @@ body.js .primary-nav.is-open {
    keeps the type floor on phones. Family colors are the dataviz reference
    dark slots, validated all-pairs against this surface (CVD and normal
    vision); colors follow the family, never the rank. */
-.bench-chart {
+.bench-chart,
+.bench-podium {
   --family-claude: #e76624;
   --family-gemini: #338ced;
   --family-gpt: #00a888;
+}
+
+.bench-chart {
   --bench-single: #27d7ff;
   --bench-before: #71818b;
   --bench-track: rgba(166, 179, 186, 0.12);
@@ -2711,6 +2715,129 @@ body.no-js .bench-legend-hint {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--type-body);
+}
+
+/* Top runs by composite score: the leader spans the row, second and third
+   share the row below at every width. Detail labels sit over their values so
+   a half-width card keeps the type floor on narrow phones. */
+.benchmarks-top-runs {
+  padding-top: 12px;
+}
+
+.bench-podium {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.bench-podium-card {
+  --podium-family: var(--text-dim);
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--podium-family);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.bench-podium-card[data-family="claude"] {
+  --podium-family: var(--family-claude);
+}
+
+.bench-podium-card[data-family="gemini"] {
+  --podium-family: var(--family-gemini);
+}
+
+.bench-podium-card[data-family="gpt"] {
+  --podium-family: var(--family-gpt);
+}
+
+.bench-podium-card[data-rank="1"] {
+  grid-column: 1 / -1;
+}
+
+.bench-podium-rank {
+  margin: 0;
+  color: var(--podium-family);
+  font-size: var(--type-ui);
+  font-weight: 750;
+}
+
+.bench-podium-model {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-card-title);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.bench-podium-card[data-rank="1"] .bench-podium-model {
+  font-size: clamp(18px, 3vw, 24px);
+}
+
+.bench-podium-config {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  overflow-wrap: anywhere;
+}
+
+.bench-podium-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  margin: 4px 0 6px;
+}
+
+.bench-podium-score-value {
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.bench-podium-card[data-rank="1"] .bench-podium-score-value {
+  font-size: clamp(28px, 5vw, 40px);
+}
+
+.bench-podium-score-label {
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+.bench-podium-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr));
+  gap: 10px 16px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.bench-podium-details div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bench-podium-details dt {
+  color: var(--text-dim);
+  font-size: var(--type-label);
+}
+
+.bench-podium-details dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-meta);
+  overflow-wrap: anywhere;
 }
 
 .benchmarks-charts {

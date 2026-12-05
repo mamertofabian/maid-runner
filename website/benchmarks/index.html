@@ -111,6 +111,37 @@
 </div>
 </div>
 </section>
+<section class="section benchmarks-section benchmarks-top-runs" data-section="top-runs" aria-labelledby="benchmarks-top-runs-title">
+<div class="container">
+<h2 id="benchmarks-top-runs-title">Top 3 by composite score</h2>
+<ol class="bench-podium">
+<li class="bench-podium-card" data-rank="1" data-run-id="claude-opus-medium" data-family="claude">
+<p class="bench-podium-rank">#1</p>
+<h3 class="bench-podium-model">Claude Opus 5.5</h3>
+<p class="bench-podium-config">Medium · Claude Code</p>
+<p class="bench-podium-score"><span class="bench-podium-score-value">91.58</span><span class="bench-podium-score-label">/100 composite</span></p>
+<dl class="bench-podium-details"><div><dt>Hidden checks</dt><dd>13/15</dd></div><div><dt>Acceptance</dt><dd>7/7</dd></div><div><dt>Robustness</dt><dd>6/8</dd></div><div><dt>Missed checks</dt><dd>R2, R5</dd></div><div><dt>Review</dt><dd>Ready</dd></div><div><dt>Active time</dt><dd>14m 43s</dd></div><div><dt>Fresh tokens</dt><dd>190,297</dd></div><div><dt>USD</dt><dd>$4.71</dd></div><div><dt>Recorded</dt><dd>2026-11-28</dd></div></dl>
+</li>
+<li class="bench-podium-card" data-rank="2" data-run-id="claude-sonnet-high" data-family="claude">
+<p class="bench-podium-rank">#2</p>
+<h3 class="bench-podium-model">Claude Sonnet 5.5</h3>
+<p class="bench-podium-config">High · Claude Code</p>
+<p class="bench-podium-score"><span class="bench-podium-score-value">89.67</span><span class="bench-podium-score-label">/100 composite</span></p>
+<dl class="bench-podium-details"><div><dt>Hidden checks</dt><dd>13/15</dd></div><div><dt>Acceptance</dt><dd>7/7</dd></div><div><dt>Robustness</dt><dd>6/8</dd></div><div><dt>Missed checks</dt><dd>R2, R5</dd></div><div><dt>Review</dt><dd>Ready, invalid journal</dd></div><div><dt>Active time</dt><dd>12m 50s</dd></div><div><dt>Fresh tokens</dt><dd>208,914</dd></div><div><dt>USD</dt><dd>$2.49</dd></div><div><dt>Recorded</dt><dd>2026-11-29</dd></div></dl>
+</li>
+<li class="bench-podium-card" data-rank="3" data-run-id="gpt-6-2-astra-xhigh" data-family="gpt">
+<p class="bench-podium-rank">#3</p>
+<h3 class="bench-podium-model">GPT-6.2 Astra</h3>
+<p class="bench-podium-config">XHigh · Codex CLI</p>
+<p class="bench-podium-score"><span class="bench-podium-score-value">89.46</span><span class="bench-podium-score-label">/100 composite</span></p>
+<dl class="bench-podium-details"><div><dt>Hidden checks</dt><dd>13/15</dd></div><div><dt>Acceptance</dt><dd>7/7</dd></div><div><dt>Robustness</dt><dd>6/8</dd></div><div><dt>Missed checks</dt><dd>R1, R5</dd></div><div><dt>Review</dt><dd>Fixed after final review</dd></div><div><dt>Active time</dt><dd>21m 03s</dd></div><div><dt>Fresh tokens</dt><dd>111,656</dd></div><div><dt>USD</dt><dd>not reported</dd></div><div><dt>Recorded</dt><dd>2026-11-30</dd></div></dl>
+</li>
+</ol>
+<div class="benchmarks-prose bench-podium-notes">
+<p>Ranked by composite score among current runs that completed the workflow. Weights: Acceptance 60%, Robustness 20%, Subagent review 10%, Active time 6%, Lead-agent tokens 4%. The weights are an operator choice; the charts and tables below show every run and its raw hidden-check counts.</p>
+</div>
+</div>
+</section>
 <section class="section benchmarks-section benchmarks-charts" data-section="charts" aria-label="Benchmark charts">
 <div class="container">
 <figure class="bench-chart" data-chart="criteria" aria-labelledby="bench-criteria-title">
