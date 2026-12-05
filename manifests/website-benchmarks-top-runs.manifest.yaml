@@ -1,0 +1,235 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: "Open /benchmarks/ with three generated cards for the top three current completed runs by composite score: the leader on top, second and third side by side below"
+type: feature
+created: "2026-12-05T05:59:44Z"
+metadata:
+  planning_state: completed
+  maid_task_base: d62a1c86937e8410514956ab69bd0ac18e74650a
+  tags:
+    - website
+    - benchmarks
+  priority: medium
+description: |
+  The user asked for three cards at the top of https://maidrunner.dev/benchmarks/
+  for the top three model and effort configurations of the latest benchmark,
+  with the first on top and the second and third side by side in one row
+  below it, each showing the run's benchmark details. The page will be
+  updated as new benchmark results arrive, so the cards must be generated
+  from the snapshot like the rest of the page and never hand-written.
+
+  This evolves the contract of manifests/website-benchmarks-page.manifest.yaml,
+  which is merged into main, so it is an additive manifest rather than an
+  in-place revision. Nothing that contract declares changes: the summary,
+  charts, tables, and lists keep their markup and order; a new section is
+  inserted between the summary and the charts.
+
+  Ranking (user decision, 2026-12-05): composite score. The user was shown
+  that the page's run order (hidden checks, then review credit, then active
+  time) gives a different second and third (Sonnet 5.5 XHigh, Gemini 4 Carbon
+  High) than the composite (Sonnet 5.5 High, GPT-6.2 Astra XHigh) and chose
+  the composite. Because the earlier contract keeps the operator-weighted
+  composite secondary and says the order is not a ranking, the section names
+  its ranking ("Top 3 by composite score") and its notes print the weights
+  and call them an operator choice.
+
+  scripts/render_benchmarks_page.py:
+    - top_composite_runs(campaign, count) returns at most count runs taken
+      from order_completed_runs (current, completed runs only), sorted by
+      composite_score descending. The sort is stable, so equal composites
+      keep the page's run order. Incomplete runs and replaced (non-current)
+      runs never appear, matching the existing rule that they are not ranked
+      beside completed runs.
+    - render_benchmarks_html inserts, after the summary section and before
+      the charts, <section class="section benchmarks-section
+      benchmarks-top-runs" data-section="top-runs"
+      aria-labelledby="benchmarks-top-runs-title"> with an h2 "Top {n} by
+      composite score" (n = cards shown, at most 3) and an <ol
+      class="bench-podium"> of <li class="bench-podium-card" data-rank="{1..n}"
+      data-run-id data-family>. Each card shows "#{rank}", the model in
+      <h3 class="bench-podium-model">, the effort label and client, the
+      composite with two decimals in .bench-podium-score-value followed by
+      "/100", and a <dl class="bench-podium-details"> with dt/dd pairs in
+      this order: Hidden checks (N/M), Acceptance, Robustness, Missed checks,
+      Review, Active time, Fresh tokens, USD, Recorded (UTC date). Values use
+      the formats the tables already use, so missing USD is "not reported".
+      Quota is left off the cards because the semantics text says quota
+      meters are not comparable across clients; it stays in the tables.
+      A .benchmarks-prose note below the cards prints the weights from the
+      snapshot ("Acceptance 60%", ...) and says the weights are an operator
+      choice and that the charts and tables below show every run. With no
+      completed run the section stays and says "No run has completed the
+      workflow yet." instead of showing cards. Every snapshot string is
+      HTML-escaped.
+  Known limit, carried from the earlier contract's deferred follow-up: a run
+  whose freshTokens is a lower bound gets a slightly overstated composite.
+  None of today's top three is such a run; if one reaches the cards, its
+  Fresh tokens value reads "at least N".
+
+  website/styles.css lays the list out as a two-column grid at every width:
+  the rank-1 card spans both columns, ranks 2 and 3 share the next row. The
+  user asked for one row, so the grid does not stack on phones; the card
+  details stack label over value so a half-width card keeps the 12px type
+  floor without horizontal page scrolling. Family colors come from the
+  existing family palette variables. No new media queries.
+
+  website/benchmarks/index.html is regenerated with
+  `uv run python scripts/render_benchmarks_page.py`; the existing parity test
+  compares it to render_benchmarks_html. website/README.md says the cards are
+  generated and update on re-render.
+temptations:
+  - risk: "Do not hand-write the three cards or their numbers into website/benchmarks/index.html."
+    instead: "Render them in render_benchmarks_html from top_composite_runs and regenerate the page with scripts/render_benchmarks_page.py."
+  - risk: "Do not rank incomplete, quota-stopped, or replaced runs on the cards because their composite is high."
+    instead: "Draw candidates only from order_completed_runs, which holds current completed runs."
+  - risk: "Do not stack the second and third cards on phones or add a media query to make them fit."
+    instead: "Keep a two-column grid at every width and stack each detail's label over its value inside the card."
+  - risk: "Do not edit existing locked benchmark tests or the earlier manifest to fit the new section."
+    instead: "Put all new assertions in tests/test_benchmarks_top_runs.py; if an existing test breaks, stop and revise the plan."
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: top_composite_runs
+          description: "Current completed runs with the highest composite scores, at most count, highest first; equal composites keep order_completed_runs order."
+          args:
+            - name: campaign
+              type: dict
+            - name: count
+              type: int
+          returns: "list[dict]"
+        - kind: function
+          name: render_benchmarks_html
+          description: "Now also renders the top-runs section between the summary and the charts."
+          args:
+            - name: campaign
+              type: dict
+          returns: str
+  scope:
+    - path: website/benchmarks/index.html
+      reason: "Regenerated block now includes the top-runs cards."
+    - path: website/styles.css
+      reason: "Top-runs grid: leader across both columns, second and third in one row, card and detail styling."
+    - path: website/README.md
+      reason: "Say the top-three cards are generated and change when a new run is imported and the page re-rendered."
+  create:
+    - path: tests/test_benchmarks_top_runs.py
+      artifacts:
+        - kind: test_function
+          name: test_top_composite_runs_returns_highest_composites_first
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_top_composite_runs_skips_incomplete_and_replaced_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_top_composite_runs_keeps_run_order_for_equal_composites
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_top_composite_runs_returns_fewer_when_few_runs_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_places_top_runs_between_summary_and_charts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_shows_three_ranked_cards_leader_first
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_heading_and_cards_match_completed_count
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_card_shows_benchmark_details
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_card_shows_missing_usd_as_not_reported
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_explains_composite_weights
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_says_so_when_no_run_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_top_runs_escapes_snapshot_text
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_page_shows_snapshot_top_three
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_top_runs_layout_puts_leader_on_top_and_others_in_one_row
+          args: []
+          returns: None
+  read:
+    - manifests/website-benchmarks-page.manifest.yaml
+    - website/data/benchmarks-support-triage.json
+    - tests/test_benchmarks_page_render.py
+    - tests/test_website_benchmarks_page.py
+    - tests/test_website_rendered_typography.py
+    - tests/test_website_static_contract.py
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_top_runs.py
+  - uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_website_benchmarks_page.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py
+  - uv run maid validate manifests/website-benchmarks-top-runs.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-05T07:40:00Z"
+  summary: "/benchmarks/ now opens with a generated 'Top 3 by composite score' section between the summary and the charts: the leader's card spans the row, second and third share the row below at every width (280-1440px). Each card shows rank, model, effort, client, composite /100, and hidden checks, acceptance, robustness, missed checks, review, active time, fresh tokens, USD, and recorded date. Today's cards: Claude Opus 5.5 Medium 91.58, Claude Sonnet 5.5 High 89.67, GPT-6.2 Astra XHigh 89.46. top_composite_runs draws only from order_completed_runs, so incomplete and replaced runs never appear, and an import followed by a re-render updates the cards."
+  rationale: "The user asked for three top cards that update with new benchmark results and chose the composite over the page's checks-then-review-then-time order after seeing they disagree on second and third. Because the earlier contract keeps the operator-weighted composite secondary, the section names its ranking and prints the weights as an operator choice."
+  lessons:
+    - lesson_type: workflow
+      summary: "Extending the merged website-benchmarks-page contract with an additive manifest and a dedicated test file left every existing plan lock untouched; no dependent revisions were needed."
+      tags:
+        - website
+        - plan-lock
+      paths:
+        - tests/test_benchmarks_top_runs.py
+    - lesson_type: validation
+      summary: "Plan review caught that the HTML test parser overwrote dd text per chunk and closed fields only on span/h3, so valid nested markup would have failed; accumulating text until the opening element closes fixed it before lock."
+      tags:
+        - testing
+        - html-parsing
+      paths:
+        - tests/test_benchmarks_top_runs.py
+  review_notes:
+    - source: plan-review-subagent
+      severity: needs-revision
+      summary: "No blockers. Applied all four revisions before lock: stated Recorded as YYYY-MM-DD and the score span/plain dd markup, made the test parser tolerate nested markup, added a two-completed-runs render test (Top 2 heading), added 280px to the layout test."
+    - source: implementation-review-subagent
+      severity: ready
+      summary: "Ready to merge. Re-ran 99 scoped tests, confirmed the page equals render_benchmarks_html(snapshot), and headless checks at 280-1440px showed a 12px minimum and no overflow. Applied the advisory fix: family color variables now come from one shared .bench-chart, .bench-podium rule. Left as is: float composites compared exactly, so different runs with mathematically equal composites could miss the stable tie-break through rounding (unlikely with current data)."
+    - source: deferred-follow-ups
+      severity: ready
+      summary: "A run whose freshTokens is a lower bound gets an overstated composite and could reach the cards; its Fresh tokens value reads 'at least N'. Carried from the earlier contract's deferred follow-up."
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_top_runs.py]
+      status: passed
+      summary: "14 passed; red evidence at lock had 14 of 14 failing."
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/]
+      status: passed
+      summary: "6716 passed, 20 skipped."
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: "0 failed; implementation mode PASS for this manifest."
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: "All manifest validation commands passed."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, d62a1c86, --summary]
+      status: passed
+      summary: "PASS, 0 blocking, 11 stages; only pre-existing E307 non-code warnings."

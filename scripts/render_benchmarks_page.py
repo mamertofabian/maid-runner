@@ -436,6 +436,19 @@ def order_completed_runs(campaign: dict) -> list[dict]:
     )
 
 
+def top_composite_runs(campaign: dict, count: int) -> list[dict]:
+    """Current completed runs with the highest composite, at most count.
+
+    Candidates come from order_completed_runs, so incomplete and replaced runs
+    never appear; the sort is stable, so equal composites keep that order.
+    """
+    ranked = sorted(
+        order_completed_runs(campaign),
+        key=lambda run: -composite_score(run, campaign),
+    )
+    return ranked[:count]
+
+
 def _total(run: dict, campaign: dict) -> int:
     return sum(hidden_check_totals(run, campaign["checks"]))
 
@@ -771,6 +784,82 @@ def _summary_section(campaign: dict) -> str:
         f'benchmarks-summary" data-section="summary" '
         f'aria-labelledby="benchmarks-summary-title">\n'
         f'<div class="container">\n{body}\n</div>\n</section>'
+    )
+
+
+_TOP_RUN_COUNT = 3
+
+
+def _top_run_card(rank: int, run: dict, campaign: dict) -> str:
+    checks = campaign["checks"]
+    acceptance_total, robustness_total = _kind_counts(checks)
+    acceptance, robustness = hidden_check_totals(run, checks)
+    details = [
+        (
+            "Hidden checks",
+            f"{acceptance + robustness}/{acceptance_total + robustness_total}",
+        ),
+        ("Acceptance", f"{acceptance}/{acceptance_total}"),
+        ("Robustness", f"{robustness}/{robustness_total}"),
+        ("Missed checks", _missed(run, checks)),
+        ("Review", _REVIEW_LABELS[run["review"]]),
+        ("Active time", _duration(run["activeSeconds"])),
+        ("Fresh tokens", _tokens(run)),
+        ("USD", _usd(run["usd"]["amount"])),
+        ("Recorded", _date(run["recordedAt"])),
+    ]
+    rows = "".join(
+        f"<div><dt>{_text(label)}</dt><dd>{_text(value)}</dd></div>"
+        for label, value in details
+    )
+    return (
+        f'<li class="bench-podium-card" data-rank="{rank}" '
+        f'data-run-id="{_attr(run["id"])}" data-family="{_attr(run["family"])}">\n'
+        f'<p class="bench-podium-rank">#{rank}</p>\n'
+        f'<h3 class="bench-podium-model">{_text(run["model"])}</h3>\n'
+        f'<p class="bench-podium-config">{_text(_EFFORT_LABELS[run["effort"]])}'
+        f' · {_text(run["client"])}</p>\n'
+        '<p class="bench-podium-score"><span class="bench-podium-score-value">'
+        f"{composite_score(run, campaign):.2f}</span>"
+        '<span class="bench-podium-score-label">/100 composite</span></p>\n'
+        f'<dl class="bench-podium-details">{rows}</dl>\n'
+        "</li>"
+    )
+
+
+def _top_runs_section(campaign: dict) -> str:
+    top = top_composite_runs(campaign, _TOP_RUN_COUNT)
+    weights = campaign["scoring"]["weights"]
+    shares = ", ".join(
+        f"{_WEIGHT_LABELS[key]} {weights[key]}%" for key in _WEIGHT_LABELS
+    )
+    if top:
+        title = f"Top {len(top)} by composite score"
+        cards = "\n".join(
+            _top_run_card(rank, run, campaign) for rank, run in enumerate(top, 1)
+        )
+        listing = f'<ol class="bench-podium">\n{cards}\n</ol>'
+        notes = _prose(
+            "Ranked by composite score among current runs that completed the "
+            f"workflow. Weights: {shares}. The weights are an operator choice; "
+            "the charts and tables below show every run and its raw hidden-check "
+            "counts.",
+            extra=" bench-podium-notes",
+        )
+    else:
+        title = "Top runs by composite score"
+        listing = ""
+        notes = _prose(
+            "No run has completed the workflow yet, so no run is ranked.",
+            extra=" bench-podium-notes",
+        )
+    body = "\n".join(part for part in (listing, notes) if part)
+    return (
+        '<section class="section benchmarks-section benchmarks-top-runs" '
+        'data-section="top-runs" aria-labelledby="benchmarks-top-runs-title">\n'
+        '<div class="container">\n'
+        f'<h2 id="benchmarks-top-runs-title">{_text(title)}</h2>\n{body}\n'
+        "</div>\n</section>"
     )
 
 
@@ -1571,6 +1660,7 @@ def render_benchmarks_html(campaign: dict) -> str:
     return "\n".join(
         [
             _summary_section(campaign),
+            _top_runs_section(campaign),
             _charts_section(campaign),
             _results_section(campaign),
             _lists_section(campaign),

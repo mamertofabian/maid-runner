@@ -1,0 +1,293 @@
+{
+  "manifest_path": "manifests/website-benchmarks-top-runs.manifest.yaml",
+  "manifest_hash": "sha256-contract:b7f005e0ee6b68b9c0e8edc60517e0c6c3bc36045efb43d67074cd86b4d5daf9",
+  "test_hashes": {
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f0434bada17f7367cef1ad70964557e1a006e7c2c5a3fcd45962ea69974d42de",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+    "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4"
+  },
+  "created_at": "2026-12-05T05:58:51.572059+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f5374b592a76f802e5126a039058094c896f92b6769ac43e77401237ae78dae4",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f0434bada17f7367cef1ad70964557e1a006e7c2c5a3fcd45962ea69974d42de",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4"
+      },
+      "revised_at": "2026-12-05T05:59:45.066066+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-benchmarks-top-runs.manifest.yaml -> manifests/website-benchmarks-top-runs.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/website-benchmarks-top-runs.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/website-benchmarks-top-runs.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-05T06:00:35.422370+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_top_runs.py",
+        "exit_code": 1,
+        "output_tail": "            ^^^^^^^^^^^^^^^^^^^^\nE           ValueError: not enough values to unpack (expected 3, got 0)\n\ntests/test_benchmarks_top_runs.py:615: ValueError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_top_runs.py::test_top_composite_runs_returns_highest_composites_first\nFAILED tests/test_benchmarks_top_runs.py::test_top_composite_runs_skips_incomplete_and_replaced_runs\nFAILED tests/test_benchmarks_top_runs.py::test_top_composite_runs_keeps_run_order_for_equal_composites\nFAILED tests/test_benchmarks_top_runs.py::test_top_composite_runs_returns_fewer_when_few_runs_completed\nFAILED tests/test_benchmarks_top_runs.py::test_render_places_top_runs_between_summary_and_charts\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_shows_three_ranked_cards_leader_first\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_heading_and_cards_match_completed_count\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_card_shows_benchmark_details\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_card_shows_missing_usd_as_not_reported\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_explains_composite_weights\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_says_so_when_no_run_completed\nFAILED tests/test_benchmarks_top_runs.py::test_render_top_runs_escapes_snapshot_text\nFAILED tests/test_benchmarks_top_runs.py::test_published_page_shows_snapshot_top_three\nFAILED tests/test_benchmarks_top_runs.py::test_top_runs_layout_puts_leader_on_top_and_others_in_one_row\n14 failed in 1.73s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_website_benchmarks_page.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 84%]\n.............                                                            [100%]\n85 passed in 43.80s",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/website-benchmarks-top-runs.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str",
+      "scripts/render_benchmarks_page.py:function:top_composite_runs",
+      "scripts/render_benchmarks_page.py:function:top_composite_runs:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:top_composite_runs:arg=count:type=int:default=None",
+      "scripts/render_benchmarks_page.py:function:top_composite_runs:kind=function",
+      "scripts/render_benchmarks_page.py:function:top_composite_runs:returns=list[dict]",
+      "tests/test_benchmarks_top_runs.py:test_published_page_shows_snapshot_top_three",
+      "tests/test_benchmarks_top_runs.py:test_published_page_shows_snapshot_top_three:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_published_page_shows_snapshot_top_three:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_places_top_runs_between_summary_and_charts",
+      "tests/test_benchmarks_top_runs.py:test_render_places_top_runs_between_summary_and_charts:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_places_top_runs_between_summary_and_charts:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_card_shows_benchmark_details",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_card_shows_benchmark_details:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_card_shows_benchmark_details:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_card_shows_missing_usd_as_not_reported",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_card_shows_missing_usd_as_not_reported:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_card_shows_missing_usd_as_not_reported:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_escapes_snapshot_text",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_escapes_snapshot_text:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_escapes_snapshot_text:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_explains_composite_weights",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_explains_composite_weights:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_explains_composite_weights:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_heading_and_cards_match_completed_count",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_heading_and_cards_match_completed_count:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_heading_and_cards_match_completed_count:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_says_so_when_no_run_completed",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_says_so_when_no_run_completed:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_says_so_when_no_run_completed:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_shows_three_ranked_cards_leader_first",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_shows_three_ranked_cards_leader_first:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_render_top_runs_shows_three_ranked_cards_leader_first:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_keeps_run_order_for_equal_composites",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_keeps_run_order_for_equal_composites:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_keeps_run_order_for_equal_composites:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_returns_fewer_when_few_runs_completed",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_returns_fewer_when_few_runs_completed:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_returns_fewer_when_few_runs_completed:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_returns_highest_composites_first",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_returns_highest_composites_first:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_returns_highest_composites_first:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_skips_incomplete_and_replaced_runs",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_skips_incomplete_and_replaced_runs:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_top_composite_runs_skips_incomplete_and_replaced_runs:returns=None",
+      "tests/test_benchmarks_top_runs.py:test_top_runs_layout_puts_leader_on_top_and_others_in_one_row",
+      "tests/test_benchmarks_top_runs.py:test_top_runs_layout_puts_leader_on_top_and_others_in_one_row:kind=test_function",
+      "tests/test_benchmarks_top_runs.py:test_top_runs_layout_puts_leader_on_top_and_others_in_one_row:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_benchmarks_top_runs.py"
+      ],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "tests/test_benchmarks_page_render.py",
+        "tests/test_website_benchmarks_page.py",
+        "tests/test_website_rendered_typography.py",
+        "tests/test_website_static_contract.py",
+        "website/data/benchmarks-support-triage.json"
+      ],
+      "scope": [
+        "website/README.md",
+        "website/benchmarks/index.html",
+        "website/styles.css"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_benchmarks_top_runs.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_top_composite_runs_returns_highest_composites_first",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_top_composite_runs_skips_incomplete_and_replaced_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_top_composite_runs_keeps_run_order_for_equal_composites",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_top_composite_runs_returns_fewer_when_few_runs_completed",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_places_top_runs_between_summary_and_charts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_shows_three_ranked_cards_leader_first",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_heading_and_cards_match_completed_count",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_card_shows_benchmark_details",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_card_shows_missing_usd_as_not_reported",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_explains_composite_weights",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_says_so_when_no_run_completed",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_top_runs_escapes_snapshot_text",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_page_shows_snapshot_top_three",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_top_runs_layout_puts_leader_on_top_and_others_in_one_row",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "top_composite_runs",
+              "description": "Current completed runs with the highest composite scores, at most count, highest first; equal composites keep order_completed_runs order.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "count",
+                  "type": "int"
+                }
+              ],
+              "returns": "list[dict]"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "description": "Now also renders the top-runs section between the summary and the charts.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "website/data/benchmarks-support-triage.json",
+        "tests/test_benchmarks_page_render.py",
+        "tests/test_website_benchmarks_page.py",
+        "tests/test_website_rendered_typography.py",
+        "tests/test_website_static_contract.py"
+      ],
+      "scope": [
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Regenerated block now includes the top-runs cards."
+        },
+        {
+          "path": "website/styles.css",
+          "reason": "Top-runs grid: leader across both columns, second and third in one row, card and detail styling."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Say the top-three cards are generated and change when a new run is imported and the page re-rendered."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_page_render.py",
+      "tests/test_benchmarks_top_runs.py",
+      "tests/test_website_benchmarks_page.py",
+      "tests/test_website_rendered_typography.py",
+      "tests/test_website_static_contract.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_top_runs.py",
+      "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_website_benchmarks_page.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py",
+      "uv run maid validate manifests/website-benchmarks-top-runs.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

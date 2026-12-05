@@ -43,6 +43,11 @@ when N is only a floor. An older recording cannot replace a newer current run.
 Run the website tests after an import; the page test pins only the originally
 transcribed runs, so imports need no test edits.
 
+The three cards at the top of the page show the top three current completed
+runs by composite score. They are generated with the rest of the page, so an
+import or a JSON edit followed by a re-render updates them; do not edit them by
+hand.
+
 A run that continued in a second session (for example after a quota stop) is
 one board entry, and the importer reads one recording at a time. Add it by
 editing `data/benchmarks-support-triage.json`: the continuation's final
