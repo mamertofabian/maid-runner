@@ -1,0 +1,261 @@
+{
+  "manifest_path": "manifests/website-benchmarks-december-runs.manifest.yaml",
+  "manifest_hash": "sha256-contract:eec7883eb4f4567ae14db65780bd1b01099786ecdac58a5de45ef2bec91c0d13",
+  "test_hashes": {
+    "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+    "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+    "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+  },
+  "created_at": "2026-12-06T04:12:44.497406+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:5815af8dc2ceba4d18a62397358182d814fcf5f33de9bf0d0e999c287947d04a",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:e7b54f38b5862f530a2d67af6cda720397868774e8fd03a4069894d017018f18",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:36a9fddfcfa51031fbcd834523126da2de361a941947db11ff1c28bbbf2719d9",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-06T04:13:36.977801+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-benchmarks-december-runs.manifest.yaml -> manifests/website-benchmarks-december-runs.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/website-benchmarks-december-runs.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/website-benchmarks-december-runs.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:bfdb8ffa74bbf6994a2d5ceea0229e9ac2bedb99da0f40513398a58ee1d0d8e7",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:e7b54f38b5862f530a2d67af6cda720397868774e8fd03a4069894d017018f18",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:36a9fddfcfa51031fbcd834523126da2de361a941947db11ff1c28bbbf2719d9",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-06T04:29:42.520510+00:00",
+      "reason": "Implementation review: GPT-6.1 Sol max reclassified to fixed-after-final-review (P1 fixed after the final review, matching the GPT-6.2 Sol/Astra and GPT-6 Sol max rows).",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:0f18633838a9488a8ea4c70c748018efe62561bdd62a7a643ddd9d9a2ee3dd92",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:2fa35c2c28c999f5be0702de28efb343b9a192ec67e45c77a8c24ae4d6f93608",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:36a9fddfcfa51031fbcd834523126da2de361a941947db11ff1c28bbbf2719d9",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-06T04:45:38.683788+00:00",
+      "reason": "Implementation review: Gemini tool-error notes use the November precedent wording; Gemini 4 Hydrogen low labelled ready-invalid-journal so its visible review label is true.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:41a8ffc7e434373e62bd7cc4c455b12c5bb3688484f1075ec2d0c816e15c4ca0",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:cd9706b8d4c9a6feb1a4a4b6d5b4191ca229103696c2409448dd623b22c97832",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:36a9fddfcfa51031fbcd834523126da2de361a941947db11ff1c28bbbf2719d9",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-06T05:07:40.894944+00:00",
+      "reason": "User decision: Gemini 4 Hydrogen low is plan-review-only (plan gate never passed); review cleanups to source/limit text and the pinned-tooltip test.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-06T04:14:26.435761+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_december_runs.py",
+        "exit_code": 1,
+        "output_tail": "                \"GPT-6.1 Sol\",\n            )\n            if model not in page\n        ]\n    \n>       assert missing == []\nE       AssertionError: assert ['Claude Fabl...'GPT-6.1 Sol'] == []\nE         \nE         Left contains 5 more items, first extra item: 'Claude Fable 5.2'\nE         Use -v to get more diff\n\ntests/test_benchmarks_december_runs.py:186: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_december_runs.py::test_board_lists_every_december_recording_with_its_configuration\nFAILED tests/test_benchmarks_december_runs.py::test_ambiguous_december_recordings_carry_the_operator_decisions\nFAILED tests/test_benchmarks_december_runs.py::test_ambiguous_december_recordings_explain_how_they_ended\nFAILED tests/test_benchmarks_december_runs.py::test_quota_readings_across_a_meter_reset_are_not_reported\nFAILED tests/test_benchmarks_december_runs.py::test_quota_semantics_say_claude_plans_differ_between_batches\nFAILED tests/test_benchmarks_december_runs.py::test_published_page_shows_the_new_december_models\n6 failed in 0.04s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_benchmarks_top_runs.py tests/test_website_static_contract.py tests/test_website_rendered_typography.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 62%]\n............................................                             [100%]\n116 passed in 44.87s",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/website-benchmarks-december-runs.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/test_benchmarks_december_runs.py:test_ambiguous_december_recordings_carry_the_operator_decisions",
+      "tests/test_benchmarks_december_runs.py:test_ambiguous_december_recordings_carry_the_operator_decisions:kind=test_function",
+      "tests/test_benchmarks_december_runs.py:test_ambiguous_december_recordings_carry_the_operator_decisions:returns=None",
+      "tests/test_benchmarks_december_runs.py:test_ambiguous_december_recordings_explain_how_they_ended",
+      "tests/test_benchmarks_december_runs.py:test_ambiguous_december_recordings_explain_how_they_ended:kind=test_function",
+      "tests/test_benchmarks_december_runs.py:test_ambiguous_december_recordings_explain_how_they_ended:returns=None",
+      "tests/test_benchmarks_december_runs.py:test_board_lists_every_december_recording_with_its_configuration",
+      "tests/test_benchmarks_december_runs.py:test_board_lists_every_december_recording_with_its_configuration:kind=test_function",
+      "tests/test_benchmarks_december_runs.py:test_board_lists_every_december_recording_with_its_configuration:returns=None",
+      "tests/test_benchmarks_december_runs.py:test_published_page_shows_the_new_december_models",
+      "tests/test_benchmarks_december_runs.py:test_published_page_shows_the_new_december_models:kind=test_function",
+      "tests/test_benchmarks_december_runs.py:test_published_page_shows_the_new_december_models:returns=None",
+      "tests/test_benchmarks_december_runs.py:test_quota_readings_across_a_meter_reset_are_not_reported",
+      "tests/test_benchmarks_december_runs.py:test_quota_readings_across_a_meter_reset_are_not_reported:kind=test_function",
+      "tests/test_benchmarks_december_runs.py:test_quota_readings_across_a_meter_reset_are_not_reported:returns=None",
+      "tests/test_benchmarks_december_runs.py:test_quota_semantics_say_claude_plans_differ_between_batches",
+      "tests/test_benchmarks_december_runs.py:test_quota_semantics_say_claude_plans_differ_between_batches:kind=test_function",
+      "tests/test_benchmarks_december_runs.py:test_quota_semantics_say_claude_plans_differ_between_batches:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_benchmarks_december_runs.py"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "website/README.md"
+      ],
+      "scope": [
+        "tests/test_import_benchmark_run.py",
+        "tests/test_website_benchmarks_page.py",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_benchmarks_december_runs.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_board_lists_every_december_recording_with_its_configuration",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ambiguous_december_recordings_carry_the_operator_decisions",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ambiguous_december_recordings_explain_how_they_ended",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_quota_readings_across_a_meter_reset_are_not_reported",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_quota_semantics_say_claude_plans_differ_between_batches",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_page_shows_the_new_december_models",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "website/README.md"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Snapshot gains the 22 December runs via the importer; semantics.source and semantics.quota mention the December 2026 batches and the Claude Pro/Ultra plan difference; the smoke-test limit notes that a later GPT-6.2 Sol Medium campaign run is on the board."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Regenerated by the importer and scripts/render_benchmarks_page.py."
+        },
+        {
+          "path": "tests/test_import_benchmark_run.py",
+          "reason": "test_add_run_removes_the_configuration_from_the_not_run_list uses off-board models instead of efforts that are now on the board."
+        },
+        {
+          "path": "tests/test_website_benchmarks_page.py",
+          "reason": "Criteria-chart tests (including the pinned-tooltip scroll test) read the leader from the snapshot instead of assuming claude-opus-medium; _LINE_START_SCRIPT scrolls the line start into view instantly."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_december_runs.py",
+      "tests/test_benchmarks_page_render.py",
+      "tests/test_benchmarks_top_runs.py",
+      "tests/test_import_benchmark_run.py",
+      "tests/test_website_benchmarks_page.py",
+      "tests/test_website_rendered_typography.py",
+      "tests/test_website_static_contract.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_december_runs.py",
+      "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_benchmarks_top_runs.py tests/test_website_static_contract.py tests/test_website_rendered_typography.py",
+      "uv run maid validate manifests/website-benchmarks-december-runs.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -302,24 +302,25 @@ def test_add_run_rejects_a_differently_spelled_existing_model() -> None:
 def test_add_run_removes_the_configuration_from_the_not_run_list() -> None:
     from scripts.import_benchmark_run import add_run, run_from_summary
 
+    # Models that are not on the live board, so their efforts stay unrun.
     board = _board()
     board["notRun"] = [
         {
             "family": "claude",
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus 6",
             "efforts": ["max", "low"],
             "reason": "Not run yet.",
         },
         {
             "family": "claude",
-            "model": "Claude Sonnet 5.5",
+            "model": "Claude Sonnet 6",
             "efforts": ["max"],
             "reason": "Not run yet.",
         },
     ]
     run = run_from_summary(
-        _summary(model="claude-opus-5-5", effort="max"),
-        "Claude Opus 5.5",
+        _summary(model="claude-opus-6", effort="max"),
+        "Claude Opus 6",
         usage_events=CLAUDE_RESULTS,
     )
 
@@ -328,13 +329,13 @@ def test_add_run_removes_the_configuration_from_the_not_run_list() -> None:
     assert updated["notRun"] == [
         {
             "family": "claude",
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus 6",
             "efforts": ["low"],
             "reason": "Not run yet.",
         },
         {
             "family": "claude",
-            "model": "Claude Sonnet 5.5",
+            "model": "Claude Sonnet 6",
             "efforts": ["max"],
             "reason": "Not run yet.",
         },
