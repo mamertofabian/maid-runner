@@ -24,6 +24,9 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 _SNAPSHOT_NAME = "benchmarks-support-triage.json"
 _PAGE_PATH = Path("benchmarks") / "index.html"
 _START_MARKER = "<!-- benchmarks:generated:start -->"
@@ -1669,12 +1672,18 @@ def render_benchmarks_html(campaign: dict) -> str:
 
 
 def update_benchmarks_page(website_dir: Path) -> dict:
-    """Validate the snapshot and rewrite the page's generated block."""
+    """Validate the snapshot, then rewrite the page's generated block and
+    the agent surfaces (llms.txt, benchmarks.md, agents/*.json)."""
+    # Imported here: render_agent_surfaces imports this module's scoring.
+    from scripts.render_agent_surfaces import _agent_contents, _write_contents
+
     snapshot = website_dir / "data" / _SNAPSHOT_NAME
     page_path = website_dir / _PAGE_PATH
     campaign = json.loads(snapshot.read_text(encoding="utf-8"))
     validate_benchmark_campaign(campaign)
     page = _render_page(page_path.read_text(encoding="utf-8"), campaign)
+    _document, agent_contents = _agent_contents(campaign)
+    # Everything above ran in memory, so an invalid snapshot writes nothing.
 
     temporary = page_path.with_name(f".{page_path.name}.tmp")
     try:
@@ -1682,6 +1691,9 @@ def update_benchmarks_page(website_dir: Path) -> dict:
         os.replace(temporary, page_path)
     finally:
         temporary.unlink(missing_ok=True)
+    # The page is written first: if it fails, the agent files still match
+    # the previous page instead of describing a run the page lacks.
+    _write_contents(website_dir, agent_contents)
     return campaign
 
 
@@ -1709,6 +1721,10 @@ def _main() -> int:
         f"Rendered {len(campaign['runs'])} runs ({len(current)} current, "
         f"{completed} completed) into {website / _PAGE_PATH}"
     )
+    from scripts.render_agent_surfaces import _GENERATED_PATHS
+
+    for relative in _GENERATED_PATHS:
+        print(f"Wrote {website / relative}")
     return 0
 
 

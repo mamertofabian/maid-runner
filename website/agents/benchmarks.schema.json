@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maidrunner.dev/agents/benchmarks.schema.json",
+  "title": "MAID Runner benchmarks for agents",
+  "description": "Current maid-bench runs with composite scores and the best completed run per model. Generated from the leaderboard snapshot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "updated_at",
+    "urls",
+    "task",
+    "checks",
+    "scoring",
+    "runs",
+    "best_by_model",
+    "not_run",
+    "caveats",
+    "semantics"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://maidrunner.dev/agents/benchmarks.schema.json"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "urls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page",
+        "json",
+        "schema",
+        "markdown",
+        "agents",
+        "mcp",
+        "llms"
+      ],
+      "properties": {
+        "page": {
+          "const": "https://maidrunner.dev/benchmarks/"
+        },
+        "json": {
+          "const": "https://maidrunner.dev/agents/benchmarks.json"
+        },
+        "schema": {
+          "const": "https://maidrunner.dev/agents/benchmarks.schema.json"
+        },
+        "markdown": {
+          "const": "https://maidrunner.dev/benchmarks.md"
+        },
+        "agents": {
+          "const": "https://maidrunner.dev/agents/"
+        },
+        "mcp": {
+          "const": "https://maidrunner.dev/api/mcp"
+        },
+        "llms": {
+          "const": "https://maidrunner.dev/llms.txt"
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "prompt",
+        "time_limit_seconds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "time_limit_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "acceptance",
+              "robustness"
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weights",
+        "token_reference",
+        "review_credits",
+        "ranking_rule"
+      ],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "token_reference": {
+          "type": "number",
+          "minimum": 0
+        },
+        "review_credits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "ranking_rule": {
+          "type": "string"
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "model",
+          "family",
+          "client",
+          "effort",
+          "status",
+          "review",
+          "completed",
+          "acceptance_passed",
+          "acceptance_total",
+          "robustness_passed",
+          "robustness_total",
+          "checks_passed",
+          "checks_total",
+          "missed_checks",
+          "active_seconds",
+          "fresh_tokens",
+          "fresh_tokens_lower_bound",
+          "usd",
+          "quota",
+          "recorded_at",
+          "composite_score",
+          "composite_rank",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "effort": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "quota-exhausted",
+              "timed-out",
+              "needs-discussion"
+            ]
+          },
+          "review": {
+            "enum": [
+              "ready",
+              "ready-invalid-journal",
+              "fixed-after-final-review",
+              "changes-requested",
+              "implementation-review-interrupted",
+              "plan-review-only",
+              "none"
+            ]
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "acceptance_passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "acceptance_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "robustness_passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "robustness_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "checks_passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "checks_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missed_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "active_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fresh_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fresh_tokens_lower_bound": {
+            "type": "boolean"
+          },
+          "usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "quota": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "five_hour_pp",
+              "weekly_pp"
+            ],
+            "properties": {
+              "five_hour_pp": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "weekly_pp": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          },
+          "recorded_at": {
+            "type": "string"
+          },
+          "composite_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Null unless status is completed."
+          },
+          "composite_rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "best_by_model": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "family",
+          "client",
+          "best",
+          "completed",
+          "not_completed",
+          "summary"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "best": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "run_id",
+                  "effort",
+                  "composite_score"
+                ],
+                "properties": {
+                  "run_id": {
+                    "type": "string"
+                  },
+                  "effort": {
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "xhigh",
+                      "max"
+                    ]
+                  },
+                  "composite_score": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "run_id",
+                "effort",
+                "composite_score"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                },
+                "effort": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                },
+                "composite_score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          },
+          "not_completed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "run_id",
+                "effort",
+                "status"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                },
+                "effort": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "completed",
+                    "quota-exhausted",
+                    "timed-out",
+                    "needs-discussion"
+                  ]
+                }
+              }
+            }
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "not_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "family",
+          "efforts",
+          "reason"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "efforts": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fresh_tokens",
+        "quota",
+        "usd"
+      ],
+      "properties": {
+        "fresh_tokens": {
+          "type": "string"
+        },
+        "quota": {
+          "type": "string"
+        },
+        "usd": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

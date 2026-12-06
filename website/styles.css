@@ -3358,3 +3358,18 @@ body.js .bench-dot {
   }
 }
 
+
+/* Agents page (/agents/): prose sections on the benchmarks page styles. */
+.agents-page .benchmarks-prose a {
+  color: var(--cyan-bright);
+}
+
+.agents-page .benchmarks-prose a:hover {
+  color: var(--text);
+}
+
+.agents-page code {
+  color: var(--cyan-bright);
+  font-size: var(--type-body);
+  overflow-wrap: anywhere;
+}
