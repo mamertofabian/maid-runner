@@ -1,0 +1,240 @@
+{
+  "manifest_path": "manifests/website-benchmarks-explainer.manifest.yaml",
+  "manifest_hash": "sha256-contract:3900863ed1a55045cb05e605808bb40e33f5263a4faec703d8634249ae1b5fa1",
+  "test_hashes": {
+    "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+    "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+    "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+    "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+  },
+  "created_at": "2026-12-06T15:38:20.325776+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:04ad163ccb0531b284b9dddae0ffa77339e70e8d7470356ed473315baede7be9",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:7d626bc4c676ade8f3cad2909a347c9331f3435105956d45e35334ddf9c50709",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+      },
+      "revised_at": "2026-12-06T15:39:14.249063+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-benchmarks-explainer.manifest.yaml -> manifests/website-benchmarks-explainer.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/website-benchmarks-explainer.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/website-benchmarks-explainer.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3900863ed1a55045cb05e605808bb40e33f5263a4faec703d8634249ae1b5fa1",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:7d626bc4c676ade8f3cad2909a347c9331f3435105956d45e35334ddf9c50709",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+      },
+      "revised_at": "2026-12-06T15:40:37.345990+00:00",
+      "reason": "Fix two test defects found at implementation: hero paragraph count included the eyebrow <p>; section-tag reconstruction dropped attributes after id. No contract change.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3900863ed1a55045cb05e605808bb40e33f5263a4faec703d8634249ae1b5fa1",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:6d7489e91eba9d7a8ed7db67e5b1e6f037f8b1636c145681f573df14c4b8dc8d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+      },
+      "revised_at": "2026-12-06T15:48:55.080388+00:00",
+      "reason": "Implementation review P1: pin that process evidence is checked in the agent's review journal with the event stream kept for corroboration. Adds two phrase assertions; no contract change.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-06T15:49:50.256020+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_page_explainer.py",
+        "exit_code": 1,
+        "output_tail": "\n    def _explanation(page: str) -> str:\n        \"\"\"The explanation section: a visible <section> in the page's layout.\"\"\"\n        tags = re.findall(rf'<section\\b[^>]*\\bid=\"{SECTION_ID}\"[^>]*>', page)\n>       assert len(tags) == 1, f\"expected one <section> with id {SECTION_ID}\"\nE       AssertionError: expected one <section> with id what-makes-it-different\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntests/test_benchmarks_page_explainer.py:37: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_page_explainer.py::test_hero_defines_the_benchmark_and_links_to_the_explanation\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_sits_between_the_board_and_the_method\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_names_each_part_of_the_maid_workflow\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_gives_each_point_its_own_led_paragraph\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_does_not_claim_maid_raises_scores\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_says_the_results_do_not_measure_what_maid_adds\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_links_resolve_to_anchors_on_the_page\nFAILED tests/test_benchmarks_page_explainer.py::test_explanation_leaves_run_counts_to_the_generated_board\n8 failed in 0.06s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_website_benchmarks_page.py tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_website_static_contract.py tests/test_website_rendered_typography.py tests/test_website_agent_surfaces.py tests/test_benchmarks_december_runs.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 54%]\n............................................................             [100%]\n132 passed in 50.43s",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/website-benchmarks-explainer.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/test_benchmarks_page_explainer.py:test_explanation_does_not_claim_maid_raises_scores",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_does_not_claim_maid_raises_scores:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_does_not_claim_maid_raises_scores:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_gives_each_point_its_own_led_paragraph",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_gives_each_point_its_own_led_paragraph:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_gives_each_point_its_own_led_paragraph:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_leaves_run_counts_to_the_generated_board",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_leaves_run_counts_to_the_generated_board:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_leaves_run_counts_to_the_generated_board:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_links_resolve_to_anchors_on_the_page",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_links_resolve_to_anchors_on_the_page:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_links_resolve_to_anchors_on_the_page:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_names_each_part_of_the_maid_workflow",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_names_each_part_of_the_maid_workflow:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_names_each_part_of_the_maid_workflow:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_says_the_results_do_not_measure_what_maid_adds",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_says_the_results_do_not_measure_what_maid_adds:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_says_the_results_do_not_measure_what_maid_adds:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_sits_between_the_board_and_the_method",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_sits_between_the_board_and_the_method:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_explanation_sits_between_the_board_and_the_method:returns=None",
+      "tests/test_benchmarks_page_explainer.py:test_hero_defines_the_benchmark_and_links_to_the_explanation",
+      "tests/test_benchmarks_page_explainer.py:test_hero_defines_the_benchmark_and_links_to_the_explanation:kind=test_function",
+      "tests/test_benchmarks_page_explainer.py:test_hero_defines_the_benchmark_and_links_to_the_explanation:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_benchmarks_page_explainer.py"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "scripts/render_benchmarks_page.py",
+        "website/styles.css"
+      ],
+      "scope": [
+        "website/benchmarks/index.html"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_benchmarks_page_explainer.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_hero_defines_the_benchmark_and_links_to_the_explanation",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_sits_between_the_board_and_the_method",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_names_each_part_of_the_maid_workflow",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_gives_each_point_its_own_led_paragraph",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_does_not_claim_maid_raises_scores",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_says_the_results_do_not_measure_what_maid_adds",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_links_resolve_to_anchors_on_the_page",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_leaves_run_counts_to_the_generated_board",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "scripts/render_benchmarks_page.py",
+        "website/styles.css"
+      ],
+      "scope": [
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Hand-written hero paragraph and the new #what-makes-it-different section, both outside the generated block."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_december_runs.py",
+      "tests/test_benchmarks_page_explainer.py",
+      "tests/test_benchmarks_page_render.py",
+      "tests/test_benchmarks_top_runs.py",
+      "tests/test_website_agent_surfaces.py",
+      "tests/test_website_benchmarks_page.py",
+      "tests/test_website_rendered_typography.py",
+      "tests/test_website_static_contract.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_page_explainer.py",
+      "uv run python -m pytest -q tests/test_website_benchmarks_page.py tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_website_static_contract.py tests/test_website_rendered_typography.py tests/test_website_agent_surfaces.py tests/test_benchmarks_december_runs.py",
+      "uv run maid validate manifests/website-benchmarks-explainer.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
