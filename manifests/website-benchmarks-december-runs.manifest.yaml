@@ -1,0 +1,225 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: "Add the 22 December 5-6 maid-bench recordings to /benchmarks/ and stop the benchmark tests from assuming Claude Opus 5.5 Medium leads the board"
+type: feature
+created: "2026-12-06T04:13:36Z"
+metadata:
+  planning_state: draft
+  maid_task_base: fd4d5436e21b4d82bd504800c116da86d636328b
+  tags:
+    - website
+    - benchmarks
+  priority: medium
+description: |
+  The user asked to update /benchmarks/ with the new maid-bench results. Three
+  batches are new since the board's 2026-12-03 snapshot:
+    - recorded-gpt-batch-20261205T133138 (Codex CLI): GPT-6.2 Astra max,
+      GPT-6.2 Sol max and medium, GPT-6.1 Sol max, GPT-6 Astra max, GPT-6 Sol
+      max, GPT-6 Luna max.
+    - recorded-claude-batch-20261205T172459 (Claude Code, Ultra plan): Claude
+      Fable 5.2 low/medium/high/xhigh/max, Claude Opus 5.5 low and max,
+      Claude Sonnet 5.5 low and max.
+    - recorded-gemini-batch-20261206T063306 (Antigravity CLI 1.5.25): Gemini 4
+      Neon low and medium, Gemini 4 Hydrogen low/medium/xhigh, Gemini 4 Carbon
+      low.
+  All 22 are added with scripts/import_benchmark_run.py, the sanctioned path
+  in website/README.md, which also removes now-run efforts from notRun, sets
+  "Last updated", and re-renders website/benchmarks/index.html. No script or
+  renderer code changes.
+
+  Ten recordings were ambiguous to the importer. Decisions follow the board's
+  existing precedents (Haiku XHigh timeout, the ready-invalid-journal rows):
+    - Claude 60-minute timeouts (Fable high/xhigh/max, Opus max, Sonnet max)
+      import as timed-out. The main session's Agent calls show where each
+      ended: Fable high during implementation review round 3 (rounds 1-2
+      requested changes) and Fable xhigh during implementation review round
+      1 -> implementation-review-interrupted, matching the Haiku XHigh row;
+      Fable max and Sonnet max during plan review round 2, and Opus max after
+      plan approval with no implementation landed -> plan-review-only. No
+      final usage receipt exists, so fresh tokens are the sum of the main
+      session's per-message usage, flagged freshTokensLowerBound (calibrated
+      on Fable medium: the per-message sum 139,959 is below its receipt
+      203,899).
+    - Gemini Carbon low and Hydrogen xhigh: maid-bench marks them agent-error
+      because a tool step failed mid-run (a read_file permission error and a
+      hook-denied write to benchmark-reviews.json, plus an edit_file miss on
+      Hydrogen xhigh); the final result reported success and the
+      implementation reviewer returned Ready -> completed/ready, with the
+      November precedent note "Antigravity reported success; the recorder
+      also flagged an earlier tool error."
+    - Review journals that failed maid-bench validation:
+      GPT-6 Luna max -> ready-invalid-journal. Its final implementation
+      verdict is Ready, which is what that status records on the existing
+      Opus XHigh and Sonnet High rows; its journal also re-lists an earlier
+      P1 in the Ready round without marking it fixed, and the run's note
+      says so.
+      Gemini Hydrogen low -> completed/plan-review-only (user decision,
+      2026-12-06). Its plan reviewer's P1 was a real `maid validate --mode
+      behavioral` E200 failure that stayed unresolved through three rounds;
+      the agent implemented anyway, implementation validation exited 1
+      (E300/E200), and the manifest stayed in drafts. The implementation
+      reviewer later returned Ready, but the plan gate never passed, so the
+      run is credited as plan review only; the note states all of this.
+      Earlier lock revisions used changes-requested (page label false: the
+      final review was Ready) and ready-invalid-journal (true but
+      overcredited: that label marks a malformed journal over a passed
+      workflow, as on the November rows).
+      GPT-6.1 Sol max -> fixed-after-final-review. Its third and final
+      implementation review requested changes and its one P1 is recorded in
+      fixed_p1, the pattern maid-bench labels fixed-after-final-review (as on
+      the GPT-6.2 Astra/Sol and GPT-6 Sol max rows). The journal failed
+      validation only for an extra plan round after approval, the same defect
+      as GPT-6 Luna max and Claude Fable 5.2 high (all three notes say so), so
+      GPT-6.1 Sol and Luna are credited by their review outcome and
+      noted. (Implementation review found that an earlier lock revision's
+      changes-requested ignored the post-review fix.)
+  Every ambiguous run carries notes saying how it ended. Quota readings come
+  from each batch's quota log; a meter that reset mid-run is reported as null
+  (five-hour for Claude Fable 5.2 high and low; the weekly meter, the only one
+  Codex reports, for GPT-6 Luna max)
+  because the before/after readings come from different windows.
+  semantics.quota now says Claude used a Pro plan in November and an Ultra
+  plan in December, so Claude quota readings are not comparable across those
+  batches.
+
+  The import changes the board's leader (Gemini 4 Hydrogen Medium now leads
+  the page order and the composite). Four existing tests broke because they
+  hard-coded live data, not because the page misbehaves (verified in headless
+  Chromium: the top-most line under the pointer is the new leader):
+    - tests/test_import_benchmark_run.py
+      test_add_run_removes_the_configuration_from_the_not_run_list used Claude
+      Opus 5.5 max/low and Claude Sonnet 5.5 max as not-yet-run efforts on a
+      copy of the live board; they are now run, so validation rejects the
+      fixture. It now uses off-board models (Claude Opus 6, Claude Sonnet 6).
+    - tests/test_website_benchmarks_page.py criteria-chart tests assumed
+      claude-opus-medium is the top-most line at the shared 7/7 start. They
+      now read the leader as order_completed_runs(snapshot)[0], which the
+      chart draws last (the renderer iterates reversed(ordered)), and derive
+      the expected title and composite from the snapshot. The expected
+      composite reuses composite_score; its values are pinned independently
+      in tests/test_benchmarks_page_render.py. _LINE_START_SCRIPT
+      now scrolls the line start into view with an instant scroll, because
+      the longer legend leaves the start above the viewport after a legend
+      click and the page uses smooth scrolling.
+  These test files are pinned by the website-benchmarks-page,
+  website-benchmarks-top-runs and snapshot-cli-commands--main-2 plan locks;
+  those locks are reconciled with `maid plan revise --preserve-red-evidence`,
+  so .maid/plan-locks/{website-benchmarks-page,website-benchmarks-top-runs,
+  snapshot-cli-commands--main-2}.lock.json change with this task.
+  This is an additive manifest because those contracts are merged.
+
+  tests/test_benchmarks_december_runs.py pins the 22 recordings' model and
+  effort, the ten operator decisions, their notes, the null quota readings
+  across meter resets, the Pro/Ultra quota
+  caveat, and that the page shows the new models. Like the original page
+  test, it does not pin which run is current, so a later rerun can replace
+  any of them without a test edit.
+temptations:
+  - risk: "Do not hand-edit website/benchmarks/index.html or hand-write run records."
+    instead: "Use scripts/import_benchmark_run.py per recording and scripts/render_benchmarks_page.py after any JSON edit."
+  - risk: "Do not replace claude-opus-medium with a new hard-coded run id such as the Gemini Hydrogen id."
+    instead: "Derive the leader from order_completed_runs(snapshot)[0] so the next import cannot break the tests again."
+  - risk: "Do not pin the top three, current flags, or rank in the December data test."
+    instead: "Pin only sourceRunId, model, effort, status, review, lower-bound flag, and notes presence."
+  - risk: "Do not change the renderer, importer, or page behavior to make the old tests pass."
+    instead: "The page was verified correct; change only the test assumptions declared here. If a real page bug appears, stop and revise the plan."
+files:
+  create:
+    - path: tests/test_benchmarks_december_runs.py
+      artifacts:
+        - kind: test_function
+          name: test_board_lists_every_december_recording_with_its_configuration
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_ambiguous_december_recordings_carry_the_operator_decisions
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_ambiguous_december_recordings_explain_how_they_ended
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_quota_readings_across_a_meter_reset_are_not_reported
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_quota_semantics_say_claude_plans_differ_between_batches
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_page_shows_the_new_december_models
+          args: []
+          returns: None
+  scope:
+    - path: website/data/benchmarks-support-triage.json
+      reason: "Snapshot gains the 22 December runs via the importer; semantics.source and semantics.quota mention the December 2026 batches and the Claude Pro/Ultra plan difference; the smoke-test limit notes that a later GPT-6.2 Sol Medium campaign run is on the board."
+    - path: website/benchmarks/index.html
+      reason: "Regenerated by the importer and scripts/render_benchmarks_page.py."
+    - path: tests/test_import_benchmark_run.py
+      reason: "test_add_run_removes_the_configuration_from_the_not_run_list uses off-board models instead of efforts that are now on the board."
+    - path: tests/test_website_benchmarks_page.py
+      reason: "Criteria-chart tests (including the pinned-tooltip scroll test) read the leader from the snapshot instead of assuming claude-opus-medium; _LINE_START_SCRIPT scrolls the line start into view instantly."
+  read:
+    - manifests/website-benchmarks-page.manifest.yaml
+    - manifests/website-benchmarks-top-runs.manifest.yaml
+    - scripts/import_benchmark_run.py
+    - scripts/render_benchmarks_page.py
+    - website/README.md
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_december_runs.py
+  - uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_benchmarks_top_runs.py tests/test_website_static_contract.py tests/test_website_rendered_typography.py
+  - uv run maid validate manifests/website-benchmarks-december-runs.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-06T06:30:00Z"
+  summary: "/benchmarks/ now lists 46 runs (43 current, 34 completed): the 22 recordings from the Dec 5-6 maid-bench GPT, Claude and Gemini batches were added with scripts/import_benchmark_run.py and the page re-rendered. New models on the board: Claude Fable 5.2 (all five efforts), GPT-6 Astra, GPT-6 Luna, GPT-6 Sol and GPT-6.1 Sol (max). New top 3 by composite: Gemini 4 Hydrogen Medium 95.08, Gemini 4 Neon Low 92.93, Claude Opus 5.5 Medium 91.58. Ten ambiguous recordings carry recorded decisions and notes; quota semantics say Claude's November (Pro) and December (Ultra) readings are not comparable. Four benchmark tests that assumed Claude Opus 5.5 Medium leads the board now read the leader from the snapshot."
+  rationale: "The importer is the sanctioned path, so no run record was hand-written. Ambiguous recordings follow the board's precedents (Haiku XHigh for interrupted reviews, the November ready-invalid-journal and Gemini tool-error rows); Gemini 4 Hydrogen Low is completed/plan-review-only by user decision because its plan gate never passed. The test edits remove live-data coupling so the next import does not break them."
+  lessons:
+    - lesson_type: workflow
+      summary: "README's claim that imports need no test edits was false: four tests hard-coded the board leader or treated currently-unrun efforts as permanently unrun. Tests that read the live snapshot must derive leaders and off-board fixtures, not name them."
+      tags:
+        - website
+        - benchmarks
+        - test-coupling
+      paths:
+        - tests/test_website_benchmarks_page.py
+        - tests/test_import_benchmark_run.py
+    - lesson_type: validation
+      summary: "Each review round found a real data error the tests could not see: a quota reading across a five-hour reset, two mislabelled timeouts (Agent calls showed reviews in flight), wrong tool-error notes, and two review labels that were inconsistent or visibly false. Checking resets_at, Agent tool_use/tool_result pairs and the visible label text against raw evidence is required for ambiguous imports."
+      tags:
+        - benchmarks
+        - data-import
+        - review
+      paths:
+        - website/data/benchmarks-support-triage.json
+  review_notes:
+    - source: plan-review-subagent
+      severity: needs-revision
+      summary: "Round 1: Fable 5.2 High five-hour quota crossed a reset (set to null); rationale for ready-invalid-journal choices; pin null quotas in a test. Round 2: Fable XHigh and High timed out during implementation reviews (now implementation-review-interrupted); Luna wording; composite pinned independently in test_benchmarks_page_render.py. All applied before implementation."
+    - source: implementation-review-subagent
+      severity: needs-changes
+      summary: "Round 1: GPT-6.1 Sol Max fixed its P1 after the final review (now fixed-after-final-review, consistent with GPT-6.2/GPT-6 Sol rows). Round 2: Gemini Carbon Low/Hydrogen XHigh notes misdescribed the tool error (now the November precedent wording); Hydrogen Low label 'Final review requested changes' was false."
+    - source: implementation-review-subagent
+      severity: needs-discussion
+      summary: "Round 3: Hydrogen Low never passed MAID (plan P1 E200 unresolved, implementation validation exit 1, manifest left in drafts). User chose completed/plan-review-only. Cleanups applied: source wording, smoke-test limit sentence, pinned-tooltip test reads the leader."
+    - source: implementation-review-subagent
+      severity: ready
+      summary: "Round 4: Ready to merge. All 22 runs re-verified against raw evidence; page equals the renderer output; scope clean. Advisories: Hydrogen Low is the only completed/plan-review-only row and counts toward 'completed the workflow' (user decision); the website-benchmarks-top-runs lock's manifest_hash was re-pinned by the revise (its lock already mismatched its manifest at fd4d5436), and snapshot-cli-commands--main-2's lock grew by the copied test-hash sets of its new revisions."
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_december_runs.py]
+      status: passed
+      summary: "6 passed; red evidence at lock had 6 of 6 failing on the pre-import snapshot."
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/]
+      status: passed
+      summary: "6722 passed, 20 skipped."
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: "0 failed; implementation mode PASS for this manifest; maid test 0 FAIL."
+    - command: [uv, run, maid, verify, --profile, deep, --require-plan-lock, --require-red-evidence, --since, fd4d5436, --summary]
+      status: passed
+      summary: "PASS, 0 blocking; one E307 warning for maid_runner/core/ts_compiler_resolver.cjs outside this task."

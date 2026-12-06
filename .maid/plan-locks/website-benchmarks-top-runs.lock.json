@@ -1,15 +1,15 @@
 {
   "manifest_path": "manifests/website-benchmarks-top-runs.manifest.yaml",
-  "manifest_hash": "sha256-contract:b7f005e0ee6b68b9c0e8edc60517e0c6c3bc36045efb43d67074cd86b4d5daf9",
+  "manifest_hash": "sha256-contract:1ed9d7292bb06403cbd7afa93977605a0a579546633e502e54c2232974379f10",
   "test_hashes": {
     "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
-    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f0434bada17f7367cef1ad70964557e1a006e7c2c5a3fcd45962ea69974d42de",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
     "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
     "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
     "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4"
   },
   "created_at": "2026-12-05T05:58:51.572059+00:00",
-  "revision": 2,
+  "revision": 4,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:f5374b592a76f802e5126a039058094c896f92b6769ac43e77401237ae78dae4",
@@ -34,6 +34,48 @@
         "validate_commands_removed": [
           "uv run maid validate manifests/drafts/website-benchmarks-top-runs.manifest.yaml --mode behavioral --quiet"
         ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b7f005e0ee6b68b9c0e8edc60517e0c6c3bc36045efb43d67074cd86b4d5daf9",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f0434bada17f7367cef1ad70964557e1a006e7c2c5a3fcd45962ea69974d42de",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4"
+      },
+      "revised_at": "2026-12-06T04:14:43.871291+00:00",
+      "reason": "Benchmark tests no longer hard-code Claude Opus 5.5 Medium as the board leader (manifests/website-benchmarks-december-runs.manifest.yaml).",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1ed9d7292bb06403cbd7afa93977605a0a579546633e502e54c2232974379f10",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:36a9fddfcfa51031fbcd834523126da2de361a941947db11ff1c28bbbf2719d9",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4"
+      },
+      "revised_at": "2026-12-06T05:07:41.668982+00:00",
+      "reason": "Benchmark tests changed by manifests/website-benchmarks-december-runs.manifest.yaml.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
       }
     }
   ],

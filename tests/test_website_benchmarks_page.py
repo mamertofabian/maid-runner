@@ -933,10 +933,36 @@ _LINE_START_SCRIPT = """
     `[data-chart="criteria"] .bench-hit[data-run-id="${runId}"]`
   );
   const start = path.getPointAtLength(0);
-  const screen = new DOMPoint(start.x, start.y).matrixTransform(path.getScreenCTM());
+  let screen = new DOMPoint(start.x, start.y).matrixTransform(path.getScreenCTM());
+  // The criteria chart can be taller than the viewport, so bring the line
+  // start itself into view rather than relying on the chart being visible.
+  if (screen.y < 0 || screen.y > window.innerHeight - 10) {
+    window.scrollBy({ top: screen.y - window.innerHeight / 2, behavior: 'instant' });
+    screen = new DOMPoint(start.x, start.y).matrixTransform(path.getScreenCTM());
+  }
   return [screen.x + 3, screen.y + 3];
 }
 """
+
+_EFFORT_TITLES = {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "xhigh": "XHigh",
+    "max": "Max",
+}
+
+
+def _criteria_leader() -> dict:
+    """The run whose criteria line is drawn last, so it is the top-most line.
+
+    The chart draws order_completed_runs in reverse, so the leader of the
+    page's run order sits on top wherever lines share a point. Reading it from
+    the snapshot keeps these tests valid when an import changes the leader.
+    """
+    from scripts.render_benchmarks_page import order_completed_runs
+
+    return order_completed_runs(_snapshot())[0]
 
 
 def _tooltip(page) -> dict:
@@ -1008,24 +1034,31 @@ def test_chart_tooltip_stays_inside_the_viewport_at_the_edge() -> None:
 
 
 def test_criteria_line_hover_shows_the_run_tooltip() -> None:
+    from scripts.render_benchmarks_page import composite_score
+
+    leader = _criteria_leader()
     with _benchmarks_page(**_DESKTOP) as page:
         page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
-        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        point = page.evaluate(_LINE_START_SCRIPT, leader["id"])
         page.mouse.move(*point)
         state = _tooltip(page)
         active = page.evaluate(
             """() => document.querySelector('[data-chart="criteria"]').dataset.activeRun || null"""
         )
         vertices = page.evaluate(
-            """() => [...document.querySelectorAll(
-                '[data-chart="criteria"] .bench-vertex[data-run-id="claude-opus-medium"]'
-              )].filter((v) => getComputedStyle(v).opacity === '1').length"""
+            """(runId) => [...document.querySelectorAll(
+                `[data-chart="criteria"] .bench-vertex[data-run-id="${runId}"]`
+              )].filter((v) => getComputedStyle(v).opacity === '1').length""",
+            leader["id"],
         )
 
     assert state["visible"] is True
-    assert state["title"] == "Claude Opus 5.5 · Medium"
-    assert state["lead"] == ["91.58", "composite /100"]
-    assert active == "claude-opus-medium"
+    assert state["title"] == (f"{leader['model']} · {_EFFORT_TITLES[leader['effort']]}")
+    assert state["lead"] == [
+        f"{composite_score(leader, _snapshot()):.2f}",
+        "composite /100",
+    ]
+    assert active == leader["id"]
     assert vertices == 6
 
 
@@ -1232,7 +1265,7 @@ def test_pinned_tooltip_closes_when_its_mark_leaves_the_screen() -> None:
     }"""
     with _benchmarks_page(**_DESKTOP) as page:
         page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
-        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        point = page.evaluate(_LINE_START_SCRIPT, _criteria_leader()["id"])
         page.mouse.click(*point)
         page.mouse.move(5, 5)
         pinned = page.evaluate(visible)
@@ -1316,6 +1349,7 @@ def test_legend_labels_toggle_check_and_protocol_series() -> None:
 
 
 def test_criteria_chart_pins_a_line_on_click_and_tap() -> None:
+    leader = _criteria_leader()["id"]
     state = """() => ({
       active: document.querySelector('[data-chart="criteria"]').dataset.activeRun || null,
       tip: (() => {
@@ -1325,7 +1359,7 @@ def test_criteria_chart_pins_a_line_on_click_and_tap() -> None:
     })"""
     with _benchmarks_page(**_DESKTOP) as page:
         page.locator('[data-chart="criteria"]').scroll_into_view_if_needed()
-        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        point = page.evaluate(_LINE_START_SCRIPT, leader)
         page.mouse.click(*point)
         page.mouse.move(5, 5)
         pinned = page.evaluate(state)
@@ -1340,16 +1374,16 @@ def test_criteria_chart_pins_a_line_on_click_and_tap() -> None:
         page.locator(
             '[data-chart="criteria"] .bench-parallel-scroll'
         ).scroll_into_view_if_needed()
-        point = page.evaluate(_LINE_START_SCRIPT, "claude-opus-medium")
+        point = page.evaluate(_LINE_START_SCRIPT, leader)
         page.touchscreen.tap(*point)
         tapped = page.evaluate(state)
         page.locator('[data-chart="criteria"] .bench-chart-title').tap()
         tapped_off = page.evaluate(state)
 
-    assert pinned == {"active": "claude-opus-medium", "tip": True}
+    assert pinned == {"active": leader, "tip": True}
     assert escaped == {"active": None, "tip": False}
     assert unpinned == {"active": None, "tip": False}
-    assert tapped == {"active": "claude-opus-medium", "tip": True}
+    assert tapped == {"active": leader, "tip": True}
     assert tapped_off == {"active": None, "tip": False}
 
 
@@ -1370,8 +1404,9 @@ def test_criteria_chart_fits_without_a_scrollbar_on_wide_screens() -> None:
 
 
 def test_hidden_criteria_line_does_not_block_lines_beneath_it() -> None:
+    leader = _criteria_leader()
     with _benchmarks_page(**_DESKTOP) as page:
-        hidden = "claude-opus-medium"
+        hidden = leader["id"]
         label = _toggle(page, "criteria", "run-id", hidden)
         label.click()
         page.mouse.move(5, 5)
@@ -1390,4 +1425,4 @@ def test_hidden_criteria_line_does_not_block_lines_beneath_it() -> None:
 
     assert under is not None and under != hidden
     assert tip["visible"] is True
-    assert tip["title"] != "Claude Opus 5.5 · Medium"
+    assert tip["title"] != (f"{leader['model']} · {_EFFORT_TITLES[leader['effort']]}")
