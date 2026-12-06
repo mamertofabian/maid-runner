@@ -2,6 +2,21 @@
 
 Last updated: 2026-12-06. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
 
+## What the MAID Benchmark is
+
+The MAID Benchmark measures how a coding agent carries a whole change from plan to reviewed result, not a single generated patch. The protocol has the agent work through the MAID Runner CLI: write its plan as a YAML manifest, show its tests failing before it implements, stay inside the scope it declared, have independent subagents review the work, and record an Outcome.
+
+- **The plan is a YAML manifest.** Before it implements, the agent states the goal, the files it may touch, the public artifacts it will add, and the commands that verify them. The plan is data that a tool can check.
+- **A deterministic tool checks the work.** maid validate confirms the tests exercise what the manifest declares. maid plan lock records the tests failing before implementation and fingerprints them. maid verify confirms the lock, the failing-first evidence, and that changes stayed in the declared files. No model is involved in these checks, so the same input gives the same result.
+- **Reviewers check it.** The protocol has independent subagents that did not write the code review the plan and then the implementation. The agent has to fix their blocking findings, and the review outcome is part of the composite score. A run that did not complete its reviews is labelled that way on the board.
+- **The agent writes an Outcome.** It records the result and the validation evidence in the manifest, so every run leaves a record of what was done and how it was checked.
+- **Hidden checks measure correctness.** Every model starts from the same frozen repository and the same prompt. The hidden checks are never in the workspace, so the agent's own tests and its own report do not count toward the hidden-check result, which carries most of the composite score.
+- **The harness checks the process.** After the session, the harness checks gate order, review rounds, and fixes in the agent's review journal, and keeps the native event stream for corroboration.
+- **Why this resembles everyday work.** A change at work starts from a short request and an existing codebase, has edge cases nobody listed, and is reviewed before it merges. The benchmark has the same parts, and it reports time and tokens beside correctness.
+- **What it does not show.** Every run uses MAID, so the board compares models under this workflow. The results do not measure what MAID adds.
+
+Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
+
 ## Best configuration per model
 
 - Gemini 4 Hydrogen: best completed run is Medium effort (95.08/100). Also completed: XHigh (89.58), High (88.35), Low (63.19).

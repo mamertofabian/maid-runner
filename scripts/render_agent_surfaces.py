@@ -62,6 +62,82 @@ _URLS = {
     "llms": f"{_SITE}/{_LLMS_PATH}",
 }
 
+# What the MAID Benchmark is, for agents that never open the leaderboard
+# page. This is the visible text of the page's second hero paragraph and of
+# its #what-makes-it-different section; tests/test_agent_surfaces_about.py
+# fails when the two differ, so change both together.
+_ABOUT_PAGE = f"{_SITE}/benchmarks/#what-makes-it-different"
+_ABOUT_SUMMARY = (
+    "The MAID Benchmark measures how a coding agent carries a whole change "
+    "from plan to reviewed result, not a single generated patch. The protocol "
+    "has the agent work through the MAID Runner CLI: write its plan as a YAML "
+    "manifest, show its tests failing before it implements, stay inside the "
+    "scope it declared, have independent subagents review the work, and "
+    "record an Outcome."
+)
+_ABOUT_POINTS = (
+    (
+        "The plan is a YAML manifest.",
+        "Before it implements, the agent states the goal, the files it may "
+        "touch, the public artifacts it will add, and the commands that verify "
+        "them. The plan is data that a tool can check.",
+    ),
+    (
+        "A deterministic tool checks the work.",
+        "maid validate confirms the tests exercise what the manifest declares. "
+        "maid plan lock records the tests failing before implementation and "
+        "fingerprints them. maid verify confirms the lock, the failing-first "
+        "evidence, and that changes stayed in the declared files. No model is "
+        "involved in these checks, so the same input gives the same result.",
+    ),
+    (
+        "Reviewers check it.",
+        "The protocol has independent subagents that did not write the code "
+        "review the plan and then the implementation. The agent has to fix "
+        "their blocking findings, and the review outcome is part of the "
+        "composite score. A run that did not complete its reviews is labelled "
+        "that way on the board.",
+    ),
+    (
+        "The agent writes an Outcome.",
+        "It records the result and the validation evidence in the manifest, so "
+        "every run leaves a record of what was done and how it was checked.",
+    ),
+    (
+        "Hidden checks measure correctness.",
+        "Every model starts from the same frozen repository and the same "
+        "prompt. The hidden checks are never in the workspace, so the agent's "
+        "own tests and its own report do not count toward the hidden-check "
+        "result, which carries most of the composite score.",
+    ),
+    (
+        "The harness checks the process.",
+        "After the session, the harness checks gate order, review rounds, and "
+        "fixes in the agent's review journal, and keeps the native event "
+        "stream for corroboration.",
+    ),
+    (
+        "Why this resembles everyday work.",
+        "A change at work starts from a short request and an existing "
+        "codebase, has edge cases nobody listed, and is reviewed before it "
+        "merges. The benchmark has the same parts, and it reports time and "
+        "tokens beside correctness.",
+    ),
+    (
+        "What it does not show.",
+        "Every run uses MAID, so the board compares models under this "
+        "workflow. The results do not measure what MAID adds.",
+    ),
+)
+
+
+def _about() -> dict:
+    return {
+        "summary": _ABOUT_SUMMARY,
+        "points": [{"title": title, "text": text} for title, text in _ABOUT_POINTS],
+        "page": _ABOUT_PAGE,
+    }
+
 
 # --------------------------------------------------------------------------
 # The document
@@ -198,6 +274,7 @@ def build_agent_benchmarks(campaign: dict) -> dict:
         "schema_version": _SCHEMA_VERSION,
         "updated_at": board["updatedAt"],
         "urls": dict(_URLS),
+        "about": _about(),
         "task": {
             "id": board["id"],
             "title": board["title"],
@@ -316,6 +393,17 @@ def agent_benchmarks_schema() -> dict:
             "schema_version": {"const": _SCHEMA_VERSION},
             "updated_at": text,
             "urls": _object({name: {"const": url} for name, url in _URLS.items()}),
+            "about": _object(
+                {
+                    "summary": text,
+                    "points": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": _object({"title": text, "text": text}),
+                    },
+                    "page": {"const": _ABOUT_PAGE},
+                }
+            ),
             "task": _object(
                 {
                     "id": text,
@@ -415,6 +503,7 @@ def render_benchmarks_markdown(document: dict) -> str:
     """Return the Markdown summary of the agent document."""
     task = document["task"]
     urls = document["urls"]
+    about = document["about"]
     scoring = document["scoring"]
     weights = ", ".join(
         f"{name.capitalize()} {weight:g}%"
@@ -426,6 +515,17 @@ def render_benchmarks_markdown(document: dict) -> str:
         f"Last updated: {_md(document['updated_at'])}. Every run used the MAID "
         "workflow on one task and was graded on hidden checks. Generated from "
         f"the leaderboard at {urls['page']}.",
+        "",
+        "## What the MAID Benchmark is",
+        "",
+        _md(about["summary"]),
+        "",
+        *(
+            f"- **{_md(point['title'])}** {_md(point['text'])}"
+            for point in about["points"]
+        ),
+        "",
+        f"Source: {about['page']}",
         "",
         "## Best configuration per model",
         "",
@@ -480,6 +580,8 @@ def render_llms_txt(document: dict) -> str:
         "## Benchmarks",
         "",
         f"Last updated: {document['updated_at']}.",
+        "",
+        document["about"]["summary"],
         "",
         f"- [Benchmark summary in Markdown]({urls['markdown']}): Best "
         "configuration per model, every current run, scoring, and limits.",

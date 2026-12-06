@@ -10,6 +10,7 @@
     "schema_version",
     "updated_at",
     "urls",
+    "about",
     "task",
     "checks",
     "scoring",
@@ -62,6 +63,43 @@
         },
         "llms": {
           "const": "https://maidrunner.dev/llms.txt"
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "points",
+        "page"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "text"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "page": {
+          "const": "https://maidrunner.dev/benchmarks/#what-makes-it-different"
         }
       }
     },

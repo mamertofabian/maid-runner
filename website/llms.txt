@@ -8,6 +8,8 @@ Canonical site: https://maidrunner.dev/
 
 Last updated: 2026-12-06.
 
+The MAID Benchmark measures how a coding agent carries a whole change from plan to reviewed result, not a single generated patch. The protocol has the agent work through the MAID Runner CLI: write its plan as a YAML manifest, show its tests failing before it implements, stay inside the scope it declared, have independent subagents review the work, and record an Outcome.
+
 - [Benchmark summary in Markdown](https://maidrunner.dev/benchmarks.md): Best configuration per model, every current run, scoring, and limits.
 - [Benchmark data in JSON](https://maidrunner.dev/agents/benchmarks.json): Current runs with composite scores, ranks, and best_by_model.
 - [JSON Schema](https://maidrunner.dev/agents/benchmarks.schema.json): Contract for the JSON document.
