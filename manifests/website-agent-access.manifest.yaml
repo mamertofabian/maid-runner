@@ -1,0 +1,650 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: "Give AI agents generated, machine-readable access to the maidrunner.dev benchmarks: llms.txt, a versioned JSON document with composite scores and a best-run-per-model answer, a Markdown summary, an /agents/ page, WebMCP browser tools, and a stateless MCP endpoint"
+type: feature
+created: "2026-12-06T09:39:20Z"
+metadata:
+  planning_state: completed
+  maid_task_base: 0dcabdea9c3a9f3d1bfdf0bc0db45a424ad86a54
+  tags:
+    - website
+    - benchmarks
+    - agents
+    - mcp
+  priority: medium
+description: |
+  The user asked whether an LLM can answer benchmark questions such as "Which
+  Fable model is best for MAID Runner?" from maidrunner.dev, compared the site
+  with https://www.codefrost.dev/agents (llms.txt, JSON API with schema, WebMCP
+  tools, standalone MCP, agents page), and approved both steps: the static
+  surfaces and a callable MCP endpoint. Reference implementation:
+  ~/projects/codefrost-dev/codefrost-site (src/lib/agent-tools.ts,
+  src/lib/mcp-server.ts, src/routes/llms.txt, src/routes/agents).
+
+  Everything an agent reads is generated from
+  website/data/benchmarks-support-triage.json, the same snapshot the page is
+  rendered from, so an import or a JSON edit followed by a re-render keeps the
+  agent surfaces current. Nothing is hand-copied.
+
+  ## Decisions
+
+  - No runtime dependency (user decision, 2026-12-06). The MCP endpoint is a
+    hand-written handler for the stateless JSON subset of Streamable HTTP MCP.
+    @modelcontextprotocol/sdk is a devDependency only; a test connects the
+    real SDK client to the handler to prove interoperability.
+  - The endpoint is https://maidrunner.dev/api/mcp, not /mcp, and /agents/ is
+    not added to sitemap.xml. tests/test_website_static_contract.py pins
+    vercel.json to exactly {$schema, outputDirectory} and the sitemap to
+    exactly two URLs, and 18 plan locks hash that file. A /mcp rewrite or a
+    sitemap entry would force 18 lock revisions for a cosmetic gain. Agents
+    find /agents/ and the endpoint through llms.txt, robots.txt, page links,
+    and <link rel="alternate">.
+  - One document, not two. The best-run-per-model answer lives in
+    agents/benchmarks.json as best_by_model instead of a separate
+    best-by-model.json, so an agent needs one fetch and the two can never
+    disagree.
+  - "Best" means the highest composite score among current completed runs,
+    matching the user's 2026-12-05 decision for the top-3 cards. Runs that did
+    not complete carry composite_score null and are never ranked; they are
+    listed as not completed with their status.
+  - The recommendation logic exists once in JavaScript (website/agent-tools.js,
+    loaded by the browser and imported by the MCP function). Python computes
+    only the composite ranking for best_by_model; a test checks both agree on
+    the published snapshot.
+  - The JavaScript and .mjs files are declared under files.scope, not
+    files.create with artifacts. Their behavioral tests are Python tests that
+    drive Node and a headless browser, so they cannot reference JavaScript
+    identifiers the way behavioral validation matches artifacts to tests
+    (not attempted). This follows the website/script.js precedent in the
+    earlier website manifests. Their public surface is fixed by this
+    description and exercised by name through the harnesses.
+
+  ## scripts/render_agent_surfaces.py (new)
+
+  - build_agent_benchmarks(campaign) returns the versioned document:
+    "$schema" (https://maidrunner.dev/agents/benchmarks.schema.json),
+    schema_version "1", updated_at (board.updatedAt), urls {page, json,
+    schema, markdown, agents, mcp, llms}, task {id, title, prompt,
+    time_limit_seconds}, checks [{id, kind, description}], scoring {weights,
+    token_reference, review_credits, ranking_rule}, runs, best_by_model,
+    not_run [{model, family, efforts, reason}], caveats (the snapshot's
+    limits, verbatim), semantics {fresh_tokens, quota, usd}.
+    runs holds current runs only: completed runs first by composite
+    descending (ties keep order_completed_runs order), then the rest in
+    snapshot order. Each run: id, model, family, client, effort, status,
+    review, completed, acceptance_passed, acceptance_total, robustness_passed,
+    robustness_total, checks_passed, checks_total, missed_checks (ids in
+    check order), active_seconds, fresh_tokens, fresh_tokens_lower_bound,
+    usd (number or null), quota {five_hour_pp, weekly_pp} (numbers or null),
+    recorded_at, composite_score (rounded to 2 decimals; null unless status
+    is completed), composite_rank (1-based among completed; null otherwise),
+    notes.
+    best_by_model has one entry per model with a current run, ordered by best
+    composite descending, models without a completed run last: model, family,
+    client, best {run_id, effort, composite_score} or null, completed
+    [{run_id, effort, composite_score}] best first, not_completed [{run_id,
+    effort, status}], summary. summary is one plain sentence group naming the
+    model, the best effort label and its score with two decimals, the other
+    completed efforts, and the efforts that did not complete with their
+    status; with no completed run it says so.
+  - agent_benchmarks_schema() returns the JSON Schema (draft 2020-12) for
+    that document, with additionalProperties false on the document, runs, and
+    best_by_model entries so a drifting generator fails validation.
+  - render_benchmarks_markdown(document) returns the Markdown summary: title,
+    updated date, "Best configuration per model" (the summaries), a table of
+    every current run, scoring weights and ranking rule, the caveats, and
+    links. The run table has the columns Model, Effort, Outcome, Checks,
+    Composite, Active time, Fresh tokens, Run id, one row per run in document
+    order, using the page's labels and formats ("Low", "Timed out", "13/15",
+    "91.58", "15m 04s", "at least 320,470"); a run that did not complete
+    shows "not scored". Snapshot text is entity-escaped (&, <, >) so it can
+    never become HTML, and pipes are backslash-escaped inside the table.
+  - render_llms_txt(document) returns llms.txt in the llmstxt.org layout: H1,
+    blockquote summary, then sections linking the benchmarks page, Markdown,
+    JSON, schema, /agents/, and the MCP endpoint with its two tool names, and
+    the per-model summaries so a single fetch answers "which effort is best
+    for model X".
+  - update_agent_surfaces(website_dir) reads and validates the snapshot,
+    writes llms.txt, benchmarks.md, agents/benchmarks.json, and
+    agents/benchmarks.schema.json (creating agents/ when missing), and
+    returns the document. All four are built in memory before the first
+    write, so an invalid snapshot writes nothing. Writes are idempotent.
+
+  scripts/render_benchmarks_page.py: update_benchmarks_page also refreshes
+  the agent surfaces, so the importer and the render command update every
+  surface in one step. It validates the snapshot and renders the page in
+  memory first; an invalid snapshot raises and leaves the page and the agent
+  files untouched. A write error raises as well and is not hidden.
+  Import direction: render_agent_surfaces imports composite_score,
+  order_completed_runs, current_runs, hidden_check_totals, and
+  validate_benchmark_campaign from render_benchmarks_page at module level;
+  update_benchmarks_page imports update_agent_surfaces inside the function
+  to avoid a cycle. The script gains the same sys.path insert
+  import_benchmark_run.py uses, so `uv run python
+  scripts/render_benchmarks_page.py` works as a script, and it prints each
+  generated file it wrote.
+
+  ## website/agent-tools.js (new, plain script, no build)
+
+  Loads in the browser as window.MaidAgentTools and in Node through
+  require(). Exposes TOOL_DEFINITIONS (name, title, description, inputSchema
+  for get_maid_benchmarks and recommend_benchmark_config), callTool(name,
+  input, benchmarks), and registerAgentTools(documentRef, loadBenchmarks).
+
+  - get_maid_benchmarks takes no arguments and returns the document.
+  - recommend_benchmark_config takes optional model (case-insensitive
+    substring of a model name, e.g. "fable"), optional family, and optional
+    priority (composite default, checks, speed, tokens, cost). It returns
+    {schema_version, query, recommendation, reason, alternatives (at most 3),
+    not_completed, excluded, caveats, source}, plus known_models when the
+    model filter matched no run. Candidates are completed runs
+    matching the filters. composite: highest composite_score. checks: most
+    checks passed, then composite. speed: lowest active_seconds. tokens:
+    lowest fresh_tokens. cost: lowest usd; runs without a reported cost are
+    never treated as free, they are listed in excluded with the reason. Every
+    tie falls back to composite_rank, which comes from the unrounded score,
+    so two runs that publish the same rounded score keep the order the page
+    and best_by_model use. query echoes model, family (null
+    when absent), and the priority used. not_completed lists the matching
+    runs that did not complete. A model filter that matches no run returns
+    recommendation null with a reason naming the query and known_models
+    (sorted); matching runs with none completed, or none with a cost under
+    the cost priority, also return recommendation null with the reason. An
+    unknown family (the message lists the families on the board), unknown
+    priority, empty or non-string model, extra property, or non-object input
+    throws an error named ToolInputError that states the problem.
+    get_maid_benchmarks rejects any argument the same way. callTool with an
+    unknown tool name throws an error named UnknownToolError.
+  - On load in a browser it calls registerAgentTools(document, fetch of
+    /agents/benchmarks.json). When document.modelContext.registerTool is
+    absent it does nothing and returns false. Tools are registered with
+    readOnlyHint true, consequentialHint false, untrustedContentHint false
+    (WebMCP draft of 2026-12-04: document.modelContext.registerTool). A
+    failed data fetch rejects the tool call with the HTTP status; it never
+    returns stale or empty data.
+  index.html, benchmarks/index.html, and agents/index.html load it with
+  <script src="/agent-tools.js" defer>.
+
+  ## MCP endpoint
+
+  server/mcp-handler.mjs exports createMcpHandler({benchmarks, tools,
+  allowedHosts, allowLocalhost}) returning async (Request) => Response. It is
+  adapted from codefrost-site's mcp-server.ts guards: Host not in
+  allowedHosts -> 421; an Origin header that is not https://<allowed host>
+  -> 403; a method other than POST -> 405 with Allow: POST; Content-Type
+  other than application/json -> 415; a body over 64 KB -> 413; invalid JSON
+  -> 400 with JSON-RPC -32700; a batch array or a non-request object -> 400
+  with -32600. Every response carries Cache-Control: no-store.
+  Protocol: initialize answers the requested protocolVersion when it is one
+  of 2025-11-25, 2025-06-18, 2025-03-26 and otherwise 2025-11-25, with
+  capabilities {tools: {}} and serverInfo; a notification (no id) -> 202
+  with no body; ping -> {}; tools/list returns both tools with annotations
+  readOnlyHint true, destructiveHint false, idempotentHint true,
+  openWorldHint false; tools/call returns the payload as structuredContent
+  and as JSON text with isError false (arguments may be omitted; a null or
+  non-object arguments value is -32602); a
+  ToolInputError becomes a result with isError true, the message as text,
+  and no structuredContent; an unknown tool or a missing tool name is
+  -32602; an unknown method is -32601. JSON-RPC errors for well-formed
+  requests use HTTP 200. The host is the Host header, or the request URL's
+  host when the header is absent. No session id is issued. With
+  allowLocalhost, 127.0.0.1 and localhost hosts and http origins on any port
+  are also accepted (tests and local runs only; the Vercel entry leaves it
+  off).
+  api/mcp.mjs is the Vercel function entry (ESM, `export default {fetch}`).
+  It is the composition root: it statically imports the handler,
+  ../website/agent-tools.js, and ../website/agents/benchmarks.json so
+  Vercel's file tracing bundles them, and builds allowedHosts from
+  maidrunner.dev plus VERCEL_URL and VERCEL_BRANCH_URL.
+
+  ## Hand-written pages and files
+
+  - website/agents/index.html: "MAID Runner for AI agents", using the shared
+    site shell and the Google Analytics tag. Sections: machine
+    representations (links to llms.txt, benchmarks.md, the JSON and schema),
+    browser tools (WebMCP, both tool names), MCP endpoint (URL, POST only,
+    both tool names), and a safety boundary (read-only, public data, no
+    repository access, the tools never submit a form). It carries no benchmark numbers,
+    so it needs no generation.
+  - website/benchmarks/index.html head: a JSON-LD Dataset block naming the
+    JSON and Markdown as distributions, and <link rel="alternate"> entries
+    for both. Outside the generated block.
+  - Footer of index.html and benchmarks/index.html: a "For AI agents" link to
+    /agents/.
+  - website/robots.txt: explicit Allow groups for OAI-SearchBot,
+    ChatGPT-User, GPTBot, Claude-SearchBot, Claude-User, ClaudeBot,
+    PerplexityBot, Googlebot, and Bingbot, keeping "User-agent: *" and the
+    Sitemap line.
+  - website/README.md documents the agent surfaces, that they are generated,
+    and the post-deploy check for /api/mcp, and replaces "dependency-free
+    static site" with wording that names the one serverless function. The
+    phrases tests/test_website_static_contract.py pins in that file stay.
+
+  ## Limits
+
+  - /api/mcp cannot be proven from this repository: Vercel must build the
+    root api/ directory next to outputDirectory "website". Tests exercise the
+    entry module in Node; the first preview deployment must be checked with
+    the curl command in website/README.md before the endpoint is announced.
+  - WebMCP reaches only browsers that implement document.modelContext. The
+    registration test uses a stand-in object with the draft's shape.
+  - tests/test_website_rendered_typography.py lists its pages explicitly and
+    is hashed by sibling locks, so /agents/ gets its own headless type-floor
+    and overflow check in this manifest's tests instead of an edit there.
+temptations:
+  - risk: "Do not hand-edit numbers, run names, or summaries into llms.txt, benchmarks.md, agents/benchmarks.json, or the schema file."
+    instead: "Generate all four with update_agent_surfaces from the snapshot and let the parity test compare the committed files with the generator output."
+  - risk: "Do not edit tests/test_website_static_contract.py, tests/test_website_benchmarks_page.py, vercel.json, or sitemap.xml to add /mcp or /agents/."
+    instead: "Serve the endpoint at /api/mcp with no rewrite and leave the sitemap alone; if an existing locked test fails, stop and revise this plan."
+  - risk: "Do not give a run that did not complete a composite score or let it win a recommendation because its partial numbers look good."
+    instead: "Set composite_score and composite_rank to null unless status is completed, and draw recommendation candidates only from completed runs."
+  - risk: "Do not treat a missing USD amount as zero in the cost priority, or return an empty or cached document when the data fetch fails."
+    instead: "List runs without a cost in excluded with the reason, and reject the tool call with the fetch error."
+  - risk: "Do not add @modelcontextprotocol/sdk, zod, or any package to dependencies, import the SDK from api/ or server/, or read process.env inside createMcpHandler or the recommendation logic."
+    instead: "Keep the SDK in devDependencies as the test client only; pass benchmarks, tools, and allowedHosts into the handler and read process.env only in api/mcp.mjs."
+files:
+  create:
+    - path: scripts/render_agent_surfaces.py
+      artifacts:
+        - kind: function
+          name: build_agent_benchmarks
+          description: "Versioned agent document built from the campaign snapshot: current runs with composite scores and ranks, best_by_model, scoring, caveats, URLs."
+          args:
+            - name: campaign
+              type: dict
+          returns: dict
+        - kind: function
+          name: agent_benchmarks_schema
+          description: "JSON Schema (draft 2020-12) for the document build_agent_benchmarks returns."
+          args: []
+          returns: dict
+        - kind: function
+          name: render_benchmarks_markdown
+          description: "Markdown summary of the agent document: per-model best configuration, current-run table, scoring, caveats, links."
+          args:
+            - name: document
+              type: dict
+          returns: str
+        - kind: function
+          name: render_llms_txt
+          description: "llms.txt for the site: summary, machine-access links, tool names, per-model best configuration."
+          args:
+            - name: document
+              type: dict
+          returns: str
+        - kind: function
+          name: update_agent_surfaces
+          description: "Validate the snapshot under website_dir and write llms.txt, benchmarks.md, agents/benchmarks.json, agents/benchmarks.schema.json; returns the document."
+          args:
+            - name: website_dir
+              type: Path
+          returns: dict
+    - path: tests/test_website_agent_surfaces.py
+      artifacts:
+        - kind: test_function
+          name: test_document_gives_completed_runs_a_two_decimal_composite_and_rank
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_document_leaves_incomplete_runs_unscored_and_unranked
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_document_lists_only_current_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_document_reports_check_totals_and_missed_checks
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_document_reports_missing_cost_and_quota_as_null
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_by_model_picks_highest_composite_completed_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_by_model_lists_incomplete_efforts_with_status
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_by_model_says_when_a_model_has_no_completed_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_by_model_summary_names_best_effort_and_score
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_document_carries_caveats_scoring_and_urls
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_document_validates_against_its_schema
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_schema_rejects_unknown_fields_and_scored_incomplete_shape
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_markdown_states_best_configuration_runs_and_caveats
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_markdown_escapes_table_pipes_and_has_no_html
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_llms_txt_links_machine_access_and_answers_per_model
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_update_agent_surfaces_writes_all_files_idempotently
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_update_agent_surfaces_refuses_an_invalid_snapshot
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_update_benchmarks_page_writes_nothing_when_the_snapshot_is_invalid
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_command_keeps_the_published_site_current
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_update_benchmarks_page_refreshes_agent_surfaces
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_agent_files_match_the_snapshot
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_document_answers_the_fable_question
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_robots_txt_allows_named_ai_crawlers
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_benchmarks_page_head_describes_the_dataset_for_agents
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agents_page_documents_contracts_tools_and_safety
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_site_pages_link_to_the_agents_page
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agents_page_keeps_type_floor_without_horizontal_scroll
+          args: []
+          returns: None
+    - path: tests/test_website_agent_tools.py
+      artifacts:
+        - kind: test_function
+          name: test_tool_definitions_describe_both_read_only_tools
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_get_maid_benchmarks_returns_the_document
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_defaults_to_highest_composite_for_a_model
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_matches_model_names_case_insensitively
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_never_recommends_an_incomplete_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_orders_by_each_priority
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_breaks_ties_by_composite_rank
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_cost_excludes_runs_without_a_reported_cost
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_filters_by_family
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_reports_no_match_with_known_models
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_rejects_invalid_input_visibly
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_call_tool_rejects_an_unknown_tool
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommend_agrees_with_best_by_model_on_the_published_snapshot
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_browser_registers_read_only_webmcp_tools
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_browser_tools_answer_from_the_published_document
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_browser_without_model_context_loads_without_errors
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_browser_tool_call_fails_visibly_when_the_document_is_unavailable
+          args: []
+          returns: None
+    - path: tests/test_website_mcp_endpoint.py
+      artifacts:
+        - kind: test_function
+          name: test_initialize_negotiates_protocol_and_names_the_server
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_initialize_falls_back_to_latest_for_an_unknown_version
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_notification_is_accepted_without_a_body
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_ping_returns_an_empty_result
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_tools_list_returns_both_read_only_tools
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_tools_call_returns_structured_and_text_content
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_tools_call_reports_invalid_arguments_as_tool_error
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_unknown_tool_and_method_return_json_rpc_errors
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_rejects_disallowed_host_and_origin
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_rejects_non_post_wrong_content_type_and_oversized_body
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_rejects_invalid_json_batches_and_non_requests
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_every_response_is_no_store
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_vercel_entry_serves_the_published_document_for_production_and_preview_hosts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_official_sdk_client_lists_and_calls_the_tools
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_sdk_stays_a_dev_dependency_and_out_of_server_code
+          args: []
+          returns: None
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: update_benchmarks_page
+          description: "Now also refreshes the agent surfaces through update_agent_surfaces after writing the page."
+          args:
+            - name: website_dir
+              type: Path
+          returns: dict
+  scope:
+    - path: website/llms.txt
+      reason: "Generated by update_agent_surfaces."
+    - path: website/benchmarks.md
+      reason: "Generated by update_agent_surfaces."
+    - path: website/agents/benchmarks.json
+      reason: "Generated by update_agent_surfaces."
+    - path: website/agents/benchmarks.schema.json
+      reason: "Generated by update_agent_surfaces."
+    - path: website/agents/index.html
+      reason: "New hand-written agents page on the shared site shell."
+    - path: website/agent-tools.js
+      reason: "Tool definitions, recommendation logic, and WebMCP registration shared by the browser and the MCP function; behavior is covered through Node and headless-browser tests."
+    - path: website/index.html
+      reason: "Load agent-tools.js and add the footer link to /agents/."
+    - path: website/benchmarks/index.html
+      reason: "Head gains the Dataset JSON-LD and alternate links; load agent-tools.js; footer link. The generated block is unchanged."
+    - path: website/styles.css
+      reason: "Styles for the agents page, reusing existing tokens and the 12px type floor."
+    - path: website/robots.txt
+      reason: "Explicit Allow groups for named AI crawlers."
+    - path: website/README.md
+      reason: "Document the generated agent surfaces and the post-deploy /api/mcp check."
+    - path: server/mcp-handler.mjs
+      reason: "Stateless MCP request handler with injected data, tools, and host allowlist."
+    - path: api/mcp.mjs
+      reason: "Vercel function entry and composition root for the handler."
+    - path: tests/support/agent_tools_harness.cjs
+      reason: "Node harness: runs callTool from website/agent-tools.js for the pytest tests."
+    - path: tests/support/mcp_harness.mjs
+      reason: "Node harness: sends Web Requests to the handler or the Vercel entry for the pytest tests."
+    - path: tests/support/mcp_sdk_client.mjs
+      reason: "Node harness: serves the handler on localhost and drives it with the official SDK client."
+    - path: package.json
+      reason: "Add @modelcontextprotocol/sdk to devDependencies for the interoperability test."
+    - path: package-lock.json
+      reason: "Lock the devDependency."
+  read:
+    - manifests/website-benchmarks-page.manifest.yaml
+    - manifests/website-benchmarks-top-runs.manifest.yaml
+    - website/data/benchmarks-support-triage.json
+    - scripts/import_benchmark_run.py
+    - website/script.js
+    - vercel.json
+    - website/sitemap.xml
+    - tests/test_website_static_contract.py
+    - tests/test_website_benchmarks_page.py
+    - tests/test_website_google_analytics.py
+    - tests/test_website_rendered_typography.py
+    - tests/test_benchmarks_page_render.py
+    - tests/test_import_benchmark_run.py
+validate:
+  - uv run python -m pytest -q tests/test_website_agent_surfaces.py
+  - uv run python -m pytest -q tests/test_website_agent_tools.py
+  - uv run python -m pytest -q tests/test_website_mcp_endpoint.py
+  - uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_benchmarks_december_runs.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_static_contract.py tests/test_website_google_analytics.py tests/test_website_rendered_typography.py
+  - uv run maid validate manifests/website-agent-access.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-06T10:20:00Z"
+  summary: "maidrunner.dev now has generated agent surfaces: /llms.txt, /benchmarks.md, /agents/benchmarks.json (current runs with composite score and rank, best_by_model) and its JSON Schema, all written by scripts/render_agent_surfaces.py whenever update_benchmarks_page runs. Hand-written: the /agents/ page, Dataset JSON-LD and alternate links on /benchmarks/, footer links, and named AI crawlers in robots.txt. website/agent-tools.js provides get_maid_benchmarks and recommend_benchmark_config and registers them through document.modelContext when present. server/mcp-handler.mjs and api/mcp.mjs serve the same tools as a stateless MCP endpoint at /api/mcp with no runtime dependency. The published answer for the motivating question: Claude Fable 5.2 best completed run is Low effort (91.58/100); Medium 91.05; High, XHigh, and Max timed out."
+  rationale: "The user asked whether an LLM can answer benchmark questions from the site, compared it with codefrost.dev/agents, and approved both the static surfaces and a callable MCP endpoint with no runtime dependency. /api/mcp (no vercel.json rewrite) and no sitemap entry were chosen because tests/test_website_static_contract.py pins both files and 18 plan locks hash that test."
+  lessons:
+    - lesson_type: workflow
+      summary: "Checking which locked tests pin vercel.json and sitemap.xml before drafting let the plan avoid 18 plan-lock revisions by serving the endpoint at /api/mcp and leaving the sitemap alone; dedicated test files kept every sibling lock untouched."
+      tags:
+        - website
+        - plan-lock
+      paths:
+        - tests/test_website_static_contract.py
+    - lesson_type: validation
+      summary: "Plan review found that headless tests asserting an empty console-error list cannot pass when third-party requests (Google Analytics) are aborted; fulfilling them with an empty 204 removes the error. It also found that ranking on a rounded score in JavaScript disagreed with the Python rank for two runs publishing as 91.58; every tie now falls back to composite_rank."
+      tags:
+        - testing
+        - playwright
+        - ranking
+      paths:
+        - tests/test_website_agent_tools.py
+        - website/agent-tools.js
+    - lesson_type: design
+      summary: "A hand-written stateless handler for initialize, ping, tools/list, tools/call, and notifications (about 200 lines) interoperates with the official MCP SDK client, proven by a test that keeps the SDK as a devDependency only."
+      tags:
+        - mcp
+        - dependencies
+      paths:
+        - server/mcp-handler.mjs
+        - tests/support/mcp_sdk_client.mjs
+  review_notes:
+    - source: plan-review-subagent
+      severity: needs-revision
+      summary: "One blocker and eight should-fix items. Applied before lock: analytics requests fulfilled instead of aborted; composite_rank tie-break with tests; checks priority made distinguishable; Markdown table columns and escaping specified; render-command subprocess test; write-nothing-on-invalid-snapshot test; VERCEL_URL host exercised; HTTP 200 for JSON-RPC errors and null arguments specified. Not applied: declaring JavaScript artifacts (files.scope kept, reason recorded in Decisions). No second plan review was run after the revisions."
+    - source: implementation-review-subagent
+      severity: ready
+      summary: "Ready to merge, no blockers; 38 extra handler probes threw nothing. Applied after review: the page is written before the agent files so a failed page write cannot leave agent files describing a run the page lacks; Host matching ignores case and a :443 suffix; an unexpected tool exception returns JSON-RPC -32603 instead of a platform 500; recommendation reasons use effort labels; README and /agents/ state that other-origin web pages get 403 and what 421 and 401 mean on a deployment. Not applied: escaping in llms.txt (snapshot text is repository-owned) and a navigator.modelContext fallback (the 2026-12-04 WebMCP draft defines document.modelContext). The post-review fixes were not re-reviewed."
+    - source: deferred-follow-ups
+      severity: ready
+      summary: "Unverified: Vercel building the root api/ function next to outputDirectory website, and its Node runtime accepting the JSON import attribute; check with the curl command in website/README.md on the first preview. WebMCP registration was tested only against a stand-in for document.modelContext. A file-write failure after the page is written can still leave agent files partly updated; it raises and a re-render repairs it."
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_website_agent_surfaces.py, tests/test_website_agent_tools.py, tests/test_website_mcp_endpoint.py]
+      status: passed
+      summary: "59 passed; red evidence at lock had 58 of 59 failing (the passing one pins existing write-nothing behavior)."
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/]
+      status: passed
+      summary: "6781 passed, 20 skipped."
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: "367 passed, 0 failed; implementation mode PASS for this manifest."
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: "All manifest validation commands passed."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 0dcabdea, --summary]
+      status: passed
+      summary: "PASS, 0 blocking, 11 stages; only the pre-existing E307 warning."

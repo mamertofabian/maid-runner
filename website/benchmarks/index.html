@@ -36,6 +36,35 @@
       content="Claude, Gemini, and GPT agents ran the MAID workflow on one task and were graded on hidden checks they never saw."
     />
     <meta name="twitter:image" content="https://maidrunner.dev/assets/social-card.png" />
+    <link rel="alternate" type="application/json" href="/agents/benchmarks.json" title="Benchmark data (JSON)" />
+    <link rel="alternate" type="text/markdown" href="/benchmarks.md" title="Benchmark summary (Markdown)" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "MAID Benchmarks: Support Triage leaderboard",
+        "description": "Results of AI coding agents running the MAID workflow on the Support Triage task, graded on hidden checks, with review outcomes, active time, fresh tokens, composite scores, and stated limits.",
+        "url": "https://maidrunner.dev/benchmarks/",
+        "creator": {
+          "@type": "Organization",
+          "name": "MAID Runner",
+          "url": "https://maidrunner.dev/"
+        },
+        "isAccessibleForFree": true,
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://maidrunner.dev/agents/benchmarks.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/markdown",
+            "contentUrl": "https://maidrunner.dev/benchmarks.md"
+          }
+        ]
+      }
+    </script>
     <title>MAID Benchmarks — Support Triage leaderboard</title>
   </head>
   <body class="no-js">
@@ -548,10 +577,12 @@
           <a href="https://pypi.org/project/maid-runner/" target="_blank" rel="noreferrer"><span aria-hidden="true">◇</span>PyPI</a>
           <a href="https://github.com/mamertofabian/maid-runner#readme" target="_blank" rel="noreferrer"><span aria-hidden="true">▤</span>Docs</a>
           <a href="https://github.com/mamertofabian/maid-runner/blob/main/LICENSE" target="_blank" rel="noreferrer"><span aria-hidden="true">⚖</span>License</a>
+          <a href="/agents/"><span aria-hidden="true">◈</span>For AI agents</a>
         </nav>
       </div>
     </footer>
 
     <script src="/script.js" defer></script>
+    <script src="/agent-tools.js" defer></script>
   </body>
 </html>

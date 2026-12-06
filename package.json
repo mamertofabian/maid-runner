@@ -6,6 +6,7 @@
     "maid:claude-loop": "UV_CACHE_DIR=.claude-automation/uv-cache uv run python tools/claude_maid_loop.py"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "typescript": "^5.9.3"
   }
 }

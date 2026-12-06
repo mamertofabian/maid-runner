@@ -1,6 +1,8 @@
 # Website deployment
 
-The MAID Runner website is a dependency-free static site deployed by Vercel.
+The MAID Runner website is a static site deployed by Vercel, with no build
+step and no runtime dependency. It has one serverless function, `api/mcp.mjs`
+(see "Agent access" below).
 Its indexable public URLs are `https://maidrunner.dev/` (the homepage,
 `index.html`) and `https://maidrunner.dev/benchmarks/` (the benchmarks page,
 `benchmarks/index.html`). The benchmarks page's data block is generated from
@@ -54,6 +56,70 @@ editing `data/benchmarks-support-triage.json`: the continuation's final
 `grade.results` as `checks`, cumulative `activeSeconds` and `freshTokens`,
 `attempt` set to `continuation`, and a note naming both sessions. Then run
 `uv run python scripts/render_benchmarks_page.py` and the website tests.
+
+## Agent access
+
+AI agents read the benchmark results through generated files instead of the
+leaderboard page. `uv run python scripts/render_benchmarks_page.py` (and
+therefore every `scripts/import_benchmark_run.py` import) rewrites all of them
+from `data/benchmarks-support-triage.json`; do not edit them by hand:
+
+| File | URL | Purpose |
+| --- | --- | --- |
+| `llms.txt` | `/llms.txt` | Site index for language models, with the best configuration per model |
+| `benchmarks.md` | `/benchmarks.md` | Markdown summary: best per model, every current run, scoring, limits |
+| `agents/benchmarks.json` | `/agents/benchmarks.json` | Versioned document: runs with composite score and rank, `best_by_model` |
+| `agents/benchmarks.schema.json` | `/agents/benchmarks.schema.json` | JSON Schema for that document |
+
+"Best" is the highest composite score among current completed runs. A run that
+did not complete has `composite_score: null` and is never ranked.
+
+Hand-written parts: `agents/index.html` (the `/agents/` page, which documents
+the contracts and carries no benchmark numbers), the `Dataset` JSON-LD and
+`<link rel="alternate">` tags in the head of `benchmarks/index.html`, and the
+named AI crawlers in `robots.txt`. `/agents/` is deliberately not in
+`sitemap.xml`; agents reach it through `llms.txt` and the footer links.
+
+`agent-tools.js` holds two read-only tools, `get_maid_benchmarks` and
+`recommend_benchmark_config`. Pages load it with a `defer` script tag. In a
+browser that implements WebMCP it registers the tools through
+`document.modelContext`; elsewhere it does nothing.
+
+### MCP endpoint
+
+`https://maidrunner.dev/api/mcp` serves the same two tools as a stateless
+Streamable HTTP MCP server (POST only, JSON responses, no session). The Vercel
+function `../api/mcp.mjs` wires `../server/mcp-handler.mjs` to `agent-tools.js`
+and `agents/benchmarks.json`, so the endpoint answers from the document that
+was deployed with the site. The handler has no runtime dependency;
+`@modelcontextprotocol/sdk` is a devDependency used only by the tests as the
+client. It accepts requests for `maidrunner.dev` and for the deployment's own
+`VERCEL_URL` / `VERCEL_BRANCH_URL` hosts, and rejects other hosts with `421`.
+
+Vercel builds functions from the repository's root `api/` directory next to
+the `website` output directory. Tests run the function in Node but cannot
+prove the Vercel build, so check a deployment after any change to `api/`,
+`server/`, or `vercel.json` (replace the host with a preview host to check a
+preview):
+
+```bash
+curl -sS https://maidrunner.dev/api/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"recommend_benchmark_config","arguments":{"model":"fable"}}}'
+```
+
+A working deployment answers `200` with a JSON-RPC `result` whose
+`structuredContent.recommendation` names a run. Other answers:
+
+- `404`: Vercel did not build the function.
+- `421`: the host is not allowed. Only `maidrunner.dev` and the deployment's
+  `VERCEL_URL` / `VERCEL_BRANCH_URL` hosts are; any other alias or custom
+  preview domain gets `421`.
+- `401` or an HTML sign-in page: the preview is protected by Vercel
+  Deployment Protection and the request never reached the function.
+- `403`: the request carried an `Origin` header from another site. The
+  endpoint sends no CORS headers, so web pages on other origins cannot call
+  it; MCP clients that are not browsers can.
 
 ## Vercel project settings
 

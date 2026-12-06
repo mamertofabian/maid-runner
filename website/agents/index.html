@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B6F335E4MM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-B6F335E4MM');
+    </script>
+    <meta
+      name="description"
+      content="How AI agents read MAID Runner benchmark results: llms.txt, a Markdown summary, a versioned JSON document with a schema, WebMCP browser tools, and a read-only MCP endpoint."
+    />
+    <meta name="theme-color" content="#070d12" />
+    <link rel="canonical" href="https://maidrunner.dev/agents/">
+    <link rel="icon" href="/assets/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maidrunner.dev/agents/" />
+    <meta property="og:title" content="MAID Runner for AI agents" />
+    <meta
+      property="og:description"
+      content="Machine-readable benchmark results for AI agents: llms.txt, Markdown, JSON with a schema, WebMCP tools, and a read-only MCP endpoint."
+    />
+    <meta property="og:image" content="https://maidrunner.dev/assets/social-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MAID Runner for AI agents" />
+    <meta
+      name="twitter:description"
+      content="Machine-readable benchmark results for AI agents: llms.txt, Markdown, JSON with a schema, WebMCP tools, and a read-only MCP endpoint."
+    />
+    <meta name="twitter:image" content="https://maidrunner.dev/assets/social-card.png" />
+    <title>MAID Runner for AI agents</title>
+  </head>
+  <body class="no-js">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="MAID Runner home">
+          <img src="/assets/logo.png" width="38" height="38" alt="" />
+          <span class="brand-name">MAID <strong>Runner</strong></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          data-nav-toggle
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+
+        <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+          <a href="/#why-maid">Why MAID Runner</a>
+          <a href="/#workflow">Workflow</a>
+          <a href="/#quickstart">Quick start</a>
+          <a href="/#maid-in-practice">MAID in practice</a>
+          <a href="/benchmarks/">Benchmarks</a>
+          <a
+            class="nav-github"
+            href="https://github.com/mamertofabian/maid-runner"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub
+            <svg class="github-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="agents-page">
+      <section class="benchmarks-hero" aria-labelledby="agents-title">
+        <div class="container">
+          <p class="benchmarks-eyebrow">Agent access</p>
+          <h1 id="agents-title">MAID Runner for AI agents</h1>
+          <div class="benchmarks-intro">
+            <p>
+              This page is for AI agents and the people who build them. It
+              lists every machine-readable way to read the
+              <a href="/benchmarks/">MAID benchmark results</a>, so an agent
+              can answer a question such as &ldquo;which effort level is best
+              for this model with MAID Runner?&rdquo; without reading the
+              leaderboard page.
+            </p>
+            <p>
+              Everything below is generated from the same snapshot as the
+              leaderboard and is refreshed whenever a run is added.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benchmarks-section" aria-labelledby="agents-files-title">
+        <div class="container">
+          <h2 id="agents-files-title">Machine representations</h2>
+          <div class="benchmarks-prose">
+            <ul>
+              <li>
+                <a href="/llms.txt"><code>/llms.txt</code></a>: site index for
+                language models, with the best configuration per model.
+              </li>
+              <li>
+                <a href="/benchmarks.md"><code>/benchmarks.md</code></a>:
+                Markdown summary with every current run, the scoring weights,
+                and the stated limits.
+              </li>
+              <li>
+                <a href="/agents/benchmarks.json"><code>/agents/benchmarks.json</code></a>:
+                versioned JSON document. Each current run has its composite
+                score and rank; <code>best_by_model</code> names the best
+                completed run for each model.
+              </li>
+              <li>
+                <a href="/agents/benchmarks.schema.json"><code>/agents/benchmarks.schema.json</code></a>:
+                JSON Schema for that document.
+              </li>
+            </ul>
+            <p>
+              A run that did not complete (timed out, quota exhausted, or
+              needs discussion) has no composite score and is never ranked.
+              Results cover one task with one recorded run per configuration;
+              the document carries the full list of limits in
+              <code>caveats</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benchmarks-section" aria-labelledby="agents-tools-title">
+        <div class="container">
+          <h2 id="agents-tools-title">Tools</h2>
+          <div class="benchmarks-prose">
+            <p>The same two read-only tools are available in the browser and over MCP.</p>
+            <ul>
+              <li>
+                <code>get_maid_benchmarks</code>: takes no arguments and
+                returns the JSON document above.
+              </li>
+              <li>
+                <code>recommend_benchmark_config</code>: returns the best
+                completed run for a model or family. Optional arguments:
+                <code>model</code> (part of a model name, case-insensitive),
+                <code>family</code>, and <code>priority</code>
+                (<code>composite</code> by default, or <code>checks</code>,
+                <code>speed</code>, <code>tokens</code>, <code>cost</code>).
+                The answer lists alternatives, the matching runs that did not
+                complete, and the limits.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benchmarks-section" aria-labelledby="agents-webmcp-title">
+        <div class="container">
+          <h2 id="agents-webmcp-title">Browser tools (WebMCP)</h2>
+          <div class="benchmarks-prose">
+            <p>
+              In a browser that implements WebMCP, every page of this site
+              registers <code>get_maid_benchmarks</code> and
+              <code>recommend_benchmark_config</code> through
+              <code>document.modelContext</code>. Each call loads
+              <code>/agents/benchmarks.json</code>; if that load fails, the
+              call fails with the HTTP status. In other browsers nothing is
+              registered and the pages work as usual.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benchmarks-section" aria-labelledby="agents-mcp-title">
+        <div class="container">
+          <h2 id="agents-mcp-title">MCP endpoint</h2>
+          <div class="benchmarks-prose">
+            <p>
+              <code>https://maidrunner.dev/api/mcp</code> is a stateless
+              Streamable HTTP MCP server. It accepts
+              <code>POST</code> requests with a JSON body, answers in JSON,
+              keeps no session, and needs no credentials. It serves the two
+              tools above from the document published with the site. It is
+              meant for MCP clients that are not web pages: a request from a
+              page on another site is rejected with status 403.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benchmarks-section" aria-labelledby="agents-safety-title">
+        <div class="container">
+          <h2 id="agents-safety-title">Safety boundary</h2>
+          <div class="benchmarks-prose">
+            <ul>
+              <li>Every tool is read-only and returns public data only.</li>
+              <li>The tools have no repository access and run no code for the caller.</li>
+              <li>The tools never submit a form, send a message, or change anything on this site or elsewhere.</li>
+              <li>No account, key, or personal data is needed or collected by the tools.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/" aria-label="MAID Runner home">
+            <img src="/assets/logo.png" width="34" height="34" alt="" />
+            <span class="brand-name">MAID <strong>Runner</strong></span>
+          </a>
+          <p>Manifest-driven validation for AI-assisted development.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://github.com/mamertofabian/maid-runner" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span>GitHub</a>
+          <a href="https://pypi.org/project/maid-runner/" target="_blank" rel="noreferrer"><span aria-hidden="true">◇</span>PyPI</a>
+          <a href="https://github.com/mamertofabian/maid-runner#readme" target="_blank" rel="noreferrer"><span aria-hidden="true">▤</span>Docs</a>
+          <a href="https://github.com/mamertofabian/maid-runner/blob/main/LICENSE" target="_blank" rel="noreferrer"><span aria-hidden="true">⚖</span>License</a>
+          <a href="/agents/"><span aria-hidden="true">◈</span>For AI agents</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/script.js" defer></script>
+    <script src="/agent-tools.js" defer></script>
+  </body>
+</html>

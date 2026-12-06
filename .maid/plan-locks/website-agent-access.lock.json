@@ -1,0 +1,840 @@
+{
+  "manifest_path": "manifests/website-agent-access.manifest.yaml",
+  "manifest_hash": "sha256-contract:e13a651e0e2e97414edae304b0a2101e7a0892a1cbc15efc2fe6eec44d0f1807",
+  "test_hashes": {
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+    "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+    "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+    "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+    "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+    "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+    "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+  },
+  "created_at": "2026-12-06T09:37:51.769742+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:aa6892d33757631c2e33434b877a0f37812b09f5abe66ba9d14876b0481b911e",
+      "prior_test_hashes": {
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+      },
+      "revised_at": "2026-12-06T09:39:21.384910+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-agent-access.manifest.yaml -> manifests/website-agent-access.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-06T09:39:20.698129+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_website_agent_surfaces.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/test_website_agent_surfaces.py::test_best_by_model_says_when_a_model_has_no_completed_run\nFAILED tests/test_website_agent_surfaces.py::test_best_by_model_summary_names_best_effort_and_score\nFAILED tests/test_website_agent_surfaces.py::test_document_carries_caveats_scoring_and_urls\nFAILED tests/test_website_agent_surfaces.py::test_document_validates_against_its_schema\nFAILED tests/test_website_agent_surfaces.py::test_schema_rejects_unknown_fields_and_scored_incomplete_shape\nFAILED tests/test_website_agent_surfaces.py::test_markdown_states_best_configuration_runs_and_caveats\nFAILED tests/test_website_agent_surfaces.py::test_markdown_escapes_table_pipes_and_has_no_html\nFAILED tests/test_website_agent_surfaces.py::test_llms_txt_links_machine_access_and_answers_per_model\nFAILED tests/test_website_agent_surfaces.py::test_update_agent_surfaces_writes_all_files_idempotently\nFAILED tests/test_website_agent_surfaces.py::test_update_agent_surfaces_refuses_an_invalid_snapshot\nFAILED tests/test_website_agent_surfaces.py::test_render_command_keeps_the_published_site_current\nFAILED tests/test_website_agent_surfaces.py::test_update_benchmarks_page_refreshes_agent_surfaces\nFAILED tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot\nFAILED tests/test_website_agent_surfaces.py::test_published_document_answers_the_fable_question\nFAILED tests/test_website_agent_surfaces.py::test_robots_txt_allows_named_ai_crawlers\nFAILED tests/test_website_agent_surfaces.py::test_benchmarks_page_head_describes_the_dataset_for_agents\nFAILED tests/test_website_agent_surfaces.py::test_agents_page_documents_contracts_tools_and_safety\nFAILED tests/test_website_agent_surfaces.py::test_site_pages_link_to_the_agents_page\nFAILED tests/test_website_agent_surfaces.py::test_agents_page_keeps_type_floor_without_horizontal_scroll\n26 failed, 1 passed in 1.21s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_website_agent_tools.py",
+        "exit_code": 1,
+        "output_tail": "tests/test_website_agent_tools.py:549: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_website_agent_tools.py::test_tool_definitions_describe_both_read_only_tools\nFAILED tests/test_website_agent_tools.py::test_get_maid_benchmarks_returns_the_document\nFAILED tests/test_website_agent_tools.py::test_recommend_defaults_to_highest_composite_for_a_model\nFAILED tests/test_website_agent_tools.py::test_recommend_matches_model_names_case_insensitively\nFAILED tests/test_website_agent_tools.py::test_recommend_never_recommends_an_incomplete_run\nFAILED tests/test_website_agent_tools.py::test_recommend_orders_by_each_priority\nFAILED tests/test_website_agent_tools.py::test_recommend_breaks_ties_by_composite_rank\nFAILED tests/test_website_agent_tools.py::test_recommend_cost_excludes_runs_without_a_reported_cost\nFAILED tests/test_website_agent_tools.py::test_recommend_filters_by_family - ...\nFAILED tests/test_website_agent_tools.py::test_recommend_reports_no_match_with_known_models\nFAILED tests/test_website_agent_tools.py::test_recommend_rejects_invalid_input_visibly\nFAILED tests/test_website_agent_tools.py::test_call_tool_rejects_an_unknown_tool\nFAILED tests/test_website_agent_tools.py::test_recommend_agrees_with_best_by_model_on_the_published_snapshot\nFAILED tests/test_website_agent_tools.py::test_browser_registers_read_only_webmcp_tools\nFAILED tests/test_website_agent_tools.py::test_browser_tools_answer_from_the_published_document\nFAILED tests/test_website_agent_tools.py::test_browser_without_model_context_loads_without_errors\nFAILED tests/test_website_agent_tools.py::test_browser_tool_call_fails_visibly_when_the_document_is_unavailable\n17 failed in 33.21s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_website_mcp_endpoint.py",
+        "exit_code": 1,
+        "output_tail": "E       FileNotFoundError: [Errno 2] No such file or directory: '/home/atomrem/projects/codefrost-dev/maid-runner/api/mcp.mjs'\n\n../../../.local/share/uv/python/cpython-3.12.8-linux-x86_64-gnu/lib/python3.12/pathlib.py:1013: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/test_website_mcp_endpoint.py::test_initialize_negotiates_protocol_and_names_the_server\nFAILED tests/test_website_mcp_endpoint.py::test_initialize_falls_back_to_latest_for_an_unknown_version\nFAILED tests/test_website_mcp_endpoint.py::test_notification_is_accepted_without_a_body\nFAILED tests/test_website_mcp_endpoint.py::test_ping_returns_an_empty_result\nFAILED tests/test_website_mcp_endpoint.py::test_tools_list_returns_both_read_only_tools\nFAILED tests/test_website_mcp_endpoint.py::test_tools_call_returns_structured_and_text_content\nFAILED tests/test_website_mcp_endpoint.py::test_tools_call_reports_invalid_arguments_as_tool_error\nFAILED tests/test_website_mcp_endpoint.py::test_unknown_tool_and_method_return_json_rpc_errors\nFAILED tests/test_website_mcp_endpoint.py::test_rejects_disallowed_host_and_origin\nFAILED tests/test_website_mcp_endpoint.py::test_rejects_non_post_wrong_content_type_and_oversized_body\nFAILED tests/test_website_mcp_endpoint.py::test_rejects_invalid_json_batches_and_non_requests\nFAILED tests/test_website_mcp_endpoint.py::test_every_response_is_no_store - ...\nFAILED tests/test_website_mcp_endpoint.py::test_vercel_entry_serves_the_published_document_for_production_and_preview_hosts\nFAILED tests/test_website_mcp_endpoint.py::test_official_sdk_client_lists_and_calls_the_tools\nFAILED tests/test_website_mcp_endpoint.py::test_sdk_stays_a_dev_dependency_and_out_of_server_code\n15 failed in 0.95s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_benchmarks_december_runs.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_static_contract.py tests/test_website_google_analytics.py tests/test_website_rendered_typography.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 58%]\n...................................................                      [100%]\n123 passed in 46.32s",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/website-agent-access.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 1,
+        "output_tail": "  E001 Failed to load manifest manifests/website-agent-access.manifest.yaml: File not found",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema:kind=function",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema:returns=dict",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:arg=campaign:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:kind=function",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:returns=dict",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:arg=document:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:kind=function",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:returns=str",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:arg=document:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:kind=function",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:returns=str",
+      "scripts/render_agent_surfaces.py:function:update_agent_surfaces",
+      "scripts/render_agent_surfaces.py:function:update_agent_surfaces:arg=website_dir:type=Path:default=None",
+      "scripts/render_agent_surfaces.py:function:update_agent_surfaces:kind=function",
+      "scripts/render_agent_surfaces.py:function:update_agent_surfaces:returns=dict",
+      "scripts/render_benchmarks_page.py:function:update_benchmarks_page",
+      "scripts/render_benchmarks_page.py:function:update_benchmarks_page:arg=website_dir:type=Path:default=None",
+      "scripts/render_benchmarks_page.py:function:update_benchmarks_page:kind=function",
+      "scripts/render_benchmarks_page.py:function:update_benchmarks_page:returns=dict",
+      "tests/test_website_agent_surfaces.py:test_agents_page_documents_contracts_tools_and_safety",
+      "tests/test_website_agent_surfaces.py:test_agents_page_documents_contracts_tools_and_safety:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_agents_page_documents_contracts_tools_and_safety:returns=None",
+      "tests/test_website_agent_surfaces.py:test_agents_page_keeps_type_floor_without_horizontal_scroll",
+      "tests/test_website_agent_surfaces.py:test_agents_page_keeps_type_floor_without_horizontal_scroll:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_agents_page_keeps_type_floor_without_horizontal_scroll:returns=None",
+      "tests/test_website_agent_surfaces.py:test_benchmarks_page_head_describes_the_dataset_for_agents",
+      "tests/test_website_agent_surfaces.py:test_benchmarks_page_head_describes_the_dataset_for_agents:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_benchmarks_page_head_describes_the_dataset_for_agents:returns=None",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_lists_incomplete_efforts_with_status",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_lists_incomplete_efforts_with_status:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_lists_incomplete_efforts_with_status:returns=None",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_picks_highest_composite_completed_run",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_picks_highest_composite_completed_run:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_picks_highest_composite_completed_run:returns=None",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_says_when_a_model_has_no_completed_run",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_says_when_a_model_has_no_completed_run:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_says_when_a_model_has_no_completed_run:returns=None",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_summary_names_best_effort_and_score",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_summary_names_best_effort_and_score:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_best_by_model_summary_names_best_effort_and_score:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_carries_caveats_scoring_and_urls",
+      "tests/test_website_agent_surfaces.py:test_document_carries_caveats_scoring_and_urls:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_carries_caveats_scoring_and_urls:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_gives_completed_runs_a_two_decimal_composite_and_rank",
+      "tests/test_website_agent_surfaces.py:test_document_gives_completed_runs_a_two_decimal_composite_and_rank:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_gives_completed_runs_a_two_decimal_composite_and_rank:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_leaves_incomplete_runs_unscored_and_unranked",
+      "tests/test_website_agent_surfaces.py:test_document_leaves_incomplete_runs_unscored_and_unranked:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_leaves_incomplete_runs_unscored_and_unranked:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_lists_only_current_runs",
+      "tests/test_website_agent_surfaces.py:test_document_lists_only_current_runs:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_lists_only_current_runs:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_reports_check_totals_and_missed_checks",
+      "tests/test_website_agent_surfaces.py:test_document_reports_check_totals_and_missed_checks:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_reports_check_totals_and_missed_checks:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_reports_missing_cost_and_quota_as_null",
+      "tests/test_website_agent_surfaces.py:test_document_reports_missing_cost_and_quota_as_null:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_reports_missing_cost_and_quota_as_null:returns=None",
+      "tests/test_website_agent_surfaces.py:test_document_validates_against_its_schema",
+      "tests/test_website_agent_surfaces.py:test_document_validates_against_its_schema:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_document_validates_against_its_schema:returns=None",
+      "tests/test_website_agent_surfaces.py:test_llms_txt_links_machine_access_and_answers_per_model",
+      "tests/test_website_agent_surfaces.py:test_llms_txt_links_machine_access_and_answers_per_model:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_llms_txt_links_machine_access_and_answers_per_model:returns=None",
+      "tests/test_website_agent_surfaces.py:test_markdown_escapes_table_pipes_and_has_no_html",
+      "tests/test_website_agent_surfaces.py:test_markdown_escapes_table_pipes_and_has_no_html:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_markdown_escapes_table_pipes_and_has_no_html:returns=None",
+      "tests/test_website_agent_surfaces.py:test_markdown_states_best_configuration_runs_and_caveats",
+      "tests/test_website_agent_surfaces.py:test_markdown_states_best_configuration_runs_and_caveats:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_markdown_states_best_configuration_runs_and_caveats:returns=None",
+      "tests/test_website_agent_surfaces.py:test_published_agent_files_match_the_snapshot",
+      "tests/test_website_agent_surfaces.py:test_published_agent_files_match_the_snapshot:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_published_agent_files_match_the_snapshot:returns=None",
+      "tests/test_website_agent_surfaces.py:test_published_document_answers_the_fable_question",
+      "tests/test_website_agent_surfaces.py:test_published_document_answers_the_fable_question:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_published_document_answers_the_fable_question:returns=None",
+      "tests/test_website_agent_surfaces.py:test_render_command_keeps_the_published_site_current",
+      "tests/test_website_agent_surfaces.py:test_render_command_keeps_the_published_site_current:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_render_command_keeps_the_published_site_current:returns=None",
+      "tests/test_website_agent_surfaces.py:test_robots_txt_allows_named_ai_crawlers",
+      "tests/test_website_agent_surfaces.py:test_robots_txt_allows_named_ai_crawlers:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_robots_txt_allows_named_ai_crawlers:returns=None",
+      "tests/test_website_agent_surfaces.py:test_schema_rejects_unknown_fields_and_scored_incomplete_shape",
+      "tests/test_website_agent_surfaces.py:test_schema_rejects_unknown_fields_and_scored_incomplete_shape:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_schema_rejects_unknown_fields_and_scored_incomplete_shape:returns=None",
+      "tests/test_website_agent_surfaces.py:test_site_pages_link_to_the_agents_page",
+      "tests/test_website_agent_surfaces.py:test_site_pages_link_to_the_agents_page:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_site_pages_link_to_the_agents_page:returns=None",
+      "tests/test_website_agent_surfaces.py:test_update_agent_surfaces_refuses_an_invalid_snapshot",
+      "tests/test_website_agent_surfaces.py:test_update_agent_surfaces_refuses_an_invalid_snapshot:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_update_agent_surfaces_refuses_an_invalid_snapshot:returns=None",
+      "tests/test_website_agent_surfaces.py:test_update_agent_surfaces_writes_all_files_idempotently",
+      "tests/test_website_agent_surfaces.py:test_update_agent_surfaces_writes_all_files_idempotently:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_update_agent_surfaces_writes_all_files_idempotently:returns=None",
+      "tests/test_website_agent_surfaces.py:test_update_benchmarks_page_refreshes_agent_surfaces",
+      "tests/test_website_agent_surfaces.py:test_update_benchmarks_page_refreshes_agent_surfaces:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_update_benchmarks_page_refreshes_agent_surfaces:returns=None",
+      "tests/test_website_agent_surfaces.py:test_update_benchmarks_page_writes_nothing_when_the_snapshot_is_invalid",
+      "tests/test_website_agent_surfaces.py:test_update_benchmarks_page_writes_nothing_when_the_snapshot_is_invalid:kind=test_function",
+      "tests/test_website_agent_surfaces.py:test_update_benchmarks_page_writes_nothing_when_the_snapshot_is_invalid:returns=None",
+      "tests/test_website_agent_tools.py:test_browser_registers_read_only_webmcp_tools",
+      "tests/test_website_agent_tools.py:test_browser_registers_read_only_webmcp_tools:kind=test_function",
+      "tests/test_website_agent_tools.py:test_browser_registers_read_only_webmcp_tools:returns=None",
+      "tests/test_website_agent_tools.py:test_browser_tool_call_fails_visibly_when_the_document_is_unavailable",
+      "tests/test_website_agent_tools.py:test_browser_tool_call_fails_visibly_when_the_document_is_unavailable:kind=test_function",
+      "tests/test_website_agent_tools.py:test_browser_tool_call_fails_visibly_when_the_document_is_unavailable:returns=None",
+      "tests/test_website_agent_tools.py:test_browser_tools_answer_from_the_published_document",
+      "tests/test_website_agent_tools.py:test_browser_tools_answer_from_the_published_document:kind=test_function",
+      "tests/test_website_agent_tools.py:test_browser_tools_answer_from_the_published_document:returns=None",
+      "tests/test_website_agent_tools.py:test_browser_without_model_context_loads_without_errors",
+      "tests/test_website_agent_tools.py:test_browser_without_model_context_loads_without_errors:kind=test_function",
+      "tests/test_website_agent_tools.py:test_browser_without_model_context_loads_without_errors:returns=None",
+      "tests/test_website_agent_tools.py:test_call_tool_rejects_an_unknown_tool",
+      "tests/test_website_agent_tools.py:test_call_tool_rejects_an_unknown_tool:kind=test_function",
+      "tests/test_website_agent_tools.py:test_call_tool_rejects_an_unknown_tool:returns=None",
+      "tests/test_website_agent_tools.py:test_get_maid_benchmarks_returns_the_document",
+      "tests/test_website_agent_tools.py:test_get_maid_benchmarks_returns_the_document:kind=test_function",
+      "tests/test_website_agent_tools.py:test_get_maid_benchmarks_returns_the_document:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_agrees_with_best_by_model_on_the_published_snapshot",
+      "tests/test_website_agent_tools.py:test_recommend_agrees_with_best_by_model_on_the_published_snapshot:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_agrees_with_best_by_model_on_the_published_snapshot:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_breaks_ties_by_composite_rank",
+      "tests/test_website_agent_tools.py:test_recommend_breaks_ties_by_composite_rank:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_breaks_ties_by_composite_rank:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_cost_excludes_runs_without_a_reported_cost",
+      "tests/test_website_agent_tools.py:test_recommend_cost_excludes_runs_without_a_reported_cost:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_cost_excludes_runs_without_a_reported_cost:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_defaults_to_highest_composite_for_a_model",
+      "tests/test_website_agent_tools.py:test_recommend_defaults_to_highest_composite_for_a_model:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_defaults_to_highest_composite_for_a_model:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_filters_by_family",
+      "tests/test_website_agent_tools.py:test_recommend_filters_by_family:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_filters_by_family:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_matches_model_names_case_insensitively",
+      "tests/test_website_agent_tools.py:test_recommend_matches_model_names_case_insensitively:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_matches_model_names_case_insensitively:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_never_recommends_an_incomplete_run",
+      "tests/test_website_agent_tools.py:test_recommend_never_recommends_an_incomplete_run:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_never_recommends_an_incomplete_run:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_orders_by_each_priority",
+      "tests/test_website_agent_tools.py:test_recommend_orders_by_each_priority:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_orders_by_each_priority:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_rejects_invalid_input_visibly",
+      "tests/test_website_agent_tools.py:test_recommend_rejects_invalid_input_visibly:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_rejects_invalid_input_visibly:returns=None",
+      "tests/test_website_agent_tools.py:test_recommend_reports_no_match_with_known_models",
+      "tests/test_website_agent_tools.py:test_recommend_reports_no_match_with_known_models:kind=test_function",
+      "tests/test_website_agent_tools.py:test_recommend_reports_no_match_with_known_models:returns=None",
+      "tests/test_website_agent_tools.py:test_tool_definitions_describe_both_read_only_tools",
+      "tests/test_website_agent_tools.py:test_tool_definitions_describe_both_read_only_tools:kind=test_function",
+      "tests/test_website_agent_tools.py:test_tool_definitions_describe_both_read_only_tools:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_every_response_is_no_store",
+      "tests/test_website_mcp_endpoint.py:test_every_response_is_no_store:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_every_response_is_no_store:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_initialize_falls_back_to_latest_for_an_unknown_version",
+      "tests/test_website_mcp_endpoint.py:test_initialize_falls_back_to_latest_for_an_unknown_version:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_initialize_falls_back_to_latest_for_an_unknown_version:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_initialize_negotiates_protocol_and_names_the_server",
+      "tests/test_website_mcp_endpoint.py:test_initialize_negotiates_protocol_and_names_the_server:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_initialize_negotiates_protocol_and_names_the_server:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_notification_is_accepted_without_a_body",
+      "tests/test_website_mcp_endpoint.py:test_notification_is_accepted_without_a_body:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_notification_is_accepted_without_a_body:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_official_sdk_client_lists_and_calls_the_tools",
+      "tests/test_website_mcp_endpoint.py:test_official_sdk_client_lists_and_calls_the_tools:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_official_sdk_client_lists_and_calls_the_tools:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_ping_returns_an_empty_result",
+      "tests/test_website_mcp_endpoint.py:test_ping_returns_an_empty_result:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_ping_returns_an_empty_result:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_rejects_disallowed_host_and_origin",
+      "tests/test_website_mcp_endpoint.py:test_rejects_disallowed_host_and_origin:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_rejects_disallowed_host_and_origin:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_rejects_invalid_json_batches_and_non_requests",
+      "tests/test_website_mcp_endpoint.py:test_rejects_invalid_json_batches_and_non_requests:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_rejects_invalid_json_batches_and_non_requests:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_rejects_non_post_wrong_content_type_and_oversized_body",
+      "tests/test_website_mcp_endpoint.py:test_rejects_non_post_wrong_content_type_and_oversized_body:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_rejects_non_post_wrong_content_type_and_oversized_body:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_sdk_stays_a_dev_dependency_and_out_of_server_code",
+      "tests/test_website_mcp_endpoint.py:test_sdk_stays_a_dev_dependency_and_out_of_server_code:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_sdk_stays_a_dev_dependency_and_out_of_server_code:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_tools_call_reports_invalid_arguments_as_tool_error",
+      "tests/test_website_mcp_endpoint.py:test_tools_call_reports_invalid_arguments_as_tool_error:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_tools_call_reports_invalid_arguments_as_tool_error:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_tools_call_returns_structured_and_text_content",
+      "tests/test_website_mcp_endpoint.py:test_tools_call_returns_structured_and_text_content:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_tools_call_returns_structured_and_text_content:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_tools_list_returns_both_read_only_tools",
+      "tests/test_website_mcp_endpoint.py:test_tools_list_returns_both_read_only_tools:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_tools_list_returns_both_read_only_tools:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_unknown_tool_and_method_return_json_rpc_errors",
+      "tests/test_website_mcp_endpoint.py:test_unknown_tool_and_method_return_json_rpc_errors:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_unknown_tool_and_method_return_json_rpc_errors:returns=None",
+      "tests/test_website_mcp_endpoint.py:test_vercel_entry_serves_the_published_document_for_production_and_preview_hosts",
+      "tests/test_website_mcp_endpoint.py:test_vercel_entry_serves_the_published_document_for_production_and_preview_hosts:kind=test_function",
+      "tests/test_website_mcp_endpoint.py:test_vercel_entry_serves_the_published_document_for_production_and_preview_hosts:returns=None"
+    ],
+    "files": {
+      "create": [
+        "scripts/render_agent_surfaces.py",
+        "tests/test_website_agent_surfaces.py",
+        "tests/test_website_agent_tools.py",
+        "tests/test_website_mcp_endpoint.py"
+      ],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "scripts/import_benchmark_run.py",
+        "tests/test_benchmarks_page_render.py",
+        "tests/test_import_benchmark_run.py",
+        "tests/test_website_benchmarks_page.py",
+        "tests/test_website_google_analytics.py",
+        "tests/test_website_rendered_typography.py",
+        "tests/test_website_static_contract.py",
+        "vercel.json",
+        "website/data/benchmarks-support-triage.json",
+        "website/script.js",
+        "website/sitemap.xml"
+      ],
+      "scope": [
+        "api/mcp.mjs",
+        "package-lock.json",
+        "package.json",
+        "server/mcp-handler.mjs",
+        "tests/support/agent_tools_harness.cjs",
+        "tests/support/mcp_harness.mjs",
+        "tests/support/mcp_sdk_client.mjs",
+        "website/README.md",
+        "website/agent-tools.js",
+        "website/agents/benchmarks.json",
+        "website/agents/benchmarks.schema.json",
+        "website/agents/index.html",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/index.html",
+        "website/llms.txt",
+        "website/robots.txt",
+        "website/styles.css"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "scripts/render_agent_surfaces.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "build_agent_benchmarks",
+              "description": "Versioned agent document built from the campaign snapshot: current runs with composite scores and ranks, best_by_model, scoring, caveats, URLs.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "agent_benchmarks_schema",
+              "description": "JSON Schema (draft 2020-12) for the document build_agent_benchmarks returns.",
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_markdown",
+              "description": "Markdown summary of the agent document: per-model best configuration, current-run table, scoring, caveats, links.",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "render_llms_txt",
+              "description": "llms.txt for the site: summary, machine-access links, tool names, per-model best configuration.",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "update_agent_surfaces",
+              "description": "Validate the snapshot under website_dir and write llms.txt, benchmarks.md, agents/benchmarks.json, agents/benchmarks.schema.json; returns the document.",
+              "args": [
+                {
+                  "name": "website_dir",
+                  "type": "Path"
+                }
+              ],
+              "returns": "dict"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_website_agent_surfaces.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_document_gives_completed_runs_a_two_decimal_composite_and_rank",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_leaves_incomplete_runs_unscored_and_unranked",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_lists_only_current_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_reports_check_totals_and_missed_checks",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_reports_missing_cost_and_quota_as_null",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_by_model_picks_highest_composite_completed_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_by_model_lists_incomplete_efforts_with_status",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_by_model_says_when_a_model_has_no_completed_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_by_model_summary_names_best_effort_and_score",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_carries_caveats_scoring_and_urls",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_validates_against_its_schema",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_rejects_unknown_fields_and_scored_incomplete_shape",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_markdown_states_best_configuration_runs_and_caveats",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_markdown_escapes_table_pipes_and_has_no_html",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_llms_txt_links_machine_access_and_answers_per_model",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_update_agent_surfaces_writes_all_files_idempotently",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_update_agent_surfaces_refuses_an_invalid_snapshot",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_update_benchmarks_page_writes_nothing_when_the_snapshot_is_invalid",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_command_keeps_the_published_site_current",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_update_benchmarks_page_refreshes_agent_surfaces",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_agent_files_match_the_snapshot",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_document_answers_the_fable_question",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_robots_txt_allows_named_ai_crawlers",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_benchmarks_page_head_describes_the_dataset_for_agents",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agents_page_documents_contracts_tools_and_safety",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_site_pages_link_to_the_agents_page",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agents_page_keeps_type_floor_without_horizontal_scroll",
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_website_agent_tools.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_tool_definitions_describe_both_read_only_tools",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_get_maid_benchmarks_returns_the_document",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_defaults_to_highest_composite_for_a_model",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_matches_model_names_case_insensitively",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_never_recommends_an_incomplete_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_orders_by_each_priority",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_breaks_ties_by_composite_rank",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_cost_excludes_runs_without_a_reported_cost",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_filters_by_family",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_reports_no_match_with_known_models",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_rejects_invalid_input_visibly",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_call_tool_rejects_an_unknown_tool",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommend_agrees_with_best_by_model_on_the_published_snapshot",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_browser_registers_read_only_webmcp_tools",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_browser_tools_answer_from_the_published_document",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_browser_without_model_context_loads_without_errors",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_browser_tool_call_fails_visibly_when_the_document_is_unavailable",
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_website_mcp_endpoint.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_initialize_negotiates_protocol_and_names_the_server",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_initialize_falls_back_to_latest_for_an_unknown_version",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_notification_is_accepted_without_a_body",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ping_returns_an_empty_result",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tools_list_returns_both_read_only_tools",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tools_call_returns_structured_and_text_content",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tools_call_reports_invalid_arguments_as_tool_error",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_tool_and_method_return_json_rpc_errors",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejects_disallowed_host_and_origin",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejects_non_post_wrong_content_type_and_oversized_body",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejects_invalid_json_batches_and_non_requests",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_response_is_no_store",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_vercel_entry_serves_the_published_document_for_production_and_preview_hosts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_official_sdk_client_lists_and_calls_the_tools",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sdk_stays_a_dev_dependency_and_out_of_server_code",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "update_benchmarks_page",
+              "description": "Now also refreshes the agent surfaces through update_agent_surfaces after writing the page.",
+              "args": [
+                {
+                  "name": "website_dir",
+                  "type": "Path"
+                }
+              ],
+              "returns": "dict"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/website-benchmarks-page.manifest.yaml",
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "website/data/benchmarks-support-triage.json",
+        "scripts/import_benchmark_run.py",
+        "website/script.js",
+        "vercel.json",
+        "website/sitemap.xml",
+        "tests/test_website_static_contract.py",
+        "tests/test_website_benchmarks_page.py",
+        "tests/test_website_google_analytics.py",
+        "tests/test_website_rendered_typography.py",
+        "tests/test_benchmarks_page_render.py",
+        "tests/test_import_benchmark_run.py"
+      ],
+      "scope": [
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated by update_agent_surfaces."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated by update_agent_surfaces."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated by update_agent_surfaces."
+        },
+        {
+          "path": "website/agents/benchmarks.schema.json",
+          "reason": "Generated by update_agent_surfaces."
+        },
+        {
+          "path": "website/agents/index.html",
+          "reason": "New hand-written agents page on the shared site shell."
+        },
+        {
+          "path": "website/agent-tools.js",
+          "reason": "Tool definitions, recommendation logic, and WebMCP registration shared by the browser and the MCP function; behavior is covered through Node and headless-browser tests."
+        },
+        {
+          "path": "website/index.html",
+          "reason": "Load agent-tools.js and add the footer link to /agents/."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Head gains the Dataset JSON-LD and alternate links; load agent-tools.js; footer link. The generated block is unchanged."
+        },
+        {
+          "path": "website/styles.css",
+          "reason": "Styles for the agents page, reusing existing tokens and the 12px type floor."
+        },
+        {
+          "path": "website/robots.txt",
+          "reason": "Explicit Allow groups for named AI crawlers."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Document the generated agent surfaces and the post-deploy /api/mcp check."
+        },
+        {
+          "path": "server/mcp-handler.mjs",
+          "reason": "Stateless MCP request handler with injected data, tools, and host allowlist."
+        },
+        {
+          "path": "api/mcp.mjs",
+          "reason": "Vercel function entry and composition root for the handler."
+        },
+        {
+          "path": "tests/support/agent_tools_harness.cjs",
+          "reason": "Node harness: runs callTool from website/agent-tools.js for the pytest tests."
+        },
+        {
+          "path": "tests/support/mcp_harness.mjs",
+          "reason": "Node harness: sends Web Requests to the handler or the Vercel entry for the pytest tests."
+        },
+        {
+          "path": "tests/support/mcp_sdk_client.mjs",
+          "reason": "Node harness: serves the handler on localhost and drives it with the official SDK client."
+        },
+        {
+          "path": "package.json",
+          "reason": "Add @modelcontextprotocol/sdk to devDependencies for the interoperability test."
+        },
+        {
+          "path": "package-lock.json",
+          "reason": "Lock the devDependency."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_december_runs.py",
+      "tests/test_benchmarks_page_render.py",
+      "tests/test_benchmarks_top_runs.py",
+      "tests/test_import_benchmark_run.py",
+      "tests/test_website_agent_surfaces.py",
+      "tests/test_website_agent_tools.py",
+      "tests/test_website_benchmarks_page.py",
+      "tests/test_website_google_analytics.py",
+      "tests/test_website_mcp_endpoint.py",
+      "tests/test_website_rendered_typography.py",
+      "tests/test_website_static_contract.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_website_agent_surfaces.py",
+      "uv run python -m pytest -q tests/test_website_agent_tools.py",
+      "uv run python -m pytest -q tests/test_website_mcp_endpoint.py",
+      "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_benchmarks_december_runs.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_static_contract.py tests/test_website_google_analytics.py tests/test_website_rendered_typography.py",
+      "uv run maid validate manifests/website-agent-access.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

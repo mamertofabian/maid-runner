@@ -1,0 +1,47 @@
+# MAID Runner
+
+> MAID Runner validates AI-written code against a manifest: a machine-checked contract that declares a change's goal, the files it may touch, and the commands that verify it. This site also publishes maid-bench results for coding agents on the Support Triage task.
+
+Canonical site: https://maidrunner.dev/
+
+## Benchmarks
+
+Last updated: 2026-12-06.
+
+- [Benchmark summary in Markdown](https://maidrunner.dev/benchmarks.md): Best configuration per model, every current run, scoring, and limits.
+- [Benchmark data in JSON](https://maidrunner.dev/agents/benchmarks.json): Current runs with composite scores, ranks, and best_by_model.
+- [JSON Schema](https://maidrunner.dev/agents/benchmarks.schema.json): Contract for the JSON document.
+- [Leaderboard page](https://maidrunner.dev/benchmarks/): Charts and full tables.
+
+## Best configuration per model
+
+Runs are ranked by composite score, highest first, among current completed runs only. A run that did not complete (timed out, quota exhausted, or needs discussion) has no composite score and is never ranked or recommended.
+
+- Gemini 4 Hydrogen: best completed run is Medium effort (95.08/100). Also completed: XHigh (89.58), High (88.35), Low (63.19).
+- Gemini 4 Neon: best completed run is Low effort (92.93/100). Also completed: Medium (86.53), High (85.73), XHigh (79.12).
+- Claude Opus 5.5: best completed run is Medium effort (91.58/100). Also completed: Low (88.44), XHigh (85.11), High (83.84). Did not complete: Max (timed out).
+- Claude Fable 5.2: best completed run is Low effort (91.58/100). Also completed: Medium (91.05). Did not complete: High (timed out), XHigh (timed out), Max (timed out).
+- Claude Sonnet 5.5: best completed run is High effort (89.67/100). Also completed: XHigh (87.75), Medium (84.64), Low (79.63). Did not complete: Max (timed out).
+- GPT-6.2 Astra: best completed run is Max effort (89.48/100). Also completed: XHigh (89.46), High (87.82).
+- Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted).
+- GPT-6 Sol: best completed run is Max effort (88.16/100).
+- Gemini 4 Argon: best completed run is High effort (87.15/100).
+- GPT-6.1 Sol: best completed run is Max effort (87.15/100).
+- Claude Haiku 5.5: best completed run is High effort (85.59/100). Did not complete: Medium (needs discussion), XHigh (timed out), Max (quota exhausted).
+- GPT-6.2 Sol: best completed run is XHigh effort (85.53/100). Also completed: Max (83.71), High (83.29), Medium (81.39).
+- GPT-6 Astra: best completed run is Max effort (83.54/100).
+- GPT-6.1 Terra: best completed run is Max effort (74.27/100).
+- GPT-6 Luna: best completed run is Max effort (71.35/100).
+
+## Machine access
+
+- [For AI agents](https://maidrunner.dev/agents/): Contracts, tools, and the safety boundary.
+- [MCP endpoint](https://maidrunner.dev/api/mcp): Stateless Streamable HTTP MCP (POST only) exposing get_maid_benchmarks and recommend_benchmark_config.
+- Browser tools (WebMCP): pages register get_maid_benchmarks and recommend_benchmark_config through document.modelContext when available.
+- [This file](https://maidrunner.dev/llms.txt)
+
+## Project
+
+- [Home](https://maidrunner.dev/): What MAID Runner is and how to install it.
+- [Source](https://github.com/mamertofabian/maid-runner): Code, documentation, and issues.
+- [Package](https://pypi.org/project/maid-runner/): maid-runner on PyPI.
