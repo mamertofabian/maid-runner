@@ -2994,6 +2994,62 @@ body.no-js .bench-parallel-plot svg .bench-line:has(+ .bench-hit:hover) {
   stroke-width: 3.5;
 }
 
+/* Presets above the criteria plot: each shows a short selection of runs.
+   They need the script, so without JavaScript they are not shown. */
+.bench-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.bench-preset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-meta);
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.bench-preset:hover {
+  border-color: var(--line-bright);
+  background: var(--surface-raised);
+}
+
+.bench-preset[aria-pressed="true"] {
+  border-color: rgba(39, 215, 255, 0.45);
+  background: rgba(39, 215, 255, 0.08);
+  color: var(--focus);
+}
+
+.bench-preset:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bench-presets-note {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+body.no-js .bench-presets,
+body.no-js .bench-presets-note {
+  display: none;
+}
+
 .bench-runs-caption {
   margin: 4px 0 10px;
   color: var(--text-muted);

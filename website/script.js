@@ -402,7 +402,7 @@
         hover = null;
       }
     } else {
-      const control = target && target.closest("[data-toggle-attr], .bench-show-all");
+      const control = target && target.closest("[data-toggle-attr], .bench-show-all, .bench-preset");
       // Toggles in the pinned mark's own chart keep the pin; anything else,
       // including a toggle in another chart, releases it.
       if (!control || (pin && ownerChart(pin.owner) !== ownerChart(control))) {
@@ -457,6 +457,14 @@
     const marks = [...chart.querySelectorAll(".bench-mark")];
     const toggles = [...chart.querySelectorAll("[data-toggle-attr]")];
     const showAll = chart.querySelector(".bench-show-all");
+    // Each preset lists the runs it shows; the page computes the lists.
+    const presets = new Map(
+      [...chart.querySelectorAll(".bench-preset")].map((preset) => [
+        preset,
+        new Set(JSON.parse(preset.dataset.presetRuns)),
+      ]),
+    );
+    const runIds = new Set(marks.map((mark) => mark.dataset.runId));
     const controlled = new Map(
       toggles.map((toggle) => [
         toggle,
@@ -486,6 +494,14 @@
         const state = off === 0 ? "true" : off === own.length ? "false" : "mixed";
         toggle.setAttribute("aria-pressed", state);
       });
+      const shownRuns = new Set(
+        marks.filter((mark) => !isHidden(mark)).map((mark) => mark.dataset.runId),
+      );
+      presets.forEach((runs, preset) => {
+        // Pressed only while the lines on screen are exactly this preset's.
+        const matches = [...runIds].every((runId) => runs.has(runId) === shownRuns.has(runId));
+        preset.setAttribute("aria-pressed", matches ? "true" : "false");
+      });
       const anyHidden = marks.some(isHidden);
       if (showAll) {
         showAll.hidden = !anyHidden;
@@ -506,6 +522,14 @@
         event.preventDefault();
         const own = new Set(controlled.get(toggle));
         marks.forEach((mark) => setHidden(mark, !own.has(mark)));
+        sync();
+      });
+    });
+
+    presets.forEach((runs, preset) => {
+      preset.disabled = false;
+      preset.addEventListener("click", () => {
+        marks.forEach((mark) => setHidden(mark, !runs.has(mark.dataset.runId)));
         sync();
       });
     });

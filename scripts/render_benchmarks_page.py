@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import statistics
 import sys
 from collections import Counter
 from datetime import datetime
@@ -80,6 +81,7 @@ _ATTEMPTS = {"single", "first", "retry", "rerun", "continuation"}
 _RECORDED_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 _DATE_FORMAT = "%Y-%m-%d"
 _NOT_REPORTED = "not reported"
+_PRESET_RUN_COUNT = 5
 
 
 def _text(value: object) -> str:
@@ -454,6 +456,69 @@ def top_composite_runs(campaign: dict, count: int) -> list[dict]:
 
 def _total(run: dict, campaign: dict) -> int:
     return sum(hidden_check_totals(run, campaign["checks"]))
+
+
+def preset_quality_bar(campaign: dict) -> int:
+    """Hidden checks a run must pass to appear in a criteria chart preset.
+
+    The low median of hidden checks passed among current completed runs, so
+    the bar follows the board as runs are added; 0 when none completed.
+    """
+    totals = [_total(run, campaign) for run in order_completed_runs(campaign)]
+    return statistics.median_low(totals) if totals else 0
+
+
+def criteria_presets(campaign: dict) -> list[dict]:
+    """Presets for the criteria chart, in display order.
+
+    Each is {"id", "label", "runIds"}. "all" holds every completed run in
+    page order. Every other preset holds at most _PRESET_RUN_COUNT runs that
+    pass preset_quality_bar and is left out when it would be empty; rankings
+    are stable sorts, so runs equal on a measure keep the page order.
+    """
+    ordered = order_completed_runs(campaign)
+    if not ordered:
+        return []
+    bar = preset_quality_bar(campaign)
+    qualifying = [run for run in ordered if _total(run, campaign) >= bar]
+
+    def ranked(key) -> list[dict]:
+        return sorted(qualifying, key=key)
+
+    def family(name: str) -> list[dict]:
+        return [run for run in qualifying if run["family"] == name]
+
+    first_of_family: dict[str, dict] = {}
+    for run in qualifying:
+        first_of_family.setdefault(run["family"], run)
+    selections = [
+        ("top-checks", "Top checks", qualifying),
+        (
+            "top-composite",
+            "Top composite",
+            ranked(lambda run: -composite_score(run, campaign)),
+        ),
+        ("fastest", "Fastest", ranked(lambda run: run["activeSeconds"])),
+        ("cheapest", "Cheapest", ranked(lambda run: run["freshTokens"])),
+        *(
+            (f"top-{name}", f"Top {_FAMILY_SHORT[name]}", family(name))
+            for name in _FAMILY_LABELS
+        ),
+        ("one-per-family", "One per family", list(first_of_family.values())),
+    ]
+    presets = [
+        {"id": "all", "label": "All runs", "runIds": [run["id"] for run in ordered]}
+    ]
+    presets.extend(
+        {
+            "id": preset_id,
+            "label": label,
+            "runIds": [run["id"] for run in runs[:_PRESET_RUN_COUNT]],
+        }
+        for preset_id, label, runs in selections
+        if runs
+    )
+    return presets
 
 
 def _baseline_total(campaign: dict) -> int:
@@ -892,6 +957,29 @@ def _compact(value: int) -> str:
     return str(value)
 
 
+def _criteria_presets_block(campaign: dict) -> str:
+    """Preset buttons above the criteria plot, and the rule they share."""
+    buttons = "".join(
+        # Disabled until website/script.js enables it, like the toggles.
+        f'<button type="button" class="bench-preset" disabled '
+        f'data-preset="{_attr(preset["id"])}" '
+        f'data-preset-runs="{_attr(json.dumps(preset["runIds"]))}">'
+        f"{_text(preset['label'])}</button>"
+        for preset in criteria_presets(campaign)
+    )
+    return (
+        '<div class="bench-presets" role="group" '
+        'aria-label="Presets: show only a selection of runs">'
+        f"{buttons}</div>\n"
+        '<p class="bench-presets-note">Every preset except All runs shows at '
+        f"most {_PRESET_RUN_COUNT} runs, chosen from the runs that passed at "
+        f"least {preset_quality_bar(campaign)} of {len(campaign['checks'])} "
+        "hidden checks (the lower median of the completed runs). Cheapest means "
+        "fewest fresh tokens, because USD is not reported for every client."
+        "</p>\n"
+    )
+
+
 def _criteria_chart(campaign: dict) -> str:
     ordered = order_completed_runs(campaign)
     if not ordered:
@@ -1021,7 +1109,8 @@ def _criteria_chart(campaign: dict) -> str:
         for run in ordered
     )
     body = (
-        '<div class="bench-parallel-scroll" role="region" tabindex="0" '
+        _criteria_presets_block(campaign)
+        + '<div class="bench-parallel-scroll" role="region" tabindex="0" '
         + 'aria-label="Criteria chart; scrolls sideways on narrow screens">'
         + '<div class="bench-parallel">'
         + f'<div class="bench-axis-names" aria-hidden="true">{names}</div>'
