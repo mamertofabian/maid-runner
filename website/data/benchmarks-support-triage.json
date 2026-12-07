@@ -1,10 +1,10 @@
 {
   "semantics": {
-    "source": "Living leaderboard snapshot from maid-bench recordings (the November 2026 campaign plus the December 2026 batches). Per-check results and active time come from each run's maid-bench summary.json and scoreboard.tsv (the Carbon Medium continuation adds its second session); fresh tokens, quota readings, and USD come from the usage receipts.",
-    "refresh": "Add a run with `uv run python scripts/import_benchmark_run.py <recording-dir> --model-name \"...\"`, or edit this file and run `uv run python scripts/render_benchmarks_page.py`.",
-    "freshTokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider.",
-    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December runs, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading.",
-    "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported."
+    "source": "Living leaderboard snapshot from maid-bench recordings (the November 2026 campaign plus the December 2026 batches). Per-check results and active time come from each run's maid-bench summary.json and scoreboard.tsv (the Carbon Medium continuation adds its second session); fresh tokens, quota readings, and USD come from the usage receipts. The Qwen4-35B-A3B rows come from maid-bench local run records (run.json) of the same task, commit, hidden checks, time limit, and review policy, recorded 2026-12-06 and 2026-12-07.",
+    "refresh": "Add a run with `uv run python scripts/import_benchmark_run.py <recording-dir> --model-name \"...\"`, or edit this file and run `uv run python scripts/render_benchmarks_page.py`. Local runs use `--local-record`, with `--repeat` for a repeated attempt.",
+    "freshTokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider. OpenCode counts come from the lead session's usage receipt.",
+    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December runs, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
+    "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported. Local runs have no API cost and show not reported."
   },
   "board": {
     "id": "support-triage",
@@ -13,7 +13,7 @@
     "baselineCommit": "eb037df0db7b8b6a4a6f3372c1c44c80035d1c06",
     "timeLimitSeconds": 3600,
     "videoUrl": "https://www.youtube.com/watch?v=VjzbP7k4qcM",
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-07"
   },
   "checks": [
     {
@@ -2135,6 +2135,600 @@
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
       ],
       "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261205T234511Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261206t233753z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": true,
+      "recordedAt": "2026-12-06T23:37:53Z",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 479.056,
+      "freshTokens": 218571,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "The implementation reviewer returned Ready. The review journal failed validation because it listed an already fixed plan finding again, so the run gets the reduced Ready, invalid journal credit."
+      ],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261206T233753Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-high-20261206t234611z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "high",
+      "attempt": "repeat",
+      "current": true,
+      "recordedAt": "2026-12-06T23:46:11Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1198.833,
+      "freshTokens": 790996,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__high__20261206T234611Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh-20261207t001837z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "xhigh",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T00:18:37Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2363.337,
+      "freshTokens": 1811778,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__xhigh__20261207T001837Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-off-20261207t005831z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "off",
+      "attempt": "single",
+      "current": true,
+      "recordedAt": "2026-12-07T00:58:32Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1301.204,
+      "freshTokens": 3057028,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Thinking was off: the server closed the thinking block before generation."
+      ],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__off__20261207T005831Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261207t013316z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T01:33:16Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 468.082,
+      "freshTokens": 111457,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261207T013316Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261207t014129z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T01:41:29Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 827.457,
+      "freshTokens": 491789,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261207T014129Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261207t015542z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T01:55:42Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1388.797,
+      "freshTokens": 746232,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261207T015542Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261207t021917z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T02:19:17Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1053.53,
+      "freshTokens": 692128,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261207T021917Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261207t023715z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T02:37:15Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1218.049,
+      "freshTokens": 1487008,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261207T023715Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-high-20261207t033312z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "high",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T03:33:12Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1800.613,
+      "freshTokens": 1408673,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__high__20261207T033312Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-high-20261207t040338z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "high",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T04:03:38Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 949.572,
+      "freshTokens": 564509,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__high__20261207T040338Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh-20261207t043406z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "xhigh",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T04:34:06Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1735.439,
+      "freshTokens": 2137680,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__xhigh__20261207T043406Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-high-20261207t030921z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "high",
+      "attempt": "repeat",
+      "current": false,
+      "recordedAt": "2026-12-07T03:09:21Z",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1404.318,
+      "freshTokens": 1164354,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "The implementation reviewer returned Ready; the review journal failed validation, so the run gets the reduced Ready, invalid journal credit."
+      ],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__high__20261207T030921Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh-20261207t050330z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "xhigh",
+      "attempt": "repeat",
+      "current": true,
+      "recordedAt": "2026-12-07T05:03:30Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3278.75,
+      "freshTokens": 2975646,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__xhigh__20261207T050330Z"
     }
   ],
   "publishedComparison": [
@@ -2238,11 +2832,171 @@
     }
   ],
   "limits": [
-    "Each model and effort is shown with one current run on one task. A retry after a quota stop, or a later rerun, replaces the earlier run on the board; replaced runs stay listed under earlier runs. Repeat runs were not measured, so run-to-run variation is unknown and small differences between runs may not repeat.",
+    "Each model and effort is shown with one row on one task. Claude, Gemini, and GPT rows are single attempts: a retry after a quota stop, or a later rerun, replaces the earlier run on the board, and replaced runs stay listed under earlier runs. Their run-to-run variation was not measured, so small differences between runs may not repeat.",
+    "Qwen4-35B-A3B was run more than once at some efforts. Its board row is the highest-composite attempt and is labelled best of N attempts, so it has had more chances than the single-attempt rows beside it. The median and range of its attempts are in the repeated attempts tables; compare those, not the best attempt, with a single-attempt row. The highest-composite attempt is not always the attempt that passed the most hidden checks, because the composite also counts review, time, and tokens.",
     "Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.",
     "Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.",
-    "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. Treat cross-client comparisons accordingly.",
+    "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.",
     "The composite score uses operator-chosen weights. The review weight expresses a preference for reviewed work; it is not a measured effect.",
     "The hidden check descriptions are published here. Future campaigns on this task cannot treat them as held out."
+  ],
+  "localRuntimes": [
+    {
+      "family": "qwen",
+      "model": "Qwen4-35B-A3B",
+      "summary": "Qwen4-35B-A3B ran on one desktop with a single GPU, served by llama.cpp and driven by OpenCode through an OpenAI-compatible local endpoint. Part of the model stays off the GPU (see tensor placement). Every effort used the same server process, model file, server sampler defaults, and thinking budget; only the requested effort changed. The sampler rows are the server's defaults: a client can send its own sampler values with a request, and the run evidence does not record whether OpenCode did. A different quantization, sampler, context size, placement, or build can change these results.",
+      "parameters": [
+        {
+          "group": "Model",
+          "name": "Model file",
+          "value": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "run-record"
+        },
+        {
+          "group": "Model",
+          "name": "Parameters",
+          "value": "35B",
+          "source": "machine-config"
+        },
+        {
+          "group": "Model",
+          "name": "Quantization",
+          "value": "UD-Q4_K_XL (Unsloth dynamic 4-bit GGUF)",
+          "source": "machine-config"
+        },
+        {
+          "group": "Model",
+          "name": "Context size",
+          "value": "262,144 tokens, one request at a time",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Temperature",
+          "value": "1.0",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Top-p",
+          "value": "0.95",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Top-k",
+          "value": "20",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Min-p",
+          "value": "0.0",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Repeat penalty",
+          "value": "1.0 (off)",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Presence penalty",
+          "value": "0.0",
+          "source": "machine-config"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Thinking budget",
+          "value": "16,384 tokens per completion, the same at Low, High, and XHigh",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Effort levels",
+          "value": "Low, High, and XHigh are passed to the chat template as the reasoning effort on every request; the server confirmed the effort on each one",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Off",
+          "value": "Requested effort off, confirmed by the server on every request; the effort receipts record a closed thinking block before generation",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Server default effort",
+          "value": "High; each run overrode it per request",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Reasoning preserve",
+          "value": "On (llama-server --reasoning-preserve)",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "llama.cpp build",
+          "value": "b12977-1579b0254",
+          "source": "run-record"
+        },
+        {
+          "group": "Server",
+          "name": "Chat template sha256",
+          "value": "be4dba15c3bba9271f2d5362cc145efc1c4e39ff7128c3c6d146df5b0acea36b",
+          "source": "run-record"
+        },
+        {
+          "group": "Server",
+          "name": "Model loading",
+          "value": "llama-server --load-mode mmap, --lazy-mode on",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "Tensor placement",
+          "value": "llama-server -ot per_layer_token_embd=CPU: the per-layer token embedding tensors (about 11.5 GB) stay on CPU and memory-mapped storage; no explicit GPU layer count is set",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "KV cache",
+          "value": "q8_0 keys and values, flash attention on",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "Prompt cache",
+          "value": "llama-server --cache-ram 4096, --ctx-checkpoints 16",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "Speculative decoding",
+          "value": "llama-server --spec-type draft-mtp, --spec-draft-n-max 2",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "GPU",
+          "value": "NVIDIA GeForce RTX 5090, 32 GB",
+          "source": "machine-config"
+        },
+        {
+          "group": "Client",
+          "name": "Client",
+          "value": "OpenCode v2.4.1, provider local-llamacpp",
+          "source": "run-record"
+        },
+        {
+          "group": "Client",
+          "name": "MAID Runner",
+          "value": "2.29.1",
+          "source": "run-record"
+        }
+      ]
+    }
   ]
 }

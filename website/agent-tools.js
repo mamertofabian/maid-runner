@@ -31,7 +31,7 @@
   const PRIORITIES = ["composite", "checks", "speed", "tokens", "cost"];
   const MAX_ALTERNATIVES = 3;
   const MAX_MODEL_LENGTH = 80;
-  const EFFORT_LABELS = { low: "Low", medium: "Medium", high: "High", xhigh: "XHigh", max: "Max" };
+  const EFFORT_LABELS = { off: "Off", low: "Low", medium: "Medium", high: "High", xhigh: "XHigh", max: "Max" };
 
   const TOOL_DEFINITIONS = [
     {
@@ -58,7 +58,7 @@
           },
           family: {
             type: "string",
-            description: 'Model family on the board, for example "claude", "gpt", or "gemini".',
+            description: 'Model family on the board, for example "claude", "gpt", "gemini", or "qwen".',
           },
           priority: {
             type: "string",
@@ -210,6 +210,11 @@
       result.reason =
         `${recommendation.model} at ${EFFORT_LABELS[recommendation.effort] || recommendation.effort} effort is the best completed run for ${subject} ` +
         `by ${query.priority}: ${MEASURES[query.priority](recommendation)}.`;
+      if (recommendation.attempts) {
+        result.reason +=
+          ` This row is the best of ${recommendation.attempts.count} attempts of that configuration; ` +
+          "rows without attempts are single attempts.";
+      }
     } else if (!matching.length) {
       result.reason = `No current run matches ${subject}.`;
       if (needle !== null) {

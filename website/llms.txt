@@ -6,9 +6,11 @@ Canonical site: https://maidrunner.dev/
 
 ## Benchmarks
 
-Last updated: 2026-12-06.
+Last updated: 2026-12-07.
 
 The MAID Benchmark measures how a coding agent carries a whole change from plan to reviewed result, not a single generated patch. The protocol has the agent work through the MAID Runner CLI: write its plan as a YAML manifest, show its tests failing before it implements, stay inside the scope it declared, have independent subagents review the work, and record an Outcome.
+
+Some rows are the best of repeated attempts of one model and effort; the Markdown and JSON give the attempt count, median, and range for those rows.
 
 - [Benchmark summary in Markdown](https://maidrunner.dev/benchmarks.md): Best configuration per model, every current run, scoring, and limits.
 - [Benchmark data in JSON](https://maidrunner.dev/agents/benchmarks.json): Current runs with composite scores, ranks, and best_by_model.
@@ -23,6 +25,7 @@ Runs are ranked by composite score, highest first, among current completed runs 
 - Gemini 4 Neon: best completed run is Low effort (92.93/100). Also completed: Medium (86.53), High (85.73), XHigh (79.12).
 - Claude Opus 5.5: best completed run is Medium effort (91.58/100). Also completed: Low (88.44), XHigh (85.11), High (83.84). Did not complete: Max (timed out).
 - Claude Fable 5.2: best completed run is Low effort (91.58/100). Also completed: Medium (91.05). Did not complete: High (timed out), XHigh (timed out), Max (timed out).
+- Qwen4-35B-A3B: best completed run is Low effort (90.11/100, best of 6 attempts). Also completed: XHigh (80.79, best of 3 attempts), High (73.74, best of 4 attempts), Off (73.01).
 - Claude Sonnet 5.5: best completed run is High effort (89.67/100). Also completed: XHigh (87.75), Medium (84.64), Low (79.63). Did not complete: Max (timed out).
 - GPT-6.2 Astra: best completed run is Max effort (89.48/100). Also completed: XHigh (89.46), High (87.82).
 - Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted).

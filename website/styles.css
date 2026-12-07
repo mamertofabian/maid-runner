@@ -2239,6 +2239,12 @@ body.js .primary-nav.is-open {
   color: var(--text-muted);
 }
 
+/* Runtime values are sentences; wrap them so "Recorded in" stays in view. */
+.benchmarks-table[data-table^="local-runtime-"] td:nth-child(3) {
+  min-width: 16rem;
+  white-space: normal;
+}
+
 .benchmarks-table[data-table="checks"] td:nth-child(3) {
   min-width: 280px;
   white-space: normal;
@@ -2258,12 +2264,15 @@ body.js .primary-nav.is-open {
 /* Benchmarks charts. HTML and CSS rather than scaled SVG, so chart text
    keeps the type floor on phones. Family colors are the dataviz reference
    dark slots, validated all-pairs against this surface (CVD and normal
-   vision); colors follow the family, never the rank. */
+   vision); colors follow the family, never the rank. The reference palette
+   has no fourth slot that passes all-pairs, so the Qwen violet was searched
+   for with the same validator and passes every check with the other three. */
 .bench-chart,
 .bench-podium {
   --family-claude: #e76624;
   --family-gemini: #338ced;
   --family-gpt: #00a888;
+  --family-qwen: #7328ff;
 }
 
 .bench-chart {
@@ -2441,6 +2450,12 @@ body.no-js .bench-legend-hint {
 .bench-bar-row[data-family="gpt"] .bench-bar,
 .bench-dot[data-family="gpt"] {
   background: var(--family-gpt);
+}
+
+.bench-swatch[data-family="qwen"],
+.bench-bar-row[data-family="qwen"] .bench-bar,
+.bench-dot[data-family="qwen"] {
+  background: var(--family-qwen);
 }
 
 .bench-swatch-from {
@@ -2758,6 +2773,13 @@ body.no-js .bench-legend-hint {
   --podium-family: var(--family-gpt);
 }
 
+/* The podium prints its rank in the family colour. The Qwen violet clears
+   3:1 for marks but not 4.5:1 for text, so the card uses a lighter step of
+   the same hue. */
+.bench-podium-card[data-family="qwen"] {
+  --podium-family: #a48cff;
+}
+
 .bench-podium-card[data-rank="1"] {
   grid-column: 1 / -1;
 }
@@ -2974,6 +2996,10 @@ body.no-js .bench-legend-hint {
   stroke: var(--family-gpt);
 }
 
+.bench-line[data-family="qwen"] {
+  stroke: var(--family-qwen);
+}
+
 .bench-hit {
   fill: none;
   stroke: transparent;
@@ -3183,6 +3209,10 @@ body.no-js .bench-run-toggle:hover,
   --vertex: var(--family-gpt);
 }
 
+.bench-vertex[data-family="qwen"] {
+  --vertex: var(--family-qwen);
+}
+
 [data-active-run] .bench-vertex.is-active {
   opacity: 1;
 }
@@ -3319,6 +3349,10 @@ body.js .bench-dot {
 
 .bench-tooltip[data-family="gpt"] {
   --tip-accent: #00a888;
+}
+
+.bench-tooltip[data-family="qwen"] {
+  --tip-accent: #7328ff;
 }
 
 .bench-tooltip[data-tone="muted"] {

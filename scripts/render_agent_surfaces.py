@@ -26,6 +26,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.render_benchmarks_page import (  # noqa: E402
+    _RUNTIME_SOURCES,
+    attempt_summary,
     _EFFORT_LABELS,
     _REVIEW_LABELS,
     _STATUS_LABELS,
@@ -180,11 +182,41 @@ def _agent_run(run: dict, campaign: dict, rank: int | None) -> dict:
             round(composite_score(run, campaign), 2) if completed else None
         ),
         "composite_rank": rank,
+        "attempts": _attempts(run, campaign),
         "notes": list(run.get("notes") or []),
     }
 
 
-def _summary(model: str, completed: list[dict], not_completed: list[dict]) -> str:
+def _attempts(run: dict, campaign: dict) -> dict | None:
+    """Spread of a repeat study with at least two attempts; else None."""
+    summary = attempt_summary(campaign, run)
+    if summary is None or summary["count"] < 2:
+        return None
+    composite = summary["composite"] or {}
+    passed = summary["checks_passed"] or {}
+
+    def rounded(value: float | None) -> float | None:
+        return None if value is None else round(value, 2)
+
+    return {
+        "count": summary["count"],
+        "completed": summary["completed"],
+        "selection": "best",
+        "composite_median": rounded(composite.get("median")),
+        "composite_min": rounded(composite.get("min")),
+        "composite_max": rounded(composite.get("max")),
+        "checks_passed_median": passed.get("median"),
+        "checks_passed_min": passed.get("min"),
+        "checks_passed_max": passed.get("max"),
+    }
+
+
+def _summary(
+    model: str,
+    completed: list[dict],
+    not_completed: list[dict],
+    attempt_counts: dict[str, int],
+) -> str:
     incomplete = ", ".join(
         f"{_EFFORT_LABELS[entry['effort']]} "
         f"({_STATUS_LABELS[entry['status']].lower()})"
@@ -194,15 +226,23 @@ def _summary(model: str, completed: list[dict], not_completed: list[dict]) -> st
         text = f"{model}: no completed run."
     else:
         best = completed[0]
+        count = attempt_counts.get(best["run_id"])
+        chosen = f", best of {count} attempts" if count else ""
         text = (
             f"{model}: best completed run is {_EFFORT_LABELS[best['effort']]} "
-            f"effort ({best['composite_score']:.2f}/100)."
+            f"effort ({best['composite_score']:.2f}/100{chosen})."
         )
         if completed[1:]:
-            others = ", ".join(
-                f"{_EFFORT_LABELS[entry['effort']]} ({entry['composite_score']:.2f})"
-                for entry in completed[1:]
-            )
+
+            def other(entry: dict) -> str:
+                count = attempt_counts.get(entry["run_id"])
+                mark = f", best of {count} attempts" if count else ""
+                return (
+                    f"{_EFFORT_LABELS[entry['effort']]} "
+                    f"({entry['composite_score']:.2f}{mark})"
+                )
+
+            others = ", ".join(other(entry) for entry in completed[1:])
             text += f" Also completed: {others}."
     if incomplete:
         text += f" Did not complete: {incomplete}."
@@ -212,6 +252,9 @@ def _summary(model: str, completed: list[dict], not_completed: list[dict]) -> st
 def _best_by_model(runs: list[dict]) -> list[dict]:
     """One entry per model; `runs` is already in composite order."""
     entries: dict[str, dict] = {}
+    attempt_counts = {
+        run["id"]: run["attempts"]["count"] for run in runs if run["attempts"]
+    }
     for run in runs:
         entry = entries.setdefault(
             run["model"],
@@ -241,7 +284,7 @@ def _best_by_model(runs: list[dict]) -> list[dict]:
         if entry["completed"]:
             entry["best"] = dict(entry["completed"][0])
         entry["summary"] = _summary(
-            entry["model"], entry["completed"], entry["not_completed"]
+            entry["model"], entry["completed"], entry["not_completed"], attempt_counts
         )
     # Completed runs come first in `runs`, best first, so insertion order
     # already has models by best composite; models with no completed run
@@ -306,6 +349,23 @@ def build_agent_benchmarks(campaign: dict) -> dict:
             }
             for entry in campaign["notRun"]
         ],
+        "local_runtimes": [
+            {
+                "family": runtime["family"],
+                "model": runtime["model"],
+                "summary": runtime["summary"],
+                "parameters": [
+                    {
+                        "group": parameter["group"],
+                        "name": parameter["name"],
+                        "value": parameter["value"],
+                        "source": parameter["source"],
+                    }
+                    for parameter in runtime["parameters"]
+                ],
+            }
+            for runtime in campaign.get("localRuntimes", [])
+        ],
         "caveats": list(campaign["limits"]),
         "semantics": {
             "fresh_tokens": semantics["freshTokens"],
@@ -335,6 +395,7 @@ def agent_benchmarks_schema() -> dict:
     number = {"type": "number", "minimum": 0}
     optional_number = {"type": ["number", "null"], "minimum": 0}
     score = {"type": "number", "minimum": 0, "maximum": 100}
+    optional_score = {"type": ["number", "null"], "minimum": 0, "maximum": 100}
     effort = {"enum": list(_EFFORT_LABELS)}
     status = {"enum": list(_STATUS_LABELS)}
     ranked_run = _object({"run_id": text, "effort": effort, "composite_score": score})
@@ -370,6 +431,30 @@ def agent_benchmarks_schema() -> dict:
                 "description": "Null unless status is completed.",
             },
             "composite_rank": {"type": ["integer", "null"], "minimum": 1},
+            "attempts": {
+                "description": (
+                    "Null for a single attempt. Otherwise this run is the best "
+                    "of repeated attempts of its model and effort; statistics "
+                    "cover the completed attempts. When none completed they "
+                    "are null and the run is the newest attempt."
+                ),
+                "anyOf": [
+                    {"type": "null"},
+                    _object(
+                        {
+                            "count": {"type": "integer", "minimum": 2},
+                            "completed": count,
+                            "selection": {"const": "best"},
+                            "composite_median": optional_score,
+                            "composite_min": optional_score,
+                            "composite_max": optional_score,
+                            "checks_passed_median": optional_number,
+                            "checks_passed_min": optional_number,
+                            "checks_passed_max": optional_number,
+                        }
+                    ),
+                ],
+            },
             "notes": {"type": "array", "items": text},
         }
     )
@@ -446,6 +531,36 @@ def agent_benchmarks_schema() -> dict:
                     }
                 ),
             },
+            "local_runtimes": {
+                "type": "array",
+                "description": (
+                    "Runtime settings of locally served models. A parameter's "
+                    "source is run-record when the value is written in the "
+                    "maid-bench evidence of each run, and machine-config when "
+                    "it comes from the machine that ran the benchmark (the "
+                    "model server's service configuration, or the machine's "
+                    "own hardware for the GPU) and is not in the run evidence."
+                ),
+                "items": _object(
+                    {
+                        "family": text,
+                        "model": text,
+                        "summary": text,
+                        "parameters": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": _object(
+                                {
+                                    "group": text,
+                                    "name": text,
+                                    "value": text,
+                                    "source": {"enum": list(_RUNTIME_SOURCES)},
+                                }
+                            ),
+                        },
+                    }
+                ),
+            },
             "caveats": {"type": "array", "items": text},
             "semantics": _object({"fresh_tokens": text, "quota": text, "usd": text}),
         }
@@ -499,6 +614,82 @@ def _run_row(run: dict) -> str:
     return "| " + " | ".join(_md(cell) for cell in cells) + " |"
 
 
+def _range(low: float, high: float) -> str:
+    return f"{low:g} to {high:g}"
+
+
+def _attempt_lines(document: dict) -> list[str]:
+    repeated = [run for run in document["runs"] if run["attempts"]]
+    if not repeated:
+        return []
+    lines = [
+        "## Repeated attempts",
+        "",
+        "These rows are the highest-composite completed attempt of a "
+        "configuration with repeat attempts. Other rows are single attempts.",
+        "",
+    ]
+    for run in repeated:
+        attempts = run["attempts"]
+        if attempts["composite_median"] is None:
+            lines.append(
+                f"- {_md(run['model'])}, {_EFFORT_LABELS[run['effort']]}: "
+                f"{attempts['count']} attempts, none completed; the row is the "
+                "newest attempt."
+            )
+            continue
+        text = (
+            f"- {_md(run['model'])}, {_EFFORT_LABELS[run['effort']]}: best of "
+            f"{attempts['count']} attempts ({attempts['completed']} completed)."
+        )
+        text += (
+            f" Composite median {attempts['composite_median']:.2f}, range "
+            f"{attempts['composite_min']:.2f} to "
+            f"{attempts['composite_max']:.2f}. Checks passed median "
+            f"{attempts['checks_passed_median']:g}, range "
+            f"{_range(attempts['checks_passed_min'], attempts['checks_passed_max'])}"
+            f" of {run['checks_total']}."
+        )
+        lines.append(text)
+    return [*lines, ""]
+
+
+def _runtime_lines(document: dict) -> list[str]:
+    lines: list[str] = []
+    for runtime in document["local_runtimes"]:
+        lines += [
+            f"## Local model settings: {_md(runtime['model'])}",
+            "",
+            _md(runtime["summary"]),
+            "",
+            "Recorded in: Run record means the value is written in the "
+            "maid-bench evidence of each run (the run record or its per-request "
+            "effort receipts). Machine configuration means it comes from the "
+            "machine that ran the benchmark (the model server's service "
+            "configuration, or the machine's own hardware for the GPU) and is "
+            "not written in the run evidence.",
+            "",
+            "| Setting | Group | Value | Recorded in |",
+            "| --- | --- | --- | --- |",
+            *(
+                "| "
+                + " | ".join(
+                    _md(cell)
+                    for cell in (
+                        parameter["name"],
+                        parameter["group"],
+                        parameter["value"],
+                        _RUNTIME_SOURCES[parameter["source"]],
+                    )
+                )
+                + " |"
+                for parameter in runtime["parameters"]
+            ),
+            "",
+        ]
+    return lines
+
+
 def render_benchmarks_markdown(document: dict) -> str:
     """Return the Markdown summary of the agent document."""
     task = document["task"]
@@ -538,6 +729,8 @@ def render_benchmarks_markdown(document: dict) -> str:
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
         *(_run_row(run) for run in document["runs"]),
         "",
+        *_attempt_lines(document),
+        *_runtime_lines(document),
         "## Scoring",
         "",
         f"Composite score out of 100. Weights: {weights}.",
@@ -583,6 +776,16 @@ def render_llms_txt(document: dict) -> str:
         "",
         document["about"]["summary"],
         "",
+        *(
+            [
+                "Some rows are the best of repeated attempts of one model and "
+                "effort; the Markdown and JSON give the attempt count, median, "
+                "and range for those rows.",
+                "",
+            ]
+            if any(run["attempts"] for run in document["runs"])
+            else []
+        ),
         f"- [Benchmark summary in Markdown]({urls['markdown']}): Best "
         "configuration per model, every current run, scoring, and limits.",
         f"- [Benchmark data in JSON]({urls['json']}): Current runs with "
