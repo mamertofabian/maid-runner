@@ -1,0 +1,838 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: "Put the local Qwen model on /benchmarks/ as a fourth family, with its board row labelled as the best of its repeated attempts and its runtime settings published"
+type: feature
+created: "2026-12-07T05:17:02Z"
+metadata:
+  planning_state: completed
+  maid_task_base: 485768986a28765b48f86f5345be8590943d0d95
+  tags:
+    - website
+    - benchmarks
+  priority: medium
+description: |
+  The user benchmarked a local model (Qwen4-35B-A3B served by llama.cpp and
+  driven through OpenCode) on the published Support Triage protocol and wants
+  it on https://maidrunner.dev/benchmarks/ beside the Claude, Gemini, and GPT
+  rows, with the local runtime settings shown in their own section because
+  they can change the result.
+
+  This extends the merged contracts of
+  manifests/website-benchmarks-page.manifest.yaml, its follow-ups, and
+  manifests/website-agent-access.manifest.yaml. It is additive with its own
+  test files; nothing those contracts declare is removed.
+
+  User decisions (2026-12-07):
+  - Board row per effort is the highest-composite attempt, labelled "best of
+    N attempts". The median-attempt alternative was offered and declined.
+    Because cloud rows are single attempts, the limits text must say that a
+    best-of-N row is compared with single-attempt rows.
+  - Family key "qwen", label "Qwen (OpenCode + llama.cpp)".
+  - Publish the current data now (Low 6 attempts, High 4, Off 1, and the
+    Xhigh attempts completed at import time; more Xhigh repeats were still
+    running at drafting) and re-import when the remaining repeats finish.
+
+  Design choices and why:
+  - Repeated attempts are stored as runs with attempt "repeat"; exactly one is
+    current. Validation requires the current repeat to be the
+    highest-composite completed attempt of its configuration (earliest on a
+    tie), so "best" is checked from the data and cannot be hand-claimed. A
+    configuration may not mix "repeat" with other attempt kinds; without
+    repeats the existing "current is the newest" rule is unchanged.
+  - Attempt count, median, and range are computed (attempt_summary), like the
+    composite and totals already are, so they cannot drift from the runs.
+  - Runtime settings live in an optional top-level "localRuntimes" list. Each
+    parameter records its source, "run-record" or "machine-config", because
+    sampler settings, context size, quantization label, and GPU are not in the
+    maid-bench run records; the page shows that distinction.
+  - "off" joins the efforts (thinking closed by the server).
+  - The "best of N attempts" label and the agent 'attempts' object appear only
+    for a study with at least two attempts, and the page label only on a
+    completed board row; a one-attempt study reads like a single run. The
+    attempts tables list every repeat run of any family; the runtime table
+    needs a localRuntimes entry. Either one makes the section appear.
+  - A local run's recordedAt comes from the record's started_at (the run id
+    stamp can be a second earlier); the board id uses the run id stamp like
+    add_run does.
+  - import_local_benchmark_run rejects a record whose baseline_commit or
+    timeout_seconds differs from the board, so a run of another protocol
+    cannot join the board.
+  - The agent document keeps schema_version "1": runs gain a nullable
+    "attempts" object and the document gains "local_runtimes", following the
+    2026-12-07 decision for the "about" addition. A bump is a separate
+    decision for the user.
+  - add_run keeps its signature; repeats use a new add_repeat_attempt so the
+    merged importer contract is not changed.
+  - Local records come from run.json through run_from_local_record. A record
+    without a known review category, or one that did not complete, is rejected
+    unless the operator passes an explicit outcome.
+
+  Out of scope: recording sampler and hardware settings inside maid-bench run
+  records, moving the Qwen producer scripts into maid-bench, and bumping the
+  agent schema version.
+temptations:
+  - risk: "Do not store the attempt count, median, range, or a 'best' flag in the snapshot to make the label easy to render."
+    instead: "Compute them from the repeat runs with repeat_attempts, best_repeat_attempt, and attempt_summary, and let validation reject a current repeat that is not the best."
+  - risk: "Do not drop the current-is-newest rule for every configuration to let the oldest Low attempt be current."
+    instead: "Apply the best-attempt rule only to configurations whose runs are repeats; keep the newest rule everywhere else (test_validation_still_rejects_a_stale_current_run_without_repeats)."
+  - risk: "Do not hand-edit website/benchmarks/index.html, llms.txt, benchmarks.md, or agents/*.json to add the Qwen rows or the local section."
+    instead: "Import the runs with scripts/import_benchmark_run.py and regenerate with scripts/render_benchmarks_page.py; the drift tests compare the published files with the render."
+  - risk: "Do not present machine-configuration values (sampler, context size, GPU) as if the run records proved them."
+    instead: "Give every localRuntimes parameter its real source and render the 'Recorded in' column from it."
+  - risk: "Do not edit existing shared test files to make room for the new family unless an assertion contradicts the approved behaviour."
+    instead: "Keep new assertions in the two new test files; if a shared test must change, change only the contradicted assertion and reconcile each affected plan lock with maid plan revise --preserve-red-evidence."
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: repeat_attempts
+          description: "Every run with attempt 'repeat' in the given run's configuration (family, model, effort), oldest first; empty when the run is not part of a repeat study."
+          args:
+            - name: campaign
+              type: dict
+            - name: run
+              type: dict
+          returns: "list[dict]"
+        - kind: function
+          name: best_repeat_attempt
+          description: "The highest-composite completed repeat of the run's configuration, earliest recordedAt on a tie; the newest repeat when none completed; None when the run is not part of a repeat study."
+          args:
+            - name: campaign
+              type: dict
+            - name: run
+              type: dict
+          returns: "dict | None"
+        - kind: function
+          name: attempt_summary
+          description: "For a run in a repeat study: {'count', 'completed', 'composite': {'median','min','max'}, 'checks_passed': {'median','min','max'}} over the completed attempts (median is the mean of the middle pair for an even count; both statistics are None when no attempt completed); None otherwise."
+          args:
+            - name: campaign
+              type: dict
+            - name: run
+              type: dict
+          returns: "dict | None"
+        - kind: function
+          name: validate_benchmark_campaign
+          description: "Now also accepts family 'qwen', effort 'off', attempt 'repeat', and an optional localRuntimes list; rejects a current repeat that is not the best attempt, a configuration mixing repeats with other attempts, and a malformed or orphaned local runtime."
+          args:
+            - name: campaign
+              type: dict
+          returns: None
+        - kind: function
+          name: render_benchmarks_html
+          description: "Now also marks best-of-N board rows and renders the local models section (runtime parameters, attempts per configuration, every attempt) before Coverage and limits."
+          args:
+            - name: campaign
+              type: dict
+          returns: str
+    - path: scripts/render_agent_surfaces.py
+      artifacts:
+        - kind: function
+          name: build_agent_benchmarks
+          description: "Runs now carry 'attempts' (null unless the run's repeat study has at least two attempts; otherwise count, completed, selection 'best', and composite and checks-passed median/min/max, each null when no attempt completed; composite statistics rounded to 2 decimals) and the document carries 'local_runtimes'."
+          args:
+            - name: campaign
+              type: dict
+          returns: dict
+        - kind: function
+          name: agent_benchmarks_schema
+          description: "Schema now declares the nullable run 'attempts' object, the 'local_runtimes' list with a closed parameter source enum, and the 'off' effort."
+          args: []
+          returns: dict
+        - kind: function
+          name: render_benchmarks_markdown
+          description: "Now also states which rows are the best of repeated attempts and lists local runtime parameters with where each is recorded."
+          args:
+            - name: document
+              type: dict
+          returns: str
+        - kind: function
+          name: render_llms_txt
+          description: "Now says that some rows are the best of repeated attempts when the document has any."
+          args:
+            - name: document
+              type: dict
+          returns: str
+    - path: scripts/import_benchmark_run.py
+      artifacts:
+        - kind: function
+          name: run_from_local_record
+          description: "Turn a maid-bench local run.json record into a board run (family and client from the record's client, checks from grade.results, review from review_category, recordedAt from started_at). Raises ValueError for a null or missing grade, active_seconds, or fresh_tokens even with an explicit outcome, an unreadable started_at, an unknown client, a missing or unknown review category, a missing token count, or a run that did not complete without an explicit status and review."
+          args:
+            - name: record
+              type: dict
+            - name: model_name
+              type: str
+            - name: status
+              type: "str | None"
+              default: "None"
+            - name: review
+              type: "str | None"
+              default: "None"
+            - name: notes
+              type: "list[str] | None"
+              default: "None"
+          returns: dict
+        - kind: function
+          name: add_repeat_attempt
+          description: "Return a new snapshot with the run added as a repeat attempt of its configuration: an existing single run becomes a repeat, and the best attempt is made current. Rejects a record already on the board, a model name differing only in spelling from one on the board, and a configuration that has replaced runs."
+          args:
+            - name: campaign
+              type: dict
+            - name: run
+              type: dict
+            - name: today
+              type: date
+          returns: dict
+        - kind: function
+          name: import_local_benchmark_run
+          description: "Read run.json from a local run folder, add it to the snapshot (as a repeat attempt when repeat is true), and re-render the page; the snapshot is restored if rendering fails. Rejects a record whose baseline_commit or timeout_seconds differs from the board."
+          args:
+            - name: website_dir
+              type: Path
+            - name: run_dir
+              type: Path
+            - name: model_name
+              type: str
+            - name: today
+              type: date
+            - name: repeat
+              type: bool
+              default: "False"
+            - name: notes
+              type: "list[str] | None"
+              default: "None"
+            - name: status
+              type: "str | None"
+              default: "None"
+            - name: review
+              type: "str | None"
+              default: "None"
+          returns: dict
+  scope:
+    - path: website/data/benchmarks-support-triage.json
+      reason: "Adds the Qwen runs, the localRuntimes entry, and the updated limits and semantics text."
+    - path: website/benchmarks/index.html
+      reason: "Regenerated block; og and twitter descriptions name the local family."
+    - path: website/index.html
+      reason: "Homepage benchmark card names the local family."
+    - path: website/styles.css
+      reason: "Fourth family colour in every per-family rule; local section table styles."
+    - path: website/agent-tools.js
+      reason: "Family examples include qwen; the Off effort label; the recommendation reason says when its row is the best of repeated attempts."
+    - path: website/llms.txt
+      reason: "Generated."
+    - path: website/benchmarks.md
+      reason: "Generated."
+    - path: website/agents/benchmarks.json
+      reason: "Generated."
+    - path: website/agents/benchmarks.schema.json
+      reason: "Generated."
+    - path: website/README.md
+      reason: "Document --local-record, --repeat, and the localRuntimes block."
+  create:
+    - path: tests/test_benchmarks_local_family.py
+      artifacts:
+        - kind: test_function
+          name: test_validation_accepts_the_qwen_family_and_the_off_effort
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_accepts_the_best_repeat_as_current_when_it_is_the_oldest
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_current_repeat_that_is_not_the_best_attempt
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_configuration_mixing_repeats_with_other_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_still_rejects_a_stale_current_run_without_repeats
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_accepts_local_runtime_parameters
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_parameter_with_an_unknown_source
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_without_parameters
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_for_a_model_without_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_local_runtimes_that_are_not_a_list
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_parameter_without_a_value
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_without_a_summary
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_for_an_unknown_family
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_a_local_runtime_value_spanning_lines
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_validation_rejects_two_local_runtimes_for_one_model
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_attempts_lists_a_configurations_attempts_oldest_first
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_attempts_is_empty_for_a_single_attempt_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_repeat_attempt_is_the_highest_composite_completed_attempt
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_repeat_attempt_takes_the_earliest_on_equal_composites
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_repeat_attempt_ignores_attempts_that_did_not_complete
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_repeat_attempt_is_none_for_a_single_attempt_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_attempt_summary_reports_count_median_and_range
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_attempt_summary_takes_the_mean_of_the_middle_pair_for_an_even_count
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_attempt_summary_counts_but_does_not_score_incomplete_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_attempt_summary_is_none_for_a_single_attempt_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_repeat_attempt_is_the_newest_when_no_attempt_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_attempt_summary_has_no_statistics_when_no_attempt_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_attempt_summary_of_a_one_attempt_study_counts_one
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_marks_the_completed_row_as_best_of_its_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_marks_the_podium_card_as_best_of_its_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_marks_the_family_table_cell_as_best_of_its_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_does_not_mark_single_attempt_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_updates_paragraph_matches_the_local_rows
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_hidden_checks_note_does_not_call_every_bar_a_single_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_keeps_repeat_attempts_out_of_earlier_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_lists_every_attempt_and_marks_the_board_row
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_shows_each_attempts_checks_and_composite
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_summarises_attempts_per_configuration
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_shows_local_runtime_parameters_with_where_each_is_recorded
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_says_the_gpu_comes_from_the_machine_not_the_service_file
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_puts_the_local_section_before_coverage_and_limits
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_has_no_local_section_without_local_data
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_gives_the_qwen_family_its_own_preset
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_escapes_local_runtime_values
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_does_not_mark_a_study_with_one_attempt
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_does_not_mark_a_board_row_that_did_not_complete
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_lists_repeat_attempts_of_a_cloud_family_without_local_settings
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_shows_local_settings_for_a_model_without_repeat_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_reports_attempts_for_a_best_of_row
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_attempts_is_null_for_single_attempt_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_carries_local_runtimes
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_has_an_empty_local_runtimes_list_without_local_data
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_with_local_data_matches_its_schema
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_schema_rejects_an_unknown_parameter_source
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_markdown_states_attempts_and_local_parameters
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_best_by_model_summary_marks_every_best_of_row_it_names
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_llms_txt_says_which_rows_are_the_best_of_repeated_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_rounds_the_median_of_an_even_number_of_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_attempts_is_null_for_a_study_with_one_attempt
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_document_attempts_has_null_statistics_when_none_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommendation_says_when_its_row_is_the_best_of_repeated_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommendation_for_a_single_attempt_row_does_not_mention_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_recommendation_names_the_off_effort
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_snapshot_has_the_qwen_model_at_four_efforts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_qwen_board_rows_are_the_best_of_their_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_qwen_runs_match_the_recorded_attempts
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_qwen_low_board_row_is_the_first_recorded_attempt
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_sampler_rows_are_marked_as_server_defaults
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_agent_markdown_defines_the_recorded_in_column
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_stylesheet_podium_text_colour_for_qwen_is_readable
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_client_setting_states_only_what_the_run_record_holds
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_snapshot_describes_the_qwen_runtime
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_limits_no_longer_say_repeats_were_not_measured
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_page_shows_the_local_model_section
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_descriptions_name_the_local_family
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_stylesheet_has_a_colour_for_every_family_on_the_board
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_page_gives_each_family_a_distinct_legend_colour
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_section_does_not_widen_the_page_on_a_phone
+          args: []
+          returns: None
+    - path: tests/test_import_local_benchmark_run.py
+      artifacts:
+        - kind: test_function
+          name: test_local_record_becomes_a_qwen_opencode_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_keeps_its_checks_time_tokens_and_review
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_reports_no_quota_and_no_cost
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_carries_notes
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_from_an_unknown_client_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_with_an_unknown_review_category_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_without_a_review_category_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_that_did_not_complete_needs_an_explicit_outcome
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_without_a_token_count_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_needs_a_display_model_name
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_still_in_progress_is_rejected_even_with_an_outcome
+          args:
+            - name: field
+              type: str
+          returns: None
+        - kind: test_function
+          name: test_local_record_still_in_progress_is_not_told_to_pass_an_outcome
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_with_an_unreadable_start_time_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_with_a_start_time_without_an_offset_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_converts_a_start_time_from_another_offset_to_utc
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_local_record_whose_grading_failed_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_first_attempt_of_a_new_configuration_is_the_board_row
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_turns_a_single_run_into_a_repeat_study
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_with_a_lower_composite_leaves_the_board_row
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_with_a_higher_composite_becomes_the_board_row
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_an_older_better_repeat_can_be_added_after_a_newer_one
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeats_of_one_effort_leave_other_efforts_alone
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_gives_the_attempt_a_board_id
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_does_not_change_the_board_it_was_given
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_of_a_record_already_on_the_board_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_on_a_configuration_with_a_replaced_run_is_rejected
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_removes_the_configuration_from_the_not_run_list
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_rejects_a_model_name_that_differs_only_in_spelling
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_repeat_rejects_a_run_the_board_cannot_hold
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_updates_the_snapshot_and_the_page
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_repeats_show_the_best_attempt_on_the_page
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_second_attempt_without_the_repeat_flag_is_rejected
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_passes_notes_and_an_explicit_outcome
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_leaves_files_untouched_on_a_bad_record
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_restores_the_snapshot_when_the_page_cannot_render
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_without_a_run_record_is_rejected
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_rejects_a_record_from_a_different_protocol
+          args:
+            - name: tmp_path
+              type: Path
+            - name: field
+              type: str
+            - name: value
+              type: object
+          returns: None
+        - kind: test_function
+          name: test_import_local_run_rejects_a_run_file_that_is_not_a_record
+          args:
+            - name: tmp_path
+              type: Path
+          returns: None
+        - kind: test_function
+          name: test_importer_help_lists_the_local_record_flags
+          args: []
+          returns: None
+  read:
+    - tests/test_benchmarks_criteria_presets.py
+    - tests/test_import_benchmark_run.py
+    - tests/test_website_agent_surfaces.py
+    - website/script.js
+    - tests/support/agent_tools_harness.cjs
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_local_family.py
+  - uv run python -m pytest -q tests/test_import_local_benchmark_run.py
+  - uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_benchmarks_criteria_presets.py tests/test_benchmarks_december_runs.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_agent_surfaces.py tests/test_website_agent_tools.py tests/test_website_mcp_endpoint.py tests/test_agent_surfaces_about.py tests/test_benchmarks_page_explainer.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py
+  - uv run maid validate manifests/website-benchmarks-local-family.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-07T07:45:00Z"
+  summary: "The /benchmarks/ board has a fourth family, Qwen (OpenCode + llama.cpp), with 14 recorded Qwen4-35B-A3B runs: Low best of 6 attempts (90.11), XHigh best of 3 (80.79), High best of 4 (73.74), and a single Off attempt (73.01). Repeat attempts are stored as runs with attempt 'repeat'; validation requires the current one to be the highest-composite completed attempt, and the page, agent JSON, Markdown, llms.txt, and the recommendation tool mark such rows 'best of N attempts'. A generated section lists the local runtime settings with where each is recorded, plus every attempt and the median and range per configuration. scripts/import_benchmark_run.py imports maid-bench local run.json records with --local-record and --repeat."
+  rationale: "The user chose the best attempt as the board row with a visible label over the median attempt, the family key qwen, and publishing the available data now. Because cloud rows are single attempts, the limits text, the hidden-checks chart note, and the static Updates paragraph say that a labelled row had more chances. Attempt statistics are computed from the stored attempts so they cannot drift. Sampler rows are marked as server defaults because the proxy forwarded request bodies unchanged and did not log sampler fields. The agent schema stays at version 1 with additive fields; a bump is the user's decision. Later XHigh and Off attempts are imported in a later change by the user's instruction."
+  lessons:
+    - lesson_type: review
+      summary: "Four review rounds each found a user-facing sentence the new data made false (a chart note, source labels in the runtime table, a hand-written paragraph outside the generated block, sampler values presented as what the runs used). When a change adds a new kind of row to a published page, search every generated and hand-written sentence about what a row is before the first review."
+      tags:
+        - website
+        - implementation-review
+      paths:
+        - scripts/render_benchmarks_page.py
+        - website/benchmarks/index.html
+        - website/data/benchmarks-support-triage.json
+    - lesson_type: validation
+      summary: "Deep maid verify failed its knockout stage with 'Knockout snapshot command changed source project inputs' while a reviewer subagent ran pytest in the same working tree, and passed when rerun alone. Do not run maid verify --profile deep concurrently with anything that runs tests in the tree."
+      tags:
+        - maid-verify
+        - knockout
+      paths:
+        - manifests/website-benchmarks-local-family.manifest.yaml
+    - lesson_type: testing
+      summary: "Deep verify reports E210 for acceptance tests whose only statement is a call that must not raise; write them as 'assert validate(...) is None' or collect validator errors and assert the list is empty before locking."
+      tags:
+        - testing
+        - plan-lock
+      paths:
+        - tests/test_benchmarks_local_family.py
+    - lesson_type: design
+      summary: "The dataviz reference palette has no fourth slot that passes all-pairs CVD and normal-vision checks with the three family colours in use; a search with the same validator found #7328ff, which passes every check for marks but needs a lighter step (#a48cff) where the family colour is used as text."
+      tags:
+        - website
+        - colour
+      paths:
+        - website/styles.css
+    - lesson_type: validation
+      summary: "CI on Python 3.10 failed one new test after local validation on 3.12 passed: datetime.fromisoformat on 3.10 rejects a one-digit fractional second and a trailing Z. The importer now normalises the timestamp first. Run date-parsing tests under the oldest supported Python before pushing."
+      tags:
+        - ci
+        - python-3.10
+      paths:
+        - scripts/import_benchmark_run.py
+  review_notes:
+    - source: plan-review-subagent
+      severity: needs-revision
+      summary: "Applied before lock: tests for in-progress records with null fields, recordedAt taken from started_at, published runs pinned to the recorded attempts, one-attempt and zero-completed studies, even attempt counts against the agent schema, repeat studies of a cloud family, the agent tool label and reason, CLI help flags, and every per-family CSS selector."
+    - source: implementation-review-subagent
+      severity: ready
+      summary: "Rounds one to four returned needs changes or needs discussion; every finding was fixed and pinned by a test (lock revisions 3 to 7, all additive, red evidence preserved). Round five returned ready with five advisories."
+    - source: deferred-follow-ups
+      severity: ready
+      summary: "Not applied after the ready verdict: xhigh-repeats/repeat-03 has completed and would become the XHigh row at 88.41 (best of 4) when imported with --repeat; the limits text could say the harness ran OpenCode under bwrap; a non-string client in a record raises TypeError instead of ValueError; an explicit --status/--review silently overrides a completed record's own review category, and the importer does not read the record's errors or independent verification fields; the Markdown intro says 'highest-composite completed attempt' even for a study with none completed. The Qwen producer scripts still live only under /tmp, and maid-bench run records do not store sampler or hardware settings."
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_local_family.py, tests/test_import_local_benchmark_run.py]
+      status: passed
+      summary: "126 passed; red evidence at the initial lock was 102 failed, 3 passed."
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/]
+      status: passed
+      summary: "6959 passed, 20 skipped."
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: "Exit 0; implementation mode PASS for this manifest."
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: "Exit 0; all manifest validation commands passed."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "48576898", --summary]
+      status: passed
+      summary: "PASS, 0 blocking, 11 stages including artifact coverage and knockout; only the existing E307 warning for maid_runner/core/ts_compiler_resolver.cjs."

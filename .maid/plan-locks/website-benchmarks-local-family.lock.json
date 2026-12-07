@@ -1,0 +1,1792 @@
+{
+  "manifest_path": "manifests/website-benchmarks-local-family.manifest.yaml",
+  "manifest_hash": "sha256-contract:590f9cba5a04fe41812a0f21efcdf59f7a1cbe7decbf7703c78ddd608b1033c0",
+  "test_hashes": {
+    "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+    "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+    "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+    "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:dc4ed6c4616bd07543ac98404114e0c41b57aae556a9d4459f8aa0a9e8d33d29",
+    "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:665284d721a4417e006571043e974f123a9fe65c3eafc84ba5090d6ef999391a",
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+    "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+    "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+    "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+    "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+    "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+    "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+  },
+  "created_at": "2026-12-07T05:15:45.198303+00:00",
+  "revision": 7,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:821737d3ecee90486bafff2de8523c18080843a47bb93c9ccfedb46ffbfc2f62",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:76074528e558983e15b9823db9fa0afecb903fd06c0601d7d76e444b0c779076",
+        "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:5ba825cf485f3af493be5442ccfc8c246e3dbd7e3c6c198a337e9570beae469c",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-07T05:17:02.714943+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-benchmarks-local-family.manifest.yaml -> manifests/website-benchmarks-local-family.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/website-benchmarks-local-family.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/website-benchmarks-local-family.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:807a1744802ec5dda70e125e2009cca256577a71e811e591210b700934abaec2",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:76074528e558983e15b9823db9fa0afecb903fd06c0601d7d76e444b0c779076",
+        "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:5ba825cf485f3af493be5442ccfc8c246e3dbd7e3c6c198a337e9570beae469c",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-07T05:32:29.711179+00:00",
+      "reason": "Add explicit assertions to four acceptance tests flagged E210 by deep verify; behaviour under test is unchanged",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:807a1744802ec5dda70e125e2009cca256577a71e811e591210b700934abaec2",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:5965eb8a687d09c6b1516b22773d9fd54970281d597e1df584cae65731787c0c",
+        "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:5ba825cf485f3af493be5442ccfc8c246e3dbd7e3c6c198a337e9570beae469c",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-07T05:42:15.820019+00:00",
+      "reason": "Implementation review: add tests for the hidden-checks chart note, timezone-less and ungraded local records, and multi-line runtime values",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_benchmarks_local_family.py:test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats",
+          "tests/test_benchmarks_local_family.py:test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats:returns=None",
+          "tests/test_benchmarks_local_family.py:test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts",
+          "tests/test_benchmarks_local_family.py:test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts:returns=None",
+          "tests/test_benchmarks_local_family.py:test_published_hidden_checks_note_does_not_call_every_bar_a_single_run",
+          "tests/test_benchmarks_local_family.py:test_published_hidden_checks_note_does_not_call_every_bar_a_single_run:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_published_hidden_checks_note_does_not_call_every_bar_a_single_run:returns=None",
+          "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_value_spanning_lines",
+          "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_value_spanning_lines:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_value_spanning_lines:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_local_record_converts_a_start_time_from_another_offset_to_utc",
+          "tests/test_import_local_benchmark_run.py:test_local_record_converts_a_start_time_from_another_offset_to_utc:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_local_record_converts_a_start_time_from_another_offset_to_utc:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_local_record_whose_grading_failed_is_rejected",
+          "tests/test_import_local_benchmark_run.py:test_local_record_whose_grading_failed_is_rejected:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_local_record_whose_grading_failed_is_rejected:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_local_record_with_a_start_time_without_an_offset_is_rejected",
+          "tests/test_import_local_benchmark_run.py:test_local_record_with_a_start_time_without_an_offset_is_rejected:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_local_record_with_a_start_time_without_an_offset_is_rejected:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7a171c2146c6b4aae8cf0acaac8d8ae66031cdb2c12144938391f030b37ab813",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:2c0e6aa8ba534274098d681d430a9a1ab29cba363a9cf7bf0dfdaf85d413a4f6",
+        "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:2bf6656decb6990238f26028e4c83800f0513161fb760ebe72e388a19ad7237f",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-07T05:58:49.081247+00:00",
+      "reason": "Second implementation review: pin the XHigh repeat, the corrected source wording, the best-of marker in model summaries, and the --repeat hint",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_benchmarks_local_family.py:test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row",
+          "tests/test_benchmarks_local_family.py:test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row:returns=None",
+          "tests/test_benchmarks_local_family.py:test_published_client_setting_states_only_what_the_run_record_holds",
+          "tests/test_benchmarks_local_family.py:test_published_client_setting_states_only_what_the_run_record_holds:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_published_client_setting_states_only_what_the_run_record_holds:returns=None",
+          "tests/test_benchmarks_local_family.py:test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox",
+          "tests/test_benchmarks_local_family.py:test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox:returns=None",
+          "tests/test_benchmarks_local_family.py:test_render_says_the_gpu_comes_from_the_machine_not_the_service_file",
+          "tests/test_benchmarks_local_family.py:test_render_says_the_gpu_comes_from_the_machine_not_the_service_file:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_render_says_the_gpu_comes_from_the_machine_not_the_service_file:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag",
+          "tests/test_import_local_benchmark_run.py:test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:f597ff9924e20734ef401826e3641d41be19cadc8045545d78a8d8a608abf277",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:d0156bba19cb0be13e8e4ffd8fb03bf4c315eedeac7cc6ec83177cbb11821997",
+        "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:4fa223bbb96bce6d18cc08a8d1716255768e10504e7a89f5ee675212efab4cd4",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-07T06:09:50.344732+00:00",
+      "reason": "Third implementation review: pin the Updates paragraph, per-model summary markers, unfinished-study wording, in-progress and non-object record errors, and the third XHigh attempt",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_benchmarks_local_family.py:test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt",
+          "tests/test_benchmarks_local_family.py:test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt:returns=None",
+          "tests/test_benchmarks_local_family.py:test_best_by_model_summary_marks_every_best_of_row_it_names",
+          "tests/test_benchmarks_local_family.py:test_best_by_model_summary_marks_every_best_of_row_it_names:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_best_by_model_summary_marks_every_best_of_row_it_names:returns=None",
+          "tests/test_benchmarks_local_family.py:test_published_updates_paragraph_matches_the_local_rows",
+          "tests/test_benchmarks_local_family.py:test_published_updates_paragraph_matches_the_local_rows:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_published_updates_paragraph_matches_the_local_rows:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record",
+          "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record:arg=tmp_path:type=Path:default=None",
+          "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_not_told_to_pass_an_outcome",
+          "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_not_told_to_pass_an_outcome:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_not_told_to_pass_an_outcome:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:00598144b24f6c1f53daf5faaf3a686f82bacdbebcc26332a36d61c8c5055f55",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_criteria_presets.py": "sha256-pyast:v2:26139f77c95cf86a6f5addb8b323d7e318dcdb9d80d1f326e887043406720b45",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:fb62e37629b9deeb956c6c1309641206b2cbdd234700c046787a0851737200b2",
+        "tests/test_import_local_benchmark_run.py": "sha256-pyast:v2:e0e02f85e4ec8e5e5f212e0237d8c550fb7dc1a37b45d8b6c4845a9caf614445",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-07T06:24:50.474331+00:00",
+      "reason": "Fourth implementation review: mark sampler rows as server defaults, define the source labels on every surface, readable podium colour, refuse a second local attempt without --repeat",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/test_benchmarks_local_family.py:test_agent_markdown_defines_the_recorded_in_column",
+          "tests/test_benchmarks_local_family.py:test_agent_markdown_defines_the_recorded_in_column:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_agent_markdown_defines_the_recorded_in_column:returns=None",
+          "tests/test_benchmarks_local_family.py:test_published_sampler_rows_are_marked_as_server_defaults",
+          "tests/test_benchmarks_local_family.py:test_published_sampler_rows_are_marked_as_server_defaults:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_published_sampler_rows_are_marked_as_server_defaults:returns=None",
+          "tests/test_benchmarks_local_family.py:test_stylesheet_podium_text_colour_for_qwen_is_readable",
+          "tests/test_benchmarks_local_family.py:test_stylesheet_podium_text_colour_for_qwen_is_readable:kind=test_function",
+          "tests/test_benchmarks_local_family.py:test_stylesheet_podium_text_colour_for_qwen_is_readable:returns=None",
+          "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected",
+          "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected:arg=tmp_path:type=Path:default=None",
+          "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected:kind=test_function",
+          "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-07T05:18:18.960053+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_local_family.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/test_benchmarks_local_family.py::test_agent_markdown_states_attempts_and_local_parameters\nFAILED tests/test_benchmarks_local_family.py::test_llms_txt_says_which_rows_are_the_best_of_repeated_attempts\nFAILED tests/test_benchmarks_local_family.py::test_agent_document_rounds_the_median_of_an_even_number_of_attempts\nFAILED tests/test_benchmarks_local_family.py::test_agent_document_attempts_is_null_for_a_study_with_one_attempt\nFAILED tests/test_benchmarks_local_family.py::test_agent_document_attempts_has_null_statistics_when_none_completed\nFAILED tests/test_benchmarks_local_family.py::test_recommendation_says_when_its_row_is_the_best_of_repeated_attempts\nFAILED tests/test_benchmarks_local_family.py::test_recommendation_for_a_single_attempt_row_does_not_mention_attempts\nFAILED tests/test_benchmarks_local_family.py::test_recommendation_names_the_off_effort\nFAILED tests/test_benchmarks_local_family.py::test_published_snapshot_has_the_qwen_model_at_four_efforts\nFAILED tests/test_benchmarks_local_family.py::test_published_qwen_board_rows_are_the_best_of_their_attempts\nFAILED tests/test_benchmarks_local_family.py::test_published_qwen_runs_match_the_recorded_attempts\nFAILED tests/test_benchmarks_local_family.py::test_published_qwen_low_board_row_is_the_first_recorded_attempt\nFAILED tests/test_benchmarks_local_family.py::test_published_snapshot_describes_the_qwen_runtime\nFAILED tests/test_benchmarks_local_family.py::test_published_limits_no_longer_say_repeats_were_not_measured\nFAILED tests/test_benchmarks_local_family.py::test_published_page_shows_the_local_model_section\nFAILED tests/test_benchmarks_local_family.py::test_published_descriptions_name_the_local_family\nFAILED tests/test_benchmarks_local_family.py::test_stylesheet_has_a_colour_for_every_family_on_the_board\nFAILED tests/test_benchmarks_local_family.py::test_page_gives_each_family_a_distinct_legend_colour\nFAILED tests/test_benchmarks_local_family.py::test_local_section_does_not_widen_the_page_on_a_phone\n66 failed, 3 passed in 2.84s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_import_local_benchmark_run.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/test_import_local_benchmark_run.py::test_repeat_with_a_higher_composite_becomes_the_board_row\nFAILED tests/test_import_local_benchmark_run.py::test_an_older_better_repeat_can_be_added_after_a_newer_one\nFAILED tests/test_import_local_benchmark_run.py::test_repeats_of_one_effort_leave_other_efforts_alone\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_gives_the_attempt_a_board_id\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_does_not_change_the_board_it_was_given\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_of_a_record_already_on_the_board_is_rejected\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_on_a_configuration_with_a_replaced_run_is_rejected\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_removes_the_configuration_from_the_not_run_list\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_rejects_a_model_name_that_differs_only_in_spelling\nFAILED tests/test_import_local_benchmark_run.py::test_repeat_rejects_a_run_the_board_cannot_hold\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_updates_the_snapshot_and_the_page\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_repeats_show_the_best_attempt_on_the_page\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_passes_notes_and_an_explicit_outcome\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_leaves_files_untouched_on_a_bad_record\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_restores_the_snapshot_when_the_page_cannot_render\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_without_a_run_record_is_rejected\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_rejects_a_record_from_a_different_protocol[baseline_commit-1111111111111111111111111111111111111111]\nFAILED tests/test_import_local_benchmark_run.py::test_import_local_run_rejects_a_record_from_a_different_protocol[timeout_seconds-7200]\nFAILED tests/test_import_local_benchmark_run.py::test_importer_help_lists_the_local_record_flags\n36 failed in 0.21s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_benchmarks_criteria_presets.py tests/test_benchmarks_december_runs.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_agent_surfaces.py tests/test_website_agent_tools.py tests/test_website_mcp_endpoint.py tests/test_agent_surfaces_about.py tests/test_benchmarks_page_explainer.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 30%]\n........................................................................ [ 61%]\n........................................................................ [ 92%]\n.................                                                        [100%]\n233 passed in 67.73s (0:01:07)",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/website-benchmarks-local-family.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:arg=campaign:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:arg=run:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:arg=today:type=date:default=None",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:kind=function",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:returns=dict",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=model_name:type=str:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=notes:type=list[str] | None:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=repeat:type=bool:default=False",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=review:type=str | None:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=run_dir:type=Path:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=status:type=str | None:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=today:type=date:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:arg=website_dir:type=Path:default=None",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:kind=function",
+      "scripts/import_benchmark_run.py:function:import_local_benchmark_run:returns=dict",
+      "scripts/import_benchmark_run.py:function:run_from_local_record",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:arg=model_name:type=str:default=None",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:arg=notes:type=list[str] | None:default=None",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:arg=record:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:arg=review:type=str | None:default=None",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:arg=status:type=str | None:default=None",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:kind=function",
+      "scripts/import_benchmark_run.py:function:run_from_local_record:returns=dict",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema:kind=function",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema:returns=dict",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:arg=campaign:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:kind=function",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:returns=dict",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:arg=document:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:kind=function",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:returns=str",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:arg=document:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:kind=function",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:returns=str",
+      "scripts/render_benchmarks_page.py:function:attempt_summary",
+      "scripts/render_benchmarks_page.py:function:attempt_summary:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:attempt_summary:arg=run:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:attempt_summary:kind=function",
+      "scripts/render_benchmarks_page.py:function:attempt_summary:returns=dict | None",
+      "scripts/render_benchmarks_page.py:function:best_repeat_attempt",
+      "scripts/render_benchmarks_page.py:function:best_repeat_attempt:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:best_repeat_attempt:arg=run:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:best_repeat_attempt:kind=function",
+      "scripts/render_benchmarks_page.py:function:best_repeat_attempt:returns=dict | None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str",
+      "scripts/render_benchmarks_page.py:function:repeat_attempts",
+      "scripts/render_benchmarks_page.py:function:repeat_attempts:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:repeat_attempts:arg=run:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:repeat_attempts:kind=function",
+      "scripts/render_benchmarks_page.py:function:repeat_attempts:returns=list[dict]",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:kind=function",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_has_null_statistics_when_none_completed",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_has_null_statistics_when_none_completed:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_has_null_statistics_when_none_completed:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_is_null_for_a_study_with_one_attempt",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_is_null_for_a_study_with_one_attempt:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_is_null_for_a_study_with_one_attempt:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_is_null_for_single_attempt_runs",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_is_null_for_single_attempt_runs:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_attempts_is_null_for_single_attempt_runs:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_carries_local_runtimes",
+      "tests/test_benchmarks_local_family.py:test_agent_document_carries_local_runtimes:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_carries_local_runtimes:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_has_an_empty_local_runtimes_list_without_local_data",
+      "tests/test_benchmarks_local_family.py:test_agent_document_has_an_empty_local_runtimes_list_without_local_data:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_has_an_empty_local_runtimes_list_without_local_data:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_reports_attempts_for_a_best_of_row",
+      "tests/test_benchmarks_local_family.py:test_agent_document_reports_attempts_for_a_best_of_row:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_reports_attempts_for_a_best_of_row:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_rounds_the_median_of_an_even_number_of_attempts",
+      "tests/test_benchmarks_local_family.py:test_agent_document_rounds_the_median_of_an_even_number_of_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_rounds_the_median_of_an_even_number_of_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_document_with_local_data_matches_its_schema",
+      "tests/test_benchmarks_local_family.py:test_agent_document_with_local_data_matches_its_schema:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_document_with_local_data_matches_its_schema:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_defines_the_recorded_in_column",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_defines_the_recorded_in_column:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_defines_the_recorded_in_column:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_states_attempts_and_local_parameters",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_states_attempts_and_local_parameters:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_markdown_states_attempts_and_local_parameters:returns=None",
+      "tests/test_benchmarks_local_family.py:test_agent_schema_rejects_an_unknown_parameter_source",
+      "tests/test_benchmarks_local_family.py:test_agent_schema_rejects_an_unknown_parameter_source:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_agent_schema_rejects_an_unknown_parameter_source:returns=None",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_counts_but_does_not_score_incomplete_attempts",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_counts_but_does_not_score_incomplete_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_counts_but_does_not_score_incomplete_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_has_no_statistics_when_no_attempt_completed",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_has_no_statistics_when_no_attempt_completed:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_has_no_statistics_when_no_attempt_completed:returns=None",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_is_none_for_a_single_attempt_run",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_is_none_for_a_single_attempt_run:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_is_none_for_a_single_attempt_run:returns=None",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_of_a_one_attempt_study_counts_one",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_of_a_one_attempt_study_counts_one:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_of_a_one_attempt_study_counts_one:returns=None",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_reports_count_median_and_range",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_reports_count_median_and_range:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_reports_count_median_and_range:returns=None",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_takes_the_mean_of_the_middle_pair_for_an_even_count",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_takes_the_mean_of_the_middle_pair_for_an_even_count:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_attempt_summary_takes_the_mean_of_the_middle_pair_for_an_even_count:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_by_model_summary_marks_every_best_of_row_it_names",
+      "tests/test_benchmarks_local_family.py:test_best_by_model_summary_marks_every_best_of_row_it_names:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_by_model_summary_marks_every_best_of_row_it_names:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row",
+      "tests/test_benchmarks_local_family.py:test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_ignores_attempts_that_did_not_complete",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_ignores_attempts_that_did_not_complete:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_ignores_attempts_that_did_not_complete:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_none_for_a_single_attempt_run",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_none_for_a_single_attempt_run:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_none_for_a_single_attempt_run:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_the_highest_composite_completed_attempt",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_the_highest_composite_completed_attempt:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_the_highest_composite_completed_attempt:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_the_newest_when_no_attempt_completed",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_the_newest_when_no_attempt_completed:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_is_the_newest_when_no_attempt_completed:returns=None",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_takes_the_earliest_on_equal_composites",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_takes_the_earliest_on_equal_composites:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_best_repeat_attempt_takes_the_earliest_on_equal_composites:returns=None",
+      "tests/test_benchmarks_local_family.py:test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats",
+      "tests/test_benchmarks_local_family.py:test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats:returns=None",
+      "tests/test_benchmarks_local_family.py:test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts",
+      "tests/test_benchmarks_local_family.py:test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_llms_txt_says_which_rows_are_the_best_of_repeated_attempts",
+      "tests/test_benchmarks_local_family.py:test_llms_txt_says_which_rows_are_the_best_of_repeated_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_llms_txt_says_which_rows_are_the_best_of_repeated_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_local_section_does_not_widen_the_page_on_a_phone",
+      "tests/test_benchmarks_local_family.py:test_local_section_does_not_widen_the_page_on_a_phone:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_local_section_does_not_widen_the_page_on_a_phone:returns=None",
+      "tests/test_benchmarks_local_family.py:test_page_gives_each_family_a_distinct_legend_colour",
+      "tests/test_benchmarks_local_family.py:test_page_gives_each_family_a_distinct_legend_colour:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_page_gives_each_family_a_distinct_legend_colour:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_client_setting_states_only_what_the_run_record_holds",
+      "tests/test_benchmarks_local_family.py:test_published_client_setting_states_only_what_the_run_record_holds:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_client_setting_states_only_what_the_run_record_holds:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_descriptions_name_the_local_family",
+      "tests/test_benchmarks_local_family.py:test_published_descriptions_name_the_local_family:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_descriptions_name_the_local_family:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_hidden_checks_note_does_not_call_every_bar_a_single_run",
+      "tests/test_benchmarks_local_family.py:test_published_hidden_checks_note_does_not_call_every_bar_a_single_run:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_hidden_checks_note_does_not_call_every_bar_a_single_run:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox",
+      "tests/test_benchmarks_local_family.py:test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_limits_no_longer_say_repeats_were_not_measured",
+      "tests/test_benchmarks_local_family.py:test_published_limits_no_longer_say_repeats_were_not_measured:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_limits_no_longer_say_repeats_were_not_measured:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_page_shows_the_local_model_section",
+      "tests/test_benchmarks_local_family.py:test_published_page_shows_the_local_model_section:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_page_shows_the_local_model_section:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_board_rows_are_the_best_of_their_attempts",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_board_rows_are_the_best_of_their_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_board_rows_are_the_best_of_their_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_low_board_row_is_the_first_recorded_attempt",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_low_board_row_is_the_first_recorded_attempt:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_low_board_row_is_the_first_recorded_attempt:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_runs_match_the_recorded_attempts",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_runs_match_the_recorded_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_qwen_runs_match_the_recorded_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_sampler_rows_are_marked_as_server_defaults",
+      "tests/test_benchmarks_local_family.py:test_published_sampler_rows_are_marked_as_server_defaults:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_sampler_rows_are_marked_as_server_defaults:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_snapshot_describes_the_qwen_runtime",
+      "tests/test_benchmarks_local_family.py:test_published_snapshot_describes_the_qwen_runtime:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_snapshot_describes_the_qwen_runtime:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_snapshot_has_the_qwen_model_at_four_efforts",
+      "tests/test_benchmarks_local_family.py:test_published_snapshot_has_the_qwen_model_at_four_efforts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_snapshot_has_the_qwen_model_at_four_efforts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_published_updates_paragraph_matches_the_local_rows",
+      "tests/test_benchmarks_local_family.py:test_published_updates_paragraph_matches_the_local_rows:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_published_updates_paragraph_matches_the_local_rows:returns=None",
+      "tests/test_benchmarks_local_family.py:test_recommendation_for_a_single_attempt_row_does_not_mention_attempts",
+      "tests/test_benchmarks_local_family.py:test_recommendation_for_a_single_attempt_row_does_not_mention_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_recommendation_for_a_single_attempt_row_does_not_mention_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_recommendation_names_the_off_effort",
+      "tests/test_benchmarks_local_family.py:test_recommendation_names_the_off_effort:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_recommendation_names_the_off_effort:returns=None",
+      "tests/test_benchmarks_local_family.py:test_recommendation_says_when_its_row_is_the_best_of_repeated_attempts",
+      "tests/test_benchmarks_local_family.py:test_recommendation_says_when_its_row_is_the_best_of_repeated_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_recommendation_says_when_its_row_is_the_best_of_repeated_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_a_board_row_that_did_not_complete",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_a_board_row_that_did_not_complete:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_a_board_row_that_did_not_complete:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_a_study_with_one_attempt",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_a_study_with_one_attempt:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_a_study_with_one_attempt:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_single_attempt_runs",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_single_attempt_runs:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_does_not_mark_single_attempt_runs:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_escapes_local_runtime_values",
+      "tests/test_benchmarks_local_family.py:test_render_escapes_local_runtime_values:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_escapes_local_runtime_values:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_gives_the_qwen_family_its_own_preset",
+      "tests/test_benchmarks_local_family.py:test_render_gives_the_qwen_family_its_own_preset:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_gives_the_qwen_family_its_own_preset:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_has_no_local_section_without_local_data",
+      "tests/test_benchmarks_local_family.py:test_render_has_no_local_section_without_local_data:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_has_no_local_section_without_local_data:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_keeps_repeat_attempts_out_of_earlier_runs",
+      "tests/test_benchmarks_local_family.py:test_render_keeps_repeat_attempts_out_of_earlier_runs:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_keeps_repeat_attempts_out_of_earlier_runs:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_lists_every_attempt_and_marks_the_board_row",
+      "tests/test_benchmarks_local_family.py:test_render_lists_every_attempt_and_marks_the_board_row:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_lists_every_attempt_and_marks_the_board_row:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_lists_repeat_attempts_of_a_cloud_family_without_local_settings",
+      "tests/test_benchmarks_local_family.py:test_render_lists_repeat_attempts_of_a_cloud_family_without_local_settings:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_lists_repeat_attempts_of_a_cloud_family_without_local_settings:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_completed_row_as_best_of_its_attempts",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_completed_row_as_best_of_its_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_completed_row_as_best_of_its_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_family_table_cell_as_best_of_its_attempts",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_family_table_cell_as_best_of_its_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_family_table_cell_as_best_of_its_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_podium_card_as_best_of_its_attempts",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_podium_card_as_best_of_its_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_marks_the_podium_card_as_best_of_its_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_puts_the_local_section_before_coverage_and_limits",
+      "tests/test_benchmarks_local_family.py:test_render_puts_the_local_section_before_coverage_and_limits:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_puts_the_local_section_before_coverage_and_limits:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_says_the_gpu_comes_from_the_machine_not_the_service_file",
+      "tests/test_benchmarks_local_family.py:test_render_says_the_gpu_comes_from_the_machine_not_the_service_file:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_says_the_gpu_comes_from_the_machine_not_the_service_file:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_shows_each_attempts_checks_and_composite",
+      "tests/test_benchmarks_local_family.py:test_render_shows_each_attempts_checks_and_composite:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_shows_each_attempts_checks_and_composite:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_shows_local_runtime_parameters_with_where_each_is_recorded",
+      "tests/test_benchmarks_local_family.py:test_render_shows_local_runtime_parameters_with_where_each_is_recorded:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_shows_local_runtime_parameters_with_where_each_is_recorded:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_shows_local_settings_for_a_model_without_repeat_attempts",
+      "tests/test_benchmarks_local_family.py:test_render_shows_local_settings_for_a_model_without_repeat_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_shows_local_settings_for_a_model_without_repeat_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_render_summarises_attempts_per_configuration",
+      "tests/test_benchmarks_local_family.py:test_render_summarises_attempts_per_configuration:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_render_summarises_attempts_per_configuration:returns=None",
+      "tests/test_benchmarks_local_family.py:test_repeat_attempts_is_empty_for_a_single_attempt_run",
+      "tests/test_benchmarks_local_family.py:test_repeat_attempts_is_empty_for_a_single_attempt_run:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_repeat_attempts_is_empty_for_a_single_attempt_run:returns=None",
+      "tests/test_benchmarks_local_family.py:test_repeat_attempts_lists_a_configurations_attempts_oldest_first",
+      "tests/test_benchmarks_local_family.py:test_repeat_attempts_lists_a_configurations_attempts_oldest_first:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_repeat_attempts_lists_a_configurations_attempts_oldest_first:returns=None",
+      "tests/test_benchmarks_local_family.py:test_stylesheet_has_a_colour_for_every_family_on_the_board",
+      "tests/test_benchmarks_local_family.py:test_stylesheet_has_a_colour_for_every_family_on_the_board:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_stylesheet_has_a_colour_for_every_family_on_the_board:returns=None",
+      "tests/test_benchmarks_local_family.py:test_stylesheet_podium_text_colour_for_qwen_is_readable",
+      "tests/test_benchmarks_local_family.py:test_stylesheet_podium_text_colour_for_qwen_is_readable:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_stylesheet_podium_text_colour_for_qwen_is_readable:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_local_runtime_parameters",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_local_runtime_parameters:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_local_runtime_parameters:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_the_best_repeat_as_current_when_it_is_the_oldest",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_the_best_repeat_as_current_when_it_is_the_oldest:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_the_best_repeat_as_current_when_it_is_the_oldest:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_the_qwen_family_and_the_off_effort",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_the_qwen_family_and_the_off_effort:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_accepts_the_qwen_family_and_the_off_effort:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_configuration_mixing_repeats_with_other_attempts",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_configuration_mixing_repeats_with_other_attempts:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_configuration_mixing_repeats_with_other_attempts:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_current_repeat_that_is_not_the_best_attempt",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_current_repeat_that_is_not_the_best_attempt:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_current_repeat_that_is_not_the_best_attempt:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_for_a_model_without_runs",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_for_a_model_without_runs:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_for_a_model_without_runs:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_for_an_unknown_family",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_for_an_unknown_family:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_for_an_unknown_family:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_parameter_with_an_unknown_source",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_parameter_with_an_unknown_source:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_parameter_with_an_unknown_source:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_parameter_without_a_value",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_parameter_without_a_value:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_parameter_without_a_value:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_value_spanning_lines",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_value_spanning_lines:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_value_spanning_lines:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_without_a_summary",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_without_a_summary:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_without_a_summary:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_without_parameters",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_without_parameters:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_a_local_runtime_without_parameters:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_local_runtimes_that_are_not_a_list",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_local_runtimes_that_are_not_a_list:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_local_runtimes_that_are_not_a_list:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_two_local_runtimes_for_one_model",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_two_local_runtimes_for_one_model:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_rejects_two_local_runtimes_for_one_model:returns=None",
+      "tests/test_benchmarks_local_family.py:test_validation_still_rejects_a_stale_current_run_without_repeats",
+      "tests/test_benchmarks_local_family.py:test_validation_still_rejects_a_stale_current_run_without_repeats:kind=test_function",
+      "tests/test_benchmarks_local_family.py:test_validation_still_rejects_a_stale_current_run_without_repeats:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_an_older_better_repeat_can_be_added_after_a_newer_one",
+      "tests/test_import_local_benchmark_run.py:test_an_older_better_repeat_can_be_added_after_a_newer_one:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_an_older_better_repeat_can_be_added_after_a_newer_one:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_first_attempt_of_a_new_configuration_is_the_board_row",
+      "tests/test_import_local_benchmark_run.py:test_first_attempt_of_a_new_configuration_is_the_board_row:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_first_attempt_of_a_new_configuration_is_the_board_row:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_repeats_show_the_best_attempt_on_the_page",
+      "tests/test_import_local_benchmark_run.py:test_import_local_repeats_show_the_best_attempt_on_the_page:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_repeats_show_the_best_attempt_on_the_page:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_repeats_show_the_best_attempt_on_the_page:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_leaves_files_untouched_on_a_bad_record",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_leaves_files_untouched_on_a_bad_record:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_leaves_files_untouched_on_a_bad_record:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_leaves_files_untouched_on_a_bad_record:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_passes_notes_and_an_explicit_outcome",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_passes_notes_and_an_explicit_outcome:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_passes_notes_and_an_explicit_outcome:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_passes_notes_and_an_explicit_outcome:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_record_from_a_different_protocol",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_record_from_a_different_protocol:arg=field:type=str:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_record_from_a_different_protocol:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_record_from_a_different_protocol:arg=value:type=object:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_record_from_a_different_protocol:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_record_from_a_different_protocol:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_rejects_a_run_file_that_is_not_a_record:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_restores_the_snapshot_when_the_page_cannot_render",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_restores_the_snapshot_when_the_page_cannot_render:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_restores_the_snapshot_when_the_page_cannot_render:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_restores_the_snapshot_when_the_page_cannot_render:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_updates_the_snapshot_and_the_page",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_updates_the_snapshot_and_the_page:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_updates_the_snapshot_and_the_page:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_updates_the_snapshot_and_the_page:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_without_a_run_record_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_without_a_run_record_is_rejected:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_without_a_run_record_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_run_without_a_run_record_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected:arg=tmp_path:type=Path:default=None",
+      "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_import_local_second_attempt_without_the_repeat_flag_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_importer_help_lists_the_local_record_flags",
+      "tests/test_import_local_benchmark_run.py:test_importer_help_lists_the_local_record_flags:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_importer_help_lists_the_local_record_flags:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_becomes_a_qwen_opencode_run",
+      "tests/test_import_local_benchmark_run.py:test_local_record_becomes_a_qwen_opencode_run:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_becomes_a_qwen_opencode_run:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_carries_notes",
+      "tests/test_import_local_benchmark_run.py:test_local_record_carries_notes:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_carries_notes:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_converts_a_start_time_from_another_offset_to_utc",
+      "tests/test_import_local_benchmark_run.py:test_local_record_converts_a_start_time_from_another_offset_to_utc:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_converts_a_start_time_from_another_offset_to_utc:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_from_an_unknown_client_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_from_an_unknown_client_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_from_an_unknown_client_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_keeps_its_checks_time_tokens_and_review",
+      "tests/test_import_local_benchmark_run.py:test_local_record_keeps_its_checks_time_tokens_and_review:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_keeps_its_checks_time_tokens_and_review:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_needs_a_display_model_name",
+      "tests/test_import_local_benchmark_run.py:test_local_record_needs_a_display_model_name:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_needs_a_display_model_name:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_reports_no_quota_and_no_cost",
+      "tests/test_import_local_benchmark_run.py:test_local_record_reports_no_quota_and_no_cost:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_reports_no_quota_and_no_cost:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_not_told_to_pass_an_outcome",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_not_told_to_pass_an_outcome:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_not_told_to_pass_an_outcome:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_rejected_even_with_an_outcome",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_rejected_even_with_an_outcome:arg=field:type=str:default=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_rejected_even_with_an_outcome:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_still_in_progress_is_rejected_even_with_an_outcome:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_that_did_not_complete_needs_an_explicit_outcome",
+      "tests/test_import_local_benchmark_run.py:test_local_record_that_did_not_complete_needs_an_explicit_outcome:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_that_did_not_complete_needs_an_explicit_outcome:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_whose_grading_failed_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_whose_grading_failed_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_whose_grading_failed_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_a_start_time_without_an_offset_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_a_start_time_without_an_offset_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_a_start_time_without_an_offset_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_an_unknown_review_category_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_an_unknown_review_category_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_an_unknown_review_category_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_an_unreadable_start_time_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_an_unreadable_start_time_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_with_an_unreadable_start_time_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_without_a_review_category_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_without_a_review_category_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_without_a_review_category_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_local_record_without_a_token_count_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_local_record_without_a_token_count_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_local_record_without_a_token_count_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag",
+      "tests/test_import_local_benchmark_run.py:test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_does_not_change_the_board_it_was_given",
+      "tests/test_import_local_benchmark_run.py:test_repeat_does_not_change_the_board_it_was_given:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_does_not_change_the_board_it_was_given:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_gives_the_attempt_a_board_id",
+      "tests/test_import_local_benchmark_run.py:test_repeat_gives_the_attempt_a_board_id:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_gives_the_attempt_a_board_id:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_of_a_record_already_on_the_board_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_repeat_of_a_record_already_on_the_board_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_of_a_record_already_on_the_board_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_on_a_configuration_with_a_replaced_run_is_rejected",
+      "tests/test_import_local_benchmark_run.py:test_repeat_on_a_configuration_with_a_replaced_run_is_rejected:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_on_a_configuration_with_a_replaced_run_is_rejected:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_rejects_a_model_name_that_differs_only_in_spelling",
+      "tests/test_import_local_benchmark_run.py:test_repeat_rejects_a_model_name_that_differs_only_in_spelling:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_rejects_a_model_name_that_differs_only_in_spelling:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_rejects_a_run_the_board_cannot_hold",
+      "tests/test_import_local_benchmark_run.py:test_repeat_rejects_a_run_the_board_cannot_hold:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_rejects_a_run_the_board_cannot_hold:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_removes_the_configuration_from_the_not_run_list",
+      "tests/test_import_local_benchmark_run.py:test_repeat_removes_the_configuration_from_the_not_run_list:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_removes_the_configuration_from_the_not_run_list:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_turns_a_single_run_into_a_repeat_study",
+      "tests/test_import_local_benchmark_run.py:test_repeat_turns_a_single_run_into_a_repeat_study:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_turns_a_single_run_into_a_repeat_study:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_with_a_higher_composite_becomes_the_board_row",
+      "tests/test_import_local_benchmark_run.py:test_repeat_with_a_higher_composite_becomes_the_board_row:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_with_a_higher_composite_becomes_the_board_row:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeat_with_a_lower_composite_leaves_the_board_row",
+      "tests/test_import_local_benchmark_run.py:test_repeat_with_a_lower_composite_leaves_the_board_row:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeat_with_a_lower_composite_leaves_the_board_row:returns=None",
+      "tests/test_import_local_benchmark_run.py:test_repeats_of_one_effort_leave_other_efforts_alone",
+      "tests/test_import_local_benchmark_run.py:test_repeats_of_one_effort_leave_other_efforts_alone:kind=test_function",
+      "tests/test_import_local_benchmark_run.py:test_repeats_of_one_effort_leave_other_efforts_alone:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_benchmarks_local_family.py",
+        "tests/test_import_local_benchmark_run.py"
+      ],
+      "edit": [
+        "scripts/import_benchmark_run.py",
+        "scripts/render_agent_surfaces.py",
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "tests/support/agent_tools_harness.cjs",
+        "tests/test_benchmarks_criteria_presets.py",
+        "tests/test_import_benchmark_run.py",
+        "tests/test_website_agent_surfaces.py",
+        "website/script.js"
+      ],
+      "scope": [
+        "website/README.md",
+        "website/agent-tools.js",
+        "website/agents/benchmarks.json",
+        "website/agents/benchmarks.schema.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/index.html",
+        "website/llms.txt",
+        "website/styles.css"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_benchmarks_local_family.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_validation_accepts_the_qwen_family_and_the_off_effort",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_accepts_the_best_repeat_as_current_when_it_is_the_oldest",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_current_repeat_that_is_not_the_best_attempt",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_configuration_mixing_repeats_with_other_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_still_rejects_a_stale_current_run_without_repeats",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_accepts_local_runtime_parameters",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_parameter_with_an_unknown_source",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_without_parameters",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_for_a_model_without_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_local_runtimes_that_are_not_a_list",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_parameter_without_a_value",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_without_a_summary",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_for_an_unknown_family",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_a_local_runtime_value_spanning_lines",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_rejects_two_local_runtimes_for_one_model",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_attempts_lists_a_configurations_attempts_oldest_first",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_attempts_is_empty_for_a_single_attempt_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_repeat_attempt_is_the_highest_composite_completed_attempt",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_repeat_attempt_takes_the_earliest_on_equal_composites",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_repeat_attempt_ignores_attempts_that_did_not_complete",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_repeat_attempt_is_none_for_a_single_attempt_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempt_summary_reports_count_median_and_range",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempt_summary_takes_the_mean_of_the_middle_pair_for_an_even_count",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempt_summary_counts_but_does_not_score_incomplete_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempt_summary_is_none_for_a_single_attempt_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_repeat_attempt_is_the_newest_when_no_attempt_completed",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempt_summary_has_no_statistics_when_no_attempt_completed",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempt_summary_of_a_one_attempt_study_counts_one",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_marks_the_completed_row_as_best_of_its_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_marks_the_podium_card_as_best_of_its_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_marks_the_family_table_cell_as_best_of_its_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_does_not_mark_single_attempt_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_checks_note_says_which_bars_are_the_best_of_repeated_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_checks_note_calls_every_bar_a_single_run_without_repeats",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_updates_paragraph_matches_the_local_rows",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_hidden_checks_note_does_not_call_every_bar_a_single_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_keeps_repeat_attempts_out_of_earlier_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_lists_every_attempt_and_marks_the_board_row",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_shows_each_attempts_checks_and_composite",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_summarises_attempts_per_configuration",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_shows_local_runtime_parameters_with_where_each_is_recorded",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_says_the_gpu_comes_from_the_machine_not_the_service_file",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_puts_the_local_section_before_coverage_and_limits",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_has_no_local_section_without_local_data",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_gives_the_qwen_family_its_own_preset",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_escapes_local_runtime_values",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_does_not_mark_a_study_with_one_attempt",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_does_not_mark_a_board_row_that_did_not_complete",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_lists_repeat_attempts_of_a_cloud_family_without_local_settings",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_render_shows_local_settings_for_a_model_without_repeat_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_reports_attempts_for_a_best_of_row",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_attempts_is_null_for_single_attempt_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_carries_local_runtimes",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_has_an_empty_local_runtimes_list_without_local_data",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_with_local_data_matches_its_schema",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_schema_rejects_an_unknown_parameter_source",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_markdown_states_attempts_and_local_parameters",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_by_model_summary_says_when_its_best_run_is_a_best_of_row",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_best_by_model_summary_marks_every_best_of_row_it_names",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_markdown_does_not_call_an_unfinished_study_a_best_attempt",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_llms_txt_says_which_rows_are_the_best_of_repeated_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_rounds_the_median_of_an_even_number_of_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_attempts_is_null_for_a_study_with_one_attempt",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_document_attempts_has_null_statistics_when_none_completed",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommendation_says_when_its_row_is_the_best_of_repeated_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommendation_for_a_single_attempt_row_does_not_mention_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommendation_names_the_off_effort",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_snapshot_has_the_qwen_model_at_four_efforts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_qwen_board_rows_are_the_best_of_their_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_qwen_runs_match_the_recorded_attempts",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_qwen_low_board_row_is_the_first_recorded_attempt",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_sampler_rows_are_marked_as_server_defaults",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_markdown_defines_the_recorded_in_column",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stylesheet_podium_text_colour_for_qwen_is_readable",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_client_setting_states_only_what_the_run_record_holds",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_snapshot_describes_the_qwen_runtime",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_limits_no_longer_say_repeats_were_not_measured",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_page_shows_the_local_model_section",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_descriptions_name_the_local_family",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stylesheet_has_a_colour_for_every_family_on_the_board",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_page_gives_each_family_a_distinct_legend_colour",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_section_does_not_widen_the_page_on_a_phone",
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_import_local_benchmark_run.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_local_record_becomes_a_qwen_opencode_run",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_keeps_its_checks_time_tokens_and_review",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_reports_no_quota_and_no_cost",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_carries_notes",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_from_an_unknown_client_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_with_an_unknown_review_category_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_without_a_review_category_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_that_did_not_complete_needs_an_explicit_outcome",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_without_a_token_count_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_needs_a_display_model_name",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_still_in_progress_is_rejected_even_with_an_outcome",
+              "args": [
+                {
+                  "name": "field",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_still_in_progress_is_not_told_to_pass_an_outcome",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_with_an_unreadable_start_time_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_with_a_start_time_without_an_offset_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_converts_a_start_time_from_another_offset_to_utc",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_record_whose_grading_failed_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_first_attempt_of_a_new_configuration_is_the_board_row",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_turns_a_single_run_into_a_repeat_study",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_with_a_lower_composite_leaves_the_board_row",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_with_a_higher_composite_becomes_the_board_row",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_an_older_better_repeat_can_be_added_after_a_newer_one",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeats_of_one_effort_leave_other_efforts_alone",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_gives_the_attempt_a_board_id",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_does_not_change_the_board_it_was_given",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_of_a_record_already_on_the_board_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_on_a_configuration_with_a_replaced_run_is_rejected",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plain_import_onto_a_repeat_study_asks_for_the_repeat_flag",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_removes_the_configuration_from_the_not_run_list",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_rejects_a_model_name_that_differs_only_in_spelling",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeat_rejects_a_run_the_board_cannot_hold",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_updates_the_snapshot_and_the_page",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_repeats_show_the_best_attempt_on_the_page",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_second_attempt_without_the_repeat_flag_is_rejected",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_passes_notes_and_an_explicit_outcome",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_leaves_files_untouched_on_a_bad_record",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_restores_the_snapshot_when_the_page_cannot_render",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_without_a_run_record_is_rejected",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_rejects_a_record_from_a_different_protocol",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "field",
+                  "type": "str"
+                },
+                {
+                  "name": "value",
+                  "type": "object"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_import_local_run_rejects_a_run_file_that_is_not_a_record",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_importer_help_lists_the_local_record_flags",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "repeat_attempts",
+              "description": "Every run with attempt 'repeat' in the given run's configuration (family, model, effort), oldest first; empty when the run is not part of a repeat study.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "run",
+                  "type": "dict"
+                }
+              ],
+              "returns": "list[dict]"
+            },
+            {
+              "kind": "function",
+              "name": "best_repeat_attempt",
+              "description": "The highest-composite completed repeat of the run's configuration, earliest recordedAt on a tie; the newest repeat when none completed; None when the run is not part of a repeat study.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "run",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict | None"
+            },
+            {
+              "kind": "function",
+              "name": "attempt_summary",
+              "description": "For a run in a repeat study: {'count', 'completed', 'composite': {'median','min','max'}, 'checks_passed': {'median','min','max'}} over the completed attempts (median is the mean of the middle pair for an even count; both statistics are None when no attempt completed); None otherwise.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "run",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict | None"
+            },
+            {
+              "kind": "function",
+              "name": "validate_benchmark_campaign",
+              "description": "Now also accepts family 'qwen', effort 'off', attempt 'repeat', and an optional localRuntimes list; rejects a current repeat that is not the best attempt, a configuration mixing repeats with other attempts, and a malformed or orphaned local runtime.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "description": "Now also marks best-of-N board rows and renders the local models section (runtime parameters, attempts per configuration, every attempt) before Coverage and limits.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "scripts/render_agent_surfaces.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "build_agent_benchmarks",
+              "description": "Runs now carry 'attempts' (null unless the run's repeat study has at least two attempts; otherwise count, completed, selection 'best', and composite and checks-passed median/min/max, each null when no attempt completed; composite statistics rounded to 2 decimals) and the document carries 'local_runtimes'.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "agent_benchmarks_schema",
+              "description": "Schema now declares the nullable run 'attempts' object, the 'local_runtimes' list with a closed parameter source enum, and the 'off' effort.",
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_markdown",
+              "description": "Now also states which rows are the best of repeated attempts and lists local runtime parameters with where each is recorded.",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "render_llms_txt",
+              "description": "Now says that some rows are the best of repeated attempts when the document has any.",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "scripts/import_benchmark_run.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "run_from_local_record",
+              "description": "Turn a maid-bench local run.json record into a board run (family and client from the record's client, checks from grade.results, review from review_category, recordedAt from started_at). Raises ValueError for a null or missing grade, active_seconds, or fresh_tokens even with an explicit outcome, an unreadable started_at, an unknown client, a missing or unknown review category, a missing token count, or a run that did not complete without an explicit status and review.",
+              "args": [
+                {
+                  "name": "record",
+                  "type": "dict"
+                },
+                {
+                  "name": "model_name",
+                  "type": "str"
+                },
+                {
+                  "name": "status",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "review",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "notes",
+                  "type": "list[str] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "add_repeat_attempt",
+              "description": "Return a new snapshot with the run added as a repeat attempt of its configuration: an existing single run becomes a repeat, and the best attempt is made current. Rejects a record already on the board, a model name differing only in spelling from one on the board, and a configuration that has replaced runs.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "run",
+                  "type": "dict"
+                },
+                {
+                  "name": "today",
+                  "type": "date"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "import_local_benchmark_run",
+              "description": "Read run.json from a local run folder, add it to the snapshot (as a repeat attempt when repeat is true), and re-render the page; the snapshot is restored if rendering fails. Rejects a record whose baseline_commit or timeout_seconds differs from the board.",
+              "args": [
+                {
+                  "name": "website_dir",
+                  "type": "Path"
+                },
+                {
+                  "name": "run_dir",
+                  "type": "Path"
+                },
+                {
+                  "name": "model_name",
+                  "type": "str"
+                },
+                {
+                  "name": "today",
+                  "type": "date"
+                },
+                {
+                  "name": "repeat",
+                  "type": "bool",
+                  "default": "False"
+                },
+                {
+                  "name": "notes",
+                  "type": "list[str] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "status",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "review",
+                  "type": "str | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "dict"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/test_benchmarks_criteria_presets.py",
+        "tests/test_import_benchmark_run.py",
+        "tests/test_website_agent_surfaces.py",
+        "website/script.js",
+        "tests/support/agent_tools_harness.cjs"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Adds the Qwen runs, the localRuntimes entry, and the updated limits and semantics text."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Regenerated block; og and twitter descriptions name the local family."
+        },
+        {
+          "path": "website/index.html",
+          "reason": "Homepage benchmark card names the local family."
+        },
+        {
+          "path": "website/styles.css",
+          "reason": "Fourth family colour in every per-family rule; local section table styles."
+        },
+        {
+          "path": "website/agent-tools.js",
+          "reason": "Family examples include qwen; the Off effort label; the recommendation reason says when its row is the best of repeated attempts."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated."
+        },
+        {
+          "path": "website/agents/benchmarks.schema.json",
+          "reason": "Generated."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Document --local-record, --repeat, and the localRuntimes block."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_agent_surfaces_about.py",
+      "tests/test_benchmarks_criteria_presets.py",
+      "tests/test_benchmarks_december_runs.py",
+      "tests/test_benchmarks_local_family.py",
+      "tests/test_benchmarks_page_explainer.py",
+      "tests/test_benchmarks_page_render.py",
+      "tests/test_benchmarks_top_runs.py",
+      "tests/test_import_benchmark_run.py",
+      "tests/test_import_local_benchmark_run.py",
+      "tests/test_website_agent_surfaces.py",
+      "tests/test_website_agent_tools.py",
+      "tests/test_website_benchmarks_page.py",
+      "tests/test_website_mcp_endpoint.py",
+      "tests/test_website_rendered_typography.py",
+      "tests/test_website_static_contract.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_local_family.py",
+      "uv run python -m pytest -q tests/test_import_local_benchmark_run.py",
+      "uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_benchmarks_criteria_presets.py tests/test_benchmarks_december_runs.py tests/test_import_benchmark_run.py tests/test_website_benchmarks_page.py tests/test_website_agent_surfaces.py tests/test_website_agent_tools.py tests/test_website_mcp_endpoint.py tests/test_agent_surfaces_about.py tests/test_benchmarks_page_explainer.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py",
+      "uv run maid validate manifests/website-benchmarks-local-family.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

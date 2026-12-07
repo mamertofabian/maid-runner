@@ -18,6 +18,8 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
+import statistics
 import sys
 from collections import Counter
 from datetime import datetime
@@ -62,6 +64,7 @@ _STATUS_LABELS = {
     "needs-discussion": "Needs discussion",
 }
 _EFFORT_LABELS = {
+    "off": "Off",
     "low": "Low",
     "medium": "Medium",
     "high": "High",
@@ -72,14 +75,26 @@ _FAMILY_LABELS = {
     "claude": "Claude (Claude Code)",
     "gemini": "Gemini (Antigravity CLI)",
     "gpt": "GPT (Codex CLI)",
+    "qwen": "Qwen (OpenCode + llama.cpp)",
 }
-_FAMILY_SHORT = {"claude": "Claude", "gemini": "Gemini", "gpt": "GPT"}
+_FAMILY_SHORT = {
+    "claude": "Claude",
+    "gemini": "Gemini",
+    "gpt": "GPT",
+    "qwen": "Qwen",
+}
 _KIND_LABELS = {"acceptance": "Acceptance", "robustness": "Robustness"}
 _CHECK_VALUES = {"passed", "failed"}
-_ATTEMPTS = {"single", "first", "retry", "rerun", "continuation"}
+_ATTEMPTS = {"single", "first", "retry", "rerun", "continuation", "repeat"}
+_REPEAT = "repeat"
+_RUNTIME_SOURCES = {
+    "run-record": "Run record",
+    "machine-config": "Machine configuration",
+}
 _RECORDED_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 _DATE_FORMAT = "%Y-%m-%d"
 _NOT_REPORTED = "not reported"
+_PRESET_RUN_COUNT = 5
 
 
 def _text(value: object) -> str:
@@ -271,6 +286,44 @@ def _check_shape(campaign: dict) -> None:
         usd = _field(run, "usd", where, _is_dict, "an object")
         _field(usd, "amount", f"{where} usd", _is_optional_number, "a number or null")
 
+    if "localRuntimes" in campaign:
+        runtimes = _field(campaign, "localRuntimes", "Snapshot", _is_list, "a list")
+        for index, runtime in enumerate(runtimes):
+            where = f"localRuntimes entry {index}"
+            for key in ("model", "summary"):
+                _field(runtime, key, where, _is_text, "text")
+            _field(
+                runtime,
+                "family",
+                where,
+                lambda v: v in _FAMILY_LABELS,
+                f"one of {sorted(_FAMILY_LABELS)}",
+            )
+            parameters = _field(
+                runtime,
+                "parameters",
+                where,
+                lambda v: isinstance(v, list) and bool(v),
+                "a non-empty list",
+            )
+            for number, parameter in enumerate(parameters):
+                inside = f"{where} parameter {number}"
+                for key in ("group", "name", "value"):
+                    _field(
+                        parameter,
+                        key,
+                        inside,
+                        lambda v: _is_text(v) and "\n" not in v and "\r" not in v,
+                        "one line of text",
+                    )
+                _field(
+                    parameter,
+                    "source",
+                    inside,
+                    lambda v: v in _RUNTIME_SOURCES,
+                    f"one of {sorted(_RUNTIME_SOURCES)}",
+                )
+
     published = _field(campaign, "publishedComparison", "Snapshot", _is_list, "a list")
     for index, row in enumerate(published):
         where = f"published comparison {index}"
@@ -345,13 +398,48 @@ def _check_campaign(campaign: dict) -> None:
     for run in campaign["runs"]:
         key = _configuration(run)
         latest[key] = max(latest.get(key, ""), run["recordedAt"])
+    kinds: dict[tuple[str, str, str], set[str]] = {}
+    for run in campaign["runs"]:
+        kinds.setdefault(_configuration(run), set()).add(run["attempt"])
+    mixed = sorted(
+        c for c, found in kinds.items() if _REPEAT in found and len(found) > 1
+    )
+    if mixed:
+        raise ValueError(
+            f"A configuration mixes repeat attempts with other attempts: {mixed}"
+        )
     stale = sorted(
         run["id"]
         for run in campaign["runs"]
-        if run["current"] and run["recordedAt"] != latest[_configuration(run)]
+        if run["current"]
+        and run["attempt"] != _REPEAT
+        and run["recordedAt"] != latest[_configuration(run)]
     )
     if stale:
         raise ValueError(f"Current runs older than a replaced run: {stale}")
+    not_best = sorted(
+        run["id"]
+        for run in campaign["runs"]
+        if run["current"]
+        and run["attempt"] == _REPEAT
+        and best_repeat_attempt(campaign, run)["id"] != run["id"]
+    )
+    if not_best:
+        raise ValueError(
+            f"Current repeat attempts that are not the best of their attempts: "
+            f"{not_best}"
+        )
+    described: set[tuple[str, str]] = set()
+    models = {(run["family"], run["model"]) for run in campaign["runs"]}
+    for runtime in campaign.get("localRuntimes", []):
+        key = (runtime["family"], runtime["model"])
+        if key not in models:
+            raise ValueError(
+                f"Local runtime for {runtime['model']} has no run on the board"
+            )
+        if key in described:
+            raise ValueError(f"Local runtime for {runtime['model']} is listed twice")
+        described.add(key)
     for entry in campaign["notRun"]:
         on_board = [
             effort
@@ -425,6 +513,79 @@ def composite_score(run: dict, campaign: dict) -> float:
     )
 
 
+def repeat_attempts(campaign: dict, run: dict) -> list[dict]:
+    """Every repeat attempt of the run's configuration, oldest first.
+
+    Empty when the run is not part of a repeat study.
+    """
+    if run["attempt"] != _REPEAT:
+        return []
+    key = _configuration(run)
+    attempts = [
+        other
+        for other in campaign["runs"]
+        if other["attempt"] == _REPEAT and _configuration(other) == key
+    ]
+    return sorted(attempts, key=lambda other: other["recordedAt"])
+
+
+def best_repeat_attempt(campaign: dict, run: dict) -> dict | None:
+    """The attempt that represents a repeat study on the board.
+
+    The highest-composite completed attempt, the earliest on a tie; the
+    newest attempt when none completed; None outside a repeat study.
+    """
+    attempts = repeat_attempts(campaign, run)
+    if not attempts:
+        return None
+    completed = [other for other in attempts if other["status"] == "completed"]
+    if not completed:
+        return attempts[-1]
+    # attempts are oldest first and max keeps the first of equal scores.
+    return max(completed, key=lambda other: composite_score(other, campaign))
+
+
+def _spread(values: list[float]) -> dict | None:
+    if not values:
+        return None
+    return {
+        "median": statistics.median(values),
+        "min": min(values),
+        "max": max(values),
+    }
+
+
+def attempt_summary(campaign: dict, run: dict) -> dict | None:
+    """Count and spread of a repeat study; None outside one.
+
+    Statistics cover the completed attempts and are None when there are none.
+    """
+    attempts = repeat_attempts(campaign, run)
+    if not attempts:
+        return None
+    completed = [other for other in attempts if other["status"] == "completed"]
+    return {
+        "count": len(attempts),
+        "completed": len(completed),
+        "composite": _spread([composite_score(o, campaign) for o in completed]),
+        "checks_passed": _spread([_total(o, campaign) for o in completed]),
+    }
+
+
+def _best_of(run: dict, campaign: dict) -> str:
+    """'best of N attempts' for a completed board row of a study with at
+    least two attempts; otherwise empty."""
+    if not run["current"] or run["status"] != "completed":
+        return ""
+    count = len(repeat_attempts(campaign, run))
+    return f"best of {count} attempts" if count >= 2 else ""
+
+
+def _with_best_of(text: str, run: dict, campaign: dict) -> str:
+    marker = _best_of(run, campaign)
+    return f"{text} · {marker}" if marker else text
+
+
 def order_completed_runs(campaign: dict) -> list[dict]:
     """Current completed runs by checks passed, then review credit, then time."""
     credits = campaign["scoring"]["reviewCredits"]
@@ -454,6 +615,69 @@ def top_composite_runs(campaign: dict, count: int) -> list[dict]:
 
 def _total(run: dict, campaign: dict) -> int:
     return sum(hidden_check_totals(run, campaign["checks"]))
+
+
+def preset_quality_bar(campaign: dict) -> int:
+    """Hidden checks a run must pass to appear in a criteria chart preset.
+
+    The low median of hidden checks passed among current completed runs, so
+    the bar follows the board as runs are added; 0 when none completed.
+    """
+    totals = [_total(run, campaign) for run in order_completed_runs(campaign)]
+    return statistics.median_low(totals) if totals else 0
+
+
+def criteria_presets(campaign: dict) -> list[dict]:
+    """Presets for the criteria chart, in display order.
+
+    Each is {"id", "label", "runIds"}. "all" holds every completed run in
+    page order. Every other preset holds at most _PRESET_RUN_COUNT runs that
+    pass preset_quality_bar and is left out when it would be empty; rankings
+    are stable sorts, so runs equal on a measure keep the page order.
+    """
+    ordered = order_completed_runs(campaign)
+    if not ordered:
+        return []
+    bar = preset_quality_bar(campaign)
+    qualifying = [run for run in ordered if _total(run, campaign) >= bar]
+
+    def ranked(key) -> list[dict]:
+        return sorted(qualifying, key=key)
+
+    def family(name: str) -> list[dict]:
+        return [run for run in qualifying if run["family"] == name]
+
+    first_of_family: dict[str, dict] = {}
+    for run in qualifying:
+        first_of_family.setdefault(run["family"], run)
+    selections = [
+        ("top-checks", "Top checks", qualifying),
+        (
+            "top-composite",
+            "Top composite",
+            ranked(lambda run: -composite_score(run, campaign)),
+        ),
+        ("fastest", "Fastest", ranked(lambda run: run["activeSeconds"])),
+        ("cheapest", "Cheapest", ranked(lambda run: run["freshTokens"])),
+        *(
+            (f"top-{name}", f"Top {_FAMILY_SHORT[name]}", family(name))
+            for name in _FAMILY_LABELS
+        ),
+        ("one-per-family", "One per family", list(first_of_family.values())),
+    ]
+    presets = [
+        {"id": "all", "label": "All runs", "runIds": [run["id"] for run in ordered]}
+    ]
+    presets.extend(
+        {
+            "id": preset_id,
+            "label": label,
+            "runIds": [run["id"] for run in runs[:_PRESET_RUN_COUNT]],
+        }
+        for preset_id, label, runs in selections
+        if runs
+    )
+    return presets
 
 
 def _baseline_total(campaign: dict) -> int:
@@ -821,7 +1045,7 @@ def _top_run_card(rank: int, run: dict, campaign: dict) -> str:
         f'<p class="bench-podium-rank">#{rank}</p>\n'
         f'<h3 class="bench-podium-model">{_text(run["model"])}</h3>\n'
         f'<p class="bench-podium-config">{_text(_EFFORT_LABELS[run["effort"]])}'
-        f' · {_text(run["client"])}</p>\n'
+        f' · {_text(_with_best_of(run["client"], run, campaign))}</p>\n'
         '<p class="bench-podium-score"><span class="bench-podium-score-value">'
         f"{composite_score(run, campaign):.2f}</span>"
         '<span class="bench-podium-score-label">/100 composite</span></p>\n'
@@ -892,6 +1116,29 @@ def _compact(value: int) -> str:
     return str(value)
 
 
+def _criteria_presets_block(campaign: dict) -> str:
+    """Preset buttons above the criteria plot, and the rule they share."""
+    buttons = "".join(
+        # Disabled until website/script.js enables it, like the toggles.
+        f'<button type="button" class="bench-preset" disabled '
+        f'data-preset="{_attr(preset["id"])}" '
+        f'data-preset-runs="{_attr(json.dumps(preset["runIds"]))}">'
+        f"{_text(preset['label'])}</button>"
+        for preset in criteria_presets(campaign)
+    )
+    return (
+        '<div class="bench-presets" role="group" '
+        'aria-label="Presets: show only a selection of runs">'
+        f"{buttons}</div>\n"
+        '<p class="bench-presets-note">Every preset except All runs shows at '
+        f"most {_PRESET_RUN_COUNT} runs, chosen from the runs that passed at "
+        f"least {preset_quality_bar(campaign)} of {len(campaign['checks'])} "
+        "hidden checks (the lower median of the completed runs). Cheapest means "
+        "fewest fresh tokens, because USD is not reported for every client."
+        "</p>\n"
+    )
+
+
 def _criteria_chart(campaign: dict) -> str:
     ordered = order_completed_runs(campaign)
     if not ordered:
@@ -957,7 +1204,7 @@ def _criteria_chart(campaign: dict) -> str:
         acceptance, robustness = hidden_check_totals(run, checks)
         tips[run["id"]] = _tip(
             _run_name(run),
-            run["client"],
+            _with_best_of(run["client"], run, campaign),
             (f"{composite_score(run, campaign):.2f}", "composite /100"),
             [
                 ("Acceptance", f"{acceptance}/{acceptance_total}"),
@@ -1021,7 +1268,8 @@ def _criteria_chart(campaign: dict) -> str:
         for run in ordered
     )
     body = (
-        '<div class="bench-parallel-scroll" role="region" tabindex="0" '
+        _criteria_presets_block(campaign)
+        + '<div class="bench-parallel-scroll" role="region" tabindex="0" '
         + 'aria-label="Criteria chart; scrolls sideways on narrow screens">'
         + '<div class="bench-parallel">'
         + f'<div class="bench-axis-names" aria-hidden="true">{names}</div>'
@@ -1088,7 +1336,7 @@ def _hidden_checks_chart(campaign: dict) -> str:
                 f' data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"',
                 _tip(
                     _run_name(run),
-                    run["client"],
+                    _with_best_of(run["client"], run, campaign),
                     (f"{_total(run, campaign)}/{total}", "hidden checks"),
                     [
                         ("Acceptance", f"{acceptance}/{acceptance_total}"),
@@ -1120,11 +1368,22 @@ def _hidden_checks_chart(campaign: dict) -> str:
     if ordered:
         best = max(_total(run, campaign) for run in ordered)
         at_best = sum(_total(run, campaign) == best for run in ordered)
+        if any(_best_of(run, campaign) for run in ordered):
+            attempts_note = (
+                "A bar whose tooltip says best of N attempts is the "
+                "highest-composite of that configuration's repeated attempts; "
+                "every other bar is a single run whose repeat runs were not "
+                "measured, so the order is not a ranking."
+            )
+        else:
+            attempts_note = (
+                "Each bar is a single run and repeat runs were not "
+                "measured, so the order is not a ranking."
+            )
         notes.append(
             f"{at_best} of {len(ordered)} completed runs passed {best}/{total}. "
             "Bars are ordered by hidden checks passed, then review outcome, then "
-            "active time. Each bar is a single run and repeat runs were not "
-            "measured, so the order is not a ranking."
+            f"active time. {attempts_note}"
         )
         counts, completed = _check_pass_counts(campaign)
         missed = sorted(
@@ -1157,7 +1416,7 @@ def _time_chart(campaign: dict) -> str:
         bottom = (_total(run, campaign) - baseline) / span * 100
         tip = _tip(
             _run_name(run),
-            run["client"],
+            _with_best_of(run["client"], run, campaign),
             (f"{_total(run, campaign)}/{total}", "hidden checks"),
             [
                 ("Active time", _duration(run["activeSeconds"])),
@@ -1416,7 +1675,11 @@ def _completed_section(campaign: dict) -> str:
     ordered = order_completed_runs(campaign)
     rows = [
         _row(
-            [run["model"], run["client"], _EFFORT_LABELS[run["effort"]]]
+            [
+                run["model"],
+                run["client"],
+                _with_best_of(_EFFORT_LABELS[run["effort"]], run, campaign),
+            ]
             + _run_cells(run, campaign)
             + [f"{composite_score(run, campaign):.2f}"],
             run_id=run["id"],
@@ -1457,8 +1720,12 @@ def _family_sections(campaign: dict) -> str:
                     row.append("Not run")
                     continue
                 row.append(
-                    f"{_total(run, campaign)}/{total} · "
-                    f"{_duration(run['activeSeconds'])} · {_outcome(run)}"
+                    _with_best_of(
+                        f"{_total(run, campaign)}/{total} · "
+                        f"{_duration(run['activeSeconds'])} · {_outcome(run)}",
+                        run,
+                        campaign,
+                    )
                 )
             rows.append(_row(row))
         tables.append(
@@ -1541,7 +1808,11 @@ def _incomplete_section(campaign: dict) -> str:
 
 def _earlier_section(campaign: dict) -> str:
     current = {_configuration(run): run for run in current_runs(campaign)}
-    runs = [run for run in campaign["runs"] if not run["current"]]
+    runs = [
+        run
+        for run in campaign["runs"]
+        if not run["current"] and run["attempt"] != _REPEAT
+    ]
     total = len(campaign["checks"])
     rows = [
         _row(
@@ -1658,16 +1929,225 @@ def _lists_section(campaign: dict) -> str:
     return _section("limits", "Coverage and limits", not_run + "\n" + limits)
 
 
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _score_or_none(value: float | None) -> str:
+    return "none completed" if value is None else f"{value:.2f}"
+
+
+def _count_text(value: float) -> str:
+    return f"{value:g}"
+
+
+def _runtime_block(runtime: dict) -> str:
+    rows = [
+        _row(
+            [
+                parameter["name"],
+                parameter["group"],
+                parameter["value"],
+                _RUNTIME_SOURCES[parameter["source"]],
+            ]
+        )
+        for parameter in runtime["parameters"]
+    ]
+    table = _region(
+        f"local-runtime-{_slug(runtime['model'])}",
+        f"{runtime['model']} runtime settings",
+        f"{runtime['model']}: model server and client settings and where each "
+        "one is recorded",
+        ["Setting", "Group", "Value", "Recorded in"],
+        rows,
+    )
+    notes = _prose(
+        runtime["summary"],
+        "Recorded in: Run record means the value is written in the maid-bench "
+        "evidence of each run (the run record or its per-request effort "
+        "receipts). Machine configuration means it comes from the machine that "
+        "ran the benchmark (the model server's service configuration, or the "
+        "machine's own hardware for the GPU) and is not written in the run "
+        "evidence.",
+    )
+    return (
+        f'<h3 id="benchmarks-local-runtime-{_attr(_slug(runtime["model"]))}-title">'
+        f'{_text(runtime["model"])}: runtime settings</h3>\n{notes}\n{table}'
+    )
+
+
+def _repeat_studies(campaign: dict) -> list[list[dict]]:
+    """Each repeat study as its attempts oldest first, in family, model, and
+    effort order."""
+    studies: dict[tuple[str, str, str], list[dict]] = {}
+    for run in campaign["runs"]:
+        if run["attempt"] == _REPEAT and _configuration(run) not in studies:
+            studies[_configuration(run)] = repeat_attempts(campaign, run)
+    families = list(_FAMILY_LABELS)
+    efforts = list(_EFFORT_LABELS)
+    return [
+        studies[key]
+        for key in sorted(
+            studies,
+            key=lambda k: (families.index(k[0]), k[1], efforts.index(k[2])),
+        )
+    ]
+
+
+def _attempts_summary_block(campaign: dict, studies: list[list[dict]]) -> str:
+    total = len(campaign["checks"])
+    rows = []
+    for attempts in studies:
+        first = attempts[0]
+        summary = attempt_summary(campaign, first)
+        composite = summary["composite"]
+        passed = summary["checks_passed"]
+        rows.append(
+            _row(
+                [
+                    first["model"],
+                    _EFFORT_LABELS[first["effort"]],
+                    str(summary["count"]),
+                    str(summary["completed"]),
+                    _score_or_none(composite and composite["max"]),
+                    _score_or_none(composite and composite["median"]),
+                    (
+                        f"{composite['min']:.2f} to {composite['max']:.2f}"
+                        if composite
+                        else "none completed"
+                    ),
+                    (
+                        f"{_count_text(passed['median'])}/{total}"
+                        if passed
+                        else "none completed"
+                    ),
+                    (
+                        f"{passed['min']} to {passed['max']} of {total}"
+                        if passed
+                        else "none completed"
+                    ),
+                ]
+            )
+        )
+    return _region(
+        "repeat-attempts-summary",
+        "Repeated attempts by configuration",
+        "Configurations with repeat attempts: number of attempts and the "
+        "spread of their results. The board shows the best composite.",
+        [
+            "Model",
+            "Effort",
+            "Attempts",
+            "Completed",
+            "Best composite",
+            "Median composite",
+            "Composite range",
+            "Median hidden total",
+            "Hidden total range",
+        ],
+        rows,
+    )
+
+
+def _attempts_block(campaign: dict, studies: list[list[dict]]) -> str:
+    checks = campaign["checks"]
+    acceptance_total, robustness_total = _kind_counts(checks)
+    rows = []
+    for attempts in studies:
+        for run in attempts:
+            acceptance, robustness = hidden_check_totals(run, checks)
+            completed = run["status"] == "completed"
+            rows.append(
+                _row(
+                    [
+                        run["model"],
+                        _EFFORT_LABELS[run["effort"]],
+                        _date(run["recordedAt"]),
+                        "Yes" if run["current"] else "No",
+                        f"{acceptance}/{acceptance_total}",
+                        f"{robustness}/{robustness_total}",
+                        f"{acceptance + robustness}/{len(checks)}",
+                        _missed(run, checks),
+                        _outcome(run),
+                        _duration(run["activeSeconds"]),
+                        _tokens(run),
+                        (
+                            f"{composite_score(run, campaign):.2f}"
+                            if completed
+                            else "not scored"
+                        ),
+                    ],
+                    run_id=run["id"],
+                )
+            )
+    return _region(
+        "repeat-attempts",
+        "Every repeated attempt",
+        f"{len(rows)} repeat attempts, oldest first within each configuration",
+        [
+            "Model",
+            "Effort",
+            "Recorded",
+            "On the board",
+            "Acceptance",
+            "Robustness",
+            "Hidden total",
+            "Missed checks",
+            "Outcome",
+            "Active time",
+            "Fresh tokens",
+            "Composite /100",
+        ],
+        rows,
+    )
+
+
+def _local_section(campaign: dict) -> str:
+    """Local runtime settings and repeated attempts; empty without either."""
+    runtimes = campaign.get("localRuntimes", [])
+    studies = _repeat_studies(campaign)
+    if not runtimes and not studies:
+        return ""
+    parts = [_runtime_block(runtime) for runtime in runtimes]
+    if studies:
+        parts.append(
+            '<h3 id="benchmarks-repeat-attempts-title">Repeated attempts</h3>\n'
+            + _prose(
+                "Some configurations have repeat attempts on the same task, "
+                "each in a fresh workspace. The board row for such a "
+                "configuration is its highest-composite completed attempt, and "
+                "its label states how many attempts it was chosen from. Rows "
+                "without that label are single attempts, so a labelled row "
+                "has had more chances than the row beside it. The tables below show every attempt and "
+                "the median and range."
+            )
+            + "\n"
+            + _attempts_summary_block(campaign, studies)
+            + "\n"
+            + _attempts_block(campaign, studies)
+        )
+    if runtimes and studies:
+        title = "Local model settings and repeated attempts"
+    elif runtimes:
+        title = "Local model settings"
+    else:
+        title = "Repeated attempts"
+    return _section("local-models", title, "\n".join(parts))
+
+
 def render_benchmarks_html(campaign: dict) -> str:
     """Return the generated block for the benchmarks page."""
     return "\n".join(
-        [
+        part
+        for part in [
             _summary_section(campaign),
             _top_runs_section(campaign),
             _charts_section(campaign),
             _results_section(campaign),
+            _local_section(campaign),
             _lists_section(campaign),
         ]
+        if part
     )
 
 

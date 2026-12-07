@@ -1,0 +1,286 @@
+{
+  "manifest_path": "manifests/website-agent-benchmark-explainer.manifest.yaml",
+  "manifest_hash": "sha256-contract:5646b2352b2166b7c415006e114a4d6d3ce762cb50ac5e9c0d2ae1fc6bad9323",
+  "test_hashes": {
+    "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+    "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+    "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+    "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+    "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+    "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+    "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+  },
+  "created_at": "2026-12-06T23:04:45.513912+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:fbad5e03caa827e7f1cb7b71f156f2037997e50e24db41ec877c4ebfafb9d8d8",
+      "prior_test_hashes": {
+        "tests/test_agent_surfaces_about.py": "sha256-pyast:v2:91cc7d02ad58ba221e419ceaa8689649a06f3a6acbf52ce292e512579724a9b4",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_website_agent_tools.py": "sha256-pyast:v2:5617b401620ab179f7ed4cc0262934d8c1d73c09bb92ae31957880f86c65c5b7",
+        "tests/test_website_mcp_endpoint.py": "sha256-pyast:v2:f3742ebc0720769969259689d9d265d946630913a32b0746211c947e7e2cf7e0",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee"
+      },
+      "revised_at": "2026-12-06T23:05:26.103850+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-agent-benchmark-explainer.manifest.yaml -> manifests/website-agent-benchmark-explainer.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/website-agent-benchmark-explainer.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/website-agent-benchmark-explainer.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-06T23:06:06.351770+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_agent_surfaces_about.py",
+        "exit_code": 1,
+        "output_tail": "______________ test_explanation_matches_the_leaderboard_page_copy ______________\n\n    def test_explanation_matches_the_leaderboard_page_copy() -> None:\n        page = PAGE.read_text(encoding=\"utf-8\")\n>       about = _document()[\"about\"]\n                ^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'about'\n\ntests/test_agent_surfaces_about.py:187: KeyError\n=========================== short test summary info ============================\nFAILED tests/test_agent_surfaces_about.py::test_document_explains_the_benchmark_with_a_summary_and_points\nFAILED tests/test_agent_surfaces_about.py::test_document_explanation_names_each_part_of_the_maid_workflow\nFAILED tests/test_agent_surfaces_about.py::test_document_explanation_does_not_depend_on_the_runs\nFAILED tests/test_agent_surfaces_about.py::test_schema_requires_the_explanation_and_rejects_other_shapes\nFAILED tests/test_agent_surfaces_about.py::test_markdown_explains_the_benchmark_before_the_results\nFAILED tests/test_agent_surfaces_about.py::test_markdown_explanation_renders_document_text_as_plain_text\nFAILED tests/test_agent_surfaces_about.py::test_llms_txt_says_what_the_benchmark_is\nFAILED tests/test_agent_surfaces_about.py::test_published_agent_files_carry_the_explanation\nFAILED tests/test_agent_surfaces_about.py::test_explanation_matches_the_leaderboard_page_copy\n9 failed in 0.09s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_website_agent_surfaces.py tests/test_website_agent_tools.py tests/test_website_mcp_endpoint.py tests/test_import_benchmark_run.py tests/test_benchmarks_page_explainer.py tests/test_website_benchmarks_page.py tests/test_benchmarks_page_render.py tests/test_website_static_contract.py",
+        "exit_code": 0,
+        "output_tail": "........................................................................ [ 43%]\n........................................................................ [ 87%]\n....................                                                     [100%]\n164 passed in 35.42s",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/website-agent-benchmark-explainer.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema:kind=function",
+      "scripts/render_agent_surfaces.py:function:agent_benchmarks_schema:returns=dict",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:arg=campaign:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:kind=function",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:returns=dict",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:arg=document:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:kind=function",
+      "scripts/render_agent_surfaces.py:function:render_benchmarks_markdown:returns=str",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:arg=document:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:kind=function",
+      "scripts/render_agent_surfaces.py:function:render_llms_txt:returns=str",
+      "tests/test_agent_surfaces_about.py:test_document_explains_the_benchmark_with_a_summary_and_points",
+      "tests/test_agent_surfaces_about.py:test_document_explains_the_benchmark_with_a_summary_and_points:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_document_explains_the_benchmark_with_a_summary_and_points:returns=None",
+      "tests/test_agent_surfaces_about.py:test_document_explanation_does_not_depend_on_the_runs",
+      "tests/test_agent_surfaces_about.py:test_document_explanation_does_not_depend_on_the_runs:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_document_explanation_does_not_depend_on_the_runs:returns=None",
+      "tests/test_agent_surfaces_about.py:test_document_explanation_names_each_part_of_the_maid_workflow",
+      "tests/test_agent_surfaces_about.py:test_document_explanation_names_each_part_of_the_maid_workflow:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_document_explanation_names_each_part_of_the_maid_workflow:returns=None",
+      "tests/test_agent_surfaces_about.py:test_explanation_matches_the_leaderboard_page_copy",
+      "tests/test_agent_surfaces_about.py:test_explanation_matches_the_leaderboard_page_copy:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_explanation_matches_the_leaderboard_page_copy:returns=None",
+      "tests/test_agent_surfaces_about.py:test_llms_txt_says_what_the_benchmark_is",
+      "tests/test_agent_surfaces_about.py:test_llms_txt_says_what_the_benchmark_is:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_llms_txt_says_what_the_benchmark_is:returns=None",
+      "tests/test_agent_surfaces_about.py:test_markdown_explains_the_benchmark_before_the_results",
+      "tests/test_agent_surfaces_about.py:test_markdown_explains_the_benchmark_before_the_results:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_markdown_explains_the_benchmark_before_the_results:returns=None",
+      "tests/test_agent_surfaces_about.py:test_markdown_explanation_renders_document_text_as_plain_text",
+      "tests/test_agent_surfaces_about.py:test_markdown_explanation_renders_document_text_as_plain_text:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_markdown_explanation_renders_document_text_as_plain_text:returns=None",
+      "tests/test_agent_surfaces_about.py:test_published_agent_files_carry_the_explanation",
+      "tests/test_agent_surfaces_about.py:test_published_agent_files_carry_the_explanation:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_published_agent_files_carry_the_explanation:returns=None",
+      "tests/test_agent_surfaces_about.py:test_schema_requires_the_explanation_and_rejects_other_shapes",
+      "tests/test_agent_surfaces_about.py:test_schema_requires_the_explanation_and_rejects_other_shapes:kind=test_function",
+      "tests/test_agent_surfaces_about.py:test_schema_requires_the_explanation_and_rejects_other_shapes:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_agent_surfaces_about.py"
+      ],
+      "edit": [
+        "scripts/render_agent_surfaces.py"
+      ],
+      "read": [
+        "manifests/website-agent-access.manifest.yaml",
+        "manifests/website-benchmarks-explainer.manifest.yaml",
+        "website/agent-tools.js",
+        "website/benchmarks/index.html"
+      ],
+      "scope": [
+        "website/agents/benchmarks.json",
+        "website/agents/benchmarks.schema.json",
+        "website/benchmarks.md",
+        "website/llms.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_agent_surfaces_about.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_document_explains_the_benchmark_with_a_summary_and_points",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_explanation_names_each_part_of_the_maid_workflow",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_document_explanation_does_not_depend_on_the_runs",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_requires_the_explanation_and_rejects_other_shapes",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_markdown_explains_the_benchmark_before_the_results",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_markdown_explanation_renders_document_text_as_plain_text",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_llms_txt_says_what_the_benchmark_is",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_agent_files_carry_the_explanation",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explanation_matches_the_leaderboard_page_copy",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "scripts/render_agent_surfaces.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "build_agent_benchmarks",
+              "description": "Now also returns the about object: summary, points, page.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "agent_benchmarks_schema",
+              "description": "Now requires the closed about object.",
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_markdown",
+              "description": "Now includes the 'What the MAID Benchmark is' section before the results.",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "render_llms_txt",
+              "description": "Now prints the about summary in the Benchmarks section.",
+              "args": [
+                {
+                  "name": "document",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/website-agent-access.manifest.yaml",
+        "manifests/website-benchmarks-explainer.manifest.yaml",
+        "website/benchmarks/index.html",
+        "website/agent-tools.js"
+      ],
+      "scope": [
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Regenerated: gains the about object."
+        },
+        {
+          "path": "website/agents/benchmarks.schema.json",
+          "reason": "Regenerated: requires about."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Regenerated: gains the 'What the MAID Benchmark is' section."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Regenerated: gains the summary paragraph."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_agent_surfaces_about.py",
+      "tests/test_benchmarks_page_explainer.py",
+      "tests/test_benchmarks_page_render.py",
+      "tests/test_import_benchmark_run.py",
+      "tests/test_website_agent_surfaces.py",
+      "tests/test_website_agent_tools.py",
+      "tests/test_website_benchmarks_page.py",
+      "tests/test_website_mcp_endpoint.py",
+      "tests/test_website_static_contract.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_agent_surfaces_about.py",
+      "uv run python -m pytest -q tests/test_website_agent_surfaces.py tests/test_website_agent_tools.py tests/test_website_mcp_endpoint.py tests/test_import_benchmark_run.py tests/test_benchmarks_page_explainer.py tests/test_website_benchmarks_page.py tests/test_benchmarks_page_render.py tests/test_website_static_contract.py",
+      "uv run maid validate manifests/website-agent-benchmark-explainer.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

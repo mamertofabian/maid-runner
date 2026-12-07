@@ -10,12 +10,14 @@
     "schema_version",
     "updated_at",
     "urls",
+    "about",
     "task",
     "checks",
     "scoring",
     "runs",
     "best_by_model",
     "not_run",
+    "local_runtimes",
     "caveats",
     "semantics"
   ],
@@ -62,6 +64,43 @@
         },
         "llms": {
           "const": "https://maidrunner.dev/llms.txt"
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "points",
+        "page"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "text"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "page": {
+          "const": "https://maidrunner.dev/benchmarks/#what-makes-it-different"
         }
       }
     },
@@ -178,6 +217,7 @@
           "recorded_at",
           "composite_score",
           "composite_rank",
+          "attempts",
           "notes"
         ],
         "properties": {
@@ -195,6 +235,7 @@
           },
           "effort": {
             "enum": [
+              "off",
               "low",
               "medium",
               "high",
@@ -315,6 +356,87 @@
             ],
             "minimum": 1
           },
+          "attempts": {
+            "description": "Null for a single attempt. Otherwise this run is the best of repeated attempts of its model and effort; statistics cover the completed attempts. When none completed they are null and the run is the newest attempt.",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "count",
+                  "completed",
+                  "selection",
+                  "composite_median",
+                  "composite_min",
+                  "composite_max",
+                  "checks_passed_median",
+                  "checks_passed_min",
+                  "checks_passed_max"
+                ],
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "minimum": 2
+                  },
+                  "completed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "selection": {
+                    "const": "best"
+                  },
+                  "composite_median": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "composite_min": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "composite_max": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "checks_passed_median": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "checks_passed_min": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "checks_passed_max": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              }
+            ]
+          },
           "notes": {
             "type": "array",
             "items": {
@@ -364,6 +486,7 @@
                   },
                   "effort": {
                     "enum": [
+                      "off",
                       "low",
                       "medium",
                       "high",
@@ -399,6 +522,7 @@
                 },
                 "effort": {
                   "enum": [
+                    "off",
                     "low",
                     "medium",
                     "high",
@@ -430,6 +554,7 @@
                 },
                 "effort": {
                   "enum": [
+                    "off",
                     "low",
                     "medium",
                     "high",
@@ -476,6 +601,7 @@
             "type": "array",
             "items": {
               "enum": [
+                "off",
                 "low",
                 "medium",
                 "high",
@@ -486,6 +612,62 @@
           },
           "reason": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "local_runtimes": {
+      "type": "array",
+      "description": "Runtime settings of locally served models. A parameter's source is run-record when the value is written in the maid-bench evidence of each run, and machine-config when it comes from the machine that ran the benchmark (the model server's service configuration, or the machine's own hardware for the GPU) and is not in the run evidence.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "model",
+          "summary",
+          "parameters"
+        ],
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "group",
+                "name",
+                "value",
+                "source"
+              ],
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "run-record",
+                    "machine-config"
+                  ]
+                }
+              }
+            }
           }
         }
       }

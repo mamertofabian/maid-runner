@@ -1,0 +1,365 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: "Add preset buttons to the /benchmarks/ criteria chart that show only a preset's top 5 runs (fastest, cheapest, best of a model family, and others), drawn from runs that pass a hidden-check quality bar"
+type: feature
+created: "2026-12-06T23:44:57Z"
+metadata:
+  planning_state: completed
+  maid_task_base: 0c13b32b3d57f395d61a5522629998aa9685be0d
+  tags:
+    - website
+    - benchmarks
+  priority: medium
+description: |
+  The user asked for presets on the chart "Every completed run across the
+  scoring criteria" on https://maidrunner.dev/benchmarks/, such as "Fastest",
+  "Cheapest", and "Top GPT/Gemini/Claude", that hide the other lines and show
+  only that preset's model and effort runs. The presets must share a base
+  criterion built on acceptance and robustness, and each shows the top 5.
+
+  This extends the merged contracts of
+  manifests/website-benchmarks-page.manifest.yaml and its follow-ups, so it is
+  an additive manifest with its own test file. Nothing those contracts declare
+  changes: the chart, its legend, its run list, and its "Show all" button keep
+  their markup and behavior.
+
+  Quality gate (user decision, 2026-12-07, "option A"): a preset is a
+  selection among runs that did the job, not a ranking of every run. Only
+  runs at or above a hidden-check bar qualify, and the preset's own measure
+  then picks at most 5 of them. The alternative (rank by the measure and use
+  hidden checks only to break ties) was rejected because a fast run that
+  failed most checks would be shown as "Fastest".
+
+  Bar (user approved the proposed default with the plan, 2026-12-07): the
+  low median of hidden
+  checks passed (acceptance + robustness) among current completed runs. On
+  today's board that is 12 of 15 and 24 of 34 runs qualify. A median moves
+  with the board, so the bar needs no hand-set number when new runs arrive.
+
+  scripts/render_benchmarks_page.py:
+    - preset_quality_bar(campaign) returns the low median
+      (statistics.median_low) of hidden-check totals over
+      order_completed_runs(campaign), or 0 when no run has completed.
+    - criteria_presets(campaign) returns the presets in display order as
+      dicts {"id": str, "label": str, "runIds": list[str]}. "Qualifying"
+      means a run from order_completed_runs whose hidden-check total is at
+      least preset_quality_bar. Every ranking is a stable sort of the
+      qualifying runs in page order, so ties keep the page order (checks,
+      then review credit, then active time). Presets:
+        all             "All runs"       every run of order_completed_runs,
+                                          in page order, with no gate or limit
+        top-checks      "Top checks"     first 5 qualifying runs in page order
+        top-composite   "Top composite"  5 highest composite_score
+        fastest         "Fastest"        5 lowest activeSeconds
+        cheapest        "Cheapest"       5 lowest freshTokens
+        top-claude      "Top Claude"     first 5 qualifying runs of the family
+        top-gemini      "Top Gemini"     same, family gemini
+        top-gpt         "Top GPT"        same, family gpt
+        one-per-family  "One per family" the first qualifying run of each
+                                          family, in page order
+      A preset other than "all" with no run is left out (a family with no
+      qualifying run has no button). With no completed run the list is empty.
+      "Cheapest" ranks by fresh tokens because the snapshot records USD only
+      for Claude Code runs; the note under the buttons says so.
+      Left out on purpose: "Best review" (most qualifying runs share the top
+      review credit, so it would repeat "Top checks"); "Best value" (hidden
+      checks per fresh token; qualifying runs span only 12 to 14 checks while
+      tokens vary eightfold, so on today's board it selects the same five
+      runs in the same order as "Cheapest", and two presets with one list
+      would be pressed together); and per-effort presets (effort names are
+      not comparable across clients, and only 3 low-effort runs pass today's
+      bar).
+    - The criteria chart renders, before the plot, <div class="bench-presets"
+      role="group" aria-label="Presets: show only a selection of runs"> with
+      one <button type="button" class="bench-preset" disabled
+      data-preset="{id}" data-preset-runs="{JSON array of run ids, HTML
+      attribute-escaped}">{label}</button> per preset, followed by
+      <p class="bench-presets-note"> stating that every preset except All
+      runs shows at most 5 runs chosen from runs that passed at least
+      {bar} of {total} hidden checks, and that Cheapest means fewest fresh
+      tokens. With no completed run the chart is already omitted, so no
+      preset markup is rendered.
+
+  website/script.js: on load each .bench-preset is enabled. Clicking one
+  hides every mark of its chart whose data-run-id is not in the preset's run
+  list and shows the rest, through the same setHidden/sync path the run and
+  legend toggles use, so the run list, family legend, "Show all" button, and
+  empty state stay in step. A preset's aria-pressed is "true" exactly when
+  the set of visible runs equals its run list, otherwise "false"; it is
+  recomputed in sync(), so hiding or showing a line by hand unpresses the
+  preset and the page opens with "All runs" pressed. A preset click is
+  treated like a toggle click for tooltip pinning.
+
+  Markup limits that keep the earlier locked tests valid: preset elements
+  carry no class starting with "bench-legend" and no data-toggle-attr
+  (tests/test_benchmarks_page_render.py requires the first bench-legend
+  class in a figure to come after its last mark and pins the exact set of
+  data-toggle-attr toggles).
+
+  website/styles.css: presets are a wrapping row of small buttons with their
+  own rules that match the legend toggles visually, with a visible pressed
+  state and focus ring (checked in review, not by a test);
+  body.no-js hides .bench-presets and .bench-presets-note because the
+  buttons do nothing without the script. No new media queries.
+
+  website/benchmarks/index.html is regenerated with
+  `uv run python scripts/render_benchmarks_page.py`. website/README.md says
+  the presets are generated and how the quality bar is derived.
+
+  Red phase: test_render_has_no_presets_when_no_run_completed passes before
+  implementation; it is a guard, and the rest of the file fails.
+
+  Known limit: a run whose freshTokens is a lower bound ranks better than it
+  should in "Cheapest". No current completed run is such a
+  run.
+temptations:
+  - risk: "Do not compute preset membership in website/script.js or hard-code run ids or the number 12 anywhere."
+    instead: "Compute membership in criteria_presets from the snapshot, emit it in data-preset-runs, and have the script only apply the list."
+  - risk: "Do not let a preset rank runs below the quality bar because they top the preset's measure (Claude Opus 5.5 Low is today's fastest and cheapest run and is below the bar)."
+    instead: "Filter order_completed_runs by preset_quality_bar first, then stable-sort the qualifying runs by the preset's measure."
+  - risk: "Do not add a second hide/show mechanism or a stored 'active preset' variable for the preset buttons."
+    instead: "Call the existing setHidden for each mark, then sync(), and derive each preset's aria-pressed in sync() from the visible run set."
+  - risk: "Do not edit existing locked benchmark tests or earlier manifests to fit the presets."
+    instead: "Put all new assertions in tests/test_benchmarks_criteria_presets.py; if an existing test breaks, stop and revise the plan."
+  - risk: "Do not hand-edit the preset buttons into website/benchmarks/index.html."
+    instead: "Render them in the criteria chart and regenerate the page with scripts/render_benchmarks_page.py."
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: preset_quality_bar
+          description: "Low median of hidden checks passed among current completed runs; 0 when none completed. Runs below it never appear in a preset other than All runs."
+          args:
+            - name: campaign
+              type: dict
+          returns: int
+        - kind: function
+          name: criteria_presets
+          description: "Presets for the criteria chart in display order, each {'id', 'label', 'runIds'}; every preset but 'all' holds at most 5 qualifying runs and is omitted when empty."
+          args:
+            - name: campaign
+              type: dict
+          returns: "list[dict]"
+        - kind: function
+          name: render_benchmarks_html
+          description: "Now also renders the preset buttons and their note on the criteria chart."
+          args:
+            - name: campaign
+              type: dict
+          returns: str
+  scope:
+    - path: website/benchmarks/index.html
+      reason: "Regenerated block now includes the preset buttons and note."
+    - path: website/script.js
+      reason: "Enable preset buttons, apply a preset's run list through the existing hide/show path, and keep aria-pressed in step."
+    - path: website/styles.css
+      reason: "Preset row, pressed and focus states, hidden without JavaScript."
+    - path: website/README.md
+      reason: "Say the presets are generated and how the quality bar is derived."
+  create:
+    - path: tests/test_benchmarks_criteria_presets.py
+      artifacts:
+        - kind: test_function
+          name: test_quality_bar_is_the_low_median_of_completed_check_totals
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_quality_bar_takes_the_lower_middle_value_for_an_even_count
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_quality_bar_ignores_incomplete_and_replaced_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_quality_bar_is_zero_when_no_run_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_presets_are_listed_in_display_order
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_all_runs_preset_holds_every_completed_run_in_page_order
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_top_checks_preset_takes_the_first_five_runs_of_the_page_order
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_top_composite_preset_takes_the_highest_composites_above_the_bar
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_fastest_preset_takes_the_quickest_runs_above_the_bar
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_cheapest_preset_takes_the_fewest_token_runs_above_the_bar
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_presets_keep_the_page_order_for_runs_equal_on_the_measure
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_family_presets_hold_only_that_family_above_the_bar
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_one_per_family_preset_holds_the_first_qualifying_run_of_each_family
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_no_preset_but_all_runs_holds_more_than_five_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_presets_never_select_incomplete_or_replaced_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_family_preset_is_left_out_when_the_family_has_no_qualifying_run
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_no_presets_when_no_run_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_puts_a_button_for_each_preset_on_the_criteria_chart
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_presets_are_disabled_until_the_script_enables_them
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_groups_presets_under_an_accessible_name
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_states_the_quality_bar_and_the_run_limit
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_has_no_presets_when_no_run_completed
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_render_escapes_run_ids_in_preset_buttons
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_published_page_presets_match_the_snapshot
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_page_opens_with_all_runs_pressed_and_every_line_shown
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_clicking_a_preset_shows_only_its_runs_and_updates_run_labels
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_clicking_another_preset_replaces_the_selection
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_all_runs_preset_restores_every_line
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_hiding_a_run_by_hand_after_a_preset_unpresses_the_preset
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_presets_wrap_inside_the_page_on_narrow_screens
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_presets_are_not_shown_without_javascript
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_show_all_appears_after_a_preset_and_restores_all_runs
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_preset_click_keeps_a_pinned_tooltip_of_its_own_chart
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_preset_click_releases_a_tooltip_pinned_in_another_chart
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_readme_says_the_presets_are_generated_from_the_quality_bar
+          args: []
+          returns: None
+  read:
+    - manifests/website-benchmarks-page.manifest.yaml
+    - manifests/website-benchmarks-top-runs.manifest.yaml
+    - website/data/benchmarks-support-triage.json
+    - tests/test_benchmarks_page_render.py
+    - tests/test_benchmarks_top_runs.py
+    - tests/test_website_benchmarks_page.py
+    - tests/test_website_rendered_typography.py
+    - tests/test_website_static_contract.py
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_criteria_presets.py
+  - uv run python -m pytest -q tests/test_benchmarks_page_render.py tests/test_benchmarks_top_runs.py tests/test_website_benchmarks_page.py tests/test_website_rendered_typography.py tests/test_website_static_contract.py
+  - uv run maid validate manifests/website-benchmarks-criteria-presets.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-07T09:30:00Z"
+  summary: "The criteria chart on /benchmarks/ has nine generated preset buttons above the plot: All runs, Top checks, Top composite, Fastest, Cheapest, Top Claude, Top Gemini, Top GPT, One per family. Every preset except All runs shows at most 5 runs drawn from runs at or above the quality bar (low median of hidden checks passed; 12 of 15 today, 24 of 34 completed runs qualify). criteria_presets computes the lists; website/script.js applies a list through the existing setHidden/sync path and derives aria-pressed from the visible runs, so the run list, family legend, and Show all stay in step. Presets are hidden without JavaScript."
+  rationale: "The user asked for presets that hide the other lines, based on acceptance and robustness, top 5 each, and chose a quality gate over a tiebreak so a fast run that failed many checks is not shown as Fastest (Claude Opus 5.5 Low, 11 of 15, is today's fastest and cheapest run and is below the bar). Cheapest ranks by fresh tokens because USD is recorded only for Claude Code runs. Best value was dropped because it selected the same five runs in the same order as Cheapest on today's board."
+  lessons:
+    - lesson_type: validation
+      summary: "Plan review found that two presets with identical run lists would be pressed together under a visible-set aria-pressed rule; checking each proposed preset against live data before locking removed a duplicate (Best value equals Cheapest when the gate narrows checks to 12-14)."
+      tags:
+        - website
+        - plan-review
+      paths:
+        - scripts/render_benchmarks_page.py
+    - lesson_type: testing
+      summary: "A synthetic benchmark board with a non-current run must include a current run of the same family, model, and effort, or render_benchmarks_html raises KeyError in the earlier-runs table; the fixture was fixed after lock with maid plan revise --stash-implementation."
+      tags:
+        - testing
+        - plan-lock
+      paths:
+        - tests/test_benchmarks_criteria_presets.py
+  review_notes:
+    - source: plan-review-subagent
+      severity: needs-revision
+      summary: "Applied before lock: dropped Best value (duplicate of Cheapest), added tests for Show all, tooltip pinning in the same and another chart, measure ties keeping page order, and the README; hard-coded the top-composite expectation; stated that presets carry no bench-legend class or data-toggle-attr."
+    - source: implementation-review-subagent
+      severity: ready
+      summary: "Ready, six advisories. Applied: pressed preset no longer changes font weight (it could re-wrap the row), and the note says lower median. Left as is: an unguarded JSON.parse of the generated data-preset-runs attribute, pinned by the published-page test."
+    - source: deferred-follow-ups
+      severity: ready
+      summary: "On a board with five or fewer qualifying runs several presets would hold the same list and be pressed together; criteria_presets could drop repeats in a later contract. Untested but confirmed by hand in review: a preset that hides the pinned run closes its tooltip, keyboard activation, and legend mixed/false state after a preset."
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_criteria_presets.py]
+      status: passed
+      summary: "35 passed; red evidence at lock revision 3 was recaptured with the implementation stashed."
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/]
+      status: passed
+      summary: "6833 passed, 20 skipped (before the two advisory fixes; the website test files were rerun after them)."
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: "370 passed, 0 failed; implementation mode PASS for this manifest."
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: "All manifest validation commands passed."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 0c13b32b, --summary]
+      status: passed
+      summary: "PASS, 0 blocking, 11 stages including artifact coverage and knockout; only the existing E307 non-code warnings."

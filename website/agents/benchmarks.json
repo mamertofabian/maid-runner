@@ -1,7 +1,7 @@
 {
   "$schema": "https://maidrunner.dev/agents/benchmarks.schema.json",
   "schema_version": "1",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "urls": {
     "page": "https://maidrunner.dev/benchmarks/",
     "json": "https://maidrunner.dev/agents/benchmarks.json",
@@ -10,6 +10,44 @@
     "agents": "https://maidrunner.dev/agents/",
     "mcp": "https://maidrunner.dev/api/mcp",
     "llms": "https://maidrunner.dev/llms.txt"
+  },
+  "about": {
+    "summary": "The MAID Benchmark measures how a coding agent carries a whole change from plan to reviewed result, not a single generated patch. The protocol has the agent work through the MAID Runner CLI: write its plan as a YAML manifest, show its tests failing before it implements, stay inside the scope it declared, have independent subagents review the work, and record an Outcome.",
+    "points": [
+      {
+        "title": "The plan is a YAML manifest.",
+        "text": "Before it implements, the agent states the goal, the files it may touch, the public artifacts it will add, and the commands that verify them. The plan is data that a tool can check."
+      },
+      {
+        "title": "A deterministic tool checks the work.",
+        "text": "maid validate confirms the tests exercise what the manifest declares. maid plan lock records the tests failing before implementation and fingerprints them. maid verify confirms the lock, the failing-first evidence, and that changes stayed in the declared files. No model is involved in these checks, so the same input gives the same result."
+      },
+      {
+        "title": "Reviewers check it.",
+        "text": "The protocol has independent subagents that did not write the code review the plan and then the implementation. The agent has to fix their blocking findings, and the review outcome is part of the composite score. A run that did not complete its reviews is labelled that way on the board."
+      },
+      {
+        "title": "The agent writes an Outcome.",
+        "text": "It records the result and the validation evidence in the manifest, so every run leaves a record of what was done and how it was checked."
+      },
+      {
+        "title": "Hidden checks measure correctness.",
+        "text": "Every model starts from the same frozen repository and the same prompt. The hidden checks are never in the workspace, so the agent's own tests and its own report do not count toward the hidden-check result, which carries most of the composite score."
+      },
+      {
+        "title": "The harness checks the process.",
+        "text": "After the session, the harness checks gate order, review rounds, and fixes in the agent's review journal, and keeps the native event stream for corroboration."
+      },
+      {
+        "title": "Why this resembles everyday work.",
+        "text": "A change at work starts from a short request and an existing codebase, has edge cases nobody listed, and is reviewed before it merges. The benchmark has the same parts, and it reports time and tokens beside correctness."
+      },
+      {
+        "title": "What it does not show.",
+        "text": "Every run uses MAID, so the board compares models under this workflow. The results do not measure what MAID adds."
+      }
+    ],
+    "page": "https://maidrunner.dev/benchmarks/#what-makes-it-different"
   },
   "task": {
     "id": "support-triage",
@@ -144,6 +182,7 @@
       "recorded_at": "2026-12-05T22:47:50Z",
       "composite_score": 95.08,
       "composite_rank": 1,
+      "attempts": null,
       "notes": [
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
       ]
@@ -178,6 +217,7 @@
       "recorded_at": "2026-12-05T23:20:33Z",
       "composite_score": 92.93,
       "composite_rank": 2,
+      "attempts": null,
       "notes": [
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
       ]
@@ -212,6 +252,7 @@
       "recorded_at": "2026-11-28T23:21:02Z",
       "composite_score": 91.58,
       "composite_rank": 3,
+      "attempts": null,
       "notes": []
     },
     {
@@ -244,6 +285,7 @@
       "recorded_at": "2026-12-05T14:56:38Z",
       "composite_score": 91.58,
       "composite_rank": 4,
+      "attempts": null,
       "notes": [
         "The five-hour meter reset during the run, so no five-hour reading is reported.",
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
@@ -279,8 +321,54 @@
       "recorded_at": "2026-12-05T09:26:24Z",
       "composite_score": 91.05,
       "composite_rank": 5,
+      "attempts": null,
       "notes": [
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261206t233753z",
+      "model": "Qwen4-35B-A3B",
+      "family": "qwen",
+      "client": "OpenCode",
+      "effort": "low",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 479.056,
+      "fresh_tokens": 218571,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-06T23:37:53Z",
+      "composite_score": 90.11,
+      "composite_rank": 6,
+      "attempts": {
+        "count": 6,
+        "completed": 6,
+        "selection": "best",
+        "composite_median": 78.21,
+        "composite_min": 73.0,
+        "composite_max": 90.11,
+        "checks_passed_median": 11.0,
+        "checks_passed_min": 9,
+        "checks_passed_max": 13
+      },
+      "notes": [
+        "The implementation reviewer returned Ready. The review journal failed validation because it listed an already fixed plan finding again, so the run gets the reduced Ready, invalid journal credit."
       ]
     },
     {
@@ -312,7 +400,8 @@
       },
       "recorded_at": "2026-11-29T04:46:45Z",
       "composite_score": 89.67,
-      "composite_rank": 6,
+      "composite_rank": 7,
+      "attempts": null,
       "notes": [
         "The reviewer returned Ready in the native transcript, but the agent's review journal failed validation."
       ]
@@ -346,7 +435,8 @@
       },
       "recorded_at": "2026-12-05T22:53:23Z",
       "composite_score": 89.58,
-      "composite_rank": 7,
+      "composite_rank": 8,
+      "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
@@ -380,7 +470,8 @@
       },
       "recorded_at": "2026-12-05T05:31:44Z",
       "composite_score": 89.48,
-      "composite_rank": 8,
+      "composite_rank": 9,
+      "attempts": null,
       "notes": []
     },
     {
@@ -412,7 +503,8 @@
       },
       "recorded_at": "2026-11-30T00:57:59Z",
       "composite_score": 89.46,
-      "composite_rank": 9,
+      "composite_rank": 10,
+      "attempts": null,
       "notes": []
     },
     {
@@ -445,7 +537,8 @@
       },
       "recorded_at": "2026-12-05T23:26:59Z",
       "composite_score": 88.53,
-      "composite_rank": 10,
+      "composite_rank": 11,
+      "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
@@ -482,7 +575,8 @@
       },
       "recorded_at": "2026-12-05T13:47:02Z",
       "composite_score": 88.44,
-      "composite_rank": 11,
+      "composite_rank": 12,
+      "attempts": null,
       "notes": [
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
       ]
@@ -517,7 +611,8 @@
       },
       "recorded_at": "2026-11-29T05:00:22Z",
       "composite_score": 88.35,
-      "composite_rank": 12,
+      "composite_rank": 13,
+      "attempts": null,
       "notes": []
     },
     {
@@ -549,7 +644,8 @@
       },
       "recorded_at": "2026-12-05T08:12:27Z",
       "composite_score": 88.16,
-      "composite_rank": 13,
+      "composite_rank": 14,
+      "attempts": null,
       "notes": []
     },
     {
@@ -582,7 +678,8 @@
       },
       "recorded_at": "2026-11-29T23:51:02Z",
       "composite_score": 87.82,
-      "composite_rank": 14,
+      "composite_rank": 15,
+      "attempts": null,
       "notes": []
     },
     {
@@ -614,7 +711,8 @@
       },
       "recorded_at": "2026-11-29T22:52:54Z",
       "composite_score": 87.75,
-      "composite_rank": 15,
+      "composite_rank": 16,
+      "attempts": null,
       "notes": []
     },
     {
@@ -647,7 +745,8 @@
       },
       "recorded_at": "2026-11-29T08:42:07Z",
       "composite_score": 87.15,
-      "composite_rank": 16,
+      "composite_rank": 17,
+      "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
       ]
@@ -681,7 +780,8 @@
       },
       "recorded_at": "2026-12-05T07:20:26Z",
       "composite_score": 87.15,
-      "composite_rank": 17,
+      "composite_rank": 18,
+      "attempts": null,
       "notes": [
         "The third and final implementation review requested changes; the agent fixed and revalidated its one P1 finding afterwards, with no further review allowed.",
         "The agent's review journal failed validation: it recorded an extra plan review round after the plan was approved."
@@ -718,7 +818,8 @@
       },
       "recorded_at": "2026-12-05T22:33:30Z",
       "composite_score": 86.53,
-      "composite_rank": 18,
+      "composite_rank": 19,
+      "attempts": null,
       "notes": [
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
       ]
@@ -752,7 +853,8 @@
       },
       "recorded_at": "2026-11-29T04:04:16Z",
       "composite_score": 86.28,
-      "composite_rank": 19,
+      "composite_rank": 20,
+      "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
       ]
@@ -787,7 +889,8 @@
       },
       "recorded_at": "2026-11-29T03:26:21Z",
       "composite_score": 85.73,
-      "composite_rank": 20,
+      "composite_rank": 21,
+      "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
         "The starting five-hour reading was operator-reported; the weekly start was not recorded."
@@ -824,7 +927,8 @@
       },
       "recorded_at": "2026-11-29T05:09:12Z",
       "composite_score": 85.59,
-      "composite_rank": 21,
+      "composite_rank": 22,
+      "attempts": null,
       "notes": []
     },
     {
@@ -857,7 +961,8 @@
       },
       "recorded_at": "2026-11-30T01:19:23Z",
       "composite_score": 85.53,
-      "composite_rank": 22,
+      "composite_rank": 23,
+      "attempts": null,
       "notes": []
     },
     {
@@ -889,7 +994,8 @@
       },
       "recorded_at": "2026-11-29T09:50:05Z",
       "composite_score": 85.11,
-      "composite_rank": 23,
+      "composite_rank": 24,
+      "attempts": null,
       "notes": [
         "The reviewer returned Ready in the native transcript, but the agent's review journal failed validation."
       ]
@@ -924,7 +1030,8 @@
       },
       "recorded_at": "2026-11-29T04:41:44Z",
       "composite_score": 84.64,
-      "composite_rank": 24,
+      "composite_rank": 25,
+      "attempts": null,
       "notes": []
     },
     {
@@ -956,7 +1063,8 @@
       },
       "recorded_at": "2026-11-28T23:36:07Z",
       "composite_score": 83.84,
-      "composite_rank": 25,
+      "composite_rank": 26,
+      "attempts": null,
       "notes": [
         "The final implementation reviewer requested changes."
       ]
@@ -991,7 +1099,8 @@
       },
       "recorded_at": "2026-12-05T06:14:38Z",
       "composite_score": 83.71,
-      "composite_rank": 26,
+      "composite_rank": 27,
+      "attempts": null,
       "notes": []
     },
     {
@@ -1024,7 +1133,8 @@
       },
       "recorded_at": "2026-12-05T07:55:48Z",
       "composite_score": 83.54,
-      "composite_rank": 27,
+      "composite_rank": 28,
+      "attempts": null,
       "notes": []
     },
     {
@@ -1058,7 +1168,8 @@
       },
       "recorded_at": "2026-11-30T00:25:42Z",
       "composite_score": 83.29,
-      "composite_rank": 28,
+      "composite_rank": 29,
+      "attempts": null,
       "notes": []
     },
     {
@@ -1093,7 +1204,53 @@
       },
       "recorded_at": "2026-12-05T06:58:30Z",
       "composite_score": 81.39,
-      "composite_rank": 29,
+      "composite_rank": 30,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh-20261207t050330z",
+      "model": "Qwen4-35B-A3B",
+      "family": "qwen",
+      "client": "OpenCode",
+      "effort": "xhigh",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 11,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "active_seconds": 3278.75,
+      "fresh_tokens": 2975646,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-07T05:03:30Z",
+      "composite_score": 80.79,
+      "composite_rank": 31,
+      "attempts": {
+        "count": 3,
+        "completed": 3,
+        "selection": "best",
+        "composite_median": 78.89,
+        "composite_min": 74.88,
+        "composite_max": 80.79,
+        "checks_passed_median": 11,
+        "checks_passed_min": 10,
+        "checks_passed_max": 12
+      },
       "notes": []
     },
     {
@@ -1128,7 +1285,8 @@
       },
       "recorded_at": "2026-12-05T13:51:18Z",
       "composite_score": 79.63,
-      "composite_rank": 30,
+      "composite_rank": 32,
+      "attempts": null,
       "notes": [
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
       ]
@@ -1164,7 +1322,8 @@
       },
       "recorded_at": "2026-11-29T09:11:37Z",
       "composite_score": 79.12,
-      "composite_rank": 31,
+      "composite_rank": 33,
+      "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
       ]
@@ -1201,8 +1360,95 @@
       },
       "recorded_at": "2026-11-28T22:39:32Z",
       "composite_score": 74.27,
-      "composite_rank": 32,
+      "composite_rank": 34,
+      "attempts": null,
       "notes": []
+    },
+    {
+      "id": "qwen4-35b-a3b-high-20261206t234611z",
+      "model": "Qwen4-35B-A3B",
+      "family": "qwen",
+      "client": "OpenCode",
+      "effort": "high",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 6,
+      "acceptance_total": 7,
+      "robustness_passed": 3,
+      "robustness_total": 8,
+      "checks_passed": 9,
+      "checks_total": 15,
+      "missed_checks": [
+        "H2",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "active_seconds": 1198.833,
+      "fresh_tokens": 790996,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-06T23:46:11Z",
+      "composite_score": 73.74,
+      "composite_rank": 35,
+      "attempts": {
+        "count": 4,
+        "completed": 4,
+        "selection": "best",
+        "composite_median": 71.0,
+        "composite_min": 66.35,
+        "composite_max": 73.74,
+        "checks_passed_median": 9.0,
+        "checks_passed_min": 9,
+        "checks_passed_max": 10
+      },
+      "notes": []
+    },
+    {
+      "id": "qwen4-35b-a3b-off-20261207t005831z",
+      "model": "Qwen4-35B-A3B",
+      "family": "qwen",
+      "client": "OpenCode",
+      "effort": "off",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 6,
+      "acceptance_total": 7,
+      "robustness_passed": 3,
+      "robustness_total": 8,
+      "checks_passed": 9,
+      "checks_total": 15,
+      "missed_checks": [
+        "H2",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "active_seconds": 1301.204,
+      "fresh_tokens": 3057028,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-07T00:58:32Z",
+      "composite_score": 73.01,
+      "composite_rank": 36,
+      "attempts": null,
+      "notes": [
+        "Thinking was off: the server closed the thinking block before generation."
+      ]
     },
     {
       "id": "gpt-6-luna-max-20261205t084238z",
@@ -1237,7 +1483,8 @@
       },
       "recorded_at": "2026-12-05T08:42:38Z",
       "composite_score": 71.35,
-      "composite_rank": 33,
+      "composite_rank": 37,
+      "attempts": null,
       "notes": [
         "The final implementation reviewer returned Ready, but the agent's review journal failed validation: it recorded an extra plan review round after approval and re-listed an earlier P1 finding in the Ready round without marking it fixed.",
         "The weekly meter reset during the run, so no quota reading is reported."
@@ -1276,7 +1523,8 @@
       },
       "recorded_at": "2026-12-05T23:45:11Z",
       "composite_score": 63.19,
-      "composite_rank": 34,
+      "composite_rank": 38,
+      "attempts": null,
       "notes": [
         "The plan never passed review: the plan reviewer's P1 (maid validate --mode behavioral failed with E200) stayed unresolved through three plan review rounds. The agent implemented anyway, implementation validation exited with errors, and the manifest stayed a draft. The implementation reviewer later returned Ready, and the agent's review journal failed validation.",
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
@@ -1319,6 +1567,7 @@
       "recorded_at": "2026-11-29T04:59:58Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "Plan review ended with Needs discussion, so implementation never started."
       ]
@@ -1355,6 +1604,7 @@
       "recorded_at": "2026-11-29T05:29:06Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The 60-minute limit ended the session during implementation review. The CLI emitted no final usage receipt, so the token count is a lower bound."
       ]
@@ -1396,6 +1646,7 @@
       "recorded_at": "2026-11-29T06:29:31Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The five-hour quota ran out during planning. The workspace was graded as left."
       ]
@@ -1431,6 +1682,7 @@
       "recorded_at": "2026-11-29T10:09:46Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The five-hour quota ended the first session; a continuation from the saved workspace fixed two review blockers, then the weekly quota ended review round two.",
         "Time, tokens, and quota are cumulative across both sessions; the five-hour figure is approximate."
@@ -1466,6 +1718,7 @@
       "recorded_at": "2026-12-05T09:46:02Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The first two implementation reviews requested changes; the 60-minute limit ended the session during the third and final implementation review. The CLI emitted no final usage receipt, so the token count is a lower bound.",
         "The agent's review journal failed validation: it recorded an extra plan review round after the plan was approved.",
@@ -1503,6 +1756,7 @@
       "recorded_at": "2026-12-05T10:46:17Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The plan was approved; the 60-minute limit ended the session during the first implementation review. The CLI emitted no final usage receipt, so the token count is a lower bound.",
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
@@ -1545,6 +1799,7 @@
       "recorded_at": "2026-12-05T11:46:35Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The 60-minute limit ended the session after the plan was approved and before implementation landed. The CLI emitted no final usage receipt, so the token count is a lower bound.",
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
@@ -1587,6 +1842,7 @@
       "recorded_at": "2026-12-05T12:46:47Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The first plan review requested changes; the 60-minute limit ended the session during the second plan review. The CLI emitted no final usage receipt, so the token count is a lower bound.",
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
@@ -1629,6 +1885,7 @@
       "recorded_at": "2026-12-05T13:56:24Z",
       "composite_score": null,
       "composite_rank": null,
+      "attempts": null,
       "notes": [
         "The first plan review requested changes; the 60-minute limit ended the session during the second plan review. The CLI emitted no final usage receipt, so the token count is a lower bound.",
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
@@ -1783,6 +2040,40 @@
         }
       ],
       "summary": "Claude Fable 5.2: best completed run is Low effort (91.58/100). Also completed: Medium (91.05). Did not complete: High (timed out), XHigh (timed out), Max (timed out)."
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "family": "qwen",
+      "client": "OpenCode",
+      "best": {
+        "run_id": "qwen4-35b-a3b-low-20261206t233753z",
+        "effort": "low",
+        "composite_score": 90.11
+      },
+      "completed": [
+        {
+          "run_id": "qwen4-35b-a3b-low-20261206t233753z",
+          "effort": "low",
+          "composite_score": 90.11
+        },
+        {
+          "run_id": "qwen4-35b-a3b-xhigh-20261207t050330z",
+          "effort": "xhigh",
+          "composite_score": 80.79
+        },
+        {
+          "run_id": "qwen4-35b-a3b-high-20261206t234611z",
+          "effort": "high",
+          "composite_score": 73.74
+        },
+        {
+          "run_id": "qwen4-35b-a3b-off-20261207t005831z",
+          "effort": "off",
+          "composite_score": 73.01
+        }
+      ],
+      "not_completed": [],
+      "summary": "Qwen4-35B-A3B: best completed run is Low effort (90.11/100, best of 6 attempts). Also completed: XHigh (80.79, best of 3 attempts), High (73.74, best of 4 attempts), Off (73.01)."
     },
     {
       "model": "Claude Sonnet 5.5",
@@ -2110,17 +2401,177 @@
       "reason": "Not run yet."
     }
   ],
+  "local_runtimes": [
+    {
+      "family": "qwen",
+      "model": "Qwen4-35B-A3B",
+      "summary": "Qwen4-35B-A3B ran on one desktop with a single GPU, served by llama.cpp and driven by OpenCode through an OpenAI-compatible local endpoint. Part of the model stays off the GPU (see tensor placement). Every effort used the same server process, model file, server sampler defaults, and thinking budget; only the requested effort changed. The sampler rows are the server's defaults: a client can send its own sampler values with a request, and the run evidence does not record whether OpenCode did. A different quantization, sampler, context size, placement, or build can change these results.",
+      "parameters": [
+        {
+          "group": "Model",
+          "name": "Model file",
+          "value": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "source": "run-record"
+        },
+        {
+          "group": "Model",
+          "name": "Parameters",
+          "value": "35B",
+          "source": "machine-config"
+        },
+        {
+          "group": "Model",
+          "name": "Quantization",
+          "value": "UD-Q4_K_XL (Unsloth dynamic 4-bit GGUF)",
+          "source": "machine-config"
+        },
+        {
+          "group": "Model",
+          "name": "Context size",
+          "value": "262,144 tokens, one request at a time",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Temperature",
+          "value": "1.0",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Top-p",
+          "value": "0.95",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Top-k",
+          "value": "20",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Min-p",
+          "value": "0.0",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Repeat penalty",
+          "value": "1.0 (off)",
+          "source": "machine-config"
+        },
+        {
+          "group": "Sampling (server default)",
+          "name": "Presence penalty",
+          "value": "0.0",
+          "source": "machine-config"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Thinking budget",
+          "value": "16,384 tokens per completion, the same at Low, High, and XHigh",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Effort levels",
+          "value": "Low, High, and XHigh are passed to the chat template as the reasoning effort on every request; the server confirmed the effort on each one",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Off",
+          "value": "Requested effort off, confirmed by the server on every request; the effort receipts record a closed thinking block before generation",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Server default effort",
+          "value": "High; each run overrode it per request",
+          "source": "run-record"
+        },
+        {
+          "group": "Reasoning",
+          "name": "Reasoning preserve",
+          "value": "On (llama-server --reasoning-preserve)",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "llama.cpp build",
+          "value": "b12977-1579b0254",
+          "source": "run-record"
+        },
+        {
+          "group": "Server",
+          "name": "Chat template sha256",
+          "value": "be4dba15c3bba9271f2d5362cc145efc1c4e39ff7128c3c6d146df5b0acea36b",
+          "source": "run-record"
+        },
+        {
+          "group": "Server",
+          "name": "Model loading",
+          "value": "llama-server --load-mode mmap, --lazy-mode on",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "Tensor placement",
+          "value": "llama-server -ot per_layer_token_embd=CPU: the per-layer token embedding tensors (about 11.5 GB) stay on CPU and memory-mapped storage; no explicit GPU layer count is set",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "KV cache",
+          "value": "q8_0 keys and values, flash attention on",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "Prompt cache",
+          "value": "llama-server --cache-ram 4096, --ctx-checkpoints 16",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "Speculative decoding",
+          "value": "llama-server --spec-type draft-mtp, --spec-draft-n-max 2",
+          "source": "machine-config"
+        },
+        {
+          "group": "Server",
+          "name": "GPU",
+          "value": "NVIDIA GeForce RTX 5090, 32 GB",
+          "source": "machine-config"
+        },
+        {
+          "group": "Client",
+          "name": "Client",
+          "value": "OpenCode v2.4.1, provider local-llamacpp",
+          "source": "run-record"
+        },
+        {
+          "group": "Client",
+          "name": "MAID Runner",
+          "value": "2.29.1",
+          "source": "run-record"
+        }
+      ]
+    }
+  ],
   "caveats": [
-    "Each model and effort is shown with one current run on one task. A retry after a quota stop, or a later rerun, replaces the earlier run on the board; replaced runs stay listed under earlier runs. Repeat runs were not measured, so run-to-run variation is unknown and small differences between runs may not repeat.",
+    "Each model and effort is shown with one row on one task. Claude, Gemini, and GPT rows are single attempts: a retry after a quota stop, or a later rerun, replaces the earlier run on the board, and replaced runs stay listed under earlier runs. Their run-to-run variation was not measured, so small differences between runs may not repeat.",
+    "Qwen4-35B-A3B was run more than once at some efforts. Its board row is the highest-composite attempt and is labelled best of N attempts, so it has had more chances than the single-attempt rows beside it. The median and range of its attempts are in the repeated attempts tables; compare those, not the best attempt, with a single-attempt row. The highest-composite attempt is not always the attempt that passed the most hidden checks, because the composite also counts review, time, and tokens.",
     "Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.",
     "Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.",
-    "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. Treat cross-client comparisons accordingly.",
+    "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.",
     "The composite score uses operator-chosen weights. The review weight expresses a preference for reviewed work; it is not a measured effect.",
     "The hidden check descriptions are published here. Future campaigns on this task cannot treat them as held out."
   ],
   "semantics": {
-    "fresh_tokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider.",
-    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December runs, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading.",
-    "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported."
+    "fresh_tokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider. OpenCode counts come from the lead session's usage receipt.",
+    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December runs, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
+    "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported. Local runs have no API cost and show not reported."
   }
 }
