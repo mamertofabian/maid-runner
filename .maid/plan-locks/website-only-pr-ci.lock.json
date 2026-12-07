@@ -1,15 +1,15 @@
 {
   "manifest_path": "manifests/website-only-pr-ci.manifest.yaml",
-  "manifest_hash": "sha256-contract:737370648c11ca1062e3c6c5aa91a63f107238e804795759ccb4743ff6baf913",
+  "manifest_hash": "sha256-contract:ce34b1bac372cefccc517ab586fb62ac17d64df23b7771b5396ef67e5a76dbc4",
   "test_hashes": {
-    "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:25a2d401b7510c391cbc0ee2cb9c1790cb6269695e173daa9804516c86d58034",
+    "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:b8794eec0e4bb2f669d8fdcd9e9ec93d2f6dbc2a3f635bd93ca6db9ab7dd8e5f",
     "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:24131c5c20000fb1c1884a76b1d87d6e2ebc080b2bf349ed0e6462ecbebfd255",
     "tests/test_bootstrap_installers.py": "sha256-pyast:v2:6ce612b824931356e062f90ce561d24670b2c19fd5b90f20e811a05ab33ad3b7",
     "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
     "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
   },
   "created_at": "2026-12-07T11:08:04.830970+00:00",
-  "revision": 5,
+  "revision": 7,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:c9369c045b41e3e2b6b7e1d855e80e403b53bc7a8e843c3c55c1d55c2ea61dd6",
@@ -115,38 +115,72 @@
         ],
         "validate_commands_removed": []
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:737370648c11ca1062e3c6c5aa91a63f107238e804795759ccb4743ff6baf913",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:25a2d401b7510c391cbc0ee2cb9c1790cb6269695e173daa9804516c86d58034",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:24131c5c20000fb1c1884a76b1d87d6e2ebc080b2bf349ed0e6462ecbebfd255",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:6ce612b824931356e062f90ce561d24670b2c19fd5b90f20e811a05ab33ad3b7",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+      },
+      "revised_at": "2026-12-07T11:36:01.982961+00:00",
+      "reason": "Reproduce isolated classifier bytecode writes in a cold shared Python environment observed on hosted CI",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ce34b1bac372cefccc517ab586fb62ac17d64df23b7771b5396ef67e5a76dbc4",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:1ea69a19ac4b706967c99fe67b3334571ae842b25d08c8aa3ca8a751d86b8150",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:24131c5c20000fb1c1884a76b1d87d6e2ebc080b2bf349ed0e6462ecbebfd255",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:6ce612b824931356e062f90ce561d24670b2c19fd5b90f20e811a05ab33ad3b7",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+      },
+      "revised_at": "2026-12-07T11:36:15.645836+00:00",
+      "reason": "Capture the cold-bytecode regression with a usable isolated interpreter on the uv-managed Python build",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
     }
   ],
   "red_evidence": {
     "red": true,
-    "captured_at": "2026-12-07T11:18:22.790839+00:00",
+    "captured_at": "2026-12-07T11:36:17.368180+00:00",
     "commands": [
       {
         "command": "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py",
         "exit_code": 1,
-        "output_tail": "FAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths8-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths9-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths10-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths11-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths12-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths13-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths14-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths15-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths16-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths17-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths18-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths19-full]\nFAILED tests/ci/test_website_ci_routing.py::test_dispatcher_reads_the_whole_diff_and_both_paths_of_renames\nFAILED tests/ci/test_website_ci_routing.py::test_site_job_checks_generated_files_contract_and_both_python_versions\nFAILED tests/ci/test_website_ci_routing.py::test_job_dependencies_report_the_selected_lane_and_gate_release\nFAILED tests/ci/test_maid_workflow_pr_only_triggers.py::test_maid_validation_runs_on_pull_requests_without_push_trigger\nFAILED tests/ci/test_maid_workflow_pr_only_triggers.py::test_maid_test_runs_on_pull_requests_without_push_trigger\nFAILED tests/ci/test_maid_workflow_pr_only_triggers.py::test_setup_guide_distinguishes_repository_and_downstream_triggers\nFAILED tests/ci/test_github_actions_templates.py::test_maid_validation_workflow_is_reusable_and_event_driven\n27 failed, 7 passed in 0.20s",
+        "output_tail": "        _git(repo, \"init\", \"-q\")\n        _git(repo, \"config\", \"user.name\", \"CI test\")\n        _git(repo, \"config\", \"user.email\", \"ci@example.test\")\n        base = _commit(repo, POLICY, (ROOT / POLICY).read_text())\n        head = _commit(repo, \"website/index.html\", \"site change\")\n    \n        assert not list(packages.rglob(\"*.pyc\"))\n        assert _classify(repo, \"pull_request\", base, head)[\"lane\"] == \"website\"\n>       assert not list(packages.rglob(\"*.pyc\"))\nE       AssertionError: assert not [PosixPath('/tmp/pytest-of-atomrem/pytest-948/test_classifier_does_not_write0/venv/lib/python3.12/site-packages/yaml/_...st-948/test_classifier_does_not_write0/venv/lib/python3.12/site-packages/yaml/__pycache__/error.cpython-312.pyc'), ...]\nE        +  where [PosixPath('/tmp/pytest-of-atomrem/pytest-948/test_classifier_does_not_write0/venv/lib/python3.12/site-packages/yaml/_...st-948/test_classifier_does_not_write0/venv/lib/python3.12/site-packages/yaml/__pycache__/error.cpython-312.pyc'), ...] = list(<generator object Path.rglob at 0x79289f57b010>)\nE        +    where <generator object Path.rglob at 0x79289f57b010> = rglob('*.pyc')\nE        +      where rglob = PosixPath('/tmp/pytest-of-atomrem/pytest-948/test_classifier_does_not_write0/venv/lib/python3.12/site-packages').rglob\n\ntests/ci/test_website_ci_routing.py:207: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSelected CI: website\n=========================== short test summary info ============================\nFAILED tests/ci/test_website_ci_routing.py::test_classifier_does_not_write_bytecode_in_shared_dependencies\n1 failed, 34 passed in 1.06s",
         "classification": "red"
       },
       {
         "command": "uv run python -m pytest -q tests/ci/test_publish_workflow.py",
-        "exit_code": 1,
-        "output_tail": "\n    def test_publish_workflow_exercises_release_branches_with_matrix_python() -> None:\n        workflow_path = Path(\".github/workflows/publish.yml\")\n        workflow = yaml.safe_load(workflow_path.read_text())\n        test_job = workflow[\"jobs\"][\"test\"]\n        publish_job = workflow[\"jobs\"][\"publish-to-pypi\"]\n        install_step = _named_step_for_job(workflow_path, \"test\", \"Install dependencies\")\n        triggers = _workflow_triggers(workflow_path)\n    \n        assert \"pull_request\" in triggers\n        assert triggers[\"push\"] == {\"tags\": [\"v*\"]}\n        release_guard = publish_job[\"if\"]\n        assert \"startsWith(github.ref, 'refs/tags/v')\" in release_guard\n>       assert \"!cancelled()\" in release_guard\nE       assert '!cancelled()' in \"startsWith(github.ref, 'refs/tags/v')\"\n\ntests/ci/test_publish_workflow.py:73: AssertionError\n=========================== short test summary info ============================\nFAILED tests/ci/test_publish_workflow.py::test_publish_workflow_exercises_release_branches_with_matrix_python\n1 failed, 6 passed in 0.08s",
-        "classification": "red"
+        "exit_code": 0,
+        "output_tail": ".......                                                                  [100%]\n7 passed in 0.08s",
+        "classification": "not_red"
       },
       {
         "command": "uv run python -m pytest -q tests/test_bootstrap_installers.py",
-        "exit_code": 1,
-        "output_tail": "        None\n    ):\n        workflow = yaml.safe_load(INSTALLER_WORKFLOW.read_text(encoding=\"utf-8\"))\n        trigger = workflow.get(\"on\", workflow.get(True, {}))\n        jobs = workflow[\"jobs\"]\n    \n        assert workflow[\"permissions\"] == {\"contents\": \"read\"}\n>       assert set(trigger) == {\"push\", \"workflow_call\", \"workflow_dispatch\"}\nE       AssertionError: assert {'pull_reques...low_dispatch'} == {'push', 'wor...low_dispatch'}\nE         \nE         Extra items in the left set:\nE         'pull_request'\nE         Extra items in the right set:\nE         'workflow_call'\nE         Use -v to get more diff\n\ntests/test_bootstrap_installers.py:246: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bootstrap_installers.py::test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms\n1 failed, 7 passed in 0.09s",
-        "classification": "red"
+        "exit_code": 0,
+        "output_tail": "........                                                                 [100%]\n8 passed in 0.07s",
+        "classification": "not_red"
       }
-    ],
-    "sibling_dirty_paths": [
-      ".maid/plan-locks/065-03-wire-sarif-into-github-actions-templates.lock.json",
-      ".maid/plan-locks/bound-github-pytest-workers.lock.json",
-      ".maid/plan-locks/fix-publish-environment-isolation.lock.json",
-      ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
-      ".maid/plan-locks/website-distill-why-section.lock.json",
-      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml"
     ]
   },
   "legacy_baseline": null,

@@ -27,7 +27,8 @@ description: |
   requires successful classification and successful selected jobs, with no approval implied by a skipped
   selected job. Installer PRs include the three-platform smoke check in the final status; its direct
   main push and manual runs remain available. Release and signing jobs explicitly check successful
-  dependencies after conditional jobs have been skipped. Keep the existing Vercel integration.
+  dependencies after conditional jobs have been skipped. The isolated classifier must leave shared
+  interpreter dependencies untouched, including their bytecode caches. Keep the existing Vercel integration.
 temptations:
   - risk: Only examining the last commit, or just the destination of a rename, could classify a mixed change as website-only.
     instead: Classify the complete merge-base diff with rename detection disabled and NUL-delimited paths.
@@ -161,22 +162,25 @@ validate:
   - uv run python -m pytest -q tests/test_bootstrap_installers.py
 outcome:
   status: completed
-  completed_at: "2026-12-07T11:23:09Z"
+  completed_at: "2026-12-07T11:42:08Z"
   summary: Website-only PRs run the browser and site suite, check for generated drift, and verify changed contracts. Edits to website Python tools add a Python 3.10 test. Full CI covers mixed or unknown changes and release tags. A single CI job checks all selected jobs, including installer platform checks when applicable.
   rationale: Use the complete merge-base diff and classify with base-branch policy. Verify the actual scope of changed website manifests in both revisions to keep CI and runner contracts on the full path. Use explicit dependency outcomes for release publication and signing after skipped jobs.
   lessons:
     - lesson_type: ci-cd
       summary: Exercise the final status for skipped and cancelled dependencies as well as failures, and check release jobs downstream of an intentionally skipped job.
       tags: [github-actions, releases]
+    - lesson_type: ci-cd
+      summary: Python isolated mode ignores PYTHONPYCACHEPREFIX. Pass the no-bytecode interpreter flag when executing the trusted classifier to keep a cold shared environment clean during concurrent snapshot validation.
+      tags: [github-actions, python]
   review_notes:
     - source: implementation-review-subagent
       severity: ready
-      summary: Independent review accepted the routing, installer checks, release dependencies and final status. Review-driven tests exercise non-site contract scope and conditional release ancestry.
+      summary: Independent review accepted the routing, installer checks, release dependencies and final status. Review-driven tests exercise non-site contract scope and conditional release ancestry. Follow-up independent review confirmed cold dependency isolation, shared lock integrity, and 62 focused passing cases.
   validation:
     - command: [uv, run, maid, validate]
       status: passed
       summary: 372 active manifests passed. The task manifest also passed implementation validation.
-    - command: [uv, run, maid, test]
+    - command: [uv, run, maid, test, --jobs, "1", --pytest-workers, "4"]
       status: passed
       summary: 343 commands passed with exit zero. The three focused manifest commands also passed.
     - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 3d4c63a6]

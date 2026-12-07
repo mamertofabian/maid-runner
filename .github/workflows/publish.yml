@@ -43,7 +43,7 @@ jobs:
             # Use the base branch policy when evaluating a PR that edits CI itself.
             if [[ -n "$merge_base" ]] && git show "$BASE:scripts/classify_website_ci.py" > "$policy" &&
                candidate=$(git diff --no-ext-diff --no-renames --name-only -z "$merge_base" "$HEAD" -- |
-                 uv run --no-project --with 'PyYAML==6.0.3' python -I "$policy" "$merge_base" "$HEAD"); then
+                 uv run --no-project --with 'PyYAML==6.0.3' python -I -B "$policy" "$merge_base" "$HEAD"); then
               case "$candidate" in
                 website|website-python|full) lane="$candidate" ;;
                 *) echo "::warning::Unknown CI selection. Running full CI." ;;

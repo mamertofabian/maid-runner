@@ -1,6 +1,9 @@
 """Route real PR changes and evaluate the CI status that merges depend on."""
 
 import os
+import shutil
+import venv
+from importlib.metadata import distribution
 import subprocess
 from pathlib import Path
 
@@ -162,6 +165,46 @@ def test_dispatcher_reads_the_whole_diff_and_both_paths_of_renames(tmp_path):
         repo, manifest, "supersedes: [runner-contract]\n" + site_contract
     )
     assert _classify(repo, "pull_request", base, replaced)["lane"] == "full"
+
+
+def test_classifier_does_not_write_bytecode_in_shared_dependencies(
+    tmp_path, monkeypatch
+):
+    # Mirror the cold dependency tree on a hosted worker running parallel snapshot tests.
+    cold_env = tmp_path / "venv"
+    venv.EnvBuilder(with_pip=False, symlinks=os.name != "nt").create(cold_env)
+    packages = next(cold_env.rglob("site-packages"))
+    dist = distribution("PyYAML")
+    for file in dist.files:
+        if (
+            file.suffix == ".pyc"
+            or file.parts[0] not in {"yaml", "_yaml"}
+            and not file.parts[0].endswith(".dist-info")
+        ):
+            continue
+        target = packages / file
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(dist.locate_file(file), target)
+    interpreter = cold_env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    monkeypatch.setenv(
+        "PATH", str(interpreter.parent) + os.pathsep + os.environ["PATH"]
+    )
+    monkeypatch.setenv("VIRTUAL_ENV", str(cold_env))
+    monkeypatch.setenv("UV_PROJECT_ENVIRONMENT", str(cold_env))
+    monkeypatch.setenv("UV_PYTHON", str(interpreter))
+    monkeypatch.setenv("UV_OFFLINE", "1")
+    monkeypatch.setenv("PYTHONPYCACHEPREFIX", str(tmp_path / "pycache"))
+    repo = tmp_path / "pr"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.name", "CI test")
+    _git(repo, "config", "user.email", "ci@example.test")
+    base = _commit(repo, POLICY, (ROOT / POLICY).read_text())
+    head = _commit(repo, "website/index.html", "site change")
+
+    assert not list(packages.rglob("*.pyc"))
+    assert _classify(repo, "pull_request", base, head)["lane"] == "website"
+    assert not list(packages.rglob("*.pyc"))
 
 
 def test_site_job_checks_generated_files_contract_and_both_python_versions(tmp_path):
