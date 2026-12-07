@@ -551,3 +551,85 @@
     sync();
   });
 })();
+
+(() => {
+  const table = document.querySelector('table[data-table="completed"]');
+  if (!table) return;
+
+  const form = table.closest("section").querySelector(".bench-table-controls");
+  const { search, family, effort } = form.elements;
+  const status = form.querySelector('[role="status"]');
+  const body = table.tBodies[0];
+  const headers = [...table.tHead.rows[0].cells];
+  const labels = headers.map(header => header.textContent.trim());
+  const rows = [...body.rows].map(row => {
+    const fields = [...row.cells].map(cell => cell.textContent.trim().toLowerCase());
+    const numbers = JSON.parse(row.dataset.numbers);
+    return {
+      row,
+      searchText: fields.join(" "),
+      values: labels.map((label, index) => Object.hasOwn(numbers, label) ? numbers[label] : fields[index]),
+    };
+  });
+  const highFirst = new Set(["Composite /100", "Acceptance", "Robustness", "Hidden total"]);
+  const defaultColumn = labels.indexOf("Hidden total");
+  let sortColumn = defaultColumn;
+  let ascending = false;
+
+  function filterRows() {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    for (const { row, searchText } of rows) {
+      row.hidden = !searchText.includes(query)
+        || (family.value !== "" && row.dataset.family !== family.value)
+        || (effort.value !== "" && row.dataset.effort !== effort.value);
+      if (!row.hidden) count++;
+    }
+    status.textContent = count ? `Showing ${count} of ${rows.length} runs` : "No matching runs";
+  }
+
+  function sortBy(column) {
+    ascending = column === sortColumn ? !ascending : !highFirst.has(labels[column]);
+    headers[sortColumn].removeAttribute("aria-sort");
+    sortColumn = column;
+    headers[column].setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    const sorted = [...rows].sort((a, b) => {
+      const left = a.values[column];
+      const right = b.values[column];
+      if (left === right) return 0;
+      if (left === null) return 1;
+      if (right === null) return -1;
+      return (left < right ? -1 : 1) * (ascending ? 1 : -1);
+    });
+    body.append(...sorted.map(entry => entry.row));
+  }
+
+  headers.forEach((header, column) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = labels[column];
+    const indicator = document.createElement("span");
+    indicator.className = "bench-sort-icon";
+    indicator.setAttribute("aria-hidden", "true");
+    button.append(indicator);
+    button.addEventListener("click", () => sortBy(column));
+    header.replaceChildren(button);
+  });
+  headers[defaultColumn].setAttribute("aria-sort", "descending");
+  search.addEventListener("input", filterRows);
+  family.addEventListener("change", filterRows);
+  effort.addEventListener("change", filterRows);
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("reset", event => {
+    event.preventDefault();
+    search.value = family.value = effort.value = "";
+    headers[sortColumn].removeAttribute("aria-sort");
+    sortColumn = defaultColumn;
+    ascending = false;
+    headers[defaultColumn].setAttribute("aria-sort", "descending");
+    body.append(...rows.map(entry => entry.row));
+    filterRows();
+  });
+  filterRows();
+  form.hidden = false;
+})();

@@ -2261,6 +2261,99 @@ body.js .primary-nav.is-open {
   }
 }
 
+/* Compact ranking and the full results table controls. */
+.bench-ranking {
+  margin-bottom: 44px;
+}
+
+.bench-ranking header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.bench-ranking header > * {
+  margin: 0;
+}
+
+.bench-ranking table {
+  table-layout: fixed;
+}
+
+.bench-ranking th,
+.bench-ranking td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.bench-ranking thead th:first-child { width: 12%; }
+.bench-ranking thead th:nth-child(2) { width: 47%; }
+.bench-ranking thead th:nth-child(3) { width: 19%; }
+
+.bench-ranking :is(th, td):nth-child(n + 3) { text-align: right; }
+.bench-ranking tbody td:last-child { color: var(--text); font-weight: 700; }
+
+@media (max-width: 560px) {
+  .bench-ranking th,
+  .bench-ranking td { padding: 8px 5px; }
+  .bench-ranking thead th:first-child { width: 15%; }
+  .bench-ranking thead th:nth-child(2) { width: 35%; }
+  .bench-ranking thead th:nth-child(3) { width: 21%; }
+}
+
+.bench-table-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+}
+
+.bench-table-controls > :is(label, div) {
+  display: grid;
+  gap: 4px;
+  font-size: var(--type-ui);
+  color: var(--text-muted);
+}
+
+.bench-table-controls :is(input, select, button) {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.bench-table-controls button { cursor: pointer; }
+
+.bench-table-controls [role="status"] {
+  align-self: end;
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: var(--type-ui);
+}
+
+.benchmarks-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  padding: 5px 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bench-sort-icon::after { content: "↕"; color: var(--text-muted); }
+[aria-sort="ascending"] .bench-sort-icon::after { content: "↑"; color: var(--cyan-bright); }
+[aria-sort="descending"] .bench-sort-icon::after { content: "↓"; color: var(--cyan-bright); }
+
 /* Benchmarks charts. HTML and CSS rather than scaled SVG, so chart text
    keeps the type floor on phones. Family colors are the dataviz reference
    dark slots, validated all-pairs against this surface (CVD and normal
