@@ -9,7 +9,7 @@
     "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
     "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
     "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
-    "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+    "tests/test_bootstrap_installers.py": "sha256-pyast:v2:6ce612b824931356e062f90ce561d24670b2c19fd5b90f20e811a05ab33ad3b7",
     "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
     "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
     "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
@@ -17,7 +17,7 @@
     "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
   },
   "created_at": "2026-12-03T03:30:06.110570+00:00",
-  "revision": 26,
+  "revision": 27,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:84f55026dd3f01f2d559e41f431cac7e49e7a58aa95937a09e99376683335aaa",
@@ -1009,6 +1009,35 @@
       },
       "revised_at": "2026-12-06T05:07:41.307596+00:00",
       "reason": "Benchmark tests changed by manifests/website-benchmarks-december-runs.manifest.yaml.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7ed8d01ed92c484eac9d75f5df565fcb34645c474552286ca1d67b5ed0abb8b0",
+      "prior_test_hashes": {
+        "tests/test_practice_stats_update.py": "sha256-pyast:v2:527087739de5ff6634665a1c92809713dd954c12d964d419f9a7adc335b7db4b",
+        "tests/test_website_distilled_story.py": "sha256-pyast:v2:d6fe48b21ea30c4205956fd34d48944d133652d2643a40a8471c878e22613158",
+        "tests/test_website_google_analytics.py": "sha256-pyast:v2:82cd6c1a0b1408c17b2b16528e2613ee086c4a0aa0a38fb6aaff853b8fa923b2",
+        "tests/test_website_practice_mobile.py": "sha256-pyast:v2:1637ae41570e483eb21259182a1dd078e00cfac4d5a56aa18aa1a7496817cc59",
+        "tests/test_website_download_stats.py": "sha256-pyast:v2:6af67d82350f45a87a4ceb835fc3a389bb6ef88b69c2cf619cbc6a73483a095e",
+        "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+        "tests/test_website_install_section.py": "sha256-pyast:v2:260a9aaf7719697733a2d2d27d263c96eb7436768f82f8c4740c0f53bb9aa287",
+        "tests/test_bootstrap_installers.py": "sha256-pyast:v2:55658cf0ec9ed809437a969202140aeda330a9edbff233ba7c732d2b3f036636",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-07T11:19:34.478826+00:00",
+      "reason": "Accept shared regressions for tag publication and installer job routing through the PR CI gate",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

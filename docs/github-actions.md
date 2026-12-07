@@ -4,8 +4,26 @@
 
 MAID Runner ships reusable GitHub Actions workflow templates for repositories
 that want CI gates around manifest validation, manifest-declared tests, and
-coverage reporting. The templates run directly in this repository on `pull_request` only.
+coverage reporting. This repository calls those templates from `publish.yml`.
 Through `workflow_call`, downstream callers can still invoke them from either `pull_request` or `push`.
+
+## CI for this repository
+
+Every pull request receives a **CI** check. For a website-only PR, CI regenerates the benchmark
+and agent pages, checks for drift, runs the website and Chromium tests, and verifies the changed
+MAID contracts. Changes to the benchmark importer, either renderer, or the practice stats tool
+also run the focused tool tests on Python 3.10. Vercel supplies its preview separately.
+
+The classifier reads the complete merge-base diff, including both paths of a rename. Eligible
+paths are listed in `scripts/classify_website_ci.py`. Website tests, static assets, and accompanying
+website manifests qualify. In both Git revisions, each accompanying contract must cover a changed site
+file and declare only website writes. Superseding contracts select full CI. A changed plan lock needs
+its matching manifest. Metadata alone,
+installers, mixed changes, unknown paths, and unavailable diff information select full CI.
+Full CI runs the Python 3.10–3.12 matrix, package build, MAID validation, tests and coverage,
+and Windows portability. Changes to the bootstrap installers or their workflow also require successful
+Linux, macOS, and Windows installer smoke checks. Release tags run full CI before publishing. The **CI** check fails if
+any job selected for the change fails, is cancelled, or is unexpectedly skipped.
 
 ## Validation Gate
 

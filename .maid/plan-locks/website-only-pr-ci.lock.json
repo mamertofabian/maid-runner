@@ -1,0 +1,452 @@
+{
+  "manifest_path": "manifests/website-only-pr-ci.manifest.yaml",
+  "manifest_hash": "sha256-contract:737370648c11ca1062e3c6c5aa91a63f107238e804795759ccb4743ff6baf913",
+  "test_hashes": {
+    "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:25a2d401b7510c391cbc0ee2cb9c1790cb6269695e173daa9804516c86d58034",
+    "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:24131c5c20000fb1c1884a76b1d87d6e2ebc080b2bf349ed0e6462ecbebfd255",
+    "tests/test_bootstrap_installers.py": "sha256-pyast:v2:6ce612b824931356e062f90ce561d24670b2c19fd5b90f20e811a05ab33ad3b7",
+    "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+    "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+  },
+  "created_at": "2026-12-07T11:08:04.830970+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:c9369c045b41e3e2b6b7e1d855e80e403b53bc7a8e843c3c55c1d55c2ea61dd6",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:ffe478c4a91822f9940a4f8294955f876e16a29006a8d52627b6a65fd292fc38",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+      },
+      "revised_at": "2026-12-07T11:08:05.469930+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-only-pr-ci.manifest.yaml -> manifests/website-only-pr-ci.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf6c98dd77c105654cbaf0b6e645111a69dd9ca83d2840fae5140709dbc1f646",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:ffe478c4a91822f9940a4f8294955f876e16a29006a8d52627b6a65fd292fc38",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+      },
+      "revised_at": "2026-12-07T11:11:10.739481+00:00",
+      "reason": "Run the declared release-workflow regression file alongside routing tests",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py tests/ci/test_publish_workflow.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d77da72f8264ccd29fd514b9bd43ee8cbf250ca8d8a3ce754bba69c3baf5c599",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:ffe478c4a91822f9940a4f8294955f876e16a29006a8d52627b6a65fd292fc38",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+      },
+      "revised_at": "2026-12-07T11:12:55.568159+00:00",
+      "reason": "Run package regressions separately from the classifier mutation command; their generated package fixtures live outside source snapshots",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/ci/test_publish_workflow.py",
+          "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py tests/ci/test_publish_workflow.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:9538fd71d2450599e2361e1ca1262d6feaf70d276b624a106560128a776d91cb",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:ffe478c4a91822f9940a4f8294955f876e16a29006a8d52627b6a65fd292fc38",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py": "sha256-pyast:v2:6c69e64a6673f57f9522774b6071d1879a5f37d1e898e5c8c1db98bf3d73385e"
+      },
+      "revised_at": "2026-12-07T11:18:21.856887+00:00",
+      "reason": "Cover conditional release ancestry, installer results in the CI gate, and actual website manifest scope",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "scripts/classify_website_ci.py:function:classify_website_paths:arg=website_contracts:type=set[str]:default=None",
+          "tests/ci/test_publish_workflow.py:test_publish_workflow_exercises_release_branches_with_matrix_python",
+          "tests/ci/test_publish_workflow.py:test_publish_workflow_exercises_release_branches_with_matrix_python:kind=test_function",
+          "tests/ci/test_publish_workflow.py:test_publish_workflow_exercises_release_branches_with_matrix_python:returns=None",
+          "tests/test_bootstrap_installers.py:test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms",
+          "tests/test_bootstrap_installers.py:test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms:kind=test_function",
+          "tests/test_bootstrap_installers.py:test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "edit:tests/ci/test_publish_workflow.py",
+          "edit:tests/test_bootstrap_installers.py",
+          "scope:.github/workflows/test-installers.yml"
+        ],
+        "files_removed": [
+          "read:tests/ci/test_publish_workflow.py"
+        ],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/test_bootstrap_installers.py"
+        ],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-07T11:18:22.790839+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths8-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths9-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths10-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths11-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths12-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths13-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths14-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths15-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths16-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths17-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths18-full]\nFAILED tests/ci/test_website_ci_routing.py::test_changed_paths_select_the_expected_ci[paths19-full]\nFAILED tests/ci/test_website_ci_routing.py::test_dispatcher_reads_the_whole_diff_and_both_paths_of_renames\nFAILED tests/ci/test_website_ci_routing.py::test_site_job_checks_generated_files_contract_and_both_python_versions\nFAILED tests/ci/test_website_ci_routing.py::test_job_dependencies_report_the_selected_lane_and_gate_release\nFAILED tests/ci/test_maid_workflow_pr_only_triggers.py::test_maid_validation_runs_on_pull_requests_without_push_trigger\nFAILED tests/ci/test_maid_workflow_pr_only_triggers.py::test_maid_test_runs_on_pull_requests_without_push_trigger\nFAILED tests/ci/test_maid_workflow_pr_only_triggers.py::test_setup_guide_distinguishes_repository_and_downstream_triggers\nFAILED tests/ci/test_github_actions_templates.py::test_maid_validation_workflow_is_reusable_and_event_driven\n27 failed, 7 passed in 0.20s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/ci/test_publish_workflow.py",
+        "exit_code": 1,
+        "output_tail": "\n    def test_publish_workflow_exercises_release_branches_with_matrix_python() -> None:\n        workflow_path = Path(\".github/workflows/publish.yml\")\n        workflow = yaml.safe_load(workflow_path.read_text())\n        test_job = workflow[\"jobs\"][\"test\"]\n        publish_job = workflow[\"jobs\"][\"publish-to-pypi\"]\n        install_step = _named_step_for_job(workflow_path, \"test\", \"Install dependencies\")\n        triggers = _workflow_triggers(workflow_path)\n    \n        assert \"pull_request\" in triggers\n        assert triggers[\"push\"] == {\"tags\": [\"v*\"]}\n        release_guard = publish_job[\"if\"]\n        assert \"startsWith(github.ref, 'refs/tags/v')\" in release_guard\n>       assert \"!cancelled()\" in release_guard\nE       assert '!cancelled()' in \"startsWith(github.ref, 'refs/tags/v')\"\n\ntests/ci/test_publish_workflow.py:73: AssertionError\n=========================== short test summary info ============================\nFAILED tests/ci/test_publish_workflow.py::test_publish_workflow_exercises_release_branches_with_matrix_python\n1 failed, 6 passed in 0.08s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/test_bootstrap_installers.py",
+        "exit_code": 1,
+        "output_tail": "        None\n    ):\n        workflow = yaml.safe_load(INSTALLER_WORKFLOW.read_text(encoding=\"utf-8\"))\n        trigger = workflow.get(\"on\", workflow.get(True, {}))\n        jobs = workflow[\"jobs\"]\n    \n        assert workflow[\"permissions\"] == {\"contents\": \"read\"}\n>       assert set(trigger) == {\"push\", \"workflow_call\", \"workflow_dispatch\"}\nE       AssertionError: assert {'pull_reques...low_dispatch'} == {'push', 'wor...low_dispatch'}\nE         \nE         Extra items in the left set:\nE         'pull_request'\nE         Extra items in the right set:\nE         'workflow_call'\nE         Use -v to get more diff\n\ntests/test_bootstrap_installers.py:246: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_bootstrap_installers.py::test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms\n1 failed, 7 passed in 0.09s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/065-03-wire-sarif-into-github-actions-templates.lock.json",
+      ".maid/plan-locks/bound-github-pytest-workers.lock.json",
+      ".maid/plan-locks/fix-publish-environment-isolation.lock.json",
+      ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+      ".maid/plan-locks/website-distill-why-section.lock.json",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      ".github/workflows/maid-test.yml:attribute:github_actions._maid_test_reusable_workflow",
+      ".github/workflows/maid-test.yml:attribute:github_actions._maid_test_reusable_workflow:kind=attribute",
+      ".github/workflows/maid-test.yml:attribute:github_actions._maid_test_reusable_workflow:of=github_actions",
+      ".github/workflows/maid-test.yml:attribute:github_actions._maid_test_reusable_workflow:type=workflow template",
+      ".github/workflows/maid-validation.yml:attribute:github_actions._maid_validation_reusable_workflow",
+      ".github/workflows/maid-validation.yml:attribute:github_actions._maid_validation_reusable_workflow:kind=attribute",
+      ".github/workflows/maid-validation.yml:attribute:github_actions._maid_validation_reusable_workflow:of=github_actions",
+      ".github/workflows/maid-validation.yml:attribute:github_actions._maid_validation_reusable_workflow:type=workflow template",
+      "docs/github-actions.md:attribute:documentation._github_actions_setup_guide",
+      "docs/github-actions.md:attribute:documentation._github_actions_setup_guide:kind=attribute",
+      "docs/github-actions.md:attribute:documentation._github_actions_setup_guide:of=documentation",
+      "docs/github-actions.md:attribute:documentation._github_actions_setup_guide:type=markdown document",
+      "scripts/classify_website_ci.py:function:classify_website_paths",
+      "scripts/classify_website_ci.py:function:classify_website_paths:arg=paths:type=list[str]:default=None",
+      "scripts/classify_website_ci.py:function:classify_website_paths:arg=website_contracts:type=set[str]:default=None",
+      "scripts/classify_website_ci.py:function:classify_website_paths:kind=function",
+      "scripts/classify_website_ci.py:function:classify_website_paths:returns=str",
+      "tests/ci/test_github_actions_templates.py:test_github_actions_docs_show_downstream_setup_and_reporting",
+      "tests/ci/test_github_actions_templates.py:test_github_actions_docs_show_downstream_setup_and_reporting:kind=test_function",
+      "tests/ci/test_github_actions_templates.py:test_maid_test_workflow_runs_contract_tests_and_coverage",
+      "tests/ci/test_github_actions_templates.py:test_maid_test_workflow_runs_contract_tests_and_coverage:kind=test_function",
+      "tests/ci/test_github_actions_templates.py:test_maid_validation_workflow_is_reusable_and_event_driven",
+      "tests/ci/test_github_actions_templates.py:test_maid_validation_workflow_is_reusable_and_event_driven:kind=test_function",
+      "tests/ci/test_github_actions_templates.py:test_maid_validation_workflow_uses_verify_with_explicit_pr_base_ref",
+      "tests/ci/test_github_actions_templates.py:test_maid_validation_workflow_uses_verify_with_explicit_pr_base_ref:kind=test_function",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py:test_maid_test_runs_on_pull_requests_without_push_trigger",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py:test_maid_test_runs_on_pull_requests_without_push_trigger:kind=test_function",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py:test_maid_validation_runs_on_pull_requests_without_push_trigger",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py:test_maid_validation_runs_on_pull_requests_without_push_trigger:kind=test_function",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py:test_setup_guide_distinguishes_repository_and_downstream_triggers",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py:test_setup_guide_distinguishes_repository_and_downstream_triggers:kind=test_function",
+      "tests/ci/test_publish_workflow.py:test_publish_workflow_exercises_release_branches_with_matrix_python",
+      "tests/ci/test_publish_workflow.py:test_publish_workflow_exercises_release_branches_with_matrix_python:kind=test_function",
+      "tests/ci/test_publish_workflow.py:test_publish_workflow_exercises_release_branches_with_matrix_python:returns=None",
+      "tests/test_bootstrap_installers.py:test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms",
+      "tests/test_bootstrap_installers.py:test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms:kind=test_function",
+      "tests/test_bootstrap_installers.py:test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms:returns=None"
+    ],
+    "files": {
+      "create": [
+        "scripts/classify_website_ci.py"
+      ],
+      "edit": [
+        ".github/workflows/maid-test.yml",
+        ".github/workflows/maid-validation.yml",
+        "docs/github-actions.md",
+        "tests/ci/test_github_actions_templates.py",
+        "tests/ci/test_maid_workflow_pr_only_triggers.py",
+        "tests/ci/test_publish_workflow.py",
+        "tests/test_bootstrap_installers.py"
+      ],
+      "read": [
+        "scripts/render_agent_surfaces.py",
+        "scripts/render_benchmarks_page.py",
+        "tests/ci/test_website_ci_routing.py"
+      ],
+      "scope": [
+        ".github/workflows/publish.yml",
+        ".github/workflows/test-installers.yml"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "scripts/classify_website_ci.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "classify_website_paths",
+              "args": [
+                {
+                  "name": "paths",
+                  "type": "list[str]"
+                },
+                {
+                  "name": "website_contracts",
+                  "type": "set[str]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tests/ci/test_publish_workflow.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_publish_workflow_exercises_release_branches_with_matrix_python",
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_bootstrap_installers.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms",
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/maid-validation.yml",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "_maid_validation_reusable_workflow",
+              "description": "Reusable workflow_call MAID validation workflow without automatic push runs.",
+              "of": "github_actions",
+              "type": "workflow template"
+            }
+          ]
+        },
+        {
+          "path": ".github/workflows/maid-test.yml",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "_maid_test_reusable_workflow",
+              "description": "Reusable workflow_call MAID test and coverage workflow without automatic push runs.",
+              "of": "github_actions",
+              "type": "workflow template"
+            }
+          ]
+        },
+        {
+          "path": "docs/github-actions.md",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "_github_actions_setup_guide",
+              "description": "Setup guide for downstream reusable workflow callers, PR gates, JSON artifacts, and coverage customization.",
+              "of": "documentation",
+              "type": "markdown document"
+            }
+          ]
+        },
+        {
+          "path": "tests/ci/test_github_actions_templates.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_maid_validation_workflow_is_reusable_and_event_driven",
+              "source_scenario": "The MAID validation workflow template is read as GitHub Actions YAML.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "yaml.safe_load"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "The workflow exposes workflow_call without duplicate repository triggers, installs dependencies, and uploads a JSON validation report."
+              }
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maid_validation_workflow_uses_verify_with_explicit_pr_base_ref",
+              "source_scenario": "The validation job shell steps are inspected.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "Path.read_text"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "Pull request validation fetches the base branch and runs maid verify --base-ref with --json while reusable callers may provide an explicit base ref."
+              }
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maid_test_workflow_runs_contract_tests_and_coverage",
+              "source_scenario": "The reusable MAID test workflow is read as GitHub Actions YAML.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "yaml.safe_load"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "The workflow exposes workflow_call without duplicate repository triggers, runs maid test --json, runs coverage, and uploads both reports."
+              }
+            },
+            {
+              "kind": "test_function",
+              "name": "test_github_actions_docs_show_downstream_setup_and_reporting",
+              "source_scenario": "The GitHub Actions setup guide is read as markdown.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "Path.read_text"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "The docs retain downstream setup, reporting, pull-request, and push customization guidance."
+              }
+            }
+          ]
+        },
+        {
+          "path": "tests/ci/test_maid_workflow_pr_only_triggers.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_maid_validation_runs_on_pull_requests_without_push_trigger",
+              "source_scenario": "The repository MAID Validation workflow trigger map is inspected.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "yaml.safe_load"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "The workflow retains workflow_call and runs through the central PR gate."
+              }
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maid_test_runs_on_pull_requests_without_push_trigger",
+              "source_scenario": "The repository MAID Test workflow trigger map is inspected.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "yaml.safe_load"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "The workflow retains workflow_call and runs through the central PR gate."
+              }
+            },
+            {
+              "kind": "test_function",
+              "name": "test_setup_guide_distinguishes_repository_and_downstream_triggers",
+              "source_scenario": "The reusable workflow setup guide is inspected after repository triggers change.",
+              "actions": [
+                {
+                  "type": "api_call",
+                  "subject": {
+                    "function": "Path.read_text"
+                  }
+                }
+              ],
+              "expected": {
+                "behavior": "The guide distinguishes centrally routed repository runs from downstream pull-request or push callers."
+              }
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/ci/test_website_ci_routing.py",
+        "scripts/render_benchmarks_page.py",
+        "scripts/render_agent_surfaces.py"
+      ],
+      "scope": [
+        {
+          "path": ".github/workflows/publish.yml",
+          "reason": "Dispatch the website and full CI jobs and aggregate their outcomes before publication."
+        },
+        {
+          "path": ".github/workflows/test-installers.yml",
+          "reason": "Run the installer smoke workflow through the dispatcher for PRs."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/ci/test_github_actions_templates.py",
+      "tests/ci/test_maid_workflow_pr_only_triggers.py",
+      "tests/ci/test_publish_workflow.py",
+      "tests/ci/test_website_ci_routing.py",
+      "tests/test_bootstrap_installers.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py",
+      "uv run python -m pytest -q tests/ci/test_publish_workflow.py",
+      "uv run python -m pytest -q tests/test_bootstrap_installers.py"
+    ],
+    "acceptance_commands": []
+  }
+}

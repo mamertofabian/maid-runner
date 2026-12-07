@@ -2,10 +2,10 @@
   "manifest_path": "manifests/fix-publish-python-311-maid-tests.manifest.yaml",
   "manifest_hash": "sha256-contract:b04509f8eb4c067528852fcd90fc0d55ffea0bf2c8477d213c610313029dc43a",
   "test_hashes": {
-    "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5"
+    "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:24131c5c20000fb1c1884a76b1d87d6e2ebc080b2bf349ed0e6462ecbebfd255"
   },
   "created_at": "2026-08-21T09:07:08.906654+00:00",
-  "revision": 6,
+  "revision": 7,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:b6f6a6ec5e88bb492043b39c2e6b6c55bd955751843ab299e5eb397c282415bd",
@@ -110,6 +110,23 @@
       },
       "revised_at": "2026-09-18T01:33:36.663834+00:00",
       "reason": "accept approved Publish Python trigger contract change",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b04509f8eb4c067528852fcd90fc0d55ffea0bf2c8477d213c610313029dc43a",
+      "prior_test_hashes": {
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5"
+      },
+      "revised_at": "2026-12-07T11:19:24.371330+00:00",
+      "reason": "Accept shared regressions for tag publication and installer job routing through the PR CI gate",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

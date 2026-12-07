@@ -18,12 +18,12 @@
     "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
     "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
     "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
-    "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+    "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:24131c5c20000fb1c1884a76b1d87d6e2ebc080b2bf349ed0e6462ecbebfd255",
     "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
     "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
   },
   "created_at": "2026-12-02T09:51:05.398374+00:00",
-  "revision": 5,
+  "revision": 6,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:23559038f15440ff630dc201a08d81ab03f39f7c857b4ce1b9be005a39bd391f",
@@ -176,6 +176,41 @@
           "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:kind=test_function",
           "tests/cli/test_init_harness_hooks_and_shared_guidance.py:test_uninstalling_absent_agents_md_owner_leaves_agents_md_untouched:returns=None"
         ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:89900ff3993b542276ba9d106bbeefc23d10376d68845254d1a682bdd8af20f9",
+      "prior_test_hashes": {
+        "tests/cli/test_hook_cmd.py": "sha256-pyast:v2:c484f5375975de7596a7f37f29fc21a70515623e414d01c5094e9902aa8bc641",
+        "tests/cli/test_hook_claude_stdin_envelope.py": "sha256-pyast:v2:7936c4221a97ac52546b95165b94f82474e6d1438fa027382e51b69c0a851b02",
+        "tests/core/test_scope_check_outside_project_root.py": "sha256-pyast:v2:b1e9592ad9e780a89cea7a54784b47424eebce4d80af75cac30ac9e2195a0d5e",
+        "tests/test_edit_time_scope_docs.py": "sha256-pyast:v2:1f95ab35c3c413f290d0952810d4d5f1f940ddb957db892d2832a90147cd0160",
+        "tests/cli/test_hook_harness_permission_contract.py": "sha256-pyast:v2:0a41c335dac537f47436fd21ad33a497be06a156e7659446292a54bef313ea92",
+        "tests/cli/test_init_harness_hooks_and_shared_guidance.py": "sha256-pyast:v2:dc5262bdb532e65ff1d102b1eb886cd14a42abe7c792a47c2d6b311cf1029680",
+        "tests/cli/test_hook_antigravity_envelope.py": "sha256-pyast:v2:4eeff9c55fa1b11a7c48eab2bfcfda358e1b7932ad49ac4de3462db3d89e2a61",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+        "tests/cli/test_init_hook_payloads.py": "sha256-pyast:v2:a219e853cddae2fc84ea0f1608deb39f68f8b6916f1a0d30fa5774ea1f35db33",
+        "tests/cli/test_init_payload_portability.py": "sha256-pyast:v2:e104598f39a96a594915f568281243918879ba55a4dca7d36e5c38d84acb858a",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+        "tests/test_claude_skill_distribution.py": "sha256-pyast:v2:de7cd68bf62fb90661da3358c497acbc78a055332f5b3bc9ffc2aa905c56c300",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+        "tests/test_manifest_outcome_docs.py": "sha256-pyast:v2:4cc72361115799f3ab05e207eff826e4b8fc85b95a4c05af92b8dcd401cb221d",
+        "tests/test_run_review_skill_guidance.py": "sha256-pyast:v2:7c90785fcf7ab9a64336d2549cd1fdba3593b778af7eface53dcb7f07d61ff55",
+        "tests/ci/test_publish_workflow.py": "sha256-pyast:v2:799ef0c4341901b4622b4b8d0931c6ee70ec6aa3e6949cf29d060b56b9284dd5",
+        "tests/cli/test_main.py": "sha256-pyast:v2:e051431d599093ad8bbeebea0dcb39266bc0b2de31064230d6450c0e0dde3d02",
+        "tests/test_agent_payload_distribution.py": "sha256-pyast:v2:a95404b58b1be8cc25b059b8c8b2c737d33130e5b1d0394c02721cefa9d1a667"
+      },
+      "revised_at": "2026-12-07T11:19:23.732182+00:00",
+      "reason": "Accept shared regressions for tag publication and installer job routing through the PR CI gate",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
         "artifacts_removed": [],
         "files_added": [],
         "files_removed": [],

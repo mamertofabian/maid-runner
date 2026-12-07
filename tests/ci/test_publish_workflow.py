@@ -68,7 +68,14 @@ def test_publish_workflow_exercises_release_branches_with_matrix_python() -> Non
 
     assert "pull_request" in triggers
     assert triggers["push"] == {"tags": ["v*"]}
-    assert publish_job["if"] == "startsWith(github.ref, 'refs/tags/v')"
+    release_guard = publish_job["if"]
+    assert "startsWith(github.ref, 'refs/tags/v')" in release_guard
+    assert "!cancelled()" in release_guard
+    assert "needs.build.result == 'success'" in release_guard
+    assert "needs.ci.result == 'success'" in release_guard
+    signing = workflow["jobs"]["github-release"]
+    assert "!cancelled()" in signing["if"]
+    assert "needs.publish-to-pypi.result == 'success'" in signing["if"]
     assert test_job["strategy"]["fail-fast"] is False
     assert install_step["run"] == 'uv sync --python "$pythonLocation/bin/python"'
 

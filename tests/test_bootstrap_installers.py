@@ -243,14 +243,13 @@ def test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms(
     jobs = workflow["jobs"]
 
     assert workflow["permissions"] == {"contents": "read"}
-    assert set(trigger) == {"push", "pull_request", "workflow_dispatch"}
+    assert set(trigger) == {"push", "workflow_call", "workflow_dispatch"}
     assert trigger["push"]["branches"] == ["main"]
-    for event in ("push", "pull_request"):
-        assert trigger[event]["paths"] == [
-            "website/install.sh",
-            "website/install.ps1",
-            ".github/workflows/test-installers.yml",
-        ]
+    assert trigger["push"]["paths"] == [
+        "website/install.sh",
+        "website/install.ps1",
+        ".github/workflows/test-installers.yml",
+    ]
 
     assert set(jobs["unix"]["strategy"]["matrix"]["os"]) == {
         "ubuntu-latest",
