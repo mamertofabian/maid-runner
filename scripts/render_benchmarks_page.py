@@ -774,25 +774,46 @@ def _outcome(run: dict) -> str:
 
 
 def _region(
-    name: str, label: str, caption: str, header: list[str], rows: list[str]
+    name: str,
+    label: str,
+    caption: str,
+    header: list[str],
+    rows: list[str],
+    *,
+    hide_caption: bool = False,
 ) -> str:
     head = "".join(f'<th scope="col">{_text(cell)}</th>' for cell in header)
     body = "\n".join(rows)
+    caption_attr = ' class="sr-only"' if hide_caption else ""
     return (
         f'<div class="benchmarks-table-region" role="region" tabindex="0" '
         f'aria-label="{_attr(label)}">\n'
         f'<table class="benchmarks-table" data-table="{_attr(name)}">\n'
-        f"<caption>{_text(caption)}</caption>\n"
+        f"<caption{caption_attr}>{_text(caption)}</caption>\n"
         f"<thead><tr>{head}</tr></thead>\n"
         f"<tbody>\n{body}\n</tbody>\n"
         "</table>\n</div>"
     )
 
 
-def _row(cells: list[str], run_id: str | None = None) -> str:
-    hook = f' data-run-id="{_attr(run_id)}"' if run_id else ""
-    rendered = [f'<th scope="row">{_text(cells[0])}</th>']
-    rendered += [f"<td>{_text(cell)}</td>" for cell in cells[1:]]
+def _row(
+    cells: list[str],
+    run_id: str | None = None,
+    *,
+    data: dict[str, str] | None = None,
+    row_header: int = 0,
+) -> str:
+    attributes = {"run-id": run_id} if run_id else {}
+    attributes.update(data or {})
+    hook = "".join(f' data-{key}="{_attr(value)}"' for key, value in attributes.items())
+    rendered = [
+        (
+            f'<th scope="row">{_text(cell)}</th>'
+            if index == row_header
+            else f"<td>{_text(cell)}</td>"
+        )
+        for index, cell in enumerate(cells)
+    ]
     return f"<tr{hook}>{''.join(rendered)}</tr>"
 
 
@@ -1614,9 +1635,44 @@ def _published_chart(campaign: dict) -> str:
     return figure + "\n" + _notes_block("published", notes)
 
 
+def _ranking_section(campaign: dict) -> str:
+    ranked = top_composite_runs(campaign, len(campaign["runs"]))
+    if not ranked:
+        return ""
+    total = len(campaign["checks"])
+    rows = [
+        _row(
+            [
+                str(rank),
+                _with_best_of(_run_name(run), run, campaign),
+                f"{_total(run, campaign)}/{total}",
+                f"{composite_score(run, campaign):.2f}",
+            ],
+            row_header=1,
+        )
+        for rank, run in enumerate(ranked, 1)
+    ]
+    title = "Composite score ranking"
+    table = _region(
+        "ranking",
+        title,
+        title,
+        ["Rank", "Model and effort", "Checks passed", "Composite /100"],
+        rows,
+        hide_caption=True,
+    )
+    return (
+        '<section class="bench-ranking" aria-labelledby="benchmarks-ranking-title">'
+        f'<header><h3 class="bench-chart-title" id="benchmarks-ranking-title">{title}</h3>'
+        '<a class="text-link" href="#benchmarks-completed-title">View full table</a></header>'
+        f"{table}</section>"
+    )
+
+
 def _charts_section(campaign: dict) -> str:
     parts = [
         _criteria_chart(campaign),
+        _ranking_section(campaign),
         _hidden_checks_chart(campaign),
         _time_chart(campaign),
         _checks_chart(campaign),
@@ -1671,32 +1727,79 @@ def _scoring_section(campaign: dict) -> str:
     return _sub_section("scoring", "How runs are scored", body)
 
 
+def _completed_row(run: dict, campaign: dict) -> str:
+    acceptance, robustness = hidden_check_totals(run, campaign["checks"])
+    composite = composite_score(run, campaign)
+    numbers = {
+        "Effort": list(_EFFORT_LABELS).index(run["effort"]),
+        "Acceptance": acceptance,
+        "Robustness": robustness,
+        "Hidden total": acceptance + robustness,
+        "Missed checks": len(campaign["checks"]) - acceptance - robustness,
+        "Active time": run["activeSeconds"],
+        "Fresh tokens": run["freshTokens"],
+        "5-hour quota": run["quota"]["fiveHourPp"],
+        "Weekly quota": run["quota"]["weeklyPp"],
+        "USD": run["usd"]["amount"],
+        "Composite /100": composite,
+    }
+    return _row(
+        [
+            run["model"],
+            run["client"],
+            _with_best_of(_EFFORT_LABELS[run["effort"]], run, campaign),
+            *_run_cells(run, campaign),
+            f"{composite:.2f}",
+        ],
+        run["id"],
+        data={
+            "family": run["family"],
+            "effort": run["effort"],
+            "numbers": json.dumps(numbers, separators=(",", ":")),
+        },
+    )
+
+
+def _completed_controls(runs: list[dict]) -> str:
+    def select(label: str, field: str, labels: dict[str, str]) -> str:
+        present = {run[field] for run in runs}
+        options = "".join(
+            f'<option value="{_attr(value)}">{_text(text)}</option>'
+            for value, text in labels.items()
+            if value in present
+        )
+        return (
+            f'<div><label for="completed-{field}">{label}</label>'
+            f'<select id="completed-{field}" name="{field}">'
+            f'<option value="">All</option>{options}</select></div>'
+        )
+
+    return (
+        '<form class="bench-table-controls" hidden>'
+        '<label>Search completed runs<input name="search" type="search" autocomplete="off"></label>'
+        + select("Family", "family", _FAMILY_SHORT)
+        + select("Effort", "effort", _EFFORT_LABELS)
+        + '<button type="reset">Reset</button>'
+        + '<p role="status" aria-live="polite"></p></form>'
+    )
+
+
 def _completed_section(campaign: dict) -> str:
     ordered = order_completed_runs(campaign)
-    rows = [
-        _row(
-            [
-                run["model"],
-                run["client"],
-                _with_best_of(_EFFORT_LABELS[run["effort"]], run, campaign),
-            ]
-            + _run_cells(run, campaign)
-            + [f"{composite_score(run, campaign):.2f}"],
-            run_id=run["id"],
-        )
-        for run in ordered
-    ]
+    rows = [_completed_row(run, campaign) for run in ordered]
     table = _region(
         "completed",
         "Completed runs",
-        f"{len(ordered)} current completed runs, ordered by hidden checks passed, "
+        f"{len(ordered)} current completed runs, initially ordered by hidden checks passed, "
         "then review outcome, then active time",
         ["Model", "Client", "Effort", *_RUN_HEADER, "Composite /100"],
         rows,
     )
     notes = _notes(ordered)
     body = table + ("\n" + _prose(items=notes) if notes else "")
-    return _sub_section("completed", "Completed runs", body)
+    return _sub_section(
+        "completed", "Completed runs", _completed_controls(ordered) + body
+    )
 
 
 def _family_sections(campaign: dict) -> str:

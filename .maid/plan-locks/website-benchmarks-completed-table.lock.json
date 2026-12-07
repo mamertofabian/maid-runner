@@ -1,0 +1,114 @@
+{
+  "manifest_path": "manifests/website-benchmarks-completed-table.manifest.yaml",
+  "manifest_hash": "sha256-contract:85bb0bfe11be45d6edba8d75f43ff57a3fbe8e516213573e70b56c24fc749389",
+  "test_hashes": {
+    "tests/test_benchmark_completed_table.py": "sha256-pyast:v2:f301f6eb6b462fde4fbbbacef413ae5db52be9f1ca14c5c7a92854e388e39b37"
+  },
+  "created_at": "2026-12-07T10:13:18.175323+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f9bc3c7bac293d5b2b0f9dbaeb1b1c6e76d54452ebf4cab5133b7b678aac94d0",
+      "prior_test_hashes": {
+        "tests/test_benchmark_completed_table.py": "sha256-pyast:v2:f301f6eb6b462fde4fbbbacef413ae5db52be9f1ca14c5c7a92854e388e39b37"
+      },
+      "revised_at": "2026-12-07T10:13:20.415273+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-benchmarks-completed-table.manifest.yaml -> manifests/website-benchmarks-completed-table.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-07T10:13:20.182770+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmark_completed_table.py",
+        "exit_code": 1,
+        "output_tail": "E            +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:41881/benchmarks/'> selector='[data-section=\"completed\"] >> thead button'>.count\nE            +      where <Locator frame=<Frame name= url='http://127.0.0.1:41881/benchmarks/'> selector='[data-section=\"completed\"] >> thead button'> = locator('thead button')\nE            +        where locator = <Locator frame=<Frame name= url='http://127.0.0.1:41881/benchmarks/'> selector='[data-section=\"completed\"]'>.locator\nE            +  and   14 = count()\nE            +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:41881/benchmarks/'> selector='[data-section=\"completed\"] >> thead th'>.count\n\ntests/test_benchmark_completed_table.py:186: AssertionError\n----------------------------- Captured stderr call -----------------------------\n127.0.0.1 - - [07/Dec/2026 18:13:19] \"GET /benchmarks/ HTTP/1.1\" 200 -\n127.0.0.1 - - [07/Dec/2026 18:13:19] \"GET /styles.css HTTP/1.1\" 200 -\n127.0.0.1 - - [07/Dec/2026 18:13:19] \"GET /assets/logo.png HTTP/1.1\" 200 -\n127.0.0.1 - - [07/Dec/2026 18:13:19] \"GET /script.js HTTP/1.1\" 200 -\n127.0.0.1 - - [07/Dec/2026 18:13:19] \"GET /agent-tools.js HTTP/1.1\" 200 -\n=========================== short test summary info ============================\nFAILED tests/test_benchmark_completed_table.py::test_generated_ranking_lists_every_completed_run_after_the_criteria_chart\nFAILED tests/test_benchmark_completed_table.py::test_compact_table_fits_phone_and_links_to_detailed_rows[False]\nFAILED tests/test_benchmark_completed_table.py::test_compact_table_fits_phone_and_links_to_detailed_rows[True]\nFAILED tests/test_benchmark_completed_table.py::test_full_table_combines_search_filters_sort_and_recovers_from_no_matches\nFAILED tests/test_benchmark_completed_table.py::test_all_full_headers_sort_and_numeric_columns_keep_unknowns_last\n5 failed in 1.82s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "tests/test_benchmark_completed_table.py",
+        "website/data/benchmarks-support-triage.json"
+      ],
+      "scope": [
+        "website/benchmarks/index.html",
+        "website/script.js",
+        "website/styles.css"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "website/data/benchmarks-support-triage.json",
+        "tests/test_benchmark_completed_table.py",
+        "manifests/website-benchmarks-top-runs.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Publish the regenerated benchmark results."
+        },
+        {
+          "path": "website/script.js",
+          "reason": "Enable keyboard sorting, search and filters on the full table."
+        },
+        {
+          "path": "website/styles.css",
+          "reason": "Lay out the compact table and accessible full-table controls."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmark_completed_table.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmark_completed_table.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,78 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Make the full Completed runs table searchable, filterable and sortable, and link to it from a narrow composite ranking.
+type: feature
+created: "2026-12-07T10:13:20Z"
+metadata:
+  tags: [website, benchmarks]
+description: |
+  Render a compact table immediately after the criteria chart and its notes, before the hidden-checks chart, with rank, model and effort together,
+  hidden checks passed, and composite /100. Include every current completed run, ordered by
+  the same unrounded composite and stable tiebreaker as the podium. Model names and headings
+  wrap so every column is readable at 320 CSS pixels. A single link targets Completed runs
+  inside the existing Full results disclosure. The ranking and link work without JavaScript.
+  Enhance only the existing full Completed runs table with labeled case-insensitive search
+  of row text, family and effort filters, an announced count including a no-matches state,
+  and keyboard-operable sorting in both directions for each column. Sort numeric measures by
+  value, keep unreported numbers last, and expose the current sort through aria-sort.
+  Sort effort in effort-level order, missed checks by count, and text by label.
+  Search, filters and sort compose. Preserve the checks-first initial order and all raw
+  fields in the full table. Interactive controls appear only when working.
+temptations:
+  - risk: Inferring numbers from formatted time, quota, currency, or token strings can misorder runs.
+    instead: Use snapshot values for numeric sort keys, preserve nulls, and use stable tie ordering.
+  - risk: Ranking just the chart preset would silently omit lower-scoring runs.
+    instead: Rank all current completed runs through the existing composite ranking logic.
+  - risk: Hiding overflow can clip or conceal columns on phones.
+    instead: Wrap model names and check rendered cell and container dimensions at phone widths.
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: render_benchmarks_html
+          args: [{name: campaign, type: dict}]
+          returns: str
+  scope:
+    - path: website/benchmarks/index.html
+      reason: Publish the regenerated benchmark results.
+    - path: website/script.js
+      reason: Enable keyboard sorting, search and filters on the full table.
+    - path: website/styles.css
+      reason: Lay out the compact table and accessible full-table controls.
+  read:
+    - website/data/benchmarks-support-triage.json
+    - tests/test_benchmark_completed_table.py
+    - manifests/website-benchmarks-top-runs.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/test_benchmark_completed_table.py
+outcome:
+  status: completed
+  completed_at: "2026-12-07T10:20:12Z"
+  summary: The criteria chart is followed by a four-column composite ranking of all current completed runs. Its link opens the full Completed runs table, where visitors can search across fields, combine family and effort filters, and sort each of the 14 columns in either direction.
+  rationale: The compact ranking reuses the podium's full-precision score and tie order. Sorting in the detailed table uses recorded numbers, including explicit missing values. Both tables render as static HTML before the browser enables the interactive controls.
+  lessons:
+    - lesson_type: testing
+      summary: Check individual header word widths as well as table overflow at 320 CSS pixels. A table can fit while a heading still wraps in the middle of a word.
+      tags: [website, benchmarks]
+  review_notes:
+    - source: implementation-review-subagent
+      severity: ready
+      summary: The reviewer independently passed the browser tests and checked reset, the 320-pixel layout, and navigation with JavaScript disabled. One test uses the current importer mapping from GPT to Codex CLI. An additional GPT client would require updating that test expectation.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmark_completed_table.py]
+      status: passed
+      summary: Five tests passed, including all 14 sort columns in both directions and the fragment link with JavaScript enabled and disabled.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: 372 active manifests passed with zero failures.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: MAID reported all 345 declared commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 49247c51]
+      status: passed
+      summary: All eleven stages passed including artifact coverage, knockout, plan lock, worktree scope, and tests.
