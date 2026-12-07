@@ -8,11 +8,7 @@ on:
       - "website/install.sh"
       - "website/install.ps1"
       - ".github/workflows/test-installers.yml"
-  pull_request:
-    paths:
-      - "website/install.sh"
-      - "website/install.ps1"
-      - ".github/workflows/test-installers.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions:

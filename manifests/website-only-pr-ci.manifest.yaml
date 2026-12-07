@@ -1,0 +1,188 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Route website-only PRs to site checks and aggregate the selected CI jobs under one status.
+type: feature
+created: "2026-12-07T11:08:05Z"
+metadata:
+  tags: [github-actions, website, ci-cd]
+supersedes:
+  - run-maid-gates-on-pull-requests-only
+description: |
+  Centralize the repository PR trigger in publish.yml. Keep the validation and test templates' downstream
+  workflow_call APIs. Full PRs retain the three-version matrix, build, MAID validation, tests, coverage
+  and Windows portability. Release tags always run the full pipeline before publishing.
+  Classify every path between the PR merge base and its head. Only known published site files, site
+  tests, the four site Python tools, and accompanying website MAID contracts and locks are eligible.
+  A changed website manifest must declare only website writes, include a changed site file, and qualify
+  in each revision where it exists. Superseding contracts take full CI.
+  Unknown, mixed, missing and empty diffs select full. Inspect both sides of renames. A site tool edit
+  selects website-python. Other eligible changes select website. Metadata alone selects full.
+  The website job runs the site and Chromium tests, regenerates and checks the published files for drift,
+  and checks the PR's scoped MAID changes. Website-python also runs focused renderer and importer
+  checks on Python 3.10. The final CI job
+  requires successful classification and successful selected jobs, with no approval implied by a skipped
+  selected job. Installer PRs include the three-platform smoke check in the final status; its direct
+  main push and manual runs remain available. Release and signing jobs explicitly check successful
+  dependencies after conditional jobs have been skipped. The isolated classifier must leave shared
+  interpreter dependencies untouched, including their bytecode caches. Keep the existing Vercel integration.
+temptations:
+  - risk: Only examining the last commit, or just the destination of a rename, could classify a mixed change as website-only.
+    instead: Classify the complete merge-base diff with rename detection disabled and NUL-delimited paths.
+  - risk: A broad website or manifests wildcard could skip installer, dependency, or runner checks.
+    instead: Allow known website assets and test paths, associate metadata with website work, and send other changes to full CI.
+  - risk: Top-level path filters or an aggregation job skipped after a failure could give an ambiguous check result.
+    instead: Always start the dispatcher, always evaluate the final CI job, and require all jobs selected by the lane to succeed.
+  - risk: Regenerating benchmarks in CI can make a stale checked-in page appear correct.
+    instead: Check for generated output drift, including recreated missing files, before accepting the website job.
+files:
+  create:
+    - path: scripts/classify_website_ci.py
+      artifacts:
+        - kind: function
+          name: classify_website_paths
+          args: [{name: paths, type: "list[str]"}, {name: website_contracts, type: "set[str]"}]
+          returns: str
+  scope:
+    - path: .github/workflows/publish.yml
+      reason: Dispatch the website and full CI jobs and aggregate their outcomes before publication.
+    - path: .github/workflows/test-installers.yml
+      reason: Run the installer smoke workflow through the dispatcher for PRs.
+  read:
+    - tests/ci/test_website_ci_routing.py
+    - scripts/render_benchmarks_page.py
+    - scripts/render_agent_surfaces.py
+  edit:
+    - path: tests/ci/test_publish_workflow.py
+      artifacts:
+        - kind: test_function
+          name: test_publish_workflow_exercises_release_branches_with_matrix_python
+          args: []
+          returns: None
+    - path: tests/test_bootstrap_installers.py
+      artifacts:
+        - kind: test_function
+          name: test_installer_smoke_workflow_runs_local_scripts_on_all_supported_platforms
+          args: []
+          returns: None
+    - path: .github/workflows/maid-validation.yml
+      artifacts:
+        - kind: attribute
+          name: _maid_validation_reusable_workflow
+          of: github_actions
+          type: workflow template
+          description: "Reusable workflow_call MAID validation workflow without automatic push runs."
+    - path: .github/workflows/maid-test.yml
+      artifacts:
+        - kind: attribute
+          name: _maid_test_reusable_workflow
+          of: github_actions
+          type: workflow template
+          description: "Reusable workflow_call MAID test and coverage workflow without automatic push runs."
+    - path: docs/github-actions.md
+      artifacts:
+        - kind: attribute
+          name: _github_actions_setup_guide
+          of: documentation
+          type: markdown document
+          description: "Setup guide for downstream reusable workflow callers, PR gates, JSON artifacts, and coverage customization."
+    - path: tests/ci/test_github_actions_templates.py
+      artifacts:
+        - kind: test_function
+          name: test_maid_validation_workflow_is_reusable_and_event_driven
+          source_scenario: "The MAID validation workflow template is read as GitHub Actions YAML."
+          actions:
+            - type: api_call
+              subject:
+                function: yaml.safe_load
+          expected:
+            behavior: "The workflow exposes workflow_call without duplicate repository triggers, installs dependencies, and uploads a JSON validation report."
+        - kind: test_function
+          name: test_maid_validation_workflow_uses_verify_with_explicit_pr_base_ref
+          source_scenario: "The validation job shell steps are inspected."
+          actions:
+            - type: api_call
+              subject:
+                function: Path.read_text
+          expected:
+            behavior: "Pull request validation fetches the base branch and runs maid verify --base-ref with --json while reusable callers may provide an explicit base ref."
+        - kind: test_function
+          name: test_maid_test_workflow_runs_contract_tests_and_coverage
+          source_scenario: "The reusable MAID test workflow is read as GitHub Actions YAML."
+          actions:
+            - type: api_call
+              subject:
+                function: yaml.safe_load
+          expected:
+            behavior: "The workflow exposes workflow_call without duplicate repository triggers, runs maid test --json, runs coverage, and uploads both reports."
+        - kind: test_function
+          name: test_github_actions_docs_show_downstream_setup_and_reporting
+          source_scenario: "The GitHub Actions setup guide is read as markdown."
+          actions:
+            - type: api_call
+              subject:
+                function: Path.read_text
+          expected:
+            behavior: "The docs retain downstream setup, reporting, pull-request, and push customization guidance."
+    - path: tests/ci/test_maid_workflow_pr_only_triggers.py
+      artifacts:
+        - kind: test_function
+          name: test_maid_validation_runs_on_pull_requests_without_push_trigger
+          source_scenario: "The repository MAID Validation workflow trigger map is inspected."
+          actions:
+            - type: api_call
+              subject:
+                function: yaml.safe_load
+          expected:
+            behavior: "The workflow retains workflow_call and runs through the central PR gate."
+        - kind: test_function
+          name: test_maid_test_runs_on_pull_requests_without_push_trigger
+          source_scenario: "The repository MAID Test workflow trigger map is inspected."
+          actions:
+            - type: api_call
+              subject:
+                function: yaml.safe_load
+          expected:
+            behavior: "The workflow retains workflow_call and runs through the central PR gate."
+        - kind: test_function
+          name: test_setup_guide_distinguishes_repository_and_downstream_triggers
+          source_scenario: "The reusable workflow setup guide is inspected after repository triggers change."
+          actions:
+            - type: api_call
+              subject:
+                function: Path.read_text
+          expected:
+            behavior: "The guide distinguishes centrally routed repository runs from downstream pull-request or push callers."
+validate:
+  - uv run python -m pytest -q tests/ci/test_website_ci_routing.py tests/ci/test_maid_workflow_pr_only_triggers.py tests/ci/test_github_actions_templates.py
+  - uv run python -m pytest -q tests/ci/test_publish_workflow.py
+  - uv run python -m pytest -q tests/test_bootstrap_installers.py
+outcome:
+  status: completed
+  completed_at: "2026-12-07T11:42:08Z"
+  summary: Website-only PRs run the browser and site suite, check for generated drift, and verify changed contracts. Edits to website Python tools add a Python 3.10 test. Full CI covers mixed or unknown changes and release tags. A single CI job checks all selected jobs, including installer platform checks when applicable.
+  rationale: Use the complete merge-base diff and classify with base-branch policy. Verify the actual scope of changed website manifests in both revisions to keep CI and runner contracts on the full path. Use explicit dependency outcomes for release publication and signing after skipped jobs.
+  lessons:
+    - lesson_type: ci-cd
+      summary: Exercise the final status for skipped and cancelled dependencies as well as failures, and check release jobs downstream of an intentionally skipped job.
+      tags: [github-actions, releases]
+    - lesson_type: ci-cd
+      summary: Python isolated mode ignores PYTHONPYCACHEPREFIX. Pass the no-bytecode interpreter flag when executing the trusted classifier to keep a cold shared environment clean during concurrent snapshot validation.
+      tags: [github-actions, python]
+  review_notes:
+    - source: implementation-review-subagent
+      severity: ready
+      summary: Independent review accepted the routing, installer checks, release dependencies and final status. Review-driven tests exercise non-site contract scope and conditional release ancestry. Follow-up independent review confirmed cold dependency isolation, shared lock integrity, and 62 focused passing cases.
+  validation:
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: 372 active manifests passed. The task manifest also passed implementation validation.
+    - command: [uv, run, maid, test, --jobs, "1", --pytest-workers, "4"]
+      status: passed
+      summary: 343 commands passed with exit zero. The three focused manifest commands also passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 3d4c63a6]
+      status: passed
+      summary: All eleven stages passed, including knockout, changed scope, and plan lock. The benchmark PR replay passed 401 website tests, scoped handoff verification, generated-output comparison and 120 Python 3.10 tests.

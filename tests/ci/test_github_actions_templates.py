@@ -33,7 +33,7 @@ def test_maid_validation_workflow_is_reusable_and_event_driven() -> None:
     runs = "\n".join(_run_steps(workflow, "maid-validation"))
 
     assert "workflow_call" in triggers
-    assert "pull_request" in triggers
+    assert set(triggers) == {"workflow_call"}
     assert "base-ref" in triggers["workflow_call"]["inputs"]
     assert "test-jobs" in triggers["workflow_call"]["inputs"]
     assert "install-command" in triggers["workflow_call"]["inputs"]

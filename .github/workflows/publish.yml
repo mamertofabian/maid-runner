@@ -1,4 +1,4 @@
-name: Publish Python 🐍 distribution 📦 to PyPI
+name: CI and release
 
 on:
   pull_request:
@@ -7,7 +7,142 @@ on:
       - 'v*'  # Trigger on version tags like v0.1.0, v0.2.0, etc.
 
 jobs:
+  scope:
+    name: Select CI checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      lane: ${{ steps.classify.outputs.lane }}
+      installers: ${{ steps.classify.outputs.installers }}
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Classify every changed path
+        id: classify
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          lane=full
+          installers=false
+          if [[ "$EVENT" == pull_request ]]; then
+            installers=true
+            policy="$RUNNER_TEMP/classify_website_ci.py"
+            if merge_base=$(git merge-base "$BASE" "$HEAD"); then
+              if git diff --quiet "$merge_base" "$HEAD" -- website/install.sh website/install.ps1 .github/workflows/test-installers.yml; then
+                installers=false
+              fi
+            fi
+            # Use the base branch policy when evaluating a PR that edits CI itself.
+            if [[ -n "$merge_base" ]] && git show "$BASE:scripts/classify_website_ci.py" > "$policy" &&
+               candidate=$(git diff --no-ext-diff --no-renames --name-only -z "$merge_base" "$HEAD" -- |
+                 uv run --no-project --with 'PyYAML==6.0.3' python -I -B "$policy" "$merge_base" "$HEAD"); then
+              case "$candidate" in
+                website|website-python|full) lane="$candidate" ;;
+                *) echo "::warning::Unknown CI selection. Running full CI." ;;
+              esac
+            else
+              echo "::notice::Base policy or PR diff unavailable. Running full CI."
+            fi
+          fi
+          printf 'lane=%s\ninstallers=%s\n' "$lane" "$installers" >> "$GITHUB_OUTPUT"
+          echo "Selected CI: $lane"
+
+  installers:
+    name: Smoke-test bootstrap installers
+    needs: scope
+    if: needs.scope.outputs.installers == 'true'
+    uses: ./.github/workflows/test-installers.yml
+    permissions:
+      contents: read
+
+  validation:
+    name: Validate MAID contracts
+    needs: scope
+    if: needs.scope.outputs.lane == 'full'
+    uses: ./.github/workflows/maid-validation.yml
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+  maid-tests:
+    name: Test MAID contracts
+    needs: scope
+    if: needs.scope.outputs.lane == 'full'
+    uses: ./.github/workflows/maid-test.yml
+    permissions:
+      contents: read
+
+  website:
+    name: Website checks
+    needs: scope
+    if: needs.scope.outputs.lane == 'website' || needs.scope.outputs.lane == 'website-python'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      UV_PYTHON: '3.12'
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+      - name: Prepare website checks
+        run: |
+          uv sync --frozen --group dev
+          echo "PYTHONPYCACHEPREFIX=$RUNNER_TEMP/maid-python-cache" >> "$GITHUB_ENV"
+          npm ci
+          uv run python scripts/sync_claude_files.py
+          uv run playwright install --with-deps chromium
+      - name: Check generated benchmark and agent pages
+        run: |
+          uv run python scripts/render_benchmarks_page.py
+          changes=$(git status --porcelain --untracked-files=all -- website/)
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            echo "::error::Regenerate and commit the website output."
+            exit 1
+          fi
+      - name: Run website and browser tests
+        run: |
+          uv run python -m pytest -q -n 4 --dist loadscope \
+            tests/test_website_*.py tests/test_benchmarks_*.py \
+            tests/test_benchmark_completed_table.py tests/test_agent_surfaces_about.py \
+            tests/test_import_benchmark_run.py tests/test_import_local_benchmark_run.py \
+            tests/test_practice_stats_update.py
+      - name: Verify the changed MAID contract
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          uv run maid verify --profile handoff --since "$BASE" \
+            --file-tracking-scope task --plan-lock-scope task --test-scope task \
+            --require-plan-lock --require-red-evidence --pytest-workers 4
+      - name: Test website tools on Python 3.10
+        if: needs.scope.outputs.lane == 'website-python'
+        env:
+          UV_PYTHON: '3.10'
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/website-python310
+        run: |
+          uv run --frozen --python 3.10 python -m pytest -q \
+            tests/test_benchmarks_page_render.py tests/test_agent_surfaces_about.py \
+            tests/test_import_benchmark_run.py tests/test_import_local_benchmark_run.py \
+            tests/test_practice_stats_update.py
+
   test:
+    needs: scope
+    if: needs.scope.outputs.lane == 'full'
     name: Test on Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     env:
@@ -73,12 +208,44 @@ jobs:
         name: python-package-distributions
         path: dist/
 
+  ci:
+    name: CI
+    if: always()
+    needs: [scope, website, validation, maid-tests, test, build, installers]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require the selected checks to pass
+        env:
+          LANE: ${{ needs.scope.outputs.lane }}
+          INSTALLERS_SELECTED: ${{ needs.scope.outputs.installers }}
+          INSTALLERS: ${{ needs.installers.result }}
+          SCOPE: ${{ needs.scope.result }}
+          WEBSITE: ${{ needs.website.result }}
+          VALIDATION: ${{ needs.validation.result }}
+          MAID_TESTS: ${{ needs.maid-tests.result }}
+          MATRIX: ${{ needs.test.result }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          echo "lane=$LANE scope=$SCOPE website=$WEBSITE validation=$VALIDATION maid-tests=$MAID_TESTS matrix=$MATRIX build=$BUILD"
+          [[ "$SCOPE" == success ]] || exit 1
+          case "$INSTALLERS_SELECTED:$INSTALLERS" in
+            true:success|false:skipped) ;;
+            *) echo "::error::Installer smoke checks did not complete as selected"; exit 1 ;;
+          esac
+          case "$LANE" in
+            full)
+              [[ "$MATRIX" == success && "$BUILD" == success && "$VALIDATION" == success && "$MAID_TESTS" == success && "$WEBSITE" == skipped ]] ;;
+            website|website-python)
+              [[ "$WEBSITE" == success && "$MATRIX" == skipped && "$BUILD" == skipped && "$VALIDATION" == skipped && "$MAID_TESTS" == skipped ]] ;;
+            *) exit 1 ;;
+          esac
+
   publish-to-pypi:
     name: >-
       Publish Python 🐍 distribution 📦 to PyPI
-    if: startsWith(github.ref, 'refs/tags/v')  # only publish to PyPI on version tag pushes
-    needs:
-    - build
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.build.result == 'success' && needs.ci.result == 'success' }}
+    needs: [build, ci]
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -97,6 +264,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1.14
 
   github-release:
+    if: ${{ !cancelled() && needs.publish-to-pypi.result == 'success' }}
     name: >-
         Sign the Python 🐍 distribution 📦 with Sigstore
         and upload them to GitHub Release
