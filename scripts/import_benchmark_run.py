@@ -202,6 +202,21 @@ def run_from_summary(
     }
 
 
+def _portable_iso(text: object) -> object:
+    """An ISO timestamp in the form every supported Python parses.
+
+    Python 3.10's fromisoformat needs a 3 or 6 digit fraction and does not
+    accept a trailing Z.
+    """
+    if not isinstance(text, str):
+        return text
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    return re.sub(
+        r"\.(\d+)", lambda match: "." + match.group(1)[:6].ljust(6, "0"), text, count=1
+    )
+
+
 def _record_value(record: dict, key: str, check, expected: str) -> object:
     value = record.get(key)
     if not check(value):
@@ -284,7 +299,7 @@ def run_from_local_record(
 
     started = record.get("started_at")
     try:
-        begun = datetime.fromisoformat(started)
+        begun = datetime.fromisoformat(_portable_iso(started))
     except (TypeError, ValueError) as error:
         raise ValueError(
             f"The run record's started_at is {started!r}, not an ISO timestamp"

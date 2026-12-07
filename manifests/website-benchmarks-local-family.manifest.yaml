@@ -803,6 +803,13 @@ outcome:
         - colour
       paths:
         - website/styles.css
+    - lesson_type: validation
+      summary: "CI on Python 3.10 failed one new test after local validation on 3.12 passed: datetime.fromisoformat on 3.10 rejects a one-digit fractional second and a trailing Z. The importer now normalises the timestamp first. Run date-parsing tests under the oldest supported Python before pushing."
+      tags:
+        - ci
+        - python-3.10
+      paths:
+        - scripts/import_benchmark_run.py
   review_notes:
     - source: plan-review-subagent
       severity: needs-revision
