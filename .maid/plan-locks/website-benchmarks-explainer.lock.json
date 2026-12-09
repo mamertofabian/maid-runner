@@ -1,9 +1,9 @@
 {
   "manifest_path": "manifests/website-benchmarks-explainer.manifest.yaml",
-  "manifest_hash": "sha256-contract:3900863ed1a55045cb05e605808bb40e33f5263a4faec703d8634249ae1b5fa1",
+  "manifest_hash": "sha256-contract:f0795049b9533c02fc8d9cda4c5e340b2a75243740d53885a77053cb340bb9e1",
   "test_hashes": {
     "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
-    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f209c2b44053977fe1d07662ac7630946cba22bb2943c6aa3f1f067fc4645989",
     "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
     "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
     "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
@@ -12,7 +12,7 @@
     "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
   },
   "created_at": "2026-12-06T15:38:20.325776+00:00",
-  "revision": 4,
+  "revision": 5,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:04ad163ccb0531b284b9dddae0ffa77339e70e8d7470356ed473315baede7be9",
@@ -80,6 +80,30 @@
       },
       "revised_at": "2026-12-06T15:48:55.080388+00:00",
       "reason": "Implementation review P1: pin that process evidence is checked in the agent's review journal with the event stream kept for corroboration. Adds two phrase assertions; no contract change.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3900863ed1a55045cb05e605808bb40e33f5263a4faec703d8634249ae1b5fa1",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_page_explainer.py": "sha256-pyast:v2:d0571b1146fa72f2af693549320a9733d4a69dd66e12102713ee54d95febc5c8",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853",
+        "tests/test_website_agent_surfaces.py": "sha256-pyast:v2:1fbd1cd9f1b5ea45368269d923a6f8736e003444db7ce4ff1856eda99bfaf81f",
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d"
+      },
+      "revised_at": "2026-12-09T13:24:17.582450+00:00",
+      "reason": "Refresh the shared website chart interaction test fixtures for rotating weekly run IDs; retain the historical contract and its original evidence.",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

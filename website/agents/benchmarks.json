@@ -1,7 +1,7 @@
 {
   "$schema": "https://maidrunner.dev/agents/benchmarks.schema.json",
   "schema_version": "1",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "urls": {
     "page": "https://maidrunner.dev/benchmarks/",
     "json": "https://maidrunner.dev/agents/benchmarks.json",
@@ -154,13 +154,13 @@
   },
   "runs": [
     {
-      "id": "gemini-4-hydrogen-medium-20261205t224750z",
-      "model": "Gemini 4 Hydrogen",
-      "family": "gemini",
-      "client": "Antigravity CLI",
-      "effort": "medium",
+      "id": "gpt-6-2-astra-xhigh-20261209t073803z",
+      "model": "GPT-6.2 Astra",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "xhigh",
       "status": "completed",
-      "review": "ready",
+      "review": "fixed-after-final-review",
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
@@ -169,162 +169,21 @@
       "checks_passed": 14,
       "checks_total": 15,
       "missed_checks": [
-        "R2"
+        "R5"
       ],
-      "active_seconds": 311.206,
-      "fresh_tokens": 180422,
+      "active_seconds": 1441.723,
+      "fresh_tokens": 105941,
       "fresh_tokens_lower_bound": false,
       "usd": null,
-      "quota": {
-        "five_hour_pp": 3.64,
-        "weekly_pp": 1.91
-      },
-      "recorded_at": "2026-12-05T22:47:50Z",
-      "composite_score": 95.08,
-      "composite_rank": 1,
-      "attempts": null,
-      "notes": [
-        "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
-      ]
-    },
-    {
-      "id": "gemini-4-neon-low-20261205t232033z",
-      "model": "Gemini 4 Neon",
-      "family": "gemini",
-      "client": "Antigravity CLI",
-      "effort": "low",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 365.861,
-      "fresh_tokens": 114942,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": 3.38,
-        "weekly_pp": 0.59
-      },
-      "recorded_at": "2026-12-05T23:20:33Z",
-      "composite_score": 92.93,
-      "composite_rank": 2,
-      "attempts": null,
-      "notes": [
-        "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
-      ]
-    },
-    {
-      "id": "claude-opus-medium",
-      "model": "Claude Opus 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "medium",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 882.665,
-      "fresh_tokens": 190297,
-      "fresh_tokens_lower_bound": false,
-      "usd": 4.71,
-      "quota": {
-        "five_hour_pp": 28,
-        "weekly_pp": 2
-      },
-      "recorded_at": "2026-11-28T23:21:02Z",
-      "composite_score": 91.58,
-      "composite_rank": 3,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "claude-fable-5-2-low-20261205t145638z",
-      "model": "Claude Fable 5.2",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "low",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 903.506,
-      "fresh_tokens": 184000,
-      "fresh_tokens_lower_bound": false,
-      "usd": 8.18,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 1.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-05T14:56:38Z",
-      "composite_score": 91.58,
-      "composite_rank": 4,
+      "recorded_at": "2026-12-09T07:38:03Z",
+      "composite_score": 91.71,
+      "composite_rank": 1,
       "attempts": null,
-      "notes": [
-        "The five-hour meter reset during the run, so no five-hour reading is reported.",
-        "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
-      ]
-    },
-    {
-      "id": "claude-fable-5-2-medium-20261205t092624z",
-      "model": "Claude Fable 5.2",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "medium",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 1159.992,
-      "fresh_tokens": 203899,
-      "fresh_tokens_lower_bound": false,
-      "usd": 9.96,
-      "quota": {
-        "five_hour_pp": 7.0,
-        "weekly_pp": 1.0
-      },
-      "recorded_at": "2026-12-05T09:26:24Z",
-      "composite_score": 91.05,
-      "composite_rank": 5,
-      "attempts": null,
-      "notes": [
-        "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
-      ]
+      "notes": []
     },
     {
       "id": "qwen4-35b-a3b-low-20261206t233753z",
@@ -355,7 +214,7 @@
       },
       "recorded_at": "2026-12-06T23:37:53Z",
       "composite_score": 90.11,
-      "composite_rank": 6,
+      "composite_rank": 2,
       "attempts": {
         "count": 6,
         "completed": 6,
@@ -400,54 +259,18 @@
       },
       "recorded_at": "2026-11-29T04:46:45Z",
       "composite_score": 89.67,
-      "composite_rank": 7,
+      "composite_rank": 3,
       "attempts": null,
       "notes": [
         "The reviewer returned Ready in the native transcript, but the agent's review journal failed validation."
       ]
     },
     {
-      "id": "gemini-4-hydrogen-xhigh-20261205t225323z",
+      "id": "gemini-4-hydrogen-xhigh-20261209t104136z",
       "model": "Gemini 4 Hydrogen",
       "family": "gemini",
       "client": "Antigravity CLI",
       "effort": "xhigh",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R1",
-        "R2"
-      ],
-      "active_seconds": 1606.672,
-      "fresh_tokens": 437269,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": 13.8,
-        "weekly_pp": 2.67
-      },
-      "recorded_at": "2026-12-05T22:53:23Z",
-      "composite_score": 89.58,
-      "composite_rank": 8,
-      "attempts": null,
-      "notes": [
-        "Antigravity reported success; the recorder also flagged an earlier tool error.",
-        "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
-      ]
-    },
-    {
-      "id": "gpt-6-2-astra-max-20261205t053144z",
-      "model": "GPT-6.2 Astra",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "max",
       "status": "completed",
       "review": "fixed-after-final-review",
       "completed": true,
@@ -460,52 +283,21 @@
       "missed_checks": [
         "R2"
       ],
-      "active_seconds": 2556.833,
-      "fresh_tokens": 157684,
+      "active_seconds": 2009.304,
+      "fresh_tokens": 880284,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 2.0
+        "five_hour_pp": 19.5,
+        "weekly_pp": 3.87
       },
-      "recorded_at": "2026-12-05T05:31:44Z",
-      "composite_score": 89.48,
-      "composite_rank": 9,
+      "recorded_at": "2026-12-09T10:41:36Z",
+      "composite_score": 88.89,
+      "composite_rank": 4,
       "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "gpt-6-2-astra-xhigh",
-      "model": "GPT-6.2 Astra",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "xhigh",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R1",
-        "R5"
-      ],
-      "active_seconds": 1263.058,
-      "fresh_tokens": 111656,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 1
-      },
-      "recorded_at": "2026-11-30T00:57:59Z",
-      "composite_score": 89.46,
-      "composite_rank": 10,
-      "attempts": null,
-      "notes": []
+      "notes": [
+        "Antigravity reported success. The recorder flagged earlier tool errors. All nine independent MAID stages passed."
+      ]
     },
     {
       "id": "gemini-4-carbon-low-20261205t232659z",
@@ -537,7 +329,7 @@
       },
       "recorded_at": "2026-12-05T23:26:59Z",
       "composite_score": 88.53,
-      "composite_rank": 11,
+      "composite_rank": 5,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
@@ -575,7 +367,7 @@
       },
       "recorded_at": "2026-12-05T13:47:02Z",
       "composite_score": 88.44,
-      "composite_rank": 12,
+      "composite_rank": 6,
       "attempts": null,
       "notes": [
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
@@ -611,40 +403,7 @@
       },
       "recorded_at": "2026-11-29T05:00:22Z",
       "composite_score": 88.35,
-      "composite_rank": 13,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "gpt-6-sol-max-20261205t081227z",
-      "model": "GPT-6 Sol",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "max",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 1794.765,
-      "fresh_tokens": 171591,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 1.0
-      },
-      "recorded_at": "2026-12-05T08:12:27Z",
-      "composite_score": 88.16,
-      "composite_rank": 14,
+      "composite_rank": 7,
       "attempts": null,
       "notes": []
     },
@@ -678,9 +437,44 @@
       },
       "recorded_at": "2026-11-29T23:51:02Z",
       "composite_score": 87.82,
-      "composite_rank": 15,
+      "composite_rank": 8,
       "attempts": null,
       "notes": []
+    },
+    {
+      "id": "claude-fable-5-2-medium-20261209t124051z",
+      "model": "Claude Fable 5.2",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "medium",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 1677.689,
+      "fresh_tokens": 307101,
+      "fresh_tokens_lower_bound": false,
+      "usd": 15.14,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": 2
+      },
+      "recorded_at": "2026-12-09T12:40:51Z",
+      "composite_score": 87.78,
+      "composite_rank": 9,
+      "attempts": null,
+      "notes": [
+        "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
+      ]
     },
     {
       "id": "claude-sonnet-xhigh",
@@ -711,7 +505,77 @@
       },
       "recorded_at": "2026-11-29T22:52:54Z",
       "composite_score": 87.75,
-      "composite_rank": 16,
+      "composite_rank": 10,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-sol-max-20261209t080218z",
+      "model": "GPT-6 Sol",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "max",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R3"
+      ],
+      "active_seconds": 2215.743,
+      "fresh_tokens": 188350,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-09T08:02:18Z",
+      "composite_score": 87.37,
+      "composite_rank": 11,
+      "attempts": null,
+      "notes": [
+        "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
+      ]
+    },
+    {
+      "id": "claude-opus-5-5-medium-20261209t121729z",
+      "model": "Claude Opus 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "medium",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 11,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "active_seconds": 591.67,
+      "fresh_tokens": 165078,
+      "fresh_tokens_lower_bound": false,
+      "usd": 3.53,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": 1
+      },
+      "recorded_at": "2026-12-09T12:17:29Z",
+      "composite_score": 87.21,
+      "composite_rank": 12,
       "attempts": null,
       "notes": []
     },
@@ -745,7 +609,7 @@
       },
       "recorded_at": "2026-11-29T08:42:07Z",
       "composite_score": 87.15,
-      "composite_rank": 17,
+      "composite_rank": 13,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
@@ -780,7 +644,7 @@
       },
       "recorded_at": "2026-12-05T07:20:26Z",
       "composite_score": 87.15,
-      "composite_rank": 18,
+      "composite_rank": 14,
       "attempts": null,
       "notes": [
         "The third and final implementation review requested changes; the agent fixed and revalidated its one P1 finding afterwards, with no further review allowed.",
@@ -818,7 +682,7 @@
       },
       "recorded_at": "2026-12-05T22:33:30Z",
       "composite_score": 86.53,
-      "composite_rank": 19,
+      "composite_rank": 15,
       "attempts": null,
       "notes": [
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
@@ -853,7 +717,7 @@
       },
       "recorded_at": "2026-11-29T04:04:16Z",
       "composite_score": 86.28,
-      "composite_rank": 20,
+      "composite_rank": 16,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
@@ -889,7 +753,7 @@
       },
       "recorded_at": "2026-11-29T03:26:21Z",
       "composite_score": 85.73,
-      "composite_rank": 21,
+      "composite_rank": 17,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
@@ -927,7 +791,7 @@
       },
       "recorded_at": "2026-11-29T05:09:12Z",
       "composite_score": 85.59,
-      "composite_rank": 22,
+      "composite_rank": 18,
       "attempts": null,
       "notes": []
     },
@@ -961,7 +825,7 @@
       },
       "recorded_at": "2026-11-30T01:19:23Z",
       "composite_score": 85.53,
-      "composite_rank": 23,
+      "composite_rank": 19,
       "attempts": null,
       "notes": []
     },
@@ -994,10 +858,47 @@
       },
       "recorded_at": "2026-11-29T09:50:05Z",
       "composite_score": 85.11,
-      "composite_rank": 24,
+      "composite_rank": 20,
       "attempts": null,
       "notes": [
         "The reviewer returned Ready in the native transcript, but the agent's review journal failed validation."
+      ]
+    },
+    {
+      "id": "claude-fable-5-2-low-20261209t122736z",
+      "model": "Claude Fable 5.2",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "low",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 11,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "active_seconds": 780.357,
+      "fresh_tokens": 167151,
+      "fresh_tokens_lower_bound": false,
+      "usd": 7.33,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": 0
+      },
+      "recorded_at": "2026-12-09T12:27:36Z",
+      "composite_score": 84.88,
+      "composite_rank": 21,
+      "attempts": null,
+      "notes": [
+        "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
       ]
     },
     {
@@ -1030,7 +931,7 @@
       },
       "recorded_at": "2026-11-29T04:41:44Z",
       "composite_score": 84.64,
-      "composite_rank": 25,
+      "composite_rank": 22,
       "attempts": null,
       "notes": []
     },
@@ -1063,7 +964,7 @@
       },
       "recorded_at": "2026-11-28T23:36:07Z",
       "composite_score": 83.84,
-      "composite_rank": 26,
+      "composite_rank": 23,
       "attempts": null,
       "notes": [
         "The final implementation reviewer requested changes."
@@ -1099,7 +1000,7 @@
       },
       "recorded_at": "2026-12-05T06:14:38Z",
       "composite_score": 83.71,
-      "composite_rank": 27,
+      "composite_rank": 24,
       "attempts": null,
       "notes": []
     },
@@ -1133,9 +1034,45 @@
       },
       "recorded_at": "2026-12-05T07:55:48Z",
       "composite_score": 83.54,
-      "composite_rank": 28,
+      "composite_rank": 25,
       "attempts": null,
       "notes": []
+    },
+    {
+      "id": "gpt-6-2-astra-max-20261209t064624z",
+      "model": "GPT-6.2 Astra",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "max",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 5,
+      "robustness_total": 8,
+      "checks_passed": 12,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 3089.635,
+      "fresh_tokens": 181769,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-09T06:46:24Z",
+      "composite_score": 83.45,
+      "composite_rank": 26,
+      "attempts": null,
+      "notes": [
+        "Independent MAID verification passed all nine stages on replay with the original tool build. The native verification stopped at a runtime fingerprint mismatch. The manifest recorded a partial Outcome."
+      ]
     },
     {
       "id": "gpt-6-2-sol-high",
@@ -1168,7 +1105,7 @@
       },
       "recorded_at": "2026-11-30T00:25:42Z",
       "composite_score": 83.29,
-      "composite_rank": 29,
+      "composite_rank": 27,
       "attempts": null,
       "notes": []
     },
@@ -1204,7 +1141,7 @@
       },
       "recorded_at": "2026-12-05T06:58:30Z",
       "composite_score": 81.39,
-      "composite_rank": 30,
+      "composite_rank": 28,
       "attempts": null,
       "notes": []
     },
@@ -1239,7 +1176,7 @@
       },
       "recorded_at": "2026-12-07T05:03:30Z",
       "composite_score": 80.79,
-      "composite_rank": 31,
+      "composite_rank": 29,
       "attempts": {
         "count": 3,
         "completed": 3,
@@ -1285,11 +1222,47 @@
       },
       "recorded_at": "2026-12-05T13:51:18Z",
       "composite_score": 79.63,
-      "composite_rank": 32,
+      "composite_rank": 30,
       "attempts": null,
       "notes": [
         "Claude Code ran on the Ultra plan in this December batch (the November Claude runs used Pro), so its quota points are not comparable with the earlier Claude rows."
       ]
+    },
+    {
+      "id": "gemini-4-neon-low-20261209t103518z",
+      "model": "Gemini 4 Neon",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "effort": "low",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 6,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 10,
+      "checks_total": 15,
+      "missed_checks": [
+        "H2",
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "active_seconds": 357.334,
+      "fresh_tokens": 131018,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": 3.32,
+        "weekly_pp": 1.33
+      },
+      "recorded_at": "2026-12-09T10:35:18Z",
+      "composite_score": 79.25,
+      "composite_rank": 31,
+      "attempts": null,
+      "notes": []
     },
     {
       "id": "gemini-neon-xhigh",
@@ -1322,10 +1295,48 @@
       },
       "recorded_at": "2026-11-29T09:11:37Z",
       "composite_score": 79.12,
-      "composite_rank": 33,
+      "composite_rank": 32,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-medium-20261209t102936z",
+      "model": "Gemini 4 Hydrogen",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "effort": "medium",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 6,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 10,
+      "checks_total": 15,
+      "missed_checks": [
+        "H2",
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "active_seconds": 325.042,
+      "fresh_tokens": 171045,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": 3.99,
+        "weekly_pp": 3.06
+      },
+      "recorded_at": "2026-12-09T10:29:36Z",
+      "composite_score": 79.04,
+      "composite_rank": 33,
+      "attempts": null,
+      "notes": [
+        "Antigravity reported success. The recorder flagged a tool error. Independent MAID verification passed 8 of 9 stages because the manifest omitted a discovered test file (E230)."
       ]
     },
     {
@@ -1894,152 +1905,33 @@
   ],
   "best_by_model": [
     {
-      "model": "Gemini 4 Hydrogen",
-      "family": "gemini",
-      "client": "Antigravity CLI",
+      "model": "GPT-6.2 Astra",
+      "family": "gpt",
+      "client": "Codex CLI",
       "best": {
-        "run_id": "gemini-4-hydrogen-medium-20261205t224750z",
-        "effort": "medium",
-        "composite_score": 95.08
+        "run_id": "gpt-6-2-astra-xhigh-20261209t073803z",
+        "effort": "xhigh",
+        "composite_score": 91.71
       },
       "completed": [
         {
-          "run_id": "gemini-4-hydrogen-medium-20261205t224750z",
-          "effort": "medium",
-          "composite_score": 95.08
-        },
-        {
-          "run_id": "gemini-4-hydrogen-xhigh-20261205t225323z",
+          "run_id": "gpt-6-2-astra-xhigh-20261209t073803z",
           "effort": "xhigh",
-          "composite_score": 89.58
+          "composite_score": 91.71
         },
         {
-          "run_id": "gemini-hydrogen-high",
+          "run_id": "gpt-6-2-astra-high",
           "effort": "high",
-          "composite_score": 88.35
+          "composite_score": 87.82
         },
         {
-          "run_id": "gemini-4-hydrogen-low-20261205t234511z",
-          "effort": "low",
-          "composite_score": 63.19
+          "run_id": "gpt-6-2-astra-max-20261209t064624z",
+          "effort": "max",
+          "composite_score": 83.45
         }
       ],
       "not_completed": [],
-      "summary": "Gemini 4 Hydrogen: best completed run is Medium effort (95.08/100). Also completed: XHigh (89.58), High (88.35), Low (63.19)."
-    },
-    {
-      "model": "Gemini 4 Neon",
-      "family": "gemini",
-      "client": "Antigravity CLI",
-      "best": {
-        "run_id": "gemini-4-neon-low-20261205t232033z",
-        "effort": "low",
-        "composite_score": 92.93
-      },
-      "completed": [
-        {
-          "run_id": "gemini-4-neon-low-20261205t232033z",
-          "effort": "low",
-          "composite_score": 92.93
-        },
-        {
-          "run_id": "gemini-4-neon-medium-20261205t223330z",
-          "effort": "medium",
-          "composite_score": 86.53
-        },
-        {
-          "run_id": "gemini-neon-high",
-          "effort": "high",
-          "composite_score": 85.73
-        },
-        {
-          "run_id": "gemini-neon-xhigh",
-          "effort": "xhigh",
-          "composite_score": 79.12
-        }
-      ],
-      "not_completed": [],
-      "summary": "Gemini 4 Neon: best completed run is Low effort (92.93/100). Also completed: Medium (86.53), High (85.73), XHigh (79.12)."
-    },
-    {
-      "model": "Claude Opus 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "best": {
-        "run_id": "claude-opus-medium",
-        "effort": "medium",
-        "composite_score": 91.58
-      },
-      "completed": [
-        {
-          "run_id": "claude-opus-medium",
-          "effort": "medium",
-          "composite_score": 91.58
-        },
-        {
-          "run_id": "claude-opus-5-5-low-20261205t134702z",
-          "effort": "low",
-          "composite_score": 88.44
-        },
-        {
-          "run_id": "claude-opus-xhigh",
-          "effort": "xhigh",
-          "composite_score": 85.11
-        },
-        {
-          "run_id": "claude-opus-high",
-          "effort": "high",
-          "composite_score": 83.84
-        }
-      ],
-      "not_completed": [
-        {
-          "run_id": "claude-opus-5-5-max-20261205t114635z",
-          "effort": "max",
-          "status": "timed-out"
-        }
-      ],
-      "summary": "Claude Opus 5.5: best completed run is Medium effort (91.58/100). Also completed: Low (88.44), XHigh (85.11), High (83.84). Did not complete: Max (timed out)."
-    },
-    {
-      "model": "Claude Fable 5.2",
-      "family": "claude",
-      "client": "Claude Code",
-      "best": {
-        "run_id": "claude-fable-5-2-low-20261205t145638z",
-        "effort": "low",
-        "composite_score": 91.58
-      },
-      "completed": [
-        {
-          "run_id": "claude-fable-5-2-low-20261205t145638z",
-          "effort": "low",
-          "composite_score": 91.58
-        },
-        {
-          "run_id": "claude-fable-5-2-medium-20261205t092624z",
-          "effort": "medium",
-          "composite_score": 91.05
-        }
-      ],
-      "not_completed": [
-        {
-          "run_id": "claude-fable-5-2-high-20261205t094602z",
-          "effort": "high",
-          "status": "timed-out"
-        },
-        {
-          "run_id": "claude-fable-5-2-xhigh-20261205t104617z",
-          "effort": "xhigh",
-          "status": "timed-out"
-        },
-        {
-          "run_id": "claude-fable-5-2-max-20261205t135624z",
-          "effort": "max",
-          "status": "timed-out"
-        }
-      ],
-      "summary": "Claude Fable 5.2: best completed run is Low effort (91.58/100). Also completed: Medium (91.05). Did not complete: High (timed out), XHigh (timed out), Max (timed out)."
+      "summary": "GPT-6.2 Astra: best completed run is XHigh effort (91.71/100). Also completed: High (87.82), Max (83.45)."
     },
     {
       "model": "Qwen4-35B-A3B",
@@ -2116,33 +2008,38 @@
       "summary": "Claude Sonnet 5.5: best completed run is High effort (89.67/100). Also completed: XHigh (87.75), Medium (84.64), Low (79.63). Did not complete: Max (timed out)."
     },
     {
-      "model": "GPT-6.2 Astra",
-      "family": "gpt",
-      "client": "Codex CLI",
+      "model": "Gemini 4 Hydrogen",
+      "family": "gemini",
+      "client": "Antigravity CLI",
       "best": {
-        "run_id": "gpt-6-2-astra-max-20261205t053144z",
-        "effort": "max",
-        "composite_score": 89.48
+        "run_id": "gemini-4-hydrogen-xhigh-20261209t104136z",
+        "effort": "xhigh",
+        "composite_score": 88.89
       },
       "completed": [
         {
-          "run_id": "gpt-6-2-astra-max-20261205t053144z",
-          "effort": "max",
-          "composite_score": 89.48
-        },
-        {
-          "run_id": "gpt-6-2-astra-xhigh",
+          "run_id": "gemini-4-hydrogen-xhigh-20261209t104136z",
           "effort": "xhigh",
-          "composite_score": 89.46
+          "composite_score": 88.89
         },
         {
-          "run_id": "gpt-6-2-astra-high",
+          "run_id": "gemini-hydrogen-high",
           "effort": "high",
-          "composite_score": 87.82
+          "composite_score": 88.35
+        },
+        {
+          "run_id": "gemini-4-hydrogen-medium-20261209t102936z",
+          "effort": "medium",
+          "composite_score": 79.04
+        },
+        {
+          "run_id": "gemini-4-hydrogen-low-20261205t234511z",
+          "effort": "low",
+          "composite_score": 63.19
         }
       ],
       "not_completed": [],
-      "summary": "GPT-6.2 Astra: best completed run is Max effort (89.48/100). Also completed: XHigh (89.46), High (87.82)."
+      "summary": "Gemini 4 Hydrogen: best completed run is XHigh effort (88.89/100). Also completed: High (88.35), Medium (79.04), Low (63.19)."
     },
     {
       "model": "Gemini 4 Carbon",
@@ -2175,23 +2072,103 @@
       "summary": "Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted)."
     },
     {
+      "model": "Claude Opus 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "best": {
+        "run_id": "claude-opus-5-5-low-20261205t134702z",
+        "effort": "low",
+        "composite_score": 88.44
+      },
+      "completed": [
+        {
+          "run_id": "claude-opus-5-5-low-20261205t134702z",
+          "effort": "low",
+          "composite_score": 88.44
+        },
+        {
+          "run_id": "claude-opus-5-5-medium-20261209t121729z",
+          "effort": "medium",
+          "composite_score": 87.21
+        },
+        {
+          "run_id": "claude-opus-xhigh",
+          "effort": "xhigh",
+          "composite_score": 85.11
+        },
+        {
+          "run_id": "claude-opus-high",
+          "effort": "high",
+          "composite_score": 83.84
+        }
+      ],
+      "not_completed": [
+        {
+          "run_id": "claude-opus-5-5-max-20261205t114635z",
+          "effort": "max",
+          "status": "timed-out"
+        }
+      ],
+      "summary": "Claude Opus 5.5: best completed run is Low effort (88.44/100). Also completed: Medium (87.21), XHigh (85.11), High (83.84). Did not complete: Max (timed out)."
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "family": "claude",
+      "client": "Claude Code",
+      "best": {
+        "run_id": "claude-fable-5-2-medium-20261209t124051z",
+        "effort": "medium",
+        "composite_score": 87.78
+      },
+      "completed": [
+        {
+          "run_id": "claude-fable-5-2-medium-20261209t124051z",
+          "effort": "medium",
+          "composite_score": 87.78
+        },
+        {
+          "run_id": "claude-fable-5-2-low-20261209t122736z",
+          "effort": "low",
+          "composite_score": 84.88
+        }
+      ],
+      "not_completed": [
+        {
+          "run_id": "claude-fable-5-2-high-20261205t094602z",
+          "effort": "high",
+          "status": "timed-out"
+        },
+        {
+          "run_id": "claude-fable-5-2-xhigh-20261205t104617z",
+          "effort": "xhigh",
+          "status": "timed-out"
+        },
+        {
+          "run_id": "claude-fable-5-2-max-20261205t135624z",
+          "effort": "max",
+          "status": "timed-out"
+        }
+      ],
+      "summary": "Claude Fable 5.2: best completed run is Medium effort (87.78/100). Also completed: Low (84.88). Did not complete: High (timed out), XHigh (timed out), Max (timed out)."
+    },
+    {
       "model": "GPT-6 Sol",
       "family": "gpt",
       "client": "Codex CLI",
       "best": {
-        "run_id": "gpt-6-sol-max-20261205t081227z",
+        "run_id": "gpt-6-sol-max-20261209t080218z",
         "effort": "max",
-        "composite_score": 88.16
+        "composite_score": 87.37
       },
       "completed": [
         {
-          "run_id": "gpt-6-sol-max-20261205t081227z",
+          "run_id": "gpt-6-sol-max-20261209t080218z",
           "effort": "max",
-          "composite_score": 88.16
+          "composite_score": 87.37
         }
       ],
       "not_completed": [],
-      "summary": "GPT-6 Sol: best completed run is Max effort (88.16/100)."
+      "summary": "GPT-6 Sol: best completed run is Max effort (87.37/100)."
     },
     {
       "model": "Gemini 4 Argon",
@@ -2230,6 +2207,40 @@
       ],
       "not_completed": [],
       "summary": "GPT-6.1 Sol: best completed run is Max effort (87.15/100)."
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "best": {
+        "run_id": "gemini-4-neon-medium-20261205t223330z",
+        "effort": "medium",
+        "composite_score": 86.53
+      },
+      "completed": [
+        {
+          "run_id": "gemini-4-neon-medium-20261205t223330z",
+          "effort": "medium",
+          "composite_score": 86.53
+        },
+        {
+          "run_id": "gemini-neon-high",
+          "effort": "high",
+          "composite_score": 85.73
+        },
+        {
+          "run_id": "gemini-4-neon-low-20261209t103518z",
+          "effort": "low",
+          "composite_score": 79.25
+        },
+        {
+          "run_id": "gemini-neon-xhigh",
+          "effort": "xhigh",
+          "composite_score": 79.12
+        }
+      ],
+      "not_completed": [],
+      "summary": "Gemini 4 Neon: best completed run is Medium effort (86.53/100). Also completed: High (85.73), Low (79.25), XHigh (79.12)."
     },
     {
       "model": "Claude Haiku 5.5",
@@ -2561,8 +2572,8 @@
     }
   ],
   "caveats": [
-    "Each model and effort is shown with one row on one task. Claude, Gemini, and GPT rows are single attempts: a retry after a quota stop, or a later rerun, replaces the earlier run on the board, and replaced runs stay listed under earlier runs. Their run-to-run variation was not measured, so small differences between runs may not repeat.",
-    "Qwen4-35B-A3B was run more than once at some efforts. Its board row is the highest-composite attempt and is labelled best of N attempts, so it has had more chances than the single-attempt rows beside it. The median and range of its attempts are in the repeated attempts tables; compare those, not the best attempt, with a single-attempt row. The highest-composite attempt is not always the attempt that passed the most hidden checks, because the composite also counts review, time, and tokens.",
+    "The leaderboard shows one score per model and effort on Support Triage. For GPT, Gemini and Claude, a weekly rerun replaces the previous result. Configurations outside that week's selection keep their earlier result. The dated comparisons show how scores varied between those attempts.",
+    "For Qwen4-35B-A3B, configurations with repeated attempts show their highest completed composite, labelled best of N attempts. The local results tables also give the median and range. Review, time and tokens contribute to the composite, so a configuration's highest-scoring attempt can differ from the one that passed the most hidden checks.",
     "Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.",
     "Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.",
     "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.",
@@ -2571,7 +2582,7 @@
   ],
   "semantics": {
     "fresh_tokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider. OpenCode counts come from the lead session's usage receipt.",
-    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December runs, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
+    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December 5–6 batch and a Max plan for the December 9 weekly reruns, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
     "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported. Local runs have no API cost and show not reported."
   }
 }

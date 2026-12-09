@@ -3,7 +3,7 @@
     "source": "Living leaderboard snapshot from maid-bench recordings (the November 2026 campaign plus the December 2026 batches). Per-check results and active time come from each run's maid-bench summary.json and scoreboard.tsv (the Carbon Medium continuation adds its second session); fresh tokens, quota readings, and USD come from the usage receipts. The Qwen4-35B-A3B rows come from maid-bench local run records (run.json) of the same task, commit, hidden checks, time limit, and review policy, recorded 2026-12-06 and 2026-12-07.",
     "refresh": "Add a run with `uv run python scripts/import_benchmark_run.py <recording-dir> --model-name \"...\"`, or edit this file and run `uv run python scripts/render_benchmarks_page.py`. Local runs use `--local-record`, with `--repeat` for a repeated attempt.",
     "freshTokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider. OpenCode counts come from the lead session's usage receipt.",
-    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December runs, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
+    "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December 5–6 batch and a Max plan for the December 9 weekly reruns, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
     "usd": "Claude Code reports a list-price cost per session. Codex and Antigravity report no cost for recorded runs. A missing amount is shown as not reported. Local runs have no API cost and show not reported."
   },
   "board": {
@@ -13,7 +13,7 @@
     "baselineCommit": "eb037df0db7b8b6a4a6f3372c1c44c80035d1c06",
     "timeLimitSeconds": 3600,
     "videoUrl": "https://www.youtube.com/watch?v=VjzbP7k4qcM",
-    "updatedAt": "2026-12-07"
+    "updatedAt": "2026-12-09"
   },
   "checks": [
     {
@@ -134,7 +134,7 @@
       "model": "Claude Opus 5.5",
       "effort": "medium",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-11-28T23:21:02Z",
       "status": "completed",
       "review": "ready",
@@ -962,7 +962,7 @@
       "model": "GPT-6.2 Astra",
       "effort": "xhigh",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-11-30T00:57:59Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -1172,7 +1172,7 @@
       "model": "GPT-6.2 Astra",
       "effort": "max",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T05:31:44Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -1385,7 +1385,7 @@
       "model": "GPT-6 Sol",
       "effort": "max",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T08:12:27Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -1472,7 +1472,7 @@
       "model": "Claude Fable 5.2",
       "effort": "medium",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T09:26:24Z",
       "status": "completed",
       "review": "ready",
@@ -1831,7 +1831,7 @@
       "model": "Claude Fable 5.2",
       "effort": "low",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T14:56:38Z",
       "status": "completed",
       "review": "ready",
@@ -1920,7 +1920,7 @@
       "model": "Gemini 4 Hydrogen",
       "effort": "medium",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T22:47:50Z",
       "status": "completed",
       "review": "ready",
@@ -1964,7 +1964,7 @@
       "model": "Gemini 4 Hydrogen",
       "effort": "xhigh",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T22:53:23Z",
       "status": "completed",
       "review": "ready",
@@ -2009,7 +2009,7 @@
       "model": "Gemini 4 Neon",
       "effort": "low",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-05T23:20:33Z",
       "status": "completed",
       "review": "ready",
@@ -2729,6 +2729,396 @@
       },
       "notes": [],
       "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__xhigh__20261207T050330Z"
+    },
+    {
+      "id": "gpt-6-2-astra-max-20261209t064624z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.2 Astra",
+      "effort": "max",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T06:46:24Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 3089.635,
+      "freshTokens": 181769,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Independent MAID verification passed all nine stages on replay with the original tool build. The native verification stopped at a runtime fingerprint mismatch. The manifest recorded a partial Outcome."
+      ],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261209T064624Z"
+    },
+    {
+      "id": "gpt-6-2-astra-xhigh-20261209t073803z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.2 Astra",
+      "effort": "xhigh",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T07:38:03Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1441.723,
+      "freshTokens": 105941,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261209T073803Z"
+    },
+    {
+      "id": "gpt-6-sol-max-20261209t080218z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6 Sol",
+      "effort": "max",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T08:02:18Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "passed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2215.743,
+      "freshTokens": 188350,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
+      ],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20261209T080218Z"
+    },
+    {
+      "id": "gemini-4-hydrogen-medium-20261209t102936z",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "medium",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T10:29:36Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 325.042,
+      "freshTokens": 171045,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 3.99,
+        "weeklyPp": 3.06
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Antigravity reported success. The recorder flagged a tool error. Independent MAID verification passed 8 of 9 stages because the manifest omitted a discovered test file (E230)."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261209T102936Z"
+    },
+    {
+      "id": "gemini-4-neon-low-20261209t103518z",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Neon",
+      "effort": "low",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T10:35:18Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 357.334,
+      "freshTokens": 131018,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 3.32,
+        "weeklyPp": 1.33
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261209T103518Z"
+    },
+    {
+      "id": "gemini-4-hydrogen-xhigh-20261209t104136z",
+      "family": "gemini",
+      "client": "Antigravity CLI",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "xhigh",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T10:41:36Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2009.304,
+      "freshTokens": 880284,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": 19.5,
+        "weeklyPp": 3.87
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Antigravity reported success. The recorder flagged earlier tool errors. All nine independent MAID stages passed."
+      ],
+      "sourceRunId": "support-triage-model-comparison__agy-recorded-maid__r1__20261209T104136Z"
+    },
+    {
+      "id": "claude-opus-5-5-medium-20261209t121729z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.5",
+      "effort": "medium",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T12:17:29Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 591.67,
+      "freshTokens": 165078,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 1
+      },
+      "usd": {
+        "amount": 3.53,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261209T121729Z"
+    },
+    {
+      "id": "claude-fable-5-2-low-20261209t122736z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Fable 5.2",
+      "effort": "low",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T12:27:36Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 780.357,
+      "freshTokens": 167151,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 0
+      },
+      "usd": {
+        "amount": 7.33,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261209T122736Z"
+    },
+    {
+      "id": "claude-fable-5-2-medium-20261209t124051z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Fable 5.2",
+      "effort": "medium",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2026-12-09T12:40:51Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1677.689,
+      "freshTokens": 307101,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": 2
+      },
+      "usd": {
+        "amount": 15.14,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [
+        "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
+      ],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261209T124051Z"
     }
   ],
   "publishedComparison": [
@@ -2832,8 +3222,8 @@
     }
   ],
   "limits": [
-    "Each model and effort is shown with one row on one task. Claude, Gemini, and GPT rows are single attempts: a retry after a quota stop, or a later rerun, replaces the earlier run on the board, and replaced runs stay listed under earlier runs. Their run-to-run variation was not measured, so small differences between runs may not repeat.",
-    "Qwen4-35B-A3B was run more than once at some efforts. Its board row is the highest-composite attempt and is labelled best of N attempts, so it has had more chances than the single-attempt rows beside it. The median and range of its attempts are in the repeated attempts tables; compare those, not the best attempt, with a single-attempt row. The highest-composite attempt is not always the attempt that passed the most hidden checks, because the composite also counts review, time, and tokens.",
+    "The leaderboard shows one score per model and effort on Support Triage. For GPT, Gemini and Claude, a weekly rerun replaces the previous result. Configurations outside that week's selection keep their earlier result. The dated comparisons show how scores varied between those attempts.",
+    "For Qwen4-35B-A3B, configurations with repeated attempts show their highest completed composite, labelled best of N attempts. The local results tables also give the median and range. Review, time and tokens contribute to the composite, so a configuration's highest-scoring attempt can differ from the one that passed the most hidden checks.",
     "Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.",
     "Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.",
     "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.",
@@ -2996,6 +3386,22 @@
           "value": "2.29.1",
           "source": "run-record"
         }
+      ]
+    }
+  ],
+  "weeklyRounds": [
+    {
+      "date": "2026-12-09",
+      "runIds": [
+        "gpt-6-2-astra-max-20261209t064624z",
+        "gpt-6-2-astra-xhigh-20261209t073803z",
+        "gpt-6-sol-max-20261209t080218z",
+        "gemini-4-hydrogen-medium-20261209t102936z",
+        "gemini-4-neon-low-20261209t103518z",
+        "gemini-4-hydrogen-xhigh-20261209t104136z",
+        "claude-opus-5-5-medium-20261209t121729z",
+        "claude-fable-5-2-low-20261209t122736z",
+        "claude-fable-5-2-medium-20261209t124051z"
       ]
     }
   ]

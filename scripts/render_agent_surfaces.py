@@ -626,7 +626,7 @@ def _attempt_lines(document: dict) -> list[str]:
         "## Repeated attempts",
         "",
         "These rows are the highest-composite completed attempt of a "
-        "configuration with repeat attempts. Other rows are single attempts.",
+        "configuration in the local repeat study. Each cloud row shows its latest run.",
         "",
     ]
     for run in repeated:

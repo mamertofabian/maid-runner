@@ -755,8 +755,8 @@ def test_criteria_chart_highlights_the_run_a_reader_points_at() -> None:
                 page = context.new_page()
                 page.goto(origin + "/benchmarks/", wait_until="load")
                 chart = page.locator('[data-chart="criteria"]')
-                target = "claude-opus-medium"
-                other = "gpt-6-1-terra-max"
+                target = _current_chart_run("claude")["id"]
+                other = _current_chart_run("gpt")["id"]
 
                 chart.locator(f'button[data-run-id="{target}"]').hover()
                 hovered = page.evaluate(
@@ -953,6 +953,21 @@ _EFFORT_TITLES = {
 }
 
 
+def _current_chart_run(family: str, review: str | None = None) -> dict:
+    return next(
+        run
+        for run in _snapshot()["runs"]
+        if run["current"]
+        and run["family"] == family
+        and run["status"] == "completed"
+        and (review is None or run["review"] == review)
+    )
+
+
+def _chart_title(run: dict) -> str:
+    return f"{run['model']} · {_EFFORT_TITLES[run['effort']]}"
+
+
 def _criteria_leader() -> dict:
     """The run whose criteria line is drawn last, so it is the top-most line.
 
@@ -980,8 +995,9 @@ def _inside(box: dict, viewport: list[float]) -> bool:
 
 def test_chart_tooltip_opens_at_once_on_hover() -> None:
     with _benchmarks_page(**_DESKTOP) as page:
+        run = _current_chart_run("claude", review="ready")
         row = page.locator(
-            '[data-chart="hidden-checks"] .bench-bar-row[data-run-id="claude-opus-medium"]'
+            f'[data-chart="hidden-checks"] .bench-bar-row[data-run-id="{run["id"]}"]'
         )
         row.scroll_into_view_if_needed()
         row.hover()
@@ -999,9 +1015,13 @@ def test_chart_tooltip_opens_at_once_on_hover() -> None:
     assert on_row["radius"] >= 6
     assert all(delay == 0 for delay in on_row["delays"])
     assert all(duration <= 0.2 for duration in on_row["durations"])
-    assert on_row["title"] == "Claude Opus 5.5 · Medium"
+    assert on_row["title"] == _chart_title(run)
     assert on_row["subtitle"] == "Claude Code"
-    assert on_row["lead"] == ["13/15", "hidden checks"]
+    checks = run["checks"]
+    assert on_row["lead"] == [
+        f"{list(checks.values()).count('passed')}/{len(checks)}",
+        "hidden checks",
+    ]
     assert ["Review", "Ready"] in on_row["rows"]
     assert native is None
     assert _inside(on_row["box"], on_row["viewport"])
@@ -1064,9 +1084,8 @@ def test_criteria_line_hover_shows_the_run_tooltip() -> None:
 
 def test_chart_tooltip_follows_keyboard_focus_and_escape() -> None:
     with _benchmarks_page(**_DESKTOP) as page:
-        toggle = page.locator(
-            '[data-chart="criteria"] .bench-run-toggle[data-run-id="gpt-6-1-terra-max"]'
-        )
+        run = _current_chart_run("gpt")
+        toggle = _toggle(page, "criteria", "run-id", run["id"])
         # Keyboard focus scrolls its target into view; programmatic focus in
         # headless Chromium does not, and off-screen marks get no card.
         toggle.scroll_into_view_if_needed()
@@ -1076,7 +1095,7 @@ def test_chart_tooltip_follows_keyboard_focus_and_escape() -> None:
         escaped = _tooltip(page)
 
     assert focused["visible"] is True
-    assert focused["title"] == "GPT-6.1 Terra · Max"
+    assert focused["title"] == _chart_title(run)
     assert _inside(focused["box"], focused["viewport"])
     assert escaped["visible"] is False
 
@@ -1218,34 +1237,33 @@ def test_legend_stays_under_the_pointer_when_series_hide() -> None:
 
 def test_hidden_run_label_hover_keeps_the_chart_undimmed() -> None:
     with _benchmarks_page(**_DESKTOP) as page:
-        run = "claude-opus-medium"
-        label = _toggle(page, "criteria", "run-id", run)
+        run = _current_chart_run("claude")
+        label = _toggle(page, "criteria", "run-id", run["id"])
         label.click()
         label.hover()
         state = page.evaluate(
-            """(run) => {
+            """(otherId) => {
               const chart = document.querySelector('[data-chart="criteria"]');
-              const other = chart.querySelector('.bench-line[data-run-id="gpt-6-1-terra-max"]');
+              const other = chart.querySelector(`.bench-line[data-run-id="${otherId}"]`);
               return {
                 active: chart.dataset.activeRun || null,
                 otherOpacity: parseFloat(getComputedStyle(other).opacity),
               };
             }""",
-            run,
+            _current_chart_run("gpt")["id"],
         )
         tip = _tooltip(page)
 
     assert state["active"] is None
     assert state["otherOpacity"] > 0.5
     assert tip["visible"] is True
-    assert tip["title"] == "Claude Opus 5.5 · Medium"
+    assert tip["title"] == _chart_title(run)
 
 
 def test_criteria_run_label_mouse_hover_shows_its_tooltip() -> None:
     with _benchmarks_page(**_DESKTOP) as page:
-        label = page.locator(
-            '[data-chart="criteria"] .bench-run-toggle[data-run-id="gemini-argon-high"]'
-        )
+        run = _current_chart_run("gemini")
+        label = _toggle(page, "criteria", "run-id", run["id"])
         label.hover()
         tip = _tooltip(page)
         active = page.evaluate(
@@ -1253,9 +1271,9 @@ def test_criteria_run_label_mouse_hover_shows_its_tooltip() -> None:
         )
 
     assert tip["visible"] is True
-    assert tip["title"] == "Gemini 4 Argon · High"
+    assert tip["title"] == _chart_title(run)
     assert tip["lead"][1] == "composite /100"
-    assert active == "gemini-argon-high"
+    assert active == run["id"]
 
 
 def test_pinned_tooltip_closes_when_its_mark_leaves_the_screen() -> None:
@@ -1279,7 +1297,9 @@ def test_pinned_tooltip_closes_when_its_mark_leaves_the_screen() -> None:
         dot.scroll_into_view_if_needed()
         dot.tap()
         tapped = page.evaluate(visible)
-        run_label = _toggle(page, "criteria", "run-id", "claude-haiku-high")
+        run_label = _toggle(
+            page, "criteria", "run-id", _current_chart_run("claude")["id"]
+        )
         run_label.scroll_into_view_if_needed()
         run_label.tap()
         other_chart = page.evaluate(visible)
@@ -1296,7 +1316,7 @@ def test_criteria_run_labels_toggle_single_lines() -> None:
 
     with _benchmarks_page(**_DESKTOP) as page:
         chart = "criteria"
-        run = "claude-opus-medium"
+        run = _current_chart_run("claude")["id"]
         line = page.locator(f'[data-chart="{chart}"] .bench-line[data-run-id="{run}"]')
         label = _toggle(page, chart, "run-id", run)
         family = _toggle(page, chart, "family", "claude")
