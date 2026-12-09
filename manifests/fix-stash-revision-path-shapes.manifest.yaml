@@ -1,0 +1,75 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Protect staged and unstaged work during targeted stash revision
+type: fix
+description: Support tracked files inside ignored directories alone and together with ordinary untracked implementation files. Use exact Git paths to keep ignored siblings outside capture. Refuse a tracked link or file replaced by a real directory before the stash can modify Git state. The current stash format cannot safely restore this overlapping tree. Preserve existing red capture, lock, Git index, stash entries, bytes and permissions.
+temptations:
+- risk: Stash the entire worktree or retry a failed stash after Git has already staged changes.
+  instead: Inspect target types before any mutation and operate on the exact dirty leaf paths returned by Git.
+files:
+  edit:
+  - path: maid_runner/cli/commands/plan.py
+    artifacts:
+    - kind: function
+      name: cmd_plan_revise
+      args:
+      - name: args
+        type: argparse.Namespace
+      returns: int
+      description: Protect staged and unstaged work during targeted stash revision
+  read:
+  - tests/cli/test_revise_stash_path_shapes.py
+  - tests/support/git_project_templates.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/cli/test_revise_stash_path_shapes.py
+created: '2026-12-09T06:48:01Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T07:17:56Z'
+  summary: Stash revision now restores tracked edits inside ignored directories with or without untracked
+    implementation files. It rejects directory replacements before Git can stage the parent or alter
+    the worktree.
+  lessons:
+  - lesson_type: validation
+    summary: A selected leaf can sit below a dirty tracked parent that Git will stage. Check dirty
+      ancestor entries before creating a stash and pass literal paths to Git.
+    paths:
+    - maid_runner/cli/commands/plan.py
+    - tests/cli/test_revise_stash_path_shapes.py
+  review_notes:
+  - source: independent-change_review
+    severity: ready
+    summary: Review reproduced an index change when only the child of a replaced link was declared.
+      The preflight and regression cover that case as well as the declared-parent case. Independent
+      implementation review returned ready.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_revise_stash_path_shapes.py
+    status: passed
+    summary: 6 contract cases passed in the focused regression run.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/fix-stash-revision-path-shapes.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: The promoted public artifact contract passed implementation validation.

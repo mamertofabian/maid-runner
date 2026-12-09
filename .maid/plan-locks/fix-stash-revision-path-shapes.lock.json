@@ -1,0 +1,146 @@
+{
+  "manifest_path": "manifests/fix-stash-revision-path-shapes.manifest.yaml",
+  "manifest_hash": "sha256-contract:b5201c784ee09d3e7a7834fe44cdb38978b8d14c83adbd1493878514f7aa537a",
+  "test_hashes": {
+    "tests/cli/test_revise_stash_path_shapes.py": "sha256-pyast:v2:fccd41792e045e31fcffe63f8fd61b9804fd513d22bbbaaf5b9052c068e04c7c"
+  },
+  "created_at": "2026-12-09T06:48:00.737211+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:71668743e02ab568817f1babb1709ed2e191a0bfcdcec847ce6053d4563d6fc7",
+      "prior_test_hashes": {
+        "tests/cli/test_revise_stash_path_shapes.py": "sha256-pyast:v2:79ed2a7d1f14dbcf48cc6174fc56ab2cf64833c21e03af7cf79db96cef1de85a"
+      },
+      "revised_at": "2026-12-09T06:48:01.809927+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-stash-revision-path-shapes.manifest.yaml -> manifests/fix-stash-revision-path-shapes.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b5201c784ee09d3e7a7834fe44cdb38978b8d14c83adbd1493878514f7aa537a",
+      "prior_test_hashes": {
+        "tests/cli/test_revise_stash_path_shapes.py": "sha256-pyast:v2:79ed2a7d1f14dbcf48cc6174fc56ab2cf64833c21e03af7cf79db96cef1de85a"
+      },
+      "revised_at": "2026-12-09T06:55:58.990006+00:00",
+      "reason": "Cover additional path-boundary cases reproduced in implementation review",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b5201c784ee09d3e7a7834fe44cdb38978b8d14c83adbd1493878514f7aa537a",
+      "prior_test_hashes": {
+        "tests/cli/test_revise_stash_path_shapes.py": "sha256-pyast:v2:625a361eac303b5603728c26890ba2f5b9cfd81164de7de068a4319c80788d83"
+      },
+      "revised_at": "2026-12-09T07:09:55.940522+00:00",
+      "reason": "Cover ignored child-only replacements and retain already healthy syntax nodes during property repair",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b5201c784ee09d3e7a7834fe44cdb38978b8d14c83adbd1493878514f7aa537a",
+      "prior_test_hashes": {
+        "tests/cli/test_revise_stash_path_shapes.py": "sha256-pyast:v2:c14bf15eed228f8f3f427844d4d7ea1c0a375b57cf2edd63eb3e4e74a73c6b0d"
+      },
+      "revised_at": "2026-12-09T07:14:14.099771+00:00",
+      "reason": "Capture the tracked source of a staged rename before allowing child-path stash revision",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T07:14:15.434105+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_revise_stash_path_shapes.py",
+        "exit_code": 1,
+        "output_tail": "                    \"    - path: skills\\n      reason: Replace link\\n\", \"\"\n                )\n            )\n        if ignore_leaf:\n            (tmp_path / \".git/info/exclude\").write_text(\"skills/demo.py\\n\")\n        lock = tmp_path / \".maid/plan-locks/demo-task.lock.json\"\n        lock_bytes = lock.read_bytes()\n        before = _git(tmp_path, \"status\", \"--porcelain\", \"-uall\")\n        before_index = _git(tmp_path, \"write-tree\")\n>       assert _revise(tmp_path, manifest, \"--allow-sibling-dirty\") == 2\nE       AssertionError: assert 0 == 2\nE        +  where 0 = _revise(PosixPath('/tmp/pytest-of-atomrem/pytest-2182/test_revise_refuses_tracked_li3'), PosixPath('/tmp/pytest-of-atomrem/pytest-2182/test_revise_refuses_tracked_li3/manifests/demo-task.manifest.yaml'), '--allow-sibling-dirty')\n\ntests/cli/test_revise_stash_path_shapes.py:147: AssertionError\n----------------------------- Captured stdout call -----------------------------\nRevised plan lock for 'demo-task' to revision 2 (/tmp/pytest-of-atomrem/pytest-2182/test_revise_refuses_tracked_li3/.maid/plan-locks/demo-task.lock.json)\nTolerated sibling dirty paths: old-link\n=========================== short test summary info ============================\nFAILED tests/cli/test_revise_stash_path_shapes.py::test_revise_refuses_tracked_link_replaced_by_directory_before_stash[False-False-True]\n1 failed, 5 passed in 1.13s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/plan.py:function:cmd_plan_revise",
+      "maid_runner/cli/commands/plan.py:function:cmd_plan_revise:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/plan.py:function:cmd_plan_revise:kind=function",
+      "maid_runner/cli/commands/plan.py:function:cmd_plan_revise:returns=int"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/cli/commands/plan.py"
+      ],
+      "read": [
+        "tests/cli/test_revise_stash_path_shapes.py",
+        "tests/support/git_project_templates.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_plan_revise",
+              "description": "Protect staged and unstaged work during targeted stash revision",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/cli/test_revise_stash_path_shapes.py",
+        "tests/support/git_project_templates.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_revise_stash_path_shapes.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_revise_stash_path_shapes.py"
+    ],
+    "acceptance_commands": []
+  }
+}
