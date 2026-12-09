@@ -4,14 +4,14 @@
   "test_hashes": {
     "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
     "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
-    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f209c2b44053977fe1d07662ac7630946cba22bb2943c6aa3f1f067fc4645989",
     "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
     "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
     "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
     "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
   },
   "created_at": "2026-12-06T04:12:44.497406+00:00",
-  "revision": 5,
+  "revision": 6,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:5815af8dc2ceba4d18a62397358182d814fcf5f33de9bf0d0e999c287947d04a",
@@ -99,6 +99,29 @@
       },
       "revised_at": "2026-12-06T05:07:40.894944+00:00",
       "reason": "User decision: Gemini 4 Hydrogen low is plan-review-only (plan gate never passed); review cleanups to source/limit text and the pinned-tooltip test.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:eec7883eb4f4567ae14db65780bd1b01099786ecdac58a5de45ef2bec91c0d13",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_december_runs.py": "sha256-pyast:v2:269130ac3a83357d424a10a612aa2da450778b8cd843e0f9812413a87e2c951d",
+        "tests/test_import_benchmark_run.py": "sha256-pyast:v2:6d5b45d5efd43efd969238382ab90bd506302f7ff43a9120032f4ba5575b7df6",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156",
+        "tests/test_benchmarks_page_render.py": "sha256-pyast:v2:4cd7d081220e49f607570465f0526bd0e9993fe7937961f86fa0202bb369457e",
+        "tests/test_benchmarks_top_runs.py": "sha256-pyast:v2:e434a886f507bc5e686f36bbcd2a43cfde35271ab7acc8ac5f346fbb6dea36b4",
+        "tests/test_website_static_contract.py": "sha256-pyast:v2:12a530787638353e248a90597062f01f022e4938b5339e63dd2b62b61f21a8ee",
+        "tests/test_website_rendered_typography.py": "sha256-pyast:v2:70a2ea188fa627cfd54b67133448e5bdefba42baaac5d759edc8978c84241853"
+      },
+      "revised_at": "2026-12-09T13:24:16.397306+00:00",
+      "reason": "Refresh the shared website chart interaction test fixtures for rotating weekly run IDs; retain the historical contract and its original evidence.",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

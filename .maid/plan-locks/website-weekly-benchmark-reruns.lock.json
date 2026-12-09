@@ -1,0 +1,216 @@
+{
+  "manifest_path": "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+  "manifest_hash": "sha256-contract:922608c852d4a66301c8b2af06aa14a469708d103b15bc2f132eca6426bb7ec9",
+  "test_hashes": {
+    "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:728627402550ac108e08a2adee0341747110b5793becbce4dd862822eec58991",
+    "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f209c2b44053977fe1d07662ac7630946cba22bb2943c6aa3f1f067fc4645989"
+  },
+  "created_at": "2026-12-09T13:17:41.826320+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a8b4727b4a4339b57d1f4f9137786e15e9078b2866212f1d46eaaab183499ffc",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5cea1eca5ad97448bae3eb1702b9088681734fbb5e4b06d320ca980100102e1c"
+      },
+      "revised_at": "2026-12-09T13:17:42.892195+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-weekly-benchmark-reruns.manifest.yaml -> manifests/website-weekly-benchmark-reruns.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:41e76c96389f76764d52126a117d31af4461d75bb934d41b40f89890d0c14b7a",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5cea1eca5ad97448bae3eb1702b9088681734fbb5e4b06d320ca980100102e1c"
+      },
+      "revised_at": "2026-12-09T13:22:55.299209+00:00",
+      "reason": "Allow the existing website interaction tests to follow the current scored recordings when a weekly rerun replaces their fixture.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:tests/test_website_benchmarks_page.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:86cf95f9b13842fae8f5c0befcc07afee086990e6cef0c57fede14785dc552ba",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5cea1eca5ad97448bae3eb1702b9088681734fbb5e4b06d320ca980100102e1c",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:69dcbdd147e95047fd7a3691dea3c25765058ecbf56918b769c6571f4ca4e156"
+      },
+      "revised_at": "2026-12-09T13:28:37.110541+00:00",
+      "reason": "Verify archive behavior with two independently valid weekly rounds and capture the current chart interaction fixtures.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:86cf95f9b13842fae8f5c0befcc07afee086990e6cef0c57fede14785dc552ba",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:fb562212a08f81db07bca27a2ea840ff34b1716b1110b8c3af356aaac5c5dc5e",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f209c2b44053977fe1d07662ac7630946cba22bb2943c6aa3f1f067fc4645989"
+      },
+      "revised_at": "2026-12-09T13:33:13.877830+00:00",
+      "reason": "Require each earlier recording to show its immediate replacement across multiple weekly reruns.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T13:33:14.980289+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py",
+        "exit_code": 1,
+        "output_tail": "            page.goto(\"https://board.test/benchmarks/\")\n            weekly = page.locator('[data-section=\"weekly\"]')\n>           assert weekly.count() == 1\nE           assert 0 == 1\nE            +  where 0 = count()\nE            +    where count = <Locator frame=<Frame name= url='https://board.test/benchmarks/'> selector='[data-section=\"weekly\"]'>.count\n\ntests/test_benchmarks_weekly_reruns.py:239: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_weekly_reruns.py::test_december_round_reconciles_nine_reports_and_the_full_family_rankings\nFAILED tests/test_benchmarks_weekly_reruns.py::test_next_round_uses_latest_scored_attempt_and_preserves_the_archive\nFAILED tests/test_benchmarks_weekly_reruns.py::test_earlier_recordings_name_their_immediate_replacement\nFAILED tests/test_benchmarks_weekly_reruns.py::test_invalid_round_membership_fails_snapshot_validation[unknown]\nFAILED tests/test_benchmarks_weekly_reruns.py::test_invalid_round_membership_fails_snapshot_validation[duplicate]\nFAILED tests/test_benchmarks_weekly_reruns.py::test_invalid_round_membership_fails_snapshot_validation[qwen]\nFAILED tests/test_benchmarks_weekly_reruns.py::test_invalid_round_membership_fails_snapshot_validation[future]\nFAILED tests/test_benchmarks_weekly_reruns.py::test_invalid_round_membership_fails_snapshot_validation[no previous]\nFAILED tests/test_benchmarks_weekly_reruns.py::test_invalid_round_membership_fails_snapshot_validation[shape]\nFAILED tests/test_benchmarks_weekly_reruns.py::test_weekly_tables_and_utc_dates_are_readable_without_javascript\n10 failed in 0.93s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+      ".maid/plan-locks/website-agent-access.lock.json",
+      ".maid/plan-locks/website-agent-benchmark-explainer.lock.json",
+      ".maid/plan-locks/website-benchmarks-criteria-presets.lock.json",
+      ".maid/plan-locks/website-benchmarks-december-runs.lock.json",
+      ".maid/plan-locks/website-benchmarks-explainer.lock.json",
+      ".maid/plan-locks/website-benchmarks-local-family.lock.json",
+      ".maid/plan-locks/website-benchmarks-page.lock.json",
+      ".maid/plan-locks/website-benchmarks-top-runs.lock.json",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_benchmarks_page.py:function:weekly_rounds",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:kind=function",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:returns=list[dict]"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-benchmarks-completed-table.manifest.yaml",
+        "manifests/website-benchmarks-december-runs.manifest.yaml",
+        "scripts/import_benchmark_run.py",
+        "tests/test_benchmarks_weekly_reruns.py"
+      ],
+      "scope": [
+        "scripts/render_agent_surfaces.py",
+        "tests/test_website_benchmarks_page.py",
+        "website/README.md",
+        "website/agents/benchmarks.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/llms.txt",
+        "website/styles.css"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "weekly_rounds",
+              "description": "Newest-first dated rounds with per-family previous/run comparisons and ranked next selections.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "list[dict]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/test_benchmarks_weekly_reruns.py",
+        "scripts/import_benchmark_run.py",
+        "manifests/website-benchmarks-december-runs.manifest.yaml",
+        "manifests/website-benchmarks-completed-table.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "tests/test_website_benchmarks_page.py",
+          "reason": "Preserve hover, focus and filtering assertions using current run IDs and scores."
+        },
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Weekly round membership, nine recordings, quota and limits."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Generated leaderboard and static method copy."
+        },
+        {
+          "path": "website/styles.css",
+          "reason": "Narrow-screen weekly tables and archive layout."
+        },
+        {
+          "path": "scripts/render_agent_surfaces.py",
+          "reason": "Correct descriptions of single and repeated scores."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated current standings."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated current benchmark summary."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated scored runs and caveats."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Document how to publish the next weekly round."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_weekly_reruns.py",
+      "tests/test_website_benchmarks_page.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py"
+    ],
+    "acceptance_commands": []
+  }
+}

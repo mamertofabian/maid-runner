@@ -57,6 +57,24 @@ editing `data/benchmarks-support-triage.json`: the continuation's final
 `attempt` set to `continuation`, and a note naming both sessions. Then run
 `uv run python scripts/render_benchmarks_page.py` and the website tests.
 
+### Publishing a weekly round
+
+Run each of the three configurations listed under **Next week** for GPT, Gemini
+and Claude on the same Support Triage baseline and scoring rules. Import each
+recording as above and retain its generated board `id`. In the snapshot's
+`weeklyRounds` list, append one object with a UTC publication `date`
+(`YYYY-MM-DD`) and a `runIds` array of those IDs in display order. Add IDs
+to the same entry when publishing a round in stages. Qwen uses its local
+repeat study. Regenerate the site with `uv run python scripts/render_benchmarks_page.py`
+and run `uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py`.
+
+The comparison uses the previous scored run of the same model and effort.
+Each family's next lineup appears after its three results are reported. It
+uses the latest scored attempt of every configuration through the last
+recording in that round. An unscored attempt displays its outcome and the
+earlier score remains eligible for selection. Later weeks retain their own
+entries so the earlier comparisons and lineups can be read in the archive.
+
 ## Adding a local model run
 
 A model served on this machine (for example Qwen through OpenCode and

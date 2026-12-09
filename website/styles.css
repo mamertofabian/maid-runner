@@ -2261,6 +2261,38 @@ body.js .primary-nav.is-open {
   }
 }
 
+/* Dated weekly comparisons reuse the full results table's scroll region. */
+[data-section="weekly"] [data-week] > h3 {
+  margin: 1.5rem 0 1rem;
+}
+
+.bench-week-family {
+  margin: 0 0 1.75rem;
+}
+
+.bench-week-family h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--type-prose);
+}
+
+.bench-week-family h4 span,
+.bench-week-family p {
+  color: var(--text-muted);
+  font-size: var(--type-ui);
+}
+
+.bench-week-family h4 span { font-weight: 400; }
+.bench-week-family .benchmarks-table-region { margin-bottom: 0.5rem; }
+.bench-week-family p { margin: 0; line-height: 1.6; }
+.bench-week-family :is(th, td):not(:first-child) { text-align: right; }
+
+@media (max-width: 560px) {
+  .bench-week-family :is(th, td) { white-space: normal; padding: 8px 5px; }
+}
+
 /* Compact ranking and the full results table controls. */
 .bench-ranking {
   margin-bottom: 44px;

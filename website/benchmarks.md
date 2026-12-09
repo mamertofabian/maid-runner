@@ -1,6 +1,6 @@
 # MAID benchmarks: Support Triage
 
-Last updated: 2026-12-07. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
+Last updated: 2026-12-09. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
 
 ## What the MAID Benchmark is
 
@@ -19,17 +19,17 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 ## Best configuration per model
 
-- Gemini 4 Hydrogen: best completed run is Medium effort (95.08/100). Also completed: XHigh (89.58), High (88.35), Low (63.19).
-- Gemini 4 Neon: best completed run is Low effort (92.93/100). Also completed: Medium (86.53), High (85.73), XHigh (79.12).
-- Claude Opus 5.5: best completed run is Medium effort (91.58/100). Also completed: Low (88.44), XHigh (85.11), High (83.84). Did not complete: Max (timed out).
-- Claude Fable 5.2: best completed run is Low effort (91.58/100). Also completed: Medium (91.05). Did not complete: High (timed out), XHigh (timed out), Max (timed out).
+- GPT-6.2 Astra: best completed run is XHigh effort (91.71/100). Also completed: High (87.82), Max (83.45).
 - Qwen4-35B-A3B: best completed run is Low effort (90.11/100, best of 6 attempts). Also completed: XHigh (80.79, best of 3 attempts), High (73.74, best of 4 attempts), Off (73.01).
 - Claude Sonnet 5.5: best completed run is High effort (89.67/100). Also completed: XHigh (87.75), Medium (84.64), Low (79.63). Did not complete: Max (timed out).
-- GPT-6.2 Astra: best completed run is Max effort (89.48/100). Also completed: XHigh (89.46), High (87.82).
+- Gemini 4 Hydrogen: best completed run is XHigh effort (88.89/100). Also completed: High (88.35), Medium (79.04), Low (63.19).
 - Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted).
-- GPT-6 Sol: best completed run is Max effort (88.16/100).
+- Claude Opus 5.5: best completed run is Low effort (88.44/100). Also completed: Medium (87.21), XHigh (85.11), High (83.84). Did not complete: Max (timed out).
+- Claude Fable 5.2: best completed run is Medium effort (87.78/100). Also completed: Low (84.88). Did not complete: High (timed out), XHigh (timed out), Max (timed out).
+- GPT-6 Sol: best completed run is Max effort (87.37/100).
 - Gemini 4 Argon: best completed run is High effort (87.15/100).
 - GPT-6.1 Sol: best completed run is Max effort (87.15/100).
+- Gemini 4 Neon: best completed run is Medium effort (86.53/100). Also completed: High (85.73), Low (79.25), XHigh (79.12).
 - Claude Haiku 5.5: best completed run is High effort (85.59/100). Did not complete: Medium (needs discussion), XHigh (timed out), Max (quota exhausted).
 - GPT-6.2 Sol: best completed run is XHigh effort (85.53/100). Also completed: Max (83.71), High (83.29), Medium (81.39).
 - GPT-6 Astra: best completed run is Max effort (83.54/100).
@@ -40,22 +40,18 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 | Model | Effort | Outcome | Checks | Composite | Active time | Fresh tokens | Run id |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gemini 4 Hydrogen | Medium | Ready | 14/15 | 95.08 | 5m 11s | 180,422 | gemini-4-hydrogen-medium-20261205t224750z |
-| Gemini 4 Neon | Low | Ready | 13/15 | 92.93 | 6m 06s | 114,942 | gemini-4-neon-low-20261205t232033z |
-| Claude Opus 5.5 | Medium | Ready | 13/15 | 91.58 | 14m 43s | 190,297 | claude-opus-medium |
-| Claude Fable 5.2 | Low | Ready | 13/15 | 91.58 | 15m 04s | 184,000 | claude-fable-5-2-low-20261205t145638z |
-| Claude Fable 5.2 | Medium | Ready | 13/15 | 91.05 | 19m 20s | 203,899 | claude-fable-5-2-medium-20261205t092624z |
+| GPT-6.2 Astra | XHigh | Fixed after final review | 14/15 | 91.71 | 24m 02s | 105,941 | gpt-6-2-astra-xhigh-20261209t073803z |
 | Qwen4-35B-A3B | Low | Ready, invalid journal | 13/15 | 90.11 | 7m 59s | 218,571 | qwen4-35b-a3b-low-20261206t233753z |
 | Claude Sonnet 5.5 | High | Ready, invalid journal | 13/15 | 89.67 | 12m 50s | 208,914 | claude-sonnet-high |
-| Gemini 4 Hydrogen | XHigh | Ready | 13/15 | 89.58 | 26m 47s | 437,269 | gemini-4-hydrogen-xhigh-20261205t225323z |
-| GPT-6.2 Astra | Max | Fixed after final review | 14/15 | 89.48 | 42m 37s | 157,684 | gpt-6-2-astra-max-20261205t053144z |
-| GPT-6.2 Astra | XHigh | Fixed after final review | 13/15 | 89.46 | 21m 03s | 111,656 | gpt-6-2-astra-xhigh |
+| Gemini 4 Hydrogen | XHigh | Fixed after final review | 14/15 | 88.89 | 33m 29s | 880,284 | gemini-4-hydrogen-xhigh-20261209t104136z |
 | Gemini 4 Carbon | Low | Ready | 12/15 | 88.53 | 17m 52s | 240,432 | gemini-4-carbon-low-20261205t232659z |
 | Claude Opus 5.5 | Low | Ready | 11/15 | 88.44 | 4m 01s | 81,189 | claude-opus-5-5-low-20261205t134702z |
 | Gemini 4 Hydrogen | High | Ready | 12/15 | 88.35 | 16m 39s | 326,440 | gemini-hydrogen-high |
-| GPT-6 Sol | Max | Fixed after final review | 13/15 | 88.16 | 29m 55s | 171,591 | gpt-6-sol-max-20261205t081227z |
 | GPT-6.2 Astra | High | Fixed after final review | 12/15 | 87.82 | 13m 49s | 96,082 | gpt-6-2-astra-high |
+| Claude Fable 5.2 | Medium | Fixed after final review | 13/15 | 87.78 | 27m 58s | 307,101 | claude-fable-5-2-medium-20261209t124051z |
 | Claude Sonnet 5.5 | XHigh | Ready | 13/15 | 87.75 | 45m 06s | 434,693 | claude-sonnet-xhigh |
+| GPT-6 Sol | Max | Fixed after final review | 13/15 | 87.37 | 36m 56s | 188,350 | gpt-6-sol-max-20261209t080218z |
+| Claude Opus 5.5 | Medium | Ready | 11/15 | 87.21 | 9m 52s | 165,078 | claude-opus-5-5-medium-20261209t121729z |
 | Gemini 4 Argon | High | Ready | 12/15 | 87.15 | 29m 08s | 311,243 | gemini-argon-high |
 | GPT-6.1 Sol | Max | Fixed after final review | 13/15 | 87.15 | 35m 06s | 281,332 | gpt-6-1-sol-max-20261205t072026z |
 | Gemini 4 Neon | Medium | Ready | 11/15 | 86.53 | 13m 59s | 214,900 | gemini-4-neon-medium-20261205t223330z |
@@ -64,15 +60,19 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Claude Haiku 5.5 | High | Ready | 11/15 | 85.59 | 19m 31s | 318,402 | claude-haiku-high |
 | GPT-6.2 Sol | XHigh | Fixed after final review | 12/15 | 85.53 | 25m 37s | 302,454 | gpt-6-2-sol-xhigh |
 | Claude Opus 5.5 | XHigh | Ready, invalid journal | 13/15 | 85.11 | 51m 20s | 444,426 | claude-opus-xhigh |
+| Claude Fable 5.2 | Low | Fixed after final review | 11/15 | 84.88 | 13m 00s | 167,151 | claude-fable-5-2-low-20261209t122736z |
 | Claude Sonnet 5.5 | Medium | Ready | 12/15 | 84.64 | 4m 42s | 97,772 | claude-sonnet-medium |
 | Claude Opus 5.5 | High | Final review requested changes | 13/15 | 83.84 | 35m 30s | 375,431 | claude-opus-high |
 | GPT-6.2 Sol | Max | Fixed after final review | 12/15 | 83.71 | 43m 33s | 309,848 | gpt-6-2-sol-max-20261205t061438z |
 | GPT-6 Astra | Max | Ready | 12/15 | 83.54 | 16m 23s | 90,690 | gpt-6-astra-max-20261205t075548z |
+| GPT-6.2 Astra | Max | Fixed after final review | 12/15 | 83.45 | 51m 30s | 181,769 | gpt-6-2-astra-max-20261209t064624z |
 | GPT-6.2 Sol | High | Fixed after final review | 11/15 | 83.29 | 26m 41s | 207,742 | gpt-6-2-sol-high |
 | GPT-6.2 Sol | Medium | Fixed after final review | 10/15 | 81.39 | 21m 40s | 189,008 | gpt-6-2-sol-medium-20261205t065830z |
 | Qwen4-35B-A3B | XHigh | Ready | 11/15 | 80.79 | 54m 39s | 2,975,646 | qwen4-35b-a3b-xhigh-20261207t050330z |
 | Claude Sonnet 5.5 | Low | Ready | 10/15 | 79.63 | 4m 52s | 97,421 | claude-sonnet-5-5-low-20261205t135118z |
+| Gemini 4 Neon | Low | Ready | 10/15 | 79.25 | 5m 57s | 131,018 | gemini-4-neon-low-20261209t103518z |
 | Gemini 4 Neon | XHigh | Fixed after final review | 11/15 | 79.12 | 57m 47s | 688,763 | gemini-neon-xhigh |
+| Gemini 4 Hydrogen | Medium | Ready | 10/15 | 79.04 | 5m 25s | 171,045 | gemini-4-hydrogen-medium-20261209t102936z |
 | GPT-6.1 Terra | Max | Fixed after final review | 10/15 | 74.27 | 33m 42s | 162,284 | gpt-6-1-terra-max |
 | Qwen4-35B-A3B | High | Ready | 9/15 | 73.74 | 19m 59s | 790,996 | qwen4-35b-a3b-high-20261206t234611z |
 | Qwen4-35B-A3B | Off | Ready | 9/15 | 73.01 | 21m 41s | 3,057,028 | qwen4-35b-a3b-off-20261207t005831z |
@@ -90,7 +90,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 ## Repeated attempts
 
-These rows are the highest-composite completed attempt of a configuration with repeat attempts. Other rows are single attempts.
+These rows are the highest-composite completed attempt of a configuration in the local repeat study. Each cloud row shows its latest run.
 
 - Qwen4-35B-A3B, Low: best of 6 attempts (6 completed). Composite median 78.21, range 73.00 to 90.11. Checks passed median 11, range 9 to 13 of 15.
 - Qwen4-35B-A3B, XHigh: best of 3 attempts (3 completed). Composite median 78.89, range 74.88 to 80.79. Checks passed median 11, range 10 to 12 of 15.
@@ -138,8 +138,8 @@ Runs are ranked by composite score, highest first, among current completed runs 
 
 ## Limits
 
-- Each model and effort is shown with one row on one task. Claude, Gemini, and GPT rows are single attempts: a retry after a quota stop, or a later rerun, replaces the earlier run on the board, and replaced runs stay listed under earlier runs. Their run-to-run variation was not measured, so small differences between runs may not repeat.
-- Qwen4-35B-A3B was run more than once at some efforts. Its board row is the highest-composite attempt and is labelled best of N attempts, so it has had more chances than the single-attempt rows beside it. The median and range of its attempts are in the repeated attempts tables; compare those, not the best attempt, with a single-attempt row. The highest-composite attempt is not always the attempt that passed the most hidden checks, because the composite also counts review, time, and tokens.
+- The leaderboard shows one score per model and effort on Support Triage. For GPT, Gemini and Claude, a weekly rerun replaces the previous result. Configurations outside that week's selection keep their earlier result. The dated comparisons show how scores varied between those attempts.
+- For Qwen4-35B-A3B, configurations with repeated attempts show their highest completed composite, labelled best of N attempts. The local results tables also give the median and range. Review, time and tokens contribute to the composite, so a configuration's highest-scoring attempt can differ from the one that passed the most hidden checks.
 - Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.
 - Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.
 - Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.

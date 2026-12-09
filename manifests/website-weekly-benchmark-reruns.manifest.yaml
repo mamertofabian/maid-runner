@@ -1,0 +1,88 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Publish dated weekly Support Triage reruns and select the following week's three configurations per cloud family.
+type: feature
+created: "2026-12-09T13:17:42Z"
+metadata:
+  maid_task_base: a006918b69732878aa04c2e6a07817438a703e6c
+  tags: [website, benchmarks]
+description: |
+  Import the nine December 9 GPT, Gemini and Claude recordings with the established importer.
+  Keep earlier results and Qwen's local repeat study. Record each round as a date and a list
+  of immutable run IDs. Compute its previous scored attempts and next lineup from the run
+  history through its last included recording, independent of today's current flags. Rank
+  each distinct model/effort on its latest scored attempt with the podium's unrounded
+  composite and tiebreakers. Hide an unfinished family's next lineup until its third result.
+  Present a dated weekly section below the overall podium. Show per-family progress,
+  previous/new composite, signed change, old/new hidden-check counts and next selections,
+  identifying entrants. Archive older weeks under a disclosure. Show UTC last-tested dates
+  on the full leaderboard when weekly reporting is enabled; preserve older snapshot formats.
+  In earlier runs, identify the recording that immediately replaced each attempt.
+  Retain the precise verification exceptions in run notes and regenerate dependent agent files.
+temptations:
+  - risk: Selecting the next three from this week's nine participants freezes out other configurations.
+    instead: Use the entire as-of family board and test an entrant that was not rerun.
+  - risk: Today's current flags change what a reader sees in an older round.
+    instead: Reconstruct results from dated recordings and prove that importing a later round preserves the first.
+  - risk: A scored completion can have partial independent verification or need a replay.
+    instead: Carry the report's verification qualifications in notes and compare imported scores and checks against the nine source rows.
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: weekly_rounds
+          args:
+            - {name: campaign, type: dict}
+          returns: list[dict]
+          description: Newest-first dated rounds with per-family previous/run comparisons and ranked next selections.
+  scope:
+    - {path: tests/test_website_benchmarks_page.py, reason: "Preserve hover, focus and filtering assertions using current run IDs and scores."}
+    - {path: website/data/benchmarks-support-triage.json, reason: "Weekly round membership, nine recordings, quota and limits."}
+    - {path: website/benchmarks/index.html, reason: Generated leaderboard and static method copy.}
+    - {path: website/styles.css, reason: Narrow-screen weekly tables and archive layout.}
+    - {path: scripts/render_agent_surfaces.py, reason: Correct descriptions of single and repeated scores.}
+    - {path: website/llms.txt, reason: Generated current standings.}
+    - {path: website/benchmarks.md, reason: Generated current benchmark summary.}
+    - {path: website/agents/benchmarks.json, reason: Generated scored runs and caveats.}
+    - {path: website/README.md, reason: Document how to publish the next weekly round.}
+  read:
+    - tests/test_benchmarks_weekly_reruns.py
+    - scripts/import_benchmark_run.py
+    - manifests/website-benchmarks-december-runs.manifest.yaml
+    - manifests/website-benchmarks-completed-table.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py
+outcome:
+  status: completed
+  completed_at: "2026-12-09T13:39:05Z"
+  summary: Imported all nine December 9 recordings. The board displays 69 recorded runs, with 47 current configurations and 38 completed. The dated weekly tables compare each rerun to its previous score and show next week's selections. Five configurations enter the next lineup.
+  rationale: Each edition identifies the recordings by ID and uses the full family ranking at its cutoff. Keeping the run records in the existing snapshot allows readers to compare weeks and trace each replacement.
+  lessons:
+    - lesson_type: testing
+      summary: Exercise a second publication using valid independent rounds. Check the earlier-runs table as well as the weekly archive so each recording names its immediate successor.
+      tags: [website, benchmarks, history]
+  review_notes:
+    - source: implementation-review-subagent
+      severity: needs-changes
+      summary: One review identified an invalid archive fixture and a stale shared-test hash. Another reproduced an earlier record being attributed to the latest replacement after two weekly rounds. The contract and tests were revised, the fixture validates each edition, and the historical table uses the immediate replacement.
+    - source: implementation-review-subagent
+      severity: ready
+      summary: Independent review found no blocking or advisory issues. All nine comparisons and verification notes matched the reports, and the selection and archival behavior matched the contract.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_weekly_reruns.py]
+      status: passed
+      summary: All 10 weekly tests passed, including against a temporary second edition containing nine additional simulated runs. The broader website and benchmark suite passed all 400 tests.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 381 active manifests passed. The weekly manifest passed both behavioral and implementation validation.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, a006918b69732878aa04c2e6a07817438a703e6c]
+      status: passed
+      summary: All 11 gates passed with zero blocking findings. One existing E307 warning concerned the CommonJS resolver.
