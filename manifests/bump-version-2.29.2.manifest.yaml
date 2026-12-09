@@ -1,0 +1,97 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Prepare the MAID Runner 2.29.2 patch for the December bug fixes
+type: fix
+created: "2026-12-09T12:08:51Z"
+supersedes: [bump-version-2.29.1]
+description: |
+  Advance the package, editable lock entry, CLI and roadmap from 2.29.1 to
+  2.29.2. Record the eight package fixes since v2.29.1 in the changelog and
+  preserve the published release sections and comparison links. Replace the
+  previous release test and revise the active CLI snapshot lock that pins it.
+temptations:
+  - risk: A source-only bump can leave stale installed or distribution metadata.
+    instead: Regenerate the lock with uv, sync the environment, and check the installed CLI and built distribution.
+  - risk: Replacing the version-pinned test can invalidate a second active plan lock.
+    instead: Refresh the dependent snapshot lock through plan revise after switching the release test.
+files:
+  create:
+    - path: tests/integration/test_release_2_29_2.py
+      artifacts:
+        - kind: test_function
+          name: test_package_lock_and_cli_report_2_29_2
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_records_patch_fixes_between_unreleased_and_previous_release
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_links_preserve_release_comparisons
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_roadmap_reports_current_patch_and_date
+          args: []
+          returns: None
+  scope:
+    - path: pyproject.toml
+      reason: Bump the package version.
+    - path: uv.lock
+      reason: Regenerate the editable project version with uv.
+    - path: CHANGELOG.md
+      reason: Add the dated patch notes and comparison links.
+    - path: docs/ROADMAP.md
+      reason: Update the current version, date and CLI example.
+    - path: .maid/plan-locks/snapshot-cli-commands--main-2.lock.json
+      reason: Refresh the dependent test snapshot through MAID.
+  delete:
+    - path: tests/integration/test_release_2_29_1.py
+      reason: Replace the release test that asserts 2.29.1 is current.
+  read:
+    - tests/integration/test_library_api.py
+    - maid_runner/__version__.py
+    - manifests/bump-version-2.29.1.manifest.yaml
+    - manifests/snapshot-cli-commands--main-2.manifest.yaml
+validate:
+  - [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_29_2.py, tests/integration/test_library_api.py]
+outcome:
+  status: completed
+  completed_at: '2026-12-09T12:11:36Z'
+  summary: Prepared 2.29.2 with the eight package fixes since v2.29.1. The editable environment and a
+    fresh installation from the built wheel both report maid 2.29.2.
+  lessons:
+  - lesson_type: release-version-consistency
+    summary: Revising the active CLI snapshot preserved its prior evidence, replaced the old release test,
+      and added the eight regression test files introduced since its last revision.
+  review_notes:
+  - source: independent-implementation-review
+    severity: info
+    summary: Ready to merge. The review confirmed release metadata, changelog coverage, retirement of
+      the previous version test, and dependent lock integrity.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/integration/test_release_2_29_2.py
+    - tests/integration/test_library_api.py
+    status: passed
+    summary: All 33 release and library tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/bump-version-2.29.2.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: The promoted release contract passed implementation validation.
