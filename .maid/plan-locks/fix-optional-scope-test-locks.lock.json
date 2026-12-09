@@ -1,0 +1,138 @@
+{
+  "manifest_path": "manifests/fix-optional-scope-test-locks.manifest.yaml",
+  "manifest_hash": "sha256-contract:bd94fa0199fb7f676350509a61eeaed3ffc31b968def1e090f9fb88a5143d0b5",
+  "test_hashes": {
+    "tests/core/test_optional_scope_lock_paths.py": "sha256-pyast:v2:e23ca75cda478e120a319f4d7de55c1233abeae4592d11cbe55f4c134b14b9f0"
+  },
+  "created_at": "2026-12-09T10:54:31.117770+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e312a661eb1ce53e6d307c6fafcce5c8c0d78ad70b70a8e87d5e2aebe929dcfd",
+      "prior_test_hashes": {
+        "tests/core/test_optional_scope_lock_paths.py": "sha256-pyast:v2:8f840381a7ab77377c80bfcb840582c486e3012389f2d3abc127e82a59da0431"
+      },
+      "revised_at": "2026-12-09T10:54:31.718021+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-optional-scope-test-locks.manifest.yaml -> manifests/fix-optional-scope-test-locks.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:bd94fa0199fb7f676350509a61eeaed3ffc31b968def1e090f9fb88a5143d0b5",
+      "prior_test_hashes": {
+        "tests/core/test_optional_scope_lock_paths.py": "sha256-pyast:v2:8f840381a7ab77377c80bfcb840582c486e3012389f2d3abc127e82a59da0431"
+      },
+      "revised_at": "2026-12-09T11:11:28.506454+00:00",
+      "reason": "Retain historically pinned children under still-declared scope directories",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:bd94fa0199fb7f676350509a61eeaed3ffc31b968def1e090f9fb88a5143d0b5",
+      "prior_test_hashes": {
+        "tests/core/test_optional_scope_lock_paths.py": "sha256-pyast:v2:34fc39a3d5ad6e18f3fa1cb506acb45d8e96e3767fd0156172b3b1cc008eaac5"
+      },
+      "revised_at": "2026-12-09T11:29:49.357857+00:00",
+      "reason": "Treat a never-created optional descendant under a non-directory as absent",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T11:29:49.732829+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_optional_scope_lock_paths.py",
+        "exit_code": 1,
+        "output_tail": "                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nproject_root = PosixPath('/tmp/pytest-of-atomrem/pytest-2490/test_absent_optional_child_wit0')\npaths = ['retired/test_optional.py', 'tests/test_actual.py']\n\n    def _hash_test_files(project_root: Path, paths: list[str]) -> dict[str, str]:\n        hashes: dict[str, str] = {}\n        for rel in paths:\n            full = project_root / rel\n            if not full.exists():\n>               raise FileNotFoundError(f\"Behavioral test file not found: {full}\")\nE               FileNotFoundError: Behavioral test file not found: /tmp/pytest-of-atomrem/pytest-2490/test_absent_optional_child_wit0/retired/test_optional.py\n\nmaid_runner/core/plan_lock.py:1258: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_optional_scope_lock_paths.py::test_unused_scope_path_allows_lock_and_revision\nFAILED tests/core/test_optional_scope_lock_paths.py::test_directory_scope_keeps_pinned_children_until_removed_from_the_contract[True]\nFAILED tests/core/test_optional_scope_lock_paths.py::test_absent_optional_child_with_a_file_in_place_of_its_parent\n3 failed, 4 passed in 0.20s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-historical-removal-after-file-deletion.lock.json",
+      ".maid/plan-locks/fix-registered-js-assertion-helpers.lock.json",
+      ".maid/plan-locks/fix-verify-stage-failure-packets.lock.json",
+      ".maid/plan-locks/fix-vitest-conditional-suite-discovery.lock.json",
+      "maid_runner/core/_artifact_coverage_cache.py",
+      "maid_runner/core/_knockout_worker.py",
+      "maid_runner/core/_test_assertions.py",
+      "maid_runner/core/artifact_coverage.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/knockout.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/supersession_audit.py",
+      "maid_runner/validators/_typescript_behavioral.py",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml",
+      "manifests/fix-historical-removal-after-file-deletion.manifest.yaml",
+      "manifests/fix-registered-js-assertion-helpers.manifest.yaml",
+      "manifests/fix-verify-stage-failure-packets.manifest.yaml",
+      "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml",
+      "tests/core/test_superseded_symbol_file_deletion.py",
+      "tests/core/test_verify_report_failure_packet.py",
+      "tests/core/validation/test_registered_assertion_helpers.py",
+      "tests/validators/test_vitest_conditional_suites.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [],
+    "files": {
+      "create": [],
+      "edit": [],
+      "read": [
+        "tests/core/test_optional_scope_lock_paths.py"
+      ],
+      "scope": [
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/plan_lock.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "read": [
+        "tests/core/test_optional_scope_lock_paths.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_command_integrity_test_discovery.py",
+          "reason": "Omit absent tests declared solely as optional files.scope wiring when locking or revising."
+        },
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "reason": "Keep previously recorded scope test files required during revision."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_optional_scope_lock_paths.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_optional_scope_lock_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}
