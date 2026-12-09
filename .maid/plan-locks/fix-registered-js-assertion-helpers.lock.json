@@ -1,0 +1,277 @@
+{
+  "manifest_path": "manifests/fix-registered-js-assertion-helpers.manifest.yaml",
+  "manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+  "test_hashes": {
+    "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:5442c9d17261384da4e3d84edf89eb53d1d1dc1af9a52d105ca16d2832dd4c3a"
+  },
+  "created_at": "2026-12-09T10:53:10.083056+00:00",
+  "revision": 11,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:3426c223638a582cec0dd838e027640606e36ad1a8709b45568f373d60c9a772",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:2dc93bddd1d7fca59b5e837ee8995549b0345f70aabbdeb353e4a7c39a1a9916"
+      },
+      "revised_at": "2026-12-09T10:53:10.636157+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-registered-js-assertion-helpers.manifest.yaml -> manifests/fix-registered-js-assertion-helpers.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:2dc93bddd1d7fca59b5e837ee8995549b0345f70aabbdeb353e4a7c39a1a9916"
+      },
+      "revised_at": "2026-12-09T11:04:07.165360+00:00",
+      "reason": "Cover noncode registration text and promise observation for returned and detached helper calls",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:6a31e1a894d33e6f484339db786bff9705215a39d9d59cc73c974b3e6d6d1069"
+      },
+      "revised_at": "2026-12-09T11:11:27.882408+00:00",
+      "reason": "Exercise local immutable callback bindings, helper calls inside named callbacks and the timeout overload",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:41d2540466acbd857a18920c3747d5e6e9ef7b7c4faf9c77c02a43df3e6e0507"
+      },
+      "revised_at": "2026-12-09T11:16:39.853940+00:00",
+      "reason": "Cover the same Cypress string assertion before later commands in a chain",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:b50bd3f2668327152963370d5b039e939374ed8a8971c2a3a575a61c2687f52e"
+      },
+      "revised_at": "2026-12-09T11:21:30.459800+00:00",
+      "reason": "Identify named registrations using parser argument boundaries and prevent local helper names from counting as assertion markers",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:b82dae554c9e786e672652b55ff67696d03212cb6a4f1df1f933dc7b2f857cdb"
+      },
+      "revised_at": "2026-12-09T11:26:28.582694+00:00",
+      "reason": "Check lexical named callback bindings independent of bracing, and distinguish local declarations from imported assertion markers",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:7c9d4d8571879ea4fa838026f8789a5865209baa2320d4a49bc50556be9b43e5"
+      },
+      "revised_at": "2026-12-09T11:29:48.042153+00:00",
+      "reason": "Resolve inline registration and destructured binding ownership by lexical scope",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:13dcfcecaf426966f4c8fb9ac45decd8608baa9d430991929165658e74903242"
+      },
+      "revised_at": "2026-12-09T11:34:40.515964+00:00",
+      "reason": "Preserve namespace assertion properties when an unrelated lexical binding has the same name",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:ae78c8739c2ed3f37f667f20bf59b4fa568551f87d74454a4a8d80ec55e93832"
+      },
+      "revised_at": "2026-12-09T11:36:51.165619+00:00",
+      "reason": "Preserve original assertion markers on CommonJS namespace and destructured imports as well as ES imports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:94a7e7953ff8661806af95cd158c0875939272d7946fb75e93424ba8d9a68cb6",
+      "prior_test_hashes": {
+        "tests/core/validation/test_registered_assertion_helpers.py": "sha256-pyast:v2:d037e8f3844515d5db4178d70b7c4b712e3d1c755104c6bd716b6771d57b5cc8"
+      },
+      "revised_at": "2026-12-09T11:41:11.301170+00:00",
+      "reason": "Apply registered test-body matcher discovery to names and inline callbacks, including actual jest-dom usage in Life Dashboard",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T11:41:11.689483+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/validation/test_registered_assertion_helpers.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/validation/test_registered_assertion_helpers.py::test_helper_promise_must_be_observed[async-expect(1).toBe(1)-return verify();-True]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_helper_promise_must_be_observed[-return expect(promise).resolves.toBe(1)-return verify();-True]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callbacks_use_the_same_local_assertions_as_inline_callbacks[const check = () => { expect(1).toBe(1); };]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callbacks_use_the_same_local_assertions_as_inline_callbacks[export const check = () => expect(1).toBe(1);]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callbacks_use_the_same_local_assertions_as_inline_callbacks[function check() { compare(); }]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callbacks_use_the_same_local_assertions_as_inline_callbacks[const check = () => compare();]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_cypress_string_assertion_can_precede_another_command[False-cy-expected0]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_cypress_string_assertion_can_precede_another_command[True-cy-expected0]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_same_file_helper_name_cannot_supply_its_own_assertion[assertInput]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_comments_between_named_callback_arguments_preserve_registration_boundaries\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callback_lookup_uses_lexical_scope_in_braced_and_unbraced_registrations\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_local_assertion_like_names_need_asserting_behavior[const assertInput = () => {};]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_local_assertion_like_names_need_asserting_behavior[const assertInput = other;]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_destructured_local_binding_name_does_not_supply_its_own_assertion\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_inline_asserting_callbacks_follow_unbraced_registration_scope[() => { cy.get('main').should('be.visible'); }]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_inline_asserting_callbacks_follow_unbraced_registration_scope[() => { checkVisible(); }]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callback_needs_an_assertion_call[const text = 'expect(1).toBeInTheDocument()';]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callback_needs_an_assertion_call[// expect(1).toBeInTheDocument()\\n]\nFAILED tests/core/validation/test_registered_assertion_helpers.py::test_named_callback_needs_an_assertion_call[expect(1);]\n25 failed, 22 passed in 0.21s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-historical-removal-after-file-deletion.lock.json",
+      ".maid/plan-locks/fix-optional-scope-test-locks.lock.json",
+      ".maid/plan-locks/fix-verify-stage-failure-packets.lock.json",
+      ".maid/plan-locks/fix-vitest-conditional-suite-discovery.lock.json",
+      "maid_runner/core/_artifact_coverage_cache.py",
+      "maid_runner/core/_command_integrity_test_discovery.py",
+      "maid_runner/core/_knockout_worker.py",
+      "maid_runner/core/artifact_coverage.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/knockout.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/supersession_audit.py",
+      "maid_runner/validators/_typescript_behavioral.py",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml",
+      "manifests/fix-historical-removal-after-file-deletion.manifest.yaml",
+      "manifests/fix-optional-scope-test-locks.manifest.yaml",
+      "manifests/fix-verify-stage-failure-packets.manifest.yaml",
+      "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml",
+      "tests/core/test_optional_scope_lock_paths.py",
+      "tests/core/test_superseded_symbol_file_deletion.py",
+      "tests/core/test_verify_report_failure_packet.py",
+      "tests/validators/test_vitest_conditional_suites.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/_test_assertions.py:function:check_test_assertions",
+      "maid_runner/core/_test_assertions.py:function:check_test_assertions:arg=source:type=str:default=None",
+      "maid_runner/core/_test_assertions.py:function:check_test_assertions:arg=test_path:type=str:default=None",
+      "maid_runner/core/_test_assertions.py:function:check_test_assertions:kind=function",
+      "maid_runner/core/_test_assertions.py:function:check_test_assertions:returns=list[ValidationError]"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/core/_test_assertions.py"
+      ],
+      "read": [
+        "maid_runner/validators/_typescript_parse.py",
+        "tests/core/validation/test_registered_assertion_helpers.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/core/_test_assertions.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "check_test_assertions",
+              "args": [
+                {
+                  "name": "source",
+                  "type": "str"
+                },
+                {
+                  "name": "test_path",
+                  "type": "str"
+                }
+              ],
+              "returns": "list[ValidationError]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/validation/test_registered_assertion_helpers.py",
+        "maid_runner/validators/_typescript_parse.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/validation/test_registered_assertion_helpers.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/validation/test_registered_assertion_helpers.py"
+    ],
+    "acceptance_commands": []
+  }
+}
