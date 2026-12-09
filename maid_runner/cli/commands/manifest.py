@@ -425,9 +425,15 @@ def _render_promoted_yaml(
     yaml.width = 4096
     source_text = manifest_path.read_text()
     try:
-        data, sequence_indent, sequence_offset = load_yaml_guess_indent(
-            source_text, yaml=yaml
-        )
+        try:
+            data, sequence_indent, sequence_offset = load_yaml_guess_indent(
+                source_text, yaml=yaml
+            )
+        except IndexError:
+            # ruamel's indentation scan can run past a dash-only line inside
+            # a literal scalar. Its round-trip parser accepts the same text.
+            data = yaml.load(source_text)
+            sequence_indent = sequence_offset = None
     except YAMLError as exc:
         raise ValueError(str(exc)) from exc
     if not isinstance(data, dict):
