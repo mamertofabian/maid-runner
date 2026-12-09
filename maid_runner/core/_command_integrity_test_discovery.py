@@ -49,6 +49,12 @@ def find_command_integrity_test_files(
         add_test_path(file_spec.path)
     if include_scope:
         for scope_spec in manifest.files_scope:
+            # A scope entry authorizes a possible edit. Required inputs from
+            # read, artifact declarations and commands are collected independently.
+            try:
+                (project_root / scope_spec.path).lstat()
+            except (FileNotFoundError, NotADirectoryError):
+                continue
             add_test_path(scope_spec.path)
     for command in manifest.validate_commands:
         for path in test_paths_from_validate_command_fn(command, project_root):

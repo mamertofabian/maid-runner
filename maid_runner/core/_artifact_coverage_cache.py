@@ -11,7 +11,13 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from maid_runner.core.result import ErrorCode, Location, Severity, ValidationError
+from maid_runner.core.result import (
+    ErrorCode,
+    Location,
+    Severity,
+    ValidationError,
+    _FailedCommand,
+)
 
 if TYPE_CHECKING:
     from maid_runner.core.artifact_coverage import ArtifactCoverageFinding
@@ -102,14 +108,21 @@ def _load_artifact_coverage_cache(
     ):
         return None
     try:
-        return _artifact_coverage_report_from_cache(
-            payload["report"],
-            expected_findings=_expected_artifact_coverage_findings(
-                root,
-                manifest_dir=manifest_dir,
-                manifest_paths=manifest_paths,
-            ),
+        expected_findings, declared_commands = _expected_artifact_coverage_inputs(
+            root, manifest_dir=manifest_dir, manifest_paths=manifest_paths
         )
+        report = _artifact_coverage_report_from_cache(
+            payload["report"],
+            expected_findings=expected_findings,
+        )
+        for error in report.errors:
+            failure = error._failed_command
+            if (
+                failure is not None
+                and (failure.manifest_path, failure.argv) not in declared_commands
+            ):
+                return None
+        return report
     except (KeyError, TypeError, ValueError):
         return None
 
@@ -218,12 +231,12 @@ def _artifact_coverage_report_from_cache(
     return report
 
 
-def _expected_artifact_coverage_findings(
+def _expected_artifact_coverage_inputs(
     root: Path,
     *,
     manifest_dir: str,
     manifest_paths: Sequence[str] | None,
-) -> Counter[tuple[str, str, str | None, str]]:
+) -> tuple[Counter[tuple[str, str, str | None, str]], set[tuple[str, tuple[str, ...]]]]:
     from maid_runner.core.artifact_coverage import _coverage_targets
     from maid_runner.core.chain import get_cached_manifest_chain
 
@@ -237,7 +250,7 @@ def _expected_artifact_coverage_findings(
             if manifest.source_path in wanted
             or Path(manifest.source_path).as_posix() in wanted
         )
-    return Counter(
+    findings = Counter(
         (
             artifact.name,
             artifact.kind.value,
@@ -247,6 +260,12 @@ def _expected_artifact_coverage_findings(
         for manifest in selected
         for file_path, artifact in _coverage_targets(manifest, root)
     )
+    commands = {
+        (manifest.source_path, command)
+        for manifest in selected
+        for command in manifest.validate_commands
+    }
+    return findings, commands
 
 
 def _cached_finding_display_name(finding: ArtifactCoverageFinding) -> str:
@@ -306,7 +325,7 @@ def _valid_cached_validation_error(payload: object) -> bool:
     if not isinstance(payload, dict):
         return False
     required = {"code", "message", "severity"}
-    allowed = required | {"location", "suggestion"}
+    allowed = required | {"location", "suggestion", "failed_command"}
     if not required.issubset(payload) or not set(payload).issubset(allowed):
         return False
     try:
@@ -315,6 +334,13 @@ def _valid_cached_validation_error(payload: object) -> bool:
     except (TypeError, ValueError):
         return False
     if not isinstance(payload["message"], str):
+        return False
+    if (
+        payload["code"] == ErrorCode.INTERNAL_ERROR.value
+        and payload["message"].startswith("Artifact coverage validate command failed:")
+        and "failed_command" not in payload
+    ):
+        # Older runs cached only the display suggestion for failed commands.
         return False
     suggestion = payload.get("suggestion")
     if suggestion is not None and not isinstance(suggestion, str):
@@ -386,6 +412,11 @@ def _validation_error_from_cache(payload: dict) -> ValidationError:
         severity=Severity(payload.get("severity", Severity.ERROR.value)),
         location=location,
         suggestion=payload.get("suggestion"),
+        _failed_command=(
+            _FailedCommand.from_dict(payload["failed_command"])
+            if "failed_command" in payload
+            else None
+        ),
     )
 
 

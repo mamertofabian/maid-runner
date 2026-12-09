@@ -1,0 +1,74 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Promote locked manifests containing frontmatter fences in literal descriptions
+type: fix
+description: A literal Markdown frontmatter example following a colon-only line can exhaust the indentation guesser. Load valid YAML and use safe emitter indentation when guessing fails. Preserve literal content, ordinary presentation, command bindings and saved red evidence across promotion. Malformed YAML must still fail before publishing.
+temptations:
+- risk: Rewrite fence content or suppress actual YAML parsing errors.
+  instead: Recover only from indentation-guess failure and parse the original text with the round-trip loader.
+files:
+  edit:
+  - path: maid_runner/cli/commands/manifest.py
+    artifacts:
+    - kind: function
+      name: cmd_manifest
+      args:
+      - name: args
+        type: argparse.Namespace
+      returns: int
+      description: Promote locked manifests containing frontmatter fences in literal descriptions
+  read:
+  - tests/cli/test_promote_yaml_frontmatter_example.py
+  - maid_runner/core/plan_lock.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/cli/test_promote_yaml_frontmatter_example.py
+created: '2026-12-09T06:48:02Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T07:17:56Z'
+  summary: Promotion accepts a dash-only line in a literal description and migrates the locked plan
+    while preserving the original description and red evidence.
+  lessons:
+  - lesson_type: validation
+    summary: Indentation guessing is optional presentation work. If it fails on a valid scalar, parse
+      the original YAML with the round-trip loader and validate the rendered document before publishing.
+    paths:
+    - maid_runner/cli/commands/manifest.py
+    - tests/cli/test_promote_yaml_frontmatter_example.py
+  review_notes:
+  - source: independent-change_review
+    severity: ready
+    summary: Public locked promotion exercised exact content and command-evidence preservation. Malformed
+      input and ordinary formatting are covered by adjacent promotion tests. Independent implementation
+      review returned ready.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_promote_yaml_frontmatter_example.py
+    status: passed
+    summary: 1 contract case passed in the focused regression run.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/fix-promote-yaml-frontmatter-example.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: The promoted public artifact contract passed implementation validation.

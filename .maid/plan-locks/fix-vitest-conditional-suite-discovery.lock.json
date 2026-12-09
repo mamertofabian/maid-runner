@@ -1,0 +1,119 @@
+{
+  "manifest_path": "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml",
+  "manifest_hash": "sha256-contract:04d7dbbf4e80fb2c04e4a062bf4a730b28b96211553854e716d80735e1bb5f24",
+  "test_hashes": {
+    "tests/validators/test_vitest_conditional_suites.py": "sha256-pyast:v2:af443834b6bca2c8f60fe37c9ec242fa83db00093897a54ad0b0fe1a7fde8e00"
+  },
+  "created_at": "2026-12-09T10:52:11.206096+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:daa9557cb459159b1349582d7d5423c3c7cdd15b64e71cd460064bab241a8dd8",
+      "prior_test_hashes": {
+        "tests/validators/test_vitest_conditional_suites.py": "sha256-pyast:v2:46fa8aa96169c3c34818d12684b5ec9f9ee107a10e23797c99dc06bcaa363b41"
+      },
+      "revised_at": "2026-12-09T10:52:12.045157+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-vitest-conditional-suite-discovery.manifest.yaml -> manifests/fix-vitest-conditional-suite-discovery.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:04d7dbbf4e80fb2c04e4a062bf4a730b28b96211553854e716d80735e1bb5f24",
+      "prior_test_hashes": {
+        "tests/validators/test_vitest_conditional_suites.py": "sha256-pyast:v2:46fa8aa96169c3c34818d12684b5ec9f9ee107a10e23797c99dc06bcaa363b41"
+      },
+      "revised_at": "2026-12-09T11:04:07.787905+00:00",
+      "reason": "Cover the supported Vitest suite options overloads and unrelated conditional call shapes",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T11:04:08.276278+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/validators/test_vitest_conditional_suites.py",
+        "exit_code": 1,
+        "output_tail": "            describe['unrelated'].{modifier}(condition)('bad', () => {{ it('unrelated', ()=>{{}}) }});\n            describe.{modifier}()('empty', () => {{ it('no predicate', ()=>{{}}) }});\n        \"\"\"\n        validator = TypeScriptValidator()\n        results = validator.collect_behavioral_artifacts(source, \"conditions.test.ts\")\n>       assert [\n            a.name for a in results.artifacts if a.kind == ArtifactKind.TEST_FUNCTION\n        ] == [\"first case\", \"second case\"]\nE       AssertionError: assert [] == ['first case', 'second case']\nE         \nE         Right contains 2 more items, first extra item: 'first case'\nE         Use -v to get more diff\n\ntests/validators/test_vitest_conditional_suites.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED tests/validators/test_vitest_conditional_suites.py::test_conditional_suite_exposes_the_actual_registration_callback[skipIf]\nFAILED tests/validators/test_vitest_conditional_suites.py::test_conditional_suite_exposes_the_actual_registration_callback[runIf]\nFAILED tests/validators/test_vitest_conditional_suites.py::test_curried_suites_with_options_register_only_the_suite_body[skipIf]\nFAILED tests/validators/test_vitest_conditional_suites.py::test_curried_suites_with_options_register_only_the_suite_body[runIf]\n4 failed in 0.30s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-historical-removal-after-file-deletion.lock.json",
+      ".maid/plan-locks/fix-optional-scope-test-locks.lock.json",
+      ".maid/plan-locks/fix-registered-js-assertion-helpers.lock.json",
+      ".maid/plan-locks/fix-verify-stage-failure-packets.lock.json",
+      "maid_runner/core/_artifact_coverage_cache.py",
+      "maid_runner/core/_command_integrity_test_discovery.py",
+      "maid_runner/core/_knockout_worker.py",
+      "maid_runner/core/_test_assertions.py",
+      "maid_runner/core/artifact_coverage.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/knockout.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/supersession_audit.py",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml",
+      "manifests/fix-historical-removal-after-file-deletion.manifest.yaml",
+      "manifests/fix-optional-scope-test-locks.manifest.yaml",
+      "manifests/fix-registered-js-assertion-helpers.manifest.yaml",
+      "manifests/fix-verify-stage-failure-packets.manifest.yaml",
+      "tests/core/test_optional_scope_lock_paths.py",
+      "tests/core/test_superseded_symbol_file_deletion.py",
+      "tests/core/test_verify_report_failure_packet.py",
+      "tests/core/validation/test_registered_assertion_helpers.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [],
+    "files": {
+      "create": [],
+      "edit": [],
+      "read": [
+        "maid_runner/validators/typescript.py",
+        "tests/validators/test_vitest_conditional_suites.py"
+      ],
+      "scope": [
+        "maid_runner/validators/_typescript_behavioral.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "read": [
+        "tests/validators/test_vitest_conditional_suites.py",
+        "maid_runner/validators/typescript.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/validators/_typescript_behavioral.py",
+          "reason": "Recognize the test registration callback of curried describe.skipIf and describe.runIf suites in behavioral declarations and test bodies."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/validators/test_vitest_conditional_suites.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/validators/test_vitest_conditional_suites.py"
+    ],
+    "acceptance_commands": []
+  }
+}

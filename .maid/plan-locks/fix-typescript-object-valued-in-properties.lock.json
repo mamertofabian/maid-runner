@@ -1,0 +1,195 @@
+{
+  "manifest_path": "manifests/fix-typescript-object-valued-in-properties.manifest.yaml",
+  "manifest_hash": "sha256-contract:451ca0af23452708f23ed2cebcce4f7ab4dfa82527ae1613b32fe2a24b02dbb6",
+  "test_hashes": {
+    "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:325c127b0c187220772e4495bfd38df2b08a1029ee58b5811962fb81fb7b26ac"
+  },
+  "created_at": "2026-12-09T06:51:54.100883+00:00",
+  "revision": 7,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:12378e3c10ff81a8014cbd7e18ba221bbfe3c56d02661590a67cf9adf1b41027",
+      "prior_test_hashes": {
+        "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:7e486f9f7a1fce1b5a2d51fb06c402549b1ef08906722166355ff4b20e70bf53"
+      },
+      "revised_at": "2026-12-09T06:51:54.629379+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-typescript-object-valued-in-properties.manifest.yaml -> manifests/fix-typescript-object-valued-in-properties.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:451ca0af23452708f23ed2cebcce4f7ab4dfa82527ae1613b32fe2a24b02dbb6",
+      "prior_test_hashes": {
+        "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:7e486f9f7a1fce1b5a2d51fb06c402549b1ef08906722166355ff4b20e70bf53"
+      },
+      "revised_at": "2026-12-09T06:56:04.680058+00:00",
+      "reason": "Cover additional path-boundary cases reproduced in implementation review",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:451ca0af23452708f23ed2cebcce4f7ab4dfa82527ae1613b32fe2a24b02dbb6",
+      "prior_test_hashes": {
+        "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:726dfefaeb051042c554e43b67935a72242655c82557037a5721e503bcee20a7"
+      },
+      "revised_at": "2026-12-09T07:02:15.719139+00:00",
+      "reason": "Exercise alternating member types and parenthesized object types in generated declarations",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:451ca0af23452708f23ed2cebcce4f7ab4dfa82527ae1613b32fe2a24b02dbb6",
+      "prior_test_hashes": {
+        "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:0c3887ea135c996864c570d162c17d0670bb852c69ba486f78fd59372a4944f9"
+      },
+      "revised_at": "2026-12-09T07:05:57.907604+00:00",
+      "reason": "Preserve independent JSX errors through both property-recovery paths",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:451ca0af23452708f23ed2cebcce4f7ab4dfa82527ae1613b32fe2a24b02dbb6",
+      "prior_test_hashes": {
+        "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:39f2c58d511276d89a34dab8541af1598733f93d6e62e486208396400bf88bc3"
+      },
+      "revised_at": "2026-12-09T07:09:02.602581+00:00",
+      "reason": "Compare JSX member names across valid comment trivia while retaining actual mismatches",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:451ca0af23452708f23ed2cebcce4f7ab4dfa82527ae1613b32fe2a24b02dbb6",
+      "prior_test_hashes": {
+        "tests/validators/test_object_valued_in_properties.py": "sha256-pyast:v2:c2ff081f1a1ae5528bd771d5d0b12e6829143f8ebdb03757fa8138a2975192d6"
+      },
+      "revised_at": "2026-12-09T07:10:01.579106+00:00",
+      "reason": "Cover ignored child-only replacements and retain already healthy syntax nodes during property repair",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T07:10:01.911898+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/validators/test_object_valued_in_properties.py",
+        "exit_code": 1,
+        "output_tail": "    @pytest.mark.parametrize(\"closing\", [\"ui.Button\", \"ui.Other\"])\n    def test_recovered_tsx_compares_member_tag_names_across_comments(closing: str) -> None:\n        source = (\n            f\"export const view = <ui /* component */ . Button></{closing}>;\\n\"\n            \"export interface Fields {\\n before: {}\\n in_after?: string\\n}\\n\"\n        )\n        result = TypeScriptValidator().collect_implementation_artifacts(source, \"types.tsx\")\n>       assert result.errors == (\n            [] if closing == \"ui.Button\" else [\"Syntax error near line 1\"]\n        )\nE       AssertionError: assert ['Syntax error near line 1'] == []\nE         \nE         Left contains one more item: 'Syntax error near line 1'\nE         Use -v to get more diff\n\ntests/validators/test_object_valued_in_properties.py:121: AssertionError\n=========================== short test summary info ============================\nFAILED tests/validators/test_object_valued_in_properties.py::test_generated_alias_retains_unrelated_literal_and_statement_label\nFAILED tests/validators/test_object_valued_in_properties.py::test_recovered_tsx_compares_member_tag_names_across_comments[ui.Button]\n2 failed, 19 passed in 0.15s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source",
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source:arg=file_path:type=Union[str, Path]:default=None",
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source:arg=source:type=str:default=None",
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source:arg=ts_parser:type=Parser:default=None",
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source:arg=tsx_parser:type=Parser:default=None",
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source:kind=function",
+      "maid_runner/validators/_typescript_parse.py:function:parse_typescript_source:returns=TypeScriptParseSession"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/validators/_typescript_parse.py"
+      ],
+      "read": [
+        "maid_runner/validators/typescript.py",
+        "tests/validators/test_object_valued_in_properties.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/validators/_typescript_parse.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "parse_typescript_source",
+              "description": "Recover the bounded spilled property-header grammar shape alongside existing same-width repairs, preserving original bytes and genuine diagnostics.",
+              "args": [
+                {
+                  "name": "source",
+                  "type": "str"
+                },
+                {
+                  "name": "file_path",
+                  "type": "Union[str, Path]"
+                },
+                {
+                  "name": "ts_parser",
+                  "type": "Parser"
+                },
+                {
+                  "name": "tsx_parser",
+                  "type": "Parser"
+                }
+              ],
+              "returns": "TypeScriptParseSession"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/validators/test_object_valued_in_properties.py",
+        "maid_runner/validators/typescript.py"
+      ]
+    },
+    "test_files": [
+      "tests/validators/test_object_valued_in_properties.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/validators/test_object_valued_in_properties.py"
+    ],
+    "acceptance_commands": []
+  }
+}

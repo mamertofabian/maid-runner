@@ -1,0 +1,60 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Discover tests inside conditional Vitest suites
+type: fix
+description: Recognize the test registration callback of curried describe.skipIf and describe.runIf suites in behavioral declarations and test bodies. Distinguish the conditional factory arguments and unrelated helpers.
+temptations:
+- risk: Trust every callback under a conditional modifier.
+  instead: Recognize the registration call and the suite callback position in the syntax tree.
+files:
+  scope:
+  - path: maid_runner/validators/_typescript_behavioral.py
+    reason: Recognize the test registration callback of curried describe.skipIf and describe.runIf suites in behavioral declarations and test bodies.
+  read:
+  - tests/validators/test_vitest_conditional_suites.py
+  - maid_runner/validators/typescript.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/validators/test_vitest_conditional_suites.py
+created: '2026-12-09T10:52:12Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T11:34:03Z'
+  summary: The TypeScript collector discovers literal test registrations and bodies inside curried Vitest
+    skipIf and runIf suites, including both supported options positions.
+  lessons:
+  - lesson_type: validation
+    summary: Check the conditional factory and its eventual suite callback separately. The original Hubb
+      Ops source now returns the expected test declaration.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Independent read-only implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/validators/test_vitest_conditional_suites.py
+    status: passed
+    summary: Covered both modifier factories and options positions, with controls for non-suite callbacks,
+      unrelated receivers, missing predicates and malformed calls.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 repository-declared commands passed.

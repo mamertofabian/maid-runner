@@ -1,0 +1,173 @@
+{
+  "manifest_path": "manifests/fix-verify-stage-failure-packets.manifest.yaml",
+  "manifest_hash": "sha256-contract:318aca5f90a880bdbbd771e84528b526603017a53632acc2fc9c661e19f90583",
+  "test_hashes": {
+    "tests/core/test_verify_report_failure_packet.py": "sha256-pyast:v2:074841044fba8ea18900aaa781caf052ef642775b4b16744e37b0b707e53d400"
+  },
+  "created_at": "2026-12-09T10:57:24.620401+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b7bc4d7fd1b3371835a2c466386566ac418d050adc44d582c2165acccbbf4ecd",
+      "prior_test_hashes": {
+        "tests/core/test_verify_report_failure_packet.py": "sha256-pyast:v2:d973d951ef4d3aede6307e03fd2a7cea8208f0e9089be1c0acf361a417361bd7"
+      },
+      "revised_at": "2026-12-09T10:57:25.472150+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-verify-stage-failure-packets.manifest.yaml -> manifests/fix-verify-stage-failure-packets.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:318aca5f90a880bdbbd771e84528b526603017a53632acc2fc9c661e19f90583",
+      "prior_test_hashes": {
+        "tests/core/test_verify_report_failure_packet.py": "sha256-pyast:v2:d973d951ef4d3aede6307e03fd2a7cea8208f0e9089be1c0acf361a417361bd7"
+      },
+      "revised_at": "2026-12-09T10:58:47.229970+00:00",
+      "reason": "Use the supported three-argument executor and prove the failing baseline or restored phase before checking packet output",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:318aca5f90a880bdbbd771e84528b526603017a53632acc2fc9c661e19f90583",
+      "prior_test_hashes": {
+        "tests/core/test_verify_report_failure_packet.py": "sha256-pyast:v2:e9ebd0921bbc2f24924bcc2b04278ba3107577c1e066fad8a0ffc85ca95f8a3f"
+      },
+      "revised_at": "2026-12-09T11:04:08.551629+00:00",
+      "reason": "Exercise both original output streams and cached coverage replay with legacy command evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:318aca5f90a880bdbbd771e84528b526603017a53632acc2fc9c661e19f90583",
+      "prior_test_hashes": {
+        "tests/core/test_verify_report_failure_packet.py": "sha256-pyast:v2:20c4898f3e2529c37b591f729593c007e495916abb3e9f3ae008d88530752f77"
+      },
+      "revised_at": "2026-12-09T11:11:29.162741+00:00",
+      "reason": "Cover normal validation reports and errors owned by a verification test stage",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T11:11:30.262793+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_verify_report_failure_packet.py",
+        "exit_code": 1,
+        "output_tail": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7ceac1f8e2c0>\n\n>   assert sorted((d[\"stage\"], d[\"message\"]) for d in packet[\"diagnostics\"]) == [\n                   ^^^^^^^^^^\n        (\"behavioral\", \"cannot read test\"),\n        (\"tests\", \"invalid chain\"),\n    ]\nE   KeyError: 'stage'\n\ntests/core/test_verify_report_failure_packet.py:220: KeyError\n=========================== short test summary info ============================\nFAILED tests/core/test_verify_report_failure_packet.py::test_packet_retains_real_stage_error_and_failed_command[knockout-statuses0-E712-300s]\nFAILED tests/core/test_verify_report_failure_packet.py::test_packet_retains_real_stage_error_and_failed_command[knockout-statuses1-E712-300s]\nFAILED tests/core/test_verify_report_failure_packet.py::test_packet_retains_real_stage_error_and_failed_command[artifact_coverage-statuses2-E900-180s]\nFAILED tests/core/test_verify_report_failure_packet.py::test_failed_stage_exception_is_visible_and_skipped_stage_stays_quiet\nFAILED tests/core/test_verify_report_failure_packet.py::test_cached_coverage_replays_the_packet_and_refreshes_a_legacy_command_failure\nFAILED tests/core/test_verify_report_failure_packet.py::test_validation_and_test_chain_diagnostics_keep_their_stage\n6 failed in 0.90s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-historical-removal-after-file-deletion.lock.json",
+      ".maid/plan-locks/fix-optional-scope-test-locks.lock.json",
+      ".maid/plan-locks/fix-registered-js-assertion-helpers.lock.json",
+      ".maid/plan-locks/fix-vitest-conditional-suite-discovery.lock.json",
+      "maid_runner/core/_command_integrity_test_discovery.py",
+      "maid_runner/core/_test_assertions.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/supersession_audit.py",
+      "maid_runner/validators/_typescript_behavioral.py",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml",
+      "manifests/fix-historical-removal-after-file-deletion.manifest.yaml",
+      "manifests/fix-optional-scope-test-locks.manifest.yaml",
+      "manifests/fix-registered-js-assertion-helpers.manifest.yaml",
+      "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml",
+      "tests/core/test_optional_scope_lock_paths.py",
+      "tests/core/test_superseded_symbol_file_deletion.py",
+      "tests/core/validation/test_registered_assertion_helpers.py",
+      "tests/validators/test_vitest_conditional_suites.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [],
+    "files": {
+      "create": [],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/verify.py",
+        "tests/core/test_verify_report_failure_packet.py"
+      ],
+      "scope": [
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/_knockout_worker.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/result.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "read": [
+        "tests/core/test_verify_report_failure_packet.py",
+        "maid_runner/cli/commands/verify.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/failure_packet.py",
+          "reason": "Project typed report errors and failed-stage exceptions into retry packets with the stage name."
+        },
+        {
+          "path": "maid_runner/core/result.py",
+          "reason": "Carry optional command evidence alongside the diagnostic."
+        },
+        {
+          "path": "maid_runner/core/artifact_coverage.py",
+          "reason": "Associate the coverage failure with its original command."
+        },
+        {
+          "path": "maid_runner/core/_artifact_coverage_cache.py",
+          "reason": "Retain command attribution when reusing cached coverage."
+        },
+        {
+          "path": "maid_runner/core/knockout.py",
+          "reason": "Capture command evidence for each unsuccessful transition."
+        },
+        {
+          "path": "maid_runner/core/_knockout_worker.py",
+          "reason": "Pass the owning declaration for grouped transitions."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_verify_report_failure_packet.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_verify_report_failure_packet.py"
+    ],
+    "acceptance_commands": []
+  }
+}

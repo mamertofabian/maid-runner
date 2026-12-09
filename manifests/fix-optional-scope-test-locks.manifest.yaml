@@ -1,0 +1,61 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Allow never-created optional test wiring in plan locks
+type: fix
+description: Omit absent tests declared solely as optional files.scope wiring when locking or revising. Existing behavioral tests still receive hashes. A still-declared previously locked test or a missing test independently required by the manifest must continue to block revision.
+temptations:
+- risk: Filter all missing tests out of lock hashing.
+  instead: Apply absence handling only to optional scope discovery and check previously recorded test identities on revision.
+files:
+  scope:
+  - path: maid_runner/core/_command_integrity_test_discovery.py
+    reason: Omit absent tests declared solely as optional files.scope wiring when locking or revising.
+  - path: maid_runner/core/plan_lock.py
+    reason: Keep previously recorded scope test files required during revision.
+  read:
+  - tests/core/test_optional_scope_lock_paths.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/core/test_optional_scope_lock_paths.py
+created: '2026-12-09T10:54:31Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T11:34:03Z'
+  summary: Lock creation and revision allow a never-created scope-only test path while retaining protection
+    for required and previously pinned test files.
+  lessons:
+  - lesson_type: validation
+    summary: Test the same missing path under independent command, read and scope declarations. A previous
+      pin records that an optional test once actually existed.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Independent read-only implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_optional_scope_lock_paths.py
+    status: passed
+    summary: Checked creation and revision of a scope-only path, missing required tests and pinned tests
+      under retained or retired directory scope.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 repository-declared commands passed.

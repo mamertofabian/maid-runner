@@ -20,7 +20,13 @@ from maid_runner.core._knockout_snapshot import ProjectSnapshotBackend
 from maid_runner.core.config import load_config
 from maid_runner.core.diagnostic_policy import no_validator_severity
 from maid_runner.core.module_paths import file_to_module_path, resolve_reexport
-from maid_runner.core.result import ErrorCode, Location, Severity, ValidationError
+from maid_runner.core.result import (
+    ErrorCode,
+    Location,
+    Severity,
+    ValidationError,
+    _FailedCommand,
+)
 from maid_runner.core.types import ArtifactKind, ArtifactSpec, Manifest
 from maid_runner.core.runtime_evidence import (
     _runtime_evidence_is_current,
@@ -287,6 +293,8 @@ def run_artifact_coverage(
             command_errors.append(
                 _coverage_command_error(
                     original_command,
+                    manifest_path=manifest.source_path,
+                    exit_code=command_run.returncode,
                     stdout=command_run.stdout,
                     stderr=command_run.stderr,
                 )
@@ -435,6 +443,8 @@ def run_artifact_coverage_batch(
                 command_errors.append(
                     _coverage_command_error(
                         original_command,
+                        manifest_path=manifest.source_path,
+                        exit_code=command_run.returncode,
                         stdout=command_run.stdout,
                         stderr=command_run.stderr,
                     )
@@ -744,6 +754,8 @@ def evaluate_artifact_coverage_from_evidence(
                 command_errors.append(
                     _coverage_command_error(
                         original_command,
+                        manifest_path=manifest.source_path,
+                        exit_code=command_run.returncode,
                         stdout=command_run.stdout,
                         stderr=command_run.stderr,
                     )
@@ -914,17 +926,24 @@ def _coverage_unavailable_report() -> ArtifactCoverageReport:
 def _coverage_command_error(
     command: tuple[str, ...],
     *,
+    manifest_path: str,
+    exit_code: int,
     stdout: str,
     stderr: str,
 ) -> ValidationError:
-    diagnostic_output = _PYTEST_SUMMARY_DURATION.sub(
-        r"\g<prefix><duration>\g<suffix>\g<trailing>",
-        (stderr or stdout).strip(),
-    )
+    def normalize(stream: str) -> str:
+        return _PYTEST_SUMMARY_DURATION.sub(
+            r"\g<prefix><duration>\g<suffix>\g<trailing>", stream.strip()
+        )
+
+    stdout, stderr = normalize(stdout), normalize(stderr)
     return ValidationError(
         code=ErrorCode.INTERNAL_ERROR,
         message=f"Artifact coverage validate command failed: {' '.join(command)}",
-        suggestion=_bounded_diagnostic_suggestion(diagnostic_output),
+        suggestion=_bounded_diagnostic_suggestion(stderr or stdout),
+        _failed_command=_FailedCommand.capture(
+            manifest_path, command, exit_code, stdout, stderr
+        ),
     )
 
 

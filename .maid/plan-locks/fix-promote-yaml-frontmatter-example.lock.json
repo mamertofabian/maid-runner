@@ -1,0 +1,95 @@
+{
+  "manifest_path": "manifests/fix-promote-yaml-frontmatter-example.manifest.yaml",
+  "manifest_hash": "sha256-contract:91a7dce23ae684ccfe2f2a5c89c8d8444099b9bd15a4595b95ea78596423cafc",
+  "test_hashes": {
+    "tests/cli/test_promote_yaml_frontmatter_example.py": "sha256-pyast:v2:e20356aae417e6cbb9372f5edaa5e8925a987654a2f59bb1c689ac826d65a5fc"
+  },
+  "created_at": "2026-12-09T06:48:02.020545+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:563ee63ac12d6808e1b18d293ddbae6b7853660a642bbc237edb866f3c004f60",
+      "prior_test_hashes": {
+        "tests/cli/test_promote_yaml_frontmatter_example.py": "sha256-pyast:v2:e20356aae417e6cbb9372f5edaa5e8925a987654a2f59bb1c689ac826d65a5fc"
+      },
+      "revised_at": "2026-12-09T06:48:02.771937+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-promote-yaml-frontmatter-example.manifest.yaml -> manifests/fix-promote-yaml-frontmatter-example.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T06:48:02.563557+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_promote_yaml_frontmatter_example.py",
+        "exit_code": 1,
+        "output_tail": "                block_seq_indent = l_s - key_indent\n                idx = l_s + 1\n                while line[idx] == ' ':  # this will end as we rstripped\n                    idx += 1\n                if line[idx] == '#':  # comment after -\n                    continue\n                indent = idx - key_indent\n                break\n            if map_indent is None and prev_line_key_only is not None and rline:\n                idx = 0\n>               while line[idx] in ' -':\n                      ^^^^^^^^^\nE               IndexError: string index out of range\n\n.venv/lib/python3.12/site-packages/ruamel/yaml/util.py:181: IndexError\n----------------------------- Captured stdout call -----------------------------\nLocked plan 'frontmatter-example' at revision 1 (1 behavioral test file(s), /tmp/pytest-of-atomrem/pytest-2114/test_promote_keeps_frontmatter0/.maid/plan-locks/frontmatter-example.lock.json)\n=========================== short test summary info ============================\nFAILED tests/cli/test_promote_yaml_frontmatter_example.py::test_promote_keeps_frontmatter_example_and_locked_red_evidence\n1 failed in 0.35s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/manifest.py:function:cmd_manifest",
+      "maid_runner/cli/commands/manifest.py:function:cmd_manifest:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/manifest.py:function:cmd_manifest:kind=function",
+      "maid_runner/cli/commands/manifest.py:function:cmd_manifest:returns=int"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/cli/commands/manifest.py"
+      ],
+      "read": [
+        "maid_runner/core/plan_lock.py",
+        "tests/cli/test_promote_yaml_frontmatter_example.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/cli/commands/manifest.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_manifest",
+              "description": "Promote locked manifests containing frontmatter fences in literal descriptions",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/cli/test_promote_yaml_frontmatter_example.py",
+        "maid_runner/core/plan_lock.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_promote_yaml_frontmatter_example.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_promote_yaml_frontmatter_example.py"
+    ],
+    "acceptance_commands": []
+  }
+}

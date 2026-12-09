@@ -472,7 +472,10 @@ def _execute_group_member(
                 fatal = True
             else:
                 exact_error = _exact_transition_error(
-                    identity.file_path, exact_command, exact
+                    identity.file_path,
+                    exact_command,
+                    exact,
+                    member.declaration.manifest_path,
                 )
                 if exact_error is not None:
                     errors.append(exact_error)
@@ -486,7 +489,10 @@ def _execute_group_member(
                     )
         else:
             exact_error = _exact_transition_error(
-                identity.file_path, member.command, transition
+                identity.file_path,
+                member.command,
+                transition,
+                member.declaration.manifest_path,
             )
             if exact_error is not None:
                 errors.append(exact_error)
@@ -539,7 +545,12 @@ def _baseline_failure_worker(
         detected=False,
         duration_ms=baseline.duration_ms,
     )
-    error = _exact_transition_error(identity.file_path, member.command, (baseline,))
+    error = _exact_transition_error(
+        identity.file_path,
+        member.command,
+        (baseline,),
+        member.declaration.manifest_path,
+    )
     assert error is not None
     return KnockoutWorkerResult(
         identity,

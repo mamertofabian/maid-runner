@@ -1,0 +1,136 @@
+{
+  "manifest_path": "manifests/fix-historical-removal-after-file-deletion.manifest.yaml",
+  "manifest_hash": "sha256-contract:3591e89fd3cf951276e9cde31a3e8691fd674f292594450bc66bf838004b0fa6",
+  "test_hashes": {
+    "tests/core/test_superseded_symbol_file_deletion.py": "sha256-pyast:v2:4899f723945f17847561657c9fc0476f309a1b9f6f143c4f194c4284f93cdd9a"
+  },
+  "created_at": "2026-12-09T10:51:26.674004+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:483ce657d41a79c0342bffe4c803cd08753c154e1fa8650de720a91624454dda",
+      "prior_test_hashes": {
+        "tests/core/test_superseded_symbol_file_deletion.py": "sha256-pyast:v2:0cdf3d1a0c84543b8b1d5f978a02621aeba06e40ed1fdd9d6a51f1ad7a6a72d1"
+      },
+      "revised_at": "2026-12-09T10:51:27.266190+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-historical-removal-after-file-deletion.manifest.yaml -> manifests/fix-historical-removal-after-file-deletion.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3591e89fd3cf951276e9cde31a3e8691fd674f292594450bc66bf838004b0fa6",
+      "prior_test_hashes": {
+        "tests/core/test_superseded_symbol_file_deletion.py": "sha256-pyast:v2:0cdf3d1a0c84543b8b1d5f978a02621aeba06e40ed1fdd9d6a51f1ad7a6a72d1"
+      },
+      "revised_at": "2026-12-09T11:16:40.469552+00:00",
+      "reason": "Verify both direct and historical deletion claims when a dangling or looping link still occupies the path",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3591e89fd3cf951276e9cde31a3e8691fd674f292594450bc66bf838004b0fa6",
+      "prior_test_hashes": {
+        "tests/core/test_superseded_symbol_file_deletion.py": "sha256-pyast:v2:e7c1915444f18d0c1908f4c1a4e2f035bfb459c2f47f8b0f9bc603ea84b3e3ed"
+      },
+      "revised_at": "2026-12-09T11:29:48.697585+00:00",
+      "reason": "Preserve members of replacement owners and recognize children absent after parent retirement",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T11:29:49.092515+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_superseded_symbol_file_deletion.py",
+        "exit_code": 1,
+        "output_tail": "        _manifest(directory, \"c\", {\"delete\": [{\"path\": path}]}, supersedes=[\"b\"])\n>       assert (\n            SupersessionAuditor(tmp_path).find_violations(\n                ManifestChain(directory, project_root=tmp_path)\n            )\n            == ()\n        )\nE       AssertionError: assert (Supersession...'interface'),) == ()\nE         \nE         Left contains one more item: SupersessionViolation(superseding_slug='b', superseded_slug='a', superseding_manifest_path='/tmp/pytest-of-atomrem/pyt...l', file_path='parent/module.ts', artifact_key='interface:Contact', artifact_name='Contact', artifact_kind='interface')\nE         Use -v to get more diff\n\ntests/core/test_superseded_symbol_file_deletion.py:124: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_superseded_symbol_file_deletion.py::test_historical_symbol_removals_follow_only_an_effective_descendant_deletion[descendant]\nFAILED tests/core/test_superseded_symbol_file_deletion.py::test_historical_symbol_removals_follow_only_an_effective_descendant_deletion[dangling]\nFAILED tests/core/test_superseded_symbol_file_deletion.py::test_historical_symbol_removals_follow_only_an_effective_descendant_deletion[loop]\nFAILED tests/core/test_superseded_symbol_file_deletion.py::test_later_deletion_preserves_the_member_contract_of_a_replacement_owner\nFAILED tests/core/test_superseded_symbol_file_deletion.py::test_replacing_parent_directory_with_a_file_retires_its_declared_child\n5 failed, 3 passed in 0.21s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-optional-scope-test-locks.lock.json",
+      ".maid/plan-locks/fix-registered-js-assertion-helpers.lock.json",
+      ".maid/plan-locks/fix-verify-stage-failure-packets.lock.json",
+      ".maid/plan-locks/fix-vitest-conditional-suite-discovery.lock.json",
+      "maid_runner/core/_artifact_coverage_cache.py",
+      "maid_runner/core/_command_integrity_test_discovery.py",
+      "maid_runner/core/_knockout_worker.py",
+      "maid_runner/core/_test_assertions.py",
+      "maid_runner/core/artifact_coverage.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/knockout.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/result.py",
+      "maid_runner/validators/_typescript_behavioral.py",
+      "manifests/drafts/add-composite-score-ranking-table-and-in-page-navigation-to-benchmarks-and-move-verbose-local-model-details-to-benchmarks-local-models.manifest.yaml",
+      "manifests/fix-optional-scope-test-locks.manifest.yaml",
+      "manifests/fix-registered-js-assertion-helpers.manifest.yaml",
+      "manifests/fix-verify-stage-failure-packets.manifest.yaml",
+      "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml",
+      "tests/core/test_optional_scope_lock_paths.py",
+      "tests/core/test_verify_report_failure_packet.py",
+      "tests/core/validation/test_registered_assertion_helpers.py",
+      "tests/validators/test_vitest_conditional_suites.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [],
+    "files": {
+      "create": [],
+      "edit": [],
+      "read": [
+        "maid_runner/core/chain.py",
+        "tests/core/test_superseded_symbol_file_deletion.py"
+      ],
+      "scope": [
+        "maid_runner/core/supersession_audit.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "read": [
+        "tests/core/test_superseded_symbol_file_deletion.py",
+        "maid_runner/core/chain.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/supersession_audit.py",
+          "reason": "Audit explicitly removed symbols and their owned members when an active superseding descendant deletes the exact supported source file."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_superseded_symbol_file_deletion.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_superseded_symbol_file_deletion.py"
+    ],
+    "acceptance_commands": []
+  }
+}

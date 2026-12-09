@@ -166,6 +166,22 @@ def _is_suite_callback_scope(node, source: bytes) -> bool:
         return False
 
     base, properties = target
+    if base == "describe" and properties in {("skipIf",), ("runIf",)}:
+        factory = call_node.child_by_field_name("function")
+        if factory is None or factory.type != "call_expression":
+            return False
+        member = factory.child_by_field_name("function")
+        if member is None or member.type != "member_expression":
+            return False
+        owner = member.child_by_field_name("object")
+        predicate = factory.child_by_field_name("arguments")
+        if owner is None or owner.type != "identifier" or predicate is None:
+            return False
+        conditions = [arg for arg in predicate.named_children if arg.type != "comment"]
+        args = [arg for arg in parent.named_children if arg.type != "comment"]
+        # Vitest accepts the options object on either side of the suite body.
+        callbacks = [arg for arg in args[1:] if arg.type in _FUNCTION_SCOPE_NODES]
+        return len(conditions) == 1 and len(args) in (2, 3) and callbacks == [node]
     return _is_suite_target(base, properties)
 
 

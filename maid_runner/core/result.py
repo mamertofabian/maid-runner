@@ -111,12 +111,70 @@ class Location:
 
 
 @dataclass(frozen=True)
+class _FailedCommand:
+    manifest_path: str
+    argv: tuple[str, ...]
+    exit_code: int
+    output_tail: str
+
+    @classmethod
+    def capture(
+        cls,
+        manifest_path: str,
+        argv: tuple[str, ...],
+        exit_code: int,
+        stdout: str,
+        stderr: str,
+    ) -> "_FailedCommand":
+        # Keep each stream independently so a long stderr warning cannot displace
+        # the stdout assertion, or vice versa.
+        tails = [
+            "\n".join(stream[-2048:].splitlines()[-25:])
+            for stream in (stdout, stderr)
+            if stream
+        ]
+        return cls(manifest_path, argv, exit_code, "\n".join(tails))
+
+    def to_dict(self) -> dict:
+        return {
+            "manifest_path": self.manifest_path,
+            "argv": list(self.argv),
+            "exit_code": self.exit_code,
+            "output_tail": self.output_tail,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "_FailedCommand":
+        if (
+            not isinstance(data, dict)
+            or set(data) != {"manifest_path", "argv", "exit_code", "output_tail"}
+            or not isinstance(data["output_tail"], str)
+            or len(data["output_tail"]) > 4097
+            or not isinstance(data["manifest_path"], str)
+            or not data["manifest_path"]
+            or not isinstance(data["argv"], list)
+            or not data["argv"]
+            or not all(isinstance(arg, str) for arg in data["argv"])
+            or type(data["exit_code"]) is not int
+            or data["exit_code"] == 0
+        ):
+            raise ValueError("Invalid failed command evidence")
+        return cls(
+            data["manifest_path"],
+            tuple(data["argv"]),
+            data["exit_code"],
+            data["output_tail"],
+        )
+
+
+@dataclass(frozen=True)
 class ValidationError:
     code: ErrorCode
     message: str
     severity: Severity = Severity.ERROR
     location: Optional[Location] = None
     suggestion: Optional[str] = None
+    _failed_command: Optional[_FailedCommand] = None
 
     def to_dict(self) -> dict:
         d: dict = {
@@ -130,6 +188,8 @@ class ValidationError:
                 "line": self.location.line,
                 "column": self.location.column,
             }
+        if self._failed_command is not None:
+            d["failed_command"] = self._failed_command.to_dict()
         if self.suggestion:
             d["suggestion"] = self.suggestion
         return d

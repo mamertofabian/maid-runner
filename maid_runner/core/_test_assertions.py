@@ -15,7 +15,7 @@ from maid_runner.core.result import ErrorCode, Location, Severity, ValidationErr
 _TestAssertionCacheKey = tuple[str, int, int, str]
 _TestAssertionFileSignature = tuple[int, int]
 _JS_TS_TEST_PATTERN = re.compile(
-    r"(?<![\w$.])(?:it|test|fit|xit)\s*\(\s*(['\"])(.*?)\1\s*,\s*(?:async\s*)?"
+    r"""(?<![\w$.])(?:it|test|fit|xit)\s*\(\s*(['"])((?:\\.|(?!\1)[^\\\r\n])*)\1\s*,\s*(?:async\s*)?"""
     r"(?:\(\s*\)\s*=>|function\s*\(\s*\))\s*\{",
     re.DOTALL,
 )
@@ -61,6 +61,7 @@ _JS_TS_EXPECT_MATCHERS = frozenset(
         "toHaveLastResolvedWith",
         "toHaveLastReturnedWith",
         "toHaveLength",
+        "toHaveValue",
         "toHaveNthResolvedWith",
         "toHaveNthReturnedWith",
         "toHaveProperty",
@@ -216,35 +217,27 @@ def check_test_assertions(source: str, test_path: str) -> list[ValidationError]:
                     )
                 )
     elif test_path.endswith((".ts", ".tsx", ".js", ".jsx")):
-        bodies, session = _js_ts_test_bodies(source, test_path)
-        context = None
-        for match, body, opening_byte in bodies:
-            if "expect(" not in body and "assert" not in body.lower():
-                if context is None and session is not None:
-                    context = _js_ts_assertion_context(session)
-                if context is not None and _js_ts_awaits_asserting_helper(
-                    context, opening_byte
-                ):
-                    continue
-                test_name = match.group(2) or "unknown"
-                line = source[: match.start()].count("\n") + 1
-                errors.append(
-                    ValidationError(
-                        code=ErrorCode.MISSING_ASSERTIONS,
-                        message=(
-                            f"Test '{test_name}' has no assertions in {test_path}"
-                        ),
-                        severity=Severity.WARNING,
-                        location=Location(file=test_path, line=line),
-                        suggestion="Add expect() statements to verify behavior",
-                    )
+        session = _parse_js_ts_assertions(source, test_path)
+        if session is None:
+            missing = _js_ts_legacy_missing_assertions(source)
+        else:
+            missing = _js_ts_missing_assertions(session)
+        for label, line in missing:
+            errors.append(
+                ValidationError(
+                    code=ErrorCode.MISSING_ASSERTIONS,
+                    message=f"Test '{label}' has no assertions in {test_path}",
+                    severity=Severity.WARNING,
+                    location=Location(file=test_path, line=line),
+                    suggestion="Add expect() statements to verify behavior",
                 )
+            )
 
     return errors
 
 
 def _parse_js_ts_assertions(source: str, test_path: str) -> Any:
-    """Parse once for both regex shielding and bounded helper recognition."""
+    """Parse registrations, callback bodies and helper bindings in one session."""
     try:
         from tree_sitter import Language, Parser
         import tree_sitter_typescript
@@ -268,50 +261,54 @@ def _parse_js_ts_assertions(source: str, test_path: str) -> Any:
     )
 
 
-def _shield_js_ts_regex_tokens(source: str, session: Any) -> str:
-    """Shield grammar-identified regex tokens without changing character offsets."""
-    if session is None or "/" not in source:
-        return source
+def _js_ts_legacy_missing_assertions(source: str):
+    for match in _JS_TS_TEST_PATTERN.finditer(source):
+        opening = match.end() - 1
+        end = _find_matching_js_ts_brace(source, opening)
+        if end is None:
+            continue
+        body = source[opening + 1 : end]
+        if "expect(" not in body and "assert" not in body.lower():
+            yield match.group(2) or "unknown", source.count("\n", 0, match.start()) + 1
 
-    spans: list[tuple[int, int]] = []
+
+def _js_ts_missing_assertions(session: Any):
+    """Use actual argument nodes so comments and adjacent labels stay independent."""
+    context = None
     pending = [session.tree.root_node]
     while pending:
         node = pending.pop()
-        if node.type == "regex" and not node.has_error:
-            spans.append((node.start_byte, node.end_byte))
-        else:
-            pending.extend(node.named_children)
-
-    # Parse-service spans are byte offsets. Decode each original segment before
-    # shielding so multibyte characters still occupy exactly one Python index.
-    parts: list[str] = []
-    cursor = 0
-    for start, end in sorted(spans):
-        parts.append(session.source_bytes[cursor:start].decode("utf-8"))
-        token = session.source_bytes[start:end].decode("utf-8")
-        parts.append("".join(char if char in "\r\n" else " " for char in token))
-        cursor = end
-    parts.append(session.source_bytes[cursor:].decode("utf-8"))
-    return "".join(parts)
-
-
-def _js_ts_test_bodies(
-    source: str, test_path: str
-) -> tuple[list[tuple[re.Match[str], str, int]], Any]:
-    session = _parse_js_ts_assertions(source, test_path)
-    shielded = _shield_js_ts_regex_tokens(source, session)
-    bodies: list[tuple[re.Match[str], str, int]] = []
-    previous_char = 0
-    previous_byte = 0
-    for match in _JS_TS_TEST_PATTERN.finditer(shielded):
-        opening_brace = match.end() - 1
-        closing_brace = _find_matching_js_ts_brace(shielded, opening_brace)
-        if closing_brace is None:
+        pending.extend(reversed(node.named_children))
+        if node.type != "call_expression":
             continue
-        previous_byte += len(source[previous_char:opening_brace].encode("utf-8"))
-        previous_char = opening_brace
-        bodies.append((match, source[opening_brace + 1 : closing_brace], previous_byte))
-    return bodies, session
+        callee = node.child_by_field_name("function")
+        if (
+            callee is None
+            or callee.type != "identifier"
+            or callee.text not in {b"it", b"test", b"fit", b"xit"}
+        ):
+            continue
+        arguments = node.child_by_field_name("arguments")
+        args = _js_ts_code_children(arguments) if arguments is not None else []
+        if len(args) < 2 or args[0].type != "string":
+            continue
+        callback = args[1]
+        if callback.type != "identifier":
+            # Keep the existing direct zero-argument callback surface. Named
+            # registrations above may refer to either declarations or const callbacks.
+            params = callback.child_by_field_name("parameters")
+            if (
+                callback.type not in {"arrow_function", "function_expression"}
+                or params is None
+                or _js_ts_code_children(params)
+            ):
+                continue
+        if context is None:
+            context = _js_ts_assertion_context(session)
+        if not _js_ts_callback_asserts(context, callback):
+            yield args[0].text[1:-1].decode("utf-8") or "unknown", node.start_point[
+                0
+            ] + 1
 
 
 @dataclass
@@ -319,10 +316,11 @@ class _JsTsAssertionContext:
     session: Any
     writes: dict[bytes, list[Any]]
     global_writes: set[bytes]
+    imported_names: dict[int, set[bytes]]
     escaped_identifiers: bool
     unknown_global_write: bool
     scopes: dict[int, tuple[dict[bytes, list[Any]], set[bytes]]]
-    matcher_results: dict[int, bool]
+    matcher_results: dict[tuple[int, bool], bool]
     write_results: dict[tuple[int, bytes], bool]
 
 
@@ -467,7 +465,9 @@ def _js_ts_assertion_context(session: Any) -> _JsTsAssertionContext:
         pending.extend(node.named_children)
     for nodes in writes.values():
         nodes.sort(key=lambda item: item.start_byte)
-    context = _JsTsAssertionContext(session, writes, set(), escaped, False, {}, {}, {})
+    context = _JsTsAssertionContext(
+        session, writes, set(), {}, escaped, False, {}, {}, {}
+    )
     for target in targets:
         global_names, unknown = _js_ts_global_writes(context, target)
         context.global_writes.update(global_names)
@@ -492,81 +492,179 @@ def _js_ts_is_optional(node: Any) -> bool:
     return any(child.type in {"?.", "optional_chain"} for child in node.children)
 
 
-def _js_ts_awaits_asserting_helper(
-    context: _JsTsAssertionContext, opening_byte: int
-) -> bool:
-    if context.escaped_identifiers:
+def _js_ts_marker_call(token: Any, body: Any) -> bool:
+    """Require an actual assertion or matcher call within a registered named body."""
+    if token.type not in {"identifier", "property_identifier"}:
         return False
-    body = context.session.tree.root_node.descendant_for_byte_range(
-        opening_byte, opening_byte + 1
-    )
-    while body is not None and body.type != "statement_block":
-        body = body.parent
-    if body is None or body.start_byte != opening_byte or body.has_error:
-        return False
-
-    callback = body.parent
-    if callback is None or callback.type not in {
-        "arrow_function",
-        "function_expression",
-    }:
-        return False
-    if _js_ts_registration_scope(callback, {"it", "test", "fit", "xit"}) is None:
-        return False
-
-    for statement in body.named_children:
-        expressions = []
-        if statement.type in {"expression_statement", "return_statement"}:
-            expressions = _js_ts_code_children(statement)[:1]
-        elif statement.type in {"lexical_declaration", "variable_declaration"}:
-            expressions = [
-                value
-                for declaration in statement.named_children
-                if declaration.type == "variable_declarator"
-                if (value := declaration.child_by_field_name("value")) is not None
-            ]
-        for expression in expressions:
-            if _js_ts_awaited_helper_asserts(context, body, expression):
-                return True
-    return False
-
-
-def _js_ts_awaited_helper_asserts(
-    context: _JsTsAssertionContext, body: Any, expression: Any
-) -> bool:
-    expression = _js_ts_unwrap_parentheses(expression)
+    value = token
+    # A selector such as chai.assert.equal or vitest.expect can start at a property.
+    while value.parent is not None and value.parent.type == "member_expression":
+        value = value.parent
+    call = value.parent
     if (
-        expression is not None
-        and expression.type == "await_expression"
-        and _js_ts_code_children(expression)
+        call is None
+        or call.type != "call_expression"
+        or call.child_by_field_name("function") != value
     ):
-        call = _js_ts_unwrap_parentheses(_js_ts_code_children(expression)[0])
-        if call is None:
+        return False
+    if token.text == b"expect":
+        # Creating an expectation is only the receiver of the matcher.
+        value = call
+        while value.parent is not None and value.parent.type == "member_expression":
+            value = value.parent
+        if (
+            value == call
+            or value.parent is None
+            or value.parent.type != "call_expression"
+        ):
             return False
-        if call.type != "call_expression" or call.has_error or _js_ts_is_optional(call):
+    # A nested function declaration or stored closure is a separate body.
+    current = call
+    while current != body and current.parent is not None:
+        if (
+            current.type
+            in {"function_declaration", "arrow_function", "function_expression"}
+            and current.parent.type != "arguments"
+        ):
             return False
-        name = _js_ts_unwrap_parentheses(call.child_by_field_name("function"))
-        if name is None or name.type != "identifier":
-            return False
-        helper = _js_ts_resolve_helper(context, body, name.text)
-        if helper is not None:
-            key = helper.id
-            if key not in context.matcher_results:
-                context.matcher_results[key] = _js_ts_helper_has_matcher(
-                    context, helper
-                )
-            return context.matcher_results[key]
+        current = current.parent
+    return current == body
+
+
+def _js_ts_registered_marker(
+    context: _JsTsAssertionContext, body: Any, *, named: bool
+) -> bool:
+    """Preserve direct markers while deferring local callable names to helper checks."""
+    text = body.text
+    for marker in re.finditer(rb"expect(?=\()|(?i:assert)", text):
+        start = body.start_byte + marker.start()
+        token = body.descendant_for_byte_range(start, start + 1)
+        if named and not _js_ts_marker_call(token, body):
+            continue
+        # A member's property token does not refer to a local variable.
+        parent = token.parent
+        if (
+            parent is not None
+            and parent.type == "member_expression"
+            and parent.child_by_field_name("property") == token
+        ):
+            return True
+        # A local identifier is only a binding, even at its declaration. Keep
+        # external assertion APIs on the established direct-marker path.
+        name = token.text
+        scope = token.parent
+        while scope is not None:
+            if _js_ts_node_binds_name(context, scope, name):
+                if name in context.imported_names.get(scope.id, ()):
+                    return True
+                break
+            scope = scope.parent
+        else:
+            return True
     return False
 
 
-def _js_ts_registration_scope(callback: Any, names: set[str]) -> Any:
-    """Return the scope containing a direct test/suite registration callback."""
+def _js_ts_callback_asserts(context: _JsTsAssertionContext, callback: Any) -> bool:
+    named = callback.type == "identifier"
+    if named:
+        if context.escaped_identifiers:
+            return False
+        scope = _js_ts_enclosing_scope(context, callback, callback.text)
+        callback = _js_ts_resolve_helper(
+            context, scope, callback.text, registration=callback
+        )
+        if callback is None:
+            return False
+    body = callback.child_by_field_name("body")
+    if body is None:
+        return False
+    if _js_ts_registered_marker(context, body, named=named):
+        return True
+    if context.escaped_identifiers or body.has_error:
+        return False
+    return _js_ts_registered_body_asserts(context, callback)
+
+
+def _js_ts_direct_expressions(body: Any, *, include_initializers: bool = False):
+    """Yield direct expressions and whether their value is returned to the caller."""
+    if body.type != "statement_block":
+        yield body, True  # An expression-bodied arrow returns the expression.
+        return
+    for statement in body.named_children:
+        if statement.type in {"expression_statement", "return_statement"}:
+            for expression in _js_ts_code_children(statement)[:1]:
+                yield expression, statement.type == "return_statement"
+        elif include_initializers and statement.type in {
+            "lexical_declaration",
+            "variable_declaration",
+        }:
+            for declaration in statement.named_children:
+                if declaration.type == "variable_declarator":
+                    value = declaration.child_by_field_name("value")
+                    if value is not None:
+                        yield value, False
+
+
+def _js_ts_registered_body_asserts(
+    context: _JsTsAssertionContext, callback: Any
+) -> bool:
+    if _js_ts_cached_matcher(context, callback):
+        return True
+    body = callback.child_by_field_name("body")
+    return body is not None and any(
+        _js_ts_direct_helper_asserts(context, body, expression, returned=returned)
+        for expression, returned in _js_ts_direct_expressions(
+            body, include_initializers=True
+        )
+    )
+
+
+def _js_ts_direct_helper_asserts(
+    context: _JsTsAssertionContext, body: Any, expression: Any, *, returned: bool
+) -> bool:
+    call = _js_ts_unwrap_parentheses(expression)
+    awaited = call is not None and call.type == "await_expression"
+    if awaited:
+        children = _js_ts_code_children(call)
+        call = _js_ts_unwrap_parentheses(children[0]) if children else None
+    if (
+        call is None
+        or call.type != "call_expression"
+        or call.has_error
+        or _js_ts_is_optional(call)
+    ):
+        return False
+    name = _js_ts_unwrap_parentheses(call.child_by_field_name("function"))
+    if name is None or name.type != "identifier":
+        return False
+    helper = _js_ts_resolve_helper(context, body, name.text)
+    if helper is None or (
+        not (awaited or returned)
+        and any(child.type == "async" for child in helper.children)
+    ):
+        return False
+    return _js_ts_cached_matcher(context, helper, observes_promise=awaited or returned)
+
+
+def _js_ts_cached_matcher(
+    context: _JsTsAssertionContext, helper: Any, *, observes_promise: bool = True
+) -> bool:
+    key = (helper.id, observes_promise)
+    if key not in context.matcher_results:
+        context.matcher_results[key] = _js_ts_helper_has_matcher(
+            context, helper, observes_promise
+        )
+    return context.matcher_results[key]
+
+
+def _js_ts_is_registration_callback(callback: Any) -> bool:
+    """Identify a test or suite callback from the owning call expression."""
     arguments = callback.parent
     call = arguments.parent if arguments is not None else None
     if arguments is None or arguments.type != "arguments":
-        return None
+        return False
     if call is None or call.type != "call_expression":
-        return None
+        return False
     callee = call.child_by_field_name("function")
     # A suite may use chained modifiers or modifier factories such as each(...).
     while callee is not None:
@@ -581,7 +679,7 @@ def _js_ts_registration_scope(callback: Any, names: set[str]) -> Any:
                 or prop is None
                 or prop.text not in {b"each", b"for", b"runIf", b"skipIf"}
             ):
-                return None
+                return False
             callee = factory
         elif callee.type == "member_expression":
             prop = callee.child_by_field_name("property")
@@ -597,41 +695,13 @@ def _js_ts_registration_scope(callback: Any, names: set[str]) -> Any:
                 b"shuffle",
                 b"todo",
             }:
-                return None
+                return False
             callee = callee.child_by_field_name("object")
         else:
             break
     if callee is None or callee.type != "identifier":
-        return None
-    if callee.text.decode("utf-8") not in names:
-        return None
-    value = call
-    while value.parent is not None and value.parent.type == "parenthesized_expression":
-        value = value.parent
-    statement = value.parent
-    if statement is not None and statement.type == "variable_declarator":
-        if statement.child_by_field_name("value") != value:
-            return None
-        statement = statement.parent
-    elif statement is not None and statement.type == "assignment_expression":
-        if statement.child_by_field_name("right") != value:
-            return None
-        statement = statement.parent
-    if statement is None or statement.type not in {
-        "expression_statement",
-        "return_statement",
-        "lexical_declaration",
-        "variable_declaration",
-    }:
-        return None
-    if statement.parent is not None and statement.parent.type == "export_statement":
-        statement = statement.parent
-    scope = statement.parent
-    return (
-        scope
-        if scope is not None and scope.type in {"program", "statement_block"}
-        else None
-    )
+        return False
+    return callee.text in {b"it", b"test", b"fit", b"xit", b"describe", b"suite"}
 
 
 def _js_ts_callback_binds(callback: Any, name: bytes) -> bool:
@@ -671,6 +741,29 @@ def _js_ts_import_bindings(node: Any) -> set[bytes]:
     return bindings
 
 
+def _js_ts_module_load(value: Any) -> bool:
+    """Recognize direct CommonJS loads and property selection from their result."""
+    value = _js_ts_unwrap_parentheses(value)
+    while value is not None and value.type in {
+        "member_expression",
+        "subscript_expression",
+    }:
+        value = _js_ts_unwrap_parentheses(value.child_by_field_name("object"))
+    if value is None or value.type != "call_expression":
+        return False
+    callee = value.child_by_field_name("function")
+    args = value.child_by_field_name("arguments")
+    if (
+        callee is None
+        or callee.type != "identifier"
+        or callee.text != b"require"
+        or args is None
+    ):
+        return False
+    arguments = _js_ts_code_children(args)
+    return len(arguments) == 1 and arguments[0].type == "string"
+
+
 def _js_ts_scope_bindings(
     context: _JsTsAssertionContext, scope: Any
 ) -> tuple[dict[bytes, list[Any]], set[bytes]]:
@@ -680,6 +773,7 @@ def _js_ts_scope_bindings(
         return context.scopes[key]
     helpers: dict[bytes, list[Any]] = {}
     blocked: set[bytes] = set()
+    imported: set[bytes] = set()
     parent = scope.parent
     function_scope = scope.type == "program" or (
         parent is not None
@@ -744,7 +838,9 @@ def _js_ts_scope_bindings(
             continue
         if node.type == "import_statement":
             if depth == 0:
-                blocked.update(_js_ts_import_bindings(node))
+                names = _js_ts_import_bindings(node)
+                imported.update(names)
+                blocked.update(names)
             continue
         if node.type == "variable_declarator":
             declared = node.child_by_field_name("name")
@@ -755,7 +851,22 @@ def _js_ts_scope_bindings(
             if declared is not None and (
                 (is_var and function_scope) or (not is_var and depth == 0)
             ):
-                blocked.update(_js_ts_binding_names(declared))
+                value = node.child_by_field_name("value")
+                if (
+                    declared.type == "identifier"
+                    and declaration.type == "lexical_declaration"
+                    and getattr(declaration.child_by_field_name("kind"), "type", None)
+                    == "const"
+                    and value is not None
+                    and value.type in {"arrow_function", "function_expression"}
+                    and _js_ts_function_scope(value) == scope
+                ):
+                    helpers.setdefault(declared.text, []).append(value)
+                else:
+                    names = _js_ts_binding_names(declared)
+                    blocked.update(names)
+                    if _js_ts_module_load(value):
+                        imported.update(names)
         if node.type == "for_in_statement" and function_scope:
             if any(child.type == "var" for child in node.children):
                 declared = node.child_by_field_name("left")
@@ -763,6 +874,7 @@ def _js_ts_scope_bindings(
                     blocked.update(_js_ts_binding_names(declared))
         pending.extend((child, depth) for child in node.named_children)
     context.scopes[key] = (helpers, blocked)
+    context.imported_names[key] = imported
     return helpers, blocked
 
 
@@ -883,16 +995,48 @@ def _js_ts_writes_affect(
     return False
 
 
+def _js_ts_function_scope(function: Any) -> Any:
+    """Find the enclosing scope of a direct declaration, const callback or registration."""
+    owner = function.parent
+    if owner is None:
+        return None
+    if owner.type == "variable_declarator" and owner.parent is not None:
+        owner = owner.parent.parent
+    if owner is not None and owner.type == "export_statement":
+        owner = owner.parent
+    return (
+        owner
+        if owner is not None and owner.type in {"program", "statement_block"}
+        else None
+    )
+
+
+def _js_ts_outer_scope(context: _JsTsAssertionContext, scope: Any, name: bytes) -> Any:
+    parent = scope.parent
+    if parent is not None and parent.type in {
+        "arrow_function",
+        "function_expression",
+        "function_declaration",
+    }:
+        if _js_ts_callback_binds(parent, name):
+            return None
+        if _js_ts_is_registration_callback(parent):
+            return _js_ts_enclosing_scope(context, parent, name)
+        return _js_ts_function_scope(parent)
+    return _js_ts_enclosing_scope(context, scope, name)
+
+
 def _js_ts_resolve_helper(
-    context: _JsTsAssertionContext, body: Any, name: bytes
+    context: _JsTsAssertionContext, body: Any, name: bytes, *, registration: Any = None
 ) -> Any:
     scope = body
     while scope is not None:
-        callback = scope.parent if scope.type == "statement_block" else None
+        owner = scope.parent
         if (
-            callback is not None
-            and callback.type in {"arrow_function", "function_expression"}
-            and _js_ts_callback_binds(callback, name)
+            owner is not None
+            and owner.type
+            in {"arrow_function", "function_expression", "function_declaration"}
+            and _js_ts_callback_binds(owner, name)
         ):
             return None
         helpers, blocked = _js_ts_scope_bindings(context, scope)
@@ -900,64 +1044,73 @@ def _js_ts_resolve_helper(
         if name in blocked or len(candidates) > 1:
             return None
         if candidates:
-            if candidates[0].has_error or _js_ts_writes_affect(context, name, scope):
+            helper = candidates[0]
+            if helper.type != "function_declaration" and (
+                registration is None or helper.end_byte > registration.start_byte
+            ):
                 return None
-            return candidates[0]
-        if scope.type == "program" or callback is None:
-            return None
-        if callback.type in {"arrow_function", "function_expression"}:
-            scope = _js_ts_registration_scope(
-                callback, {"it", "test", "fit", "xit", "describe", "suite"}
-            )
-        else:
-            scope = _js_ts_enclosing_scope(context, scope, name)
+            if helper.has_error or _js_ts_writes_affect(context, name, scope):
+                return None
+            return helper
+        scope = _js_ts_outer_scope(context, scope, name)
     return None
 
 
-def _js_ts_expect_is_unshadowed(context: _JsTsAssertionContext, helper: Any) -> bool:
-    if _js_ts_callback_binds(helper, b"expect"):
+def _js_ts_assertion_api_is_unshadowed(
+    context: _JsTsAssertionContext, helper: Any, name: bytes
+) -> bool:
+    if _js_ts_callback_binds(helper, name):
         return False
     scope = helper.child_by_field_name("body")
     while scope is not None:
         helpers, blocked = _js_ts_scope_bindings(context, scope)
-        if b"expect" in blocked or b"expect" in helpers:
+        if name in blocked or name in helpers:
             return False
         if scope.type == "program":
-            return not _js_ts_writes_affect(context, b"expect", scope)
-        parent = scope.parent
-        if parent is None:
-            return False
-        if parent.type in {"arrow_function", "function_expression"}:
-            if _js_ts_callback_binds(parent, b"expect"):
-                return False
-            scope = _js_ts_registration_scope(parent, {"describe", "suite"})
-        elif parent == helper:
-            scope = parent.parent
-            if scope is not None and scope.type == "export_statement":
-                scope = scope.parent
-        else:
-            scope = _js_ts_enclosing_scope(context, scope, b"expect")
+            return not _js_ts_writes_affect(context, name, scope)
+        scope = _js_ts_outer_scope(context, scope, name)
     return False
 
 
-def _js_ts_helper_has_matcher(context: _JsTsAssertionContext, helper: Any) -> bool:
-    body = helper.child_by_field_name("body")
-    if body is None or body.type != "statement_block":
-        return False
-    if not _js_ts_expect_is_unshadowed(context, helper):
-        return False
-    for statement in body.named_children:
-        children = _js_ts_code_children(statement)
+def _js_ts_has_cypress_assertion(call: Any) -> bool:
+    """Find a string should assertion anywhere in a chain rooted at cy."""
+    found = False
+    while call is not None and call.type == "call_expression":
+        method = call.child_by_field_name("function")
         if (
-            statement.type not in {"expression_statement", "return_statement"}
-            or not children
+            method is None
+            or method.type != "member_expression"
+            or _js_ts_is_optional(method)
+            or _js_ts_is_optional(call)
         ):
-            continue
-        expression = _js_ts_unwrap_parentheses(children[0])
+            return False
+        receiver = _js_ts_unwrap_parentheses(method.child_by_field_name("object"))
+        if receiver is None:
+            return False
+        if receiver.type == "identifier":
+            return found and receiver.text == b"cy"
+        prop = method.child_by_field_name("property")
+        if prop is not None and prop.text == b"should":
+            args = _js_ts_code_children(call.child_by_field_name("arguments"))
+            if args and args[0].type == "string" and len(args[0].text) > 2:
+                found = True
+        call = receiver
+    return False
+
+
+def _js_ts_helper_has_matcher(
+    context: _JsTsAssertionContext, helper: Any, observes_promise: bool
+) -> bool:
+    body = helper.child_by_field_name("body")
+    if body is None:
+        return False
+    for expression, returned in _js_ts_direct_expressions(body):
+        expression = _js_ts_unwrap_parentheses(expression)
         if expression is None:
             continue
         children = _js_ts_code_children(expression)
-        if expression.type == "await_expression" and children:
+        awaited = expression.type == "await_expression"
+        if awaited and children:
             expression = _js_ts_unwrap_parentheses(children[0])
         if expression is None:
             continue
@@ -975,6 +1128,10 @@ def _js_ts_helper_has_matcher(context: _JsTsAssertionContext, helper: Any) -> bo
         ):
             continue
         property_node = matcher.child_by_field_name("property")
+        if _js_ts_has_cypress_assertion(
+            expression
+        ) and _js_ts_assertion_api_is_unshadowed(context, helper, b"cy"):
+            return True
         if property_node is None or property_node.text not in _JS_TS_EXPECT_MATCHERS:
             continue
         receiver = _js_ts_unwrap_parentheses(matcher.child_by_field_name("object"))
@@ -987,6 +1144,10 @@ def _js_ts_helper_has_matcher(context: _JsTsAssertionContext, helper: Any) -> bo
                 b"resolves",
                 b"rejects",
             }:
+                break
+            if modifier.text in {b"resolves", b"rejects"} and not (
+                observes_promise and (awaited or returned)
+            ):
                 break
             receiver = _js_ts_unwrap_parentheses(receiver.child_by_field_name("object"))
         if (
@@ -1001,6 +1162,7 @@ def _js_ts_helper_has_matcher(context: _JsTsAssertionContext, helper: Any) -> bo
             expect is not None
             and expect.type == "identifier"
             and expect.text == b"expect"
+            and _js_ts_assertion_api_is_unshadowed(context, helper, b"expect")
             and arguments is not None
             and bool(_js_ts_code_children(arguments))
         ):

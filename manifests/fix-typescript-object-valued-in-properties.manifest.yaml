@@ -1,0 +1,81 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Parse generated object-valued TypeScript properties followed by in_-prefixed members
+type: fix
+description: Recover valid member boundaries in generated declarations when the TypeScript grammar merges the next identifier into an object-valued property. Preserve actual names, types, original byte positions and independent syntax errors. Cover required, optional and consecutive members in TS and TSX.
+temptations:
+- risk: Mask every in_ identifier or accept a malformed object.
+  instead: Use the parser-established property boundary and reparse the same-width change. Keep genuine syntax errors visible.
+files:
+  edit:
+  - path: maid_runner/validators/_typescript_parse.py
+    artifacts:
+    - kind: function
+      name: parse_typescript_source
+      args:
+      - name: source
+        type: str
+      - name: file_path
+        type: Union[str, Path]
+      - name: ts_parser
+        type: Parser
+      - name: tsx_parser
+        type: Parser
+      returns: TypeScriptParseSession
+      description: Recover the bounded spilled property-header grammar shape alongside existing same-width repairs, preserving original bytes and genuine diagnostics.
+  read:
+  - tests/validators/test_object_valued_in_properties.py
+  - maid_runner/validators/typescript.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/validators/test_object_valued_in_properties.py
+created: '2026-12-09T06:51:54Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T07:17:56Z'
+  summary: Generated TS and TSX declarations with object-valued members followed by in_-prefixed
+    names retain the original names, types and positions. The public snapshot command recovered eight
+    artifacts from each of the two reported source revisions.
+  lessons:
+  - lesson_type: validation
+    summary: The grammar can split consecutive members into statement labels. Confirm member identities
+      in a trial parse and check independent JSX diagnostics on the accepted tree after all repairs.
+    paths:
+    - maid_runner/validators/_typescript_parse.py
+    - tests/validators/test_object_valued_in_properties.py
+  review_notes:
+  - source: independent-change_review
+    severity: ready
+    summary: Review uncovered child member names after comments, alternating and parenthesized types,
+      and a JSX mismatch after optional-member recovery. Executable regressions now cover these cases.
+      Independent implementation review returned ready.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/validators/test_object_valued_in_properties.py
+    status: passed
+    summary: 21 contract cases passed in the focused regression run.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/fix-typescript-object-valued-in-properties.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: The promoted public artifact contract passed implementation validation.

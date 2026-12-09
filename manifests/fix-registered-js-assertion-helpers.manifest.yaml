@@ -1,0 +1,68 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Recognize assertions in named test callbacks, synchronous helpers and Cypress chains
+type: fix
+description: Check each literal test label independently, with its own location. Resolve same-file named callbacks and direct synchronous helper calls using scoped parser evidence. Recognize toHaveValue and direct Cypress chains with string assertions. Keep async calls that are neither returned nor awaited, shadowed bindings and assertion-free callbacks visible.
+temptations:
+- risk: Accept arbitrary .should calls or borrow an assertion from the next registration.
+  instead: Bound the match to the current registration and require an unshadowed Cypress root or a resolved asserting helper.
+files:
+  read:
+  - tests/core/validation/test_registered_assertion_helpers.py
+  - maid_runner/validators/_typescript_parse.py
+  edit:
+  - path: maid_runner/core/_test_assertions.py
+    artifacts:
+    - kind: function
+      name: check_test_assertions
+      args:
+      - name: source
+        type: str
+      - name: test_path
+        type: str
+      returns: list[ValidationError]
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/core/validation/test_registered_assertion_helpers.py
+created: '2026-12-09T10:53:10Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T11:43:29Z'
+  summary: JS and TS assertion checks preserve each registration’s label and line and recognize named
+    callbacks, synchronous helpers, returned promises and Cypress string assertions.
+  lessons:
+  - lesson_type: validation
+    summary: Pair real callback examples with adjacent empty callbacks, detached promises, shadowed bindings
+      and registration text in comments or strings.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Independent read-only implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/validation/test_registered_assertion_helpers.py
+    status: passed
+    summary: Checked the original Life Dashboard helper patterns and Cypress assertions, named function
+      and const callbacks, timeouts, detached promises, returned helpers and source locations.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 repository-declared commands passed.

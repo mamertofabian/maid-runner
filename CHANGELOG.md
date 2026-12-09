@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.29.2] - 2026-12-09
+
+### Fixed
+
+- `maid plan revise --stash-implementation` preserves staged and unstaged changes to tracked files in ignored directories. It detects directory replacements that would prevent Git from restoring the original state.
+- `maid manifest promote` preserves literal YAML frontmatter examples inside manifest descriptions.
+- The TypeScript collector recognizes `in_`-prefixed members after object-valued properties in generated declarations and preserves their source positions.
+- The supersession audit honors an explicit symbol removal when a later contract deletes the file. Unaccounted-for symbols still produce E110.
+- Vitest discovery finds tests inside `describe.skipIf` and `describe.runIf` suites, including suites that take an options argument.
+- JavaScript and TypeScript assertion checks recognize same-file named test callbacks, synchronous helpers, returned promises, and Cypress `.should()` string assertions.
+- Plan locks allow an unused test path listed only under `files.scope` to be absent. Tests required by a command or previously pinned under retained scope stay protected.
+- Verification failure packets identify the failing stage. For coverage and knockout command failures they include the manifest, exact arguments, exit status, and bounded output from both stdout and stderr.
+
 ## [2.29.1] - 2026-12-02
 
 ### Fixed
@@ -1413,7 +1426,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.2...HEAD
+[2.29.2]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...v2.29.2
 [2.29.1]: https://github.com/mamertofabian/maid-runner/compare/v2.29.0...v2.29.1
 [2.29.0]: https://github.com/mamertofabian/maid-runner/compare/v2.28.1...v2.29.0
 [2.28.1]: https://github.com/mamertofabian/maid-runner/compare/v2.28.0...v2.28.1

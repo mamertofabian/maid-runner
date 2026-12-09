@@ -559,7 +559,17 @@ def revise_plan_lock(
     if not reason or not reason.strip():
         raise ValueError("Plan-lock revision requires a non-empty reason")
     fresh = create_plan_lock(manifest_path, project_root, agent=existing.agent)
-    new_contract = _manifest_contract(load_manifest(manifest_path), project_root)
+    manifest = load_manifest(manifest_path)
+    scopes = {Path(entry.path) for entry in manifest.files_scope}
+    for previously_pinned in existing.test_hashes.keys() - fresh.test_hashes.keys():
+        path = Path(previously_pinned)
+        if (path in scopes or not scopes.isdisjoint(path.parents)) and not (
+            project_root / path
+        ).is_file():
+            raise FileNotFoundError(
+                f"Behavioral test file not found: {project_root / path}"
+            )
+    new_contract = _manifest_contract(manifest, project_root)
     entry = PlanLockRevision(
         prior_manifest_hash=existing.manifest_hash,
         prior_test_hashes=dict(existing.test_hashes),

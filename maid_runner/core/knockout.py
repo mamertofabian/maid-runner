@@ -27,6 +27,7 @@ from maid_runner.core.result import (
     Location,
     Severity,
     TestRunResult,
+    _FailedCommand,
     ValidationError,
 )
 from maid_runner.core.runtime_evidence import (
@@ -1309,7 +1310,7 @@ def _run_differential_declaration(
                 errors.append(transition_error)
                 break
             exact_error = _exact_transition_error(
-                identity.file_path, command, transition
+                identity.file_path, command, transition, declaration.manifest_path
             )
             if exact_error is not None:
                 errors.append(exact_error)
@@ -1655,29 +1656,29 @@ def _exact_transition_error(
     file_path: str,
     command: tuple[str, ...],
     transition: tuple[TestRunResult, ...],
+    manifest_path: str,
 ) -> ValidationError | None:
-    rendered = " ".join(command)
-    baseline = transition[0]
-    if baseline.exit_code != 0:
-        return _harness_error(
-            file_path,
-            f"Knockout baseline command failed before mutation ({rendered}).",
-        )
-    mutant = transition[1]
-    if mutant.exit_code < 0:
-        return _harness_error(
-            file_path,
-            f"Knockout mutant command could not complete ({rendered}).",
-        )
-    if len(transition) < 3:
+    if transition[0].exit_code != 0:
+        failed = transition[0]
+        reason = "baseline command failed before mutation"
+    elif transition[1].exit_code < 0:
+        failed = transition[1]
+        reason = "mutant command could not complete"
+    elif len(transition) == 3 and transition[2].exit_code != 0:
+        failed = transition[2]
+        reason = "restored command failed after mutation"
+    else:
         return None
-    restored = transition[2]
-    if restored.exit_code != 0:
-        return _harness_error(
-            file_path,
-            f"Knockout restored command failed after mutation ({rendered}).",
-        )
-    return None
+    evidence = _FailedCommand.capture(
+        manifest_path, command, failed.exit_code, failed.stdout, failed.stderr
+    )
+    return ValidationError(
+        code=ErrorCode.KNOCKOUT_HARNESS_FAILURE,
+        message=f"Knockout {reason} ({' '.join(command)}).",
+        location=Location(file=file_path),
+        suggestion=evidence.output_tail or None,
+        _failed_command=evidence,
+    )
 
 
 def _proof(

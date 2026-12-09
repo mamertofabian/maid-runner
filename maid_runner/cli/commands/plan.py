@@ -1073,6 +1073,7 @@ def _cmd_plan_revise_with_stashed_implementation(
             )
             return 2
 
+        _check_stash_directories(ctx.project_root, target_paths, dirty_entries)
         dirty_target_entries = [
             entry for entry in dirty_entries if entry.path in set(target_paths)
         ]
@@ -1118,21 +1119,18 @@ def _cmd_plan_revise_with_stashed_implementation(
             )
             return 2
 
+        dirty_target_paths = tuple(entry.path for entry in dirty_target_entries)
+        stash_options = _stash_path_options(ctx.project_root, dirty_target_entries)
         before_stash_hashes = {
             entry.commit_hash for entry in _git_stash_entries(ctx.project_root)
         }
-        dirty_target_paths = tuple(
-            entry.path
-            for entry in dirty_target_entries
-            if entry.path in set(target_paths)
-        )
         original_target_modes = _stash_target_modes(ctx.project_root, target_paths)
         stash_message = f"maid plan revise --stash-implementation {uuid.uuid4().hex}"
         _git(
             ctx.project_root,
             "stash",
             "push",
-            "--include-untracked",
+            *stash_options,
             "--message",
             stash_message,
             "--",
@@ -1368,9 +1366,8 @@ class _StashEntry:
 def _git(project_root: Path, *args: str) -> str:
     try:
         result = subprocess.run(
-            ["git", *args],
+            ["git", "--literal-pathspecs", *args],
             cwd=project_root,
-            text=True,
             capture_output=True,
             check=False,
             timeout=30,
@@ -1380,12 +1377,53 @@ def _git(project_root: Path, *args: str) -> str:
             "--stash-implementation requires available Git metadata."
         ) from exc
     if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()
+        detail = os.fsdecode(result.stderr or result.stdout).strip()
         raise _GitCommandError(
             "--stash-implementation git command failed"
             + (f": {detail}" if detail else ".")
         )
-    return result.stdout
+    return os.fsdecode(result.stdout)
+
+
+def _check_stash_directories(
+    root: Path, target_paths: tuple[str, ...], dirty_entries: tuple[_DirtyEntry, ...]
+) -> None:
+    """Git may omit ignored children of a tracked link replaced by a directory."""
+    affected = set(target_paths)
+    for path in target_paths:
+        affected.update(parent.as_posix() for parent in Path(path).parents)
+    for entry in dirty_entries:
+        if entry.path not in affected:
+            continue
+        target = root / entry.path
+        if not target.is_symlink() and target.is_dir():
+            raise _GitCommandError(
+                f"--stash-implementation cannot safely stash directory {entry.path}. "
+                "Keep the directory transition intact and capture red evidence "
+                "in a separate worktree."
+            )
+
+
+def _stash_path_options(root: Path, entries: list[_DirtyEntry]) -> tuple[str, ...]:
+    """Choose a stash mode for exact file paths before Git can change the index."""
+    tracked = [entry.path for entry in entries if entry.index_status != "?"]
+    if len(tracked) == len(entries):
+        return ()
+    if tracked and _git(
+        root,
+        "ls-files",
+        "--cached",
+        "--ignored",
+        "--exclude-standard",
+        "-z",
+        "--",
+        *tracked,
+    ):
+        # With -u Git can create the stash and stage its contents before
+        # refusing a tracked path under an ignored directory. -a handles that
+        # path. The caller supplies only literal, individually selected files.
+        return ("--all",)
+    return ("--include-untracked",)
 
 
 def _git_dirty_entries(project_root: Path) -> tuple[_DirtyEntry, ...]:
@@ -1395,24 +1433,20 @@ def _git_dirty_entries(project_root: Path) -> tuple[_DirtyEntry, ...]:
         "status",
         "--porcelain=v1",
         "-z",
+        # Preserve both paths of a staged rename as separate index changes.
+        "--no-renames",
         "--untracked-files=all",
     )
-    parts = [part for part in output.split("\0") if part]
     entries: list[_DirtyEntry] = []
-    i = 0
-    while i < len(parts):
-        item = parts[i]
+    for item in output.split("\0"):
         if len(item) < 4:
-            i += 1
             continue
         index_status = item[0]
         worktree_status = item[1]
-        path = item[3:].replace("\\", "/")
+        # Porcelain already uses Git path separators. A backslash in this
+        # NUL-delimited output can be part of a real filename on POSIX.
+        path = item[3:]
         entries.append(_DirtyEntry(index_status, worktree_status, path))
-        if index_status in ("R", "C"):
-            i += 2
-        else:
-            i += 1
     return tuple(entries)
 
 
