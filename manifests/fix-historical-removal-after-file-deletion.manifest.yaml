@@ -1,0 +1,60 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Preserve historical symbol removals after descendant file deletion
+type: fix
+description: Audit explicitly removed symbols and their owned members when an active superseding descendant deletes the exact supported source file. Require genuine filesystem absence and retain diagnostics for undeclared symbol drops or unrelated deletions.
+temptations:
+- risk: Grant a blanket exemption for every symbol once any manifest deletes a path.
+  instead: Match an explicit removal on the historical edge and a deletion by an active descendant, retaining the ordinary source checks otherwise.
+files:
+  scope:
+  - path: maid_runner/core/supersession_audit.py
+    reason: Audit explicitly removed symbols and their owned members when an active superseding descendant deletes the exact supported source file.
+  read:
+  - tests/core/test_superseded_symbol_file_deletion.py
+  - maid_runner/core/chain.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/core/test_superseded_symbol_file_deletion.py
+created: '2026-12-09T10:51:27Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T11:34:03Z'
+  summary: Explicit historical removal declarations continue to account for symbols and their owned members
+    after an active descendant retires the source file.
+  lessons:
+  - lesson_type: validation
+    summary: Use the supersession graph, the exact removed symbol, and filesystem absence together. The
+      original Cornerstone fixture went from two E110 warnings to zero under strict behavioral validation.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Independent read-only implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_superseded_symbol_file_deletion.py
+    status: passed
+    summary: Covered transitive and unrelated deletions, missing and still-present files, dangling symlinks,
+      owner-member removal and an undeclared drop.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 repository-declared commands passed.

@@ -86,7 +86,7 @@ def _path_is_within_project(project_root: Path, file_path: str) -> bool:
         project_abs = project_root.resolve()
         full = (project_root / candidate).resolve()
         full.relative_to(project_abs)
-    except (ValueError, OSError):
+    except (ValueError, OSError, RuntimeError):
         return False
     return True
 
@@ -279,12 +279,49 @@ class SupersessionAuditor:
             for kind in _OWNER_TYPE_KINDS
         )
 
+    def _file_is_deleted(self, path: str) -> bool:
+        if not _path_is_within_project(self._project_root, path):
+            return False
+        try:
+            (self._project_root / path).lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            return True
+        except OSError:
+            return False
+        return False
+
+    def _descendant_deletions(self, chain, manifests_by_slug) -> dict[str, set[str]]:
+        """Index absent, supported files retired by an active superseding contract."""
+        deletions: dict[str, set[str]] = {}
+        for manifest in chain.active_manifests():
+            if not manifest.supersedes:
+                continue
+            paths = {
+                entry.path
+                for entry in manifest.files_delete
+                if self._registry.has_validator(entry.path)
+                and self._file_is_deleted(entry.path)
+            }
+            if not paths:
+                continue
+            pending = list(manifest.supersedes)
+            visited: set[str] = set()
+            while pending:
+                slug = pending.pop()
+                if slug in visited or slug not in manifests_by_slug:
+                    continue
+                visited.add(slug)
+                deletions.setdefault(slug, set()).update(paths)
+                pending.extend(manifests_by_slug[slug].supersedes)
+        return deletions
+
     def find_violations(
         self, chain: "ManifestChain"
     ) -> "tuple[SupersessionViolation, ...]":
         violations: list[SupersessionViolation] = []
         manifests_by_slug = {m.slug: m for m in chain.all_manifests}
 
+        descendant_deletions = self._descendant_deletions(chain, manifests_by_slug)
         for replacement in chain.all_manifests:
             if not replacement.supersedes:
                 continue
@@ -292,21 +329,24 @@ class SupersessionAuditor:
             (
                 replacement_contract_keys_by_file,
                 replacement_representative_keys_by_file,
+                retained_owners,
             ) = _collect_artifact_keys_by_file(replacement)
             deleted_paths = {
                 ds.path
                 for ds in replacement.files_delete
-                if not (self._project_root / ds.path).exists()
+                if self._file_is_deleted(ds.path)
             }
             removed_by_file: dict[str, set[str]] = {}
             removed_owners_by_file: dict[str, set[str]] = {}
             for ra in replacement.removed_artifacts:
-                if not self._removal_is_verified_absent(ra):
+                retired = ra.file in descendant_deletions.get(replacement.slug, ())
+                if not retired and not self._removal_is_verified_absent(ra):
                     continue
                 removed_by_file.setdefault(ra.file, set()).add(_removed_spec_key(ra))
-                if (
-                    ra.kind in _OWNER_TYPE_KINDS
-                    and self._owner_name_is_verified_absent(ra)
+                if ra.kind in _OWNER_TYPE_KINDS and (
+                    (ra.file, ra.name) not in retained_owners
+                    if retired
+                    else self._owner_name_is_verified_absent(ra)
                 ):
                     removed_owners_by_file.setdefault(ra.file, set()).add(ra.name)
 
@@ -423,17 +463,22 @@ class SupersessionAuditor:
 
 def _collect_artifact_keys_by_file(
     manifest,
-) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+) -> tuple[dict[str, set[str]], dict[str, set[str]], set[tuple[str, str]]]:
+    retained_owners: set[tuple[str, str]] = set()
     contract_keys: dict[str, set[str]] = {}
     representative_keys: dict[str, set[str]] = {}
     for fs in manifest.all_file_specs:
         contract_bucket = contract_keys.setdefault(fs.path, set())
         representative_bucket = representative_keys.setdefault(fs.path, set())
         for a in fs.artifacts:
+            if a.kind in _OWNER_TYPE_KINDS:
+                retained_owners.add((fs.path, a.name))
+            if a.of is not None:
+                retained_owners.add((fs.path, a.of))
             contract_bucket.add(a.contract_key())
             if a.signature is None:
                 representative_bucket.add(a.merge_key())
-    return contract_keys, representative_keys
+    return contract_keys, representative_keys, retained_owners
 
 
 def _removed_spec_key(spec: RemovedArtifactSpec) -> str:
