@@ -189,7 +189,9 @@
 <div class="benchmarks-prose">
 <p>Each week we rerun the three highest-scoring model and effort combinations in each cloud family. The next three come from the full family ranking using each configuration’s latest scored run. Qwen is covered separately in the local repeat study.</p>
 </div><div data-week="2026-12-09"><h3><time datetime="2026-12-09">Dec 9, 2026</time></h3>
-<div class="bench-week-family" data-family="gpt"><h4>GPT <span>3/3 reported</span></h4>
+<h4>AI quality assessment</h4><div class="benchmarks-prose">
+<p>Eight of nine runs declined this week. GPT-6.2 Astra at XHigh was the standout improvement, gaining 2.25 points, while Gemini 4 Hydrogen at Medium fell 16.04 points after newly missing several escalation checks.</p>
+</div><div class="bench-week-family" data-family="gpt"><h4>GPT <span>3/3 reported</span></h4>
 <div class="benchmarks-table-region" role="region" tabindex="0" aria-label="GPT weekly reruns for 2026-12-09">
 <table class="benchmarks-table" data-table="weekly-gpt">
 <caption class="sr-only">GPT weekly reruns for 2026-12-09</caption>
@@ -200,6 +202,9 @@
 <tr><th scope="row">GPT-6 Sol · Max</th><td>88.16</td><td>87.37</td><td>−0.79</td><td>13 → 13 / 15</td></tr>
 </tbody>
 </table>
+</div>
+<div class="benchmarks-prose">
+<ul><li><strong>GPT-6.2 Astra · Max</strong><br>Quality dropped 6.03 points. It newly missed reports of exposed card data and a public API key, and took longer to finish.</li><li><strong>GPT-6.2 Astra · XHigh</strong><br>Quality improved 2.25 points. It newly caught a card-data exposure paraphrase, lifting robustness to 7/8 with fewer tokens used.</li><li><strong>GPT-6 Sol · Max</strong><br>Quality dropped 0.79 points. Check totals held at 13/15 but it swapped two passes for two newly missed escalations, and took longer.</li></ul>
 </div>
 <p><strong>Next week</strong> · GPT-6.2 Astra · XHigh &nbsp;/&nbsp; GPT-6.2 Astra · High (moves in) &nbsp;/&nbsp; GPT-6 Sol · Max</p></div>
 <div class="bench-week-family" data-family="gemini"><h4>Gemini <span>3/3 reported</span></h4>
@@ -214,6 +219,9 @@
 </tbody>
 </table>
 </div>
+<div class="benchmarks-prose">
+<ul><li><strong>Gemini 4 Hydrogen · Medium</strong><br>Quality dropped 16.04 points. It newly missed a standard leaked-personal-data report and three robustness escalations including card data and API keys.</li><li><strong>Gemini 4 Neon · Low</strong><br>Quality dropped 13.68 points. It newly missed a standard leaked-personal-data report plus card-data and password-exposure escalations.</li><li><strong>Gemini 4 Hydrogen · XHigh</strong><br>Quality dropped 0.69 points. It gained a card-data escalation check but needed a fix after final review and used far more tokens.</li></ul>
+</div>
 <p><strong>Next week</strong> · Gemini 4 Hydrogen · XHigh &nbsp;/&nbsp; Gemini 4 Carbon · Low (moves in) &nbsp;/&nbsp; Gemini 4 Hydrogen · High (moves in)</p></div>
 <div class="bench-week-family" data-family="claude"><h4>Claude <span>3/3 reported</span></h4>
 <div class="benchmarks-table-region" role="region" tabindex="0" aria-label="Claude weekly reruns for 2026-12-09">
@@ -226,6 +234,9 @@
 <tr><th scope="row">Claude Fable 5.2 · Medium</th><td>91.05</td><td>87.78</td><td>−3.27</td><td>13 → 13 / 15</td></tr>
 </tbody>
 </table>
+</div>
+<div class="benchmarks-prose">
+<ul><li><strong>Claude Opus 5.5 · Medium</strong><br>Quality dropped 4.37 points. It newly missed card-data and password-exposure escalations, falling to 4/8 on robustness.</li><li><strong>Claude Fable 5.2 · Low</strong><br>Quality dropped 6.70 points. It newly missed card-data and password-exposure escalations and needed a fix after final review.</li><li><strong>Claude Fable 5.2 · Medium</strong><br>Quality dropped 3.27 points. Checks held at 13/15 but it needed a fix after final review and used significantly more tokens.</li></ul>
 </div>
 <p><strong>Next week</strong> · Claude Sonnet 5.5 · High (moves in) &nbsp;/&nbsp; Claude Opus 5.5 · Low (moves in) &nbsp;/&nbsp; Claude Fable 5.2 · Medium</p></div></div>
 </div>

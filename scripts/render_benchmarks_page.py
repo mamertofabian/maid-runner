@@ -707,7 +707,31 @@ def weekly_rounds(campaign: dict) -> list[dict]:
         for family, group in families.items():
             if len(group["comparisons"]) == 3:
                 group["next"] = [run for run in ranked if run["family"] == family][:3]
-        rounds.append({"date": day, "families": families})
+        result = {"date": day, "families": families}
+        if "assessment" in edition:
+            assessment = _field(
+                edition, "assessment", f"Weekly round {day}", _is_dict, "an object"
+            )
+            where = f"Weekly assessment for {day}"
+            for field in ("model", "summary"):
+                _field(
+                    assessment,
+                    field,
+                    where,
+                    lambda v: _is_text(v) and bool(v.strip()),
+                    "nonblank text",
+                )
+            notes = _field(
+                assessment, "runs", where, _is_dict, "an object keyed by run ID"
+            )
+            if set(notes) != set(edition["runIds"]) or not all(
+                _is_text(note) and note.strip() for note in notes.values()
+            ):
+                raise ValueError(
+                    f"{where} needs one nonblank assessment per reported run"
+                )
+            result["assessment"] = assessment
+        rounds.append(result)
     return sorted(rounds, key=lambda edition: edition["date"], reverse=True)
 
 
@@ -1209,7 +1233,9 @@ def _top_runs_section(campaign: dict) -> str:
     )
 
 
-def _weekly_family(campaign: dict, day: str, family: str, group: dict) -> str:
+def _weekly_family(
+    campaign: dict, day: str, family: str, group: dict, assessment: dict | None
+) -> str:
     comparisons = group["comparisons"]
     count = len(comparisons)
     name = _FAMILY_SHORT[family]
@@ -1238,6 +1264,12 @@ def _weekly_family(campaign: dict, day: str, family: str, group: dict) -> str:
                 hide_caption=True,
             )
         )
+        if assessment is not None:
+            items = [
+                f"<strong>{_text(_run_name(pair['run']))}</strong><br>{_text(assessment['runs'][pair['run']['id']])}"
+                for pair in comparisons
+            ]
+            parts.append(_prose(items=items))
     if group["next"]:
         participants = {_configuration(pair["run"]) for pair in comparisons}
         labels = [
@@ -1259,11 +1291,15 @@ def _weekly_family(campaign: dict, day: str, family: str, group: dict) -> str:
 
 def _weekly_edition(campaign: dict, edition: dict) -> str:
     day = edition["date"]
+    assessment = edition.get("assessment")
+    overview = ""
+    if assessment is not None:
+        overview = "<h4>AI quality assessment</h4>" + _prose(assessment["summary"])
     families = "\n".join(
-        _weekly_family(campaign, day, name, group)
+        _weekly_family(campaign, day, name, group, assessment)
         for name, group in edition["families"].items()
     )
-    return f'<div data-week="{_attr(day)}"><h3>{_time(day)}</h3>\n{families}</div>'
+    return f'<div data-week="{_attr(day)}"><h3>{_time(day)}</h3>\n{overview}{families}</div>'
 
 
 def _weekly_section(campaign: dict) -> str:

@@ -1,0 +1,222 @@
+{
+  "manifest_path": "manifests/website-weekly-quality-assessment.manifest.yaml",
+  "manifest_hash": "sha256-contract:23aa9773cfac006858e13de9fa6aba56c1b6348f50a51ce88ba3b283bbeeb29f",
+  "test_hashes": {
+    "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:e6d46a5ab45b99cde293e5bd77cc1a141e90f94e77a3341c48973f43cb3eaae6"
+  },
+  "created_at": "2026-12-09T14:43:42.568930+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:ecc492c3b06f87c7cab840f2f19477a41bfffea17db12bbf1610487940dd3506",
+      "prior_test_hashes": {
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:6dbe61c5d8a92acba09dcdae9bc79b32cb639b1915a4fc78f4f2ef45eb80ee7b"
+      },
+      "revised_at": "2026-12-09T14:43:43.224965+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-weekly-quality-assessment.manifest.yaml -> manifests/website-weekly-quality-assessment.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:23aa9773cfac006858e13de9fa6aba56c1b6348f50a51ce88ba3b283bbeeb29f",
+      "prior_test_hashes": {
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:6dbe61c5d8a92acba09dcdae9bc79b32cb639b1915a4fc78f4f2ef45eb80ee7b"
+      },
+      "revised_at": "2026-12-09T14:48:04.867117+00:00",
+      "reason": "Cover the checked-in static assessment at mobile width and protect existing edition files when rendering fails",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:23aa9773cfac006858e13de9fa6aba56c1b6348f50a51ce88ba3b283bbeeb29f",
+      "prior_test_hashes": {
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a9aa9f2a9312059eff8e66a642c451a1f30bc8e01425ffc9b58ec30dff29e446"
+      },
+      "revised_at": "2026-12-09T14:48:43.478193+00:00",
+      "reason": "Serve the checked-in page and absolute stylesheet URL as the deployment does in the mobile regression test",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:23aa9773cfac006858e13de9fa6aba56c1b6348f50a51ce88ba3b283bbeeb29f",
+      "prior_test_hashes": {
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:331d0e3577e2843972b4865c2b5f9907ac204b9c5518c0b96cf175785a91dbd7"
+      },
+      "revised_at": "2026-12-09T14:54:22.767019+00:00",
+      "reason": "Keep recorded changes in hidden checks for an unscored run and verify rollback after an actual late output write failure",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-09T14:54:23.135867+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_weekly_quality_assessment.py",
+        "exit_code": 1,
+        "output_tail": "\nsite = PosixPath('/tmp/pytest-of-atomrem/pytest-2988/test_failed_publication_keeps_0/website')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78680c503c20>\n\n    def test_failed_publication_keeps_prior_html_and_snapshot(site, monkeypatch):\n>       from scripts.assess_benchmark_week import publish_weekly_assessment\nE       ModuleNotFoundError: No module named 'scripts.assess_benchmark_week'\n\ntests/test_weekly_quality_assessment.py:256: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/test_weekly_quality_assessment.py::test_weekly_publication_sends_observed_changes_and_persists_the_model_response\nFAILED tests/test_weekly_quality_assessment.py::test_failed_model_response_preserves_snapshot_and_published_page[missing run]\nFAILED tests/test_weekly_quality_assessment.py::test_failed_model_response_preserves_snapshot_and_published_page[extra run]\nFAILED tests/test_weekly_quality_assessment.py::test_failed_model_response_preserves_snapshot_and_published_page[empty]\nFAILED tests/test_weekly_quality_assessment.py::test_failed_model_response_preserves_snapshot_and_published_page[http]\nFAILED tests/test_weekly_quality_assessment.py::test_partial_and_archived_editions_render_only_their_own_assessments\nFAILED tests/test_weekly_quality_assessment.py::test_older_rounds_without_assessments_still_render_and_invalid_membership_is_reported\nFAILED tests/test_weekly_quality_assessment.py::test_checked_in_december_assessment_is_visible_in_the_static_page\nFAILED tests/test_weekly_quality_assessment.py::test_failed_publication_keeps_prior_html_and_snapshot\n9 failed in 0.17s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment",
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment:arg=api_url:type=str:default=None",
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment:arg=day:type=str:default=None",
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment:arg=model:type=str:default=None",
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment:arg=website_dir:type=Path:default=None",
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment:kind=function",
+      "scripts/assess_benchmark_week.py:function:publish_weekly_assessment:returns=dict",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:kind=function",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:returns=list[dict]"
+    ],
+    "files": {
+      "create": [
+        "scripts/assess_benchmark_week.py"
+      ],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "scripts/import_benchmark_run.py",
+        "tests/test_weekly_quality_assessment.py"
+      ],
+      "scope": [
+        "website/README.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "scripts/assess_benchmark_week.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "publish_weekly_assessment",
+              "description": "Generate the selected round's assessment, validate it, store it in the snapshot and regenerate the site.",
+              "args": [
+                {
+                  "name": "website_dir",
+                  "type": "Path"
+                },
+                {
+                  "name": "day",
+                  "type": "str"
+                },
+                {
+                  "name": "api_url",
+                  "type": "str"
+                },
+                {
+                  "name": "model",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "weekly_rounds",
+              "description": "Resolve dated comparison pairs and validate any saved edition assessment.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "list[dict]"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "description": "Render saved AI assessments within the correct dated editions without contacting the model.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/test_weekly_quality_assessment.py",
+        "scripts/import_benchmark_run.py",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Save the generated December 9 assessment and model identity."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Regenerate the public benchmark page with the dated analysis."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Document AI generation during weekly publication and the offline rendering workflow."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_weekly_quality_assessment.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_weekly_quality_assessment.py"
+    ],
+    "acceptance_commands": []
+  }
+}
