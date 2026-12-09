@@ -12,7 +12,7 @@ from typing import Union
 
 from maid_runner import __version__
 from maid_runner.core.diagnostics_registry import render_next_action
-from maid_runner.core.manifest import load_manifest
+from maid_runner.core.manifest import load_manifest, slug_from_path
 from maid_runner.core.result import (
     BatchTestResult,
     BatchValidationResult,
@@ -52,11 +52,38 @@ def build_failure_packet(
 ) -> dict:
     root = Path(project_root).resolve()
     tests = _test_results_from_validation(validation, test_results)
-    diagnostics = [
-        *_diagnostics_from_validation(validation),
-        *_diagnostics_from_test_results(test_results),
+    findings = [
+        (error, path, None)
+        for error, path in _diagnostics_from_test_results(test_results)
     ]
-    failed_manifest_paths = _failed_manifest_paths(validation, tests, diagnostics)
+    if isinstance(validation, VerificationResult):
+        for stage in validation.stages:
+            findings.extend(
+                (error, path, stage.name) for error, path in _stage_diagnostics(stage)
+            )
+    else:
+        findings.extend(
+            (error, path, None)
+            for error, path in _diagnostics_from_validation(validation)
+        )
+
+    failed_commands = []
+    for error, path, stage_name in findings:
+        evidence = error._failed_command
+        if evidence is not None:
+            failed_commands.append(
+                {
+                    "stage": stage_name,
+                    "manifest": slug_from_path(evidence.manifest_path),
+                    "command": " ".join(evidence.argv),
+                    "argv": list(evidence.argv),
+                    "exit_code": evidence.exit_code,
+                    "output_tail": evidence.output_tail,
+                }
+            )
+    failed_manifest_paths = _failed_manifest_paths(
+        validation, tests, [(e, p) for e, p, _ in findings]
+    )
 
     return {
         "packet_version": _PACKET_VERSION,
@@ -64,8 +91,8 @@ def build_failure_packet(
         "exit_code": exit_code,
         "project_root": str(root),
         "manifest": _manifest_entries(failed_manifest_paths, root),
-        "diagnostics": _diagnostic_entries(diagnostics, failed_manifest_paths),
-        "test_output": _test_output_entries(tests),
+        "diagnostics": _diagnostic_entries(findings),
+        "test_output": [*_test_output_entries(tests), *failed_commands],
         "environment": {
             "maid_version": __version__,
             "python_version": platform.python_version(),
@@ -310,26 +337,38 @@ def _validation_results(
     return results
 
 
+def _stage_diagnostics(stage) -> list[tuple[ValidationError, str]]:
+    diagnostics: list[tuple[ValidationError, str]] = []
+    if stage._validation is not None:
+        diagnostics.extend(_diagnostics_from_validation(stage._validation))
+    if stage._coherence is not None:
+        diagnostics.extend(_diagnostics_from_coherence(stage._coherence))
+    if stage._file_tracking is not None:
+        diagnostics.extend(_diagnostics_from_file_tracking(stage._file_tracking))
+    diagnostics.extend(_diagnostics_from_test_results(stage._tests))
+    for item in stage._errors:
+        if isinstance(item, ValidationError):
+            findings = (item,)
+        elif isinstance(item, str) and not stage.success:
+            findings = (ValidationError(code=ErrorCode.INTERNAL_ERROR, message=item),)
+        else:
+            findings = getattr(item, "errors", ())
+        for error in findings:
+            if isinstance(error, ValidationError):
+                failure = error._failed_command
+                path = (
+                    failure.manifest_path
+                    if failure
+                    else _manifest_path_from_error(error)
+                )
+                diagnostics.append((error, path))
+    return diagnostics
+
+
 def _diagnostics_from_validation(
-    validation: "BatchValidationResult | ValidationResult | VerificationResult",
+    validation: "BatchValidationResult | ValidationResult",
 ) -> list[tuple[ValidationError, str]]:
     diagnostics: list[tuple[ValidationError, str]] = []
-    if isinstance(validation, VerificationResult):
-        for stage in validation.stages:
-            stage_validation = getattr(stage, "_validation", None)
-            if stage_validation is not None:
-                diagnostics.extend(_diagnostics_from_validation(stage_validation))
-            coherence = getattr(stage, "_coherence", None)
-            if coherence is not None:
-                diagnostics.extend(_diagnostics_from_coherence(coherence))
-            file_tracking = getattr(stage, "_file_tracking", None)
-            if file_tracking is not None:
-                diagnostics.extend(_diagnostics_from_file_tracking(file_tracking))
-            for error in getattr(stage, "_errors", ()):
-                if isinstance(error, ValidationError):
-                    diagnostics.append((error, _manifest_path_from_error(error)))
-        return diagnostics
-
     if isinstance(validation, BatchValidationResult):
         diagnostics.extend(
             (error, _manifest_path_from_error(error))
@@ -470,7 +509,7 @@ def _manifest_entries(manifest_paths: list[str], project_root: Path) -> list[dic
     entries = []
     for path in manifest_paths:
         try:
-            manifest = load_manifest(path)
+            manifest = load_manifest(project_root / path)
         except Exception:
             entries.append(_fallback_manifest_entry(path, project_root))
             continue
@@ -523,14 +562,17 @@ def _file_spec_entry(section: str, spec: FileSpec) -> dict:
 
 
 def _diagnostic_entries(
-    diagnostics: list[tuple[ValidationError, str]],
-    manifest_paths: list[str],
+    findings: list[tuple[ValidationError, str, str | None]],
 ) -> list[dict]:
-    del manifest_paths
-    return [
-        _diagnostic_entry(error, manifest_path)
-        for error, manifest_path in sorted(diagnostics, key=_diagnostic_sort_key)
-    ]
+    entries = []
+    for error, path, stage in sorted(
+        findings, key=lambda item: _diagnostic_sort_key((item[0], item[1]))
+    ):
+        entry = _diagnostic_entry(error, path)
+        if stage is not None:
+            entry["stage"] = stage
+        entries.append(entry)
+    return entries
 
 
 def _diagnostic_entry(error: ValidationError, manifest_path: str) -> dict:

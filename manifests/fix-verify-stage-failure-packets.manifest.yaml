@@ -1,0 +1,70 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Retain blocking stage and failed command evidence in verify packets
+type: fix
+description: Project typed report errors and failed-stage exceptions into retry packets with the stage name. Carry the affected manifest, exact argument vector, exit status and bounded diagnostic output for knockout and artifact coverage command failures, including cached coverage. Keep ordinary validation packets compatible.
+temptations:
+- risk: Rerun a failed command to recover missing diagnostics.
+  instead: Capture evidence from the original execution and preserve it when projecting the staged report.
+files:
+  scope:
+  - path: maid_runner/core/failure_packet.py
+    reason: Project typed report errors and failed-stage exceptions into retry packets with the stage name.
+  - path: maid_runner/core/result.py
+    reason: Carry optional command evidence alongside the diagnostic.
+  - path: maid_runner/core/artifact_coverage.py
+    reason: Associate the coverage failure with its original command.
+  - path: maid_runner/core/_artifact_coverage_cache.py
+    reason: Retain command attribution when reusing cached coverage.
+  - path: maid_runner/core/knockout.py
+    reason: Capture command evidence for each unsuccessful transition.
+  - path: maid_runner/core/_knockout_worker.py
+    reason: Pass the owning declaration for grouped transitions.
+  read:
+  - tests/core/test_verify_report_failure_packet.py
+  - maid_runner/cli/commands/verify.py
+validate:
+- - uv
+  - run
+  - python
+  - -m
+  - pytest
+  - -q
+  - tests/core/test_verify_report_failure_packet.py
+created: '2026-12-09T10:57:25Z'
+outcome:
+  status: completed
+  completed_at: '2026-12-09T11:34:03Z'
+  summary: Verification failure packets retain stage diagnostics, command ownership, exact arguments,
+    exit status and bounded output from both streams. Cached coverage failures retain the same evidence.
+  lessons:
+  - lesson_type: validation
+    summary: Exercise fresh, cached and legacy failures using the public CLI. A bounded display suggestion
+      alone cannot preserve a pytest assertion on stdout alongside a warning on stderr.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Independent read-only implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_verify_report_failure_packet.py
+    status: passed
+    summary: Checked knockout baseline and restored-control timeouts, coverage failure output, cache reuse
+      and refresh, validation and test-chain errors, and failed-stage exceptions.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 repository-declared commands passed.
