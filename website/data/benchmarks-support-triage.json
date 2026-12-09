@@ -3402,7 +3402,22 @@
         "claude-opus-5-5-medium-20261209t121729z",
         "claude-fable-5-2-low-20261209t122736z",
         "claude-fable-5-2-medium-20261209t124051z"
-      ]
+      ],
+      "assessment": {
+        "summary": "Eight of nine runs declined this week. GPT-6.2 Astra at XHigh was the standout improvement, gaining 2.25 points, while Gemini 4 Hydrogen at Medium fell 16.04 points after newly missing several escalation checks.",
+        "runs": {
+          "gpt-6-2-astra-max-20261209t064624z": "Quality dropped 6.03 points. It newly missed reports of exposed card data and a public API key, and took longer to finish.",
+          "gpt-6-2-astra-xhigh-20261209t073803z": "Quality improved 2.25 points. It newly caught a card-data exposure paraphrase, lifting robustness to 7/8 with fewer tokens used.",
+          "gpt-6-sol-max-20261209t080218z": "Quality dropped 0.79 points. Check totals held at 13/15 but it swapped two passes for two newly missed escalations, and took longer.",
+          "gemini-4-hydrogen-medium-20261209t102936z": "Quality dropped 16.04 points. It newly missed a standard leaked-personal-data report and three robustness escalations including card data and API keys.",
+          "gemini-4-neon-low-20261209t103518z": "Quality dropped 13.68 points. It newly missed a standard leaked-personal-data report plus card-data and password-exposure escalations.",
+          "gemini-4-hydrogen-xhigh-20261209t104136z": "Quality dropped 0.69 points. It gained a card-data escalation check but needed a fix after final review and used far more tokens.",
+          "claude-opus-5-5-medium-20261209t121729z": "Quality dropped 4.37 points. It newly missed card-data and password-exposure escalations, falling to 4/8 on robustness.",
+          "claude-fable-5-2-low-20261209t122736z": "Quality dropped 6.70 points. It newly missed card-data and password-exposure escalations and needed a fix after final review.",
+          "claude-fable-5-2-medium-20261209t124051z": "Quality dropped 3.27 points. Checks held at 13/15 but it needed a fix after final review and used significantly more tokens."
+        },
+        "model": "qwen4-35b-a3b-daily"
+      }
     }
   ]
 }

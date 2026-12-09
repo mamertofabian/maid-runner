@@ -65,8 +65,21 @@ recording as above and retain its generated board `id`. In the snapshot's
 `weeklyRounds` list, append one object with a UTC publication `date`
 (`YYYY-MM-DD`) and a `runIds` array of those IDs in display order. Add IDs
 to the same entry when publishing a round in stages. Qwen uses its local
-repeat study. Regenerate the site with `uv run python scripts/render_benchmarks_page.py`
-and run `uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py`.
+repeat study. After updating the run IDs, generate the AI quality assessment and
+regenerate the site in one step. Supply the edition's publication date.
+
+```bash
+uv run python scripts/assess_benchmark_week.py 2026-12-09
+uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py tests/test_weekly_quality_assessment.py
+```
+
+The command uses the model loaded at `http://localhost:1234/v1/chat/completions`.
+Use `--model` to select a model or `--api-url` to select an OpenAI-compatible
+endpoint. It sends the paired scores, changes in hidden checks, review verdicts,
+time and token counts. Review the generated summary and run explanations against
+the comparison table before committing. Run the command again when a partial
+round gains results. Each edition stores its own text and model name. Ordinary
+site renders and archived editions use that saved assessment offline.
 
 The comparison uses the previous scored run of the same model and effort.
 Each family's next lineup appears after its three results are reported. It
