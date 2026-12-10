@@ -340,6 +340,7 @@
         shown.removeAttribute("aria-describedby");
       }
       fill(next.owner, data);
+      tip.scrollTop = 0;
       shown = next.owner;
       shown.setAttribute("aria-describedby", tip.id);
       // Restart the entrance animation for a new owner.
@@ -348,6 +349,8 @@
     }
     tip.hidden = false;
     place(next.x, next.y, next.above);
+    tip.toggleAttribute("data-scrollable", tip.scrollHeight > tip.clientHeight &&
+      (pin?.owner === next.owner || focused === next.owner));
     highlight(next.owner);
   };
 
@@ -387,6 +390,7 @@
 
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
+    if (target && tip.contains(target)) return;
     const owner = target && target.closest(PINNABLE);
     if (owner && ownerChart(owner) && !isSuppressed(owner)) {
       const samePin = pin && (pin.owner === owner || (owner.dataset.runId
@@ -418,6 +422,9 @@
   document.addEventListener("focusin", (event) => {
     const owner = event.target instanceof Element ? event.target : null;
     if (owner && owner.matches(MARK) && ownerChart(owner) && owner.matches(":focus-visible")) {
+      // A stationary pointer should not override the newly focused point.
+      hover = null;
+      pointer = null;
       focused = owner;
       render();
     }
@@ -430,6 +437,12 @@
   });
 
   document.addEventListener("keydown", (event) => {
+    if (shown && focused === shown && tip.hasAttribute("data-scrollable") &&
+        (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      tip.scrollTop += event.key === "ArrowDown" ? 40 : -40;
+      return;
+    }
     if (event.key === "Escape" && (shown || pin)) {
       hover = null;
       focused = null;

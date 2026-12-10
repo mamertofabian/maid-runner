@@ -1,0 +1,256 @@
+{
+  "manifest_path": "manifests/website-podium-weekly-ranks.manifest.yaml",
+  "manifest_hash": "sha256-contract:89a7320f767e78313e8e6b7a23de6a802c151f10ee6481d36c1ef31cfe2734b9",
+  "test_hashes": {
+    "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:356c374144302fbbc6b46f5380932910f67766a773a752c0f5905630df65e1ca"
+  },
+  "created_at": "2026-12-10T00:14:22.361020+00:00",
+  "revision": 9,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:ae3a5c3dab2ecd4419932b7c97f003f7d20f05deb482b8970ecd85b157c77231",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:39b831cff2b8cc2fcdd02476e6a86476438abe234ef5f286d87565bbe13a94f5"
+      },
+      "revised_at": "2026-12-10T00:14:23.460421+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-podium-weekly-ranks.manifest.yaml -> manifests/website-podium-weekly-ranks.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:330300f91826c44c3b167774ad7d2555852e7857441c8920fda86d51793c70b8",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:39b831cff2b8cc2fcdd02476e6a86476438abe234ef5f286d87565bbe13a94f5"
+      },
+      "revised_at": "2026-12-10T00:20:04.986351+00:00",
+      "reason": "Cover an explicitly selected ordinary attempt when recordings share the latest timestamp.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:61d1078ef6d1f243db9d1f00fc4660e45365bf1e50273a7a787b4f1fd382924b",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:2606d9f821ecfb77da92bafc3e665f5c360f4043c1521cbfe838c44184b2725c"
+      },
+      "revised_at": "2026-12-10T00:25:25.956428+00:00",
+      "reason": "Check the published chart endpoint exactly so a previous position such as #10 cannot satisfy a current position of #1.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:61d1078ef6d1f243db9d1f00fc4660e45365bf1e50273a7a787b4f1fd382924b",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:c20a918ab34b02296df7461f8e55ea4f55f648f560f34217faeae75ce3cb68fa"
+      },
+      "revised_at": "2026-12-10T00:39:26.573547+00:00",
+      "reason": "Show a current rank only when the configuration skipped the latest weekly edition, and expose checkpoint-specific run details through the shared chart tooltip.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:website/script.js"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:544a56b8ae964dedb96fca90c4cba14947c360e903a1033c558544125096b16c",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:a21b9dac32597146d774d7552286d3d7feb00ef7a164e1b592173c3362a7be70"
+      },
+      "revised_at": "2026-12-10T00:43:46.928570+00:00",
+      "reason": "Cover the as-of representative after a weekly selection is superseded and keyboard navigation while the pointer stays on another checkpoint.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:544a56b8ae964dedb96fca90c4cba14947c360e903a1033c558544125096b16c",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:66d647cd0dee34590f0210a45064abfd04d8bdd889b2ed1933a86ceae157cdeb"
+      },
+      "revised_at": "2026-12-10T00:51:16.118220+00:00",
+      "reason": "Use the deployed chart handler\u2019s target contract and the criteria chart\u2019s score-first card for the recording at each rank checkpoint.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8f7a1d2beaa672b5adc2ebe1f67141340d7a584d292aeea0319fb778e30b88e2",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:9142339631cb0887894fbe73f2f9c94f546f3788b73298583292958681f0e813"
+      },
+      "revised_at": "2026-12-10T00:55:23.509721+00:00",
+      "reason": "Show the previous occupant of a changed podium slot, or an exact-rank streak across consecutive weekly editions for the same model and effort.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:89a7320f767e78313e8e6b7a23de6a802c151f10ee6481d36c1ef31cfe2734b9",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:128774ebd7c575eeaab2ece7a3aefbb82a14404f88aa41513a1de893a876ccb4"
+      },
+      "revised_at": "2026-12-10T01:01:16.872536+00:00",
+      "reason": "Verify historical client attribution and make all tooltip metrics reachable on short viewports and at larger text sizes.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-10T01:01:19.348507+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_podium_history.py",
+        "exit_code": 1,
+        "output_tail": "E                   AssertionError: assert 'No rerun this week' in 'Weekly rank\\n\\n#6 \u2192 \\nto\\n#2\\n\\nRanks by date'\nE                    +  where 'Weekly rank\\n\\n#6 \u2192 \\nto\\n#2\\n\\nRanks by date' = inner_text()\nE                    +    where inner_text = <Locator frame=<Frame name= url='https://board.test/benchmarks/'> selector='.bench-podium-card >> nth=1 >> figure'>.inner_text\n\ntests/test_benchmarks_podium_history.py:646: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_podium_history.py::test_previous_spot_holders_come_from_the_entire_preceding_board\nFAILED tests/test_benchmarks_podium_history.py::test_retained_spot_counts_consecutive_weekly_editions_and_ignores_off_cycle_updates[2026-12-23-2]\nFAILED tests/test_benchmarks_podium_history.py::test_leader_arriving_after_the_round_replaces_the_latest_editions_winner\nFAILED tests/test_benchmarks_podium_history.py::test_mini_chart_hover_and_keyboard_show_the_run_behind_each_rank\nFAILED tests/test_benchmarks_podium_history.py::test_rank_point_uses_the_existing_chart_target_and_the_scored_runs_tooltip\nFAILED tests/test_benchmarks_podium_history.py::test_mini_chart_tap_switches_points_and_tapping_elsewhere_dismisses\nFAILED tests/test_benchmarks_podium_history.py::test_tab_moves_the_tooltip_off_a_hovered_checkpoint\nFAILED tests/test_benchmarks_podium_history.py::test_unranked_checkpoint_describes_the_timeout_even_if_an_earlier_run_was_reported\nFAILED tests/test_benchmarks_podium_history.py::test_rank_tooltip_metrics_fit_on_a_landscape_phone[568-320]\nFAILED tests/test_benchmarks_podium_history.py::test_rank_tooltip_metrics_fit_on_a_landscape_phone[667-375]\nFAILED tests/test_benchmarks_podium_history.py::test_pinned_tooltip_can_scroll_when_a_large_font_exceeds_viewport\nFAILED tests/test_benchmarks_podium_history.py::test_skipped_configurations_show_only_current_rank_even_when_other_results_move_them\nFAILED tests/test_benchmarks_podium_history.py::test_generated_page_shows_each_current_position_on_a_phone\n13 failed, 6 passed in 2.28s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_benchmarks_page.py:function:podium_rank_history",
+      "scripts/render_benchmarks_page.py:function:podium_rank_history:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:podium_rank_history:kind=function",
+      "scripts/render_benchmarks_page.py:function:podium_rank_history:returns=dict[str, list[tuple[str, int | None]]]",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-benchmarks-local-family.manifest.yaml",
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "tests/test_benchmarks_podium_history.py",
+        "website/data/benchmarks-support-triage.json"
+      ],
+      "scope": [
+        "website/benchmarks/index.html",
+        "website/script.js",
+        "website/styles.css"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "podium_rank_history",
+              "description": "Map each current podium run ID to chronological (checkpoint label, optional overall rank) pairs. Use ISO dates for editions and return an empty mapping without weekly editions.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict[str, list[tuple[str, int | None]]]"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "description": "Render a labeled, static rank chart with dated text history on each applicable card.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/test_benchmarks_podium_history.py",
+        "website/data/benchmarks-support-triage.json",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "manifests/website-benchmarks-top-runs.manifest.yaml",
+        "manifests/website-benchmarks-local-family.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "website/styles.css",
+          "reason": "Fit the chart and rank text to the existing responsive podium cards."
+        },
+        {
+          "path": "website/script.js",
+          "reason": "Include mini plots in the shared pointer, tap and keyboard tooltip interaction."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Regenerate the public page from its benchmark snapshot."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_podium_history.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_podium_history.py"
+    ],
+    "acceptance_commands": []
+  }
+}
