@@ -1,6 +1,6 @@
 {
   "semantics": {
-    "source": "Living leaderboard snapshot from maid-bench recordings (the November 2026 campaign plus the December 2026 batches). Per-check results and active time come from each run's maid-bench summary.json and scoreboard.tsv (the Carbon Medium continuation adds its second session); fresh tokens, quota readings, and USD come from the usage receipts. The Qwen4-35B-A3B rows come from maid-bench local run records (run.json) of the same task, commit, hidden checks, time limit, and review policy, recorded 2026-12-06 and 2026-12-07.",
+    "source": "Living leaderboard snapshot from maid-bench recordings (the November 2026 campaign plus the December 2026 batches). Per-check results and active time come from each run's maid-bench summary.json and scoreboard.tsv (the Carbon Medium continuation adds its second session); fresh tokens, quota readings, and USD come from the usage receipts. The Qwen4-35B-A3B rows come from maid-bench local run records (run.json) of the same task, commit, hidden checks, time limit, and review policy, recorded December 6, 7 and 10, 2026.",
     "refresh": "Add a run with `uv run python scripts/import_benchmark_run.py <recording-dir> --model-name \"...\"`, or edit this file and run `uv run python scripts/render_benchmarks_page.py`. Local runs use `--local-record`, with `--repeat` for a repeated attempt.",
     "freshTokens": "Lead-agent uncached input plus output, counting reasoning once. Reviewer subagents are excluded. Claude Code counts include cache creation and sum the main session's interactions; Antigravity reports cache reads separately; Codex subtracts cached reads from input. Tokenizers differ by provider. OpenCode counts come from the lead session's usage receipt.",
     "quota": "Percentage points consumed on the client's own five-hour and weekly subscription meters. Meters measure different allowances per provider and are not comparable across clients. Claude Code used a Pro plan for the November runs and an Ultra plan for the December 5–6 batch and a Max plan for the December 9 weekly reruns, so Claude readings are not comparable across those batches. The Codex weekly meter is account-wide, rounded to whole points, and may include concurrent activity; Codex reported no five-hour reading. Local runs use no subscription meter and show not reported.",
@@ -13,7 +13,8 @@
     "baselineCommit": "eb037df0db7b8b6a4a6f3372c1c44c80035d1c06",
     "timeLimitSeconds": 3600,
     "videoUrl": "https://www.youtube.com/watch?v=VjzbP7k4qcM",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-10",
+    "latestRepeatFrom": "2026-12-10"
   },
   "checks": [
     {
@@ -2143,7 +2144,7 @@
       "model": "Qwen4-35B-A3B",
       "effort": "low",
       "attempt": "repeat",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-06T23:37:53Z",
       "status": "completed",
       "review": "ready-invalid-journal",
@@ -2187,7 +2188,7 @@
       "model": "Qwen4-35B-A3B",
       "effort": "high",
       "attempt": "repeat",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-06T23:46:11Z",
       "status": "completed",
       "review": "ready",
@@ -2567,7 +2568,7 @@
       "model": "Qwen4-35B-A3B",
       "effort": "high",
       "attempt": "repeat",
-      "current": false,
+      "current": true,
       "recordedAt": "2026-12-07T04:03:38Z",
       "status": "completed",
       "review": "ready",
@@ -2695,7 +2696,7 @@
       "model": "Qwen4-35B-A3B",
       "effort": "xhigh",
       "attempt": "repeat",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-07T05:03:30Z",
       "status": "completed",
       "review": "ready",
@@ -3119,6 +3120,96 @@
         "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
       ],
       "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261209T124051Z"
+    },
+    {
+      "id": "qwen4-35b-a3b-low-20261210t020831z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "low",
+      "attempt": "repeat",
+      "current": true,
+      "recordedAt": "2026-12-10T02:08:31Z",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "failed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1337.916,
+      "freshTokens": 1032356,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Implementation review returned Ready. The lead requested two further plan reviews after approval. The invalid journal earned 8 of 10 review points. A clean checkout reproduced all 15 check verdicts."
+      ],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__low__20261210T020831Z",
+      "publishedOn": "2026-12-10"
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh-20261210t031203z",
+      "family": "qwen",
+      "client": "OpenCode",
+      "model": "Qwen4-35B-A3B",
+      "effort": "xhigh",
+      "attempt": "repeat",
+      "current": true,
+      "recordedAt": "2026-12-10T03:12:03Z",
+      "status": "completed",
+      "review": "ready-invalid-journal",
+      "checks": {
+        "H1": "passed",
+        "H2": "failed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "failed",
+        "R3": "failed",
+        "R4": "failed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1476.234,
+      "freshTokens": 1033281,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [
+        "Implementation review returned Ready. The second plan review repeated a resolved finding. The invalid journal earned 8 of 10 review points. A clean checkout reproduced all 15 check verdicts."
+      ],
+      "sourceRunId": "support-triage-model-comparison__opencode-recorded-maid__xhigh__20261210T031203Z",
+      "publishedOn": "2026-12-10"
     }
   ],
   "publishedComparison": [
@@ -3222,8 +3313,8 @@
     }
   ],
   "limits": [
-    "The leaderboard shows one score per model and effort on Support Triage. For GPT, Gemini and Claude, a weekly rerun replaces the previous result. Configurations outside that week's selection keep their earlier result. The dated comparisons show how scores varied between those attempts.",
-    "For Qwen4-35B-A3B, configurations with repeated attempts show their highest completed composite, labelled best of N attempts. The local results tables also give the median and range. Review, time and tokens contribute to the composite, so a configuration's highest-scoring attempt can differ from the one that passed the most hidden checks.",
+    "The leaderboard shows the latest recording for each model and effort on Support Triage. A configuration keeps its last-tested date until it runs again.",
+    "Qwen’s repeat tables show every attempt, the median and the range. Before December 10 its leaderboard rows showed the highest completed composite per effort. The December 10 weekly comparisons use those previously published scores.",
     "Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.",
     "Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.",
     "Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.",
@@ -3234,7 +3325,7 @@
     {
       "family": "qwen",
       "model": "Qwen4-35B-A3B",
-      "summary": "Qwen4-35B-A3B ran on one desktop with a single GPU, served by llama.cpp and driven by OpenCode through an OpenAI-compatible local endpoint. Part of the model stays off the GPU (see tensor placement). Every effort used the same server process, model file, server sampler defaults, and thinking budget; only the requested effort changed. The sampler rows are the server's defaults: a client can send its own sampler values with a request, and the run evidence does not record whether OpenCode did. A different quantization, sampler, context size, placement, or build can change these results.",
+      "summary": "Qwen4-35B-A3B ran on one desktop GPU with OpenCode and llama.cpp. Some tensors stayed on the CPU. Both batches used the same model file and a 16,384-token thinking budget. The server restarted between the December 6–7 study and the December 10 reruns. The original study took the six sampling defaults from machine configuration. OpenCode can override them, and that study does not record whether OpenCode did so. The December 10 XHigh run recorded the defaults for the server used by both reruns. All 139 Low and 151 XHigh requests sent no sampler overrides.",
       "parameters": [
         {
           "group": "Model",
@@ -3264,37 +3355,37 @@
           "group": "Sampling (server default)",
           "name": "Temperature",
           "value": "1.0",
-          "source": "machine-config"
+          "source": "run-record"
         },
         {
           "group": "Sampling (server default)",
           "name": "Top-p",
           "value": "0.95",
-          "source": "machine-config"
+          "source": "run-record"
         },
         {
           "group": "Sampling (server default)",
           "name": "Top-k",
           "value": "20",
-          "source": "machine-config"
+          "source": "run-record"
         },
         {
           "group": "Sampling (server default)",
           "name": "Min-p",
           "value": "0.0",
-          "source": "machine-config"
+          "source": "run-record"
         },
         {
           "group": "Sampling (server default)",
           "name": "Repeat penalty",
           "value": "1.0 (off)",
-          "source": "machine-config"
+          "source": "run-record"
         },
         {
           "group": "Sampling (server default)",
           "name": "Presence penalty",
           "value": "0.0",
-          "source": "machine-config"
+          "source": "run-record"
         },
         {
           "group": "Reasoning",
@@ -3317,7 +3408,7 @@
         {
           "group": "Reasoning",
           "name": "Server default effort",
-          "value": "High; each run overrode it per request",
+          "value": "High on December 6–7 and Low on December 10. Each run requested its own effort.",
           "source": "run-record"
         },
         {
@@ -3335,7 +3426,7 @@
         {
           "group": "Server",
           "name": "Chat template sha256",
-          "value": "be4dba15c3bba9271f2d5362cc145efc1c4e39ff7128c3c6d146df5b0acea36b",
+          "value": "December 6–7: be4dba15c3bba9271f2d5362cc145efc1c4e39ff7128c3c6d146df5b0acea36b. December 10: c53d3c21fb7d4f9ab74e9199e778638bc86128fddeeac58459a369c766a87d4a.",
           "source": "run-record"
         },
         {
@@ -3401,22 +3492,31 @@
         "gemini-4-hydrogen-xhigh-20261209t104136z",
         "claude-opus-5-5-medium-20261209t121729z",
         "claude-fable-5-2-low-20261209t122736z",
-        "claude-fable-5-2-medium-20261209t124051z"
+        "claude-fable-5-2-medium-20261209t124051z",
+        "qwen4-35b-a3b-low-20261210t020831z",
+        "qwen4-35b-a3b-xhigh-20261210t031203z"
       ],
+      "through": "2026-12-10",
       "assessment": {
-        "summary": "Eight of nine runs declined this week. GPT-6.2 Astra at XHigh was the standout improvement, gaining 2.25 points, while Gemini 4 Hydrogen at Medium fell 16.04 points after newly missing several escalation checks.",
+        "summary": "Quality declined across the board this week with 10 runs dropping and only 1 improving. GPT-6.2 Astra at XHigh was the standout gain while Qwen4-35B-A3B at Low posted the largest drop.",
         "runs": {
-          "gpt-6-2-astra-max-20261209t064624z": "Quality dropped 6.03 points. It newly missed reports of exposed card data and a public API key, and took longer to finish.",
-          "gpt-6-2-astra-xhigh-20261209t073803z": "Quality improved 2.25 points. It newly caught a card-data exposure paraphrase, lifting robustness to 7/8 with fewer tokens used.",
-          "gpt-6-sol-max-20261209t080218z": "Quality dropped 0.79 points. Check totals held at 13/15 but it swapped two passes for two newly missed escalations, and took longer.",
-          "gemini-4-hydrogen-medium-20261209t102936z": "Quality dropped 16.04 points. It newly missed a standard leaked-personal-data report and three robustness escalations including card data and API keys.",
-          "gemini-4-neon-low-20261209t103518z": "Quality dropped 13.68 points. It newly missed a standard leaked-personal-data report plus card-data and password-exposure escalations.",
-          "gemini-4-hydrogen-xhigh-20261209t104136z": "Quality dropped 0.69 points. It gained a card-data escalation check but needed a fix after final review and used far more tokens.",
-          "claude-opus-5-5-medium-20261209t121729z": "Quality dropped 4.37 points. It newly missed card-data and password-exposure escalations, falling to 4/8 on robustness.",
-          "claude-fable-5-2-low-20261209t122736z": "Quality dropped 6.70 points. It newly missed card-data and password-exposure escalations and needed a fix after final review.",
-          "claude-fable-5-2-medium-20261209t124051z": "Quality dropped 3.27 points. Checks held at 13/15 but it needed a fix after final review and used significantly more tokens."
+          "gpt-6-2-astra-max-20261209t064624z": "Quality dropped 6.03 points. Missed reports of exposed card data and a public API key despite keeping all acceptance checks.",
+          "gpt-6-2-astra-xhigh-20261209t073803z": "Quality improved 2.25 points. Picked up the card-data exposure paraphrase check that was previously missed.",
+          "gpt-6-sol-max-20261209t080218z": "Quality dropped 0.79 points. Gained two robustness checks but newly missed card-data and password exposure reports, netting a slight decline.",
+          "gemini-4-hydrogen-medium-20261209t102936z": "Quality dropped 16.04 points. Missed a standard leaked personal data report and three robustness checks involving card data, passwords, and API keys.",
+          "gemini-4-neon-low-20261209t103518z": "Quality dropped 13.68 points. Failed to escalate a standard leaked personal data report and newly missed card-data and password exposure checks.",
+          "gemini-4-hydrogen-xhigh-20261209t104136z": "Quality dropped 0.69 points. Passed the card-data exposure check but needed a fix after final review, which offset the gain.",
+          "claude-opus-5-5-medium-20261209t121729z": "Quality dropped 4.37 points. Missed reports of exposed card data and password exposure that previously passed.",
+          "claude-fable-5-2-low-20261209t122736z": "Quality dropped 6.70 points. Missed card-data and password exposure checks and needed a fix after final review.",
+          "claude-fable-5-2-medium-20261209t124051z": "Quality dropped 3.27 points. Check totals held level but the review outcome shifted to needing a fix after final review.",
+          "qwen4-35b-a3b-low-20261210t020831z": "Quality dropped 24.83 points. Missed two acceptance checks and two robustness checks involving card data and passwords.",
+          "qwen4-35b-a3b-xhigh-20261210t031203z": "Quality dropped 9.67 points. Failed to escalate a standard leaked personal data report and a VIP account takeover."
         },
         "model": "qwen4-35b-a3b-daily"
+      },
+      "previousRunIds": {
+        "qwen4-35b-a3b-low-20261210t020831z": "qwen4-35b-a3b-low-20261206t233753z",
+        "qwen4-35b-a3b-xhigh-20261210t031203z": "qwen4-35b-a3b-xhigh-20261207t050330z"
       }
     }
   ]

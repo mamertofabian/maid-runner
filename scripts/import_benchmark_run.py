@@ -33,7 +33,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.render_benchmarks_page import (  # noqa: E402
-    best_repeat_attempt,
+    _configuration,
+    _representative_attempt,
     current_runs,
     update_benchmarks_page,
     validate_benchmark_campaign,
@@ -365,12 +366,27 @@ def _prune_not_run(campaign: dict, run: dict) -> None:
     campaign["notRun"] = remaining
 
 
+def _refresh_board_date(campaign: dict, today: date) -> None:
+    """Apply the publication day's policy to all repeat rows, including carryovers."""
+    day = max(campaign["board"]["updatedAt"], today.isoformat())
+    campaign["board"]["updatedAt"] = day
+    groups: dict[tuple[str, str, str], list[dict]] = {}
+    for run in campaign["runs"]:
+        if run["attempt"] == "repeat":
+            groups.setdefault(_configuration(run), []).append(run)
+    for group in groups.values():
+        group.sort(key=lambda run: run["recordedAt"])
+        representative = _representative_attempt(campaign, group, day)
+        for run in group:
+            run["current"] = run is representative
+
+
 def add_repeat_attempt(campaign: dict, run: dict, today: date) -> dict:
     """Return a new snapshot with the run as a repeat attempt.
 
     Repeat attempts are independent runs of one configuration. A single run
     already on the board becomes the study's first attempt, and the best
-    attempt (see best_repeat_attempt) is the board row.
+    attempt or the latest attempt represents it under the publication policy.
     """
     _check_new_run(campaign, run)
     updated = copy.deepcopy(campaign)
@@ -397,15 +413,13 @@ def add_repeat_attempt(campaign: dict, run: dict, today: date) -> dict:
         )
     added["attempt"] = "repeat"
     added["id"] = _board_id(added)
+    added["publishedOn"] = today.isoformat()
     updated["runs"].append(added)
-    for other in [*existing, added]:
+    for other in existing:
         other["attempt"] = "repeat"
-        other["current"] = False
-    best = best_repeat_attempt(updated, added)
-    assert best is not None  # the study holds at least the added run
-    best["current"] = True
+    added["current"] = False
     _prune_not_run(updated, added)
-    updated["board"]["updatedAt"] = today.isoformat()
+    _refresh_board_date(updated, today)
     validate_benchmark_campaign(updated)
     return updated
 
@@ -442,9 +456,10 @@ def add_run(campaign: dict, run: dict, today: date) -> dict:
                 f"({existing['recordedAt']}); it cannot replace it"
             )
     added["id"] = _board_id(added)
+    added["publishedOn"] = today.isoformat()
     updated["runs"].append(added)
     _prune_not_run(updated, added)
-    updated["board"]["updatedAt"] = today.isoformat()
+    _refresh_board_date(updated, today)
     validate_benchmark_campaign(updated)
     return updated
 
@@ -619,7 +634,7 @@ def _main(argv: list[str] | None = None) -> int:
         "--repeat",
         action="store_true",
         help="with --local-record: add the run as a repeat attempt of its "
-        "model and effort; the best attempt becomes the board row",
+        "model and effort using the board’s repeat-selection policy",
     )
     args = parser.parse_args(argv)
     website = Path(__file__).resolve().parents[1] / "website"

@@ -75,6 +75,8 @@ def _campaign():
         notRun=[],
         publishedComparison=[],
     )
+    # This fixture reconstructs a campaign published under the historical best-repeat rule.
+    board["board"].pop("latestRepeatFrom", None)
     board["board"]["updatedAt"] = SECOND
     validate_benchmark_campaign(board)
     return board

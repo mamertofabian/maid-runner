@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.29.3] - 2026-12-10
+
+### Fixed
+- `maid plan revise --stash-implementation` keeps tests selected by validation commands visible, including untracked pytest files and custom Cargo tests. It checks that the tests still match their pins before saving and explains how to capture a real assertion failure when collection needs an untracked stub.
+
+### Changed
+- The public benchmark leaderboard ranks each configuration by its latest run and keeps earlier attempts available for comparison. Weekly results now show rerun details, podium history, quality assessments and the next week's selections.
+
 ## [2.29.2] - 2026-12-09
 
 ### Fixed
@@ -1426,7 +1434,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.2...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.3...HEAD
+[2.29.3]: https://github.com/mamertofabian/maid-runner/compare/v2.29.2...v2.29.3
 [2.29.2]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...v2.29.2
 [2.29.1]: https://github.com/mamertofabian/maid-runner/compare/v2.29.0...v2.29.1
 [2.29.0]: https://github.com/mamertofabian/maid-runner/compare/v2.28.1...v2.29.0

@@ -2,10 +2,10 @@
   "manifest_path": "manifests/website-podium-weekly-ranks.manifest.yaml",
   "manifest_hash": "sha256-contract:89a7320f767e78313e8e6b7a23de6a802c151f10ee6481d36c1ef31cfe2734b9",
   "test_hashes": {
-    "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:356c374144302fbbc6b46f5380932910f67766a773a752c0f5905630df65e1ca"
+    "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022"
   },
   "created_at": "2026-12-10T00:14:22.361020+00:00",
-  "revision": 9,
+  "revision": 10,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:ae3a5c3dab2ecd4419932b7c97f003f7d20f05deb482b8970ecd85b157c77231",
@@ -135,6 +135,23 @@
       },
       "revised_at": "2026-12-10T01:01:16.872536+00:00",
       "reason": "Verify historical client attribution and make all tooltip metrics reachable on short viewports and at larger text sizes.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:89a7320f767e78313e8e6b7a23de6a802c151f10ee6481d36c1ef31cfe2734b9",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:356c374144302fbbc6b46f5380932910f67766a773a752c0f5905630df65e1ca"
+      },
+      "revised_at": "2026-12-10T08:41:25.168696+00:00",
+      "reason": "Pin the historical-policy fixture independently of the new live latest-run policy.",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

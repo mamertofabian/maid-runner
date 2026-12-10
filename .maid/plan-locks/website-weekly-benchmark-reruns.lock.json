@@ -2,11 +2,11 @@
   "manifest_path": "manifests/website-weekly-benchmark-reruns.manifest.yaml",
   "manifest_hash": "sha256-contract:922608c852d4a66301c8b2af06aa14a469708d103b15bc2f132eca6426bb7ec9",
   "test_hashes": {
-    "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:728627402550ac108e08a2adee0341747110b5793becbce4dd862822eec58991",
+    "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
     "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f209c2b44053977fe1d07662ac7630946cba22bb2943c6aa3f1f067fc4645989"
   },
   "created_at": "2026-12-09T13:17:41.826320+00:00",
-  "revision": 5,
+  "revision": 6,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:a8b4727b4a4339b57d1f4f9137786e15e9078b2866212f1d46eaaab183499ffc",
@@ -70,6 +70,24 @@
       },
       "revised_at": "2026-12-09T13:33:13.877830+00:00",
       "reason": "Require each earlier recording to show its immediate replacement across multiple weekly reruns.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:922608c852d4a66301c8b2af06aa14a469708d103b15bc2f132eca6426bb7ec9",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:728627402550ac108e08a2adee0341747110b5793becbce4dd862822eec58991",
+        "tests/test_website_benchmarks_page.py": "sha256-pyast:v2:f209c2b44053977fe1d07662ac7630946cba22bb2943c6aa3f1f067fc4645989"
+      },
+      "revised_at": "2026-12-10T08:41:24.940109+00:00",
+      "reason": "Retain all nine cloud comparisons and lineups while the expanded December edition also reports two optional Qwen runs.",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

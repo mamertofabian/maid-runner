@@ -64,8 +64,12 @@ and Claude on the same Support Triage baseline and scoring rules. Import each
 recording as above and retain its generated board `id`. In the snapshot's
 `weeklyRounds` list, append one object with a UTC publication `date`
 (`YYYY-MM-DD`) and a `runIds` array of those IDs in display order. Add IDs
-to the same entry when publishing a round in stages. Qwen uses its local
-repeat study. After updating the run IDs, generate the AI quality assessment and
+to the same entry when publishing a round in stages. When later recordings
+extend the edition, set its optional `through` date to the final UTC reporting
+date. Include any Qwen local reruns in `runIds`. Only cloud families select a
+top three for next week. For the edition that crosses the repeat-selection change,
+copy each local recording’s `published_baseline_id` into the edition’s
+`previousRunIds` map, keyed by its new board run ID. After updating the run IDs, generate the AI quality assessment and
 regenerate the site in one step. Supply the edition's publication date.
 
 ```bash
@@ -87,6 +91,8 @@ uses the latest scored attempt of every configuration through the last
 recording in that round. An unscored attempt displays its outcome and the
 earlier score remains eligible for selection. Later weeks retain their own
 entries so the earlier comparisons and lineups can be read in the archive.
+Imports record the day they joined the board in `publishedOn`. A backfill
+keeps its original recording time and joins standings from its publication day.
 
 ## Adding a local model run
 
@@ -112,20 +118,20 @@ A further attempt of a model and effort that is already on the board is a
 repeat attempt, not a rerun: add `--repeat`. A `--local-record` import
 without it is refused when that model and effort already has a run. Every attempt of that
 configuration is then stored with `attempt` set to `repeat`, the
-highest-composite completed attempt (the earliest on a tie) is the board row,
-and the page labels it "best of N attempts" once there are two or more. The
-attempt count, median, and range are computed on every render and listed
-under "Local model settings and repeated attempts". Validation rejects a
-snapshot whose current repeat is not the best attempt, so do not set
-`current` by hand. `--repeat` refuses a configuration that has a replaced
+latest recording is the board row, including when it timed out. The local
+results retain every attempt, the median and the range. The board's
+`latestRepeatFrom` date marks when this rule took effect. Earlier editions
+used the highest-scoring completed attempt, and the transition week's local
+comparisons use the previously published scores. `--repeat` refuses a configuration that has a replaced
 (rerun) run, and an import without `--repeat` is refused once a configuration
 has repeat attempts.
 
 The runtime settings table comes from the top-level `localRuntimes` list in
 `data/benchmarks-support-triage.json`, one entry per family and model with a
 `summary` and `parameters` (`group`, `name`, `value`, `source`). Set `source`
-to `run-record` only when the value is written in the maid-bench evidence of
-each run (the run record or its per-request effort receipts) and to
+to `run-record` when the run record or per-request receipts document the
+value for the batch identified in the summary. Describe any different
+source used for an earlier batch there. Set `source` to
 `machine-config` when it comes from the benchmark machine (the model server's
 service configuration, or the machine's own hardware for the GPU). Sampler
 flags on the server are defaults that a client can override per request; say

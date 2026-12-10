@@ -6,11 +6,11 @@ Canonical site: https://maidrunner.dev/
 
 ## Benchmarks
 
-Last updated: 2026-12-09.
+Last updated: 2026-12-10.
 
 The MAID Benchmark measures how a coding agent carries a whole change from plan to reviewed result, not a single generated patch. The protocol has the agent work through the MAID Runner CLI: write its plan as a YAML manifest, show its tests failing before it implements, stay inside the scope it declared, have independent subagents review the work, and record an Outcome.
 
-Some rows are the best of repeated attempts of one model and effort; the Markdown and JSON give the attempt count, median, and range for those rows.
+The Markdown and JSON give the attempt count, median, and range for configurations with repeated attempts.
 
 - [Benchmark summary in Markdown](https://maidrunner.dev/benchmarks.md): Best configuration per model, every current run, scoring, and limits.
 - [Benchmark data in JSON](https://maidrunner.dev/agents/benchmarks.json): Current runs with composite scores, ranks, and best_by_model.
@@ -22,7 +22,6 @@ Some rows are the best of repeated attempts of one model and effort; the Markdow
 Runs are ranked by composite score, highest first, among current completed runs only. A run that did not complete (timed out, quota exhausted, or needs discussion) has no composite score and is never ranked or recommended.
 
 - GPT-6.2 Astra: best completed run is XHigh effort (91.71/100). Also completed: High (87.82), Max (83.45).
-- Qwen4-35B-A3B: best completed run is Low effort (90.11/100, best of 6 attempts). Also completed: XHigh (80.79, best of 3 attempts), High (73.74, best of 4 attempts), Off (73.01).
 - Claude Sonnet 5.5: best completed run is High effort (89.67/100). Also completed: XHigh (87.75), Medium (84.64), Low (79.63). Did not complete: Max (timed out).
 - Gemini 4 Hydrogen: best completed run is XHigh effort (88.89/100). Also completed: High (88.35), Medium (79.04), Low (63.19).
 - Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted).
@@ -36,6 +35,7 @@ Runs are ranked by composite score, highest first, among current completed runs 
 - GPT-6.2 Sol: best completed run is XHigh effort (85.53/100). Also completed: Max (83.71), High (83.29), Medium (81.39).
 - GPT-6 Astra: best completed run is Max effort (83.54/100).
 - GPT-6.1 Terra: best completed run is Max effort (74.27/100).
+- Qwen4-35B-A3B: best completed run is Off effort (73.01/100). Also completed: XHigh (71.12, latest of 4 attempts), High (68.32, latest of 4 attempts), Low (65.28, latest of 7 attempts).
 - GPT-6 Luna: best completed run is Max effort (71.35/100).
 
 ## Machine access

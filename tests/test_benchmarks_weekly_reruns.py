@@ -56,9 +56,10 @@ def test_december_round_reconciles_nine_reports_and_the_full_family_rankings():
 
     campaign = _published()
     week = next(r for r in weekly_rounds(campaign) if r["date"] == "2026-12-09")
-    assert set(week["families"]) == set(NEXT)
+    assert set(NEXT) <= set(week["families"])
     actual = {}
-    for family, group in week["families"].items():
+    for family in NEXT:
+        group = week["families"][family]
         for pair in group["comparisons"]:
             before, after = pair["previous"], pair["run"]
             assert (before["model"], before["effort"]) == (
@@ -244,7 +245,13 @@ def test_weekly_tables_and_utc_dates_are_readable_without_javascript():
         edition = weekly.locator('[data-week="2026-12-09"]')
         if not edition.is_visible():
             edition.locator("xpath=ancestor::details").locator("summary").click()
-        assert edition.locator("tbody tr").count() == 9
+        assert (
+            sum(
+                edition.locator(f'[data-family="{family}"] tbody tr').count()
+                for family in NEXT
+            )
+            == 9
+        )
         assert "Qwen" in weekly.inner_text()
         for family in NEXT:
             group = edition.locator(f'[data-family="{family}"]')

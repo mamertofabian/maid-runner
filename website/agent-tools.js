@@ -212,7 +212,7 @@
         `by ${query.priority}: ${MEASURES[query.priority](recommendation)}.`;
       if (recommendation.attempts) {
         result.reason +=
-          ` This row is the best of ${recommendation.attempts.count} attempts of that configuration; ` +
+          ` This row is the ${recommendation.attempts.selection} of ${recommendation.attempts.count} attempts of that configuration; ` +
           "rows without attempts are single attempts.";
       }
     } else if (!matching.length) {

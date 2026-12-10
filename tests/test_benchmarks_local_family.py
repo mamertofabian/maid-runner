@@ -754,7 +754,7 @@ def test_published_updates_paragraph_matches_the_local_rows() -> None:
     assert "runs do not record a MAID Runner version" not in updates.replace(
         "those runs do not record a MAID Runner version", ""
     )
-    assert "repeat attempts shows its highest-composite attempt" in updates
+    assert "latest run" in updates and "every attempt" in updates
 
 
 def test_published_hidden_checks_note_does_not_call_every_bar_a_single_run() -> None:
@@ -1285,22 +1285,32 @@ def test_published_snapshot_has_the_qwen_model_at_four_efforts() -> None:
 
 
 def test_published_qwen_board_rows_are_the_best_of_their_attempts() -> None:
+    """The previously published rows are the baselines for the transition week."""
     from scripts.render_benchmarks_page import (
         best_repeat_attempt,
-        current_runs,
         repeat_attempts,
+        weekly_rounds,
     )
 
     campaign = _published()
-    board = {
-        run["effort"]: run for run in current_runs(campaign) if run["family"] == "qwen"
+    edition = next(w for w in weekly_rounds(campaign) if w["date"] == "2026-12-09")
+    historical = {
+        **campaign,
+        "runs": [
+            r
+            for r in campaign["runs"]
+            if r["recordedAt"][:10] < "2026-12-10"
+            and r.get("publishedOn", r["recordedAt"][:10]) < "2026-12-10"
+        ],
     }
-
-    assert len(repeat_attempts(campaign, board["low"])) >= 6
-    assert len(repeat_attempts(campaign, board["high"])) >= 4
-    for run in board.values():
-        best = best_repeat_attempt(campaign, run)
-        assert best is None or best["id"] == run["id"]
+    rows = {
+        pair["run"]["effort"]: pair["previous"]
+        for pair in edition["families"]["qwen"]["comparisons"]
+    }
+    assert len(repeat_attempts(historical, rows["low"])) == 6
+    assert len(repeat_attempts(historical, rows["xhigh"])) == 3
+    for run in rows.values():
+        assert best_repeat_attempt(historical, run)["id"] == run["id"]
 
 
 _PREFIX = "support-triage-model-comparison__opencode-recorded-maid__"
@@ -1341,18 +1351,19 @@ def test_published_qwen_runs_match_the_recorded_attempts() -> None:
 
 
 def test_published_qwen_low_board_row_is_the_first_recorded_attempt() -> None:
-    from scripts.render_benchmarks_page import composite_score, current_runs
+    """The historical Low board row remains the 90.11 weekly reference."""
+    from scripts.render_benchmarks_page import composite_score, weekly_rounds
 
     campaign = _published()
-    low = [
-        run
-        for run in current_runs(campaign)
-        if (run["family"], run["effort"]) == ("qwen", "low")
-    ]
-
-    assert [run["sourceRunId"] for run in low] == [_PREFIX + "low__20261206T233753Z"]
-    assert round(composite_score(low[0], campaign), 2) == 90.11
-    assert low[0]["recordedAt"] == "2026-12-06T23:37:53Z"
+    edition = next(w for w in weekly_rounds(campaign) if w["date"] == "2026-12-09")
+    prior = next(
+        pair["previous"]
+        for pair in edition["families"]["qwen"]["comparisons"]
+        if pair["run"]["effort"] == "low"
+    )
+    assert prior["sourceRunId"] == _PREFIX + "low__20261206T233753Z"
+    assert round(composite_score(prior, campaign), 2) == 90.11
+    assert prior["recordedAt"] == "2026-12-06T23:37:53Z"
 
 
 def test_published_limits_do_not_claim_an_unrecorded_opencode_sandbox() -> None:
@@ -1444,7 +1455,7 @@ def test_published_limits_no_longer_say_repeats_were_not_measured() -> None:
 
     limits = " ".join(campaign["limits"])
     assert "Repeat runs were not measured" not in limits
-    assert "best of" in limits
+    assert "latest" in limits and "median" in limits
 
 
 def test_published_page_shows_the_local_model_section() -> None:

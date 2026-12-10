@@ -1,0 +1,129 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Show the most recent attempt per configuration and add both December 10 Qwen recordings to this week's Support Triage results.
+type: feature
+created: "2026-12-10T08:38:20Z"
+metadata:
+  maid_task_base: bae353fb6ea6c4ad3c47890729155f82fa81d0f8
+  tags: [website, benchmarks]
+description: |
+  Apply the latest-attempt policy to every current model and effort on the published board,
+  including configurations without a new recording. Select by UTC recording time even if the
+  newest attempt scored lower or did not complete. Retain every attempt and the spread among
+  completed attempts. Keep historical best-attempt snapshots readable and preserve the podium
+  as originally published at checkpoints before the policy change. The board records the UTC
+  effective date in latestRepeatFrom. Record the publication day for new recordings and exclude
+  later imports from earlier weekly standings and lineups even when their recording predates the
+  checkpoint. Existing rows use their recording date when publication metadata is absent.
+  Extend the December 9 weekly edition through December 10 via an optional through date.
+  Add Qwen Low and XHigh to its runIds as optional local reruns alongside the nine cloud runs.
+  Use the prior published same-effort board IDs documented by the two recordings for their
+  transition comparisons. Store those source IDs in the edition’s previousRunIds map and validate their
+  identity, matching effort and earlier completed status. Preserve both the December 9 published podium
+  and the December 10 update as dated checkpoints in this single weekly edition. Later reports use the previous scored run under the latest policy.
+  Generate a fresh local AI assessment for the eleven results. Keep cloud top-three selection
+  intact and show only the reported local runs, with no scheduled Qwen lineup.
+  Refresh HTML, Markdown, the agent document and its schema, llms.txt and tool recommendations.
+  Document the local server restart and effective settings for each batch.
+temptations:
+  - risk: Updating two current flags leaves the earlier High score on the board and lets the next import silently restore an older winner.
+    instead: Validate and select all current configurations by recording time under the new policy. Exercise a lower score, an unfinished run, and an out-of-order import.
+  - risk: Applying today's selection retrospectively changes the published baseline or loses evidence of variability.
+    instead: Compare against the recorded prior board representatives, retain each attempt and its statistics, and check historical podiums before the effective date.
+  - risk: Treating two optional local runs as an unfinished cloud rotation changes next week's selections.
+    instead: Keep one edition with the cloud results and two dated local comparisons and verify its membership, baseline scores and next lineups.
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: validate_benchmark_campaign
+          args: [{name: campaign, type: dict}]
+          returns: None
+          description: Validate effective-date selection, current runs and weekly reporting cutoffs.
+        - kind: function
+          name: weekly_rounds
+          args: [{name: campaign, type: dict}]
+          returns: list[dict]
+          description: Resolve optional Qwen weekly comparisons alongside the cloud family lineups.
+        - kind: function
+          name: render_benchmarks_html
+          args: [{name: campaign, type: dict}]
+          returns: str
+          description: Render the selected recordings, dated comparisons, historical rankings and repeat context.
+    - path: scripts/import_benchmark_run.py
+      artifacts:
+        - kind: function
+          name: add_run
+          args: [{name: campaign, type: dict}, {name: run, type: dict}, {name: today, type: date}]
+          returns: dict
+          description: Record the publication date alongside the recording date so later imports preserve archived standings.
+        - kind: function
+          name: add_repeat_attempt
+          args: [{name: campaign, type: dict}, {name: run, type: dict}, {name: today, type: date}]
+          returns: dict
+          description: Preserve attempts and select the current one according to the board's policy.
+    - path: scripts/render_agent_surfaces.py
+      artifacts:
+        - kind: function
+          name: build_agent_benchmarks
+          args: [{name: campaign, type: dict}]
+          returns: dict
+          description: Expose current rows, selection method, and completed-attempt statistics to consumers.
+  scope:
+    - {path: website/data/benchmarks-support-triage.json, reason: "Policy effective date, November/December attempt history, December 10 recordings, weekly membership, assessment and settings."}
+    - {path: website/benchmarks/index.html, reason: "Benchmark results and method."}
+    - {path: website/agents/benchmarks.json, reason: "Generated data."}
+    - {path: website/agents/benchmarks.schema.json, reason: "Generated schema describing the local selection values."}
+    - {path: website/benchmarks.md, reason: "Generated Markdown results."}
+    - {path: website/llms.txt, reason: "Generated model summaries."}
+    - {path: website/agent-tools.js, reason: "Describe the selection supplied with a recommendation."}
+    - {path: website/README.md, reason: "Document the publishing and repeat-selection rules."}
+    - {path: tests/test_benchmarks_local_family.py, reason: "Update live-board expectations for latest-attempt publication, preserving legacy fixture coverage."}
+    - {path: tests/test_benchmarks_weekly_reruns.py, reason: "Keep all nine cloud comparisons and next selections verified in the expanded edition."}
+    - {path: tests/test_benchmarks_podium_history.py, reason: "Keep independent archived-policy fixtures independent of the live snapshot policy."}
+  read:
+    - tests/test_weekly_qwen_latest.py
+    - scripts/assess_benchmark_week.py
+    - manifests/website-benchmarks-local-family.manifest.yaml
+    - manifests/website-weekly-benchmark-reruns.manifest.yaml
+    - manifests/website-weekly-quality-assessment.manifest.yaml
+    - manifests/website-podium-weekly-ranks.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/test_weekly_qwen_latest.py
+outcome:
+  status: completed
+  completed_at: "2026-12-10T09:09:48Z"
+  summary: |
+    The December 9–10 edition reports eleven recordings. Qwen Low scored 65.28 and XHigh scored
+    71.12. Each passed nine hidden checks. All 47 leaderboard configurations use their latest
+    recording. The local study retains every earlier attempt, and the weekly edition preserves
+    its December 9 and December 10 podiums and the nine cloud selections.
+  lessons:
+    - lesson_type: testing
+      summary: Exercise delayed and same-day backfills for configurations outside the weekly selection. A recording's original run time and its availability to the published board answer different historical questions.
+      tags: [benchmarks, history]
+  review_notes:
+    - source: independent-implementation-review
+      severity: needs-changes
+      summary: Review exposed loss of the original podium, mutable transition baselines, retrospective ranking changes after backfills, and inconsistent sampling provenance. The publication now records the prior run IDs, respects checkpoint availability, and names the batch supplying the six sampling defaults.
+    - source: independent-implementation-review
+      severity: ready
+      summary: Ready to merge. Independent replay matched the original pre-weekly and December 9 podiums and all nine cloud selections. All 47 current rows matched their latest recording, including both requested Qwen scores.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_weekly_qwen_latest.py]
+      status: passed
+      summary: All 18 contract cases passed. The combined benchmark, weekly reporting, local import and historical regression scope passed all 199 tests.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 384 active manifests passed. The task also passed behavioral and implementation validation individually.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, bae353fb6ea6c4ad3c47890729155f82fa81d0f8]
+      status: passed
+      summary: All 11 gates passed with zero blocking findings. The existing CommonJS resolver reported a nonblocking E307 warning.
