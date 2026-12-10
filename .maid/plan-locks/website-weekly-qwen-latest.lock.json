@@ -1,0 +1,395 @@
+{
+  "manifest_path": "manifests/website-weekly-qwen-latest.manifest.yaml",
+  "manifest_hash": "sha256-contract:f7ab15c024df7c3777c0f957e065782949f518dfd86d272316895b4949c5e158",
+  "test_hashes": {
+    "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:f0034ad69eb88eb4ec1811b46c4fde1b412fee08fcea68f4d47c30bdf93f3596",
+    "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:5e20d7636b3f57e332485dda21bad416c80cfca8a41a3097bd208a4472537625",
+    "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+    "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022"
+  },
+  "created_at": "2026-12-10T08:38:20.319121+00:00",
+  "revision": 7,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f26b1e9f7fadf14caa79bb94f29793ec3b96ca4f43318117911dcca6589fbead",
+      "prior_test_hashes": {
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:c9e65df4de6454b3bbdf4e5e7f0d8c8a7a294a30965a7e83a5733d307b0b8176",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:dc4ed6c4616bd07543ac98404114e0c41b57aae556a9d4459f8aa0a9e8d33d29",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:728627402550ac108e08a2adee0341747110b5793becbce4dd862822eec58991",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:356c374144302fbbc6b46f5380932910f67766a773a752c0f5905630df65e1ca"
+      },
+      "revised_at": "2026-12-10T08:38:20.945710+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-weekly-qwen-latest.manifest.yaml -> manifests/website-weekly-qwen-latest.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ac4b36d3757f61245ae006ccfeb32dd47e5e5221d9149c5c67f28de7c2d31360",
+      "prior_test_hashes": {
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:c9e65df4de6454b3bbdf4e5e7f0d8c8a7a294a30965a7e83a5733d307b0b8176",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:dc4ed6c4616bd07543ac98404114e0c41b57aae556a9d4459f8aa0a9e8d33d29",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:728627402550ac108e08a2adee0341747110b5793becbce4dd862822eec58991",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:356c374144302fbbc6b46f5380932910f67766a773a752c0f5905630df65e1ca"
+      },
+      "revised_at": "2026-12-10T08:38:44.072810+00:00",
+      "reason": "Capture revised live-board and historical fixture assertions alongside the new failing contract before implementation.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ac4b36d3757f61245ae006ccfeb32dd47e5e5221d9149c5c67f28de7c2d31360",
+      "prior_test_hashes": {
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:c9e65df4de6454b3bbdf4e5e7f0d8c8a7a294a30965a7e83a5733d307b0b8176",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:477777628e8de7cf999a1830ca221b4e205db9136fd79f7e57dd55bd778ad7fd",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022"
+      },
+      "revised_at": "2026-12-10T08:42:49.583935+00:00",
+      "reason": "Preserve the declared historical test names and verify the two previously published board representatives while the separate current-row tests enforce chronological selection.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ac4b36d3757f61245ae006ccfeb32dd47e5e5221d9149c5c67f28de7c2d31360",
+      "prior_test_hashes": {
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:c9e65df4de6454b3bbdf4e5e7f0d8c8a7a294a30965a7e83a5733d307b0b8176",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:5fce4876812ced928e7484ecd0134a156d825f6e215189f8861dce65249d108d",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022"
+      },
+      "revised_at": "2026-12-10T08:49:39.387023+00:00",
+      "reason": "Protect the December 9 podium and recorded comparison baseline from backfills, and verify the sampling provenance for both December 10 reruns.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c9046dce69c9fb2d1bab16e5a1289d7fed8bc1da9f0ec91c8755f568985a8b3",
+      "prior_test_hashes": {
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:82a3b2d865a1afbdaa1e2c3455c1b6414b011f20ab4540f53226a9aefdc924df",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:5fce4876812ced928e7484ecd0134a156d825f6e215189f8861dce65249d108d",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022"
+      },
+      "revised_at": "2026-12-10T08:55:08.626356+00:00",
+      "reason": "Distinguish publication and recording dates in every historical position and next lineup, and align runtime evidence labels across all surfaces.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "scripts/import_benchmark_run.py:function:add_run",
+          "scripts/import_benchmark_run.py:function:add_run:arg=campaign:type=dict:default=None",
+          "scripts/import_benchmark_run.py:function:add_run:arg=run:type=dict:default=None",
+          "scripts/import_benchmark_run.py:function:add_run:arg=today:type=date:default=None",
+          "scripts/import_benchmark_run.py:function:add_run:kind=function",
+          "scripts/import_benchmark_run.py:function:add_run:returns=dict"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:f7ab15c024df7c3777c0f957e065782949f518dfd86d272316895b4949c5e158",
+      "prior_test_hashes": {
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:6ec164188180a8137b002ab392514450e3f1d7ca1911e22daabbec32592883d0",
+        "tests/test_benchmarks_local_family.py": "sha256-pyast:v2:5e20d7636b3f57e332485dda21bad416c80cfca8a41a3097bd208a4472537625",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022"
+      },
+      "revised_at": "2026-12-10T09:01:40.110684+00:00",
+      "reason": "Use the original publication cutoff when validating baseline IDs and the first edition cutoff for pre-weekly standings; preserve editions when another recording is appended on the same day.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-10T09:01:40.522080+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_weekly_qwen_latest.py",
+        "exit_code": 1,
+        "output_tail": "=========================== short test summary info ============================\nFAILED tests/test_weekly_qwen_latest.py::test_latest_attempt_survives_a_backfill_even_if_worse_or_unscored[completed]\nFAILED tests/test_weekly_qwen_latest.py::test_latest_attempt_survives_a_backfill_even_if_worse_or_unscored[timed-out]\nFAILED tests/test_weekly_qwen_latest.py::test_this_weeks_qwen_scores_match_the_two_recordings\nFAILED tests/test_weekly_qwen_latest.py::test_published_board_and_recommendations_use_latest_across_efforts\nFAILED tests/test_weekly_qwen_latest.py::test_prior_podium_keeps_the_as_published_local_winner_after_the_cutover\nFAILED tests/test_weekly_qwen_latest.py::test_a_later_local_run_cannot_be_reported_beyond_the_edition_cutoff\nFAILED tests/test_weekly_qwen_latest.py::test_next_local_edition_compares_the_previous_scored_attempt_and_preserves_the_archive\nFAILED tests/test_weekly_qwen_latest.py::test_extended_edition_preserves_the_december_9_podium_and_previous_holder\nFAILED tests/test_weekly_qwen_latest.py::test_higher_backfill_cannot_rewrite_the_recorded_weekly_reference\nFAILED tests/test_weekly_qwen_latest.py::test_published_comparison_rejects_a_reference_to_another_effort\nFAILED tests/test_weekly_qwen_latest.py::test_december_sampler_settings_match_recorded_server_defaults_and_request_receipts\nFAILED tests/test_weekly_qwen_latest.py::test_late_publication_preserves_all_previously_published_rankings[published0-qwen]\nFAILED tests/test_weekly_qwen_latest.py::test_late_publication_preserves_all_previously_published_rankings[published0-gpt]\nFAILED tests/test_weekly_qwen_latest.py::test_late_publication_preserves_all_previously_published_rankings[published1-qwen]\nFAILED tests/test_weekly_qwen_latest.py::test_late_publication_preserves_all_previously_published_rankings[published1-gpt]\nFAILED tests/test_weekly_qwen_latest.py::test_runtime_provenance_legend_on_every_surface_supports_batch_specific_evidence\nFAILED tests/test_weekly_qwen_latest.py::test_transition_rejects_a_matching_reference_first_published_after_the_original_podium\nFAILED tests/test_weekly_qwen_latest.py::test_pre_weekly_board_includes_a_run_published_between_recordings\n18 failed in 0.20s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+      ".maid/plan-locks/website-benchmarks-local-family.lock.json",
+      ".maid/plan-locks/website-podium-weekly-ranks.lock.json",
+      ".maid/plan-locks/website-weekly-benchmark-reruns.lock.json"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:arg=campaign:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:arg=run:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:arg=today:type=date:default=None",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:kind=function",
+      "scripts/import_benchmark_run.py:function:add_repeat_attempt:returns=dict",
+      "scripts/import_benchmark_run.py:function:add_run",
+      "scripts/import_benchmark_run.py:function:add_run:arg=campaign:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:add_run:arg=run:type=dict:default=None",
+      "scripts/import_benchmark_run.py:function:add_run:arg=today:type=date:default=None",
+      "scripts/import_benchmark_run.py:function:add_run:kind=function",
+      "scripts/import_benchmark_run.py:function:add_run:returns=dict",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:arg=campaign:type=dict:default=None",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:kind=function",
+      "scripts/render_agent_surfaces.py:function:build_agent_benchmarks:returns=dict",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:kind=function",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:returns=None",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:kind=function",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:returns=list[dict]"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "scripts/import_benchmark_run.py",
+        "scripts/render_agent_surfaces.py",
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-benchmarks-local-family.manifest.yaml",
+        "manifests/website-podium-weekly-ranks.manifest.yaml",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "manifests/website-weekly-quality-assessment.manifest.yaml",
+        "scripts/assess_benchmark_week.py",
+        "tests/test_weekly_qwen_latest.py"
+      ],
+      "scope": [
+        "tests/test_benchmarks_local_family.py",
+        "tests/test_benchmarks_podium_history.py",
+        "tests/test_benchmarks_weekly_reruns.py",
+        "website/README.md",
+        "website/agent-tools.js",
+        "website/agents/benchmarks.json",
+        "website/agents/benchmarks.schema.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/llms.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "validate_benchmark_campaign",
+              "description": "Validate effective-date selection, current runs and weekly reporting cutoffs.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "weekly_rounds",
+              "description": "Resolve optional Qwen weekly comparisons alongside the cloud family lineups.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "list[dict]"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "description": "Render the selected recordings, dated comparisons, historical rankings and repeat context.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "scripts/import_benchmark_run.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "add_run",
+              "description": "Record the publication date alongside the recording date so later imports preserve archived standings.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "run",
+                  "type": "dict"
+                },
+                {
+                  "name": "today",
+                  "type": "date"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "add_repeat_attempt",
+              "description": "Preserve attempts and select the current one according to the board's policy.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                },
+                {
+                  "name": "run",
+                  "type": "dict"
+                },
+                {
+                  "name": "today",
+                  "type": "date"
+                }
+              ],
+              "returns": "dict"
+            }
+          ]
+        },
+        {
+          "path": "scripts/render_agent_surfaces.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "build_agent_benchmarks",
+              "description": "Expose current rows, selection method, and completed-attempt statistics to consumers.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/test_weekly_qwen_latest.py",
+        "scripts/assess_benchmark_week.py",
+        "manifests/website-benchmarks-local-family.manifest.yaml",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "manifests/website-weekly-quality-assessment.manifest.yaml",
+        "manifests/website-podium-weekly-ranks.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Policy effective date, November/December attempt history, December 10 recordings, weekly membership, assessment and settings."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Benchmark results and method."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated data."
+        },
+        {
+          "path": "website/agents/benchmarks.schema.json",
+          "reason": "Generated schema describing the local selection values."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated Markdown results."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated model summaries."
+        },
+        {
+          "path": "website/agent-tools.js",
+          "reason": "Describe the selection supplied with a recommendation."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Document the publishing and repeat-selection rules."
+        },
+        {
+          "path": "tests/test_benchmarks_local_family.py",
+          "reason": "Update live-board expectations for latest-attempt publication, preserving legacy fixture coverage."
+        },
+        {
+          "path": "tests/test_benchmarks_weekly_reruns.py",
+          "reason": "Keep all nine cloud comparisons and next selections verified in the expanded edition."
+        },
+        {
+          "path": "tests/test_benchmarks_podium_history.py",
+          "reason": "Keep independent archived-policy fixtures independent of the live snapshot policy."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_local_family.py",
+      "tests/test_benchmarks_podium_history.py",
+      "tests/test_benchmarks_weekly_reruns.py",
+      "tests/test_weekly_qwen_latest.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_weekly_qwen_latest.py"
+    ],
+    "acceptance_commands": []
+  }
+}

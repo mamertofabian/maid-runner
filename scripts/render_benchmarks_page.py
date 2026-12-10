@@ -100,6 +100,13 @@ _PRESET_RUN_COUNT = 5
 _WEEKLY_FAMILIES = ("gpt", "gemini", "claude")
 
 
+_RUNTIME_EVIDENCE_NOTE = (
+    "Run record means a run file or its per-request receipts document the value for the batch "
+    "identified in the settings summary. Machine configuration means the value comes from the "
+    "benchmark machine, such as the server configuration or the machine's own hardware for the GPU."
+)
+
+
 def _text(value: object) -> str:
     return escape(str(value), quote=False)
 
@@ -198,6 +205,14 @@ def _check_shape(campaign: dict) -> None:
     _field(
         board, "updatedAt", "board", _is_timestamp(_DATE_FORMAT), "a YYYY-MM-DD date"
     )
+    if "latestRepeatFrom" in board:
+        _field(
+            board,
+            "latestRepeatFrom",
+            "board",
+            _is_timestamp(_DATE_FORMAT),
+            "a YYYY-MM-DD date",
+        )
     scoring = _field(campaign, "scoring", "Snapshot", _is_dict, "an object")
     _field(
         scoring,
@@ -277,6 +292,14 @@ def _check_shape(campaign: dict) -> None:
             _is_timestamp(_RECORDED_FORMAT),
             "a YYYY-MM-DDTHH:MM:SSZ timestamp",
         )
+        if "publishedOn" in run:
+            _field(
+                run,
+                "publishedOn",
+                where,
+                _is_timestamp(_DATE_FORMAT),
+                "a YYYY-MM-DD date",
+            )
         _field(run, "activeSeconds", where, _is_non_negative, "a non-negative number")
         _field(run, "freshTokens", where, _is_count, "a non-negative whole number")
         _field(run, "checks", where, _is_dict, "an object")
@@ -415,7 +438,7 @@ def _check_campaign(campaign: dict) -> None:
         run["id"]
         for run in campaign["runs"]
         if run["current"]
-        and run["attempt"] != _REPEAT
+        and (run["attempt"] != _REPEAT or _latest_repeats(campaign))
         and run["recordedAt"] != latest[_configuration(run)]
     )
     if stale:
@@ -425,6 +448,7 @@ def _check_campaign(campaign: dict) -> None:
         for run in campaign["runs"]
         if run["current"]
         and run["attempt"] == _REPEAT
+        and not _latest_repeats(campaign)
         and best_repeat_attempt(campaign, run)["id"] != run["id"]
     )
     if not_best:
@@ -535,7 +559,7 @@ def repeat_attempts(campaign: dict, run: dict) -> list[dict]:
 
 
 def best_repeat_attempt(campaign: dict, run: dict) -> dict | None:
-    """The attempt that represents a repeat study on the board.
+    """The historical best of a repeat study.
 
     The highest-composite completed attempt, the earliest on a tie; the
     newest attempt when none completed; None outside a repeat study.
@@ -543,26 +567,36 @@ def best_repeat_attempt(campaign: dict, run: dict) -> dict | None:
     attempts = repeat_attempts(campaign, run)
     if not attempts:
         return None
-    return _representative_attempt(campaign, attempts)
+    return _best_completed_attempt(campaign, attempts)
 
 
-def _representative_attempt(campaign: dict, attempts: list[dict]) -> dict:
-    """Select the board row from one configuration's attempts, oldest first."""
-    latest = attempts[-1]
-    if latest["attempt"] != _REPEAT:
-        # A snapshot may designate either of two recordings at the same second.
-        return next(
-            (
-                run
-                for run in reversed(attempts)
-                if run["current"] and run["recordedAt"] == latest["recordedAt"]
-            ),
-            latest,
-        )
+def _latest_repeats(campaign: dict, as_of: str | None = None) -> bool:
+    board = campaign["board"]
+    effective = board.get("latestRepeatFrom")
+    return effective is not None and effective <= (as_of or board["updatedAt"])
+
+
+def _best_completed_attempt(campaign: dict, attempts: list[dict]) -> dict:
     completed = (run for run in attempts if run["status"] == "completed")
     # max keeps the earliest on tied scores. An unfinished study shows its latest run.
     return max(
-        completed, key=lambda run: composite_score(run, campaign), default=latest
+        completed, key=lambda run: composite_score(run, campaign), default=attempts[-1]
+    )
+
+
+def _representative_attempt(campaign: dict, attempts: list[dict], as_of: str) -> dict:
+    """Select the historical board row from attempts ordered oldest first."""
+    latest = attempts[-1]
+    if latest["attempt"] == _REPEAT and not _latest_repeats(campaign, as_of):
+        return _best_completed_attempt(campaign, attempts)
+    # A snapshot may designate either of two recordings at the same second.
+    return next(
+        (
+            run
+            for run in reversed(attempts)
+            if run["current"] and run["recordedAt"] == latest["recordedAt"]
+        ),
+        latest,
     )
 
 
@@ -593,17 +627,17 @@ def attempt_summary(campaign: dict, run: dict) -> dict | None:
     }
 
 
-def _best_of(run: dict, campaign: dict) -> str:
-    """'best of N attempts' for a completed board row of a study with at
-    least two attempts; otherwise empty."""
+def _attempt_label(run: dict, campaign: dict) -> str:
+    """Explain how a completed board row was selected from its attempts."""
     if not run["current"] or run["status"] != "completed":
         return ""
     count = len(repeat_attempts(campaign, run))
-    return f"best of {count} attempts" if count >= 2 else ""
+    policy = "latest" if _latest_repeats(campaign) else "best"
+    return f"{policy} of {count} attempts" if count >= 2 else ""
 
 
-def _with_best_of(text: str, run: dict, campaign: dict) -> str:
-    marker = _best_of(run, campaign)
+def _with_attempt_label(text: str, run: dict, campaign: dict) -> str:
+    marker = _attempt_label(run, campaign)
     return f"{text} · {marker}" if marker else text
 
 
@@ -634,7 +668,38 @@ def top_composite_runs(campaign: dict, count: int) -> list[dict]:
     return ranked[:count]
 
 
-def _weekly_members(edition: dict, by_id: dict, used: set[str]) -> list[dict]:
+def _publication_day(run: dict) -> str:
+    """Legacy recordings predate publication tracking."""
+    return run.get("publishedOn", _date(run["recordedAt"]))
+
+
+def _published_ids(
+    campaign: dict, day: str, members: list[dict], *, before: bool = False
+) -> set[str]:
+    """Resolve a publication cutoff. Append order distinguishes imports on the same UTC day."""
+    runs = campaign["runs"]
+    ids = {r["id"] for r in members}
+    positions = [i for i, run in enumerate(runs) if run["id"] in ids]
+    limit = min(positions) - 1 if before else max(positions)
+    available = set()
+    for i, run in enumerate(runs):
+        published = _publication_day(run)
+        if published < day or (
+            published == day and ("publishedOn" not in run or i <= limit)
+        ):
+            available.add(run["id"])
+    return available
+
+
+def _initial_members(members: list[dict], day: str) -> list[dict]:
+    return [
+        r for r in members if max(_publication_day(r), _date(r["recordedAt"])) <= day
+    ]
+
+
+def _weekly_members(
+    edition: dict, by_id: dict, used: set[str], through: str
+) -> list[dict]:
     ids = _field(edition, "runIds", "Weekly round", _is_text_list, "a list of run IDs")
     if not ids:
         raise ValueError("Weekly round needs at least one recording")
@@ -648,9 +713,14 @@ def _weekly_members(edition: dict, by_id: dict, used: set[str]) -> list[dict]:
         key = _configuration(run)
         family = run["family"]
         counts[family] += 1
-        if family not in _WEEKLY_FAMILIES or key in configs or counts[family] > 3:
+        cloud = family in _WEEKLY_FAMILIES
+        if (
+            key in configs
+            or (cloud and counts[family] > 3)
+            or (not cloud and (family != "qwen" or run["attempt"] != _REPEAT))
+        ):
             raise ValueError(f"Invalid weekly selection for {run_id!r}")
-        if _date(run["recordedAt"]) > edition["date"]:
+        if max(_date(run["recordedAt"]), _publication_day(run)) > through:
             raise ValueError(f"Weekly run {run_id!r} was recorded after its round date")
         used.add(run_id)
         configs.add(key)
@@ -665,11 +735,7 @@ def weekly_rounds(campaign: dict) -> list[dict]:
     editions = _field(campaign, "weeklyRounds", "Snapshot", _is_list, "a list")
     by_id = {run["id"]: run for run in campaign["runs"]}
     scored = sorted(
-        (
-            run
-            for run in campaign["runs"]
-            if run["status"] == "completed" and run["family"] in _WEEKLY_FAMILIES
-        ),
+        (run for run in campaign["runs"] if run["status"] == "completed"),
         key=lambda run: run["recordedAt"],
     )
     dates = set()
@@ -686,11 +752,41 @@ def weekly_rounds(campaign: dict) -> list[dict]:
         if day in dates:
             raise ValueError(f"Duplicate weekly round date {day}")
         dates.add(day)
-        members = _weekly_members(edition, by_id, used)
-        cutoff = max(run["recordedAt"] for run in members)
-        latest = {
-            _configuration(run): run for run in scored if run["recordedAt"] <= cutoff
+        through = day
+        if "through" in edition:
+            through = _field(
+                edition,
+                "through",
+                "Weekly round",
+                _is_timestamp(_DATE_FORMAT),
+                "a YYYY-MM-DD date",
+            )
+            if through < day:
+                raise ValueError("Weekly round ends before its publication date")
+        members = _weekly_members(edition, by_id, used, through)
+        references = edition.get("previousRunIds", {})
+        transition = not _latest_repeats(campaign, day) and _latest_repeats(
+            campaign, through
+        )
+        expected = {
+            run["id"] for run in members if transition and run["family"] == "qwen"
         }
+        if not isinstance(references, dict) or set(references) != expected:
+            raise ValueError(
+                "Weekly transition needs the previous published run ID for each local rerun"
+            )
+        cutoff = max(run["recordedAt"] for run in members)
+        published = _published_ids(campaign, through, members)
+        if references:
+            initial = _initial_members(members, day)
+            previous_ids = _published_ids(campaign, day, initial or members)
+            previous_cutoff = max(
+                (r["recordedAt"] for r in initial), default=day + "T23:59:59Z"
+            )
+        available = [
+            r for r in scored if r["recordedAt"] <= cutoff and r["id"] in published
+        ]
+        latest = {_configuration(run): run for run in available}
         # Keep the podium's stable order for exact ties and ignore later current flags.
         board = {
             **campaign,
@@ -706,26 +802,41 @@ def weekly_rounds(campaign: dict) -> list[dict]:
         }
         for run in members:
             key = _configuration(run)
-            previous = next(
-                (
-                    other
-                    for other in reversed(scored)
-                    if other["recordedAt"] < run["recordedAt"]
-                    and _configuration(other) == key
-                ),
-                None,
-            )
-            if previous is None:
+            prior = [
+                other
+                for other in available
+                if other["recordedAt"] < run["recordedAt"]
+                and _configuration(other) == key
+            ]
+            if not prior:
                 raise ValueError(
                     f"Weekly run {run['id']!r} has no earlier scored attempt"
                 )
-            families[run["family"]]["comparisons"].append(
-                {"previous": previous, "run": run}
-            )
+            # The cutover edition compares local reruns with the board readers saw at publication.
+            previous = prior[-1]
+            if run["id"] in references:
+                baseline_id = references[run["id"]]
+                previous = next(
+                    (other for other in prior if other["id"] == baseline_id), None
+                )
+                if (
+                    previous is None
+                    or previous["id"] not in previous_ids
+                    or previous["recordedAt"] > previous_cutoff
+                ):
+                    raise ValueError(
+                        f"Invalid previous weekly reference for {run['id']!r}: {baseline_id!r}"
+                    )
+            elif run["family"] == "qwen" and not _latest_repeats(campaign, day):
+                previous = _best_completed_attempt(campaign, prior)
+            group = families.setdefault(run["family"], {"comparisons": [], "next": []})
+            group["comparisons"].append({"previous": previous, "run": run})
         for family, group in families.items():
-            if len(group["comparisons"]) == 3:
+            if family in _WEEKLY_FAMILIES and len(group["comparisons"]) == 3:
                 group["next"] = [run for run in ranked if run["family"] == family][:3]
         result = {"date": day, "families": families}
+        if through != day:
+            result["through"] = through
         if "assessment" in edition:
             assessment = _field(
                 edition, "assessment", f"Weekly round {day}", _is_dict, "an object"
@@ -1193,12 +1304,16 @@ class _PodiumStanding(NamedTuple):
     leaders: list[dict]
 
 
-def _historical_board(campaign: dict, recordings: list[dict]) -> dict:
+def _historical_board(
+    campaign: dict, recordings: list[dict], as_of: str, available: set[str]
+) -> dict:
     attempts: dict[tuple[str, str, str], list[dict]] = {}
     for run in recordings:
-        attempts.setdefault(_configuration(run), []).append(run)
+        if run["id"] in available:
+            attempts.setdefault(_configuration(run), []).append(run)
     representatives = {
-        _representative_attempt(campaign, group)["id"] for group in attempts.values()
+        _representative_attempt(campaign, group, as_of)["id"]
+        for group in attempts.values()
     }
     # Rank in original snapshot order, the podium's final tiebreaker.
     return {
@@ -1222,33 +1337,68 @@ def _podium_history(
     recordings = sorted(campaign["runs"], key=lambda run: run["recordedAt"])
     timestamps = [run["recordedAt"] for run in recordings]
     by_id = {run["id"]: run for run in recordings}
-    start = min(by_id[run_id]["recordedAt"] for run_id in editions[0]["runIds"])
-    checkpoints = [(_BEFORE_WEEKLY, bisect_left(timestamps, start), None)]
+    first_members = [by_id[key] for key in editions[0]["runIds"]]
+    first_day = editions[0]["date"]
+    start = min(run["recordedAt"] for run in first_members)
+    checkpoints = [
+        (
+            _BEFORE_WEEKLY,
+            bisect_left(timestamps, start),
+            None,
+            _published_ids(campaign, first_day, first_members, before=True),
+        )
+    ]
     for edition in editions:
         members = [by_id[key] for key in edition["runIds"]]
-        end = max(run["recordedAt"] for run in members)
-        checkpoints.append(
-            (
-                edition["date"],
-                bisect_right(timestamps, end),
-                {_configuration(run) for run in members},
+        day = edition["date"]
+        through = edition.get("through", day)
+        stages = [(through, members)]
+        if through != day:
+            initial = _initial_members(members, day)
+            if initial:
+                stages.insert(0, (day, initial))
+        for published_day, stage in stages:
+            end = max(run["recordedAt"] for run in stage)
+            checkpoints.append(
+                (
+                    published_day,
+                    bisect_right(timestamps, end),
+                    {_configuration(r) for r in stage},
+                    _published_ids(campaign, published_day, stage),
+                )
             )
-        )
-    if checkpoints[-1][1] < len(recordings):
-        checkpoints.append((_CURRENT, len(recordings), None))
+    last_day, last_stop, _, last_available = checkpoints[-1]
+    if (
+        last_stop < len(recordings)
+        or len(last_available) != len(recordings)
+        or _latest_repeats(campaign, last_day) != _latest_repeats(campaign)
+    ):
+        checkpoints.append((_CURRENT, len(recordings), None, set()))
 
     history: dict[str, list[_RankPoint]] = {run["id"]: [] for run in top}
     standings = []
-    for label, stop, participants in checkpoints:
-        board = (
-            campaign
-            if stop == len(recordings)
-            else _historical_board(campaign, recordings[:stop])
-        )
+    for label, stop, participants, available in checkpoints:
+        if label == _CURRENT:
+            board = campaign
+        else:
+            checkpoint_date = first_day if label == _BEFORE_WEEKLY else label
+            board = _historical_board(
+                campaign, recordings[:stop], checkpoint_date, available
+            )
         representatives = {_configuration(run): run for run in current_runs(board)}
         ranked = top_composite_runs(board, len(representatives))
         weekly = participants is not None
-        as_of = label if weekly else (_date(timestamps[stop - 1]) if stop else None)
+        as_of = (
+            label
+            if weekly
+            else max(
+                (
+                    max(_date(r["recordedAt"]), _publication_day(r))
+                    for r in current_runs(board)
+                ),
+                default=None,
+            )
+        )
         standings.append(_PodiumStanding(as_of, weekly, ranked[:_TOP_RUN_COUNT]))
         positions = {_configuration(run): rank for rank, run in enumerate(ranked, 1)}
         for run in top:
@@ -1455,7 +1605,7 @@ def _top_run_card(
         f'<p class="bench-podium-rank">#{rank}</p>\n'
         f'<h3 class="bench-podium-model">{_text(run["model"])}</h3>\n'
         f'<p class="bench-podium-config">{_text(_EFFORT_LABELS[run["effort"]])}'
-        f' · {_text(_with_best_of(run["client"], run, campaign))}</p>\n'
+        f' · {_text(_with_attempt_label(run["client"], run, campaign))}</p>\n'
         '<p class="bench-podium-score"><span class="bench-podium-score-value">'
         f"{composite_score(run, campaign):.2f}</span>"
         '<span class="bench-podium-score-label">/100 composite</span></p>\n'
@@ -1524,7 +1674,12 @@ def _weekly_family(
     comparisons = group["comparisons"]
     count = len(comparisons)
     name = _FAMILY_SHORT[family]
-    heading = f"<h4>{name} <span>{count}/3 reported</span></h4>"
+    progress = (
+        f"{count}/3 reported"
+        if family in _WEEKLY_FAMILIES
+        else f"{count} local rerun" + ("s" if count != 1 else "")
+    )
+    heading = f"<h4>{name} <span>{progress}</span></h4>"
     parts = [heading]
     if count:
         total = len(campaign["checks"])
@@ -1538,13 +1693,27 @@ def _weekly_family(
                 change = f"{float(after) - float(before):+.2f}".replace("-", "−")
             checks = f"{_total(previous, campaign)} → {_total(run, campaign)} / {total}"
             rows.append(_row([_run_name(run), before, after, change, checks]))
-        label = f"{name} weekly reruns for {day}"
+        recording_days = sorted(
+            {_date(pair["run"]["recordedAt"]) for pair in comparisons}
+        )
+        previous_heading = (
+            "Previous board best"
+            if family == "qwen" and not _latest_repeats(campaign, day)
+            else "Previous"
+        )
+        label = f"{name} weekly reruns for {', '.join(recording_days)}"
         parts.append(
             _region(
                 "weekly-" + family,
                 label,
                 label,
-                ["Model and effort", "Previous", "Rerun", "Change", "Hidden checks"],
+                [
+                    "Model and effort",
+                    previous_heading,
+                    "Rerun",
+                    "Change",
+                    "Hidden checks",
+                ],
                 rows,
                 hide_caption=True,
             )
@@ -1584,7 +1753,10 @@ def _weekly_edition(campaign: dict, edition: dict) -> str:
         _weekly_family(campaign, day, name, group, assessment)
         for name, group in edition["families"].items()
     )
-    return f'<div data-week="{_attr(day)}"><h3>{_time(day)}</h3>\n{overview}{families}</div>'
+    dates = _time(day)
+    if "through" in edition:
+        dates += " – " + _time(edition["through"])
+    return f'<div data-week="{_attr(day)}"><h3>{dates}</h3>\n{overview}{families}</div>'
 
 
 def _weekly_section(campaign: dict) -> str:
@@ -1594,7 +1766,7 @@ def _weekly_section(campaign: dict) -> str:
     body = _prose(
         "Each week we rerun the three highest-scoring model and effort combinations in each cloud family. "
         "The next three come from the full family ranking using each configuration’s latest scored run. "
-        "Qwen is covered separately in the local repeat study."
+        "We report Qwen here when a local configuration is rerun."
     ) + _weekly_edition(campaign, editions[0])
     if len(editions) > 1:
         body += (
@@ -1715,7 +1887,7 @@ def _criteria_chart(campaign: dict) -> str:
     step = 100 / (len(columns) - 1)
     tips = {
         run["id"]: _scored_run_tip(
-            run, campaign, _with_best_of(run["client"], run, campaign)
+            run, campaign, _with_attempt_label(run["client"], run, campaign)
         )
         for run in ordered
     }
@@ -1841,7 +2013,7 @@ def _hidden_checks_chart(campaign: dict) -> str:
                 f' data-run-id="{_attr(run["id"])}" data-family="{run["family"]}"',
                 _tip(
                     _run_name(run),
-                    _with_best_of(run["client"], run, campaign),
+                    _with_attempt_label(run["client"], run, campaign),
                     (f"{_total(run, campaign)}/{total}", "hidden checks"),
                     [
                         ("Acceptance", f"{acceptance}/{acceptance_total}"),
@@ -1873,7 +2045,9 @@ def _hidden_checks_chart(campaign: dict) -> str:
     if ordered:
         best = max(_total(run, campaign) for run in ordered)
         at_best = sum(_total(run, campaign) == best for run in ordered)
-        if any(_best_of(run, campaign) for run in ordered):
+        if _latest_repeats(campaign):
+            attempts_note = "Each bar shows the latest run for that configuration. Repeat counts include its earlier attempts."
+        elif any(_attempt_label(run, campaign) for run in ordered):
             attempts_note = (
                 "A bar whose tooltip says best of N attempts is the "
                 "highest-composite of that configuration's repeated attempts; "
@@ -1917,7 +2091,7 @@ def _time_chart(campaign: dict) -> str:
         bottom = (_total(run, campaign) - baseline) / span * 100
         tip = _tip(
             _run_name(run),
-            _with_best_of(run["client"], run, campaign),
+            _with_attempt_label(run["client"], run, campaign),
             (f"{_total(run, campaign)}/{total}", "hidden checks"),
             [
                 ("Active time", _duration(run["activeSeconds"])),
@@ -2124,7 +2298,7 @@ def _ranking_section(campaign: dict) -> str:
         _row(
             [
                 str(rank),
-                _with_best_of(_run_name(run), run, campaign),
+                _with_attempt_label(_run_name(run), run, campaign),
                 f"{_total(run, campaign)}/{total}",
                 f"{composite_score(run, campaign):.2f}",
             ],
@@ -2227,7 +2401,7 @@ def _completed_row(run: dict, campaign: dict, last_tested: str | None) -> str:
         [
             run["model"],
             run["client"],
-            _with_best_of(_EFFORT_LABELS[run["effort"]], run, campaign),
+            _with_attempt_label(_EFFORT_LABELS[run["effort"]], run, campaign),
             *_run_cells(run, campaign),
             *([last_tested] if last_tested else []),
             f"{composite:.2f}",
@@ -2319,7 +2493,7 @@ def _family_sections(campaign: dict) -> str:
                     row.append("Not run")
                     continue
                 row.append(
-                    _with_best_of(
+                    _with_attempt_label(
                         f"{_total(run, campaign)}/{total} · "
                         f"{_duration(run['activeSeconds'])} · {_outcome(run)}",
                         run,
@@ -2568,12 +2742,7 @@ def _runtime_block(runtime: dict) -> str:
     )
     notes = _prose(
         runtime["summary"],
-        "Recorded in: Run record means the value is written in the maid-bench "
-        "evidence of each run (the run record or its per-request effort "
-        "receipts). Machine configuration means it comes from the machine that "
-        "ran the benchmark (the model server's service configuration, or the "
-        "machine's own hardware for the GPU) and is not written in the run "
-        "evidence.",
+        _RUNTIME_EVIDENCE_NOTE,
     )
     return (
         f'<h3 id="benchmarks-local-runtime-{_attr(_slug(runtime["model"]))}-title">'
@@ -2638,7 +2807,12 @@ def _attempts_summary_block(campaign: dict, studies: list[list[dict]]) -> str:
         "repeat-attempts-summary",
         "Repeated attempts by configuration",
         "Configurations with repeat attempts: number of attempts and the "
-        "spread of their results. The board shows the best composite.",
+        "spread of their results. "
+        + (
+            "The board shows the latest attempt."
+            if _latest_repeats(campaign)
+            else "The board shows the best composite."
+        ),
         [
             "Model",
             "Effort",
@@ -2719,10 +2893,13 @@ def _local_section(campaign: dict) -> str:
             '<h3 id="benchmarks-repeat-attempts-title">Repeated attempts</h3>\n'
             + _prose(
                 "Some configurations have repeat attempts on the same task, "
-                "each in a fresh workspace. The board row for such a "
-                "configuration is its highest-composite completed attempt, and "
-                "its label states how many attempts it was chosen from. "
-                "The tables below show every attempt in the local repeat study and "
+                "each in a fresh workspace. "
+                + (
+                    "The board shows the latest attempt for each configuration. "
+                    if _latest_repeats(campaign)
+                    else "The board row for such a configuration is its highest-composite completed attempt, and its label states how many attempts it was chosen from. "
+                )
+                + "The tables below show every attempt in the local repeat study and "
                 "the median and range."
             )
             + "\n"

@@ -1,6 +1,6 @@
 # MAID benchmarks: Support Triage
 
-Last updated: 2026-12-09. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
+Last updated: 2026-12-10. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
 
 ## What the MAID Benchmark is
 
@@ -20,7 +20,6 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 ## Best configuration per model
 
 - GPT-6.2 Astra: best completed run is XHigh effort (91.71/100). Also completed: High (87.82), Max (83.45).
-- Qwen4-35B-A3B: best completed run is Low effort (90.11/100, best of 6 attempts). Also completed: XHigh (80.79, best of 3 attempts), High (73.74, best of 4 attempts), Off (73.01).
 - Claude Sonnet 5.5: best completed run is High effort (89.67/100). Also completed: XHigh (87.75), Medium (84.64), Low (79.63). Did not complete: Max (timed out).
 - Gemini 4 Hydrogen: best completed run is XHigh effort (88.89/100). Also completed: High (88.35), Medium (79.04), Low (63.19).
 - Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted).
@@ -34,6 +33,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 - GPT-6.2 Sol: best completed run is XHigh effort (85.53/100). Also completed: Max (83.71), High (83.29), Medium (81.39).
 - GPT-6 Astra: best completed run is Max effort (83.54/100).
 - GPT-6.1 Terra: best completed run is Max effort (74.27/100).
+- Qwen4-35B-A3B: best completed run is Off effort (73.01/100). Also completed: XHigh (71.12, latest of 4 attempts), High (68.32, latest of 4 attempts), Low (65.28, latest of 7 attempts).
 - GPT-6 Luna: best completed run is Max effort (71.35/100).
 
 ## Current runs
@@ -41,7 +41,6 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Model | Effort | Outcome | Checks | Composite | Active time | Fresh tokens | Run id |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.2 Astra | XHigh | Fixed after final review | 14/15 | 91.71 | 24m 02s | 105,941 | gpt-6-2-astra-xhigh-20261209t073803z |
-| Qwen4-35B-A3B | Low | Ready, invalid journal | 13/15 | 90.11 | 7m 59s | 218,571 | qwen4-35b-a3b-low-20261206t233753z |
 | Claude Sonnet 5.5 | High | Ready, invalid journal | 13/15 | 89.67 | 12m 50s | 208,914 | claude-sonnet-high |
 | Gemini 4 Hydrogen | XHigh | Fixed after final review | 14/15 | 88.89 | 33m 29s | 880,284 | gemini-4-hydrogen-xhigh-20261209t104136z |
 | Gemini 4 Carbon | Low | Ready | 12/15 | 88.53 | 17m 52s | 240,432 | gemini-4-carbon-low-20261205t232659z |
@@ -68,15 +67,16 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | GPT-6.2 Astra | Max | Fixed after final review | 12/15 | 83.45 | 51m 30s | 181,769 | gpt-6-2-astra-max-20261209t064624z |
 | GPT-6.2 Sol | High | Fixed after final review | 11/15 | 83.29 | 26m 41s | 207,742 | gpt-6-2-sol-high |
 | GPT-6.2 Sol | Medium | Fixed after final review | 10/15 | 81.39 | 21m 40s | 189,008 | gpt-6-2-sol-medium-20261205t065830z |
-| Qwen4-35B-A3B | XHigh | Ready | 11/15 | 80.79 | 54m 39s | 2,975,646 | qwen4-35b-a3b-xhigh-20261207t050330z |
 | Claude Sonnet 5.5 | Low | Ready | 10/15 | 79.63 | 4m 52s | 97,421 | claude-sonnet-5-5-low-20261205t135118z |
 | Gemini 4 Neon | Low | Ready | 10/15 | 79.25 | 5m 57s | 131,018 | gemini-4-neon-low-20261209t103518z |
 | Gemini 4 Neon | XHigh | Fixed after final review | 11/15 | 79.12 | 57m 47s | 688,763 | gemini-neon-xhigh |
 | Gemini 4 Hydrogen | Medium | Ready | 10/15 | 79.04 | 5m 25s | 171,045 | gemini-4-hydrogen-medium-20261209t102936z |
 | GPT-6.1 Terra | Max | Fixed after final review | 10/15 | 74.27 | 33m 42s | 162,284 | gpt-6-1-terra-max |
-| Qwen4-35B-A3B | High | Ready | 9/15 | 73.74 | 19m 59s | 790,996 | qwen4-35b-a3b-high-20261206t234611z |
 | Qwen4-35B-A3B | Off | Ready | 9/15 | 73.01 | 21m 41s | 3,057,028 | qwen4-35b-a3b-off-20261207t005831z |
 | GPT-6 Luna | Max | Ready, invalid journal | 9/15 | 71.35 | 33m 38s | 248,978 | gpt-6-luna-max-20261205t084238z |
+| Qwen4-35B-A3B | XHigh | Ready, invalid journal | 9/15 | 71.12 | 24m 36s | 1,033,281 | qwen4-35b-a3b-xhigh-20261210t031203z |
+| Qwen4-35B-A3B | High | Ready | 9/15 | 68.32 | 15m 50s | 564,509 | qwen4-35b-a3b-high-20261207t040338z |
+| Qwen4-35B-A3B | Low | Ready, invalid journal | 9/15 | 65.28 | 22m 18s | 1,032,356 | qwen4-35b-a3b-low-20261210t020831z |
 | Gemini 4 Hydrogen | Low | Plan review only | 9/15 | 63.19 | 2m 49s | 106,264 | gemini-4-hydrogen-low-20261205t234511z |
 | Claude Haiku 5.5 | Medium | Needs discussion | 6/15 | not scored | 8m 54s | 200,973 | claude-haiku-medium |
 | Claude Haiku 5.5 | XHigh | Timed out | 11/15 | not scored | 60m 00s | at least 455,423 | claude-haiku-xhigh |
@@ -90,17 +90,17 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 ## Repeated attempts
 
-These rows are the highest-composite completed attempt of a configuration in the local repeat study. Each cloud row shows its latest run.
+Each row identifies the selected attempt and summarizes all completed attempts for that model and effort.
 
-- Qwen4-35B-A3B, Low: best of 6 attempts (6 completed). Composite median 78.21, range 73.00 to 90.11. Checks passed median 11, range 9 to 13 of 15.
-- Qwen4-35B-A3B, XHigh: best of 3 attempts (3 completed). Composite median 78.89, range 74.88 to 80.79. Checks passed median 11, range 10 to 12 of 15.
-- Qwen4-35B-A3B, High: best of 4 attempts (4 completed). Composite median 71.00, range 66.35 to 73.74. Checks passed median 9, range 9 to 10 of 15.
+- Qwen4-35B-A3B, XHigh: latest of 4 attempts (4 completed). Composite median 76.88, range 71.12 to 80.79. Checks passed median 10.5, range 9 to 12 of 15.
+- Qwen4-35B-A3B, High: latest of 4 attempts (4 completed). Composite median 71.00, range 66.35 to 73.74. Checks passed median 9, range 9 to 10 of 15.
+- Qwen4-35B-A3B, Low: latest of 7 attempts (7 completed). Composite median 76.72, range 65.28 to 90.11. Checks passed median 11, range 9 to 13 of 15.
 
 ## Local model settings: Qwen4-35B-A3B
 
-Qwen4-35B-A3B ran on one desktop with a single GPU, served by llama.cpp and driven by OpenCode through an OpenAI-compatible local endpoint. Part of the model stays off the GPU (see tensor placement). Every effort used the same server process, model file, server sampler defaults, and thinking budget; only the requested effort changed. The sampler rows are the server's defaults: a client can send its own sampler values with a request, and the run evidence does not record whether OpenCode did. A different quantization, sampler, context size, placement, or build can change these results.
+Qwen4-35B-A3B ran on one desktop GPU with OpenCode and llama.cpp. Some tensors stayed on the CPU. Both batches used the same model file and a 16,384-token thinking budget. The server restarted between the December 6–7 study and the December 10 reruns. The original study took the six sampling defaults from machine configuration. OpenCode can override them, and that study does not record whether OpenCode did so. The December 10 XHigh run recorded the defaults for the server used by both reruns. All 139 Low and 151 XHigh requests sent no sampler overrides.
 
-Recorded in: Run record means the value is written in the maid-bench evidence of each run (the run record or its per-request effort receipts). Machine configuration means it comes from the machine that ran the benchmark (the model server's service configuration, or the machine's own hardware for the GPU) and is not written in the run evidence.
+Run record means a run file or its per-request receipts document the value for the batch identified in the settings summary. Machine configuration means the value comes from the benchmark machine, such as the server configuration or the machine's own hardware for the GPU.
 
 | Setting | Group | Value | Recorded in |
 | --- | --- | --- | --- |
@@ -108,19 +108,19 @@ Recorded in: Run record means the value is written in the maid-bench evidence of
 | Parameters | Model | 35B | Machine configuration |
 | Quantization | Model | UD-Q4_K_XL (Unsloth dynamic 4-bit GGUF) | Machine configuration |
 | Context size | Model | 262,144 tokens, one request at a time | Machine configuration |
-| Temperature | Sampling (server default) | 1.0 | Machine configuration |
-| Top-p | Sampling (server default) | 0.95 | Machine configuration |
-| Top-k | Sampling (server default) | 20 | Machine configuration |
-| Min-p | Sampling (server default) | 0.0 | Machine configuration |
-| Repeat penalty | Sampling (server default) | 1.0 (off) | Machine configuration |
-| Presence penalty | Sampling (server default) | 0.0 | Machine configuration |
+| Temperature | Sampling (server default) | 1.0 | Run record |
+| Top-p | Sampling (server default) | 0.95 | Run record |
+| Top-k | Sampling (server default) | 20 | Run record |
+| Min-p | Sampling (server default) | 0.0 | Run record |
+| Repeat penalty | Sampling (server default) | 1.0 (off) | Run record |
+| Presence penalty | Sampling (server default) | 0.0 | Run record |
 | Thinking budget | Reasoning | 16,384 tokens per completion, the same at Low, High, and XHigh | Run record |
 | Effort levels | Reasoning | Low, High, and XHigh are passed to the chat template as the reasoning effort on every request; the server confirmed the effort on each one | Run record |
 | Off | Reasoning | Requested effort off, confirmed by the server on every request; the effort receipts record a closed thinking block before generation | Run record |
-| Server default effort | Reasoning | High; each run overrode it per request | Run record |
+| Server default effort | Reasoning | High on December 6–7 and Low on December 10. Each run requested its own effort. | Run record |
 | Reasoning preserve | Reasoning | On (llama-server --reasoning-preserve) | Machine configuration |
 | llama.cpp build | Server | b12977-1579b0254 | Run record |
-| Chat template sha256 | Server | be4dba15c3bba9271f2d5362cc145efc1c4e39ff7128c3c6d146df5b0acea36b | Run record |
+| Chat template sha256 | Server | December 6–7: be4dba15c3bba9271f2d5362cc145efc1c4e39ff7128c3c6d146df5b0acea36b. December 10: c53d3c21fb7d4f9ab74e9199e778638bc86128fddeeac58459a369c766a87d4a. | Run record |
 | Model loading | Server | llama-server --load-mode mmap, --lazy-mode on | Machine configuration |
 | Tensor placement | Server | llama-server -ot per_layer_token_embd=CPU: the per-layer token embedding tensors (about 11.5 GB) stay on CPU and memory-mapped storage; no explicit GPU layer count is set | Machine configuration |
 | KV cache | Server | q8_0 keys and values, flash attention on | Machine configuration |
@@ -138,8 +138,8 @@ Runs are ranked by composite score, highest first, among current completed runs 
 
 ## Limits
 
-- The leaderboard shows one score per model and effort on Support Triage. For GPT, Gemini and Claude, a weekly rerun replaces the previous result. Configurations outside that week's selection keep their earlier result. The dated comparisons show how scores varied between those attempts.
-- For Qwen4-35B-A3B, configurations with repeated attempts show their highest completed composite, labelled best of N attempts. The local results tables also give the median and range. Review, time and tokens contribute to the composite, so a configuration's highest-scoring attempt can differ from the one that passed the most hidden checks.
+- The leaderboard shows the latest recording for each model and effort on Support Triage. A configuration keeps its last-tested date until it runs again.
+- Qwen’s repeat tables show every attempt, the median and the range. Before December 10 its leaderboard rows showed the highest completed composite per effort. The December 10 weekly comparisons use those previously published scores.
 - Harness smoke-test recordings from 2026-11-28, including GPT-6.2 Sol Medium, Claude Sonnet 4.6 Medium, and Gemini 4 Neon High, are outside the board, as in the original campaign workbook: they checked the recording harness before the campaign runs. A later GPT-6.2 Sol Medium campaign run, recorded 2026-12-05, is on the board.
 - Every run used MAID. There is no matched run without MAID, so these results do not measure what MAID adds.
 - Clients differ: Codex ran in a workspace-write sandbox without network access for agent-initiated installs, while Claude Code ran with network access. Antigravity's network access was not recorded. OpenCode ran Qwen4-35B-A3B on a local llama.cpp server with settings listed under local model settings; OpenCode's sandbox and network access were not recorded. Treat cross-client comparisons accordingly.
