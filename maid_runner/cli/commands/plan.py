@@ -925,6 +925,7 @@ def _cmd_plan_revise_with_stashed_implementation(
     from maid_runner.core.plan_lock import (
         capture_red_phase_evidence,
         revise_plan_lock,
+        _behavioral_test_paths,
         _load_locked_contract,
     )
 
@@ -932,7 +933,16 @@ def _cmd_plan_revise_with_stashed_implementation(
         manifest = load_manifest(ctx.manifest_path)
         manifest_rel = _project_relative(ctx.manifest_path, ctx.project_root)
         lock_rel = _project_relative(ctx.lock_path, ctx.project_root)
-        behavioral_test_paths = _behavioral_test_paths_for_revise(manifest)
+        declared_tests = _behavioral_test_paths_for_revise(manifest)
+        selected_tests = set(_behavioral_test_paths(manifest, ctx.project_root))
+        writable_paths = {
+            path.replace("\\", "/") for path in manifest.all_writable_paths
+        }
+        # A read listing does not make a selected test an implementation target.
+        # Writable mixed source modules still go through the pin integrity check.
+        behavioral_test_paths = declared_tests | (
+            {Path(path).as_posix() for path in selected_tests} - writable_paths
+        )
         contracted_writable_paths = {
             normalized_path
             for path in (
@@ -1020,9 +1030,8 @@ def _cmd_plan_revise_with_stashed_implementation(
                 ctx.project_root, ctx.manifest_path, dirty_entries
             )
         )
-        declared_surface_paths = {
-            path.replace("\\", "/")
-            for path in manifest.all_writable_paths | set(manifest.files_read)
+        declared_surface_paths = writable_paths | {
+            path.replace("\\", "/") for path in manifest.files_read
         }
         declared_surface_paths.add(manifest_rel)
         declared_surface_paths.add(lock_rel)
@@ -1125,6 +1134,24 @@ def _cmd_plan_revise_with_stashed_implementation(
             entry.commit_hash for entry in _git_stash_entries(ctx.project_root)
         }
         original_target_modes = _stash_target_modes(ctx.project_root, target_paths)
+        contract_hashes = _contract_hashes_for_stash_revise(
+            ctx.project_root, ctx.manifest_path, declared_tests | selected_tests
+        )
+        create_paths = {spec.path.replace("\\", "/") for spec in manifest.files_create}
+        untracked_creates = sorted(
+            entry.path
+            for entry in dirty_target_entries
+            if entry.index_status == "?" and entry.path in create_paths
+        )
+        if untracked_creates:
+            print(
+                "Stash capture will temporarily remove untracked files.create "
+                "paths: " + ", ".join(untracked_creates) + ". The plan lock has "
+                "no source copy of a lock-time stub. If collection requires that "
+                "stub, use plain plan revise on a known baseline where the revised "
+                "tests collect and fail on the missing behavior.",
+                file=sys.stderr,
+            )
         stash_message = f"maid plan revise --stash-implementation {uuid.uuid4().hex}"
         _git(
             ctx.project_root,
@@ -1146,9 +1173,6 @@ def _cmd_plan_revise_with_stashed_implementation(
             )
             return 2
 
-        contract_hashes = _contract_hashes_for_stash_revise(
-            ctx.project_root, ctx.manifest_path, manifest
-        )
         stash_hash = created_stash.commit_hash
         restored = False
         implementation_applied = False
@@ -1162,6 +1186,17 @@ def _cmd_plan_revise_with_stashed_implementation(
                 prior_contract=_load_locked_contract(ctx.lock_path),
                 preserve_legacy_baseline=False,
             )
+            original_pins = {path: contract_hashes[path] for path in selected_tests}
+            if original_pins != revised.test_hashes:
+                changed_pins = original_pins.items() ^ revised.test_hashes.items()
+                print_error(
+                    "Stashing changes the behavioral test baseline for "
+                    + ", ".join(sorted({path for path, _ in changed_pins}))
+                    + ". Use plain plan revise on a known baseline where the revised "
+                    "tests collect and fail on the missing behavior.",
+                    json_mode=ctx.json_mode,
+                )
+                return 2
             evidence = capture_red_phase_evidence(
                 ctx.manifest_path, ctx.project_root
             ).to_payload()
@@ -1170,7 +1205,10 @@ def _cmd_plan_revise_with_stashed_implementation(
             )
             if (
                 _contract_hashes_for_stash_revise(
-                    ctx.project_root, ctx.manifest_path, manifest
+                    ctx.project_root,
+                    ctx.manifest_path,
+                    declared_tests
+                    | set(_behavioral_test_paths(manifest, ctx.project_root)),
                 )
                 != contract_hashes
             ):
@@ -1203,7 +1241,10 @@ def _cmd_plan_revise_with_stashed_implementation(
                 )
                 if (
                     _contract_hashes_for_stash_revise(
-                        ctx.project_root, ctx.manifest_path, manifest
+                        ctx.project_root,
+                        ctx.manifest_path,
+                        declared_tests
+                        | set(_behavioral_test_paths(manifest, ctx.project_root)),
                     )
                     != contract_hashes
                 ):
@@ -1605,12 +1646,11 @@ def _behavioral_test_paths_for_revise(manifest) -> set[str]:
     from maid_runner.core.manifest import _is_test_file
     from maid_runner.core.types import ArtifactKind
 
-    paths = {
-        normalized_path
+    candidates = {
+        path.replace("\\", "/")
         for path in set(manifest.files_read) | manifest.all_writable_paths
-        for normalized_path in [path.replace("\\", "/")]
-        if _is_test_file(normalized_path)
     }
+    paths = {path for path in candidates if _is_test_file(path)}
     paths.update(
         normalized_path
         for fs in manifest.all_file_specs
@@ -1855,12 +1895,12 @@ def _is_matching_promoted_draft_deletion(
 
 
 def _contract_hashes_for_stash_revise(
-    project_root: Path, manifest_path: Path, manifest
+    project_root: Path, manifest_path: Path, behavioral_test_paths: set[str]
 ) -> dict[str, str | None]:
     from maid_runner.core.plan_lock import compute_behavioral_test_hash
 
     paths = {_project_relative(manifest_path, project_root)}
-    paths.update(_behavioral_test_paths_for_revise(manifest))
+    paths.update(behavioral_test_paths)
     hashes: dict[str, str | None] = {}
     for rel_path in sorted(paths):
         full_path = project_root / rel_path

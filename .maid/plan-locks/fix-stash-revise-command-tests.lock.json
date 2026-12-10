@@ -1,0 +1,150 @@
+{
+  "manifest_path": "manifests/fix-stash-revise-command-tests.manifest.yaml",
+  "manifest_hash": "sha256-contract:94447d5a1a36de749cae823fe45e578f4cc5bcddf70fa122d76cbdc97f70967d",
+  "test_hashes": {
+    "tests/cli/test_stash_revise_command_tests.py": "sha256-pyast:v2:3c48a0720ccc40ef10cf8fb1ef3d9d5760bb894fe8ada590b1a3df8e0aa8c294"
+  },
+  "created_at": "2026-12-10T14:17:14.620255+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:910cd875734919220f7db40bff04749ae05b482d0e1198e201f13eed4917a89d",
+      "prior_test_hashes": {
+        "tests/cli/test_stash_revise_command_tests.py": "sha256-pyast:v2:3139f254480d3bc4a34f2d69e89505df8d0b14082efd9a3e5b589e95f53b4100"
+      },
+      "revised_at": "2026-12-10T14:17:22.200593+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-stash-revise-command-tests.manifest.yaml -> manifests/fix-stash-revise-command-tests.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:482057caa62d7af8d5061934efb59f69aee28a1e439ba057d9e56430a477e729",
+      "prior_test_hashes": {
+        "tests/cli/test_stash_revise_command_tests.py": "sha256-pyast:v2:3139f254480d3bc4a34f2d69e89505df8d0b14082efd9a3e5b589e95f53b4100"
+      },
+      "revised_at": "2026-12-10T14:25:57.751265+00:00",
+      "reason": "Cover Cargo command-only tests and preserve pin integrity for mixed source",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_stash_revise_command_tests.py:test_revise_preserves_command_selected_cargo_test_and_lock_integrity",
+          "tests/cli/test_stash_revise_command_tests.py:test_revise_preserves_command_selected_cargo_test_and_lock_integrity:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:63ea60f4e71a3a40ad7d01b0698706a48b883c75038471754043a82765ea8a0a",
+      "prior_test_hashes": {
+        "tests/cli/test_stash_revise_command_tests.py": "sha256-pyast:v2:5a9961b3f01edae393471010d5eaad88bbf18466ba9e5d94093f09f006c2f5ce"
+      },
+      "revised_at": "2026-12-10T14:30:34.883144+00:00",
+      "reason": "Exercise the selected Cargo test when also listed as read-only context",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-10T14:30:37.304011+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_stash_revise_command_tests.py",
+        "exit_code": 1,
+        "output_tail": "        if inline_test:\n            assert result == 2\n>           assert \"src/lib.rs\" in capsys.readouterr().err\nE           AssertionError: assert 'src/lib.rs' in 'Error: --stash-implementation refuses unrelated dirty path(s): tests/test_guard.py. Declare narrow wiring files under...ead to include them in the targeted stash, or use --allow-sibling-dirty to tolerate and audit sibling-manifest work.\\n'\nE            +  where 'Error: --stash-implementation refuses unrelated dirty path(s): tests/test_guard.py. Declare narrow wiring files under...ead to include them in the targeted stash, or use --allow-sibling-dirty to tolerate and audit sibling-manifest work.\\n' = CaptureResult(out='', err='Error: --stash-implementation refuses unrelated dirty path(s): tests/test_guard.py. Declare...ad to include them in the targeted stash, or use --allow-sibling-dirty to tolerate and audit sibling-manifest work.\\n').err\nE            +    where CaptureResult(out='', err='Error: --stash-implementation refuses unrelated dirty path(s): tests/test_guard.py. Declare...ad to include them in the targeted stash, or use --allow-sibling-dirty to tolerate and audit sibling-manifest work.\\n') = readouterr()\nE            +      where readouterr = <_pytest.capture.CaptureFixture object at 0x73e36151cbf0>.readouterr\n\ntests/cli/test_stash_revise_command_tests.py:216: AssertionError\n---------------------------- Captured stdout setup -----------------------------\nLocked plan 'guard' at revision 1 (1 behavioral test file(s), /tmp/pytest-of-atomrem/pytest-4018/test_revise_preserves_command_3/.maid/plan-locks/guard.lock.json)\n=========================== short test summary info ============================\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_keeps_current_command_test_and_refuses_unrelated_test\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_rejects_command_test_changed_during_capture\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_explains_untracked_stub_and_restores_after_collection_failure\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_preserves_command_selected_cargo_test_and_lock_integrity[False-False]\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_preserves_command_selected_cargo_test_and_lock_integrity[False-True]\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_preserves_command_selected_cargo_test_and_lock_integrity[True-False]\nFAILED tests/cli/test_stash_revise_command_tests.py::test_revise_preserves_command_selected_cargo_test_and_lock_integrity[True-True]\n7 failed in 2.16s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_explains_untracked_stub_and_restores_after_collection_failure",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_explains_untracked_stub_and_restores_after_collection_failure:kind=test_function",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_keeps_current_command_test_and_refuses_unrelated_test",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_keeps_current_command_test_and_refuses_unrelated_test:kind=test_function",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_preserves_command_selected_cargo_test_and_lock_integrity",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_preserves_command_selected_cargo_test_and_lock_integrity:kind=test_function",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_rejects_command_test_changed_during_capture",
+      "tests/cli/test_stash_revise_command_tests.py:test_revise_rejects_command_test_changed_during_capture:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_stash_revise_command_tests.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/plan_lock.py",
+        "manifests/fix-stash-revise-declared-sql-tests.manifest.yaml",
+        "manifests/fix-stash-revise-import-obstruction.manifest.yaml"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/plan.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_stash_revise_command_tests.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_revise_keeps_current_command_test_and_refuses_unrelated_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_revise_rejects_command_test_changed_during_capture"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_revise_explains_untracked_stub_and_restores_after_collection_failure"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_revise_preserves_command_selected_cargo_test_and_lock_integrity"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/plan_lock.py",
+        "manifests/fix-stash-revise-declared-sql-tests.manifest.yaml",
+        "manifests/fix-stash-revise-import-obstruction.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "reason": "Correct the path selection, contract integrity checks, and pre-stash diagnostic inside the existing revision command."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_stash_revise_command_tests.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_stash_revise_command_tests.py"
+    ],
+    "acceptance_commands": []
+  }
+}

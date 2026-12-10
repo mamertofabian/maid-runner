@@ -1,0 +1,83 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Recognize validation-command tests during stash revision and explain untracked create baselines
+type: fix
+created: "2026-12-10T14:17:22Z"
+description: |
+  During stash-backed plan revision, protect the current contract's behavioral
+  tests discovered by the plan-lock machinery from its validation commands,
+  including tests also listed as read-only context.
+  Apply the same protection to the dirt check and post-validation integrity
+  checks. Continue to refuse unrelated dirty tests. Keep declared implementation
+  files eligible for stashing. If stashing changes a file pinned as both source
+  and test, restore it and refuse to publish evidence against a different pin.
+  Before hiding untracked files.create implementation files, name them and
+  explain that a lock-time stub has no stored source baseline. When collection
+  needs the stub, direct the user to plain plan revise against genuine failing
+  revised tests on a known baseline. Preserve successful captures where an
+  absent module gives behavioral red, and restore work after invalid capture.
+temptations:
+  - risk: Admitting every dirty test or every path pinned by a previous revision would hide unrelated work.
+    instead: Use current plan-lock discovery and retain exact target and unrelated-dirt checks.
+  - risk: Guessing a replacement stub or counting a collection failure would manufacture red evidence.
+    instead: Explain the Git baseline before capture and keep existing restoration and exit classification.
+files:
+  scope:
+    - path: maid_runner/cli/commands/plan.py
+      reason: Correct the path selection, contract integrity checks, and pre-stash diagnostic inside the existing revision command.
+  create:
+    - path: tests/cli/test_stash_revise_command_tests.py
+      artifacts:
+        - kind: test_function
+          name: test_revise_keeps_current_command_test_and_refuses_unrelated_test
+        - kind: test_function
+          name: test_revise_rejects_command_test_changed_during_capture
+        - kind: test_function
+          name: test_revise_explains_untracked_stub_and_restores_after_collection_failure
+        - kind: test_function
+          name: test_revise_preserves_command_selected_cargo_test_and_lock_integrity
+  read:
+    - maid_runner/core/plan_lock.py
+    - manifests/fix-stash-revise-declared-sql-tests.manifest.yaml
+    - manifests/fix-stash-revise-import-obstruction.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/cli/test_stash_revise_command_tests.py
+outcome:
+  status: completed
+  completed_at: "2026-12-10T14:34:33Z"
+  summary: |
+    Stash revision recognizes the current plan's command-selected behavioral
+    tests, checks their integrity during capture, and explains the missing
+    Git baseline before hiding an untracked files.create implementation.
+    The AtomSphere CLI reproduction reached pytest without the sibling flag,
+    restored the source after the collection error, and retained the old lock.
+    Plain revision then recorded the revised assertion failure.
+  lessons:
+    - lesson_type: validation-trust
+      summary: Use the plan lock's semantic discovery for test ownership and compare pins across the stash boundary before capturing evidence.
+      paths:
+        - maid_runner/cli/commands/plan.py
+  review_notes:
+    - source: independent-implementation-review
+      severity: P2-fixed
+      summary: Review found filename filtering excluded custom Cargo targets and a read listing still made a selected test stashable. The Cargo regressions cover both declarations and mixed-source pins.
+    - source: stash_contract_review
+      severity: ready
+      summary: Independent review found no blockers or advisories and confirmed all seven regression cases.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/cli/test_stash_revise_command_tests.py]
+      status: passed
+      summary: Seven contract cases passed. The combined stash and Cargo compatibility run passed 124 tests.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: 385 active manifests passed and 378 superseded manifests were skipped.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository validation commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 3b9399f1f6d5f2e49c3261e452deb3abd420755a]
+      status: passed
+      summary: All 11 stages passed, including plan-lock integrity, artifact coverage and knockout.
