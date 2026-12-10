@@ -1,0 +1,88 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Release MAID Runner 2.29.3 with the stash revision fix
+type: fix
+created: "2026-12-10T15:46:45Z"
+supersedes: [bump-version-2.29.2]
+description: |
+  Advance the package, editable lock entry, CLI and roadmap to 2.29.3.
+  Record stash revision and public benchmark changes since v2.29.2 in
+  the dated changelog and preserve historical release comparison links.
+  Replace the previous release test and refresh its dependent snapshot.
+temptations:
+  - risk: A source-only bump can leave stale installed or distribution metadata.
+    instead: Regenerate the lock with uv, sync the environment, and check the installed CLI and built distribution.
+  - risk: Replacing the version-pinned test can invalidate a second active plan lock.
+    instead: Refresh the dependent snapshot lock through plan revise after switching the release test.
+files:
+  create:
+    - path: tests/integration/test_release_2_29_3.py
+      artifacts:
+        - kind: test_function
+          name: test_package_lock_and_cli_report_2_29_3
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_records_stash_fix_and_benchmark_changes
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_links_preserve_release_comparisons
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_roadmap_reports_current_patch_and_date
+          args: []
+          returns: None
+  scope:
+    - path: pyproject.toml
+      reason: Bump the package version.
+    - path: uv.lock
+      reason: Regenerate the editable project version with uv.
+    - path: CHANGELOG.md
+      reason: Add the dated patch notes and comparison links.
+    - path: docs/ROADMAP.md
+      reason: Update the current version, date and CLI example.
+    - path: .maid/plan-locks/snapshot-cli-commands--main-2.lock.json
+      reason: Refresh the dependent test snapshot through MAID.
+  delete:
+    - path: tests/integration/test_release_2_29_2.py
+      reason: Replace the release test that asserts 2.29.2 is current.
+  read:
+    - tests/integration/test_library_api.py
+    - maid_runner/__version__.py
+    - manifests/bump-version-2.29.2.manifest.yaml
+    - manifests/snapshot-cli-commands--main-2.manifest.yaml
+validate:
+  - [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_29_3.py, tests/integration/test_library_api.py]
+outcome:
+  status: completed
+  completed_at: "2026-12-10T15:50:55Z"
+  summary: |
+    Prepared the 2.29.3 patch with release notes for stash revision and
+    benchmark reporting. The source distribution and wheel built successfully.
+    A fresh wheel installation reported 2.29.3 through the CLI and library.
+  lessons:
+    - lesson_type: release-version-consistency
+      summary: The CLI snapshot also pins the integration release test. Revising it with preserved evidence replaced the prior release test and picked up the stash regression.
+  review_notes:
+    - source: review_patch_release
+      severity: ready
+      summary: Independent implementation review confirmed the metadata, release notes, distribution versions and snapshot lock. It found no blockers.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_29_3.py, tests/integration/test_library_api.py]
+      status: passed
+      summary: All 33 release and library tests passed.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: 385 active manifests passed and 379 superseded manifests were skipped.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository validation commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 2e6e5b8ead2fa2cc6f0d564f315faa99fc95ccaa]
+      status: passed
+      summary: All 11 stages passed.
