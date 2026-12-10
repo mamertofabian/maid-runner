@@ -11,7 +11,10 @@ metadata:
   maid_task_base: d888bbcb30f026a688e7a0c4fd686c21431ce6b6
   tags: [website, benchmarks]
 description: |
-  Draw a small oldest-to-newest rank chart on each current top-three card. Put
+  Draw a small oldest-to-newest rank chart on current top-three cards whose
+  family, model and effort took part in the latest dated weekly edition. A
+  skipped configuration shows only its current rank and "No rerun this week".
+  Determine participation from edition run IDs, including partial editions. Put
   first place at the top, make the previous and current positions visible as text,
   and make every dated position available without JavaScript or hover. Mark
   unranked observations explicitly and leave gaps in the line. Hide the history
@@ -28,6 +31,20 @@ description: |
   If further recordings arrive after the last edition, append a separate
   "Current" observation so the right endpoint agrees with the displayed podium.
   The chart is generated from the existing snapshot during normal publication.
+  Hovering anywhere in the mini plot or focusing or tapping a checkpoint
+  opens the benchmark page's shared tooltip, including with the previously
+  shipped chart handler. Use the same model, client, composite score headline
+  and run metrics as the main criteria chart. Add the checkpoint, overall
+  rank and representative recording date. An unranked week has no scored metrics.
+  Retain the static date disclosure for readers without JavaScript.
+  On each current card, compare that exact slot with the preceding leaderboard
+  checkpoint across all eligible configurations. If the holder changed, print
+  the previous model, effort, composite and as-of date. Before the first
+  edition use the pre-rerun board. For a post-edition update use the latest
+  edition as the previous board. If the same model and effort retained the
+  slot, omit its name and show a streak only for two or more consecutive
+  calendar weeks with published editions. Baselines, missing weeks and
+  off-cycle publications cannot extend a streak.
 temptations:
   - risk: Using the weekly family shortlist omits Qwen and configurations that moved without rerunning.
     instead: Rank every eligible configuration at each cutoff using the existing composite ordering.
@@ -35,6 +52,8 @@ temptations:
     instead: Apply the board's representative selection to the recordings at each historical cutoff.
   - risk: A line connecting ranks across a timeout implies continuous eligibility.
     instead: Leave a gap and include the unranked observation in the readable history.
+  - risk: A movement in overall rank can look like a new run, and today's results can be mistaken for an older recording.
+    instead: Gate the chart on membership in the latest edition and populate each tooltip from the board at its checkpoint.
 files:
   edit:
     - path: scripts/render_benchmarks_page.py
@@ -51,6 +70,7 @@ files:
           description: Render a labeled, static rank chart with dated text history on each applicable card.
   scope:
     - {path: website/styles.css, reason: Fit the chart and rank text to the existing responsive podium cards.}
+    - {path: website/script.js, reason: "Include mini plots in the shared pointer, tap and keyboard tooltip interaction."}
     - {path: website/benchmarks/index.html, reason: Regenerate the public page from its benchmark snapshot.}
   read:
     - tests/test_benchmarks_podium_history.py
@@ -62,15 +82,21 @@ validate:
   - [uv, run, python, -m, pytest, -q, tests/test_benchmarks_podium_history.py]
 outcome:
   status: completed
-  completed_at: "2026-12-10T00:30:45Z"
+  completed_at: "2026-12-10T01:08:18Z"
   summary: |
-    Each current podium card displays a weekly overall rank chart and expandable dated standings.
-    The December 9 positions match the previous published board: GPT-6.2 Astra XHigh moved from
-    10th to 1st, Qwen4-35B-A3B Low from 6th to 2nd, and Claude Sonnet 5.5 High from 7th to 3rd.
+    The December 9 podium shows Astra XHigh's rerun chart with its earlier and current
+    recording details. Qwen Low and Sonnet High show their current rank and skipped-rerun label.
+    The prior slot holders match the December 7 board: Gemini 4 Hydrogen Medium (95.08),
+    Gemini 4 Neon Low (92.93), and Claude Opus 5.5 Medium (91.58). A retained slot can show
+    a streak across consecutive weekly editions. All cards work as static HTML and the
+    existing chart tooltip supports pointer, keyboard and touch interaction.
   lessons:
     - lesson_type: testing
       summary: Compare the visible rank history with an archived board and include equal recording timestamps in synthetic cases. A current flag can resolve a tie that timestamp ordering alone cannot.
       tags: [website, benchmarks, history]
+    - lesson_type: testing
+      summary: Exercise a prior shipped browser script against new markup, switch from hovering to keyboard navigation without moving the mouse, and check the last metric on landscape phones.
+      tags: [website, benchmarks, accessibility]
   review_notes:
     - source: independent-implementation-review
       severity: needs-changes
@@ -78,16 +104,22 @@ outcome:
     - source: independent-implementation-review
       severity: ready
       summary: Tightened the phone assertion to check the exact endpoint. Independent review found no outstanding issues, verified the three figures against the earlier snapshot and reproduced the generated HTML.
+    - source: independent-implementation-review
+      severity: needs-changes
+      summary: Resolved mismatched historical recordings and client names, stale tooltip ownership when switching to keyboard navigation, and clipped landscape tooltip metrics.
+    - source: independent-implementation-review
+      severity: ready
+      summary: The reviewer confirmed both scored tooltips, skipped configurations, previous occupants and streaks. The generated page matched the snapshot and all three former holders matched the Git archive. No outstanding findings.
   validation:
     - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_podium_history.py]
       status: passed
-      summary: All six history tests passed. Separate JavaScript-disabled browser checks at 280, 320, 768, 820, 821 and 1280 pixels matched the prior and current standings and fit every chart within its card.
+      summary: All 19 history tests passed. The broader benchmark and typography scope passed 201 tests. Live Chrome checks verified both scores and the previous three holders, including landscape phones and the earlier shipped script.
     - command: [uv, run, maid, validate]
       status: passed
       summary: All 383 active manifests passed. The new contract also passed focused behavioral and implementation validation.
     - command: [uv, run, maid, test]
       status: passed
       summary: All 343 repository commands passed, including the website typography checks.
-    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, d888bbcb30f026a688e7a0c4fd686c21431ce6b6]
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, fa4850ace77f39297b71d8759e6c4403f96b816c]
       status: passed
       summary: All 11 stages passed with zero blocking findings.

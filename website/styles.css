@@ -2968,8 +2968,11 @@ body.no-js .bench-legend-hint {
   gap: 3px;
   min-width: 0;
   margin: 0 0 6px;
+  border: 0;
   border-left: 1px solid var(--line);
-  padding-left: 16px;
+  border-radius: 0;
+  padding: 0 0 0 16px;
+  background: transparent;
   color: var(--text-muted);
   font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
@@ -2988,6 +2991,16 @@ body.no-js .bench-legend-hint {
   max-width: 100%;
   height: auto;
   color: var(--podium-family);
+}
+
+.js .bench-rank-history [data-tip] {
+  cursor: pointer;
+}
+
+.bench-rank-history [data-tip]:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 2px;
 }
 
 .bench-rank-history p,
@@ -3012,6 +3025,22 @@ body.no-js .bench-legend-hint {
 
 .bench-podium-card:has(.bench-rank-history) {
   grid-template-columns: minmax(0, 1fr) minmax(144px, 34%);
+}
+
+.bench-rank-comparison {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  overflow-wrap: anywhere;
+}
+
+.bench-rank-comparison span {
+  display: block;
+}
+
+.bench-rank-comparison strong {
+  color: var(--text);
 }
 
 .bench-podium-details {
@@ -3491,6 +3520,8 @@ body.js .bench-dot {
 /* The shared chart tooltip card. */
 .bench-tooltip {
   --tip-accent: #27d7ff;
+  /* Reduce spacing on short screens while keeping label and value fonts intact. */
+  --tip-gap: clamp(0px, calc((100dvh - 320px) / 24), 4px);
   position: fixed;
   top: 0;
   left: 0;
@@ -3498,8 +3529,10 @@ body.js .bench-dot {
   width: max-content;
   min-width: 210px;
   max-width: min(300px, calc(100vw - 24px));
-  padding: 14px 14px 10px;
-  overflow: hidden;
+  max-height: calc(100dvh - 24px);
+  padding: calc(6px + 2 * var(--tip-gap)) 14px calc(6px + var(--tip-gap));
+  overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid rgba(244, 247, 248, 0.12);
   border-radius: 12px;
   background: rgba(10, 17, 23, 0.94);
@@ -3519,6 +3552,10 @@ body.js .bench-dot {
 
 .bench-tooltip[hidden] {
   display: none;
+}
+
+.bench-tooltip[data-scrollable] {
+  pointer-events: auto;
 }
 
 .bench-tooltip::before {
@@ -3582,8 +3619,8 @@ body.js .bench-dot {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin: 10px 0 8px;
-  padding: 8px 10px;
+  margin: calc(2px + 2 * var(--tip-gap)) 0 calc(2 * var(--tip-gap));
+  padding: calc(2 * var(--tip-gap)) 10px;
   border-radius: 8px;
   background: color-mix(in srgb, var(--tip-accent) 14%, transparent);
 }
@@ -3611,7 +3648,7 @@ body.js .bench-dot {
   display: flex;
   justify-content: space-between;
   gap: 18px;
-  padding: 4px 0;
+  padding: var(--tip-gap) 0;
   border-top: 1px solid rgba(244, 247, 248, 0.07);
 }
 

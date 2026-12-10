@@ -23,9 +23,10 @@ import statistics
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from html import escape
 from pathlib import Path
+from typing import NamedTuple
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -1179,9 +1180,20 @@ _BEFORE_WEEKLY = "Before weekly reruns"
 _CURRENT = "Current"
 
 
-def _historical_positions(
-    campaign: dict, recordings: list[dict]
-) -> dict[tuple[str, str, str], int]:
+class _RankPoint(NamedTuple):
+    label: str
+    rank: int | None
+    recording: dict | None
+    weekly_rerun: bool | None
+
+
+class _PodiumStanding(NamedTuple):
+    day: str | None
+    weekly: bool
+    leaders: list[dict]
+
+
+def _historical_board(campaign: dict, recordings: list[dict]) -> dict:
     attempts: dict[tuple[str, str, str], list[dict]] = {}
     for run in recordings:
         attempts.setdefault(_configuration(run), []).append(run)
@@ -1189,7 +1201,7 @@ def _historical_positions(
         _representative_attempt(campaign, group)["id"] for group in attempts.values()
     }
     # Rank in original snapshot order, the podium's final tiebreaker.
-    board = {
+    return {
         **campaign,
         "runs": [
             dict(run, current=True)
@@ -1197,59 +1209,155 @@ def _historical_positions(
             if run["id"] in representatives
         ],
     }
-    ranked = top_composite_runs(board, len(representatives))
-    return {_configuration(run): rank for rank, run in enumerate(ranked, 1)}
 
 
-def podium_rank_history(campaign: dict) -> dict[str, list[tuple[str, int | None]]]:
-    """Weekly overall positions for today's podium, including the pre-weekly board."""
+def _podium_history(
+    campaign: dict, top: list[dict]
+) -> tuple[dict[str, list[_RankPoint]], list[_PodiumStanding]]:
     editions = sorted(
         campaign.get("weeklyRounds", []), key=lambda edition: edition["date"]
     )
     if not editions:
-        return {}
-    top = top_composite_runs(campaign, _TOP_RUN_COUNT)
-    current = {_configuration(run): rank for rank, run in enumerate(top, 1)}
+        return {}, []
     recordings = sorted(campaign["runs"], key=lambda run: run["recordedAt"])
     timestamps = [run["recordedAt"] for run in recordings]
-    by_id = {run["id"]: run["recordedAt"] for run in recordings}
-    start = min(by_id[run_id] for run_id in editions[0]["runIds"])
-    checkpoints = [(_BEFORE_WEEKLY, bisect_left(timestamps, start))]
+    by_id = {run["id"]: run for run in recordings}
+    start = min(by_id[run_id]["recordedAt"] for run_id in editions[0]["runIds"])
+    checkpoints = [(_BEFORE_WEEKLY, bisect_left(timestamps, start), None)]
     for edition in editions:
-        end = max(by_id[run_id] for run_id in edition["runIds"])
-        checkpoints.append((edition["date"], bisect_right(timestamps, end)))
-    if checkpoints[-1][1] < len(recordings):
-        checkpoints.append((_CURRENT, len(recordings)))
-
-    history: dict[str, list[tuple[str, int | None]]] = {run["id"]: [] for run in top}
-    for label, stop in checkpoints:
-        positions = (
-            current
-            if stop == len(recordings)
-            else _historical_positions(campaign, recordings[:stop])
+        members = [by_id[key] for key in edition["runIds"]]
+        end = max(run["recordedAt"] for run in members)
+        checkpoints.append(
+            (
+                edition["date"],
+                bisect_right(timestamps, end),
+                {_configuration(run) for run in members},
+            )
         )
+    if checkpoints[-1][1] < len(recordings):
+        checkpoints.append((_CURRENT, len(recordings), None))
+
+    history: dict[str, list[_RankPoint]] = {run["id"]: [] for run in top}
+    standings = []
+    for label, stop, participants in checkpoints:
+        board = (
+            campaign
+            if stop == len(recordings)
+            else _historical_board(campaign, recordings[:stop])
+        )
+        representatives = {_configuration(run): run for run in current_runs(board)}
+        ranked = top_composite_runs(board, len(representatives))
+        weekly = participants is not None
+        as_of = label if weekly else (_date(timestamps[stop - 1]) if stop else None)
+        standings.append(_PodiumStanding(as_of, weekly, ranked[:_TOP_RUN_COUNT]))
+        positions = {_configuration(run): rank for rank, run in enumerate(ranked, 1)}
         for run in top:
-            history[run["id"]].append((label, positions.get(_configuration(run))))
-    return history
+            key = _configuration(run)
+            history[run["id"]].append(
+                _RankPoint(
+                    label,
+                    positions.get(key),
+                    representatives.get(key),
+                    key in participants if participants is not None else None,
+                )
+            )
+    return history, standings
+
+
+def podium_rank_history(campaign: dict) -> dict[str, list[tuple[str, int | None]]]:
+    """Weekly overall positions for today's podium, including the pre-weekly board."""
+    points, _ = _podium_history(campaign, top_composite_runs(campaign, _TOP_RUN_COUNT))
+    return {
+        key: [(point.label, point.rank) for point in series]
+        for key, series in points.items()
+    }
 
 
 def _rank_label(rank: int | None) -> str:
     return "Unranked" if rank is None else f"#{rank}"
 
 
-def _rank_chart(history: list[tuple[str, int | None]], lowest_rank: int) -> str:
+def _scored_run_tip(
+    run: dict, campaign: dict, subtitle: str, extra_rows: tuple = ()
+) -> str:
+    acceptance, robustness = hidden_check_totals(run, campaign["checks"])
+    total_a, total_r = _kind_counts(campaign["checks"])
+    return _tip(
+        _run_name(run),
+        subtitle,
+        (f"{composite_score(run, campaign):.2f}", "composite /100"),
+        [
+            ("Acceptance", f"{acceptance}/{total_a}"),
+            ("Robustness", f"{robustness}/{total_r}"),
+            ("Review", _REVIEW_LABELS[run["review"]]),
+            ("Active time", _duration(run["activeSeconds"])),
+            ("Fresh tokens", _tokens(run)),
+            *extra_rows,
+        ],
+    )
+
+
+def _rank_point_tip(point: _RankPoint, run: dict, campaign: dict) -> str:
+    day = point.label if point.weekly_rerun is None else _display_date(point.label)
+    rows = [("Checkpoint", day)]
+    if point.weekly_rerun is not None:
+        rows.append(("Weekly rerun", "Yes" if point.weekly_rerun else "No"))
+    record = point.recording
+    if record is not None:
+        rows.append(("Recorded", _display_date(_date(record["recordedAt"]))))
+        if point.rank is not None:
+            return _scored_run_tip(
+                record,
+                campaign,
+                record["client"],
+                (
+                    ("Overall rank", _rank_label(point.rank)),
+                    *rows,
+                    (
+                        "Hidden checks",
+                        f"{_total(record, campaign)}/{len(campaign['checks'])}",
+                    ),
+                ),
+            )
+        rows.append(("Outcome", _outcome(record)))
+    subtitle = record["client"] if record is not None else "No recording yet"
+    return _tip(_run_name(run), subtitle, ("Unranked", "overall rank"), rows)
+
+
+def _rank_chart(
+    history: list[_RankPoint], lowest_rank: int, run: dict, campaign: dict
+) -> str:
     if not history:
         return ""
+    caption = "<figcaption>Weekly rank</figcaption>"
+    latest_edition = next(
+        point for point in reversed(history) if point.weekly_rerun is not None
+    )
+    if not latest_edition.weekly_rerun:
+        return (
+            f'<figure class="bench-rank-history">{caption}<p><strong>{_rank_label(history[-1].rank)}</strong></p>'
+            "<p>No rerun this week</p></figure>\n"
+        )
     marks = []
     entries = []
+    targets = []
     previous_point = None
-    for index, (label, rank) in enumerate(history):
-        when = _text(label) if label in (_BEFORE_WEEKLY, _CURRENT) else _time(label)
+    step = 134 / (len(history) - 1)
+    for index, point in enumerate(history):
+        label, rank = point.label, point.rank
+        when = _text(label) if point.weekly_rerun is None else _time(label)
         entries.append(f"<li>{when} · <strong>{_rank_label(rank)}</strong></li>")
+        x = 5 + step * index
+        left = 0 if index == 0 else x - step / 2
+        right = 144 if index == len(history) - 1 else x + step / 2
+        targets.append(
+            f'<rect x="{left:.4f}" y="0" width="{right-left:.4f}" height="42" fill="transparent" '
+            f'role="img" tabindex="0" aria-label="{_attr(label)} · {_rank_label(rank)}" data-family="{_attr(run["family"])}"'
+            f"{_rank_point_tip(point, run, campaign)}/>"
+        )
         if rank is None:
             previous_point = None
             continue
-        x = 5 + 134 * index / (len(history) - 1)
         y = 5 + 32 * (rank - 1) / max(1, lowest_rank - 1)
         if previous_point is not None:
             last_x, last_y = previous_point
@@ -1264,15 +1372,62 @@ def _rank_chart(history: list[tuple[str, int | None]], lowest_rank: int) -> str:
         )
 
     return (
-        '<figure class="bench-rank-history"><figcaption>Weekly rank</figcaption>'
-        f'<svg viewBox="0 0 144 42" aria-hidden="true" focusable="false">{"".join(marks)}</svg>'
-        f'<p>{_rank_label(history[-2][1])} <span aria-hidden="true">→</span>'
-        f' <span class="sr-only">to</span> <strong>{_rank_label(history[-1][1])}</strong></p>'
+        f'<figure class="bench-chart bench-rank-history" data-chart="weekly-rank">{caption}'
+        '<svg viewBox="0 0 144 42" role="group" aria-label="Rank by checkpoint">'
+        f'{"".join(marks)}{"".join(targets)}</svg>'
+        f'<p>{_rank_label(history[-2].rank)} <span aria-hidden="true">→</span>'
+        f' <span class="sr-only">to</span> <strong>{_rank_label(history[-1].rank)}</strong></p>'
         f'<details><summary>Ranks by date</summary><ol>{"".join(entries)}</ol></details></figure>\n'
     )
 
 
-def _top_run_card(rank: int, run: dict, campaign: dict, rank_chart: str) -> str:
+def _weeks_in_spot(standings: list[_PodiumStanding], rank: int, run: dict) -> int:
+    weeks = 0
+    last_monday = None
+    for standing in reversed(standings):
+        if not standing.weekly:
+            continue
+        if rank > len(standing.leaders) or _configuration(
+            standing.leaders[rank - 1]
+        ) != _configuration(run):
+            break
+        day = date.fromisoformat(standing.day)
+        monday = day - timedelta(days=day.weekday())
+        if monday == last_monday:
+            continue
+        if last_monday is not None and last_monday - monday != timedelta(weeks=1):
+            break
+        weeks += 1
+        last_monday = monday
+    return weeks
+
+
+def _rank_comparison(
+    standings: list[_PodiumStanding], rank: int, run: dict, campaign: dict
+) -> str:
+    if len(standings) < 2:
+        return ""
+    previous = standings[-2]
+    holder = previous.leaders[rank - 1] if rank <= len(previous.leaders) else None
+    if holder and _configuration(holder) == _configuration(run):
+        weeks = _weeks_in_spot(standings, rank, run)
+        if weeks < 2:
+            return ""
+        text = f"<strong>#{rank} for {weeks} weeks</strong>"
+    else:
+        when = _time(previous.day) if previous.day else _BEFORE_WEEKLY
+        name_and_score = (
+            f"<strong>{_text(_run_name(holder))}</strong> · {composite_score(holder, campaign):.2f}/100"
+            if holder
+            else "No previous holder"
+        )
+        text = f"<span>Previous #{rank} · {when}</span> {name_and_score}"
+    return f'<p class="bench-rank-comparison">{text}</p>\n'
+
+
+def _top_run_card(
+    rank: int, run: dict, campaign: dict, rank_chart: str, comparison: str
+) -> str:
     checks = campaign["checks"]
     acceptance_total, robustness_total = _kind_counts(checks)
     acceptance, robustness = hidden_check_totals(run, checks)
@@ -1304,7 +1459,7 @@ def _top_run_card(rank: int, run: dict, campaign: dict, rank_chart: str) -> str:
         '<p class="bench-podium-score"><span class="bench-podium-score-value">'
         f"{composite_score(run, campaign):.2f}</span>"
         '<span class="bench-podium-score-label">/100 composite</span></p>\n'
-        f"{rank_chart}"
+        f"{rank_chart}{comparison}"
         f'<dl class="bench-podium-details">{rows}</dl>\n'
         "</li>"
     )
@@ -1318,13 +1473,13 @@ def _top_runs_section(campaign: dict) -> str:
     )
     if top:
         title = f"Top {len(top)} by composite score"
-        history = podium_rank_history(campaign)
+        history, standings = _podium_history(campaign, top)
         lowest_rank = max(
             (
-                rank
+                point.rank
                 for series in history.values()
-                for _, rank in series
-                if rank is not None
+                for point in series
+                if point.rank is not None
             ),
             default=1,
         )
@@ -1333,7 +1488,8 @@ def _top_runs_section(campaign: dict) -> str:
                 rank,
                 run,
                 campaign,
-                _rank_chart(history.get(run["id"], []), lowest_rank),
+                _rank_chart(history.get(run["id"], []), lowest_rank, run, campaign),
+                _rank_comparison(standings, rank, run, campaign),
             )
             for rank, run in enumerate(top, 1)
         )
@@ -1557,22 +1713,12 @@ def _criteria_chart(campaign: dict) -> str:
         ),
     ]
     step = 100 / (len(columns) - 1)
-    checks = campaign["checks"]
-    tips = {}
-    for run in ordered:
-        acceptance, robustness = hidden_check_totals(run, checks)
-        tips[run["id"]] = _tip(
-            _run_name(run),
-            _with_best_of(run["client"], run, campaign),
-            (f"{composite_score(run, campaign):.2f}", "composite /100"),
-            [
-                ("Acceptance", f"{acceptance}/{acceptance_total}"),
-                ("Robustness", f"{robustness}/{robustness_total}"),
-                ("Review", _REVIEW_LABELS[run["review"]]),
-                ("Active time", _duration(run["activeSeconds"])),
-                ("Fresh tokens", _tokens(run)),
-            ],
+    tips = {
+        run["id"]: _scored_run_tip(
+            run, campaign, _with_best_of(run["client"], run, campaign)
         )
+        for run in ordered
+    }
     paths = []
     vertices = []
     for run in reversed(ordered):
