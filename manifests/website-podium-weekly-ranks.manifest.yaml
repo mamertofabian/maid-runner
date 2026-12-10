@@ -1,0 +1,93 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Show each current podium configuration's weekly overall positions on the benchmark page.
+type: feature
+created: "2026-12-10T00:14:23Z"
+metadata:
+  maid_task_base: d888bbcb30f026a688e7a0c4fd686c21431ce6b6
+  tags: [website, benchmarks]
+description: |
+  Draw a small oldest-to-newest rank chart on each current top-three card. Put
+  first place at the top, make the previous and current positions visible as text,
+  and make every dated position available without JavaScript or hover. Mark
+  unranked observations explicitly and leave gaps in the line. Hide the history
+  on boards that have no weekly editions.
+
+  Start with the standings immediately before the first edition's earliest
+  recording, labeled "Before weekly reruns". Compute each edition through its
+  last member's recording, in edition date order. Rank the entire board using
+  the podium's composite and tie order. Use the latest ordinary attempt at each
+  cutoff and the best completed repeat attempt then available for repeat studies.
+  For ordinary attempts sharing the latest timestamp, honor the recorded current
+  choice when available and otherwise use the importer's append order.
+  A current card follows its family/model/effort through replacement run IDs.
+  If further recordings arrive after the last edition, append a separate
+  "Current" observation so the right endpoint agrees with the displayed podium.
+  The chart is generated from the existing snapshot during normal publication.
+temptations:
+  - risk: Using the weekly family shortlist omits Qwen and configurations that moved without rerunning.
+    instead: Rank every eligible configuration at each cutoff using the existing composite ordering.
+  - risk: Today's current flags or a future best repeat attempt would rewrite prior positions.
+    instead: Apply the board's representative selection to the recordings at each historical cutoff.
+  - risk: A line connecting ranks across a timeout implies continuous eligibility.
+    instead: Leave a gap and include the unranked observation in the readable history.
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: podium_rank_history
+          args: [{name: campaign, type: dict}]
+          returns: "dict[str, list[tuple[str, int | None]]]"
+          description: Map each current podium run ID to chronological (checkpoint label, optional overall rank) pairs. Use ISO dates for editions and return an empty mapping without weekly editions.
+        - kind: function
+          name: render_benchmarks_html
+          args: [{name: campaign, type: dict}]
+          returns: str
+          description: Render a labeled, static rank chart with dated text history on each applicable card.
+  scope:
+    - {path: website/styles.css, reason: Fit the chart and rank text to the existing responsive podium cards.}
+    - {path: website/benchmarks/index.html, reason: Regenerate the public page from its benchmark snapshot.}
+  read:
+    - tests/test_benchmarks_podium_history.py
+    - website/data/benchmarks-support-triage.json
+    - manifests/website-weekly-benchmark-reruns.manifest.yaml
+    - manifests/website-benchmarks-top-runs.manifest.yaml
+    - manifests/website-benchmarks-local-family.manifest.yaml
+validate:
+  - [uv, run, python, -m, pytest, -q, tests/test_benchmarks_podium_history.py]
+outcome:
+  status: completed
+  completed_at: "2026-12-10T00:30:45Z"
+  summary: |
+    Each current podium card displays a weekly overall rank chart and expandable dated standings.
+    The December 9 positions match the previous published board: GPT-6.2 Astra XHigh moved from
+    10th to 1st, Qwen4-35B-A3B Low from 6th to 2nd, and Claude Sonnet 5.5 High from 7th to 3rd.
+  lessons:
+    - lesson_type: testing
+      summary: Compare the visible rank history with an archived board and include equal recording timestamps in synthetic cases. A current flag can resolve a tie that timestamp ordering alone cannot.
+      tags: [website, benchmarks, history]
+  review_notes:
+    - source: independent-implementation-review
+      severity: needs-changes
+      summary: A valid same-second attempt could erase an earlier rank. Added a regression test and honored the snapshot's designated representative for that tie.
+    - source: independent-implementation-review
+      severity: ready
+      summary: Tightened the phone assertion to check the exact endpoint. Independent review found no outstanding issues, verified the three figures against the earlier snapshot and reproduced the generated HTML.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmarks_podium_history.py]
+      status: passed
+      summary: All six history tests passed. Separate JavaScript-disabled browser checks at 280, 320, 768, 820, 821 and 1280 pixels matched the prior and current standings and fit every chart within its card.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 383 active manifests passed. The new contract also passed focused behavioral and implementation validation.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository commands passed, including the website typography checks.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, d888bbcb30f026a688e7a0c4fd686c21431ce6b6]
+      status: passed
+      summary: All 11 stages passed with zero blocking findings.

@@ -2960,8 +2960,63 @@ body.no-js .bench-legend-hint {
   font-size: var(--type-meta);
 }
 
+.bench-rank-history {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: start;
+  gap: 3px;
+  min-width: 0;
+  margin: 0 0 6px;
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.bench-rank-history figcaption,
+.bench-rank-history strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.bench-rank-history svg {
+  display: block;
+  width: 144px;
+  max-width: 100%;
+  height: auto;
+  color: var(--podium-family);
+}
+
+.bench-rank-history p,
+.bench-rank-history ol {
+  margin: 0;
+}
+
+.bench-rank-history summary {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.bench-rank-history ol {
+  display: grid;
+  gap: 3px;
+  padding: 5px 0;
+  list-style: none;
+}
+
+.bench-podium-card:has(.bench-rank-history) {
+  grid-template-columns: minmax(0, 1fr) minmax(144px, 34%);
+}
+
 .bench-podium-details {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr));
   gap: 10px 16px;
   margin: 0;
@@ -3011,6 +3066,16 @@ body.no-js .bench-legend-hint {
 @media (max-width: 820px) {
   .bench-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bench-podium-card:has(.bench-rank-history) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bench-rank-history {
+    grid-area: auto;
+    border-left: 0;
+    padding-left: 0;
   }
 }
 

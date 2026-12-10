@@ -21,6 +21,7 @@ import os
 import re
 import statistics
 import sys
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from datetime import datetime
 from html import escape
@@ -541,11 +542,27 @@ def best_repeat_attempt(campaign: dict, run: dict) -> dict | None:
     attempts = repeat_attempts(campaign, run)
     if not attempts:
         return None
-    completed = [other for other in attempts if other["status"] == "completed"]
-    if not completed:
-        return attempts[-1]
-    # attempts are oldest first and max keeps the first of equal scores.
-    return max(completed, key=lambda other: composite_score(other, campaign))
+    return _representative_attempt(campaign, attempts)
+
+
+def _representative_attempt(campaign: dict, attempts: list[dict]) -> dict:
+    """Select the board row from one configuration's attempts, oldest first."""
+    latest = attempts[-1]
+    if latest["attempt"] != _REPEAT:
+        # A snapshot may designate either of two recordings at the same second.
+        return next(
+            (
+                run
+                for run in reversed(attempts)
+                if run["current"] and run["recordedAt"] == latest["recordedAt"]
+            ),
+            latest,
+        )
+    completed = (run for run in attempts if run["status"] == "completed")
+    # max keeps the earliest on tied scores. An unfinished study shows its latest run.
+    return max(
+        completed, key=lambda run: composite_score(run, campaign), default=latest
+    )
 
 
 def _spread(values: list[float]) -> dict | None:
@@ -1158,9 +1175,104 @@ def _summary_section(campaign: dict) -> str:
 
 
 _TOP_RUN_COUNT = 3
+_BEFORE_WEEKLY = "Before weekly reruns"
+_CURRENT = "Current"
 
 
-def _top_run_card(rank: int, run: dict, campaign: dict) -> str:
+def _historical_positions(
+    campaign: dict, recordings: list[dict]
+) -> dict[tuple[str, str, str], int]:
+    attempts: dict[tuple[str, str, str], list[dict]] = {}
+    for run in recordings:
+        attempts.setdefault(_configuration(run), []).append(run)
+    representatives = {
+        _representative_attempt(campaign, group)["id"] for group in attempts.values()
+    }
+    # Rank in original snapshot order, the podium's final tiebreaker.
+    board = {
+        **campaign,
+        "runs": [
+            dict(run, current=True)
+            for run in campaign["runs"]
+            if run["id"] in representatives
+        ],
+    }
+    ranked = top_composite_runs(board, len(representatives))
+    return {_configuration(run): rank for rank, run in enumerate(ranked, 1)}
+
+
+def podium_rank_history(campaign: dict) -> dict[str, list[tuple[str, int | None]]]:
+    """Weekly overall positions for today's podium, including the pre-weekly board."""
+    editions = sorted(
+        campaign.get("weeklyRounds", []), key=lambda edition: edition["date"]
+    )
+    if not editions:
+        return {}
+    top = top_composite_runs(campaign, _TOP_RUN_COUNT)
+    current = {_configuration(run): rank for rank, run in enumerate(top, 1)}
+    recordings = sorted(campaign["runs"], key=lambda run: run["recordedAt"])
+    timestamps = [run["recordedAt"] for run in recordings]
+    by_id = {run["id"]: run["recordedAt"] for run in recordings}
+    start = min(by_id[run_id] for run_id in editions[0]["runIds"])
+    checkpoints = [(_BEFORE_WEEKLY, bisect_left(timestamps, start))]
+    for edition in editions:
+        end = max(by_id[run_id] for run_id in edition["runIds"])
+        checkpoints.append((edition["date"], bisect_right(timestamps, end)))
+    if checkpoints[-1][1] < len(recordings):
+        checkpoints.append((_CURRENT, len(recordings)))
+
+    history: dict[str, list[tuple[str, int | None]]] = {run["id"]: [] for run in top}
+    for label, stop in checkpoints:
+        positions = (
+            current
+            if stop == len(recordings)
+            else _historical_positions(campaign, recordings[:stop])
+        )
+        for run in top:
+            history[run["id"]].append((label, positions.get(_configuration(run))))
+    return history
+
+
+def _rank_label(rank: int | None) -> str:
+    return "Unranked" if rank is None else f"#{rank}"
+
+
+def _rank_chart(history: list[tuple[str, int | None]], lowest_rank: int) -> str:
+    if not history:
+        return ""
+    marks = []
+    entries = []
+    previous_point = None
+    for index, (label, rank) in enumerate(history):
+        when = _text(label) if label in (_BEFORE_WEEKLY, _CURRENT) else _time(label)
+        entries.append(f"<li>{when} · <strong>{_rank_label(rank)}</strong></li>")
+        if rank is None:
+            previous_point = None
+            continue
+        x = 5 + 134 * index / (len(history) - 1)
+        y = 5 + 32 * (rank - 1) / max(1, lowest_rank - 1)
+        if previous_point is not None:
+            last_x, last_y = previous_point
+            marks.append(
+                f'<line x1="{last_x:.2f}" y1="{last_y:.2f}" x2="{x:.2f}" y2="{y:.2f}" stroke="currentColor" stroke-width="2"/>'
+            )
+        previous_point = x, y
+        latest = index == len(history) - 1
+        radius = 3.5 if latest else 2.5
+        marks.append(
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius}" fill="currentColor"/>'
+        )
+
+    return (
+        '<figure class="bench-rank-history"><figcaption>Weekly rank</figcaption>'
+        f'<svg viewBox="0 0 144 42" aria-hidden="true" focusable="false">{"".join(marks)}</svg>'
+        f'<p>{_rank_label(history[-2][1])} <span aria-hidden="true">→</span>'
+        f' <span class="sr-only">to</span> <strong>{_rank_label(history[-1][1])}</strong></p>'
+        f'<details><summary>Ranks by date</summary><ol>{"".join(entries)}</ol></details></figure>\n'
+    )
+
+
+def _top_run_card(rank: int, run: dict, campaign: dict, rank_chart: str) -> str:
     checks = campaign["checks"]
     acceptance_total, robustness_total = _kind_counts(checks)
     acceptance, robustness = hidden_check_totals(run, checks)
@@ -1192,6 +1304,7 @@ def _top_run_card(rank: int, run: dict, campaign: dict) -> str:
         '<p class="bench-podium-score"><span class="bench-podium-score-value">'
         f"{composite_score(run, campaign):.2f}</span>"
         '<span class="bench-podium-score-label">/100 composite</span></p>\n'
+        f"{rank_chart}"
         f'<dl class="bench-podium-details">{rows}</dl>\n'
         "</li>"
     )
@@ -1205,8 +1318,24 @@ def _top_runs_section(campaign: dict) -> str:
     )
     if top:
         title = f"Top {len(top)} by composite score"
+        history = podium_rank_history(campaign)
+        lowest_rank = max(
+            (
+                rank
+                for series in history.values()
+                for _, rank in series
+                if rank is not None
+            ),
+            default=1,
+        )
         cards = "\n".join(
-            _top_run_card(rank, run, campaign) for rank, run in enumerate(top, 1)
+            _top_run_card(
+                rank,
+                run,
+                campaign,
+                _rank_chart(history.get(run["id"], []), lowest_rank),
+            )
+            for rank, run in enumerate(top, 1)
         )
         listing = f'<ol class="bench-podium">\n{cards}\n</ol>'
         notes = _prose(
