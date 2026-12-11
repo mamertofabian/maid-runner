@@ -1,0 +1,73 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Discover tests registered through immutable Vitest conditional aliases
+type: fix
+created: '2026-12-11T03:42:26Z'
+description: |
+  In both TypeScript behavioral artifact discovery and test-body lookup, recognize
+  direct calls to module-level const aliases initialized by a named Vitest it or test
+  value import's skipIf or runIf factory with one predicate. Retain the exact literal
+  label and ordinary callback extraction for direct registration statements in
+  the module and inline bodies of named Vitest describe imports, including
+  expression-bodied suite callbacks. Follow supported suite modifiers and
+  compute local bindings once per visited suite. Require declaration before
+  use. Avoid evaluating predicates, deferred code, or arbitrary control flow.
+temptations:
+  - risk: Trusting an alias spelling everywhere could register calls to unrelated or shadowed helpers.
+    instead: Verify the Vitest import and factory, and honor local bindings and executable registration scope.
+  - risk: Updating only the test labels can leave the assertion checker without the corresponding bodies.
+    instead: Exercise both public collector paths against the same positive and negative registrations.
+files:
+  scope:
+    - path: maid_runner/validators/_typescript_behavioral.py
+      reason: Share conditional alias recognition between registration and body collection using existing syntax and scope helpers.
+  create:
+    - path: tests/validators/test_vitest_conditional_test_aliases.py
+      artifacts:
+        - {kind: test_function, name: test_conditional_alias_registers_exact_label_and_callback}
+        - {kind: test_function, name: test_only_bound_vitest_alias_calls_are_registered}
+        - {kind: test_function, name: test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies}
+        - {kind: test_function, name: test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites}
+  read:
+    - maid_runner/validators/typescript.py
+    - manifests/fix-vitest-conditional-suite-discovery.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/validators/test_vitest_conditional_test_aliases.py
+outcome:
+  status: completed
+  completed_at: '2026-12-11T04:03:02Z'
+  summary: |
+    Both public TypeScript collectors find module-level Vitest conditional
+    aliases at direct registrations and inside supported inline suites. The
+    original Hubb Ops source yielded three matching titles and bodies, including
+    the two buildIt cases. Its historical manifest labels differ from the current
+    source, which is a separate downstream reconciliation.
+  lessons:
+    - lesson_type: test-design
+      summary: Assert labels and bodies together, and pair genuine registrations with deferred and shadowed calls.
+    - lesson_type: performance
+      summary: Index registrations once per inline suite so each alias call can use a node lookup.
+  review_notes:
+    - source: independent-implementation-review
+      severity: P2-fixed
+      summary: Regression tests cover genuine registration scopes, grouped calls, tagged and chained table suites, renamed imports, and exact labels following comments.
+    - source: review_reports_current
+      severity: ready
+      summary: The reviewer found no blocking issues or advisories in the completed batch.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/validators/test_vitest_conditional_test_aliases.py]
+      status: passed
+      summary: Seven alias regression cases passed. The wider CLI and TypeScript sweep passed 375 tests.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 387 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository test commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 09a21fe6a6ec9050a2e72878a8c12ea2e1677aa1]
+      status: passed
+      summary: One combined run covered both fixes and passed all 11 stages.

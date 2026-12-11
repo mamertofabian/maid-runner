@@ -197,12 +197,201 @@ def _is_executable_test_scope(node, source: bytes) -> bool:
     return True
 
 
-def _extract_test_callee_name(call_node, source: bytes) -> Optional[str]:
+def _vitest_registration_imports(root, source: bytes) -> dict[str, str]:
+    bindings = {}
+    for statement in root.named_children:
+        if statement.type != "import_statement" or _child_by_type(statement, "type"):
+            continue
+        module = statement.child_by_field_name("source")
+        if module is None or _text(module, source) not in {"'vitest'", '"vitest"'}:
+            continue
+        clause = _child_by_type(statement, "import_clause")
+        named = _child_by_type(clause, "named_imports") if clause else None
+        if named is None:
+            continue
+        for spec in named.named_children:
+            name = spec.child_by_field_name("name")
+            if name is not None and not _child_by_type(spec, "type"):
+                bindings[_text(spec.child_by_field_name("alias") or name, source)] = (
+                    _text(name, source)
+                )
+    return bindings
+
+
+def _call_arguments(call) -> list:
+    args = call.child_by_field_name("arguments")
+    if args is None or args.type != "arguments":
+        return []
+    return [arg for arg in args.named_children if arg.type != "comment"]
+
+
+def _ungroup(node):
+    while node is not None and node.type == "parenthesized_expression":
+        node = next(
+            (child for child in node.named_children if child.type != "comment"), None
+        )
+    return node
+
+
+def _factory_receiver(call, source: bytes, modifiers: set[str]):
+    """Return the receiver of a supported conditional or table factory."""
+    call = _ungroup(call)
+    if call is None or call.type != "call_expression":
+        return None
+    member = _ungroup(call.child_by_field_name("function"))
+    if (
+        member is None
+        or member.type != "member_expression"
+        or _member_property_name(member, source) not in modifiers
+    ):
+        return None
+    arguments = call.child_by_field_name("arguments")
+    if not (
+        arguments is not None
+        and arguments.type == "template_string"
+        and _member_property_name(member, source) == "each"
+    ):
+        args = _call_arguments(call)
+        if len(args) != 1 or args[0].type == "spread_element":
+            return None
+    return _ungroup(member.child_by_field_name("object"))
+
+
+def _without_suite_modifiers(node, source: bytes):
+    node = _ungroup(node)
+    while (
+        node is not None
+        and node.type == "member_expression"
+        and _member_property_name(node, source) in {"skip", "only"}
+    ):
+        node = _ungroup(node.child_by_field_name("object"))
+    return node
+
+
+def _vitest_suite_callback(call, suites: set[str], source: bytes):
+    owner = _without_suite_modifiers(call.child_by_field_name("function"), source)
+    if owner is not None and owner.type == "call_expression":
+        owner = _without_suite_modifiers(
+            _factory_receiver(owner, source, {"skipIf", "runIf", "each"}), source
+        )
+    if (
+        owner is None
+        or owner.type != "identifier"
+        or _text(owner, source) not in suites
+    ):
+        return None
+    args = _call_arguments(call)
+    callbacks = [
+        body
+        for arg in args[1:]
+        if (body := _ungroup(arg)) is not None
+        and body.type in {"arrow_function", "function_expression"}
+    ]
+    return callbacks[0] if len(args) in {2, 3} and len(callbacks) == 1 else None
+
+
+def _direct_registration_calls(body):
+    body = _ungroup(body)
+    if body is None:
+        return
+    if body.type == "call_expression":
+        yield body  # Expression-bodied suite callback.
+    elif body.type in {"program", "statement_block"}:
+        for statement in body.named_children:
+            if statement.type == "expression_statement":
+                call = _ungroup(
+                    next(
+                        (
+                            child
+                            for child in statement.named_children
+                            if child.type != "comment"
+                        ),
+                        None,
+                    )
+                )
+                if call is not None and call.type == "call_expression":
+                    yield call
+
+
+def _conditional_test_aliases(root, source: bytes) -> dict[str, set[int]]:
+    """Index direct registrations only in module and inline Vitest suite bodies."""
+    if b"skipIf" not in source and b"runIf" not in source:
+        return {}
+    imports = _vitest_registration_imports(root, source)
+    if not imports:
+        return {}
+    offsets = {}
+    for statement in root.named_children:
+        declaration = (
+            statement.child_by_field_name("declaration")
+            if statement.type == "export_statement"
+            else statement
+        )
+        if (
+            declaration is None
+            or declaration.type != "lexical_declaration"
+            or not _child_by_type(declaration, "const")
+        ):
+            continue
+        for binding in declaration.named_children:
+            name = binding.child_by_field_name("name")
+            if name is not None and name.type == "identifier":
+                owner = _factory_receiver(
+                    binding.child_by_field_name("value"), source, {"skipIf", "runIf"}
+                )
+                if (
+                    owner is not None
+                    and owner.type == "identifier"
+                    and imports.get(_text(owner, source)) in {"it", "test"}
+                ):
+                    offsets[_text(name, source)] = binding.end_byte
+    if not offsets:
+        return {}
+    suite_names = {name for name, original in imports.items() if original == "describe"}
+    # A describe import may itself be named "test". Its title is a suite, so
+    # the body collector must keep walking to reach actual test registrations.
+    registrations = {name: set() for name in offsets.keys() | suite_names}
+
+    def visit(body, aliases: set[str], suites: set[str]) -> None:
+        for call in _direct_registration_calls(body):
+            function = _ungroup(call.child_by_field_name("function"))
+            if function is not None and function.type == "identifier":
+                name = _text(function, source)
+                if name in aliases and call.start_byte >= offsets[name]:
+                    registrations[name].add(call.id)
+                    continue
+            callback = _vitest_suite_callback(call, suites, source)
+            if callback is None:
+                continue
+            suite_body = callback.child_by_field_name("body")
+            if suite_body is None:
+                continue
+            shadowed = _parameter_binding_names(
+                callback, source
+            ) | _function_var_binding_names(callback, source)
+            if suite_body.type == "statement_block":
+                shadowed.update(_direct_block_binding_names(suite_body, source))
+            callback_name = callback.child_by_field_name("name")
+            if callback_name is not None:
+                shadowed.add(_text(callback_name, source))
+            visit(suite_body, aliases - shadowed, suites - shadowed)
+
+    visit(root, set(offsets), suite_names)
+    return registrations
+
+
+def _extract_test_callee_name(
+    call_node, source: bytes, aliases: dict[str, set[int]]
+) -> Optional[str]:
     """Return the base callee name for an executable test declaration."""
-    target = _resolve_test_call_target(_call_function_node(call_node), source)
+    target = _resolve_test_call_target(
+        _ungroup(call_node.child_by_field_name("function")), source
+    )
     if target is None:
         return None
     base, properties = target
+    if base in aliases:
+        return base if call_node.id in aliases[base] else None
     if not _is_executable_test_target(base, properties):
         return None
     if not _is_executable_test_scope(call_node, source):
@@ -231,7 +420,7 @@ def _first_string_argument(call_node, source: bytes) -> Optional[str]:
             if len(text) >= 2 and text.startswith("`") and text.endswith("`"):
                 return text[1:-1]
             return text
-        if child.type in ("(", ","):
+        if child.type in ("(", ",", "comment"):
             continue
         # Any other kind of first argument (function, identifier, object) means
         # this isn't a recognizable test label.
@@ -689,7 +878,10 @@ def _function_var_binding_names(node, source: bytes) -> set[str]:
     names: set[str] = set()
 
     def visit(current, *, is_root: bool = False) -> None:
-        if not is_root and current.type in _FUNCTION_SCOPE_NODE_TYPES:
+        if not is_root and (
+            current.type in _FUNCTION_SCOPE_NODES
+            or current.type in {"class_body", "internal_module", "module"}
+        ):
             return
         if current.type == "variable_declaration":
             _collect_declaration_bindings(current, source, names)
@@ -746,14 +938,17 @@ def _collect_binding_identifiers(node, source: bytes, names: set[str]) -> None:
     if node.type in {"identifier", "shorthand_property_identifier_pattern"}:
         names.add(_text(node, source))
         return
-    if node.type in {
-        "required_parameter",
-        "optional_parameter",
-        "rest_pattern",
-        "object_pattern",
-        "array_pattern",
-        "pair_pattern",
-    }:
+    if node.type in {"required_parameter", "optional_parameter"}:
+        binding = node.child_by_field_name("pattern")
+    elif node.type in {"assignment_pattern", "object_assignment_pattern"}:
+        binding = node.child_by_field_name("left")
+    elif node.type == "pair_pattern":
+        binding = node.child_by_field_name("value")
+    else:
+        binding = None
+    if binding is not None:
+        _collect_binding_identifiers(binding, source, names)
+    elif node.type in {"rest_pattern", "object_pattern", "array_pattern"}:
         for child in node.children:
             _collect_binding_identifiers(child, source, names)
 
@@ -765,6 +960,7 @@ class BehavioralReferenceCollector:
         self._root = root
         self._source = source
         self._file_path = file_path
+        self._conditional_aliases = _conditional_test_aliases(root, source)
         self._artifacts: list[FoundArtifact] = []
         self._seen: set[str] = set()
         self._import_map: dict[str, dict] = {}
@@ -1075,7 +1271,9 @@ class BehavioralReferenceCollector:
         return names
 
     def _record_test_label(self, node) -> None:
-        callee = _extract_test_callee_name(node, self._source)
+        callee = _extract_test_callee_name(
+            node, self._source, self._conditional_aliases
+        )
         if callee is None:
             return
         label = _first_string_argument(node, self._source)
@@ -1097,6 +1295,7 @@ class BehavioralTestBodyCollector:
     def __init__(self, root: Any, source: bytes) -> None:
         self._root = root
         self._source = source
+        self._conditional_aliases = _conditional_test_aliases(root, source)
         self._bodies: dict[str, str] = {}
 
     def collect(self) -> dict[str, str]:
@@ -1106,7 +1305,9 @@ class BehavioralTestBodyCollector:
     def _collect_test_bodies(self, node) -> None:
         """Recognize executable test-runner calls and ignore nested helpers."""
         if node.type == "call_expression":
-            callee = _extract_test_callee_name(node, self._source)
+            callee = _extract_test_callee_name(
+                node, self._source, self._conditional_aliases
+            )
             if callee is not None:
                 label = _first_string_argument(node, self._source)
                 if label:
