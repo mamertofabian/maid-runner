@@ -1,0 +1,63 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let plan revision use an explicit per-command evidence timeout
+type: fix
+created: '2026-12-11T03:42:25Z'
+description: |
+  Match plan lock's positive integer --command-timeout SECONDS option and
+  300-second default on plan revise. Use the selected limit for each command
+  during plain recapture, test-only green, stash capture and restoration
+  recapture. Revisions that preserve evidence or skip execution keep their
+  existing behavior. The setting belongs to this invocation.
+temptations:
+  - risk: Handling only plain revision would leave the reported stash workflow capped.
+    instead: Exercise the selected timeout at the command execution boundary in both stash phases.
+files:
+  scope:
+    - path: maid_runner/cli/commands/_main.py
+      reason: Share the existing timeout argument between the two plan commands.
+    - path: maid_runner/cli/commands/plan.py
+      reason: Carry the revision timeout into each existing evidence capture.
+  create:
+    - path: tests/cli/test_plan_revise_command_timeout.py
+      artifacts:
+        - {kind: test_function, name: test_revise_timeout_defaults_and_rejects_invalid_values}
+        - {kind: test_function, name: test_plain_and_green_revision_use_the_selected_deadline}
+        - {kind: test_function, name: test_stash_revision_uses_one_deadline_for_capture_and_restoration}
+  read:
+    - maid_runner/core/plan_lock.py
+    - manifests/configure-plan-lock-command-timeout.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/cli/test_plan_revise_command_timeout.py
+outcome:
+  status: completed
+  completed_at: '2026-12-11T04:03:02Z'
+  summary: |
+    Plan revision accepts the same per-command deadline as plan locking. The
+    option reaches plain recapture, test-only green and both stash capture
+    phases. A CLI reproduction capped at one second restored the implementation
+    and preserved the lock. The same command with a 1500-second bound recorded red.
+  lessons:
+    - lesson_type: test-design
+      summary: Exercise both sides of stash restoration because each phase starts a separate capture.
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: The reviewer verified all four capture paths and found no blocking issues or advisories.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/cli/test_plan_revise_command_timeout.py]
+      status: passed
+      summary: All four revision timeout cases passed, including both stash phases.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 387 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository test commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 09a21fe6a6ec9050a2e72878a8c12ea2e1677aa1]
+      status: passed
+      summary: One combined run covered both fixes and passed all 11 stages.
