@@ -23,6 +23,12 @@ _IMPORT_TYPE_ARGUMENT = re.compile(
 )
 _IN_PREFIXED_PROPERTY_ERROR = re.compile(rb"in_[A-Za-z_$][A-Za-z0-9_$]*\??\s*:")
 _IN_MEMBER_PREFIX = re.compile(rb"\bin_")
+_LITERAL_TEXT_NODE_TYPES = frozenset(
+    {"string", "string_fragment", "template_string", "comment", "regex"}
+)
+_UNIQUE_IDENTIFIER = re.compile(
+    rb"(?<![A-Za-z0-9_$])unique(?![A-Za-z0-9_$])(?!\s*symbol(?![A-Za-z0-9_$]))"
+)
 
 
 class TypeScriptParseSession:
@@ -75,6 +81,18 @@ def parse_typescript_source(
                 tree = sanitized_tree
                 parse_errors = sanitized_errors
                 tree_bytes = parse_bytes
+
+    if parse_errors:
+        unique_bytes = _mask_unique_identifiers(tree_bytes, tree.root_node)
+        if unique_bytes != tree_bytes:
+            unique_tree = parser.parse(unique_bytes)
+            unique_errors = collect_parse_errors(unique_tree.root_node)
+            if len(unique_errors) < len(parse_errors):
+                tree_bytes, tree, parse_errors = (
+                    unique_bytes,
+                    unique_tree,
+                    unique_errors,
+                )
 
     if parse_errors:
         repaired_bytes = _repair_object_member_headers(
@@ -194,6 +212,36 @@ def _spilled_in_property_header_positions(error: Any, source_bytes: bytes) -> li
         if _IN_PREFIXED_PROPERTY_ERROR.match(header):
             positions.append(child.start_byte)
     return positions
+
+
+def _mask_unique_identifiers(source_bytes: bytes, root: Any) -> bytes:
+    """Rename ``unique`` identifiers that the grammar reads as ``unique symbol``.
+
+    After ``<`` tree-sitter-typescript treats ``unique`` as the start of a
+    ``unique symbol`` type argument, so ``i < unique.length`` fails to parse.
+    Every ``unique`` outside strings and comments that is not followed by
+    ``symbol`` is an ordinary identifier; an equal-length rename keeps byte
+    offsets mapped to the original source.
+    """
+    output = bytearray(source_bytes)
+    changed = False
+    for match in _UNIQUE_IDENTIFIER.finditer(source_bytes):
+        start, end = match.span()
+        if _inside_literal_text(root.descendant_for_byte_range(start, end)):
+            continue
+        output[start:end] = b"xnique"
+        changed = True
+    return bytes(output) if changed else source_bytes
+
+
+def _inside_literal_text(node: Any) -> bool:
+    while node is not None:
+        if node.type == "template_substitution":
+            return False
+        if node.type in _LITERAL_TEXT_NODE_TYPES:
+            return True
+        node = node.parent
+    return False
 
 
 def _is_member_name(root: Any, start: int, end: int) -> bool:

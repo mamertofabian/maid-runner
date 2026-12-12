@@ -1,0 +1,92 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Read test paths from inside shell -c scripts instead of treating the script as a path
+type: fix
+created: '2026-12-12T09:47:31Z'
+description: |
+  For validate commands such as `bash -lc '<script>' name <args>`, the
+  non-executing test-path scan treats the whole script string as a candidate
+  path. When the script ends in a test file name, plan lock and revision fail
+  with "Behavioral test file not found: <script>". Recognize bash/sh/zsh -c
+  wrappers in any command segment, including after a cd and nested inside
+  another script. Scan the script's own segments with their cd changes, expand
+  shell globs in script paths to the files they match, and scan the operands
+  after the script as plain tokens for both -c and -lc. Wrapped commands now
+  yield the test paths their scripts run, which existing locks may not pin yet;
+  a later revision pins them. Commands without a shell wrapper are unchanged.
+temptations:
+  - risk: Dropping the script token without reading it would lose test files the script really runs.
+    instead: Parse the script segments with the existing shell splitter and resolve paths against its cd.
+files:
+  scope:
+    - path: maid_runner/core/_test_command_targets.py
+      reason: Route shell -c wrappers in test_paths_from_validate_command through the existing shell splitter.
+  create:
+    - path: tests/core/test_shell_script_validate_command_test_paths.py
+      artifacts:
+        - {kind: test_function, name: test_plan_lock_accepts_lc_script_ending_in_test_file}
+        - {kind: test_function, name: test_lc_script_test_paths_resolve_against_script_cd}
+        - {kind: test_function, name: test_c_script_test_path_is_discovered}
+        - {kind: test_function, name: test_unwrapped_runner_command_paths_are_unchanged}
+        - {kind: test_function, name: test_arguments_after_script_are_kept_verbatim}
+        - {kind: test_function, name: test_script_glob_expands_to_matching_test_files}
+        - {kind: test_function, name: test_c_and_lc_wrappers_read_trailing_arguments_alike}
+        - {kind: test_function, name: test_shell_wrapper_after_cd_segment_reads_its_script}
+  read:
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/_command_integrity_test_discovery.py
+    - maid_runner/core/_validation_test_artifacts.py
+validate:
+  - uv run python -m pytest -q tests/core/test_shell_script_validate_command_test_paths.py
+outcome:
+  status: completed
+  completed_at: '2026-12-12T10:37:14Z'
+  summary: |
+    The TMA Studio validate command bash -lc '<script ending in .test.ts>'
+    maid-test-files <paths> now locks and pins its test files instead of failing
+    with "Behavioral test file not found: <script>". bash/sh/zsh -c wrappers are
+    unwrapped in any segment, including after a cd and inside another script.
+    Script paths resolve against the segment's cwd, shell globs expand to matching
+    files, and operands after the script are scanned as plain tokens for -c and -lc.
+    Results are deduplicated, which also removes duplicate paths from unwrapped
+    commands; both callers already deduplicated, so nothing observable changes.
+  lessons:
+    - lesson_type: test-design
+      summary: Re-running wrapper detection on a command remainder treats positional operands as shell code; scan operands with detection off.
+    - lesson_type: test-design
+      summary: Once script contents are scanned, shell-only syntax (globs, nested wrappers after cd) must be handled or plan lock hashes literal paths that do not exist.
+    - lesson_type: limitation
+      summary: bash -o pipefail -c and env bash -c are not unwrapped, operands after the script ignore the script's own cd, and quoted globs are expanded; all over- or under-include without failing lock, and the first two match baseline.
+  review_notes:
+    - source: independent-implementation-review
+      severity: P2-fixed
+      summary: Review 1 found trailing operands re-parsed as shell scripts (spaced paths split, RecursionError on 1200 operands); fixed with a spaced-path test.
+    - source: independent-implementation-review
+      severity: P2-fixed
+      summary: Review 2 found script globs returned literally (plan lock failed) and -c versus -lc operand differences; fixed with tests.
+    - source: independent-implementation-review
+      severity: P2-fixed
+      summary: Review 3 found an inner bash -lc after a cd returned its script as a path; wrappers are now unwrapped per segment with a test.
+    - source: independent-implementation-review
+      severity: ready
+      summary: Review 4 returned Ready to merge with five low advisories recorded as limitations.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/core/test_shell_script_validate_command_test_paths.py]
+      status: passed
+      summary: Eight cases passed.
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/validators, tests/core, tests/cli]
+      status: passed
+      summary: 5887 passed, 13 skipped.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 389 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository test commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, c0f1144a678704612e83345ee65c27e249a371f8, --summary]
+      status: passed
+      summary: All 11 stages passed; one non-blocking E307 warning for the CommonJS resolver.

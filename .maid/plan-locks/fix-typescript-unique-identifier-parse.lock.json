@@ -1,0 +1,167 @@
+{
+  "manifest_path": "manifests/fix-typescript-unique-identifier-parse.manifest.yaml",
+  "manifest_hash": "sha256-contract:1e340032f2bd8b563bb010a10aed6097e0d3e7ab1b88af4acfc8a8e7d3d159fa",
+  "test_hashes": {
+    "tests/validators/test_typescript_unique_identifier.py": "sha256-pyast:v2:5c66ac8a424f7d52f5f3a6bf28279f36f341e29009ab98349db5b93e82b7a289"
+  },
+  "created_at": "2026-12-12T09:47:30.096067+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a9bc7e8b52e5e922fb6b12ea0b63586992dac7ef38ada7b5716c548efa919922",
+      "prior_test_hashes": {
+        "tests/validators/test_typescript_unique_identifier.py": "sha256-pyast:v2:222b4eda0187f72eb2c7763f8003d9675ad72fd846bd2168a032722c33d2a56d"
+      },
+      "revised_at": "2026-12-12T09:47:30.638517+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-typescript-unique-identifier-parse.manifest.yaml -> manifests/fix-typescript-unique-identifier-parse.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:c33779aca0b1436bac77be7b2d56487daa3ab042a96ea250c3c0838844e932a8",
+      "prior_test_hashes": {
+        "tests/validators/test_typescript_unique_identifier.py": "sha256-pyast:v2:222b4eda0187f72eb2c7763f8003d9675ad72fd846bd2168a032722c33d2a56d"
+      },
+      "revised_at": "2026-12-12T10:04:14.636354+00:00",
+      "reason": "Implementation review: keep unique text inside string literals and comments; add assertion-warning regression",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/validators/test_typescript_unique_identifier.py:test_unique_repair_keeps_string_text_in_assertion_warnings",
+          "tests/validators/test_typescript_unique_identifier.py:test_unique_repair_keeps_string_text_in_assertion_warnings:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:70482e5178a19c056ce4a831f5801eabc18445c0e9f276b583091a9a025f2048",
+      "prior_test_hashes": {
+        "tests/validators/test_typescript_unique_identifier.py": "sha256-pyast:v2:918c55a11be3e070ce267d52a5e39da885d06a097fae5f915cc0790699ab0340"
+      },
+      "revised_at": "2026-12-12T10:04:47.166798+00:00",
+      "reason": "Pin unique inside template substitutions as code (found during fix of review finding)",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/validators/test_typescript_unique_identifier.py:test_unique_inside_template_substitution_is_repaired",
+          "tests/validators/test_typescript_unique_identifier.py:test_unique_inside_template_substitution_is_repaired:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-12T10:04:14.961549+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/validators/test_typescript_unique_identifier.py",
+        "exit_code": 1,
+        "output_tail": "    it(\"returns unique ids\", () => {\n      const unique = [1];\n      for (let i = 0; i < unique.length; i++) {}\n    });\n    \"\"\"\n    \n        warnings = check_test_assertions(source, \"src/ids.test.ts\")\n    \n>       assert [warning.message for warning in warnings] == [\n            \"Test 'returns unique ids' has no assertions in src/ids.test.ts\"\n        ]\nE       assert [\"Test 'retur.../ids.test.ts\"] == [\"Test 'retur.../ids.test.ts\"]\nE         \nE         At index 0 diff: \"Test 'returns xnique ids' has no assertions in src/ids.test.ts\" != \"Test 'returns unique ids' has no assertions in src/ids.test.ts\"\nE         Use -v to get more diff\n\ntests/validators/test_typescript_unique_identifier.py:103: AssertionError\n=========================== short test summary info ============================\nFAILED tests/validators/test_typescript_unique_identifier.py::test_unique_repair_keeps_string_text_in_assertion_warnings\n1 failed, 5 passed in 0.13s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/validators/test_typescript_unique_identifier.py:test_exported_function_named_unique_is_collected_by_its_own_name",
+      "tests/validators/test_typescript_unique_identifier.py:test_exported_function_named_unique_is_collected_by_its_own_name:kind=test_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_local_unique_variable_after_less_than_collects_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_local_unique_variable_after_less_than_collects_function:kind=test_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_inside_template_substitution_is_repaired",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_inside_template_substitution_is_repaired:kind=test_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_repair_keeps_string_text_in_assertion_warnings",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_repair_keeps_string_text_in_assertion_warnings:kind=test_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_repair_keeps_unrelated_syntax_errors",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_repair_keeps_unrelated_syntax_errors:kind=test_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_symbol_type_still_parses",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_symbol_type_still_parses:kind=test_function",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_variable_comparison_in_tsx_collects_component",
+      "tests/validators/test_typescript_unique_identifier.py:test_unique_variable_comparison_in_tsx_collects_component:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/validators/test_typescript_unique_identifier.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/validators/typescript.py"
+      ],
+      "scope": [
+        "maid_runner/validators/_typescript_parse.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/validators/test_typescript_unique_identifier.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_local_unique_variable_after_less_than_collects_function"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unique_variable_comparison_in_tsx_collects_component"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unique_symbol_type_still_parses"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unique_repair_keeps_unrelated_syntax_errors"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_exported_function_named_unique_is_collected_by_its_own_name"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unique_repair_keeps_string_text_in_assertion_warnings"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unique_inside_template_substitution_is_repaired"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/validators/typescript.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/validators/_typescript_parse.py",
+          "reason": "Add an equal-length repair pass for unique identifiers beside the existing grammar-quirk repairs."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/validators/test_typescript_unique_identifier.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/validators/test_typescript_unique_identifier.py"
+    ],
+    "acceptance_commands": []
+  }
+}
