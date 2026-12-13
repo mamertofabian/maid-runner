@@ -195,7 +195,7 @@ def test_partial_and_archived_editions_render_only_their_own_assessments(site):
             result["summary"] in current.inner_text()
             and archive["summary"] not in current.inner_text()
         )
-        page.locator("summary", has_text="Earlier weekly reruns").click()
+        page.locator("summary", has_text="Earlier reruns").click()
         prior = page.locator(f'[data-week="{DAY}"]')
         assert (
             archive["summary"] in prior.inner_text()

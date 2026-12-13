@@ -1,0 +1,184 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Replace the weekly rerun cadence on the benchmarks page with rerun rounds held whenever the operator chooses, and publish the December 13 round.
+type: feature
+created: "2026-12-13T12:30:01Z"
+metadata:
+  maid_task_base: 0d210a3caa947d9475c58d761a31fa0748e4e26c
+  tags: [website, benchmarks]
+description: |
+  Reruns no longer happen weekly. A rerun round is a dated publication that can rerun any number
+  of configurations per cloud family. Remove the three-per-family cap while keeping one rerun per
+  configuration per round, the earlier-scored-attempt requirement, the cutoff rules and the
+  Qwen repeat-only rule.
+
+  The next-rerun rule is unchanged: a cloud family's next three are its three highest-scoring
+  configurations, ranked by each configuration's latest scored run. A family's lineup now shows
+  whenever it has reruns in the round, not only when exactly three were reported. The newest
+  round computes its lineups from the current board, so a model added after the round's reruns
+  (GPT-6.3 Astra on December 13) shows up in the next lineup at once. An archived round keeps
+  the lineup readers saw while it was newest: every run published before the next round's
+  first rerun was imported, whenever it was recorded. Reruns are recorded days before their round
+  is published, so a recording-time cut would drop a model published in that gap. That way a lineup does
+  not change when the next round is published, and the next round's "(moves in)" markers compare
+  with that published lineup. Implementation review found that freezing an archived round at
+  its own cutoff instead would drop a model added after its reruns. This intentionally narrows
+  the website-weekly-qwen-latest rule that later imports never alter earlier lineups. That rule
+  now holds for archived rounds and podium standings, but not for the newest round's next
+  lineups, which are a forward-looking selection. The newest round also lists
+  every cloud family without reruns, labeled "No reruns this round", with its current next
+  three. Older rounds omit families without reruns. "(moves in)" marks a configuration outside
+  the family's previous published lineup. When no previous lineup exists, it marks a configuration
+  that was not rerun in this round, and a family without reruns gets no markers. With
+  exactly-three lineup rounds both definitions give the same result, so the December 9 edition is
+  unaffected.
+
+  Page wording: section "Reruns", archive "Earlier reruns", lineup "Next reruns", intro stating
+  that rounds run when chosen and not on a fixed schedule, family progress "N reruns" or "No
+  reruns this round", podium caption "Rank across reruns", "No rerun this round", baseline
+  checkpoint "Before reruns", tooltip row "Rerun in round", and retained spots counted as
+  "#N for K rounds" over consecutive rounds regardless of calendar gaps (stages of one round
+  count once). The provider "Weekly quota" meter and the saved December 9 AI assessment text
+  are unchanged. The quota note and the Qwen limit sentence drop "weekly".
+
+  Rationale for keeping internal identifiers: the snapshot key weeklyRounds, the function
+  weekly_rounds, the data-section/data-week attributes and operator error messages stay as-is.
+  The exception is the podium chart attribute data-chart="weekly-rank", which becomes
+  data-chart="rerun-rank". It sits inside the podium card, and no CSS, JS or test reads it.
+  Renaming them would change the agent-facing data contract, the assessment command and five
+  sibling test files hashed by plan locks, with no reader-visible benefit.
+
+  Publish the December 13 round. It holds the 15 imported reruns recorded December 10 to 12:
+  4 GPT and 11 Claude, including the Claude Opus 5.5 XHigh timeout. Generate its AI assessment
+  with the local model, then regenerate every derived surface. The assessment prompt drops
+  "weekly" and tells the model to say "this round" instead of "this week". Update the README
+  publishing instructions.
+
+  Verification limits: the assessment prompt wording is checked by review and by reading the
+  generated December 13 assessment, not by a test, because the prompt is private module text.
+  The four sibling test files in scope are hashed by the plan locks of
+  website-weekly-benchmark-reruns, website-podium-weekly-ranks, website-weekly-quality-assessment,
+  website-weekly-qwen-latest and snapshot-cli-commands--main-2. After their wording edits, those
+  locks are reconciled with `maid plan revise --preserve-red-evidence`, and this manifest's
+  validate command runs those files too.
+temptations:
+  - risk: Hiding the cap by splitting the eleven Claude reruns into several fake rounds or dropping reruns from the round.
+    instead: Publish one round holding all fifteen reruns, and prove through weekly_rounds that every rerun is compared with its own earlier attempt.
+  - risk: Computing every round's lineup from today's board, which rewrites archived lineups.
+    instead: Use the current board only for the newest round, and test that an older round's lineup ignores a later entrant.
+  - risk: Removing the word "week" by editing generated HTML or the saved AI assessment text.
+    instead: Change the renderer and the assessment prompt, regenerate the page, and leave dated model output untouched.
+  - risk: Rewriting the published Dec 9 test expectations to whatever the new code produces.
+    instead: Change only wording assertions in sibling tests and keep their score, lineup and membership expectations. The one intended exception is the late-publication case in tests/test_weekly_qwen_latest.py, where the newest round's GPT lineup now includes the late GPT entrant.
+files:
+  edit:
+    - path: scripts/render_benchmarks_page.py
+      artifacts:
+        - kind: function
+          name: weekly_rounds
+          args: [{name: campaign, type: dict}]
+          returns: list[dict]
+          description: Resolve rerun rounds of any size; the newest round's lineups use the current board, an archived round the runs published before the next round's reruns were imported.
+        - kind: function
+          name: validate_benchmark_campaign
+          args: [{name: campaign, type: dict}]
+          returns: None
+          description: Accept rounds with more than three reruns per cloud family while keeping the other membership rules.
+        - kind: function
+          name: render_benchmarks_html
+          args: [{name: campaign, type: dict}]
+          returns: str
+          description: Render rerun-round wording, families without reruns in the newest round, lineup markers and round-counted podium spots.
+        - kind: function
+          name: podium_rank_history
+          args: [{name: campaign, type: dict}]
+          returns: "dict[str, list[tuple[str, int | None]]]"
+          description: Overall positions per round checkpoint, starting with the "Before reruns" board.
+  scope:
+    - {path: scripts/assess_benchmark_week.py, reason: "Assessment prompt wording refers to a rerun round instead of a week."}
+    - {path: website/data/benchmarks-support-triage.json, reason: "December 13 round, its AI assessment, quota note and Qwen limit wording."}
+    - {path: website/benchmarks/index.html, reason: Generated page.}
+    - {path: website/benchmarks.md, reason: Generated Markdown summary.}
+    - {path: website/agents/benchmarks.json, reason: Generated agent document.}
+    - {path: website/llms.txt, reason: Generated model summaries.}
+    - {path: website/README.md, reason: "Document publishing a rerun round."}
+    - {path: tests/test_benchmarks_weekly_reruns.py, reason: "Retired wording only (Next week, Earlier weekly reruns)."}
+    - {path: tests/test_benchmarks_podium_history.py, reason: "Retired wording only, and round-counted retained spots replace calendar weeks."}
+    - {path: tests/test_weekly_quality_assessment.py, reason: "Retired archive wording only."}
+    - {path: tests/test_weekly_qwen_latest.py, reason: "Retired baseline checkpoint label, and the late-publication case now expects a late GPT entrant in the newest round's GPT lineup (current-board rule); archived standings and other lineups stay pinned."}
+  read:
+    - tests/test_benchmark_rerun_rounds.py
+    - website/styles.css
+    - scripts/import_benchmark_run.py
+    - manifests/website-weekly-benchmark-reruns.manifest.yaml
+    - manifests/website-podium-weekly-ranks.manifest.yaml
+    - manifests/website-weekly-quality-assessment.manifest.yaml
+    - manifests/website-weekly-qwen-latest.manifest.yaml
+validate:
+  - uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py tests/test_benchmarks_weekly_reruns.py tests/test_benchmarks_podium_history.py tests/test_weekly_quality_assessment.py tests/test_weekly_qwen_latest.py
+outcome:
+  status: completed
+  completed_at: "2026-12-13T14:30:00Z"
+  summary: |
+    The benchmarks page now describes rerun rounds held when the operator chooses. The new wording
+    is Reruns, Next reruns, Earlier reruns, Rank across reruns, No rerun this round, and #N for K
+    rounds. A round can rerun any number of configurations, and each cloud family's next three are
+    still its top three by latest scored run. The December 13 round reports 15 reruns, 4 GPT and 11
+    Claude. Its next lineups come from the current board: GPT-6.3 Astra Low, Medium and High; Claude
+    Opus 5.5 Medium, Sonnet 5.5 High and Opus 5.5 High; Gemini unchanged. The page also has 20 new
+    recordings, including five GPT-6.3 Astra efforts. GPT-6.3 Astra Low is #1 overall at 93.91.
+    The archived December 9 lineups and markers are identical to the previously published page.
+  lessons:
+    - lesson_type: design
+      summary: A lineup that ranks the current board while its round is newest must be preserved
+        once the round is archived. Key the archived pool to publication order, not recording time,
+        because reruns are recorded days before their round is published. Record every cloud family's
+        lineup even when the family has no reruns, so later "(moves in)" markers have the shown lineup
+        to compare against.
+      tags: [benchmarks, history]
+    - lesson_type: testing
+      summary: Wording guards must also read the hand-written copy in the published HTML, not only
+        the renderer output. The static method paragraph kept "Weekly comparisons" while every
+        renderer test passed.
+      tags: [benchmarks, website]
+  review_notes:
+    - source: maid-plan-review
+      severity: needs-changes
+      summary: Two plan reviews found a test that could not pass, untested rules (duplicate
+        configuration, fallback markers, stages counted once, positive wording), and a conflict with
+        the website-weekly-qwen-latest late-publication test. All were fixed before locking. That
+        sibling expectation now intentionally expects a late GPT entrant in the newest round's
+        lineup.
+    - source: independent-implementation-review
+      severity: needs-changes
+      summary: Four review rounds each found a real gap, and each fix was locked with red evidence
+        before it was made. An archived lineup reverted to its own cutoff. Static copy and README
+        wording were stale. A family that skipped a round anchored "(moves in)" markers to an older
+        lineup. A recording-time cut dropped a model published between the reruns and the round.
+    - source: independent-implementation-review
+      severity: ready
+      summary: Ready to merge. The reviewer regenerated the site byte-identically and reconciled the
+        20 imported rows and the December 13 assessment with the maid-bench recordings. Advisory
+        notes. The archived-lineup cut is by the next round's date plus same-day import order, so
+        reruns imported before their round entry count toward the previous lineup. That is
+        consistent with "the lineup readers saw" but not covered by a test. The assessment prompt
+        wording is checked only by reading the output. The website-weekly-benchmark-reruns and
+        website-weekly-qwen-latest descriptions still state the three-per-family cap and frozen
+        lineups, which this manifest narrows.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmark_rerun_rounds.py, tests/test_benchmarks_weekly_reruns.py, tests/test_benchmarks_podium_history.py, tests/test_weekly_quality_assessment.py, tests/test_weekly_qwen_latest.py]
+      status: passed
+      summary: 87 passed. The benchmark, website, weekly and import test scope passed 468 tests.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: 390 manifests passed, 0 failed. Implementation validation for this manifest passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 commands passed.
+    - command: [uv, run, maid, verify, --profile, handoff, --since, 0d210a3c, --summary, --require-plan-lock, --require-red-evidence]
+      status: passed
+      summary: 9 stages passed with 0 blocking findings. The only finding was the existing nonblocking E307 for ts_compiler_resolver.cjs. An earlier deep verify of this change passed all 11 stages.

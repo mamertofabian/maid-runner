@@ -57,24 +57,28 @@ editing `data/benchmarks-support-triage.json`: the continuation's final
 `attempt` set to `continuation`, and a note naming both sessions. Then run
 `uv run python scripts/render_benchmarks_page.py` and the website tests.
 
-### Publishing a weekly round
+### Publishing a rerun round
 
-Run each of the three configurations listed under **Next week** for GPT, Gemini
-and Claude on the same Support Triage baseline and scoring rules. Import each
-recording as above and retain its generated board `id`. In the snapshot's
-`weeklyRounds` list, append one object with a UTC publication `date`
+Rerun rounds have no fixed schedule; publish one whenever you rerun existing
+configurations. A round normally covers the configurations listed under
+**Next reruns** for GPT, Gemini and Claude, and it may rerun any other existing
+configuration as well, at most once each. Run them on the same Support Triage
+baseline and scoring rules. Import each recording as above and retain its
+generated board `id`. In the snapshot's `weeklyRounds` list (the key keeps its
+original name), append one object with a UTC publication `date`
 (`YYYY-MM-DD`) and a `runIds` array of those IDs in display order. Add IDs
 to the same entry when publishing a round in stages. When later recordings
 extend the edition, set its optional `through` date to the final UTC reporting
 date. Include any Qwen local reruns in `runIds`. Only cloud families select a
-top three for next week. For the edition that crosses the repeat-selection change,
+top three for the next reruns. A configuration recorded for the first time (a
+new model) is not a rerun: import it, but leave it out of `runIds`. For the edition that crosses the repeat-selection change,
 copy each local recording’s `published_baseline_id` into the edition’s
 `previousRunIds` map, keyed by its new board run ID. After updating the run IDs, generate the AI quality assessment and
 regenerate the site in one step. Supply the edition's publication date.
 
 ```bash
-uv run python scripts/assess_benchmark_week.py 2026-12-09
-uv run python -m pytest -q tests/test_benchmarks_weekly_reruns.py tests/test_weekly_quality_assessment.py
+uv run python scripts/assess_benchmark_week.py 2026-12-13
+uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py tests/test_benchmarks_weekly_reruns.py tests/test_weekly_quality_assessment.py
 ```
 
 The command uses the model loaded at `http://localhost:1234/v1/chat/completions`.
@@ -86,11 +90,17 @@ round gains results. Each edition stores its own text and model name. Ordinary
 site renders and archived editions use that saved assessment offline.
 
 The comparison uses the previous scored run of the same model and effort.
-Each family's next lineup appears after its three results are reported. It
-uses the latest scored attempt of every configuration through the last
-recording in that round. An unscored attempt displays its outcome and the
-earlier score remains eligible for selection. Later weeks retain their own
-entries so the earlier comparisons and lineups can be read in the archive.
+A cloud family's next lineup ranks the latest scored attempt of every
+configuration in the family. The newest round ranks the current board, so a
+new model imported after the round's reruns joins the lineup immediately, and
+the newest round also lists cloud families without reruns. An archived round
+keeps the lineup readers saw while it was newest: every run published before
+the next round's reruns were imported. It only lists families it reran.
+"(moves in)" marks a configuration outside the family's previous lineup. An
+unscored attempt displays its outcome and the earlier score remains eligible
+for selection. The podium counts how many consecutive rounds a configuration
+has held its spot. Later rounds retain their own entries so the earlier
+comparisons and lineups can be read in the archive.
 Imports record the day they joined the board in `publishedOn`. A backfill
 keeps its original recording time and joins standings from its publication day.
 
@@ -121,7 +131,7 @@ configuration is then stored with `attempt` set to `repeat`, the
 latest recording is the board row, including when it timed out. The local
 results retain every attempt, the median and the range. The board's
 `latestRepeatFrom` date marks when this rule took effect. Earlier editions
-used the highest-scoring completed attempt, and the transition week's local
+used the highest-scoring completed attempt, and the December 9–10 transition round's local
 comparisons use the previously published scores. `--repeat` refuses a configuration that has a replaced
 (rerun) run, and an import without `--repeat` is refused once a configuration
 has repeat attempts.

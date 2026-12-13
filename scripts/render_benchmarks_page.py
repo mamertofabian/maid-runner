@@ -23,7 +23,7 @@ import statistics
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import datetime
 from html import escape
 from pathlib import Path
 from typing import NamedTuple
@@ -705,19 +705,17 @@ def _weekly_members(
         raise ValueError("Weekly round needs at least one recording")
     members = []
     configs = set()
-    counts = Counter()
     for run_id in ids:
         run = by_id.get(run_id)
         if run is None or run_id in used:
             raise ValueError(f"Unknown or repeated weekly run ID {run_id!r}")
         key = _configuration(run)
         family = run["family"]
-        counts[family] += 1
         cloud = family in _WEEKLY_FAMILIES
-        if (
-            key in configs
-            or (cloud and counts[family] > 3)
-            or (not cloud and (family != "qwen" or run["attempt"] != _REPEAT))
+        # Rounds are irregular and may rerun any number of configurations,
+        # but each configuration at most once.
+        if key in configs or (
+            not cloud and (family != "qwen" or run["attempt"] != _REPEAT)
         ):
             raise ValueError(f"Invalid weekly selection for {run_id!r}")
         if max(_date(run["recordedAt"]), _publication_day(run)) > through:
@@ -726,6 +724,24 @@ def _weekly_members(
         configs.add(key)
         members.append(run)
     return members
+
+
+def _following_round(
+    editions: list, day: str, by_id: dict
+) -> tuple[str, list[dict]] | None:
+    """Date and members of the round after day, or None for the newest round."""
+    later = [
+        e
+        for e in editions
+        if isinstance(e, dict) and isinstance(e.get("date"), str) and e["date"] > day
+    ]
+    if not later:
+        return None
+    following = min(later, key=lambda e: e["date"])
+    ids = following.get("runIds")
+    if not _is_text_list(ids) or not ids or any(i not in by_id for i in ids):
+        raise ValueError(f"Weekly round {following['date']} has invalid run IDs")
+    return following["date"], [by_id[i] for i in ids]
 
 
 def weekly_rounds(campaign: dict) -> list[dict]:
@@ -786,7 +802,18 @@ def weekly_rounds(campaign: dict) -> list[dict]:
         available = [
             r for r in scored if r["recordedAt"] <= cutoff and r["id"] in published
         ]
-        latest = {_configuration(run): run for run in available}
+        # A round's next reruns rank the board readers saw while it was the
+        # newest round: today's board, or every run published before the next
+        # round's reruns were imported once the round is archived.
+        following = _following_round(editions, day, by_id)
+        newest = following is None
+        if newest:
+            pool = scored
+        else:
+            next_day, next_members = following
+            shown = _published_ids(campaign, next_day, next_members, before=True)
+            pool = [r for r in scored if r["id"] in shown]
+        latest = {_configuration(run): run for run in pool}
         # Keep the podium's stable order for exact ties and ignore later current flags.
         board = {
             **campaign,
@@ -832,7 +859,9 @@ def weekly_rounds(campaign: dict) -> list[dict]:
             group = families.setdefault(run["family"], {"comparisons": [], "next": []})
             group["comparisons"].append({"previous": previous, "run": run})
         for family, group in families.items():
-            if family in _WEEKLY_FAMILIES and len(group["comparisons"]) == 3:
+            # Every cloud family records the lineup this round showed, so a later
+            # round's markers compare with it even when the family was not rerun.
+            if family in _WEEKLY_FAMILIES:
                 group["next"] = [run for run in ranked if run["family"] == family][:3]
         result = {"date": day, "families": families}
         if through != day:
@@ -1287,7 +1316,7 @@ def _summary_section(campaign: dict) -> str:
 
 
 _TOP_RUN_COUNT = 3
-_BEFORE_WEEKLY = "Before weekly reruns"
+_BEFORE_WEEKLY = "Before reruns"
 _CURRENT = "Current"
 
 
@@ -1302,6 +1331,7 @@ class _PodiumStanding(NamedTuple):
     day: str | None
     weekly: bool
     leaders: list[dict]
+    round: str | None
 
 
 def _historical_board(
@@ -1346,6 +1376,7 @@ def _podium_history(
             bisect_left(timestamps, start),
             None,
             _published_ids(campaign, first_day, first_members, before=True),
+            None,
         )
     ]
     for edition in editions:
@@ -1365,19 +1396,20 @@ def _podium_history(
                     bisect_right(timestamps, end),
                     {_configuration(r) for r in stage},
                     _published_ids(campaign, published_day, stage),
+                    day,
                 )
             )
-    last_day, last_stop, _, last_available = checkpoints[-1]
+    last_day, last_stop, _, last_available, _ = checkpoints[-1]
     if (
         last_stop < len(recordings)
         or len(last_available) != len(recordings)
         or _latest_repeats(campaign, last_day) != _latest_repeats(campaign)
     ):
-        checkpoints.append((_CURRENT, len(recordings), None, set()))
+        checkpoints.append((_CURRENT, len(recordings), None, set(), None))
 
     history: dict[str, list[_RankPoint]] = {run["id"]: [] for run in top}
     standings = []
-    for label, stop, participants, available in checkpoints:
+    for label, stop, participants, available, round_day in checkpoints:
         if label == _CURRENT:
             board = campaign
         else:
@@ -1399,7 +1431,9 @@ def _podium_history(
                 default=None,
             )
         )
-        standings.append(_PodiumStanding(as_of, weekly, ranked[:_TOP_RUN_COUNT]))
+        standings.append(
+            _PodiumStanding(as_of, weekly, ranked[:_TOP_RUN_COUNT], round_day)
+        )
         positions = {_configuration(run): rank for rank, run in enumerate(ranked, 1)}
         for run in top:
             key = _configuration(run)
@@ -1415,7 +1449,7 @@ def _podium_history(
 
 
 def podium_rank_history(campaign: dict) -> dict[str, list[tuple[str, int | None]]]:
-    """Weekly overall positions for today's podium, including the pre-weekly board."""
+    """Overall positions for today's podium at each rerun round, after the pre-rerun board."""
     points, _ = _podium_history(campaign, top_composite_runs(campaign, _TOP_RUN_COUNT))
     return {
         key: [(point.label, point.rank) for point in series]
@@ -1451,7 +1485,7 @@ def _rank_point_tip(point: _RankPoint, run: dict, campaign: dict) -> str:
     day = point.label if point.weekly_rerun is None else _display_date(point.label)
     rows = [("Checkpoint", day)]
     if point.weekly_rerun is not None:
-        rows.append(("Weekly rerun", "Yes" if point.weekly_rerun else "No"))
+        rows.append(("Rerun in round", "Yes" if point.weekly_rerun else "No"))
     record = point.recording
     if record is not None:
         rows.append(("Recorded", _display_date(_date(record["recordedAt"]))))
@@ -1479,14 +1513,14 @@ def _rank_chart(
 ) -> str:
     if not history:
         return ""
-    caption = "<figcaption>Weekly rank</figcaption>"
+    caption = "<figcaption>Rank across reruns</figcaption>"
     latest_edition = next(
         point for point in reversed(history) if point.weekly_rerun is not None
     )
     if not latest_edition.weekly_rerun:
         return (
             f'<figure class="bench-rank-history">{caption}<p><strong>{_rank_label(history[-1].rank)}</strong></p>'
-            "<p>No rerun this week</p></figure>\n"
+            "<p>No rerun this round</p></figure>\n"
         )
     marks = []
     entries = []
@@ -1522,7 +1556,7 @@ def _rank_chart(
         )
 
     return (
-        f'<figure class="bench-chart bench-rank-history" data-chart="weekly-rank">{caption}'
+        f'<figure class="bench-chart bench-rank-history" data-chart="rerun-rank">{caption}'
         '<svg viewBox="0 0 144 42" role="group" aria-label="Rank by checkpoint">'
         f'{"".join(marks)}{"".join(targets)}</svg>'
         f'<p>{_rank_label(history[-2].rank)} <span aria-hidden="true">→</span>'
@@ -1531,9 +1565,9 @@ def _rank_chart(
     )
 
 
-def _weeks_in_spot(standings: list[_PodiumStanding], rank: int, run: dict) -> int:
-    weeks = 0
-    last_monday = None
+def _rounds_in_spot(standings: list[_PodiumStanding], rank: int, run: dict) -> int:
+    """Consecutive rerun rounds holding the spot; a round's stages count once."""
+    rounds: set[str] = set()
     for standing in reversed(standings):
         if not standing.weekly:
             continue
@@ -1541,15 +1575,8 @@ def _weeks_in_spot(standings: list[_PodiumStanding], rank: int, run: dict) -> in
             standing.leaders[rank - 1]
         ) != _configuration(run):
             break
-        day = date.fromisoformat(standing.day)
-        monday = day - timedelta(days=day.weekday())
-        if monday == last_monday:
-            continue
-        if last_monday is not None and last_monday - monday != timedelta(weeks=1):
-            break
-        weeks += 1
-        last_monday = monday
-    return weeks
+        rounds.add(standing.round)
+    return len(rounds)
 
 
 def _rank_comparison(
@@ -1560,10 +1587,10 @@ def _rank_comparison(
     previous = standings[-2]
     holder = previous.leaders[rank - 1] if rank <= len(previous.leaders) else None
     if holder and _configuration(holder) == _configuration(run):
-        weeks = _weeks_in_spot(standings, rank, run)
-        if weeks < 2:
+        rounds = _rounds_in_spot(standings, rank, run)
+        if rounds < 2:
             return ""
-        text = f"<strong>#{rank} for {weeks} weeks</strong>"
+        text = f"<strong>#{rank} for {rounds} rounds</strong>"
     else:
         when = _time(previous.day) if previous.day else _BEFORE_WEEKLY
         name_and_score = (
@@ -1669,16 +1696,23 @@ def _top_runs_section(campaign: dict) -> str:
 
 
 def _weekly_family(
-    campaign: dict, day: str, family: str, group: dict, assessment: dict | None
+    campaign: dict,
+    day: str,
+    family: str,
+    group: dict,
+    assessment: dict | None,
+    previous_lineup: list[dict] | None,
 ) -> str:
     comparisons = group["comparisons"]
     count = len(comparisons)
     name = _FAMILY_SHORT[family]
-    progress = (
-        f"{count}/3 reported"
-        if family in _WEEKLY_FAMILIES
-        else f"{count} local rerun" + ("s" if count != 1 else "")
-    )
+    plural = "s" if count != 1 else ""
+    if family not in _WEEKLY_FAMILIES:
+        progress = f"{count} local rerun{plural}"
+    elif count:
+        progress = f"{count} rerun{plural}"
+    else:
+        progress = "No reruns this round"
     heading = f"<h4>{name} <span>{progress}</span></h4>"
     parts = [heading]
     if count:
@@ -1701,7 +1735,7 @@ def _weekly_family(
             if family == "qwen" and not _latest_repeats(campaign, day)
             else "Previous"
         )
-        label = f"{name} weekly reruns for {', '.join(recording_days)}"
+        label = f"{name} reruns for {', '.join(recording_days)}"
         parts.append(
             _region(
                 "weekly-" + family,
@@ -1725,14 +1759,21 @@ def _weekly_family(
             ]
             parts.append(_prose(items=items))
     if group["next"]:
-        participants = {_configuration(pair["run"]) for pair in comparisons}
+        # A configuration moves in when it was outside the family's previous
+        # lineup; the first lineup compares with this round's reruns instead.
+        if previous_lineup:
+            incumbents = {_configuration(run) for run in previous_lineup}
+        elif comparisons:
+            incumbents = {_configuration(pair["run"]) for pair in comparisons}
+        else:
+            incumbents = {_configuration(run) for run in group["next"]}
         labels = [
             _run_name(run)
-            + (" (moves in)" if _configuration(run) not in participants else "")
+            + (" (moves in)" if _configuration(run) not in incumbents else "")
             for run in group["next"]
         ]
         parts.append(
-            "<p><strong>Next week</strong> · "
+            "<p><strong>Next reruns</strong> · "
             + " &nbsp;/&nbsp; ".join(map(_text, labels))
             + "</p>"
         )
@@ -1743,15 +1784,30 @@ def _weekly_family(
     )
 
 
-def _weekly_edition(campaign: dict, edition: dict) -> str:
+def _weekly_edition(
+    campaign: dict, edition: dict, older: list[dict], newest: bool
+) -> str:
     day = edition["date"]
     assessment = edition.get("assessment")
     overview = ""
     if assessment is not None:
         overview = "<h4>AI quality assessment</h4>" + _prose(assessment["summary"])
+
+    def previous_lineup(family: str) -> list[dict] | None:
+        return next(
+            (
+                earlier["families"][family]["next"]
+                for earlier in older
+                if earlier["families"].get(family, {}).get("next")
+            ),
+            None,
+        )
+
     families = "\n".join(
-        _weekly_family(campaign, day, name, group, assessment)
+        _weekly_family(campaign, day, name, group, assessment, previous_lineup(name))
         for name, group in edition["families"].items()
+        # Archived rounds list only the families they reran.
+        if group["comparisons"] or (newest and group["next"])
     )
     dates = _time(day)
     if "through" in edition:
@@ -1764,17 +1820,21 @@ def _weekly_section(campaign: dict) -> str:
     if not editions:
         return ""
     body = _prose(
-        "Each week we rerun the three highest-scoring model and effort combinations in each cloud family. "
-        "The next three come from the full family ranking using each configuration’s latest scored run. "
+        "We rerun model and effort combinations in rounds, held when we choose and not on a fixed schedule. "
+        "After each round, the next reruns for each cloud family are its three highest-scoring "
+        "combinations, ranked by each configuration’s latest scored run; a round can also rerun others. "
         "We report Qwen here when a local configuration is rerun."
-    ) + _weekly_edition(campaign, editions[0])
+    ) + _weekly_edition(campaign, editions[0], editions[1:], True)
     if len(editions) > 1:
         body += (
-            '<details class="bench-details"><summary>Earlier weekly reruns</summary>'
-            + "".join(_weekly_edition(campaign, edition) for edition in editions[1:])
+            '<details class="bench-details"><summary>Earlier reruns</summary>'
+            + "".join(
+                _weekly_edition(campaign, edition, editions[index + 1 :], False)
+                for index, edition in enumerate(editions[1:], 1)
+            )
             + "</details>"
         )
-    return _section("weekly", "Weekly reruns", body)
+    return _section("weekly", "Reruns", body)
 
 
 def _bar_row(label: str, value: str, width: float, attributes: str, tip: str) -> str:

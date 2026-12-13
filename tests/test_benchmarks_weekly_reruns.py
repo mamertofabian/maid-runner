@@ -131,11 +131,11 @@ def test_next_round_uses_latest_scored_attempt_and_preserves_the_archive():
     assert current["families"]["claude"] == {"comparisons": [], "next": []}
     html = render_benchmarks_html(campaign)
     assert html.index("Dec 16, 2026", html.index('data-section="weekly"')) < html.index(
-        "Earlier weekly reruns"
+        "Earlier reruns"
     )
     assert (
         "Timed out"
-        in html.split('data-section="weekly"', 1)[1].split("Earlier weekly reruns")[0]
+        in html.split('data-section="weekly"', 1)[1].split("Earlier reruns")[0]
     )
 
 
@@ -271,7 +271,7 @@ def test_weekly_tables_and_utc_dates_are_readable_without_javascript():
                 )
                 assert checks == f"{old_checks} → {new_checks} / 15"
             lineup = group.locator("p").last.inner_text()
-            assert "Next week" in lineup
+            assert "Next reruns" in lineup
             assert "moves in" in lineup
             for model, effort in NEXT[family]:
                 assert f"{model} · {effort.title().replace('Xhigh','XHigh')}" in lineup
