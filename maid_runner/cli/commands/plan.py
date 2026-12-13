@@ -340,6 +340,7 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
     provenance = _resolve_agent_provenance_from_args(args)
     _print_provenance_warning(provenance.warning)
 
+    command_timeout = getattr(args, "command_timeout", 300)
     if stash_implementation:
         result = _cmd_plan_revise_with_stashed_implementation(
             ctx=ctx,
@@ -347,6 +348,7 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
             reason=reason,
             agent=provenance.provenance,
             allow_sibling_dirty=allow_sibling_dirty,
+            command_timeout=command_timeout,
         )
         if result == 0:
             _advisory_backfill_manifest_header(ctx.manifest_path)
@@ -357,6 +359,7 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
             existing=existing,
             reason=reason,
             agent=provenance.provenance,
+            command_timeout=command_timeout,
         )
         if result == 0:
             _advisory_backfill_manifest_header(ctx.manifest_path)
@@ -390,7 +393,9 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
             revised = replace(
                 revised,
                 red_evidence=capture_red_phase_evidence(
-                    ctx.manifest_path, ctx.project_root
+                    ctx.manifest_path,
+                    ctx.project_root,
+                    command_timeout_seconds=command_timeout,
                 ).to_payload(),
                 legacy_baseline=None,
             )
@@ -842,6 +847,7 @@ def _cmd_plan_revise_test_only_green(
     existing,
     reason: str,
     agent,
+    command_timeout: int,
 ) -> int:
     """Revise with honest green evidence for test-only writable contracts."""
     from maid_runner.core._file_discovery import is_test_file
@@ -879,7 +885,9 @@ def _cmd_plan_revise_test_only_green(
             prior_contract=_load_locked_contract(ctx.lock_path),
             preserve_legacy_baseline=False,
         )
-        captured = capture_red_phase_evidence(ctx.manifest_path, ctx.project_root)
+        captured = capture_red_phase_evidence(
+            ctx.manifest_path, ctx.project_root, command_timeout_seconds=command_timeout
+        )
         failing = [
             command
             for command in captured.commands
@@ -919,6 +927,7 @@ def _cmd_plan_revise_with_stashed_implementation(
     reason: str,
     agent,
     allow_sibling_dirty: bool,
+    command_timeout: int,
 ) -> int:
     """Revise a lock after temporarily stashing declared implementation files."""
     from maid_runner.core.manifest import load_manifest
@@ -1198,7 +1207,9 @@ def _cmd_plan_revise_with_stashed_implementation(
                 )
                 return 2
             evidence = capture_red_phase_evidence(
-                ctx.manifest_path, ctx.project_root
+                ctx.manifest_path,
+                ctx.project_root,
+                command_timeout_seconds=command_timeout,
             ).to_payload()
             _ensure_sibling_read_context_unchanged(
                 ctx.project_root, sibling_read_context
@@ -1234,7 +1245,9 @@ def _cmd_plan_revise_with_stashed_implementation(
                     for path in target_paths
                 }
                 restored_evidence = capture_red_phase_evidence(
-                    ctx.manifest_path, ctx.project_root
+                    ctx.manifest_path,
+                    ctx.project_root,
+                    command_timeout_seconds=command_timeout,
                 ).to_payload()
                 _ensure_sibling_read_context_unchanged(
                     ctx.project_root, sibling_read_context

@@ -1,0 +1,110 @@
+{
+  "manifest_path": "manifests/configure-plan-revise-command-timeout.manifest.yaml",
+  "manifest_hash": "sha256-contract:3f3107eed5cfe46b7cf9040eb73b046a699a39272304dd4ba50131c2f3883e71",
+  "test_hashes": {
+    "tests/cli/test_plan_revise_command_timeout.py": "sha256-pyast:v2:5e3cda2dca4cce653724584c1e02a4ea0ad10f239834caa677ff03336fd4a74d"
+  },
+  "created_at": "2026-12-11T03:42:23.922206+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:72717730918cbd4c8f951561bb93391487fc9dcb363284a8290e25915fb5f19a",
+      "prior_test_hashes": {
+        "tests/cli/test_plan_revise_command_timeout.py": "sha256-pyast:v2:5e3cda2dca4cce653724584c1e02a4ea0ad10f239834caa677ff03336fd4a74d"
+      },
+      "revised_at": "2026-12-11T03:42:25.398136+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/configure-plan-revise-command-timeout.manifest.yaml -> manifests/configure-plan-revise-command-timeout.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-11T03:42:25.165441+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_plan_revise_command_timeout.py",
+        "exit_code": 1,
+        "output_tail": "message = 'maid: error: unrecognized arguments: --command-timeout 901\\n'\n\n    def exit(self, status=0, message=None):\n        if message:\n            self._print_message(message, _sys.stderr)\n>       _sys.exit(status)\nE       SystemExit: 2\n\n../../../.local/share/uv/python/cpython-3.12.8-linux-x86_64-gnu/lib/python3.12/argparse.py:2637: SystemExit\n----------------------------- Captured stdout call -----------------------------\nLocked plan 'full-stack' at revision 1 (2 behavioral test file(s), /tmp/pytest-of-atomrem/pytest-4137/git-project-templates0/stash-import-obstruction/.maid/plan-locks/full-stack.lock.json)\n----------------------------- Captured stderr call -----------------------------\nusage: maid [-h] [--version] <command> ...\nmaid: error: unrecognized arguments: --command-timeout 901\n=========================== short test summary info ============================\nFAILED tests/cli/test_plan_revise_command_timeout.py::test_revise_timeout_defaults_and_rejects_invalid_values\nFAILED tests/cli/test_plan_revise_command_timeout.py::test_plain_and_green_revision_use_the_selected_deadline[False]\nFAILED tests/cli/test_plan_revise_command_timeout.py::test_plain_and_green_revision_use_the_selected_deadline[True]\nFAILED tests/cli/test_plan_revise_command_timeout.py::test_stash_revision_uses_one_deadline_for_capture_and_restoration\n4 failed in 0.78s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_plan_revise_command_timeout.py:test_plain_and_green_revision_use_the_selected_deadline",
+      "tests/cli/test_plan_revise_command_timeout.py:test_plain_and_green_revision_use_the_selected_deadline:kind=test_function",
+      "tests/cli/test_plan_revise_command_timeout.py:test_revise_timeout_defaults_and_rejects_invalid_values",
+      "tests/cli/test_plan_revise_command_timeout.py:test_revise_timeout_defaults_and_rejects_invalid_values:kind=test_function",
+      "tests/cli/test_plan_revise_command_timeout.py:test_stash_revision_uses_one_deadline_for_capture_and_restoration",
+      "tests/cli/test_plan_revise_command_timeout.py:test_stash_revision_uses_one_deadline_for_capture_and_restoration:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_plan_revise_command_timeout.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/plan_lock.py",
+        "manifests/configure-plan-lock-command-timeout.manifest.yaml"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/plan.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_plan_revise_command_timeout.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_revise_timeout_defaults_and_rejects_invalid_values"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plain_and_green_revision_use_the_selected_deadline"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stash_revision_uses_one_deadline_for_capture_and_restoration"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/plan_lock.py",
+        "manifests/configure-plan-lock-command-timeout.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Share the existing timeout argument between the two plan commands."
+        },
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "reason": "Carry the revision timeout into each existing evidence capture."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_plan_revise_command_timeout.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_plan_revise_command_timeout.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -729,14 +729,6 @@ def _register_plan_parser(sub: argparse._SubParsersAction) -> None:
         dest="project_root",
         help="Project root containing the manifest",
     )
-    lp.add_argument(
-        "--command-timeout",
-        type=_positive_command_timeout_arg,
-        default=300,
-        dest="command_timeout",
-        metavar="SECONDS",
-        help="Maximum seconds per evidence-capture command (default: 300)",
-    )
     rp = psub.add_parser("revise", help="Re-lock a manifest with a revision reason")
     rp.add_argument("manifest_path")
     _add_agent_provenance_args(rp)
@@ -790,6 +782,14 @@ def _register_plan_parser(sub: argparse._SubParsersAction) -> None:
         dest="project_root",
         help="Project root containing the manifest",
     )
+    for evidence_parser in (lp, rp):
+        evidence_parser.add_argument(
+            "--command-timeout",
+            type=_positive_command_timeout_arg,
+            default=300,
+            metavar="SECONDS",
+            help="Maximum seconds per evidence-capture command (default: 300)",
+        )
     sp = psub.add_parser("status", help="Report plan lock state and hash matches")
     sp.add_argument("manifest_path")
     sp.add_argument(

@@ -2,10 +2,10 @@
   "manifest_path": "manifests/website-weekly-quality-assessment.manifest.yaml",
   "manifest_hash": "sha256-contract:23aa9773cfac006858e13de9fa6aba56c1b6348f50a51ce88ba3b283bbeeb29f",
   "test_hashes": {
-    "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:e6d46a5ab45b99cde293e5bd77cc1a141e90f94e77a3341c48973f43cb3eaae6"
+    "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df"
   },
   "created_at": "2026-12-09T14:43:42.568930+00:00",
-  "revision": 5,
+  "revision": 6,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:ecc492c3b06f87c7cab840f2f19477a41bfffea17db12bbf1610487940dd3506",
@@ -65,6 +65,23 @@
       },
       "revised_at": "2026-12-09T14:54:22.767019+00:00",
       "reason": "Keep recorded changes in hidden checks for an unscored run and verify rollback after an actual late output write failure",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:23aa9773cfac006858e13de9fa6aba56c1b6348f50a51ce88ba3b283bbeeb29f",
+      "prior_test_hashes": {
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:e6d46a5ab45b99cde293e5bd77cc1a141e90f94e77a3341c48973f43cb3eaae6"
+      },
+      "revised_at": "2026-12-13T12:35:21.428288+00:00",
+      "reason": "Rerun-round wording in shared benchmark tests (website-benchmark-rerun-rounds)",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

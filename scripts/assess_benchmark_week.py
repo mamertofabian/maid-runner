@@ -25,7 +25,8 @@ from scripts.render_benchmarks_page import (
 )
 
 _DEFAULT_URL = "http://localhost:1234/v1/chat/completions"
-_INSTRUCTIONS = """Write the AI quality assessment for a public weekly Support Triage benchmark.
+_INSTRUCTIONS = """Write the AI quality assessment for one rerun round of a public Support Triage benchmark.
+Rounds are held when the operator chooses, not weekly: say "this round", never "this week".
 Quality here means the recorded composite score for the SAME model and effort versus its previous
 scored attempt. Use the supplied change in points. Never call an unscored run a numerical decline.
 Write a two-sentence summary (at most 55 words). Lead with the overall direction and identify the

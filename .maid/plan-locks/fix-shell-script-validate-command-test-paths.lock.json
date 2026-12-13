@@ -1,0 +1,199 @@
+{
+  "manifest_path": "manifests/fix-shell-script-validate-command-test-paths.manifest.yaml",
+  "manifest_hash": "sha256-contract:1a60631eb8f549a8a7c5c5a26f41fad8f167f7ab0cba22252b6f734acf30c073",
+  "test_hashes": {
+    "tests/core/test_shell_script_validate_command_test_paths.py": "sha256-pyast:v2:488c3d6bf743d77e308e71ca8cdc0f0ce5b950c03f584bcd223c01709092a095"
+  },
+  "created_at": "2026-12-12T09:47:30.854344+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:2166adb7aa56c4143f11bc1508b38ca7f744003a99dc6502adc5433021e11ba1",
+      "prior_test_hashes": {
+        "tests/core/test_shell_script_validate_command_test_paths.py": "sha256-pyast:v2:60f59e881aa69f18500d0316080380e316f51f7343d21febb1728d969d9a17b5"
+      },
+      "revised_at": "2026-12-12T09:47:31.423744+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-shell-script-validate-command-test-paths.manifest.yaml -> manifests/fix-shell-script-validate-command-test-paths.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:96c6c3d2608b71bd39929fa4d92311a7f087ddca28ad2fe473485e53db01b68b",
+      "prior_test_hashes": {
+        "tests/core/test_shell_script_validate_command_test_paths.py": "sha256-pyast:v2:60f59e881aa69f18500d0316080380e316f51f7343d21febb1728d969d9a17b5"
+      },
+      "revised_at": "2026-12-12T10:04:15.180339+00:00",
+      "reason": "Implementation review: scan arguments after the -c script as plain tokens; add spaced-path regression",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_arguments_after_script_are_kept_verbatim",
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_arguments_after_script_are_kept_verbatim:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7c1c0611ceab9d40e6d1863b1d2fe423d0f0db9ad281d4b1e0e3aedcdb19bfd1",
+      "prior_test_hashes": {
+        "tests/core/test_shell_script_validate_command_test_paths.py": "sha256-pyast:v2:de16a1f178f24b4400b9b56ca6726a299246346b7c5215cab9b69b6a74647a77"
+      },
+      "revised_at": "2026-12-12T10:14:03.176631+00:00",
+      "reason": "Re-review: expand shell globs in -c scripts and read trailing arguments the same for -c and -lc",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_c_and_lc_wrappers_read_trailing_arguments_alike",
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_c_and_lc_wrappers_read_trailing_arguments_alike:kind=test_function",
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_script_glob_expands_to_matching_test_files",
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_script_glob_expands_to_matching_test_files:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5d3f98375e4dd70fb9cf210ed9b30957b7b18c8db801585a5c03660c8c1fbf1c",
+      "prior_test_hashes": {
+        "tests/core/test_shell_script_validate_command_test_paths.py": "sha256-pyast:v2:61d52909384bde5428fcebb803b306ef28797f5835720bfe4bd6fa42732e7649"
+      },
+      "revised_at": "2026-12-12T10:25:05.332248+00:00",
+      "reason": "Third review: unwrap shell -c wrappers in any segment, including after cd and nested scripts",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_shell_wrapper_after_cd_segment_reads_its_script",
+          "tests/core/test_shell_script_validate_command_test_paths.py:test_shell_wrapper_after_cd_segment_reads_its_script:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-12T10:25:05.740455+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_shell_script_validate_command_test_paths.py",
+        "exit_code": 1,
+        "output_tail": "        commands = (\n            (\"cd\", \"apps/frontend\", \"&&\", \"bash\", \"-lc\", inner),\n            (\"bash\", \"-c\", f\"cd apps/frontend && bash -lc '{inner}'\"),\n        )\n    \n        results = [\n            command_targets.test_paths_from_validate_command(command, tmp_path)\n            for command in commands\n        ]\n    \n>       assert results == [[_FRONTEND_TESTS[0]], [_FRONTEND_TESTS[0]]]\nE       AssertionError: assert [['apps/front...old.test.ts']] == [['apps/front...old.test.ts']]\nE         \nE         At index 0 diff: ['apps/frontend/pnpm exec vitest run src/lib/shared/services/uploadHold.test.ts'] != ['apps/frontend/src/lib/shared/services/uploadHold.test.ts']\nE         Use -v to get more diff\n\ntests/core/test_shell_script_validate_command_test_paths.py:144: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_shell_script_validate_command_test_paths.py::test_shell_wrapper_after_cd_segment_reads_its_script\n1 failed, 7 passed in 0.15s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_arguments_after_script_are_kept_verbatim",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_arguments_after_script_are_kept_verbatim:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_c_and_lc_wrappers_read_trailing_arguments_alike",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_c_and_lc_wrappers_read_trailing_arguments_alike:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_c_script_test_path_is_discovered",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_c_script_test_path_is_discovered:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_lc_script_test_paths_resolve_against_script_cd",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_lc_script_test_paths_resolve_against_script_cd:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_plan_lock_accepts_lc_script_ending_in_test_file",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_plan_lock_accepts_lc_script_ending_in_test_file:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_script_glob_expands_to_matching_test_files",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_script_glob_expands_to_matching_test_files:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_shell_wrapper_after_cd_segment_reads_its_script",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_shell_wrapper_after_cd_segment_reads_its_script:kind=test_function",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_unwrapped_runner_command_paths_are_unchanged",
+      "tests/core/test_shell_script_validate_command_test_paths.py:test_unwrapped_runner_command_paths_are_unchanged:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_shell_script_validate_command_test_paths.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_validation_test_artifacts.py",
+        "maid_runner/core/plan_lock.py"
+      ],
+      "scope": [
+        "maid_runner/core/_test_command_targets.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_shell_script_validate_command_test_paths.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_plan_lock_accepts_lc_script_ending_in_test_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lc_script_test_paths_resolve_against_script_cd"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_c_script_test_path_is_discovered"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unwrapped_runner_command_paths_are_unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_arguments_after_script_are_kept_verbatim"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_script_glob_expands_to_matching_test_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_c_and_lc_wrappers_read_trailing_arguments_alike"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shell_wrapper_after_cd_segment_reads_its_script"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_validation_test_artifacts.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_test_command_targets.py",
+          "reason": "Route shell -c wrappers in test_paths_from_validate_command through the existing shell splitter."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_shell_script_validate_command_test_paths.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_shell_script_validate_command_test_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}

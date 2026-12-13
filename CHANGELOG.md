@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.29.4] - 2026-12-12
+
+### Fixed
+- `maid plan revise` honors `--command-timeout`, including both phases of a `--stash-implementation` revision.
+- Vitest tests registered through module-level conditional aliases such as `const buildIt = it.skipIf(...)` are discovered, with their exact labels and bodies, at module level and inside Vitest suites.
+- TypeScript sources that use a variable, parameter or function named `unique` after a `<` comparison parse correctly instead of failing with a syntax error. `unique symbol` types are unchanged.
+- Validate commands wrapped in `bash -lc '...'` (or `sh`/`zsh -c`) no longer make `maid plan lock` treat the whole script as a test file path. Test paths are read from inside the script, including after `cd` and in nested shells, and shell globs resolve to the matching test files.
+
 ## [2.29.3] - 2026-12-10
 
 ### Fixed
@@ -1434,7 +1442,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.3...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.4...HEAD
+[2.29.4]: https://github.com/mamertofabian/maid-runner/compare/v2.29.3...v2.29.4
 [2.29.3]: https://github.com/mamertofabian/maid-runner/compare/v2.29.2...v2.29.3
 [2.29.2]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...v2.29.2
 [2.29.1]: https://github.com/mamertofabian/maid-runner/compare/v2.29.0...v2.29.1

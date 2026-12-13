@@ -76,8 +76,81 @@ def test_paths_from_validate_command(
     django_test_paths_from_validate_segment: _DjangoPathResolver | None = None,
     test_runner_wrappers: tuple[TestRunnerWrapperConfig, ...] = (),
 ) -> list[str]:
+    return list(
+        dict.fromkeys(
+            _validate_command_test_paths(
+                command,
+                project_root,
+                Path("."),
+                django_test_paths_from_validate_segment=django_test_paths_from_validate_segment,
+                test_runner_wrappers=test_runner_wrappers,
+                unwrap_shells=True,
+            )
+        )
+    )
+
+
+def _shell_segment_test_paths(
+    segment: tuple[str, ...],
+    script_index: int,
+    project_root: Path,
+    cwd: Path,
+    *,
+    django_test_paths_from_validate_segment: _DjangoPathResolver | None,
+    test_runner_wrappers: tuple[TestRunnerWrapperConfig, ...],
+) -> list[str]:
+    """Collect test paths from a ``bash|sh|zsh -c`` segment run in ``cwd``."""
+    script_command: list[str] = []
+    for script_segment in _split_shell_command(segment[script_index]):
+        if script_command:
+            script_command.append("&&")
+        script_command.extend(script_segment)
+    script_paths = _validate_command_test_paths(
+        tuple(script_command),
+        project_root,
+        cwd,
+        django_test_paths_from_validate_segment=django_test_paths_from_validate_segment,
+        test_runner_wrappers=test_runner_wrappers,
+        unwrap_shells=True,
+    )
+    # Operands after the script are positional parameters, not shell code.
+    # Drop the shell options so ``-c`` does not consume the first operand.
+    argument_paths = _validate_command_test_paths(
+        segment[:1] + segment[script_index + 1 :],
+        project_root,
+        cwd,
+        django_test_paths_from_validate_segment=django_test_paths_from_validate_segment,
+        test_runner_wrappers=test_runner_wrappers,
+        unwrap_shells=False,
+    )
+    return [*_expand_shell_glob_paths(script_paths, project_root), *argument_paths]
+
+
+def _expand_shell_glob_paths(paths: list[str], project_root: Path) -> list[str]:
+    """Replace glob paths from a shell script with the files the shell matches."""
+    expanded: list[str] = []
+    for path in paths:
+        if not _has_glob_pattern(path):
+            expanded.append(path)
+            continue
+        expanded.extend(
+            candidate.relative_to(project_root).as_posix()
+            for candidate in sorted(project_root.glob(path))
+            if candidate.is_file()
+        )
+    return expanded
+
+
+def _validate_command_test_paths(
+    command: tuple[str, ...],
+    project_root: Path,
+    cwd: Path,
+    *,
+    django_test_paths_from_validate_segment: _DjangoPathResolver | None,
+    test_runner_wrappers: tuple[TestRunnerWrapperConfig, ...],
+    unwrap_shells: bool,
+) -> list[str]:
     paths: list[str] = []
-    cwd = Path(".")
 
     for segment in command_segments(command):
         if not segment:
@@ -86,6 +159,20 @@ def test_paths_from_validate_command(
         if segment[0] == "cd":
             if len(segment) > 1:
                 cwd = Path(_normalize_relative_path(cwd / segment[1]))
+            continue
+
+        script_index = _shell_script_index(tuple(segment)) if unwrap_shells else None
+        if script_index is not None:
+            paths.extend(
+                _shell_segment_test_paths(
+                    tuple(segment),
+                    script_index,
+                    project_root,
+                    cwd,
+                    django_test_paths_from_validate_segment=django_test_paths_from_validate_segment,
+                    test_runner_wrappers=test_runner_wrappers,
+                )
+            )
             continue
 
         django_runner = _runs_django_test_runner(segment, test_runner_wrappers)
@@ -434,6 +521,14 @@ def _is_concrete_unittest_test_file(
 
 
 def _shell_wrapped_command_segments(command: tuple[str, ...]) -> list[list[str]] | None:
+    script_index = _shell_script_index(command)
+    if script_index is None:
+        return None
+    return _split_shell_command(command[script_index])
+
+
+def _shell_script_index(command: tuple[str, ...]) -> int | None:
+    """Return the index of the script operand of ``bash|sh|zsh -c``."""
     parts = list(command)
     if len(parts) < 3 or Path(parts[0]).name not in _SHELL_COMMANDS:
         return None
@@ -444,7 +539,7 @@ def _shell_wrapped_command_segments(command: tuple[str, ...]) -> list[list[str]]
         if _is_shell_command_string_flag(part):
             if index + 1 >= len(parts):
                 return None
-            return _split_shell_command(parts[index + 1])
+            return index + 1
         if part == "--" or part.startswith("-"):
             index += 1
             continue

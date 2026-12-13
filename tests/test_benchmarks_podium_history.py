@@ -12,7 +12,7 @@ from scripts.render_benchmarks_page import (
 )
 
 SITE = Path(__file__).resolve().parents[1] / "website"
-BASELINE = "Before weekly reruns"
+BASELINE = "Before reruns"
 FIRST = "2026-12-09"
 SECOND = "2026-12-16"
 
@@ -178,9 +178,9 @@ def test_previous_spot_holders_come_from_the_entire_preceding_board(browser):
         page.close()
 
 
-@pytest.mark.parametrize("day, expected_weeks", [("2026-12-23", 2), ("2026-12-30", 0)])
-def test_retained_spot_counts_consecutive_weekly_editions_and_ignores_off_cycle_updates(
-    browser, day, expected_weeks
+@pytest.mark.parametrize("day", ["2026-12-23", "2026-12-30"])
+def test_retained_spot_counts_consecutive_rounds_regardless_of_calendar_gaps(
+    browser, day
 ):
     board = _campaign()
     by_id = {r["id"]: r for r in board["runs"]}
@@ -215,10 +215,7 @@ def test_retained_spot_counts_consecutive_weekly_editions_and_ignores_off_cycle_
         page.set_content(render_benchmarks_html(board))
         card = page.locator('.bench-podium-card[data-rank="1"]')
         assert "Previous #1" not in card.inner_text()
-        if expected_weeks:
-            assert f"#1 for {expected_weeks} weeks" in card.inner_text()
-        else:
-            assert "weeks" not in card.inner_text()
+        assert "#1 for 2 rounds" in card.inner_text()
     finally:
         page.close()
 
@@ -455,7 +452,7 @@ def test_unranked_checkpoint_describes_the_timeout_even_if_an_earlier_run_was_re
                 tip.locator(".bench-tooltip-subtitle").inner_text()
                 == "Historical client"
             )
-            assert rows["Weekly rerun"] == membership
+            assert rows["Rerun in round"] == membership
             assert rows["Recorded"] == "Dec 9, 2026" and rows["Outcome"] == "Timed out"
             assert "Composite" not in rows
     finally:
@@ -572,7 +569,7 @@ def test_skipped_configurations_show_only_current_rank_even_when_other_results_m
             card = page.locator(f'.bench-podium-card[data-run-id="{run_id}"]')
             history = card.locator("figure")
             assert history.locator("p strong").inner_text() == f"#{rank}"
-            assert "No rerun this week" in history.inner_text()
+            assert "No rerun this round" in history.inner_text()
             assert history.inner_text().count("#") == 1
             assert history.locator("svg, details").count() == 0
         assert page.locator('[data-run-id="winner"].bench-podium-card svg').count() == 1
@@ -645,7 +642,7 @@ def test_generated_page_shows_each_current_position_on_a_phone(browser):
             assert chart.locator("p strong").inner_text() == f"#{rank}"
             run = runs[card.get_attribute("data-run-id")]
             if (run["family"], run["model"], run["effort"]) not in participants:
-                assert "No rerun this week" in chart.inner_text()
+                assert "No rerun this round" in chart.inner_text()
                 assert chart.locator("svg, details").count() == 0
                 continue
             box = chart.locator("svg").bounding_box()

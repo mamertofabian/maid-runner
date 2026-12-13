@@ -1,0 +1,175 @@
+{
+  "manifest_path": "manifests/discover-vitest-conditional-test-aliases.manifest.yaml",
+  "manifest_hash": "sha256-contract:ddc9b2dca1ddf9b568f8caf761ed3a35562e1339a1fc3a06435b83a3594349f9",
+  "test_hashes": {
+    "tests/validators/test_vitest_conditional_test_aliases.py": "sha256-pyast:v2:21608b769ef92d4c49a4ec847723e8078263d101c4b3c234939a5d0df4fd9e79"
+  },
+  "created_at": "2026-12-11T03:42:25.621698+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:888a7f666f25dc9b9d5e23bb5e9c26afba627341c5a7b0d0a4cde8d954d7f101",
+      "prior_test_hashes": {
+        "tests/validators/test_vitest_conditional_test_aliases.py": "sha256-pyast:v2:79ed04e31dfc0229978df1f0f5985307cedc23b88b36bb2b8d0c10a7d2463af0"
+      },
+      "revised_at": "2026-12-11T03:42:26.386452+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/discover-vitest-conditional-test-aliases.manifest.yaml -> manifests/discover-vitest-conditional-test-aliases.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:4c583c3ef3fe2ad98b0ce22da281241291ae3a5296950aaaf4a45a6759842fa9",
+      "prior_test_hashes": {
+        "tests/validators/test_vitest_conditional_test_aliases.py": "sha256-pyast:v2:79ed04e31dfc0229978df1f0f5985307cedc23b88b36bb2b8d0c10a7d2463af0"
+      },
+      "revised_at": "2026-12-11T03:45:34.667727+00:00",
+      "reason": "Cover lexical bindings and default expressions in destructured suite parameters",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:4c583c3ef3fe2ad98b0ce22da281241291ae3a5296950aaaf4a45a6759842fa9",
+      "prior_test_hashes": {
+        "tests/validators/test_vitest_conditional_test_aliases.py": "sha256-pyast:v2:52545d42ad08fa17d161c95580506ecbf3d35a397e7ca8b8b76528acf831853b"
+      },
+      "revised_at": "2026-12-11T03:50:45.403457+00:00",
+      "reason": "Bound conditional alias discovery to direct registrations and genuine inline Vitest suites",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/validators/test_vitest_conditional_test_aliases.py:test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies",
+          "tests/validators/test_vitest_conditional_test_aliases.py:test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7875b11060218ef80cfbc692eec4c87a33d0d657775035aca959932be9acc71d",
+      "prior_test_hashes": {
+        "tests/validators/test_vitest_conditional_test_aliases.py": "sha256-pyast:v2:81b8c94538a5f7a398314547c954026b6b45450f2832b37e3125fa5d72f66ca7"
+      },
+      "revised_at": "2026-12-11T03:56:58.977607+00:00",
+      "reason": "Cover parenthesized calls, parameterized suite modifiers, tagged tables and renamed suite imports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/validators/test_vitest_conditional_test_aliases.py:test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites",
+          "tests/validators/test_vitest_conditional_test_aliases.py:test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-11T03:56:59.605512+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/validators/test_vitest_conditional_test_aliases.py",
+        "exit_code": 1,
+        "output_tail": "            test.each`value\\n${1}`('data $value', () => { buildIt('table case', () => {}); });\n        \"\"\"\n        labels, bodies = _registrations(source)\n>       assert labels == [\"top\", \"grouped\", \"array case\", \"table case\"]\nE       AssertionError: assert ['group', 'da...'data $value'] == ['top', 'grou... 'table case']\nE         \nE         At index 0 diff: 'group' != 'top'\nE         Right contains one more item: 'table case'\nE         Use -v to get more diff\n\ntests/validators/test_vitest_conditional_test_aliases.py:125: AssertionError\n=========================== short test summary info ============================\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_conditional_alias_registers_exact_label_and_callback[skipIf-it]\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_conditional_alias_registers_exact_label_and_callback[skipIf-test as check]\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_conditional_alias_registers_exact_label_and_callback[runIf-it]\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_conditional_alias_registers_exact_label_and_callback[runIf-test as check]\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_only_bound_vitest_alias_calls_are_registered\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies\nFAILED tests/validators/test_vitest_conditional_test_aliases.py::test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites\n7 failed in 0.36s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/configure-plan-revise-command-timeout.lock.json",
+      "maid_runner/cli/commands/_main.py",
+      "maid_runner/cli/commands/plan.py",
+      "manifests/configure-plan-revise-command-timeout.manifest.yaml",
+      "tests/cli/test_plan_revise_command_timeout.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies:kind=test_function",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_conditional_alias_registers_exact_label_and_callback",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_conditional_alias_registers_exact_label_and_callback:kind=test_function",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites:kind=test_function",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_only_bound_vitest_alias_calls_are_registered",
+      "tests/validators/test_vitest_conditional_test_aliases.py:test_only_bound_vitest_alias_calls_are_registered:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/validators/test_vitest_conditional_test_aliases.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/validators/typescript.py",
+        "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml"
+      ],
+      "scope": [
+        "maid_runner/validators/_typescript_behavioral.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/validators/test_vitest_conditional_test_aliases.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_conditional_alias_registers_exact_label_and_callback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_bound_vitest_alias_calls_are_registered"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_alias_registration_stays_in_direct_module_and_vitest_suite_bodies"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_grouped_alias_calls_survive_parameterized_and_renamed_vitest_suites"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/validators/typescript.py",
+        "manifests/fix-vitest-conditional-suite-discovery.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/validators/_typescript_behavioral.py",
+          "reason": "Share conditional alias recognition between registration and body collection using existing syntax and scope helpers."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/validators/test_vitest_conditional_test_aliases.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/validators/test_vitest_conditional_test_aliases.py"
+    ],
+    "acceptance_commands": []
+  }
+}

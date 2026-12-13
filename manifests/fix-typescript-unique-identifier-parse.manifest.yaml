@@ -1,0 +1,80 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Parse TypeScript identifiers named unique after a less-than operator
+type: fix
+created: '2026-12-12T09:47:30Z'
+description: |
+  tree-sitter-typescript reads `i < unique.length` as the start of a
+  `unique symbol` type argument and reports a syntax error, so snapshot and
+  implementation collection reject valid TypeScript that uses a local variable
+  or parameter named unique. When the first parse has errors, mask `unique`
+  tokens that are not followed by `symbol` with an equal-length identifier,
+  reparse, and keep the repaired tree only when the error count drops. Collectors
+  keep reading names from the original source bytes. Genuine `unique symbol`
+  types and unrelated syntax errors are unchanged.
+temptations:
+  - risk: Masking every unique token unconditionally could hide the unique symbol type operator or real syntax errors.
+    instead: Skip tokens followed by symbol, apply the repair only after a failed parse, and keep it only when it reduces errors.
+files:
+  scope:
+    - path: maid_runner/validators/_typescript_parse.py
+      reason: Add an equal-length repair pass for unique identifiers beside the existing grammar-quirk repairs.
+  create:
+    - path: tests/validators/test_typescript_unique_identifier.py
+      artifacts:
+        - {kind: test_function, name: test_local_unique_variable_after_less_than_collects_function}
+        - {kind: test_function, name: test_unique_variable_comparison_in_tsx_collects_component}
+        - {kind: test_function, name: test_unique_symbol_type_still_parses}
+        - {kind: test_function, name: test_unique_repair_keeps_unrelated_syntax_errors}
+        - {kind: test_function, name: test_exported_function_named_unique_is_collected_by_its_own_name}
+        - {kind: test_function, name: test_unique_repair_keeps_string_text_in_assertion_warnings}
+        - {kind: test_function, name: test_unique_inside_template_substitution_is_repaired}
+  read:
+    - maid_runner/validators/typescript.py
+validate:
+  - uv run python -m pytest -q tests/validators/test_typescript_unique_identifier.py
+outcome:
+  status: completed
+  completed_at: '2026-12-12T10:37:14Z'
+  summary: |
+    TypeScript sources that use a variable, parameter or function named unique
+    after a less-than operator now parse. The Relay reproduction snapshot returns
+    the chunks function instead of "Syntax error near line 4". The repair renames
+    unique to xnique outside strings, comments and regexes (template substitutions
+    count as code), only after a failed parse, and keeps the result only when the
+    error count drops. Collectors still read names from the original bytes.
+  lessons:
+    - lesson_type: test-design
+      summary: Consumers that read node.text from a repaired tree (the assertion checker) see masked bytes; test a warning message that quotes a string literal.
+    - lesson_type: limitation
+      summary: A comment between unique and symbol (unique /*c*/ symbol) in a file that also has "< unique" still reports a syntax error, as it did before.
+  review_notes:
+    - source: independent-implementation-review
+      severity: P3-fixed
+      summary: The first review found unique masked inside string literals, which changed E210 test names; masking now skips literal text, with a regression test.
+    - source: independent-implementation-review
+      severity: ready
+      summary: The fourth review returned Ready to merge with no findings for this manifest.
+    - source: self-review
+      severity: note
+      summary: test_unique_inside_template_substitution_is_repaired was added after its code and locked with --preserve-red-evidence; it fails when the template_substitution guard is disabled.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/validators/test_typescript_unique_identifier.py]
+      status: passed
+      summary: Seven cases passed.
+    - command: [uv, run, python, -m, pytest, -q, -n, auto, tests/validators, tests/core, tests/cli]
+      status: passed
+      summary: 5887 passed, 13 skipped.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 389 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 343 repository test commands passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, c0f1144a678704612e83345ee65c27e249a371f8, --summary]
+      status: passed
+      summary: All 11 stages passed; one non-blocking E307 warning for the CommonJS resolver.

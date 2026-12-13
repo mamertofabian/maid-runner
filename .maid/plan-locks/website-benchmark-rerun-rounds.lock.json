@@ -1,0 +1,328 @@
+{
+  "manifest_path": "manifests/website-benchmark-rerun-rounds.manifest.yaml",
+  "manifest_hash": "sha256-contract:d1373f324b220f24db717868cd0db2ea54da84e70bc7122a4831b9c498dde9f5",
+  "test_hashes": {
+    "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:0c2b695e7936002c824e54252c0328027a668dfe4770d44f208b5492665c0e1e",
+    "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
+    "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:9f2261ab3dc5943f4a5490f2bd43d5d2db92bbc293e2dfe1e9fe8ca35c3a2d21",
+    "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
+    "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
+  },
+  "created_at": "2026-12-13T12:29:51.631295+00:00",
+  "revision": 7,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:1889e70144515df42d66b35804535d9b376e49901fef13b82261eb13909eb923",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:c0b3d94838424f34ce91af9fe6373183cb4d3169f14efef2323a03eb1395aec9",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:e6d46a5ab45b99cde293e5bd77cc1a141e90f94e77a3341c48973f43cb3eaae6",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:119f27a8d8678ad1b0e53142a168809d546a16b03f891054f4e350b250760d07"
+      },
+      "revised_at": "2026-12-13T12:30:01.702890+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-benchmark-rerun-rounds.manifest.yaml -> manifests/website-benchmark-rerun-rounds.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:76d6b83c40423853581939b08028324bb049069189fc7ce028084e3a49063749",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:c0b3d94838424f34ce91af9fe6373183cb4d3169f14efef2323a03eb1395aec9",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:5ed337d50fbe7734443d422ff1ca56e2691320e02315fed2c315b70ab960cbd9",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:1449a87e711684012b10637a7116f46758670f3cb12d26174c470cdca0f5b022",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:e6d46a5ab45b99cde293e5bd77cc1a141e90f94e77a3341c48973f43cb3eaae6",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:119f27a8d8678ad1b0e53142a168809d546a16b03f891054f4e350b250760d07"
+      },
+      "revised_at": "2026-12-13T12:30:23.956873+00:00",
+      "reason": "Sibling test wording assertions updated before implementation",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:76d6b83c40423853581939b08028324bb049069189fc7ce028084e3a49063749",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:c0b3d94838424f34ce91af9fe6373183cb4d3169f14efef2323a03eb1395aec9",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:29ca0cba1bfda8c4fb9c3482fedeb70c289d4efd4fd6b1baa8a348c20bed5bb0",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
+      },
+      "revised_at": "2026-12-13T12:52:42.399979+00:00",
+      "reason": "Implementation review: archived round lineup must equal the lineup published while it was newest",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:92b21a94af39b42818f23f080aaba01959881945605fb42bdcc18251e6c2a6ef",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:c63f6deee056ff23fbd186cddd88553e70bc797a5a7655dcf6d73e662581439e",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:29ca0cba1bfda8c4fb9c3482fedeb70c289d4efd4fd6b1baa8a348c20bed5bb0",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
+      },
+      "revised_at": "2026-12-13T13:06:49.409458+00:00",
+      "reason": "Re-review: static page copy must drop weekly wording; weekly_rounds description matches the archived-lineup rule",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e9791c2d00af6d3ec290752c25bb42f30e73d61276df2e712d92ffab0a2429ac",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:9dbcb439cbbd94c793fd8d737b3d59da7407a74755db0d2ce66b2ef41ce4ee83",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:29ca0cba1bfda8c4fb9c3482fedeb70c289d4efd4fd6b1baa8a348c20bed5bb0",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
+      },
+      "revised_at": "2026-12-13T13:19:22.783383+00:00",
+      "reason": "Re-review: (moves in) must compare with the lineup shown by a round a family skipped",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e9791c2d00af6d3ec290752c25bb42f30e73d61276df2e712d92ffab0a2429ac",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:7a97bc7c8e9ed845fa2ea7f9cea5976bf6447c74573a86608692d9934e15c24f",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:9f2261ab3dc5943f4a5490f2bd43d5d2db92bbc293e2dfe1e9fe8ca35c3a2d21",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
+      },
+      "revised_at": "2026-12-13T13:36:58.141375+00:00",
+      "reason": "Re-review: archived lineup keyed to publication order, not recording time",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-13T13:37:07.829083+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py tests/test_benchmarks_weekly_reruns.py tests/test_benchmarks_podium_history.py tests/test_weekly_quality_assessment.py tests/test_weekly_qwen_latest.py",
+        "exit_code": 1,
+        "output_tail": "        campaign = add_run(campaign, late_rerun, date(2026, 12, 20))\n        campaign[\"weeklyRounds\"].append(\n            {\"date\": \"2026-12-20\", \"runIds\": [campaign[\"runs\"][-1][\"id\"]]}\n        )\n    \n        archived = _lineup(_round(campaign, \"2026-12-09\")[\"families\"][\"gpt\"])\n        html = render_benchmarks_html(campaign)\n        lineup = _family(html, \"2026-12-20\", \"gpt\").rsplit(\"Next reruns\", 1)[1]\n    \n        assert published[0] == (\"Test GPT Next\", \"low\")\n>       assert archived == published\nE       AssertionError: assert [('Test GPT',...GPT', 'high')] == [('Test GPT N...T', 'medium')]\nE         \nE         At index 0 diff: ('Test GPT', 'low') != ('Test GPT Next', 'low')\nE         Use -v to get more diff\n\ntests/test_benchmark_rerun_rounds.py:226: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmark_rerun_rounds.py::test_a_lineup_keeps_a_model_published_after_the_next_reruns_were_recorded\n1 failed, 86 passed in 9.46s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/render_benchmarks_page.py:function:podium_rank_history",
+      "scripts/render_benchmarks_page.py:function:podium_rank_history:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:podium_rank_history:kind=function",
+      "scripts/render_benchmarks_page.py:function:podium_rank_history:returns=dict[str, list[tuple[str, int | None]]]",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:kind=function",
+      "scripts/render_benchmarks_page.py:function:render_benchmarks_html:returns=str",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:kind=function",
+      "scripts/render_benchmarks_page.py:function:validate_benchmark_campaign:returns=None",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:arg=campaign:type=dict:default=None",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:kind=function",
+      "scripts/render_benchmarks_page.py:function:weekly_rounds:returns=list[dict]"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "scripts/render_benchmarks_page.py"
+      ],
+      "read": [
+        "manifests/website-podium-weekly-ranks.manifest.yaml",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "manifests/website-weekly-quality-assessment.manifest.yaml",
+        "manifests/website-weekly-qwen-latest.manifest.yaml",
+        "scripts/import_benchmark_run.py",
+        "tests/test_benchmark_rerun_rounds.py",
+        "website/styles.css"
+      ],
+      "scope": [
+        "scripts/assess_benchmark_week.py",
+        "tests/test_benchmarks_podium_history.py",
+        "tests/test_benchmarks_weekly_reruns.py",
+        "tests/test_weekly_quality_assessment.py",
+        "tests/test_weekly_qwen_latest.py",
+        "website/README.md",
+        "website/agents/benchmarks.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/llms.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "scripts/render_benchmarks_page.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "weekly_rounds",
+              "description": "Resolve rerun rounds of any size; the newest round's lineups use the current board, an archived round the runs published before the next round's reruns were imported.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "list[dict]"
+            },
+            {
+              "kind": "function",
+              "name": "validate_benchmark_campaign",
+              "description": "Accept rounds with more than three reruns per cloud family while keeping the other membership rules.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "render_benchmarks_html",
+              "description": "Render rerun-round wording, families without reruns in the newest round, lineup markers and round-counted podium spots.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "podium_rank_history",
+              "description": "Overall positions per round checkpoint, starting with the \"Before reruns\" board.",
+              "args": [
+                {
+                  "name": "campaign",
+                  "type": "dict"
+                }
+              ],
+              "returns": "dict[str, list[tuple[str, int | None]]]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/test_benchmark_rerun_rounds.py",
+        "website/styles.css",
+        "scripts/import_benchmark_run.py",
+        "manifests/website-weekly-benchmark-reruns.manifest.yaml",
+        "manifests/website-podium-weekly-ranks.manifest.yaml",
+        "manifests/website-weekly-quality-assessment.manifest.yaml",
+        "manifests/website-weekly-qwen-latest.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "scripts/assess_benchmark_week.py",
+          "reason": "Assessment prompt wording refers to a rerun round instead of a week."
+        },
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "December 13 round, its AI assessment, quota note and Qwen limit wording."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Generated page."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated Markdown summary."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated agent document."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated model summaries."
+        },
+        {
+          "path": "website/README.md",
+          "reason": "Document publishing a rerun round."
+        },
+        {
+          "path": "tests/test_benchmarks_weekly_reruns.py",
+          "reason": "Retired wording only (Next week, Earlier weekly reruns)."
+        },
+        {
+          "path": "tests/test_benchmarks_podium_history.py",
+          "reason": "Retired wording only, and round-counted retained spots replace calendar weeks."
+        },
+        {
+          "path": "tests/test_weekly_quality_assessment.py",
+          "reason": "Retired archive wording only."
+        },
+        {
+          "path": "tests/test_weekly_qwen_latest.py",
+          "reason": "Retired baseline checkpoint label, and the late-publication case now expects a late GPT entrant in the newest round's GPT lineup (current-board rule); archived standings and other lineups stay pinned."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmark_rerun_rounds.py",
+      "tests/test_benchmarks_podium_history.py",
+      "tests/test_benchmarks_weekly_reruns.py",
+      "tests/test_weekly_quality_assessment.py",
+      "tests/test_weekly_qwen_latest.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py tests/test_benchmarks_weekly_reruns.py tests/test_benchmarks_podium_history.py tests/test_weekly_quality_assessment.py tests/test_weekly_qwen_latest.py"
+    ],
+    "acceptance_commands": []
+  }
+}

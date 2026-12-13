@@ -372,10 +372,14 @@ def test_late_publication_preserves_all_previously_published_rankings(
         assert archived[day] == rank
     old_round = weekly_rounds(board)[0]
     new_round = weekly_rounds(updated)[0]
+    # The newest round's next lineups follow the current board, so a late cloud
+    # entrant joins its own family's lineup; every other lineup is unchanged.
     for family_key, group in old_round["families"].items():
-        assert [r["id"] for r in new_round["families"][family_key]["next"]] == [
-            r["id"] for r in group["next"]
-        ]
+        lineup = [r["id"] for r in new_round["families"][family_key]["next"]]
+        if family_key == family == "gpt":
+            assert updated["runs"][-1]["id"] in lineup
+        else:
+            assert lineup == [r["id"] for r in group["next"]]
 
 
 def test_runtime_provenance_legend_on_every_surface_supports_batch_specific_evidence():
@@ -422,5 +426,5 @@ def test_pre_weekly_board_includes_a_run_published_between_recordings():
     )
     updated = add_run(board, run, date(2026, 12, 8))
     points = dict(podium_rank_history(updated)[updated["runs"][-1]["id"]])
-    assert points["Before weekly reruns"] == 1
+    assert points["Before reruns"] == 1
     assert points["2026-12-09"] == 1
