@@ -5,6 +5,8 @@ Spec: 08-coherence-module.md - coherence/checks/duplicate.py
 
 from __future__ import annotations
 
+from itertools import combinations
+
 from maid_runner.core.types import ArtifactSpec, Manifest
 from maid_runner.coherence.result import (
     CoherenceIssue,
@@ -12,6 +14,7 @@ from maid_runner.coherence.result import (
     IssueType,
 )
 from maid_runner.coherence.checks.base import BaseCheck
+from maid_runner.coherence.checks.signature import _signatures_match
 from maid_runner.graph.model import KnowledgeGraph
 
 
@@ -61,9 +64,7 @@ class DuplicateCheck(BaseCheck):
                 elif superseded_by[slug] not in slugs:
                     active_entries.append((slug, art))
 
-            if len(active_entries) > 1 and not _compatible_redeclarations(
-                [art for _slug, art in active_entries]
-            ):
+            if not _compatible_redeclarations(active_entries):
                 active_slugs = [slug for slug, _art in active_entries]
                 issues.append(
                     CoherenceIssue(
@@ -83,12 +84,11 @@ class DuplicateCheck(BaseCheck):
         return issues
 
 
-def _compatible_redeclarations(artifacts: list[ArtifactSpec]) -> bool:
-    first = artifacts[0]
+def _compatible_redeclarations(entries: list[tuple[str, ArtifactSpec]]) -> bool:
+    # Two extensions can each match the original while conflicting with each other.
     return all(
-        art.kind == first.kind
-        and (not art.args or not first.args or art.args == first.args)
-        and (not art.returns or not first.returns or art.returns == first.returns)
-        and (not art.bases or not first.bases or art.bases == first.bases)
-        for art in artifacts[1:]
+        a.kind == b.kind
+        and (not a.bases or not b.bases or a.bases == b.bases)
+        and _signatures_match(a, b, allow_extension=slug_a != slug_b)
+        for (slug_a, a), (slug_b, b) in combinations(entries, 2)
     )

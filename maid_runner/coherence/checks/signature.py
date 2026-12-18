@@ -5,7 +5,7 @@ Spec: 08-coherence-module.md - coherence/checks/signature.py
 
 from __future__ import annotations
 
-from maid_runner.core.types import ArtifactSpec, Manifest
+from maid_runner.core.types import ArtifactKind, ArtifactSpec, Manifest
 from maid_runner.coherence.result import (
     CoherenceIssue,
     IssueSeverity,
@@ -49,7 +49,9 @@ class SignatureCheck(BaseCheck):
                 for j in range(i + 1, len(entries)):
                     slug_a, art_a = entries[i]
                     slug_b, art_b = entries[j]
-                    if not _signatures_match(art_a, art_b):
+                    if not _signatures_match(
+                        art_a, art_b, allow_extension=slug_a != slug_b
+                    ):
                         issues.append(
                             CoherenceIssue(
                                 issue_type=IssueType.SIGNATURE_CONFLICT,
@@ -68,10 +70,24 @@ class SignatureCheck(BaseCheck):
         return issues
 
 
-def _signatures_match(a: ArtifactSpec, b: ArtifactSpec) -> bool:
-    """Compare two artifact signatures for compatibility."""
-    if a.args and b.args and a.args != b.args:
+def _signatures_match(
+    earlier: ArtifactSpec, later: ArtifactSpec, *, allow_extension: bool
+) -> bool:
+    """Compare in active chain order so removing an optional argument still warns."""
+    if earlier.returns and later.returns and earlier.returns != later.returns:
         return False
-    if a.returns and b.returns and a.returns != b.returns:
-        return False
-    return True
+    # Empty argument lists also represent partial declarations.
+    if not earlier.args or not later.args or earlier.args == later.args:
+        return True
+
+    prefix = len(earlier.args)
+    return (
+        allow_extension
+        and earlier.kind in (ArtifactKind.FUNCTION, ArtifactKind.METHOD)
+        and earlier.contract_key() == later.contract_key()
+        and earlier.is_async == later.is_async
+        and earlier.type_parameters == later.type_parameters
+        and len(later.args) > prefix
+        and later.args[:prefix] == earlier.args
+        and all(arg.default is not None for arg in later.args[prefix:])
+    )

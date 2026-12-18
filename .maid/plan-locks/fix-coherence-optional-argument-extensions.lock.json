@@ -1,0 +1,153 @@
+{
+  "manifest_path": "manifests/fix-coherence-optional-argument-extensions.manifest.yaml",
+  "manifest_hash": "sha256-contract:11afadd2df35f9161675a646737d0db71e91b3afcd6e78d1cf4a8eac4fa20352",
+  "test_hashes": {
+    "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+  },
+  "created_at": "2026-12-18T14:46:34.342303+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f506028141436d160445f096bbb4355898e6704ec5bdb9fc735a4de90dae9721",
+      "prior_test_hashes": {
+        "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+      },
+      "revised_at": "2026-12-18T14:46:34.704018+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-coherence-optional-argument-extensions.manifest.yaml -> manifests/fix-coherence-optional-argument-extensions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T14:46:34.513680+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/coherence/test_optional_argument_extensions.py",
+        "exit_code": 1,
+        "output_tail": "__________ test_two_incompatible_extensions_of_one_prefix_still_warn ___________\n\n    def test_two_incompatible_extensions_of_one_prefix_still_warn():\n        issues = _issues(LOOKUP, EXTENDED, replace(LOOKUP, args=(KEY, OFFSET)))\n>       assert [(issue.issue_type, issue.manifests) for issue in issues] == [\n            (IssueType.DUPLICATE, (\"v0\", \"v1\", \"v2\")),\n            (IssueType.SIGNATURE_CONFLICT, (\"v1\", \"v2\")),\n        ]\nE       AssertionError: assert [(<IssueType....('v1', 'v2'))] == [(<IssueType....('v1', 'v2'))]\nE         \nE         At index 1 diff: (<IssueType.SIGNATURE_CONFLICT: 'signature_conflict'>, ('v0', 'v1')) != (<IssueType.SIGNATURE_CONFLICT: 'signature_conflict'>, ('v1', 'v2'))\nE         Left contains 2 more items, first extra item: (<IssueType.SIGNATURE_CONFLICT: 'signature_conflict'>, ('v0', 'v2'))\nE         Use -v to get more diff\n\ntests/coherence/test_optional_argument_extensions.py:86: AssertionError\n=========================== short test summary info ============================\nFAILED tests/coherence/test_optional_argument_extensions.py::test_defaulted_limit_preserves_original_lookup\nFAILED tests/coherence/test_optional_argument_extensions.py::test_method_accepts_successive_defaulted_extensions\nFAILED tests/coherence/test_optional_argument_extensions.py::test_two_incompatible_extensions_of_one_prefix_still_warn\n3 failed, 11 passed in 0.07s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/coherence/checks/duplicate.py:class:DuplicateCheck",
+      "maid_runner/coherence/checks/duplicate.py:class:DuplicateCheck:base=BaseCheck",
+      "maid_runner/coherence/checks/duplicate.py:class:DuplicateCheck:kind=class",
+      "maid_runner/coherence/checks/duplicate.py:method:DuplicateCheck.run",
+      "maid_runner/coherence/checks/duplicate.py:method:DuplicateCheck.run:arg=graph:type=KnowledgeGraph:default=None",
+      "maid_runner/coherence/checks/duplicate.py:method:DuplicateCheck.run:arg=manifests:type=list[Manifest]:default=None",
+      "maid_runner/coherence/checks/duplicate.py:method:DuplicateCheck.run:kind=method",
+      "maid_runner/coherence/checks/duplicate.py:method:DuplicateCheck.run:of=DuplicateCheck",
+      "maid_runner/coherence/checks/duplicate.py:method:DuplicateCheck.run:returns=list[CoherenceIssue]",
+      "maid_runner/coherence/checks/signature.py:class:SignatureCheck",
+      "maid_runner/coherence/checks/signature.py:class:SignatureCheck:base=BaseCheck",
+      "maid_runner/coherence/checks/signature.py:class:SignatureCheck:kind=class",
+      "maid_runner/coherence/checks/signature.py:method:SignatureCheck.run",
+      "maid_runner/coherence/checks/signature.py:method:SignatureCheck.run:arg=graph:type=KnowledgeGraph:default=None",
+      "maid_runner/coherence/checks/signature.py:method:SignatureCheck.run:arg=manifests:type=list[Manifest]:default=None",
+      "maid_runner/coherence/checks/signature.py:method:SignatureCheck.run:kind=method",
+      "maid_runner/coherence/checks/signature.py:method:SignatureCheck.run:of=SignatureCheck",
+      "maid_runner/coherence/checks/signature.py:method:SignatureCheck.run:returns=list[CoherenceIssue]"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/coherence/checks/duplicate.py",
+        "maid_runner/coherence/checks/signature.py"
+      ],
+      "read": [
+        "maid_runner/coherence/checks/base.py",
+        "maid_runner/coherence/result.py",
+        "maid_runner/core/types.py",
+        "tests/coherence/test_optional_argument_extensions.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/coherence/checks/signature.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "SignatureCheck",
+              "bases": [
+                "BaseCheck"
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "run",
+              "of": "SignatureCheck",
+              "args": [
+                {
+                  "name": "graph",
+                  "type": "KnowledgeGraph"
+                },
+                {
+                  "name": "manifests",
+                  "type": "list[Manifest]"
+                }
+              ],
+              "returns": "list[CoherenceIssue]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/coherence/checks/duplicate.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "DuplicateCheck",
+              "bases": [
+                "BaseCheck"
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "run",
+              "of": "DuplicateCheck",
+              "args": [
+                {
+                  "name": "graph",
+                  "type": "KnowledgeGraph"
+                },
+                {
+                  "name": "manifests",
+                  "type": "list[Manifest]"
+                }
+              ],
+              "returns": "list[CoherenceIssue]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/coherence/test_optional_argument_extensions.py",
+        "maid_runner/core/types.py",
+        "maid_runner/coherence/checks/base.py",
+        "maid_runner/coherence/result.py"
+      ]
+    },
+    "test_files": [
+      "tests/coherence/test_optional_argument_extensions.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/coherence/test_optional_argument_extensions.py"
+    ],
+    "acceptance_commands": []
+  }
+}
