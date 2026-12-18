@@ -2,14 +2,14 @@
   "manifest_path": "manifests/website-benchmark-rerun-rounds.manifest.yaml",
   "manifest_hash": "sha256-contract:d1373f324b220f24db717868cd0db2ea54da84e70bc7122a4831b9c498dde9f5",
   "test_hashes": {
-    "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:0c2b695e7936002c824e54252c0328027a668dfe4770d44f208b5492665c0e1e",
+    "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:b5867518d9bb0f72c00f199785eb23fde8d8aecd63af946700760e68aae6edd9",
     "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
     "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:9f2261ab3dc5943f4a5490f2bd43d5d2db92bbc293e2dfe1e9fe8ca35c3a2d21",
     "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
     "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
   },
   "created_at": "2026-12-13T12:29:51.631295+00:00",
-  "revision": 7,
+  "revision": 8,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:1889e70144515df42d66b35804535d9b376e49901fef13b82261eb13909eb923",
@@ -127,6 +127,27 @@
       },
       "revised_at": "2026-12-13T13:36:58.141375+00:00",
       "reason": "Re-review: archived lineup keyed to publication order, not recording time",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d1373f324b220f24db717868cd0db2ea54da84e70bc7122a4831b9c498dde9f5",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:0c2b695e7936002c824e54252c0328027a668dfe4770d44f208b5492665c0e1e",
+        "tests/test_benchmarks_weekly_reruns.py": "sha256-pyast:v2:7179e4fddb4a2a69731365366e43ffc3eea079388ed64f0df520e53b29147b65",
+        "tests/test_benchmarks_podium_history.py": "sha256-pyast:v2:9f2261ab3dc5943f4a5490f2bd43d5d2db92bbc293e2dfe1e9fe8ca35c3a2d21",
+        "tests/test_weekly_quality_assessment.py": "sha256-pyast:v2:a5ce766f364189609e5a10cce3cc8057f19898505c103301552fca380e4b48df",
+        "tests/test_weekly_qwen_latest.py": "sha256-pyast:v2:13ed2ff8fec095b2c8c4f145b21b365c18870b12f94abb9338936e5408f5e475"
+      },
+      "revised_at": "2026-12-18T09:45:38.167480+00:00",
+      "reason": "Retain December 13 archive coverage and check the latest rerun round without JavaScript for the December 18 update.",
       "agent": null,
       "contract_delta": {
         "artifacts_added": [],

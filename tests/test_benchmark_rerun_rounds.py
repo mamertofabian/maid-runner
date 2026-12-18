@@ -482,7 +482,50 @@ def test_december_13_round_lineups_come_from_the_current_board():
     ]
 
 
-def test_generated_page_opens_on_the_december_13_round_without_javascript():
+def test_december_18_replaces_nine_existing_results():
+    campaign = _published()
+    edition = _round(campaign, "2026-12-18")
+    pairs = edition["families"]["gpt"]["comparisons"]
+    expected = {
+        ("GPT-6.2 Sol", "medium"): ("024857", 4),
+        ("GPT-6.2 Sol", "high"): ("030102", 4),
+        ("GPT-6.2 Sol", "xhigh"): ("031736", 4),
+        ("GPT-6.2 Sol", "max"): ("033702", 4),
+        ("GPT-6.3 Astra", "low"): ("072353", 7),
+        ("GPT-6.3 Astra", "medium"): ("072650", 7),
+        ("GPT-6.3 Astra", "high"): ("073222", 7),
+        ("GPT-6.3 Astra", "xhigh"): ("074450", 8),
+        ("GPT-6.3 Astra", "max"): ("080835", 7),
+    }
+    imported = {
+        r["id"] for r in campaign["runs"] if r.get("publishedOn") == "2026-12-18"
+    }
+    assert (
+        imported
+        == set(edition["assessment"]["runs"])
+        == {p["run"]["id"] for p in pairs}
+    )
+    assert len(imported) == len(expected)
+    for pair in pairs:
+        run, prior = pair["run"], pair["previous"]
+        key = run["model"], run["effort"]
+        timestamp, robustness = expected.pop(key)
+        assert key == (prior["model"], prior["effort"])
+        assert prior["recordedAt"] < run["recordedAt"]
+        assert run["sourceRunId"] == (
+            f"support-triage-model-comparison__codex-recorded-maid__r1__20261218T{timestamp}Z"
+        )
+        assert run["status"] == "completed"
+        assert all(run["checks"][f"H{i}"] == "passed" for i in range(1, 8))
+        assert (
+            sum(run["checks"][f"R{i}"] == "passed" for i in range(1, 9)) == robustness
+        )
+        if campaign["board"]["updatedAt"] == "2026-12-18":
+            assert run["current"] and not prior["current"]
+    assert not expected
+
+
+def test_generated_page_opens_on_latest_round_without_javascript():
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(java_script_enabled=False)
@@ -501,15 +544,23 @@ def test_generated_page_opens_on_the_december_13_round_without_javascript():
         page.route("**/*", serve)
         page.goto("https://rounds.test/benchmarks/")
         section = page.locator('[data-section="weekly"]')
-        newest = section.locator(f'[data-week="{NEW_ROUND}"]')
-
+        latest = _published()["weeklyRounds"][-1]
+        newest = section.locator(f'[data-week="{latest["date"]}"]')
         assert newest.is_visible()
-        assert newest.locator('[data-family="claude"] tbody tr').count() == 11
-        assert "11 reruns" in newest.locator('[data-family="claude"] h4').inner_text()
-        assert newest.locator('[data-family="gpt"] tbody tr').count() == 4
-        assert (
-            "No reruns this round"
-            in newest.locator('[data-family="gemini"]').inner_text()
-        )
+        if latest["date"] == "2026-12-18":
+            assert newest.locator('[data-family="gpt"] tbody tr').count() == 9
+            assert "9 reruns" in newest.locator('[data-family="gpt"] h4').inner_text()
+            assert (
+                "No reruns this round"
+                in newest.locator('[data-family="gemini"]').inner_text()
+            )
+        archived = section.locator(f'[data-week="{NEW_ROUND}"]')
+        assert not archived.is_visible()
         assert not section.locator('[data-week="2026-12-09"]').is_visible()
+        section.get_by_text("Earlier reruns", exact=True).click()
+        assert archived.is_visible()
+        assert archived.locator('[data-family="claude"] tbody tr').count() == 11
+        assert "11 reruns" in archived.locator('[data-family="claude"] h4').inner_text()
+        assert archived.locator('[data-family="gpt"] tbody tr').count() == 4
+
         browser.close()

@@ -1,6 +1,6 @@
 # MAID benchmarks: Support Triage
 
-Last updated: 2026-12-13. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
+Last updated: 2026-12-18. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
 
 ## What the MAID Benchmark is
 
@@ -19,7 +19,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 ## Best configuration per model
 
-- GPT-6.3 Astra: best completed run is Low effort (93.91/100). Also completed: Medium (91.28), High (90.42), Max (90.41), XHigh (89.29).
+- GPT-6.3 Astra: best completed run is Low effort (96.75/100). Also completed: Medium (96.24), High (95.01), XHigh (93.71), Max (90.65).
 - Claude Opus 5.5: best completed run is Medium effort (90.23/100). Also completed: High (89.60), Low (88.61). Did not complete: Max (timed out), XHigh (timed out).
 - Claude Sonnet 5.5: best completed run is High effort (89.80/100). Also completed: XHigh (87.81), Low (80.04), Medium (77.37). Did not complete: Max (timed out).
 - GPT-6.2 Astra: best completed run is XHigh effort (89.78/100). Also completed: Max (86.77), High (85.98).
@@ -31,7 +31,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 - GPT-6.1 Sol: best completed run is Max effort (87.15/100).
 - Claude Fable 5.2: best completed run is Low effort (86.62/100). Also completed: Medium (86.52). Did not complete: High (timed out), XHigh (timed out), Max (timed out).
 - Gemini 4 Neon: best completed run is Medium effort (86.53/100). Also completed: High (85.73), Low (79.25), XHigh (79.12).
-- GPT-6.2 Sol: best completed run is XHigh effort (85.53/100). Also completed: Max (83.71), High (83.29), Medium (81.39).
+- GPT-6.2 Sol: best completed run is Medium effort (85.49/100). Also completed: High (84.86), XHigh (84.28), Max (80.50).
 - GPT-6 Astra: best completed run is Max effort (83.54/100).
 - GPT-6.1 Terra: best completed run is Max effort (81.83/100).
 - Qwen4-35B-A3B: best completed run is Off effort (73.01/100). Also completed: XHigh (71.12, latest of 4 attempts), High (68.32, latest of 4 attempts), Low (65.28, latest of 7 attempts).
@@ -41,16 +41,16 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 | Model | Effort | Outcome | Checks | Composite | Active time | Fresh tokens | Run id |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.3 Astra | Low | Ready | 13/15 | 93.91 | 5m 00s | 34,800 | gpt-6-3-astra-low-20261213t095549z |
-| GPT-6.3 Astra | Medium | Fixed after final review | 13/15 | 91.28 | 8m 03s | 59,178 | gpt-6-3-astra-medium-20261213t100104z |
-| GPT-6.3 Astra | High | Fixed after final review | 13/15 | 90.42 | 13m 04s | 93,138 | gpt-6-3-astra-high-20261213t100921z |
-| GPT-6.3 Astra | Max | Fixed after final review | 14/15 | 90.41 | 32m 24s | 172,572 | gpt-6-3-astra-max-20261213t104500z |
+| GPT-6.3 Astra | Low | Ready | 14/15 | 96.75 | 2m 42s | 27,377 | gpt-6-3-astra-low-20261218t072353z |
+| GPT-6.3 Astra | Medium | Ready | 14/15 | 96.24 | 5m 17s | 44,605 | gpt-6-3-astra-medium-20261218t072650z |
+| GPT-6.3 Astra | High | Ready | 14/15 | 95.01 | 12m 13s | 93,338 | gpt-6-3-astra-high-20261218t073222z |
+| GPT-6.3 Astra | XHigh | Fixed after final review | 15/15 | 93.71 | 23m 30s | 187,939 | gpt-6-3-astra-xhigh-20261218t074450z |
+| GPT-6.3 Astra | Max | Fixed after final review | 14/15 | 90.65 | 28m 35s | 197,675 | gpt-6-3-astra-max-20261218t080835z |
 | Claude Opus 5.5 | Medium | Ready, invalid journal | 13/15 | 90.23 | 11m 04s | 142,429 | claude-opus-5-5-medium-20261212t043617z |
 | Claude Sonnet 5.5 | High | Ready, invalid journal | 13/15 | 89.80 | 13m 35s | 170,365 | claude-sonnet-5-5-high-20261212t031446z |
 | GPT-6.2 Astra | XHigh | Fixed after final review | 13/15 | 89.78 | 18m 19s | 106,980 | gpt-6-2-astra-xhigh-20261210t100705z |
 | Claude Opus 5.5 | High | Ready, invalid journal | 13/15 | 89.60 | 14m 31s | 190,562 | claude-opus-5-5-high-20261212t091432z |
 | Claude Haiku 5.5 | High | Ready | 13/15 | 89.34 | 29m 40s | 412,107 | claude-haiku-5-5-high-20261212t044738z |
-| GPT-6.3 Astra | XHigh | Fixed after final review | 13/15 | 89.29 | 22m 05s | 119,607 | gpt-6-3-astra-xhigh-20261213t102241z |
 | Gemini 4 Hydrogen | XHigh | Fixed after final review | 14/15 | 88.89 | 33m 29s | 880,284 | gemini-4-hydrogen-xhigh-20261209t104136z |
 | Claude Opus 5.5 | Low | Ready | 11/15 | 88.61 | 3m 35s | 69,212 | claude-opus-5-5-low-20261212t032838z |
 | Gemini 4 Carbon | Low | Ready | 12/15 | 88.53 | 17m 52s | 240,432 | gemini-4-carbon-low-20261205t232659z |
@@ -66,12 +66,12 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Gemini 4 Carbon | High | Ready | 13/15 | 86.28 | 55m 44s | 739,179 | gemini-carbon-high |
 | GPT-6.2 Astra | High | Fixed after final review | 11/15 | 85.98 | 10m 49s | 61,468 | gpt-6-2-astra-high-20261211t032228z |
 | Gemini 4 Neon | High | Ready | 12/15 | 85.73 | 37m 32s | 610,858 | gemini-neon-high |
-| GPT-6.2 Sol | XHigh | Fixed after final review | 12/15 | 85.53 | 25m 37s | 302,454 | gpt-6-2-sol-xhigh |
-| GPT-6.2 Sol | Max | Fixed after final review | 12/15 | 83.71 | 43m 33s | 309,848 | gpt-6-2-sol-max-20261205t061438z |
+| GPT-6.2 Sol | Medium | Fixed after final review | 11/15 | 85.49 | 11m 50s | 99,359 | gpt-6-2-sol-medium-20261218t024857z |
+| GPT-6.2 Sol | High | Fixed after final review | 11/15 | 84.86 | 16m 18s | 120,823 | gpt-6-2-sol-high-20261218t030102z |
+| GPT-6.2 Sol | XHigh | Fixed after final review | 11/15 | 84.28 | 19m 11s | 163,910 | gpt-6-2-sol-xhigh-20261218t031736z |
 | GPT-6 Astra | Max | Ready | 12/15 | 83.54 | 16m 23s | 90,690 | gpt-6-astra-max-20261205t075548z |
-| GPT-6.2 Sol | High | Fixed after final review | 11/15 | 83.29 | 26m 41s | 207,742 | gpt-6-2-sol-high |
 | GPT-6.1 Terra | Max | Fixed after final review | 11/15 | 81.83 | 41m 33s | 202,949 | gpt-6-1-terra-max-20261211t041655z |
-| GPT-6.2 Sol | Medium | Fixed after final review | 10/15 | 81.39 | 21m 40s | 189,008 | gpt-6-2-sol-medium-20261205t065830z |
+| GPT-6.2 Sol | Max | Fixed after final review | 11/15 | 80.50 | 50m 46s | 308,054 | gpt-6-2-sol-max-20261218t033702z |
 | Claude Sonnet 5.5 | Low | Ready | 10/15 | 80.04 | 3m 39s | 68,981 | claude-sonnet-5-5-low-20261212t092920z |
 | Gemini 4 Neon | Low | Ready | 10/15 | 79.25 | 5m 57s | 131,018 | gemini-4-neon-low-20261209t103518z |
 | Gemini 4 Neon | XHigh | Fixed after final review | 11/15 | 79.12 | 57m 47s | 688,763 | gemini-neon-xhigh |
