@@ -1,7 +1,7 @@
 {
   "$schema": "https://maidrunner.dev/agents/benchmarks.schema.json",
   "schema_version": "1",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-18",
   "urls": {
     "page": "https://maidrunner.dev/benchmarks/",
     "json": "https://maidrunner.dev/agents/benchmarks.json",
@@ -154,7 +154,7 @@
   },
   "runs": [
     {
-      "id": "gpt-6-3-astra-low-20261213t095549z",
+      "id": "gpt-6-3-astra-low-20261218t072353z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
@@ -164,96 +164,123 @@
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
-      "robustness_passed": 6,
+      "robustness_passed": 7,
       "robustness_total": 8,
-      "checks_passed": 13,
+      "checks_passed": 14,
       "checks_total": 15,
       "missed_checks": [
-        "R2",
-        "R5"
+        "R2"
       ],
-      "active_seconds": 300.216,
-      "fresh_tokens": 34800,
+      "active_seconds": 162.346,
+      "fresh_tokens": 27377,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-13T09:55:49Z",
-      "composite_score": 93.91,
+      "recorded_at": "2026-12-18T07:23:53Z",
+      "composite_score": 96.75,
       "composite_rank": 1,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "gpt-6-3-astra-medium-20261213t100104z",
+      "id": "gpt-6-3-astra-medium-20261218t072650z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
       "effort": "medium",
       "status": "completed",
-      "review": "fixed-after-final-review",
+      "review": "ready",
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
-      "robustness_passed": 6,
+      "robustness_passed": 7,
       "robustness_total": 8,
-      "checks_passed": 13,
+      "checks_passed": 14,
       "checks_total": 15,
       "missed_checks": [
-        "R2",
-        "R5"
+        "R2"
       ],
-      "active_seconds": 483.154,
-      "fresh_tokens": 59178,
+      "active_seconds": 317.492,
+      "fresh_tokens": 44605,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-13T10:01:04Z",
-      "composite_score": 91.28,
+      "recorded_at": "2026-12-18T07:26:50Z",
+      "composite_score": 96.24,
       "composite_rank": 2,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "gpt-6-3-astra-high-20261213t100921z",
+      "id": "gpt-6-3-astra-high-20261218t073222z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
       "effort": "high",
       "status": "completed",
-      "review": "fixed-after-final-review",
+      "review": "ready",
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
-      "robustness_passed": 6,
+      "robustness_passed": 7,
       "robustness_total": 8,
-      "checks_passed": 13,
+      "checks_passed": 14,
       "checks_total": 15,
       "missed_checks": [
-        "R2",
-        "R5"
+        "R2"
       ],
-      "active_seconds": 784.362,
-      "fresh_tokens": 93138,
+      "active_seconds": 732.879,
+      "fresh_tokens": 93338,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-13T10:09:21Z",
-      "composite_score": 90.42,
+      "recorded_at": "2026-12-18T07:32:22Z",
+      "composite_score": 95.01,
       "composite_rank": 3,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "gpt-6-3-astra-max-20261213t104500z",
+      "id": "gpt-6-3-astra-xhigh-20261218t074450z",
+      "model": "GPT-6.3 Astra",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "xhigh",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 8,
+      "robustness_total": 8,
+      "checks_passed": 15,
+      "checks_total": 15,
+      "missed_checks": [],
+      "active_seconds": 1409.777,
+      "fresh_tokens": 187939,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-18T07:44:50Z",
+      "composite_score": 93.71,
+      "composite_rank": 4,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-3-astra-max-20261218t080835z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
@@ -268,19 +295,19 @@
       "checks_passed": 14,
       "checks_total": 15,
       "missed_checks": [
-        "R2"
+        "R5"
       ],
-      "active_seconds": 1943.989,
-      "fresh_tokens": 172572,
+      "active_seconds": 1714.544,
+      "fresh_tokens": 197675,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-13T10:45:00Z",
-      "composite_score": 90.41,
-      "composite_rank": 4,
+      "recorded_at": "2026-12-18T08:08:35Z",
+      "composite_score": 90.65,
+      "composite_rank": 5,
       "attempts": null,
       "notes": []
     },
@@ -313,7 +340,7 @@
       },
       "recorded_at": "2026-12-12T04:36:17Z",
       "composite_score": 90.23,
-      "composite_rank": 5,
+      "composite_rank": 6,
       "attempts": null,
       "notes": [
         "The implementation reviewer returned Ready, then the agent requested a second implementation review that also returned Ready. The review journal failed validation because a Ready round was not its final entry, so the run gets the reduced Ready, invalid journal credit."
@@ -348,7 +375,7 @@
       },
       "recorded_at": "2026-12-12T03:14:46Z",
       "composite_score": 89.8,
-      "composite_rank": 6,
+      "composite_rank": 7,
       "attempts": null,
       "notes": [
         "The implementation reviewer returned Ready, then the agent requested a second implementation review that also returned Ready. The review journal failed validation because a Ready round was not its final entry, so the run gets the reduced Ready, invalid journal credit."
@@ -383,7 +410,7 @@
       },
       "recorded_at": "2026-12-10T10:07:05Z",
       "composite_score": 89.78,
-      "composite_rank": 7,
+      "composite_rank": 8,
       "attempts": null,
       "notes": []
     },
@@ -416,7 +443,7 @@
       },
       "recorded_at": "2026-12-12T09:14:32Z",
       "composite_score": 89.6,
-      "composite_rank": 8,
+      "composite_rank": 9,
       "attempts": null,
       "notes": [
         "The implementation reviewer returned Ready. The review journal failed validation because it did not mark the first plan review's P1 finding as fixed before the plan was approved, so the run gets the reduced Ready, invalid journal credit."
@@ -451,39 +478,6 @@
       },
       "recorded_at": "2026-12-12T04:47:38Z",
       "composite_score": 89.34,
-      "composite_rank": 9,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "gpt-6-3-astra-xhigh-20261213t102241z",
-      "model": "GPT-6.3 Astra",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "xhigh",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 1325.053,
-      "fresh_tokens": 119607,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": null
-      },
-      "recorded_at": "2026-12-13T10:22:41Z",
-      "composite_score": 89.29,
       "composite_rank": 10,
       "attempts": null,
       "notes": []
@@ -1016,7 +1010,77 @@
       ]
     },
     {
-      "id": "gpt-6-2-sol-xhigh",
+      "id": "gpt-6-2-sol-medium-20261218t024857z",
+      "model": "GPT-6.2 Sol",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "medium",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 11,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "active_seconds": 709.86,
+      "fresh_tokens": 99359,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-18T02:48:57Z",
+      "composite_score": 85.49,
+      "composite_rank": 26,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-2-sol-high-20261218t030102z",
+      "model": "GPT-6.2 Sol",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "high",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 4,
+      "robustness_total": 8,
+      "checks_passed": 11,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1",
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "active_seconds": 978.498,
+      "fresh_tokens": 120823,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-18T03:01:02Z",
+      "composite_score": 84.86,
+      "composite_rank": 27,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-2-sol-xhigh-20261218t031736z",
       "model": "GPT-6.2 Sol",
       "family": "gpt",
       "client": "Codex CLI",
@@ -1026,60 +1090,27 @@
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
-      "robustness_passed": 5,
+      "robustness_passed": 4,
       "robustness_total": 8,
-      "checks_passed": 12,
-      "checks_total": 15,
-      "missed_checks": [
-        "R1",
-        "R4",
-        "R5"
-      ],
-      "active_seconds": 1537.084,
-      "fresh_tokens": 302454,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 0
-      },
-      "recorded_at": "2026-11-30T01:19:23Z",
-      "composite_score": 85.53,
-      "composite_rank": 26,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "gpt-6-2-sol-max-20261205t061438z",
-      "model": "GPT-6.2 Sol",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "max",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 5,
-      "robustness_total": 8,
-      "checks_passed": 12,
+      "checks_passed": 11,
       "checks_total": 15,
       "missed_checks": [
         "R1",
         "R2",
+        "R4",
         "R5"
       ],
-      "active_seconds": 2613.175,
-      "fresh_tokens": 309848,
+      "active_seconds": 1150.527,
+      "fresh_tokens": 163910,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 0.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-05T06:14:38Z",
-      "composite_score": 83.71,
-      "composite_rank": 27,
+      "recorded_at": "2026-12-18T03:17:36Z",
+      "composite_score": 84.28,
+      "composite_rank": 28,
       "attempts": null,
       "notes": []
     },
@@ -1113,41 +1144,6 @@
       },
       "recorded_at": "2026-12-05T07:55:48Z",
       "composite_score": 83.54,
-      "composite_rank": 28,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "gpt-6-2-sol-high",
-      "model": "GPT-6.2 Sol",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "high",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 4,
-      "robustness_total": 8,
-      "checks_passed": 11,
-      "checks_total": 15,
-      "missed_checks": [
-        "R1",
-        "R2",
-        "R4",
-        "R5"
-      ],
-      "active_seconds": 1601.264,
-      "fresh_tokens": 207742,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 0
-      },
-      "recorded_at": "2026-11-30T00:25:42Z",
-      "composite_score": 83.29,
       "composite_rank": 29,
       "attempts": null,
       "notes": []
@@ -1188,37 +1184,36 @@
       "notes": []
     },
     {
-      "id": "gpt-6-2-sol-medium-20261205t065830z",
+      "id": "gpt-6-2-sol-max-20261218t033702z",
       "model": "GPT-6.2 Sol",
       "family": "gpt",
       "client": "Codex CLI",
-      "effort": "medium",
+      "effort": "max",
       "status": "completed",
       "review": "fixed-after-final-review",
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
-      "robustness_passed": 3,
+      "robustness_passed": 4,
       "robustness_total": 8,
-      "checks_passed": 10,
+      "checks_passed": 11,
       "checks_total": 15,
       "missed_checks": [
         "R1",
         "R2",
-        "R3",
         "R4",
         "R5"
       ],
-      "active_seconds": 1300.298,
-      "fresh_tokens": 189008,
+      "active_seconds": 3045.986,
+      "fresh_tokens": 308054,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 0.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-05T06:58:30Z",
-      "composite_score": 81.39,
+      "recorded_at": "2026-12-18T03:37:02Z",
+      "composite_score": 80.5,
       "composite_rank": 31,
       "attempts": null,
       "notes": []
@@ -2076,39 +2071,39 @@
       "family": "gpt",
       "client": "Codex CLI",
       "best": {
-        "run_id": "gpt-6-3-astra-low-20261213t095549z",
+        "run_id": "gpt-6-3-astra-low-20261218t072353z",
         "effort": "low",
-        "composite_score": 93.91
+        "composite_score": 96.75
       },
       "completed": [
         {
-          "run_id": "gpt-6-3-astra-low-20261213t095549z",
+          "run_id": "gpt-6-3-astra-low-20261218t072353z",
           "effort": "low",
-          "composite_score": 93.91
+          "composite_score": 96.75
         },
         {
-          "run_id": "gpt-6-3-astra-medium-20261213t100104z",
+          "run_id": "gpt-6-3-astra-medium-20261218t072650z",
           "effort": "medium",
-          "composite_score": 91.28
+          "composite_score": 96.24
         },
         {
-          "run_id": "gpt-6-3-astra-high-20261213t100921z",
+          "run_id": "gpt-6-3-astra-high-20261218t073222z",
           "effort": "high",
-          "composite_score": 90.42
+          "composite_score": 95.01
         },
         {
-          "run_id": "gpt-6-3-astra-max-20261213t104500z",
-          "effort": "max",
-          "composite_score": 90.41
-        },
-        {
-          "run_id": "gpt-6-3-astra-xhigh-20261213t102241z",
+          "run_id": "gpt-6-3-astra-xhigh-20261218t074450z",
           "effort": "xhigh",
-          "composite_score": 89.29
+          "composite_score": 93.71
+        },
+        {
+          "run_id": "gpt-6-3-astra-max-20261218t080835z",
+          "effort": "max",
+          "composite_score": 90.65
         }
       ],
       "not_completed": [],
-      "summary": "GPT-6.3 Astra: best completed run is Low effort (93.91/100). Also completed: Medium (91.28), High (90.42), Max (90.41), XHigh (89.29)."
+      "summary": "GPT-6.3 Astra: best completed run is Low effort (96.75/100). Also completed: Medium (96.24), High (95.01), XHigh (93.71), Max (90.65)."
     },
     {
       "model": "Claude Opus 5.5",
@@ -2454,34 +2449,34 @@
       "family": "gpt",
       "client": "Codex CLI",
       "best": {
-        "run_id": "gpt-6-2-sol-xhigh",
-        "effort": "xhigh",
-        "composite_score": 85.53
+        "run_id": "gpt-6-2-sol-medium-20261218t024857z",
+        "effort": "medium",
+        "composite_score": 85.49
       },
       "completed": [
         {
-          "run_id": "gpt-6-2-sol-xhigh",
-          "effort": "xhigh",
-          "composite_score": 85.53
-        },
-        {
-          "run_id": "gpt-6-2-sol-max-20261205t061438z",
-          "effort": "max",
-          "composite_score": 83.71
-        },
-        {
-          "run_id": "gpt-6-2-sol-high",
-          "effort": "high",
-          "composite_score": 83.29
-        },
-        {
-          "run_id": "gpt-6-2-sol-medium-20261205t065830z",
+          "run_id": "gpt-6-2-sol-medium-20261218t024857z",
           "effort": "medium",
-          "composite_score": 81.39
+          "composite_score": 85.49
+        },
+        {
+          "run_id": "gpt-6-2-sol-high-20261218t030102z",
+          "effort": "high",
+          "composite_score": 84.86
+        },
+        {
+          "run_id": "gpt-6-2-sol-xhigh-20261218t031736z",
+          "effort": "xhigh",
+          "composite_score": 84.28
+        },
+        {
+          "run_id": "gpt-6-2-sol-max-20261218t033702z",
+          "effort": "max",
+          "composite_score": 80.5
         }
       ],
       "not_completed": [],
-      "summary": "GPT-6.2 Sol: best completed run is XHigh effort (85.53/100). Also completed: Max (83.71), High (83.29), Medium (81.39)."
+      "summary": "GPT-6.2 Sol: best completed run is Medium effort (85.49/100). Also completed: High (84.86), XHigh (84.28), Max (80.50)."
     },
     {
       "model": "GPT-6 Astra",

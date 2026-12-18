@@ -1,0 +1,67 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Refresh the nine existing GPT configurations rerun on December 18 and preserve earlier benchmark rounds.
+type: feature
+created: "2026-12-18T09:45:37Z"
+metadata:
+  maid_task_base: 2121bd80acb31ae9c20b6ca5909756da875a0e14
+  tags: [website, benchmarks]
+description: |
+  Import the five GPT-6.3 Astra and four existing GPT-6.2 Sol recordings from
+  the December 18 sphere batches using the standard importer. Exclude Sol Low
+  because it has no previous result. Append one round with its local AI assessment.
+  Preserve the December 13 archive checks and exercise the newest visible round
+  without JavaScript. Reconcile the two existing locks hashing the browser test.
+temptations:
+  - risk: Importing Sol Low as a rerun or duplicating Sol records across reports.
+    instead: Check exact source IDs and compare each result with its prior configuration.
+  - risk: Replacing historical data or editing generated rankings by hand.
+    instead: Retain earlier runs through the importer and regenerate all outputs.
+files:
+  edit:
+    - path: tests/test_benchmark_rerun_rounds.py
+      artifacts:
+        - {kind: test_function, name: test_december_18_replaces_nine_existing_results, args: [], returns: None}
+        - {kind: test_function, name: test_generated_page_opens_on_latest_round_without_javascript, args: [], returns: None}
+  scope:
+    - {path: website/data/benchmarks-support-triage.json, reason: Nine recordings and their assessed round.}
+    - {path: website/benchmarks/index.html, reason: Generated leaderboard.}
+    - {path: website/benchmarks.md, reason: Generated summary.}
+    - {path: website/agents/benchmarks.json, reason: Generated agent data.}
+    - {path: website/llms.txt, reason: Generated rankings.}
+  read:
+    - scripts/import_benchmark_run.py
+    - scripts/render_benchmarks_page.py
+    - scripts/assess_benchmark_week.py
+    - website/README.md
+validate:
+  - uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py
+outcome:
+  status: completed
+  completed_at: "2026-12-18T09:49:53Z"
+  summary: |
+    Updated nine existing GPT configurations from the December 18 Support Triage recordings.
+    Seven composite scores rose and two fell. Astra Low led at 96.75 and Astra XHigh passed
+    all 15 checks. The board retains both earlier rounds and excludes the first Sol Low run.
+  lessons:
+    - lesson_type: testing
+      summary: Select the newest round by publication date in the browser test and open the archive to check the previous round.
+      tags: [website, benchmarks]
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: The reviewer replayed all nine imports against the baseline and verified archive preservation and identical regenerated outputs. No findings.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/test_benchmark_rerun_rounds.py]
+      status: passed
+      summary: All 32 tests passed including the no-JavaScript browser check.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 391 active manifests passed.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 2121bd80]
+      status: passed
+      summary: All 11 stages passed. Existing E307 warning for the TypeScript compiler resolver.

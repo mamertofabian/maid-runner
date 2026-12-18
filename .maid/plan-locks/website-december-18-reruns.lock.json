@@ -1,0 +1,127 @@
+{
+  "manifest_path": "manifests/website-december-18-reruns.manifest.yaml",
+  "manifest_hash": "sha256-contract:be3a3d24d1b3b8f36e3f88a1038303d11a9d94a2a4d9bc938b305209984fa2d7",
+  "test_hashes": {
+    "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:b5867518d9bb0f72c00f199785eb23fde8d8aecd63af946700760e68aae6edd9"
+  },
+  "created_at": "2026-12-18T09:45:36.259831+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:dab96bf2301127d34bd11be40d300f5f7c3f63e61e7f8ae49ab9f4c27484f85a",
+      "prior_test_hashes": {
+        "tests/test_benchmark_rerun_rounds.py": "sha256-pyast:v2:b5867518d9bb0f72c00f199785eb23fde8d8aecd63af946700760e68aae6edd9"
+      },
+      "revised_at": "2026-12-18T09:45:37.654522+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-december-18-reruns.manifest.yaml -> manifests/website-december-18-reruns.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T09:45:37.374705+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py",
+        "exit_code": 1,
+        "output_tail": "            newest = section.locator(f'[data-week=\"{latest[\"date\"]}\"]')\n            assert newest.is_visible()\n            if latest[\"date\"] == \"2026-12-18\":\n                assert newest.locator('[data-family=\"gpt\"] tbody tr').count() == 9\n                assert \"9 reruns\" in newest.locator('[data-family=\"gpt\"] h4').inner_text()\n                assert (\n                    \"No reruns this round\"\n                    in newest.locator('[data-family=\"gemini\"]').inner_text()\n                )\n            archived = section.locator(f'[data-week=\"{NEW_ROUND}\"]')\n>           assert not archived.is_visible()\nE           assert not True\nE            +  where True = is_visible()\nE            +    where is_visible = <Locator frame=<Frame name= url='https://rounds.test/benchmarks/'> selector='[data-section=\"weekly\"] >> [data-week=\"2026-12-13\"]'>.is_visible\n\ntests/test_benchmark_rerun_rounds.py:558: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmark_rerun_rounds.py::test_december_18_replaces_nine_existing_results\nFAILED tests/test_benchmark_rerun_rounds.py::test_generated_page_opens_on_latest_round_without_javascript\n2 failed, 30 passed in 0.91s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/test_benchmark_rerun_rounds.py:test_december_18_replaces_nine_existing_results",
+      "tests/test_benchmark_rerun_rounds.py:test_december_18_replaces_nine_existing_results:kind=test_function",
+      "tests/test_benchmark_rerun_rounds.py:test_december_18_replaces_nine_existing_results:returns=None",
+      "tests/test_benchmark_rerun_rounds.py:test_generated_page_opens_on_latest_round_without_javascript",
+      "tests/test_benchmark_rerun_rounds.py:test_generated_page_opens_on_latest_round_without_javascript:kind=test_function",
+      "tests/test_benchmark_rerun_rounds.py:test_generated_page_opens_on_latest_round_without_javascript:returns=None"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "tests/test_benchmark_rerun_rounds.py"
+      ],
+      "read": [
+        "scripts/assess_benchmark_week.py",
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "website/README.md"
+      ],
+      "scope": [
+        "website/agents/benchmarks.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/llms.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "tests/test_benchmark_rerun_rounds.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_december_18_replaces_nine_existing_results",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_page_opens_on_latest_round_without_javascript",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "scripts/assess_benchmark_week.py",
+        "website/README.md"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Nine recordings and their assessed round."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Generated leaderboard."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated summary."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated agent data."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated rankings."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmark_rerun_rounds.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmark_rerun_rounds.py"
+    ],
+    "acceptance_commands": []
+  }
+}
