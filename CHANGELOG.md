@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.29.5] - 2026-12-18
+
+### Fixed
+- `maid validate --coherence` and `maid coherence` no longer report duplicate or conflicting signature warnings when a later manifest adds trailing arguments with defaults to a function or method. For example, `lookup(key)` can become `lookup(key, limit=10)`. Adding a required argument to that signature or changing an existing argument's type still triggers warnings.
+
 ## [2.29.4] - 2026-12-12
 
 ### Fixed
@@ -1442,7 +1447,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.4...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.5...HEAD
+[2.29.5]: https://github.com/mamertofabian/maid-runner/compare/v2.29.4...v2.29.5
 [2.29.4]: https://github.com/mamertofabian/maid-runner/compare/v2.29.3...v2.29.4
 [2.29.3]: https://github.com/mamertofabian/maid-runner/compare/v2.29.2...v2.29.3
 [2.29.2]: https://github.com/mamertofabian/maid-runner/compare/v2.29.1...v2.29.2

@@ -1,0 +1,205 @@
+{
+  "manifest_path": "manifests/bump-version-2.29.5.manifest.yaml",
+  "manifest_hash": "sha256-contract:424efbaaa0047e65a7e8810efcd6ce2f4ee973dd8db4b132624c94a4ba9e6940",
+  "test_hashes": {
+    "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+    "tests/integration/test_release_2_29_5.py": "sha256-pyast:v2:4491463bc2b9a0f7715200da6186c769bcfd8240af0e7600a1438db9e4231524"
+  },
+  "created_at": "2026-12-18T14:57:12.417942+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:bf8bccd5951400b420bef72a690fe894d17e895ad4f992b7d85ce541a3feeb85",
+      "prior_test_hashes": {
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+        "tests/integration/test_release_2_29_5.py": "sha256-pyast:v2:a527d709dd6254f4753e956dbc86220c31980d84b1766e589d7f4d2045b13549"
+      },
+      "revised_at": "2026-12-18T14:57:13.036459+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/bump-version-2.29.5.manifest.yaml -> manifests/bump-version-2.29.5.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:560168a7ab3504f9e5ca869435e5dc19ea72e05d9c04ed4b526ef89e53ac3139",
+      "prior_test_hashes": {
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+        "tests/integration/test_release_2_29_5.py": "sha256-pyast:v2:a527d709dd6254f4753e956dbc86220c31980d84b1766e589d7f4d2045b13549"
+      },
+      "revised_at": "2026-12-18T15:01:19.143716+00:00",
+      "reason": "Use the v2.29.4 tag as the changelog baseline and prevent a repeated benchmark announcement.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/integration/test_release_2_29_5.py:test_changelog_records_optional_argument_coherence_fix",
+          "tests/integration/test_release_2_29_5.py:test_changelog_records_optional_argument_coherence_fix:kind=test_function",
+          "tests/integration/test_release_2_29_5.py:test_changelog_records_optional_argument_coherence_fix:returns=None"
+        ],
+        "artifacts_removed": [
+          "tests/integration/test_release_2_29_5.py:test_changelog_records_coherence_fix_and_benchmark_rounds",
+          "tests/integration/test_release_2_29_5.py:test_changelog_records_coherence_fix_and_benchmark_rounds:kind=test_function",
+          "tests/integration/test_release_2_29_5.py:test_changelog_records_coherence_fix_and_benchmark_rounds:returns=None"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:424efbaaa0047e65a7e8810efcd6ce2f4ee973dd8db4b132624c94a4ba9e6940",
+      "prior_test_hashes": {
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+        "tests/integration/test_release_2_29_5.py": "sha256-pyast:v2:4491463bc2b9a0f7715200da6186c769bcfd8240af0e7600a1438db9e4231524"
+      },
+      "revised_at": "2026-12-18T15:54:48.523351+00:00",
+      "reason": "Recapture the release regression failures in Linux without local macOS paths in the evidence.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-18T15:54:49.902436+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_release_2_29_5.py tests/integration/test_library_api.py",
+        "exit_code": 1,
+        "output_tail": "tests/integration/test_release_2_29_5.py:57: AssertionError\n_________________ test_roadmap_reports_current_patch_and_date __________________\n\n    def test_roadmap_reports_current_patch_and_date() -> None:\n        roadmap = (_ROOT / \"docs/ROADMAP.md\").read_text().splitlines()\n>       assert \"**Current Version:** 2.29.5\" in roadmap\nE       AssertionError: assert '**Current Version:** 2.29.5' in ['# MAID Runner Roadmap', '', '**Project:** MAID Runner - validation framework for Manifest-driven AI Development', '**Status:** Active v2 development', '**Current Version:** 2.29.4', '**Last Updated:** 2026-12-12', ...]\n\ntests/integration/test_release_2_29_5.py:64: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_release_2_29_5.py::test_package_lock_and_cli_report_2_29_5\nFAILED tests/integration/test_release_2_29_5.py::test_changelog_records_optional_argument_coherence_fix\nFAILED tests/integration/test_release_2_29_5.py::test_changelog_links_preserve_release_comparisons\nFAILED tests/integration/test_release_2_29_5.py::test_roadmap_reports_current_patch_and_date\n4 failed, 29 passed in 0.57s\n\n   Building maid-runner @ file:///home/mamertofabian/projects/maid-runner\n      Built maid-runner @ file:///home/mamertofabian/projects/maid-runner\nUninstalled 1 package in 0.20ms\nInstalled 1 package in 0.26ms",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-coherence-optional-argument-extensions.lock.json",
+      "maid_runner/coherence/checks/duplicate.py",
+      "maid_runner/coherence/checks/signature.py",
+      "manifests/fix-coherence-optional-argument-extensions.manifest.yaml",
+      "tests/coherence/test_optional_argument_extensions.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_release_2_29_5.py:test_changelog_links_preserve_release_comparisons",
+      "tests/integration/test_release_2_29_5.py:test_changelog_links_preserve_release_comparisons:kind=test_function",
+      "tests/integration/test_release_2_29_5.py:test_changelog_links_preserve_release_comparisons:returns=None",
+      "tests/integration/test_release_2_29_5.py:test_changelog_records_optional_argument_coherence_fix",
+      "tests/integration/test_release_2_29_5.py:test_changelog_records_optional_argument_coherence_fix:kind=test_function",
+      "tests/integration/test_release_2_29_5.py:test_changelog_records_optional_argument_coherence_fix:returns=None",
+      "tests/integration/test_release_2_29_5.py:test_package_lock_and_cli_report_2_29_5",
+      "tests/integration/test_release_2_29_5.py:test_package_lock_and_cli_report_2_29_5:kind=test_function",
+      "tests/integration/test_release_2_29_5.py:test_package_lock_and_cli_report_2_29_5:returns=None",
+      "tests/integration/test_release_2_29_5.py:test_roadmap_reports_current_patch_and_date",
+      "tests/integration/test_release_2_29_5.py:test_roadmap_reports_current_patch_and_date:kind=test_function",
+      "tests/integration/test_release_2_29_5.py:test_roadmap_reports_current_patch_and_date:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_release_2_29_5.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/__version__.py",
+        "manifests/bump-version-2.29.4.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml",
+        "tests/integration/test_library_api.py"
+      ],
+      "scope": [
+        ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+        "CHANGELOG.md",
+        "docs/ROADMAP.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "delete": [
+        "tests/integration/test_release_2_29_4.py"
+      ],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_release_2_29_5.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_package_lock_and_cli_report_2_29_5",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changelog_records_optional_argument_coherence_fix",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changelog_links_preserve_release_comparisons",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_roadmap_reports_current_patch_and_date",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/integration/test_library_api.py",
+        "maid_runner/__version__.py",
+        "manifests/bump-version-2.29.4.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "pyproject.toml",
+          "reason": "Bump the package version."
+        },
+        {
+          "path": "uv.lock",
+          "reason": "Regenerate the editable project version with uv."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "reason": "Add the dated patch notes and comparison links."
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Update the current version, date and CLI example."
+        },
+        {
+          "path": ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+          "reason": "Refresh the dependent test snapshot through MAID."
+        }
+      ],
+      "delete": [
+        {
+          "path": "tests/integration/test_release_2_29_4.py",
+          "reason": "Replace the release test that asserts 2.29.4 is current."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/integration/test_library_api.py",
+      "tests/integration/test_release_2_29_5.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_release_2_29_5.py tests/integration/test_library_api.py"
+    ],
+    "acceptance_commands": []
+  }
+}
