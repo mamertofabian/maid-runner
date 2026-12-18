@@ -1,0 +1,99 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Release MAID Runner 2.29.5 with the optional argument coherence fix
+type: fix
+created: "2026-12-18T14:57:12Z"
+supersedes: [bump-version-2.29.4]
+description: |
+  Advance the package, editable lock entry, CLI and roadmap to 2.29.5.
+  Document compatibility for trailing defaulted arguments in the dated
+  changelog. Limit the notes to changes since the v2.29.4 tag and keep
+  past comparisons intact.
+  Replace the version-specific integration test so only the current
+  release contract asserts the live version.
+temptations:
+  - risk: A source-only bump can leave stale installed or distribution metadata.
+    instead: Regenerate the lock with uv, sync the environment, and check the installed CLI and built distribution.
+  - risk: Replacing the version-pinned test can invalidate a second active plan lock.
+    instead: Refresh the dependent snapshot lock through plan revise after switching the release test.
+files:
+  create:
+    - path: tests/integration/test_release_2_29_5.py
+      artifacts:
+        - kind: test_function
+          name: test_package_lock_and_cli_report_2_29_5
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_records_optional_argument_coherence_fix
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_links_preserve_release_comparisons
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_roadmap_reports_current_patch_and_date
+          args: []
+          returns: None
+  scope:
+    - path: pyproject.toml
+      reason: Bump the package version.
+    - path: uv.lock
+      reason: Regenerate the editable project version with uv.
+    - path: CHANGELOG.md
+      reason: Add the dated patch notes and comparison links.
+    - path: docs/ROADMAP.md
+      reason: Update the current version, date and CLI example.
+    - path: .maid/plan-locks/snapshot-cli-commands--main-2.lock.json
+      reason: Refresh the dependent test snapshot through MAID.
+  delete:
+    - path: tests/integration/test_release_2_29_4.py
+      reason: Replace the release test that asserts 2.29.4 is current.
+  read:
+    - tests/integration/test_library_api.py
+    - maid_runner/__version__.py
+    - manifests/bump-version-2.29.4.manifest.yaml
+    - manifests/snapshot-cli-commands--main-2.manifest.yaml
+validate:
+  - [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_29_5.py, tests/integration/test_library_api.py]
+outcome:
+  status: completed
+  completed_at: "2026-12-18T15:05:13Z"
+  summary: |
+    Prepared 2.29.5 with the optional argument coherence fix. The wheel
+    reported 2.29.5 in the CLI, API and distribution metadata on Python
+    3.10, 3.11 and 3.12. The source install also passed on 3.12.
+  lessons:
+    - lesson_type: release-version-consistency
+      summary: Compare the release tree to the previous tag. The version bump can precede other commits included in the tag.
+  review_notes:
+    - source: independent-implementation-review
+      severity: P2-fixed
+      summary: Benchmark rerun rounds were included in v2.29.4. Removed the repeated announcement and revised the release test and dependent locks.
+    - source: independent-implementation-review
+      severity: ready
+      summary: Independent review confirmed the tagged baseline and packaged coherence code with no remaining blockers.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_29_5.py, tests/integration/test_library_api.py]
+      status: passed
+      summary: All 33 passed. The installed wheel passed 122 release, library and coherence tests on each of Python 3.10, 3.11 and 3.12.
+    - command: [make, build]
+      status: passed
+      summary: Built wheel and source distribution. Both passed strict Twine checks and the reported lookup example after installation.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 391 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: With TMPDIR=/tmp on macOS, 341 of 343 commands passed. All 144 distinct failing test IDs also failed on the unchanged baseline.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "2121bd80acb31ae9c20b6ca5909756da875a0e14"]
+      status: failed
+      summary: E900 blocked artifact coverage before execution because macOS lacks the required Linux process supervision.
+    - command: [uv, run, maid, verify, --profile, handoff, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "2121bd80acb31ae9c20b6ca5909756da875a0e14"]
+      status: passed
+      summary: All nine stages passed including the release and coherence plan locks and red evidence.

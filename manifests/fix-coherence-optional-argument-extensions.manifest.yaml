@@ -1,0 +1,89 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Allow backward-compatible trailing defaulted arguments in coherence checks.
+type: fix
+created: '2026-12-18T14:46:34Z'
+description: |
+  A later active manifest can extend a function or method with defaulted
+  arguments while preserving existing calls. Both checks should accept an
+  unchanged argument prefix followed only by defaulted arguments for the same
+  contract in chain order. Preserve partial declarations and existing warnings
+  for incompatible signatures, unrelated declarations and base conflicts.
+temptations:
+  - risk: Sorting by arity hides removals and comparing only the first declaration hides divergent extensions.
+    instead: Compare declarations in active chain order, including later pairs.
+  - risk: Checking only the last default can hide a required addition or a change to the existing contract.
+    instead: Check the full prefix, all new defaults, callable identity and return compatibility.
+files:
+  edit:
+    - path: maid_runner/coherence/checks/signature.py
+      artifacts:
+        - kind: class
+          name: SignatureCheck
+          bases: [BaseCheck]
+        - kind: method
+          of: SignatureCheck
+          name: run
+          args:
+            - {name: graph, type: KnowledgeGraph}
+            - {name: manifests, type: 'list[Manifest]'}
+          returns: list[CoherenceIssue]
+    - path: maid_runner/coherence/checks/duplicate.py
+      artifacts:
+        - kind: class
+          name: DuplicateCheck
+          bases: [BaseCheck]
+        - kind: method
+          of: DuplicateCheck
+          name: run
+          args:
+            - {name: graph, type: KnowledgeGraph}
+            - {name: manifests, type: 'list[Manifest]'}
+          returns: list[CoherenceIssue]
+  read:
+    - tests/coherence/test_optional_argument_extensions.py
+    - maid_runner/core/types.py
+    - maid_runner/coherence/checks/base.py
+    - maid_runner/coherence/result.py
+validate:
+  - uv run python -m pytest -q tests/coherence/test_optional_argument_extensions.py
+
+outcome:
+  status: completed
+  summary: |
+    Coherence accepts trailing defaulted arguments for the same callable in
+    successive manifests. The reported lookup fixture went from two warnings
+    to zero. Required additions, removals and incompatible extensions still warn.
+  lessons:
+    - lesson_type: compatibility
+      summary: Two declarations can both extend an earlier prefix and still disagree with each other. Compare every pair in chain order.
+      paths:
+        - maid_runner/coherence/checks/signature.py
+        - maid_runner/coherence/checks/duplicate.py
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: No blockers. The reviewer noted the private helper shared by both checks as an advisory coupling tradeoff.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/coherence/test_optional_argument_extensions.py]
+      status: passed
+      summary: Three expected failures before implementation. All 14 cases passed after the fix.
+    - command: [uv, run, python, -m, pytest, -q, tests/coherence, tests/cli/test_coherence_cmd.py]
+      status: passed
+      summary: All 89 tests passed.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 391 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: 341 of 343 commands passed. All 146 distinct failing tests also failed on the unchanged baseline on macOS.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "2121bd80acb31ae9c20b6ca5909756da875a0e14"]
+      status: failed
+      summary: E900 on macOS prevented artifact coverage from starting. Direct coverage reached 100% in signature.py and 97% in duplicate.py. Disabling each class and method separately in temporary copies caused test failures.
+    - command: [uv, run, maid, verify, --profile, handoff, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "2121bd80acb31ae9c20b6ca5909756da875a0e14"]
+      status: passed
+      summary: All nine stages passed including plan lock and red evidence.
