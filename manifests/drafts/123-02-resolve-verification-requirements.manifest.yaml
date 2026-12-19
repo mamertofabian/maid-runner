@@ -1,0 +1,176 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Resolve effective verification requirements and schedule attributable checks once
+type: feature
+created: '2026-12-20T04:59:44+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 123-00-verification-strength
+  tags:
+  - verification
+  - evidence
+  - verification-strength
+description: |
+  Requires 123-01. Preserve its temporary blocking verdict until 123-03. Build
+  a deterministic plan before fail-fast execution and expose reconciled rows
+  through VerificationResult even when no CLI view was requested. Append
+  expected_requirements and requirements with empty tuple defaults to retain
+  existing constructors. Freeze the complete expected inventory before any
+  producer runs. Keep that tuple independent of the reconciled requirements.
+  Preserve both on all returns including early failure and delivery-stage
+  aggregation. A missing observation cannot remove its expected identity.
+  During this child append the temporary guard after the scheduled stages,
+  so it cannot suppress execution under fail-fast.
+
+  resolve_verification_requirements receives one normalized effective manifest,
+  the ordered enabled stage names after profile and explicit option resolution,
+  the profile name if any, and task membership. Each frozen VerificationRequirement
+  pairs an Epic 122 obligation with sorted unique origins. Use profile:<name>,
+  option:<stage>, default:<stage>, manifest:<path> and artifact:<qualified identity>
+  without raw argv. Supply explicit stage names separately to distinguish option
+  sources. Keep stable IDs independent of origin order and observation state.
+  Return one row per identity, sorted by ID. Preserve separate manifest ownership
+  when multiple manifests declare the same file, method or overload.
+
+  Union applicable gates with both declaration scopes. Structural requires
+  schema and implementation. Behavioral requires behavioral validation and
+  the tests stage. These are run-wide prerequisites even when requested by an
+  artifact. Record the requesting origin and label the evidence as stage-wide.
+  Never claim individual execution from a passing stage. Runtime, knockout and
+  property require independent artifact rows. Expand manifest-wide requests to
+  all effective present production functions and methods, excluding retired,
+  absent and test declarations. Direct requests on other kinds, empty target
+  sets, unsupported languages and property without a backend yield explicit
+  unsupported required rows with stable owners. No vacuous success. Add narrowly
+  typed support for property and zero-target identities to the 122 model.
+
+  Resolve task membership before scheduling. Keep existing task selection and
+  widening semantics. Omitted manifests remain outside that task verdict and
+  show an explicit exclusion when inspected. A selected manifest cannot lose a
+  gate through a lighter profile, advisory reporting, conflicting skip, limit or
+  cache hit. Retain inherited mandatory stages and keep unrequested artifact
+  observations advisory. No new CLI switches or semantic execution.
+
+  For selected obligations schedule coverage and knockout through existing batch
+  producers using exact target sets. Combine compatible requests only when
+  source, environment, command selection, declaration identity and producer
+  settings match. Preserve independent contexts, existing resource limits,
+  full profile stages and original command lists. Do not turn a local request
+  into a repository-wide knockout. Keep per-manifest results before aggregation.
+  Reject stale or ambiguous attribution, rerun once where fresh evidence is
+  obtainable, otherwise retain inconclusive. Preserve pending after fail-fast,
+  skipped on deliberate omission and unsupported when unavailable. Never
+  execute a producer just to render or inspect the plan.
+
+  Red: the current profiles cannot express this union. Exercise the pure
+  resolver and real verify using two manifests, overloaded methods, a limited
+  producer and observable execution counters. Compare no-policy runs under
+  handoff, pre-commit, agent-retry, deep and no profile with existing behavior.
+temptations:
+- risk: Let a local list replace manifest requirements.
+  instead: Union by stable identity and retain every contributing origin.
+- risk: Enable repository-wide mutation for a single requested method.
+  instead: Pass exact selected targets and assert unrelated methods are untouched.
+- risk: Treat a green aggregate as positive artifact evidence.
+  instead: Require fresh individual results or retain a non-satisfied state.
+- risk: Drop requirements when a backend has no eligible targets.
+  instead: Emit an explicit unsupported row for the owner and requested kind.
+files:
+  create:
+  - path: maid_runner/core/verification_requirements.py
+    artifacts:
+    - kind: class
+      name: VerificationRequirement
+    - kind: attribute
+      name: obligation
+      of: VerificationRequirement
+      type: VerificationObligation
+    - kind: attribute
+      name: origins
+      of: VerificationRequirement
+      type: tuple[str, ...]
+    - kind: function
+      name: resolve_verification_requirements
+      args:
+      - name: manifest
+        type: Manifest
+      - name: stages
+        type: tuple[str, ...]
+      - name: profile
+        type: str | None
+      - name: explicit_stages
+        type: tuple[str, ...]
+      - name: in_test_scope
+        type: bool
+      returns: tuple[VerificationRequirement, ...]
+  - path: tests/cli/test_resolve_verification_requirements.py
+    artifacts:
+    - kind: test_function
+      name: test_resolver_unions_profiles_explicit_flags_and_both_scopes
+      args: []
+    - kind: test_function
+      name: test_artifact_structural_and_behavioral_requests_keep_stage_scope
+      args: []
+    - kind: test_function
+      name: test_handoff_runs_only_requested_runtime_and_knockout_targets
+      args: []
+    - kind: test_function
+      name: test_shared_profiles_and_declarations_schedule_compatible_producers_once
+      args: []
+    - kind: test_function
+      name: test_incompatible_contexts_and_overloads_keep_separate_attribution
+      args: []
+    - kind: test_function
+      name: test_task_exclusions_and_widening_match_existing_selection
+      args: []
+    - kind: test_function
+      name: test_empty_unsupported_and_property_requests_survive_planning
+      args: []
+    - kind: test_function
+      name: test_limits_stale_cache_and_fail_fast_preserve_unmet_rows
+      args: []
+    - kind: test_function
+      name: test_legacy_profiles_retain_existing_stage_selection
+      args: []
+    - kind: test_function
+      name: test_expected_ids_survive_missing_observations_and_early_returns
+      args: []
+  edit:
+  - path: maid_runner/core/result.py
+    artifacts:
+    - kind: attribute
+      name: expected_requirements
+      of: VerificationResult
+      type: tuple[VerificationRequirement, ...]
+    - kind: attribute
+      name: requirements
+      of: VerificationResult
+      type: tuple[VerificationRequirement, ...]
+  scope:
+  - path: maid_runner/core/verification_obligation.py
+    reason: Extend allowed evidence kinds and stable scope checks for unsupported target sets and property
+      requests.
+  - path: maid_runner/core/obligation_evidence.py
+    reason: Project required rows and associate results without changing existing helper signatures.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Resolve active plans before execution and retain per-manifest evidence in normal and opt-in
+      runs.
+  - path: maid_runner/cli/commands/validate.py
+    reason: Pass selected coverage targets through the existing per-manifest adapter.
+  - path: maid_runner/core/artifact_coverage.py
+    reason: Filter requested coverage targets before execution without changing public call contracts.
+  - path: maid_runner/core/knockout.py
+    reason: Select exact mutation declarations while retaining original commands and snapshot protections.
+  read:
+  - manifests/drafts/123-00-verification-strength.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/_artifact_coverage_cache.py
+  - tests/cli/test_verify_profiles.py
+validate:
+- uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py
