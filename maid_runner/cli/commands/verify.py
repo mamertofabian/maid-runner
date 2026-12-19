@@ -134,6 +134,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
             **({"capture": capture} if view else {}),
             profile=getattr(args, "profile", None),
             explicit_stages=_explicit_stages(args),
+            delivery_attestation=getattr(args, "attestation", None) is not None
+            or getattr(args, "delivered", None) is not None,
         )
         delivery_provenance = None
         delivered_ref = getattr(args, "delivered", None)
@@ -458,6 +460,7 @@ def _run_verify(
     capture=None,
     profile=None,
     explicit_stages=(),
+    delivery_attestation: bool = False,
 ) -> VerificationResult:
     from maid_runner.core.chain import (
         _enter_manifest_chain_cache_scope,
@@ -480,6 +483,29 @@ def _run_verify(
             if directory.is_dir()
             else []
         )
+        from maid_runner.core.trust_boundaries import _owners, _project_owners
+
+        owners = _owners(active, root)
+        selection = set(owners)
+        if owners:
+            from .obligations import _stage_names
+
+            # Determine the complete inventory before fail-fast can stop
+            # execution. Delivery is evaluated by cmd_verify after this run.
+            trust_stages = _stage_names(
+                capture.options
+                if capture
+                else dict(
+                    artifact_coverage=artifact_coverage,
+                    knockout=knockout,
+                    plan_lock=require_plan_lock or require_red_evidence,
+                    worktree_scope=require_worktree_scope
+                    or _git_metadata_available(root),
+                    changed_scope=require_changed_scope,
+                    delivery_attestation=delivery_attestation,
+                    in_test_scope=True,
+                )
+            )
         policy = None
         if any(_has_policy(m) for m in active):
             manifests = [m for m in _effective(active) if _has_policy(m)]
@@ -494,6 +520,7 @@ def _run_verify(
                 root, manifests, profile, explicit_stages, tuple(stages)
             )
         result = _run_verify_cached(
+            **({"trust_selection": selection} if owners else {}),
             **({"policy": policy} if policy else {}),
             manifest_dir=manifest_dir,
             project_root=project_root,
@@ -525,6 +552,13 @@ def _run_verify(
         )
         if policy:
             result = policy.finish(result)
+        if owners:
+            result = replace(
+                result,
+                trust_boundaries=_project_owners(
+                    owners, selection, trust_stages, result.requirements
+                ),
+            )
         return result
     finally:
         _exit_manifest_chain_cache_scope(chain_outermost)
@@ -560,6 +594,7 @@ def _run_verify_cached(
     no_cache: bool = False,
     capture=None,
     policy=None,
+    trust_selection=None,
 ) -> VerificationResult:
     from maid_runner.core.types import ValidationMode
     from maid_runner.core.validate import ValidationEngine
@@ -587,12 +622,16 @@ def _run_verify_cached(
                 widening=test_scope_widening,
             )
 
+        if trust_selection is not None and test_manifest_paths is not None:
+            trust_selection.intersection_update(
+                _project_relative_path(path, root) for path in test_manifest_paths
+            )
         if capture is not None:
             capture.select(test_manifest_paths)
         return test_manifest_paths, test_scope_widening
 
     with engine.validation_cache_scope():
-        if capture is not None or policy:
+        if capture is not None or policy or trust_selection is not None:
             test_manifest_paths, test_scope_widening = select_tests()
         if policy:
             policy.prepare(test_manifest_paths)
@@ -647,7 +686,7 @@ def _run_verify_cached(
         if not _should_continue(stages[-1], fail_fast):
             return _verification_result(stages, started)
 
-        if capture is None and policy is None:
+        if capture is None and policy is None and trust_selection is None:
             test_manifest_paths, test_scope_widening = select_tests()
         if artifact_coverage:
             coverage_started = time.monotonic()

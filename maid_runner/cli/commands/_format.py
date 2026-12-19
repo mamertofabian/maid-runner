@@ -297,6 +297,24 @@ def _append_test_command_output(
             lines.append(f"    {line}")
 
 
+def _trust_lines(report):
+    if not report:
+        return ["Declared assumptions: none declared"]
+    counts = report["counts"]
+    lines = ["Declared assumptions: " + " ".join(f"{k}={v}" for k, v in counts.items())]
+    if not any(counts.values()):
+        lines.append("  none declared in selection")
+    for item in report["declarations"]:
+        scope = (
+            "manifest-wide" if item["manifest_wide"] else ascii(item["artifact_keys"])
+        )
+        label = "" if item["in_test_scope"] else "excluded "
+        lines.append(
+            f"  {label}{ascii(item['manifest_path'])} {item['id']} ({item['evidence']}) {ascii(item['dependency'])}: {ascii(item['guarantee'])} [{scope}]"
+        )
+    return lines
+
+
 def _requirement_lines(rows):
     return [
         f"{r.obligation.obligation_id} {r.obligation.rule} {r.obligation.status} "
@@ -317,6 +335,10 @@ def format_verify_result(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.trust_boundaries:
+            from maid_runner.core.trust_boundaries import _trust_report
+
+            payload["trust_boundaries"] = _trust_report(result.trust_boundaries)
         if result.requirements:
             from maid_runner.core.verification_requirements import _records
 
@@ -341,6 +363,12 @@ def format_verify_result(
         if details:
             lines.extend(f"    {line}" for line in details.splitlines())
 
+    if result.trust_boundaries:
+        from maid_runner.core.trust_boundaries import _trust_report
+
+        lines.extend(_trust_lines(_trust_report(result.trust_boundaries)))
+    else:
+        lines.extend(_trust_lines(None))
     return "\n".join(lines + _requirement_lines(result.requirements))
 
 
@@ -393,6 +421,10 @@ def format_verify_summary(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.trust_boundaries:
+            from maid_runner.core.trust_boundaries import _trust_report
+
+            payload["trust_boundaries"] = _trust_report(result.trust_boundaries)
         if result.requirements:
             from maid_runner.core.verification_requirements import _records
 
@@ -505,6 +537,14 @@ def format_verify_summary(
             if group.location:
                 lines.append(f"    {group.location}")
 
+    if result.trust_boundaries:
+        from maid_runner.core.trust_boundaries import _trust_report
+
+        lines.extend(_trust_lines(_trust_report(result.trust_boundaries)))
+    else:
+        # Use the first section separator to keep terse summaries compact.
+        offset = lines.index("") if "" in lines else len(lines)
+        lines[offset : offset + 1] = _trust_lines(None)
     return "\n".join(lines + _requirement_lines(result.requirements))
 
 
@@ -1528,6 +1568,7 @@ def _format_obligations(
         if r.get("origins"):
             lines[-1] += " origins=" + ascii(r["origins"])
     lines.append(" ".join(f"{k}={v}" for k, v in data["counts"].items()))
-    if not success and data["version"] == 2:
+    lines.extend(_trust_lines(data.get("trust_boundaries")))
+    if not success and data["version"] >= 2:
         lines.append("Verification requirements or run gates unmet")
     return "\n".join(lines)

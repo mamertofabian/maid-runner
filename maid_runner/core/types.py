@@ -161,6 +161,16 @@ class ArgSpec:
 
 
 @dataclass(frozen=True)
+class Assumption:
+    """A local author declaration, independent of verification evidence."""
+
+    id: str
+    dependency: str
+    guarantee: str
+    evidence: str
+
+
+@dataclass(frozen=True)
 class ArtifactSpec:
     kind: ArtifactKind
     name: str
@@ -178,6 +188,7 @@ class ArtifactSpec:
     signature: Optional[str] = None
     replaces: Optional[str] = None
     verification_require: tuple[str, ...] = ()
+    assumption_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         _validate_artifact_signature(self.kind, self.signature)
@@ -281,6 +292,7 @@ class Manifest:
     outcome: Optional[OutcomeRecord] = None
     replaces_test_pins: tuple[TestPinReplacement, ...] = ()
     verification_require: tuple[str, ...] = ()
+    assumptions: tuple[Assumption, ...] = ()
 
     @property
     def all_file_specs(self) -> list[FileSpec]:

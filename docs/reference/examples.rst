@@ -140,3 +140,112 @@ verdict. Store the report outside the project and use ``maid obligations``
 with ``--report`` for trusted local inspection. Policy reports use version 2.
 A successful gate returns 0, unmet requirements return 1 and invalid inspection
 input returns 2. Old reports cannot prove newly declared requirements.
+
+Trust assumptions
+-----------------
+
+Use the optional v2 ``assumptions`` list to state dependencies that checks
+cannot establish. Each ID starts with a lowercase ASCII letter and contains
+up to 64 lowercase letters, digits or hyphens. Set ``evidence`` to ``mocked``,
+``external`` or ``unverified``. Write non-sensitive single-line labels for
+``dependency`` (128 characters maximum) and ``guarantee`` (512 maximum).
+
+An artifact's ``assumption_ids`` list refers to IDs in its own manifest.
+Unreferenced assumptions apply to the whole manifest. Omit empty lists.
+Changing declarations or links requires fresh plan evidence. Check
+``maid schema --version 2`` for support before using these fields.
+
+Mocked settlement
+~~~~~~~~~~~~~~~~~
+
+Create the following three files in a clean local project. The fake gateway
+returns a successful response without contacting a bank. The response is
+observable in the test. Settlement and rollback remain author assumptions.
+
+``manifests/pay.manifest.yaml``
+
+.. settlement-file manifests/pay.manifest.yaml
+
+.. code-block:: yaml
+
+   schema: "2"
+   goal: Exercise payment authorization and capture
+   type: feature
+   verification:
+     require: [runtime]
+   assumptions:
+     - id: gateway
+       dependency: Fake bank
+       guarantee: A successful response means settlement
+       evidence: mocked
+     - id: rollback
+       dependency: Ledger
+       guarantee: Rollback is atomic
+       evidence: external
+   files:
+     create:
+       - path: pay.py
+         artifacts:
+           - kind: function
+             name: authorize
+             args: []
+             returns: bool
+             assumption_ids: [gateway]
+           - kind: function
+             name: capture
+             args: []
+             returns: bool
+             assumption_ids: [gateway, rollback]
+     read: [test_pay.py]
+   validate: [python -m pytest test_pay.py -q]
+
+.. end-settlement-file
+
+``pay.py``
+
+.. settlement-file pay.py
+
+.. code-block:: python
+
+   def _fake_gateway():
+       return {"accepted": True}
+
+   def authorize() -> bool:
+       return _fake_gateway()["accepted"]
+
+   def capture() -> bool:
+       return _fake_gateway()["accepted"]
+
+.. end-settlement-file
+
+``test_pay.py``
+
+.. settlement-file test_pay.py
+
+.. code-block:: python
+
+   from pay import authorize, capture
+
+   def test_payment():
+       assert authorize()
+       assert capture()
+
+.. end-settlement-file
+
+Run ``maid verify --no-changed-scope --summary``. Expect one mocked gateway
+and one external rollback assumption. The two references to ``gateway``
+count once. Replace ``assert capture()`` with ``assert callable(capture)``
+and run ``maid verify --no-changed-scope --json --packet``. The test still
+passes, but verification exits 1 because capture did not run. The packet
+links the missing coverage to ``gateway`` and ``rollback``. Restore the
+original assertion and repeat the command to clear the failure.
+
+A trust section records the local ID, owner, category, scope keys, linked
+obligations and failing IDs. It omits dependency and guarantee text. The
+attribution is ``artifact``, ``manifest-only``, ``mixed`` or ``unknown``.
+The section adds at most 16 KiB to the persisted packet. Check ``total``
+and ``omitted`` for whole declarations left out of the packet. Entries with
+unsafe paths or opaque artifact keys are omitted to avoid disclosing local
+data. Packet keys support qualified identifiers and simple parenthesized
+type lists such as ``(int,str)``. In scope labels, percent signs and control
+characters are escaped as a percent sign followed by six hexadecimal digits.

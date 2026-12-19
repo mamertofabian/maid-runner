@@ -155,6 +155,7 @@
               </div>
               <pre class="verify-transcript"><span class="term-cmd">$ maid verify --summary --since main</span>
 <span class="term-fail">VERIFY: FAIL (1 blocking, 0 warnings unique / 0 raw, 4 passed, 0 skipped)</span>
+Declared assumptions: none declared
 BLOCKING (1):
 <span class="term-fail">  FAIL file_tracking</span>
     Undeclared (1):
@@ -165,6 +166,7 @@ PASSED (4): schema, behavioral, implementation, coherence
 <span class="term-cmd term-step">$ rm src/auth/session.py</span>
 <span class="term-cmd">$ maid verify --summary --since main</span>
 <span class="term-pass">VERIFY: PASS (0 blocking, 0 warnings unique / 0 raw, 8 passed, 0 skipped)</span>
+Declared assumptions: none declared
 PASSED (8): schema, behavioral, implementation, coherence, file_tracking, worktree_scope, changed_scope, tests</pre>
               <p class="handoff-ready">HANDOFF READY</p>
             </article>

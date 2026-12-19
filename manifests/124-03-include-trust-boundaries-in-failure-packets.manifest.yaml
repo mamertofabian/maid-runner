@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Carry bounded author-declared assumptions into failure packets and document mocked settlement
 type: feature
-created: '2026-12-20T06:02:57+08:00'
+created: '2026-12-19T22:22:51Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 124-00-trust-boundaries
   tags:
@@ -74,34 +77,107 @@ files:
     artifacts:
     - kind: test_function
       name: test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_unknown_owner_never_implies_an_artifact_link
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_captured_boundaries_survive_manifest_removal
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_trust_section_omits_sensitive_text_and_escapes_controls
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_oversize_projection_reports_omissions_within_utf8_budget
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_malformed_or_linked_packets_refuse_overwrite_and_clear
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_successful_repair_clears_assumptions_and_requirements_in_place
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_legacy_packets_keep_existing_shapes_and_exit_codes
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_documented_mocked_settlement_example_runs_without_external_calls
-      args: []
-  scope:
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_embedded_paths_in_signatures_are_omitted_as_complete_entries
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_packet_rejects_opaque_commands_in_signatures_and_names
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_packet_rejects_command_paths_at_both_identity_levels
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_repo_failure_retains_owner_outside_task_test_selection
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_owner_retains_independent_scope_without_false_artifact_link
+      args:
+      - name: tmp_path
+  edit:
   - path: maid_runner/core/failure_packet.py
-    reason: Build, strictly validate, safely write and clear the optional scoped projection.
+    artifacts:
+    - kind: function
+      name: build_failure_packet
+      args:
+      - name: command
+        type: list[str]
+      - name: exit_code
+        type: int
+      - name: project_root
+        type: Union[str, Path]
+      - name: validation
+        type: BatchValidationResult | ValidationResult | VerificationResult
+      - name: test_results
+        type: BatchTestResult | None
+        default: None
+      returns: dict
+    - kind: function
+      name: write_failure_packet
+      args:
+      - name: packet
+        type: dict
+      - name: path
+        type: Union[str, Path]
+      returns: None
+    - kind: function
+      name: clear_failure_packet
+      args:
+      - name: path
+        type: Union[str, Path]
+      returns: bool
+  scope:
   - path: maid_runner/cli/commands/verify.py
     reason: Forward captured run context through existing packet finalization without changing the verdict.
   - path: docs/reference/examples.rst
@@ -117,3 +193,57 @@ files:
   - maid_runner/cli/commands/_format.py
 validate:
 - uv run python -m pytest -q tests/cli/test_include_trust_boundaries_in_failure_packets.py
+outcome:
+  status: completed
+  summary: Included scoped assumptions in bounded failure packets and documented the executable mocked
+    settlement example.
+  lessons:
+  - lesson_type: test-design
+    summary: Measure the actual serialized byte increase. Omit whole unsafe entries and keep author-provided
+      dependency and guarantee text out of packets.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Packet attribution, ownership, size, redaction and repair cleanup passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_include_trust_boundaries_in_failure_packets.py
+    status: passed
+    summary: 16 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 403 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 143c4550
+    status: passed
+    summary: All 11 deep verification stages passed including artifact coverage, knockout, plan locks
+      and red evidence.
+  completed_at: '2026-12-20T06:52:35+08:00'

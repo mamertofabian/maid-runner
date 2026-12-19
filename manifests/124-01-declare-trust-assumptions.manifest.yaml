@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Declare scoped trust assumptions and protect them through manifest revisions
 type: feature
-created: '2026-12-20T06:02:55+08:00'
+created: '2026-12-19T22:17:24Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 124-00-trust-boundaries
   tags:
@@ -63,31 +66,42 @@ files:
     artifacts:
     - kind: test_function
       name: test_yaml_and_json_preserve_assumptions_and_local_references
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_schema_cli_and_reference_describe_strict_trust_fields
-      args: []
+      args:
+      - name: capsys
     - kind: test_function
       name: test_blank_oversized_unknown_and_duplicate_assumptions_are_rejected
       args: []
     - kind: test_function
       name: test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_invalid_programmatic_assumptions_leave_destination_unchanged
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_legacy_inputs_keep_omitted_fields_and_existing_policy
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_lock_status_detects_changed_guarantees_and_evidence
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_red_preservation_rejects_link_moves_between_overloads
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_outcome_only_revisions_preserve_assumption_locks
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
   edit:
   - path: maid_runner/core/types.py
     artifacts:
@@ -121,11 +135,9 @@ files:
   - path: maid_runner/schemas/manifest.v2.schema.json
     reason: Add strict declarations and artifact reference arrays without opening existing objects.
   - path: maid_runner/core/manifest.py
-    reason: Check local identity and reference integrity and round-trip declarations through load and
-      save.
+    reason: Check local identity and reference integrity and round-trip declarations through load and save.
   - path: maid_runner/core/plan_lock.py
-    reason: Bind normalized assumption declarations and artifact links to contract snapshots and red
-      preservation.
+    reason: Bind normalized assumption declarations and artifact links to contract snapshots and red preservation.
   - path: maid_runner/cli/commands/plan.py
     reason: Reject explicit red preservation across assumption edits before rewriting the lock.
   - path: docs/reference/examples.rst
@@ -137,3 +149,57 @@ files:
   - docs/reference/api.rst
 validate:
 - uv run python -m pytest -q tests/core/test_declare_trust_assumptions.py
+outcome:
+  status: completed
+  summary: Added strict, manifest-local assumptions and artifact links with validated serialization and
+    plan-lock protection.
+  lessons:
+  - lesson_type: test-design
+    summary: Use a valid control and cross-manifest reference to distinguish shape checks from actual
+      local-ID validation.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Assumption identity, overload ownership and red preservation passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_trust_assumptions.py
+    status: passed
+    summary: 9 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 403 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 143c4550
+    status: passed
+    summary: All 11 deep verification stages passed including artifact coverage, knockout, plan locks
+      and red evidence.
+  completed_at: '2026-12-20T06:52:35+08:00'

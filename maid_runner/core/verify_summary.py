@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .trust_boundaries import TrustBoundary
 
 from maid_runner.core.verification_obligation import VerificationObligation
 from maid_runner.core.result import (
@@ -44,6 +47,7 @@ class VerifySummary:
     raw_info_count: int
     recovery_groups: tuple[VerifyRecoveryGroup, ...] = ()
     obligations: tuple[VerificationObligation, ...] = ()
+    trust_boundaries: tuple[TrustBoundary, ...] = ()
 
 
 def build_verify_summary(result: VerificationResult) -> VerifySummary:
@@ -87,6 +91,7 @@ def build_verify_summary(result: VerificationResult) -> VerifySummary:
     recovery_groups = _build_recovery_groups(result)
 
     return VerifySummary(
+        trust_boundaries=result.trust_boundaries,
         success=all(stage.success for stage in result.stages),
         blocking_stages=tuple(
             stage.name for stage in result.stages if not stage.success

@@ -910,6 +910,8 @@ def revision_preserves_red_evidence(
         ):
             return False
     new_contract = _manifest_contract(manifest, root)
+    if prior_contract.get("trust", []) != new_contract.get("trust", []):
+        return False
     if prior_contract.get("verification", []) != new_contract.get("verification", []):
         return False
     if prior_contract.get("replaces_test_pins") != new_contract.get(
@@ -1654,10 +1656,43 @@ def _verification_contract(manifest: Manifest) -> list:
     return policy
 
 
+def _trust_contract(manifest: Manifest) -> list:
+    # Keep the lock snapshot sensitive to changes without persisting free-form labels.
+    if not manifest.assumptions:
+        return []
+    declarations = [
+        [a.id, a.dependency, a.guarantee, a.evidence] for a in manifest.assumptions
+    ]
+    digest = hashlib.sha256(
+        json.dumps(declarations, separators=(",", ":")).encode()
+    ).hexdigest()
+    links = [
+        [
+            section,
+            Path(f.path).as_posix(),
+            a.kind.value,
+            a.qualified_name,
+            a.signature,
+            list(a.assumption_ids),
+        ]
+        for section, specs in (
+            ("create", manifest.files_create),
+            ("edit", manifest.files_edit),
+            ("snapshot", manifest.files_snapshot),
+        )
+        for f in specs
+        for a in f.artifacts
+        if a.assumption_ids
+    ]
+    return [digest, links]
+
+
 def _manifest_contract(manifest: Manifest, project_root: Path) -> dict:
     serialized_manifest = _manifest_to_dict(manifest)
     policy = _verification_contract(manifest)
+    trust = _trust_contract(manifest)
     return {
+        **({"trust": trust} if trust else {}),
         **({"verification": policy} if policy else {}),
         "artifacts": sorted(_artifact_declarations(manifest)),
         "files": {

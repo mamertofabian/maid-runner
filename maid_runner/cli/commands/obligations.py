@@ -25,6 +25,8 @@ from maid_runner.core._test_command_batching import (
     _normalize_batchable_test_command,
 )
 from maid_runner.core.verify_summary import build_verify_summary
+from maid_runner.core.trust_boundaries import _projection_manifest
+from maid_runner.core.trust_boundaries import _owners, _project_owners, _trust_report
 from maid_runner.core.verification_requirements import (
     _effective,
     _explicit_stages,
@@ -59,6 +61,7 @@ def _select(directory, target):
     path = Path(target).resolve(strict=True)
     path.relative_to(folder)
     active = ManifestChain(folder, root).active_manifests()
+    owners = _owners(active, root)
     active = _effective(active) if any(_has_policy(m) for m in active) else active
     matches = [m for m in active if Path(m.source_path).resolve() == path]
     if len(matches) != 1 or sum(m.slug == matches[0].slug for m in active) != 1:
@@ -72,7 +75,7 @@ def _select(directory, target):
         for m in active
         if _has_policy(m)
     )
-    return selected, commands, policies
+    return selected, commands, policies, owners
 
 
 def _options(args):
@@ -96,7 +99,7 @@ def _options(args):
     )
 
 
-def _plan(manifest, options):
+def _stage_names(options):
     if set(options) != set(_OPTIONAL) | {"in_test_scope"} or any(
         type(v) is not bool for v in options.values()
     ):
@@ -108,9 +111,16 @@ def _plan(manifest, options):
     stages.append("tests")
     if options["delivery_attestation"]:
         stages.append("delivery_attestation")
+    return tuple(stages)
+
+
+def _plan(manifest, options):
+    stages = _stage_names(options)
     # Repeated identical commands have a single inspection identity. Keep all
     # executions for reconciliation so repeated observations stay inconclusive.
-    if _has_policy(manifest):
+    if manifest.assumptions:
+        manifest = _projection_manifest(manifest)
+    elif _has_policy(manifest):
         acceptance = manifest.acceptance
         if acceptance:
             acceptance = replace(
@@ -299,7 +309,14 @@ def _merge_rows(manifest, rows, requirements):
 
 
 def _payload(
-    manifest, options, rows, fingerprint, success=None, context=None, requirements=()
+    manifest,
+    options,
+    rows,
+    fingerprint,
+    success=None,
+    context=None,
+    requirements=(),
+    trust=None,
 ):
     rows = _merge_rows(manifest, rows, requirements)
     data = dict(
@@ -316,6 +333,8 @@ def _payload(
             item["origins"] = origins.get(item["obligation_id"], [])
         if fingerprint:
             fingerprint = _digest([fingerprint, _records(requirements)])
+    if trust is not None:
+        data.update(version=3, trust_boundaries=trust)
     data["provenance"] = _digest([fingerprint, success, data]) if fingerprint else None
     return data
 
@@ -383,9 +402,10 @@ class _Capture:
     def __init__(self, args):
         from .verify import _git_metadata_available
 
-        self.manifest, self.commands, policies = _select(
+        self.manifest, self.commands, policies, owners = _select(
             args.manifest_dir, args.obligations
         )
+        self.trust_selection = set(owners) if owners else None
         self.context = _context(args, policies)
         self.fail_fast = getattr(args, "fail_fast", True)
         self.options = _options(args)
@@ -396,8 +416,14 @@ class _Capture:
 
     def select(self, paths):
         if paths is not None:
+            selected = {Path(p).resolve() for p in paths}
+            if self.trust_selection is not None:
+                self.trust_selection = {
+                    name
+                    for name in self.trust_selection
+                    if Path(name).resolve() in selected
+                }
             if self.context:
-                selected = {Path(p).resolve() for p in paths}
                 self.context["selected"] = [
                     name
                     for name in self.context["selected"]
@@ -441,6 +467,7 @@ class _Capture:
             summary.success,
             self.context,
             result.requirements,
+            _trust_data(summary.trust_boundaries, self.trust_selection),
         )
         return _format_obligations(
             payload, json_mode, summary.success, result.requirements
@@ -454,7 +481,24 @@ def _unique(pairs):
     return result
 
 
-def _read(path, manifest, commands, policies):
+def _trust_data(boundaries, selected):
+    if selected is None:
+        return None
+    return dict(_trust_report(boundaries), selected=sorted(selected))
+
+
+def _local_trust(owners, selected, options, requirements):
+    return (
+        _trust_data(
+            _project_owners(owners, selected, _stage_names(options), requirements),
+            selected,
+        )
+        if owners
+        else None
+    )
+
+
+def _read(path, manifest, commands, policies, owners):
     envelope = json.loads(path.read_text(), object_pairs_hook=_unique)
     if (
         not isinstance(envelope, dict)
@@ -514,6 +558,26 @@ def _read(path, manifest, commands, policies):
     ):
         raise ValueError("Contradictory verdict")
     planned = _merge_rows(manifest, planned, requirements)
+    trust = None
+    if owners:
+        recorded = report.get("trust_boundaries")
+        if not isinstance(recorded, dict):
+            raise ValueError("Missing trust projection")
+        selected = recorded["selected"]
+        if not isinstance(selected, list) or not set(selected) <= set(owners):
+            raise ValueError("Invalid trust selection")
+        if (
+            manifest.source_path in owners
+            and (manifest.source_path in selected) != options["in_test_scope"]
+        ):
+            raise ValueError("Inconsistent trust selection")
+        if context and any(
+            (m.source_path in selected) != (m.source_path in context["selected"])
+            for m in policies
+            if m.source_path in owners
+        ):
+            raise ValueError("Inconsistent policy selection")
+        trust = _local_trust(owners, selected, options, requirements)
     fingerprint = _fingerprint(manifest, commands)
     if not fingerprint:
         raise ValueError("Cannot establish freshness")
@@ -553,7 +617,14 @@ def _read(path, manifest, commands, policies):
     # A skipped gate can have success=True on verify and still be unmet
     # for inspection. Bind the producer verdict separately from inspection.
     expected = _payload(
-        manifest, options, rows, fingerprint, envelope["success"], context, requirements
+        manifest,
+        options,
+        rows,
+        fingerprint,
+        envelope["success"],
+        context,
+        requirements,
+        trust,
     )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")
@@ -563,12 +634,12 @@ def _read(path, manifest, commands, policies):
 def cmd_obligations(args: argparse.Namespace) -> int:
     """Inspect one manifest without executing any validation commands."""
     try:
-        manifest, commands, policies = _select(args.manifest_dir, args.manifest)
+        manifest, commands, policies, owners = _select(args.manifest_dir, args.manifest)
         if args.report is not None:
             if not Path(args.report).is_file():
                 return _invalid(args)
             data, requirements, success = _read(
-                Path(args.report), manifest, commands, policies
+                Path(args.report), manifest, commands, policies, owners
             )
         else:
             options = _options(args)
@@ -584,6 +655,7 @@ def cmd_obligations(args: argparse.Namespace) -> int:
                 None,
                 context=context,
                 requirements=requirements,
+                trust=_local_trust(owners, set(owners), options, requirements),
             )
             success = True
         ok = success and all(

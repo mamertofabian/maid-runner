@@ -29,6 +29,7 @@ from maid_runner.core.types import (
     ArgSpec,
     ArtifactKind,
     ArtifactSpec,
+    Assumption,
     DeleteSpec,
     FileMode,
     FileSpec,
@@ -196,6 +197,8 @@ def validate_manifest_schema(data: dict, schema_version: str = "2") -> list[str]
         format_checker=jsonschema.FormatChecker(),
     )
     errors = [_format_schema_error(e) for e in validator.iter_errors(data)]
+    if not errors and schema_version == "2":
+        errors.extend(_assumption_errors(data))
     errors.extend(_validate_outcome_completed_at(data))
     return errors
 
@@ -209,7 +212,28 @@ _REMOVED_TEST_ARTIFACT_HINT = (
 )
 
 
+def _assumption_errors(data: dict) -> list[str]:
+    errors = []
+    ids = set()
+    for index, item in enumerate(data.get("assumptions", ())):
+        if item["id"] in ids:
+            errors.append(f"assumptions.{index}.id: duplicate local ID")
+        ids.add(item["id"])
+    for section in ("create", "edit", "snapshot"):
+        for i, spec in enumerate(data.get("files", {}).get(section, ())):
+            for j, art in enumerate(spec["artifacts"]):
+                for k, ref in enumerate(art.get("assumption_ids", ())):
+                    if ref not in ids:
+                        errors.append(
+                            f"files.{section}.{i}.artifacts.{j}.assumption_ids.{k}: undeclared local ID"
+                        )
+    return errors
+
+
 def _format_schema_error(error: jsonschema.ValidationError) -> str:
+    if any(key in error.absolute_path for key in ("assumptions", "assumption_ids")):
+        path = ".".join(map(str, error.absolute_path))
+        return f"{path}: invalid assumption ({error.validator})"
     if not error.absolute_path:
         return error.message
     path = ".".join(str(part) for part in error.absolute_path)
@@ -846,8 +870,20 @@ def save_manifest(manifest: Manifest, path: Union[str, Path]) -> None:
         for items in declarations
     ):
         raise ValueError("verification_require must be a tuple of evidence kinds")
+    if not isinstance(manifest.assumptions, tuple) or not all(
+        isinstance(a, Assumption) for a in manifest.assumptions
+    ):
+        raise ValueError("assumptions must be a tuple of Assumption values")
+    references = [
+        a.assumption_ids for f in manifest.all_file_specs for a in f.artifacts
+    ]
+    if any(
+        not isinstance(ids, tuple) or not all(isinstance(i, str) for i in ids)
+        for ids in references
+    ):
+        raise ValueError("assumption_ids must be a tuple of local IDs")
     data = _manifest_to_dict(manifest)
-    if any(declarations):
+    if any(declarations) or manifest.assumptions or any(references):
         errors = validate_manifest_schema(data)
         if errors:
             raise ValueError("Invalid manifest: " + "; ".join(errors))
@@ -896,6 +932,7 @@ def _parse_manifest(data: dict, path: Path) -> Manifest:
     return Manifest(
         slug=slug,
         source_path=str(path.resolve()),
+        assumptions=tuple(Assumption(**a) for a in data.get("assumptions", ())),
         verification_require=tuple(data.get("verification", {}).get("require", ())),
         goal=data["goal"],
         validate_commands=validate_commands,
@@ -1043,6 +1080,7 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
 
     return ArtifactSpec(
         kind=kind,
+        assumption_ids=tuple(data.get("assumption_ids", ())),
         name=data["name"],
         description=data.get("description"),
         args=args,
@@ -1084,6 +1122,16 @@ def _manifest_to_dict(manifest: Manifest) -> dict:
         "schema": manifest.schema_version,
         "goal": manifest.goal,
     }
+    if manifest.assumptions:
+        data["assumptions"] = [
+            dict(
+                id=a.id,
+                dependency=a.dependency,
+                guarantee=a.guarantee,
+                evidence=a.evidence,
+            )
+            for a in manifest.assumptions
+        ]
     if manifest.verification_require:
         data["verification"] = {"require": list(manifest.verification_require)}
     if manifest.task_type:
@@ -1234,6 +1282,8 @@ def _file_spec_to_dict(fs: FileSpec) -> dict:
 
 def _artifact_to_dict(spec: ArtifactSpec) -> dict:
     d: dict = {"kind": spec.kind.value, "name": spec.name}
+    if spec.assumption_ids:
+        d["assumption_ids"] = list(spec.assumption_ids)
     if spec.verification_require:
         d["verification"] = {"require": list(spec.verification_require)}
     if spec.description:
