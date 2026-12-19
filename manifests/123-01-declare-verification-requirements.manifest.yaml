@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Declare independent evidence requirements in v2 manifests and protect them in plan locks
 type: feature
-created: '2026-12-20T04:59:43+08:00'
+created: '2026-12-19T21:16:58Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 123-00-verification-strength
   tags:
@@ -47,6 +50,8 @@ description: |
   changing only the kind cannot preserve old red evidence through an empty
   file/command delta. Treat missing legacy policy as empty. Keep outcome-only
   changes eligible for preservation and invalidate direct YAML tampering.
+  Reject explicit --preserve-red-evidence on changed verification policy
+  before rewriting the lock, even when the test command remains unchanged.
 
   Red: v2 currently rejects valid declarations and its typed model cannot
   round-trip them. Test the public loader, saver, schema CLI, lock status and
@@ -66,28 +71,44 @@ files:
     artifacts:
     - kind: test_function
       name: test_root_and_artifact_requirements_round_trip_without_inheritance
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_strict_schema_rejects_empty_duplicate_unknown_and_misplaced_requirements
       args: []
     - kind: test_function
       name: test_schema_cli_and_generated_reference_expose_the_same_policy
-      args: []
+      args:
+      - name: capsys
     - kind: test_function
       name: test_legacy_manifests_and_v1_conversion_keep_existing_defaults
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_pre_feature_schema_rejects_both_declaration_locations
       args: []
     - kind: test_function
       name: test_policy_tampering_breaks_lock_at_each_scope
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_policy_only_revisions_require_new_red_but_outcome_edits_do_not
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_verify_blocks_required_property_without_evidence
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
   edit:
   - path: maid_runner/core/types.py
     artifacts:
@@ -100,6 +121,8 @@ files:
       of: ArtifactSpec
       type: tuple[str, ...]
   scope:
+  - path: maid_runner/cli/commands/plan.py
+    reason: Reject explicit red preservation after a policy-only contract change.
   - path: maid_runner/schemas/manifest.v2.schema.json
     reason: Define and reference the closed verification object in both v2 locations.
   - path: maid_runner/core/manifest.py
@@ -114,9 +137,62 @@ files:
   - manifests/drafts/123-00-verification-strength.epic.yaml
   - maid_runner/cli/commands/schema.py
   - maid_runner/core/chain.py
-  - maid_runner/core/result.py
   - maid_runner/compat/v1_loader.py
   - tests/core/test_plan_lock_red_evidence.py
   - docs/reference/api.rst
 validate:
-- uv run python -m pytest -q tests/core/test_declare_verification_requirements.py
+- uv run python -m pytest -q tests/core/test_declare_verification_requirements.py tests/core/test_plan_lock_red_evidence.py
+outcome:
+  status: completed
+  summary: Added strict v2 evidence declarations with typed round trips and policy-aware red evidence
+    preservation.
+  lessons:
+  - lesson_type: test-design
+    summary: Compare policy at both scopes including overload signatures before automatic or explicit
+      red preservation. Validate containers before omitting empty defaults.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed schema compatibility, saving malformed values and pin replacement behavior. Independent
+      implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_verification_requirements.py
+    - tests/core/test_plan_lock_red_evidence.py
+    status: passed
+    summary: Declared test targets passed in assessed verification.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 400 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - d8f429a0
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T05:50:47+08:00'

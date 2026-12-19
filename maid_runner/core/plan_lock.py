@@ -910,6 +910,8 @@ def revision_preserves_red_evidence(
         ):
             return False
     new_contract = _manifest_contract(manifest, root)
+    if prior_contract.get("verification", []) != new_contract.get("verification", []):
+        return False
     if prior_contract.get("replaces_test_pins") != new_contract.get(
         "replaces_test_pins"
     ):
@@ -1629,9 +1631,34 @@ def _project_root_from_lock_path(lock_path: Path) -> Path:
         return Path(".")
 
 
+def _verification_contract(manifest: Manifest) -> list:
+    # File and command deltas do not distinguish policy-only revisions.
+    policy = (
+        [["manifest", list(manifest.verification_require)]]
+        if manifest.verification_require
+        else []
+    )
+    for spec in manifest.all_file_specs:
+        for artifact in spec.artifacts:
+            if artifact.verification_require:
+                policy.append(
+                    [
+                        "artifact",
+                        spec.path,
+                        artifact.kind.value,
+                        artifact.qualified_name,
+                        artifact.signature,
+                        list(artifact.verification_require),
+                    ]
+                )
+    return policy
+
+
 def _manifest_contract(manifest: Manifest, project_root: Path) -> dict:
     serialized_manifest = _manifest_to_dict(manifest)
+    policy = _verification_contract(manifest)
     return {
+        **({"verification": policy} if policy else {}),
         "artifacts": sorted(_artifact_declarations(manifest)),
         "files": {
             "create": sorted(file_spec.path for file_spec in manifest.files_create),

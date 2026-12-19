@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Resolve effective verification requirements and schedule attributable checks once
 type: feature
-created: '2026-12-20T04:59:44+08:00'
+created: '2026-12-19T21:18:39Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 123-00-verification-strength
   tags:
@@ -21,6 +24,8 @@ description: |
   producer runs. Keep that tuple independent of the reconciled requirements.
   Preserve both on all returns including early failure and delivery-stage
   aggregation. A missing observation cannot remove its expected identity.
+  Expose the ordered rows under requirements in CLI JSON for producer tests.
+  Use obligation fields plus origins, omitting raw command data.
   During this child append the temporary guard after the scheduled stages,
   so it cannot suppress execution under fail-fast.
 
@@ -115,10 +120,16 @@ files:
       args: []
     - kind: test_function
       name: test_handoff_runs_only_requested_runtime_and_knockout_targets
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_shared_profiles_and_declarations_schedule_compatible_producers_once
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_incompatible_contexts_and_overloads_keep_separate_attribution
       args: []
@@ -130,13 +141,20 @@ files:
       args: []
     - kind: test_function
       name: test_limits_stale_cache_and_fail_fast_preserve_unmet_rows
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_legacy_profiles_retain_existing_stage_selection
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_expected_ids_survive_missing_observations_and_early_returns
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
   edit:
   - path: maid_runner/core/result.py
     artifacts:
@@ -150,13 +168,11 @@ files:
       type: tuple[VerificationRequirement, ...]
   scope:
   - path: maid_runner/core/verification_obligation.py
-    reason: Extend allowed evidence kinds and stable scope checks for unsupported target sets and property
-      requests.
+    reason: Extend allowed evidence kinds and stable scope checks for unsupported target sets and property requests.
   - path: maid_runner/core/obligation_evidence.py
     reason: Project required rows and associate results without changing existing helper signatures.
   - path: maid_runner/cli/commands/verify.py
-    reason: Resolve active plans before execution and retain per-manifest evidence in normal and opt-in
-      runs.
+    reason: Resolve active plans before execution and retain per-manifest evidence in normal and opt-in runs.
   - path: maid_runner/cli/commands/validate.py
     reason: Pass selected coverage targets through the existing per-manifest adapter.
   - path: maid_runner/core/artifact_coverage.py
@@ -173,4 +189,58 @@ files:
   - maid_runner/core/_artifact_coverage_cache.py
   - tests/cli/test_verify_profiles.py
 validate:
-- uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py
+- uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py tests/cli/test_verify_profiles.py
+outcome:
+  status: completed
+  summary: Resolved profile and declaration requirements with scoped runtime and knockout scheduling and
+    separate planned and observed inventories.
+  lessons:
+  - lesson_type: test-design
+    summary: Canonicalize paths for planning and producer matching. Keep repeated commands intact during
+      execution and out of policy identity.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed stage origins, task selection, overload ownership and full versus scoped producer
+      attribution. Independent implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_resolve_verification_requirements.py
+    - tests/cli/test_verify_profiles.py
+    status: passed
+    summary: Declared test targets passed in assessed verification.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 400 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - d8f429a0
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T05:50:47+08:00'

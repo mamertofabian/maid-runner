@@ -11,7 +11,8 @@ _STATES = {"pending", "satisfied", "failed", "skipped", "unsupported", "inconclu
 _KINDS = {
     "stage": {"stage"},
     "command": {"command"},
-    "artifact": {"runtime", "knockout"},
+    "artifact": {"runtime", "knockout", "property"},
+    "manifest": {"runtime", "knockout", "property"},
 }
 
 

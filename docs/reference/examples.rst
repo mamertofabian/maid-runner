@@ -96,3 +96,47 @@ validation flows.
 
    registry = ValidatorRegistry.with_builtin_validators()
    print(sorted(registry.supported_extensions()))
+
+Verification requirements
+-------------------------
+
+The first release with verification strength support is required. MAID Runner
+2.30.0 and earlier cannot load these v2 declarations. Use ``maid schema --version 2``
+to check for the verification definition. The ``verification_require`` tuple on
+``Manifest`` and ``ArtifactSpec`` preserves local declaration order. Omission
+leaves the tuple empty. The supported kinds are structural, behavioral,
+runtime, knockout and property.
+
+.. code-block:: yaml
+
+   schema: "2"
+   type: feature
+   goal: Check prices
+   verification:
+     require: [runtime]
+   files:
+     edit:
+       - path: price.py
+         artifacts:
+           - kind: function
+             name: price
+             args: []
+             returns: int
+             verification:
+               require: [knockout]
+     read: [tests/test_price.py]
+   validate:
+     - python -m pytest tests/test_price.py
+
+Here handoff requires runtime execution for each production function and
+knockout detection for ``price``. Artifact declarations add to the manifest
+and profile gates. A passing structural check cannot replace either observation.
+Missing, skipped, failed, unsupported or inconclusive required evidence blocks
+verification. Property checks remain unsupported until a backend is available.
+
+Run ``maid verify --profile handoff --summary --obligations manifests/price.manifest.yaml --json``
+to inspect origins and results. The selected view retains the whole-run
+verdict. Store the report outside the project and use ``maid obligations``
+with ``--report`` for trusted local inspection. Policy reports use version 2.
+A successful gate returns 0, unmet requirements return 1 and invalid inspection
+input returns 2. Old reports cannot prove newly declared requirements.

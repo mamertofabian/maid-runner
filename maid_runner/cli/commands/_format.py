@@ -297,6 +297,14 @@ def _append_test_command_output(
             lines.append(f"    {line}")
 
 
+def _requirement_lines(rows):
+    return [
+        f"{r.obligation.obligation_id} {r.obligation.rule} {r.obligation.status} "
+        f"{ascii(r.obligation.diagnostic or '')} origins={ascii(r.origins)}"
+        for r in rows
+    ]
+
+
 def format_verify_result(
     result: VerificationResult,
     *,
@@ -309,6 +317,10 @@ def format_verify_result(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.requirements:
+            from maid_runner.core.verification_requirements import _records
+
+            payload["requirements"] = _records(result.requirements)
         return json.dumps(payload, indent=2)
 
     status = "PASS" if _verification_success(result) else "FAIL"
@@ -329,7 +341,7 @@ def format_verify_result(
         if details:
             lines.extend(f"    {line}" for line in details.splitlines())
 
-    return "\n".join(lines)
+    return "\n".join(lines + _requirement_lines(result.requirements))
 
 
 def format_verify_summary(
@@ -381,6 +393,10 @@ def format_verify_summary(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.requirements:
+            from maid_runner.core.verification_requirements import _records
+
+            payload["requirements"] = _records(result.requirements)
         return json.dumps(payload, indent=2)
 
     status = "PASS" if summary.success else "FAIL"
@@ -489,7 +505,7 @@ def format_verify_summary(
             if group.location:
                 lines.append(f"    {group.location}")
 
-    return "\n".join(lines)
+    return "\n".join(lines + _requirement_lines(result.requirements))
 
 
 def _append_test_result(
@@ -1493,14 +1509,25 @@ def format_coherence_result(
     return "\n".join(lines)
 
 
-def _format_obligations(data: dict, json_mode: bool, success: bool) -> str:
+def _format_obligations(
+    data: dict, json_mode: bool, success: bool, requirements=()
+) -> str:
     """Only render explicitly selected fields, including on blocking runs."""
     if json_mode:
-        return json.dumps({"success": success, "obligations": data}, indent=2)
+        output = {"success": success, "obligations": data}
+        if requirements:
+            from maid_runner.core.verification_requirements import _records
+
+            output["requirements"] = _records(requirements)
+        return json.dumps(output, indent=2)
     lines = ["VERIFICATION OBLIGATIONS: " + ascii(data["manifest"])]
     for r in data["records"]:
         lines.append(
             f"{r['obligation_id']} {r['scope']} {ascii(r['requirement'])} {r['evidence_kind']} {r['status']} {r['source'] or '-'} {r['diagnostic'] or ''}".rstrip()
         )
+        if r.get("origins"):
+            lines[-1] += " origins=" + ascii(r["origins"])
     lines.append(" ".join(f"{k}={v}" for k, v in data["counts"].items()))
+    if not success and data["version"] == 2:
+        lines.append("Verification requirements or run gates unmet")
     return "\n".join(lines)

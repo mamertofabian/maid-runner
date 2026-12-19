@@ -20,6 +20,7 @@ from maid_runner.cli.commands._format import (
     format_verify_summary,
     print_error,
 )
+from maid_runner.core.requirement_verdict import apply_verification_requirements
 from maid_runner.core.result import (
     ErrorCode,
     Location,
@@ -99,6 +100,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
         pytest_workers = (
             None if workers_explicit is False else getattr(args, "pytest_workers", None)
         )
+        from maid_runner.core.verification_requirements import _explicit_stages
+
         capture = _Capture(args) if view else None
         result = _run_verify(
             manifest_dir=args.manifest_dir,
@@ -129,6 +132,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
             knockout_allow_dirty=getattr(args, "knockout_allow_dirty", False),
             no_cache=getattr(args, "no_cache", False),
             **({"capture": capture} if view else {}),
+            profile=getattr(args, "profile", None),
+            explicit_stages=_explicit_stages(args),
         )
         delivery_provenance = None
         delivered_ref = getattr(args, "delivered", None)
@@ -139,10 +144,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 attestation_path=attestation_path,
                 project_root=Path("."),
             )
-            result = VerificationResult(
-                stages=(*result.stages, delivery_stage),
-                duration_ms=result.duration_ms,
-            )
+            result = replace(result, stages=(*result.stages, delivery_stage))
+        result = apply_verification_requirements(result)
         if capture is not None:
             output = capture.render(result, json_mode)
         else:
@@ -412,13 +415,15 @@ def run_verify(
     project_root: Union[str, Path],
     fail_on_scope_only: bool = False,
 ) -> VerificationResult:
-    return _run_verify(
-        manifest_dir=manifest_dir,
-        project_root=project_root,
-        check_assertions=True,
-        check_stubs=True,
-        fail_on_warnings=True,
-        fail_on_scope_only=fail_on_scope_only,
+    return apply_verification_requirements(
+        _run_verify(
+            manifest_dir=manifest_dir,
+            project_root=project_root,
+            check_assertions=True,
+            check_stubs=True,
+            fail_on_warnings=True,
+            fail_on_scope_only=fail_on_scope_only,
+        )
     )
 
 
@@ -451,6 +456,8 @@ def _run_verify(
     knockout_allow_dirty: bool = False,
     no_cache: bool = False,
     capture=None,
+    profile=None,
+    explicit_stages=(),
 ) -> VerificationResult:
     from maid_runner.core.chain import (
         _enter_manifest_chain_cache_scope,
@@ -459,7 +466,35 @@ def _run_verify(
 
     chain_outermost = _enter_manifest_chain_cache_scope()
     try:
-        return _run_verify_cached(
+        from maid_runner.core.chain import get_cached_manifest_chain
+        from maid_runner.core.verification_requirements import (
+            _RequirementRun,
+            _effective,
+            _has_policy,
+        )
+
+        root = Path(project_root)
+        directory = _manifest_dir_path(root, manifest_dir)
+        active = (
+            get_cached_manifest_chain(directory, root).active_manifests()
+            if directory.is_dir()
+            else []
+        )
+        policy = None
+        if any(_has_policy(m) for m in active):
+            manifests = [m for m in _effective(active) if _has_policy(m)]
+            stages = ["schema", "behavioral", "implementation", "tests"]
+            if artifact_coverage:
+                stages.append("artifact_coverage")
+            if knockout:
+                stages.append("knockout")
+            if require_plan_lock or require_red_evidence:
+                stages.append("plan_lock")
+            policy = _RequirementRun(
+                root, manifests, profile, explicit_stages, tuple(stages)
+            )
+        result = _run_verify_cached(
+            **({"policy": policy} if policy else {}),
             manifest_dir=manifest_dir,
             project_root=project_root,
             allow_empty=allow_empty,
@@ -488,6 +523,9 @@ def _run_verify(
             no_cache=no_cache,
             **({"capture": capture} if capture else {}),
         )
+        if policy:
+            result = policy.finish(result)
+        return result
     finally:
         _exit_manifest_chain_cache_scope(chain_outermost)
 
@@ -521,6 +559,7 @@ def _run_verify_cached(
     knockout_allow_dirty: bool = False,
     no_cache: bool = False,
     capture=None,
+    policy=None,
 ) -> VerificationResult:
     from maid_runner.core.types import ValidationMode
     from maid_runner.core.validate import ValidationEngine
@@ -553,8 +592,17 @@ def _run_verify_cached(
         return test_manifest_paths, test_scope_widening
 
     with engine.validation_cache_scope():
-        if capture is not None:
+        if capture is not None or policy:
             test_manifest_paths, test_scope_widening = select_tests()
+        if policy:
+            policy.prepare(test_manifest_paths)
+            artifact_coverage = artifact_coverage or bool(
+                policy.targets.get("artifact_coverage")
+            )
+            knockout = knockout or bool(policy.targets.get("knockout"))
+            # Aggregate cache hits cannot demonstrate per-owner attribution.
+            if policy.plans:
+                no_cache = True
         stages.append(
             _validation_stage(
                 "schema",
@@ -599,7 +647,7 @@ def _run_verify_cached(
         if not _should_continue(stages[-1], fail_fast):
             return _verification_result(stages, started)
 
-        if capture is None:
+        if capture is None and policy is None:
             test_manifest_paths, test_scope_widening = select_tests()
         if artifact_coverage:
             coverage_started = time.monotonic()
@@ -620,12 +668,16 @@ def _run_verify_cached(
                         _errors=(cached_report,),
                     )
                 else:
-                    evidence_run = _collect_artifact_coverage_evidence_run(
-                        root,
-                        manifest_dir,
-                        test_jobs=test_jobs,
-                        pytest_workers=pytest_workers,
-                        manifest_paths=test_manifest_paths,
+                    evidence_run = (
+                        None
+                        if policy and policy.targets.get("artifact_coverage")
+                        else _collect_artifact_coverage_evidence_run(
+                            root,
+                            manifest_dir,
+                            test_jobs=test_jobs,
+                            pytest_workers=pytest_workers,
+                            manifest_paths=test_manifest_paths,
+                        )
                     )
                     evidence = None if evidence_run is None else evidence_run.evidence
                     coverage_stage = _artifact_coverage_stage(
@@ -633,6 +685,7 @@ def _run_verify_cached(
                         manifest_dir,
                         evidence=evidence,
                         manifest_paths=test_manifest_paths,
+                        **({"policy": policy} if policy else {}),
                         **({"capture": capture} if capture else {}),
                     )
                     coverage_stage = replace(
@@ -666,6 +719,7 @@ def _run_verify_cached(
                     evidence=evidence,
                     manifest_paths=test_manifest_paths,
                     no_cache=no_cache,
+                    **({"policy": policy} if policy else {}),
                     **({"capture": capture} if capture else {}),
                 )
             )
@@ -1010,6 +1064,7 @@ def _artifact_coverage_stage(
     manifest_dir: str,
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
+    policy=None,
     capture=None,
 ) -> VerificationStageResult:
     started = time.monotonic()
@@ -1024,7 +1079,10 @@ def _artifact_coverage_stage(
             root,
             evidence=evidence,
             manifest_paths=manifest_paths,
+            **({"targets": policy.targets.get("artifact_coverage")} if policy else {}),
         )
+        if policy:
+            policy.coverage = reports
         if capture is not None:
             capture.coverage = capture.selected(reports)
         report = _merge_artifact_coverage_reports(reports.values())
@@ -1047,6 +1105,7 @@ def _knockout_stage(
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
     no_cache: bool = False,
+    policy=None,
     capture=None,
 ) -> VerificationStageResult:
     started = time.monotonic()
@@ -1071,6 +1130,8 @@ def _knockout_stage(
             )
         results = []
         errors = []
+        if policy and policy.targets.get("knockout"):
+            selected = tuple(policy.targets["knockout"].values())
         reports = run_knockout_batch(
             selected,
             root,
@@ -1081,6 +1142,8 @@ def _knockout_stage(
             max_processes=config.test_execution.max_processes,
             no_cache=no_cache,
         )
+        if policy:
+            policy.knockout = reports
         if capture is not None:
             capture.knockout = capture.selected(reports)
         for report in reports.values():

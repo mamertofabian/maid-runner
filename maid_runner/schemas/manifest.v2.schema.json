@@ -4,6 +4,7 @@
   "type": "object",
   "required": ["schema", "goal", "validate", "files"],
   "properties": {
+    "verification": { "$ref": "#/definitions/Verification" },
     "schema": {
       "type": "string",
       "const": "2"
@@ -384,10 +385,27 @@
       },
       "additionalProperties": false
     },
+    "Verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["require"],
+      "properties": {
+        "require": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["structural", "behavioral", "runtime", "knockout", "property"]
+          }
+        }
+      }
+    },
     "ArtifactSpec": {
       "type": "object",
       "required": ["kind", "name"],
       "properties": {
+        "verification": { "$ref": "#/definitions/Verification" },
         "kind": {
           "type": "string",
           "enum": ["class", "function", "method", "attribute", "interface", "type", "enum", "namespace", "test_function"]

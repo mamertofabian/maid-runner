@@ -177,6 +177,7 @@ class ArtifactSpec:
     default_hook: bool = False
     signature: Optional[str] = None
     replaces: Optional[str] = None
+    verification_require: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         _validate_artifact_signature(self.kind, self.signature)
@@ -279,6 +280,7 @@ class Manifest:
     removed_artifacts: tuple[RemovedArtifactSpec, ...] = ()
     outcome: Optional[OutcomeRecord] = None
     replaces_test_pins: tuple[TestPinReplacement, ...] = ()
+    verification_require: tuple[str, ...] = ()
 
     @property
     def all_file_specs(self) -> list[FileSpec]:

@@ -58,6 +58,8 @@ def build_failure_packet(
     ]
     if isinstance(validation, VerificationResult):
         for stage in validation.stages:
+            if stage.name == "requirements":
+                continue
             findings.extend(
                 (error, path, stage.name) for error, path in _stage_diagnostics(stage)
             )
@@ -85,13 +87,47 @@ def build_failure_packet(
         validation, tests, [(e, p) for e, p, _ in findings]
     )
 
+    policy = {}
+    diagnostics = _diagnostic_entries(findings)
+    if isinstance(validation, VerificationResult) and validation.requirements:
+        from .verification_requirements import _records
+
+        from .requirement_verdict import _RequirementFailure
+
+        # A corrupt observation can block even when the check was advisory.
+        # Follow the evaluated verdict instead of re-deriving it from flags.
+        unmet_ids = {
+            failure.obligation_id
+            for stage in validation.stages
+            if stage.name == "requirements"
+            for failure in stage._errors
+            if isinstance(failure, _RequirementFailure)
+        }
+        policy["requirements"] = _records(validation.requirements)
+        for item in policy["requirements"]:
+            if item["obligation_id"] not in unmet_ids:
+                continue
+            owner = item["manifest"]
+            failed_manifest_paths = sorted(set(failed_manifest_paths) | {owner})
+            diagnostics.append(
+                dict(
+                    stage="requirements",
+                    file=owner,
+                    code="verification.require",
+                    message=f"{item['rule']} {item['status']} {item['obligation_id']}",
+                    next_action="Check the declaration and rerun its evidence producer.",
+                    suggestion="Inspect maid obligations for the owning manifest.",
+                    line=None,
+                )
+            )
     return {
+        **policy,
         "packet_version": _PACKET_VERSION,
         "command": list(command),
         "exit_code": exit_code,
         "project_root": str(root),
         "manifest": _manifest_entries(failed_manifest_paths, root),
-        "diagnostics": _diagnostic_entries(findings),
+        "diagnostics": diagnostics,
         "test_output": [*_test_output_entries(tests), *failed_commands],
         "environment": {
             "maid_version": __version__,
@@ -130,6 +166,7 @@ def clear_failure_packet(path: Union[str, Path]) -> bool:
             "diagnostics": [],
             "test_output": [],
         }
+        cleared.pop("requirements", None)
         _write_packet_to_fd(fd, cleared)
         _require_path_still_matches_fd(packet_path, fd)
         return True
@@ -258,7 +295,13 @@ def _write_packet_to_fd(fd: int, packet: dict) -> None:
 def _is_failure_packet_payload(payload: object) -> bool:
     return (
         isinstance(payload, dict)
-        and set(payload) == _PACKET_KEYS
+        and (
+            set(payload) == _PACKET_KEYS
+            or (
+                set(payload) == _PACKET_KEYS | {"requirements"}
+                and isinstance(payload.get("requirements"), list)
+            )
+        )
         and payload.get("packet_version") == _PACKET_VERSION
     )
 

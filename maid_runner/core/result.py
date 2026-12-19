@@ -8,6 +8,7 @@ from enum import Enum
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from maid_runner.core.verification_requirements import VerificationRequirement
     from maid_runner.core._pytest_worker_execution import TestSchedulingNotice
 
 from maid_runner.core.types import TestStream, ValidationMode
@@ -356,3 +357,5 @@ class VerificationResult:
 
     stages: tuple[VerificationStageResult, ...]
     duration_ms: Optional[float] = None
+    expected_requirements: tuple[VerificationRequirement, ...] = ()
+    requirements: tuple[VerificationRequirement, ...] = ()

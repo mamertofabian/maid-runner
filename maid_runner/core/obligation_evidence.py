@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import PurePosixPath
 from dataclasses import replace
 
 from .artifact_coverage import ArtifactCoverageReport
@@ -76,7 +77,7 @@ def expected_obligations(
 
 def _artifact_key(item):
     return (
-        item.file_path,
+        PurePosixPath(item.file_path).as_posix(),
         item.artifact_kind,
         ".".join(filter(None, (item.parent_class, item.artifact_name))),
     )
@@ -90,11 +91,16 @@ def _unexplained_miss(report, coverage):
         positive = item.executed if coverage else item.detected
         if not positive:
             path, _, name = _artifact_key(item)
-            marker = f"'{name}'" if coverage else f"detection for {name} in {path}."
+            marker = (
+                f"'{name}'"
+                if coverage
+                else f"detection for {name} in {item.file_path}."
+            )
             misses.append((path, marker))
     for error in report.errors:
         if not error.location or not any(
-            error.location.file == path and marker in error.message
+            PurePosixPath(error.location.file).as_posix() == path
+            and marker in error.message
             for path, marker in misses
         ):
             return True
@@ -191,7 +197,7 @@ def reconcile_obligations(
     def project(row):
         if row.manifest_path != manifest.source_path:
             raise ValueError("Wrong manifest")
-        if row.status == "skipped":
+        if row.status in ("skipped", "unsupported"):
             return row
         name = (
             row.rule

@@ -25,6 +25,14 @@ from maid_runner.core._test_command_batching import (
     _normalize_batchable_test_command,
 )
 from maid_runner.core.verify_summary import build_verify_summary
+from maid_runner.core.verification_requirements import (
+    _effective,
+    _explicit_stages,
+    _has_policy,
+    _records,
+    resolve_verification_requirements,
+)
+from maid_runner.core.verification_obligation import order_obligations
 from ._format import _format_obligations
 
 _STATUSES = ("pending", "satisfied", "failed", "skipped", "unsupported", "inconclusive")
@@ -51,6 +59,7 @@ def _select(directory, target):
     path = Path(target).resolve(strict=True)
     path.relative_to(folder)
     active = ManifestChain(folder, root).active_manifests()
+    active = _effective(active) if any(_has_policy(m) for m in active) else active
     matches = [m for m in active if Path(m.source_path).resolve() == path]
     if len(matches) != 1 or sum(m.slug == matches[0].slug for m in active) != 1:
         raise ValueError("Expected one active manifest")
@@ -58,7 +67,12 @@ def _select(directory, target):
     # A repository stage can depend on any active command. Include even
     # excluded commands conservatively so replay needs no Git task query.
     commands = tuple(cmd for m in active for cmd in m.validate_commands)
-    return selected, commands
+    policies = tuple(
+        replace(m, source_path=Path(m.source_path).relative_to(root).as_posix())
+        for m in active
+        if _has_policy(m)
+    )
+    return selected, commands, policies
 
 
 def _options(args):
@@ -94,6 +108,19 @@ def _plan(manifest, options):
     stages.append("tests")
     if options["delivery_attestation"]:
         stages.append("delivery_attestation")
+    # Repeated identical commands have a single inspection identity. Keep all
+    # executions for reconciliation so repeated observations stay inconclusive.
+    if _has_policy(manifest):
+        acceptance = manifest.acceptance
+        if acceptance:
+            acceptance = replace(
+                acceptance, tests=tuple(dict.fromkeys(acceptance.tests))
+            )
+        manifest = replace(
+            manifest,
+            validate_commands=tuple(dict.fromkeys(manifest.validate_commands)),
+            acceptance=acceptance,
+        )
     return expected_obligations(manifest, tuple(stages), options["in_test_scope"])
 
 
@@ -210,7 +237,71 @@ def _record(row):
     }
 
 
-def _payload(manifest, options, rows, fingerprint, success=None):
+def _context(args, policies):
+    if not policies:
+        return None
+    return dict(
+        profile=getattr(args, "profile", None),
+        explicit=list(_explicit_stages(args)),
+        selected=[m.source_path for m in policies],
+    )
+
+
+def _policy_plan(policies, context, options):
+    if not policies:
+        if context is not None:
+            raise ValueError("Unexpected policy")
+        return ()
+    if not isinstance(context, dict) or set(context) != {
+        "profile",
+        "explicit",
+        "selected",
+    }:
+        raise ValueError("Invalid policy")
+    selected = context["selected"]
+    if (
+        not isinstance(selected, list)
+        or sorted(set(selected)) != sorted(selected)
+        or not set(selected) <= {m.source_path for m in policies}
+    ):
+        raise ValueError("Invalid selection")
+    explicit = context["explicit"]
+    if not isinstance(explicit, list) or not set(explicit) <= set(_OPTIONAL):
+        raise ValueError("Invalid stage origins")
+    stages = (
+        "schema",
+        "behavioral",
+        "implementation",
+        "tests",
+        *(
+            key
+            for key in ("artifact_coverage", "knockout", "plan_lock")
+            if options[key]
+        ),
+    )
+    rows = [
+        r
+        for m in policies
+        for r in resolve_verification_requirements(
+            m, stages, context["profile"], tuple(explicit), m.source_path in selected
+        )
+    ]
+    return tuple(sorted(rows, key=lambda r: r.obligation.obligation_id))
+
+
+def _merge_rows(manifest, rows, requirements):
+    merged = {row.obligation_id: row for row in rows}
+    for req in requirements:
+        row = req.obligation
+        if row.manifest_path == manifest.source_path:
+            merged[row.obligation_id] = row
+    return order_obligations(tuple(merged.values()))
+
+
+def _payload(
+    manifest, options, rows, fingerprint, success=None, context=None, requirements=()
+):
+    rows = _merge_rows(manifest, rows, requirements)
     data = dict(
         version=1,
         manifest=manifest.source_path,
@@ -218,6 +309,13 @@ def _payload(manifest, options, rows, fingerprint, success=None):
         records=[_record(row) for row in rows],
         counts={s: sum(r.status == s for r in rows) for s in _STATUSES},
     )
+    if context is not None:
+        data.update(version=2, policy=context)
+        origins = {r.obligation.obligation_id: list(r.origins) for r in requirements}
+        for item in data["records"]:
+            item["origins"] = origins.get(item["obligation_id"], [])
+        if fingerprint:
+            fingerprint = _digest([fingerprint, _records(requirements)])
     data["provenance"] = _digest([fingerprint, success, data]) if fingerprint else None
     return data
 
@@ -285,7 +383,10 @@ class _Capture:
     def __init__(self, args):
         from .verify import _git_metadata_available
 
-        self.manifest, self.commands = _select(args.manifest_dir, args.obligations)
+        self.manifest, self.commands, policies = _select(
+            args.manifest_dir, args.obligations
+        )
+        self.context = _context(args, policies)
         self.fail_fast = getattr(args, "fail_fast", True)
         self.options = _options(args)
         self.options["worktree_scope"] |= _git_metadata_available(Path.cwd())
@@ -295,6 +396,13 @@ class _Capture:
 
     def select(self, paths):
         if paths is not None:
+            if self.context:
+                selected = {Path(p).resolve() for p in paths}
+                self.context["selected"] = [
+                    name
+                    for name in self.context["selected"]
+                    if Path(name).resolve() in selected
+                ]
             self.options["in_test_scope"] = Path(
                 self.manifest.source_path
             ).resolve() in {Path(p).resolve() for p in paths}
@@ -331,8 +439,12 @@ class _Capture:
             summary.obligations,
             self.before if current else None,
             summary.success,
+            self.context,
+            result.requirements,
         )
-        return _format_obligations(payload, json_mode, summary.success)
+        return _format_obligations(
+            payload, json_mode, summary.success, result.requirements
+        )
 
 
 def _unique(pairs):
@@ -342,34 +454,86 @@ def _unique(pairs):
     return result
 
 
-def _read(path, manifest, commands):
+def _read(path, manifest, commands, policies):
     envelope = json.loads(path.read_text(), object_pairs_hook=_unique)
     if (
         not isinstance(envelope, dict)
-        or set(envelope) != {"success", "obligations"}
+        or set(envelope)
+        not in ({"success", "obligations"}, {"success", "obligations", "requirements"})
         or type(envelope["success"]) is not bool
     ):
         raise ValueError("Invalid verify envelope")
     report = envelope["obligations"]
+    for entries in (report["records"], envelope.get("requirements", [])):
+        if not isinstance(entries, list) or any(
+            not isinstance(item, dict)
+            or not isinstance(item.get("status"), str)
+            or (
+                item.get("diagnostic") is not None
+                and not isinstance(item["diagnostic"], str)
+            )
+            for item in entries
+        ):
+            raise ValueError("Invalid evidence records")
     options = report["plan"]
     planned = _plan(manifest, options)
+    context = report.get("policy")
+    expected_policy = _policy_plan(policies, context, options)
+    if bool(expected_policy) != ("requirements" in envelope):
+        raise ValueError("Invalid requirements envelope")
+    requirements = []
+    for req, saved in zip(
+        expected_policy, envelope.get("requirements", ()), strict=True
+    ):
+        row = req.obligation
+        if row.status in ("unsupported", "skipped") and saved["status"] != row.status:
+            raise ValueError("Inconsistent policy state")
+        source = row.source
+        if saved["status"] != "pending" and not source:
+            source = "artifact_coverage" if row.rule == "coverage" else row.rule
+        if saved["diagnostic"] == "Missing or inconsistent evidence":
+            source = "verification"
+        requirements.append(
+            replace(
+                req,
+                obligation=replace(
+                    row,
+                    status=saved["status"],
+                    source=source,
+                    diagnostic=saved["diagnostic"],
+                ),
+            )
+        )
+    if requirements and _digest(_records(requirements)) != _digest(
+        envelope["requirements"]
+    ):
+        raise ValueError("Invalid policy records")
+    if envelope["success"] and any(
+        r.obligation.required and r.obligation.status != "satisfied"
+        for r in requirements
+    ):
+        raise ValueError("Contradictory verdict")
+    planned = _merge_rows(manifest, planned, requirements)
     fingerprint = _fingerprint(manifest, commands)
     if not fingerprint:
         raise ValueError("Cannot establish freshness")
     rows = []
     for row, saved in zip(planned, report["records"], strict=True):
         status = saved["status"]
-        if row.status == "skipped" and status != "skipped":
+        if row.status in ("skipped", "unsupported") and status != row.status:
             raise ValueError("Invalid selection")
         if saved["source"] not in (
             None,
             "plan",
+            "verification",
             row.rule,
             "artifact_coverage",
             "tests",
             "knockout",
         ) or saved["diagnostic"] not in (
             None,
+            "No supported evidence producer or eligible target",
+            "Missing or inconsistent evidence",
             "Outside test selection",
             "Stage disabled",
             "Stage skipped",
@@ -388,30 +552,44 @@ def _read(path, manifest, commands):
         )
     # A skipped gate can have success=True on verify and still be unmet
     # for inspection. Bind the producer verdict separately from inspection.
-    expected = _payload(manifest, options, rows, fingerprint, envelope["success"])
+    expected = _payload(
+        manifest, options, rows, fingerprint, envelope["success"], context, requirements
+    )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")
-    return expected
+    return expected, requirements, envelope["success"]
 
 
 def cmd_obligations(args: argparse.Namespace) -> int:
     """Inspect one manifest without executing any validation commands."""
     try:
-        manifest, commands = _select(args.manifest_dir, args.manifest)
+        manifest, commands, policies = _select(args.manifest_dir, args.manifest)
         if args.report is not None:
             if not Path(args.report).is_file():
                 return _invalid(args)
-            data = _read(Path(args.report), manifest, commands)
+            data, requirements, success = _read(
+                Path(args.report), manifest, commands, policies
+            )
         else:
             options = _options(args)
             options["worktree_scope"] = any(
                 (p / ".git").exists() for p in (Path.cwd(), *Path.cwd().parents)
             )
-            data = _payload(manifest, options, _plan(manifest, options), None)
-        ok = all(
+            context = _context(args, policies)
+            requirements = _policy_plan(policies, context, options)
+            data = _payload(
+                manifest,
+                options,
+                _plan(manifest, options),
+                None,
+                context=context,
+                requirements=requirements,
+            )
+            success = True
+        ok = success and all(
             not r["required"] or r["status"] == "satisfied" for r in data["records"]
         )
-        print(_format_obligations(data, args.json, ok))
+        print(_format_obligations(data, args.json, ok, requirements))
         return 0 if ok else 1
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, IndexError):
         return _invalid(args)

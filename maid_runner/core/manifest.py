@@ -835,7 +835,22 @@ def save_manifest(manifest: Manifest, path: Union[str, Path]) -> None:
             f"use one of {', '.join(sorted(_SUFFIX_FORMATS))}"
         )
 
+    # An empty tuple alone means no declaration. Reject invalid containers
+    # before serialization can silently omit them or coerce them to lists.
+    declarations = [manifest.verification_require]
+    declarations.extend(
+        a.verification_require for f in manifest.all_file_specs for a in f.artifacts
+    )
+    if any(
+        not isinstance(items, tuple) or not all(isinstance(item, str) for item in items)
+        for items in declarations
+    ):
+        raise ValueError("verification_require must be a tuple of evidence kinds")
     data = _manifest_to_dict(manifest)
+    if any(declarations):
+        errors = validate_manifest_schema(data)
+        if errors:
+            raise ValueError("Invalid manifest: " + "; ".join(errors))
     if output_format == "json":
         # JSON has no comment syntax, so the self-describing banner is omitted.
         path.write_text(json.dumps(data, indent=2))
@@ -881,6 +896,7 @@ def _parse_manifest(data: dict, path: Path) -> Manifest:
     return Manifest(
         slug=slug,
         source_path=str(path.resolve()),
+        verification_require=tuple(data.get("verification", {}).get("require", ())),
         goal=data["goal"],
         validate_commands=validate_commands,
         files_create=files_create,
@@ -1041,6 +1057,7 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
         default_hook=data.get("default_hook", False),
         signature=data.get("signature"),
         replaces=data.get("replaces"),
+        verification_require=tuple(data.get("verification", {}).get("require", ())),
     )
 
 
@@ -1067,6 +1084,8 @@ def _manifest_to_dict(manifest: Manifest) -> dict:
         "schema": manifest.schema_version,
         "goal": manifest.goal,
     }
+    if manifest.verification_require:
+        data["verification"] = {"require": list(manifest.verification_require)}
     if manifest.task_type:
         data["type"] = manifest.task_type.value
     if manifest.description:
@@ -1215,6 +1234,8 @@ def _file_spec_to_dict(fs: FileSpec) -> dict:
 
 def _artifact_to_dict(spec: ArtifactSpec) -> dict:
     d: dict = {"kind": spec.kind.value, "name": spec.name}
+    if spec.verification_require:
+        d["verification"] = {"require": list(spec.verification_require)}
     if spec.description:
         d["description"] = spec.description
     if spec.of:
