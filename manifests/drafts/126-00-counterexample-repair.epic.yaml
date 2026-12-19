@@ -1,0 +1,65 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Generate, minimize and replay semantic failures during agent repair"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: planning
+  priority: medium
+  tags: [verification, rattle, counterexample-repair]
+description: |
+  Rattle verification roadmap, phase 3. Prerequisite epics: 125.
+  Split each numbered step into a child draft before implementation.
+
+  Larger domains need bounded search. Reproduction must survive implementation
+  edits while preserving the approved specification and behavioral tests.
+
+  126-01 Add explicit generated strategy with optional Hypothesis support,
+  seed, example and shrink budgets. Version and lock the policy. Generate only
+  eligible inputs. Report sampled counts separately. Missing backend is
+  unsupported, exhausted filtering is inconclusive. Never downgrade exhaustive.
+  126-02 Extend failure packets for both methods with scoped obligation ID,
+  contract digest, source identity, method and backend version, typed inputs,
+  expected property and actual result. Retain original and minimized witnesses
+  only after reproducing the same violation. Limit data to approved scalar
+  fixtures, bound output and mark redacted cases non-replayable.
+  126-03 Add maid replay <counterexample-id> resolving a local owned packet
+  against a selected trusted project and locked target. Validate identity,
+  types, bounds and preconditions before execution. Reject stale contracts,
+  unknown IDs and unsafe paths. Flag changed source as a fresh repair attempt.
+  126-04 Document the agent loop: replay, edit in scope, replay again, rerun
+  all required gates. Adding a permanent regression test uses plan revision.
+
+  Acceptance: feed the actual first result >= a violation from 125, (42,0),
+  through packet emission and replay. Separately lock a singleton domain
+  a in [42,42], b in [10,10] and run exhaustive verification to produce
+  a second packet. Replay (42,10) against the faulty maximum, observe zero and a
+  nonzero exit, then observe 42 and success after repair. A different remaining
+  violation still fails full verification. Test deterministic generated failure
+  on a guaranteed failing domain, absent extras, malformed packets and drift.
+temptations:
+  - risk: "Promise random discovery of a rare input."
+    instead: "Use fixed witnesses and deterministic generation fixtures."
+  - risk: "Execute a command supplied by packet data."
+    instead: "Resolve only the currently authorized artifact from the manifest."
+  - risk: "Let one successful replay clear the verdict."
+    instead: "Recompute all obligations from fresh evidence."
+files:
+  create:
+    - path: manifests/drafts/126-00-counterexample-repair.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: counterexample_repair_roadmap
+          of: manifest
+          type: draft epic
+          description: "Generate, minimize and replay semantic failures during agent repair"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+    - maid_runner/core/failure_packet.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/cli/commands/verify.py
+validate:
+  - uv run maid validate manifests/drafts/126-00-counterexample-repair.epic.yaml --mode schema --quiet

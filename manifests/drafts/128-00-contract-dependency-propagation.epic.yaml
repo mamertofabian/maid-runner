@@ -1,0 +1,66 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Invalidate dependent evidence when a semantic contract changes"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: planning
+  priority: low
+  tags: [verification, rattle, contract-dependency-propagation]
+description: |
+  Rattle verification roadmap, phase 4. Prerequisite epics: 125.
+  Split each numbered step into a child draft before implementation.
+
+  Module imports give conservative impact candidates. Exact caller discovery
+  and proof of caller compatibility remain future language-service work.
+
+  128-01 Compare canonical contract digests against an explicit baseline.
+  Include requirements, assumptions, bounds, strategy and rule changes.
+  Cover additions, removals, renames and supersession. Ignore formatting.
+  Treat unknown extensions conservatively, including transition rules when
+  127 lands. Missing baseline or unsupported inputs require wider verification.
+  128-02 Map changed artifacts to owning manifests and traverse reverse imports
+  and declared dependencies in both old and current graphs. Union affected
+  active manifests with cycle-safe deduplication. Show reason paths and label
+  observed calls separately. Dynamic or incomplete resolution widens scope.
+  128-03 Surface impact through assess and verify. Invalidate affected cached
+  evidence transitively and require current dependent checks before handoff.
+  Fall back to full active verification on uncertain scope or block explicitly
+  if it cannot run. Never change approved writable scope automatically.
+
+  Acceptance: change only a provider precondition in a chain with a diamond,
+  a cycle and a disconnected control. Recheck each reachable consumer once,
+  exclude the disconnected control from the impact set and block handoff on
+  one failing consumer. Repeat with a deleted edge, stale index, missing
+  baseline and a formatting-only edit. Formatting alone adds no semantic
+  impact. Independently require existing freshness checks for every reuse,
+  including unrelated evidence. A changed whole-project digest still forces
+  fresh evidence even with empty impact. Report impact without claiming proof.
+temptations:
+  - risk: "Equate an import with a call."
+    instead: "Report conservative candidates and edge provenance."
+  - risk: "Lose consumers after deletion."
+    instead: "Traverse both baseline and current reverse edges."
+  - risk: "Treat a partial graph as complete."
+    instead: "Widen verification or return inconclusive and block."
+files:
+  create:
+    - path: manifests/drafts/128-00-contract-dependency-propagation.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: contract_dependency_propagation_roadmap
+          of: manifest
+          type: draft epic
+          description: "Invalidate dependent evidence when a semantic contract changes"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+    - maid_runner/core/_dependency_index.py
+    - maid_runner/graph/builder.py
+    - maid_runner/graph/traversal.py
+    - maid_runner/core/change_assessment.py
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/cli/commands/verify.py
+validate:
+  - uv run maid validate manifests/drafts/128-00-contract-dependency-propagation.epic.yaml --mode schema --quiet

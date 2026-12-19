@@ -1,0 +1,156 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Inspect ordered obligations from a live verify summary or an explicit saved report
+type: feature
+created: '2026-12-20T04:11:22+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 122-00-verification-obligations
+  tags:
+  - verify
+  - obligations
+description: |
+  Requires 122-01 and 122-02. Add an opt-in view without changing verification
+  policy. Extend VerifySummary with a trailing obligations tuple defaulting to
+  empty. Populate it from the projection via immutable replacement. Preserve
+  existing constructors, ordinary text and JSON, profile selection, fail-fast,
+  failure packet behavior and verify exit codes. No new manifest syntax.
+
+  maid verify --summary --obligations <manifest> [--json] selects a view of
+  one active manifest, never a narrower execution scope. Reject the option
+  without --summary. Resolve expected stage names from the effective profile,
+  flags and scope before execution. Preserve per-manifest coverage and
+  knockout reports before merging in this opt-in path and validate freshness
+  at capture. Without attributable evidence (including aggregate cache hits),
+  render inconclusive. Keep repository stage labels explicit. Disclose task
+  exclusions as skipped and advisory for excluded commands. Pass effective
+  task membership and original argv mappings to 122-02. Derive from resolved
+  selection and actual results, never reverse-engineer synthetic batch
+  membership by string splitting. Preserve uncertainty where unavailable. Test
+  a live combined pytest batch, acceptance declaration and excluded task
+  manifest alongside a one-to-one executable rewrite. Never rerun producers.
+
+  maid obligations <manifest> [--report PATH] [--json] reads only local files.
+  Without a report plan the default verify stages and show pending
+  requirements. No implicit last run, code imports from the target, tests,
+  cache updates or packet writes. Reject missing, inactive, ambiguous or
+  escaping manifest paths. Exit 0 only when every required record is
+  satisfied, 1 for unmet requirements and 2 for invalid input. Optional rows
+  alone cannot cause exit 1.
+
+  Use the same obligations object in both JSON modes: version 1, selected
+  manifest, resolved plan, provenance, ordered records and counts for all six
+  statuses including zeros. Text shows IDs, scope, requirement, evidence kind,
+  source, status, bounded diagnostic and identical totals. Escape control
+  characters and omit raw argv, captured output, secrets and environment
+  values. Render the entire opt-in stdout and stderr from allowlisted fields,
+  including blocking failures and input errors. Never append legacy details or
+  echo arbitrary diagnostics. Use fixed reason labels. Inject a secret canary
+  into failing argv and captured output and assert absence across both
+  complete streams in text and JSON. Keep ordinary output unchanged. Persist
+  only command IDs and match locally reconstructed commands on read.
+
+  Accept only explicit trusted local verify JSON from the above opt-in mode.
+  Reject duplicate keys, unknown versions, invalid states, mismatched scopes,
+  missing or extra IDs and contradictory totals. Rebuild identities, plan and
+  required flags from current declarations and validated run options. Compare
+  contract, project content, selected commands, tool and environment
+  fingerprints against current values without executing project code. Use one
+  passive fingerprint before and after live verification and again on
+  inspection: hash project files using existing content selection semantics,
+  effective manifest bytes, normalized plan, runner version, resolved
+  executable bytes, lockfiles and relevant environment identity. Persist
+  digests only. Reject reuse on drift during the run or unverifiable identity.
+  Never invoke runtime environment probes, project interpreters, package
+  managers or project hooks on inspection. Place sentinel executables on PATH
+  for both valid and rejected report reads and verify no invocation or
+  filesystem mutation. Exercise a source mutation during live capture. Reject
+  drift or missing provenance with exit 2. Save test reports outside the
+  measured project. This is freshness validation, not authentication. Never
+  use imported reports to satisfy a verify gate or execute instructions from a
+  file.
+
+  Red: the new CLI is unknown and VerifySummary lacks obligations. Exercise
+  the public entry point, direct handler and summary value. Round-trip live
+  JSON from a temporary project, compare text and JSON on a six-state fixture,
+  check a no-report run leaves a sentinel command and tree untouched, and
+  compare verify with and without the view on both green and failing runs.
+temptations:
+- risk: Infer a green result from missing evidence.
+  instead: Reconstruct the inventory and fail inspection for pending required rows.
+- risk: Replay commands embedded in saved JSON.
+  instead: Validate the report against local declarations without execution.
+- risk: Expose command secrets in diagnostics.
+  instead: Use IDs, bounded labels and sanitized reasons.
+- risk: Change default verification output.
+  instead: Gate the new summary section on explicit selection and compare legacy fixtures.
+files:
+  create:
+  - path: maid_runner/cli/commands/obligations.py
+    artifacts:
+    - kind: function
+      name: cmd_obligations
+      args:
+      - name: args
+        type: argparse.Namespace
+      returns: int
+  - path: tests/cli/test_inspect_verification_obligations.py
+    artifacts:
+    - kind: test_function
+      name: test_inspection_without_report_is_read_only_and_pending
+      args: []
+    - kind: test_function
+      name: test_verify_summary_round_trips_ordered_obligations_and_counts
+      args: []
+    - kind: test_function
+      name: test_inspection_rejects_malformed_wrong_scope_and_stale_reports
+      args: []
+    - kind: test_function
+      name: test_obligation_view_preserves_verify_exits_and_default_output
+      args: []
+    - kind: test_function
+      name: test_inspection_distinguishes_required_and_advisory_rows
+      args: []
+    - kind: test_function
+      name: test_inspection_redacts_secrets_and_rejects_untrusted_paths
+      args: []
+    - kind: test_function
+      name: test_live_batch_and_excluded_commands_preserve_attribution
+      args: []
+    - kind: test_function
+      name: test_failing_opt_in_output_redacts_argv_and_captured_output
+      args: []
+    - kind: test_function
+      name: test_report_reads_are_passive_and_reject_live_content_drift
+      args: []
+  edit:
+  - path: maid_runner/core/verify_summary.py
+    artifacts:
+    - kind: attribute
+      name: obligations
+      of: VerifySummary
+      type: tuple[VerificationObligation, ...]
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: Register the inspection command, dispatch and opt-in verify option.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Capture scoped reports and plan context and attach the projection without changing execution.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Render the opt-in summary through the shared inspection presentation.
+  read:
+  - manifests/drafts/122-00-verification-obligations.epic.yaml
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/obligation_evidence.py
+  - maid_runner/core/result.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/test_runner.py
+  - maid_runner/cli/commands/validate.py
+  - maid_runner/core/worktree.py
+  - maid_runner/core/config.py
+validate:
+- uv run python -m pytest -q tests/cli/test_inspect_verification_obligations.py
