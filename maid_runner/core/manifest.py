@@ -1034,6 +1034,7 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
         test_details=test_details,
         default_hook=data.get("default_hook", False),
         signature=data.get("signature"),
+        replaces=data.get("replaces"),
     )
 
 
@@ -1218,6 +1219,8 @@ def _artifact_to_dict(spec: ArtifactSpec) -> dict:
         ]
     if spec.returns:
         d["returns"] = spec.returns
+    if spec.replaces is not None:
+        d["replaces"] = spec.replaces
     if spec.signature is not None:
         d["signature"] = spec.signature
     if spec.raises:

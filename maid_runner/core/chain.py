@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import re
@@ -47,6 +48,93 @@ def _created_utc_instant(created: str) -> datetime | None:
     if parsed.tzinfo is None:
         return None
     return parsed.astimezone(timezone.utc)
+
+
+def _has_replacements(manifest: Manifest) -> bool:
+    return any(
+        a.replaces is not None for fs in manifest.all_file_specs for a in fs.artifacts
+    )
+
+
+def _resolve_artifact_replacements(
+    manifests: list[Manifest],
+) -> tuple[set[tuple[str, str, str]], list[ValidationError]]:
+    """Resolve claims without changing source manifests, test pins or strictness."""
+    retired: set[tuple[str, str, str]] = set()
+    errors: list[ValidationError] = []
+    if not any(_has_replacements(m) for m in manifests):
+        return retired, errors
+
+    inactive = {slug for m in manifests for slug in m.supersedes}
+    active = [m for m in manifests if m.slug not in inactive]
+    slugs = Counter(m.slug for m in active)
+    # Implementation merges in chain order by file and contract key. Keep the
+    # latest owner, including unmarked edits, so older claims become stale.
+    latest: dict[tuple[str, str], tuple[str, ArtifactSpec]] = {}
+    for m in _sort_manifests(active):
+        counts = Counter(
+            (fs.path, a.contract_key()) for fs in m.all_file_specs for a in fs.artifacts
+        )
+        for fs in m.all_file_specs:
+            for a in fs.artifacts:
+                key = (fs.path, a.contract_key())
+                prior = latest.get(key)
+                if counts[key] == 1 and not fs.is_absent:
+                    latest[key] = (m.slug, a)
+                else:
+                    latest.pop(key, None)
+                if a.replaces is None:
+                    continue
+                if fs.mode != FileMode.EDIT or fs.is_absent:
+                    reason = (
+                        "only present files.edit artifacts can replace a declaration"
+                    )
+                elif counts[key] != 1 or slugs[m.slug] != 1:
+                    reason = "duplicate replacement declaration"
+                elif (
+                    slugs[a.replaces] != 1
+                    or prior is None
+                    or prior[0] != a.replaces
+                    or prior[1].kind != a.kind
+                    or prior[1].of != a.of
+                    or prior[1].name != a.name
+                    or prior[1].signature != a.signature
+                ):
+                    reason = "target must be the unique current declaration in a prior active manifest"
+                else:
+                    retired.add((a.replaces, *key))
+                    continue
+                errors.append(
+                    ValidationError(
+                        code=ErrorCode.SCHEMA_VALIDATION_ERROR,
+                        message=(
+                            f"Invalid replacement of {a.qualified_name!r} in "
+                            f"{fs.path!r} from {a.replaces!r}: {reason}"
+                        ),
+                        location=Location(file=m.source_path),
+                    )
+                )
+        for deleted in m.files_delete:
+            latest = {
+                key: owner for key, owner in latest.items() if key[0] != deleted.path
+            }
+    return retired, errors
+
+
+def _coherence_declarations(
+    manifests: list[Manifest],
+) -> dict[tuple[str, str], list[tuple[str, ArtifactSpec]]]:
+    retired, _ = _resolve_artifact_replacements(manifests)
+    groups: dict[tuple[str, str], list[tuple[str, ArtifactSpec]]] = {}
+    for m in manifests:
+        for fs in m.all_file_specs:
+            for art in fs.artifacts:
+                if retired and (m.slug, fs.path, art.contract_key()) in retired:
+                    continue
+                groups.setdefault((fs.path, art.qualified_name), []).append(
+                    (m.slug, art)
+                )
+    return groups
 
 
 class ManifestChain:
@@ -124,7 +212,9 @@ class ManifestChain:
 
     def _with_selected_draft(self, manifest: Manifest) -> ManifestChain:
         """Return an isolated proposed view for one selected superseding draft."""
-        if not manifest.supersedes or not manifest.source_path:
+        if not manifest.source_path or not (
+            manifest.supersedes or _has_replacements(manifest)
+        ):
             return self
         source_path = Path(manifest.source_path)
         if not source_path.is_absolute():
@@ -599,6 +689,7 @@ class ManifestChain:
             + self._detect_unmarked_inactive_manifests()
             + self.lifecycle_metadata_diagnostics()
             + self.validate_supersession_integrity()
+            + _resolve_artifact_replacements(self.active_manifests())[1]
             + self._detect_mixed_ordering()
             + self._detect_duplicate_sequence()
             + self._detect_non_monotonic_sequence()

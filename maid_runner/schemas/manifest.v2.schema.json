@@ -391,6 +391,11 @@
         "returns": {
           "type": "string"
         },
+        "replaces": {
+          "type": "string",
+          "pattern": "^[^/\\\\\\s]+$",
+          "description": "On a files.edit artifact, the prior active manifest slug declaring this same file, kind, owner, name and overload."
+        },
         "signature": {
           "type": "string",
           "minLength": 1,

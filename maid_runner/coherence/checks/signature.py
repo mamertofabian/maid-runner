@@ -5,6 +5,7 @@ Spec: 08-coherence-module.md - coherence/checks/signature.py
 
 from __future__ import annotations
 
+from maid_runner.core.chain import _coherence_declarations
 from maid_runner.core.types import ArtifactKind, ArtifactSpec, Manifest
 from maid_runner.coherence.result import (
     CoherenceIssue,
@@ -33,13 +34,7 @@ class SignatureCheck(BaseCheck):
     ) -> list[CoherenceIssue]:
         issues: list[CoherenceIssue] = []
 
-        # Group artifacts by (file, qualified_name)
-        artifacts_by_key: dict[tuple[str, str], list[tuple[str, ArtifactSpec]]] = {}
-        for m in manifests:
-            for fs in m.all_file_specs:
-                for art in fs.artifacts:
-                    key = (fs.path, art.qualified_name)
-                    artifacts_by_key.setdefault(key, []).append((m.slug, art))
+        artifacts_by_key = _coherence_declarations(manifests)
 
         for (file_path, qname), entries in artifacts_by_key.items():
             if len(entries) <= 1:

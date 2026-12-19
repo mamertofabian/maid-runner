@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from itertools import combinations
 
+from maid_runner.core.chain import _coherence_declarations
 from maid_runner.core.types import ArtifactSpec, Manifest
 from maid_runner.coherence.result import (
     CoherenceIssue,
@@ -43,13 +44,7 @@ class DuplicateCheck(BaseCheck):
             for slug in m.supersedes:
                 superseded_by[slug] = m.slug
 
-        # Group artifact declarations by (file, artifact_name)
-        declarations: dict[tuple[str, str], list[tuple[str, ArtifactSpec]]] = {}
-        for m in manifests:
-            for fs in m.all_file_specs:
-                for art in fs.artifacts:
-                    key = (fs.path, art.qualified_name)
-                    declarations.setdefault(key, []).append((m.slug, art))
+        declarations = _coherence_declarations(manifests)
 
         for (file_path, art_name), entries in declarations.items():
             if len(entries) <= 1:

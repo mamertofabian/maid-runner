@@ -1694,6 +1694,8 @@ def _artifact_declarations(manifest: Manifest) -> set[str]:
             declarations.add(f"{prefix}:kind={artifact.kind.value}")
             if artifact.of is not None:
                 declarations.add(f"{prefix}:of={artifact.of}")
+            if artifact.replaces is not None:
+                declarations.add(f"{prefix}:replaces={artifact.replaces}")
             if artifact.signature is not None:
                 declarations.add(f"{prefix}:signature={artifact.signature}")
             if artifact.returns is not None:

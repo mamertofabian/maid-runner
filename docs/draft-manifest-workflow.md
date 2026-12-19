@@ -434,3 +434,66 @@ it before rewriting the contract.
 The goal is not to predict every implementation detail upfront. The goal is to
 make the known plan enumerable, reviewable, and machine-checkable before each
 piece becomes an active MAID contract.
+
+## Replace one declaration in an add-on
+
+Use `replaces` on a v2 `files.edit` artifact when its contract changes but
+the symbol remains. For example, if the active manifest `coverage` declares
+`add_coverage(body: CoverageIn)`, this draft changes the input type.
+
+```yaml
+schema: '2'
+goal: Accept the new coverage creation input.
+type: feature
+created: '2026-12-19T12:00:00Z'
+files:
+  edit:
+    - path: app/coverage.py
+      artifacts:
+        - kind: function
+          name: add_coverage
+          replaces: coverage
+          args:
+            - {name: body, type: CoverageCreate}
+          returns: Coverage
+  read:
+    - tests/test_create_coverage.py
+validate:
+  - python -m pytest -q tests/test_create_coverage.py
+```
+
+Use the current declaration's manifest slug without its directory or suffix.
+The file, kind, name, owner (`of`) and exact overload (`signature`) must match.
+Write the complete new declaration. A parameter rename goes in `args` too.
+Use a later chain position and target the most recent declaration, including
+any intervening edit. Missing, ambiguous, inactive and stale targets fail
+validation. Two add-ons cannot both replace the same declaration. A subsequent
+change should target the first add-on.
+
+Keep the original tests and lock intact. Add a focused test that fails on
+the old implementation and exercises the replacement. For a draft named
+`create-coverage`, run the following commands after confirming that failure.
+Obtain plan approval before locking.
+
+```sh
+uv run maid validate manifests/drafts/create-coverage.manifest.yaml --mode behavioral
+uv run maid plan lock manifests/drafts/create-coverage.manifest.yaml
+uv run maid manifest promote manifests/drafts/create-coverage.manifest.yaml
+# Implement the change, then check the combined contract.
+uv run maid validate --coherence
+uv run maid verify --since "$baseline" --require-plan-lock --require-red-evidence
+```
+
+The earlier manifest stays active, including sibling artifacts, strict file
+checks, scope and test pins. Other declarations still participate in coherence
+checks. An unmarked breaking change still warns. Compatible trailing defaulted
+arguments need no marker.
+
+If an earlier pinned test changes, verification can report E701. Restore the
+original test and put new behavior in a separate test file where possible.
+If the old test must change, use full manifest supersession for the affected
+historical contracts. Carry forward surviving declarations and test obligations,
+review the changed pins, and capture fresh red evidence before implementation.
+Use full supersession for moves, symbol renames or overload identity changes
+as well. Use `removed_artifacts` for actual symbol removal and `files.delete`
+for deleting a file.

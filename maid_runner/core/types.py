@@ -176,6 +176,7 @@ class ArtifactSpec:
     test_details: Optional[TestFunctionDetails] = None
     default_hook: bool = False
     signature: Optional[str] = None
+    replaces: Optional[str] = None
 
     def __post_init__(self) -> None:
         _validate_artifact_signature(self.kind, self.signature)
