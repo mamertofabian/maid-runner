@@ -1491,3 +1491,16 @@ def format_coherence_result(
         lines.append(f"  {sev}{loc} {issue.message}")
 
     return "\n".join(lines)
+
+
+def _format_obligations(data: dict, json_mode: bool, success: bool) -> str:
+    """Only render explicitly selected fields, including on blocking runs."""
+    if json_mode:
+        return json.dumps({"success": success, "obligations": data}, indent=2)
+    lines = ["VERIFICATION OBLIGATIONS: " + ascii(data["manifest"])]
+    for r in data["records"]:
+        lines.append(
+            f"{r['obligation_id']} {r['scope']} {ascii(r['requirement'])} {r['evidence_kind']} {r['status']} {r['source'] or '-'} {r['diagnostic'] or ''}".rstrip()
+        )
+    lines.append(" ".join(f"{k}={v}" for k, v in data["counts"].items()))
+    return "\n".join(lines)

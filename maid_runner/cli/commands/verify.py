@@ -51,6 +51,12 @@ _ADVISORY_CHAIN_WARNING_CODES = frozenset(
 
 def cmd_verify(args: argparse.Namespace) -> int:
     json_mode = getattr(args, "json", False)
+    view = getattr(args, "obligations", None) is not None
+    if view:
+        from .obligations import _Capture, _invalid
+
+        if not args.summary:
+            return _invalid(args)
     profile_report: str | None = None
     try:
         from maid_runner.core.verify_profiles import apply_verify_profile
@@ -93,6 +99,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
         pytest_workers = (
             None if workers_explicit is False else getattr(args, "pytest_workers", None)
         )
+        capture = _Capture(args) if view else None
         result = _run_verify(
             manifest_dir=args.manifest_dir,
             project_root=".",
@@ -121,6 +128,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
             knockout_limit=getattr(args, "knockout_limit", None),
             knockout_allow_dirty=getattr(args, "knockout_allow_dirty", False),
             no_cache=getattr(args, "no_cache", False),
+            **({"capture": capture} if view else {}),
         )
         delivery_provenance = None
         delivered_ref = getattr(args, "delivered", None)
@@ -135,30 +143,38 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 stages=(*result.stages, delivery_stage),
                 duration_ms=result.duration_ms,
             )
-        formatter = (
-            format_verify_summary
-            if getattr(args, "summary", False)
-            else format_verify_result
-        )
-        output = _mark_profile_output(
-            _mark_strict_preview_output(
-                formatter(result, json_mode=json_mode),
-                enabled=strict_preview,
+        if capture is not None:
+            output = capture.render(result, json_mode)
+        else:
+            formatter = (
+                format_verify_summary
+                if getattr(args, "summary", False)
+                else format_verify_result
+            )
+            output = _mark_profile_output(
+                _mark_strict_preview_output(
+                    formatter(result, json_mode=json_mode),
+                    enabled=strict_preview,
+                    json_mode=json_mode,
+                ),
+                report=profile_report,
                 json_mode=json_mode,
-            ),
-            report=profile_report,
-            json_mode=json_mode,
-        )
-        if json_mode and delivery_provenance is not None:
-            payload = json.loads(output) if output else {}
-            payload["delivery_provenance"] = delivery_provenance
-            output = json.dumps(payload, indent=2)
-        print(output)
+            )
+            if json_mode and delivery_provenance is not None:
+                payload = json.loads(output) if output else {}
+                payload["delivery_provenance"] = delivery_provenance
+                output = json.dumps(payload, indent=2)
+        if not view:
+            print(output)
         exit_code = 0 if _result_success(result) else 1
         if not _write_sarif_report_if_requested(args, result):
-            return 2
+            return _invalid(args) if view else 2
+        if view:
+            print(output)
         return _finalize_packet(args, exit_code, result)
     except Exception as exc:
+        if view:
+            return _invalid(args)
         print_error(
             _attribute_to_profile(str(exc), report=profile_report, json_mode=json_mode),
             json_mode=json_mode,
@@ -336,6 +352,8 @@ def _write_sarif_report_if_requested(args, result: VerificationResult) -> bool:
         write_sarif_report(build_sarif_report(result), output_path)
         return True
     except Exception as exc:
+        if getattr(args, "obligations", None) is not None:
+            return False
         print_error(
             f"Failed to write SARIF report at {output_path}: {exc}",
             json_mode=getattr(args, "json", False),
@@ -359,7 +377,11 @@ def _finalize_packet(args, exit_code: int, result: VerificationResult) -> int:
             clear_failure_packet(packet_path)
         except Exception as exc:
             print_error(
-                f"Failed to clear failure packet at {packet_path}: {exc}",
+                (
+                    "Invalid output destination"
+                    if getattr(args, "obligations", None) is not None
+                    else f"Failed to clear failure packet at {packet_path}: {exc}"
+                ),
                 json_mode=False,
             )
             return 2
@@ -375,7 +397,11 @@ def _finalize_packet(args, exit_code: int, result: VerificationResult) -> int:
         write_failure_packet(packet, packet_path)
     except Exception as exc:
         print_error(
-            f"Failed to prepare failure packet at {packet_path}: {exc}",
+            (
+                "Invalid output destination"
+                if getattr(args, "obligations", None) is not None
+                else f"Failed to prepare failure packet at {packet_path}: {exc}"
+            ),
             json_mode=False,
         )
     return exit_code
@@ -424,6 +450,7 @@ def _run_verify(
     knockout_limit: int | None = None,
     knockout_allow_dirty: bool = False,
     no_cache: bool = False,
+    capture=None,
 ) -> VerificationResult:
     from maid_runner.core.chain import (
         _enter_manifest_chain_cache_scope,
@@ -459,6 +486,7 @@ def _run_verify(
             knockout_limit=knockout_limit,
             knockout_allow_dirty=knockout_allow_dirty,
             no_cache=no_cache,
+            **({"capture": capture} if capture else {}),
         )
     finally:
         _exit_manifest_chain_cache_scope(chain_outermost)
@@ -492,6 +520,7 @@ def _run_verify_cached(
     knockout_limit: int | None = None,
     knockout_allow_dirty: bool = False,
     no_cache: bool = False,
+    capture=None,
 ) -> VerificationResult:
     from maid_runner.core.types import ValidationMode
     from maid_runner.core.validate import ValidationEngine
@@ -503,7 +532,29 @@ def _run_verify_cached(
     evidence: RuntimeEvidenceBundle | None = None
     evidence_run: RuntimeEvidenceRun | None = None
 
+    def select_tests():
+        test_manifest_paths = None
+        test_scope_widening: list[ValidationError] = []
+        if _should_scope_tests_to_task(
+            test_scope=test_scope,
+            file_tracking_scope=file_tracking_scope,
+            plan_lock_scope=plan_lock_scope,
+        ):
+            test_manifest_paths = _task_scoped_test_manifest_paths(
+                root,
+                manifest_dir,
+                since,
+                base_ref,
+                widening=test_scope_widening,
+            )
+
+        if capture is not None:
+            capture.select(test_manifest_paths)
+        return test_manifest_paths, test_scope_widening
+
     with engine.validation_cache_scope():
+        if capture is not None:
+            test_manifest_paths, test_scope_widening = select_tests()
         stages.append(
             _validation_stage(
                 "schema",
@@ -548,21 +599,8 @@ def _run_verify_cached(
         if not _should_continue(stages[-1], fail_fast):
             return _verification_result(stages, started)
 
-        test_manifest_paths = None
-        test_scope_widening: list[ValidationError] = []
-        if _should_scope_tests_to_task(
-            test_scope=test_scope,
-            file_tracking_scope=file_tracking_scope,
-            plan_lock_scope=plan_lock_scope,
-        ):
-            test_manifest_paths = _task_scoped_test_manifest_paths(
-                root,
-                manifest_dir,
-                since,
-                base_ref,
-                widening=test_scope_widening,
-            )
-
+        if capture is None:
+            test_manifest_paths, test_scope_widening = select_tests()
         if artifact_coverage:
             coverage_started = time.monotonic()
             try:
@@ -595,6 +633,7 @@ def _run_verify_cached(
                         manifest_dir,
                         evidence=evidence,
                         manifest_paths=test_manifest_paths,
+                        **({"capture": capture} if capture else {}),
                     )
                     coverage_stage = replace(
                         coverage_stage,
@@ -627,6 +666,7 @@ def _run_verify_cached(
                     evidence=evidence,
                     manifest_paths=test_manifest_paths,
                     no_cache=no_cache,
+                    **({"capture": capture} if capture else {}),
                 )
             )
             if not _should_continue(stages[-1], fail_fast):
@@ -970,6 +1010,7 @@ def _artifact_coverage_stage(
     manifest_dir: str,
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
+    capture=None,
 ) -> VerificationStageResult:
     started = time.monotonic()
     try:
@@ -978,14 +1019,15 @@ def _artifact_coverage_stage(
             _run_artifact_coverage_by_manifest,
         )
 
-        report = _merge_artifact_coverage_reports(
-            _run_artifact_coverage_by_manifest(
-                manifest_dir,
-                root,
-                evidence=evidence,
-                manifest_paths=manifest_paths,
-            ).values()
+        reports = _run_artifact_coverage_by_manifest(
+            manifest_dir,
+            root,
+            evidence=evidence,
+            manifest_paths=manifest_paths,
         )
+        if capture is not None:
+            capture.coverage = capture.selected(reports)
+        report = _merge_artifact_coverage_reports(reports.values())
         return VerificationStageResult(
             name="artifact_coverage",
             success=report.success,
@@ -1005,6 +1047,7 @@ def _knockout_stage(
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
     no_cache: bool = False,
+    capture=None,
 ) -> VerificationStageResult:
     started = time.monotonic()
     try:
@@ -1038,6 +1081,8 @@ def _knockout_stage(
             max_processes=config.test_execution.max_processes,
             no_cache=no_cache,
         )
+        if capture is not None:
+            capture.knockout = capture.selected(reports)
         for report in reports.values():
             results.extend(report.results)
             errors.extend(report.errors)

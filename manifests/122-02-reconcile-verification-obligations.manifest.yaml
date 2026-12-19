@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Reconcile planned checks with attributed verification evidence without running producers
 type: feature
-created: '2026-12-20T04:11:22+08:00'
+created: '2026-12-19T20:20:26Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 122-00-verification-obligations
   tags:
@@ -22,13 +25,18 @@ description: |
   advisory command rows for validate and acceptance declarations by stream,
   and advisory artifact rows for coverage and knockout on declared present
   production functions and methods. Keep optional artifact rows even when the
-  corresponding stage is disabled. Exclude removed and test artifacts. Use the
-  manifest's relative source path, exact qualified names and signatures. Only
+  corresponding stage is disabled. Exclude removed and test artifacts.
+  Use coverage and knockout as artifact rules, implementation and acceptance
+  as command rules. E307 on a stage means unsupported artifact evidence.
+  Use the manifest's relative source path, exact qualified names and signatures. Only
   the tests stage gates test success today. Acceptance commands are skipped
   because ordinary verify omits that stream. When in_test_scope is false, mark
   implementation commands skipped too. Preserve explicit omissions during
   reconciliation. Reject empty plans, duplicate keys and ambiguous command
   identities.
+
+  Set tests_completed to true for a completed test batch even if some commands
+  failed under --keep-going. Default false for interrupted batches.
 
   reconcile_obligations consumes that pending inventory, a VerificationResult
   and optional per-manifest evidence. Callers pass only reports selected by
@@ -103,6 +111,8 @@ files:
         type: bool
       - name: command_origins
         type: tuple[tuple[tuple[str, ...], ...], ...]
+      - name: tests_completed
+        type: bool
       returns: tuple[VerificationObligation, ...]
   - path: tests/core/test_reconcile_verification_obligations.py
     artifacts:
@@ -127,6 +137,9 @@ files:
     - kind: test_function
       name: test_negative_findings_with_harness_or_execution_errors_are_inconclusive
       args: []
+    - kind: test_function
+      name: test_attribution_preserves_overloads_and_fail_fast_command_identity
+      args: []
   read:
   - manifests/drafts/122-00-verification-obligations.epic.yaml
   - maid_runner/core/verification_obligation.py
@@ -140,3 +153,56 @@ files:
   - maid_runner/cli/commands/validate.py
 validate:
 - uv run python -m pytest -q tests/core/test_reconcile_verification_obligations.py
+outcome:
+  status: completed
+  summary: Projected stage, command, coverage and knockout evidence without changing the existing gate
+    policy.
+  lessons:
+  - lesson_type: test-design
+    summary: Check proof diagnostics, completeness and declaration identity before interpreting a boolean
+      result.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed overload attribution, partial reports, negative findings and conflicting proof diagnostics.
+      Independent implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_reconcile_verification_obligations.py
+    status: passed
+    summary: 8 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 397 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - be8acc4d
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T04:50:12+08:00'

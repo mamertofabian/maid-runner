@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Give verification obligations stable scoped identities and explicit evidence states
 type: feature
-created: '2026-12-20T04:11:22+08:00'
+created: '2026-12-19T20:19:36Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 122-00-verification-obligations
   tags:
@@ -144,3 +147,56 @@ files:
   - maid_runner/core/result.py
 validate:
 - uv run python -m pytest -q tests/core/test_verification_obligation_identity.py
+outcome:
+  status: completed
+  summary: Added immutable verification obligations with normalized versioned identities and deterministic
+    ordering.
+  lessons:
+  - lesson_type: test-design
+    summary: Keep paths project-relative and encode argv as a sequence so relocation and token boundaries
+      remain testable.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed stable identity, observation independence, and duplicate rejection. Independent
+      implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_verification_obligation_identity.py
+    status: passed
+    summary: 4 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 397 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - be8acc4d
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T04:50:12+08:00'

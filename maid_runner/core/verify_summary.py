@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
+from maid_runner.core.verification_obligation import VerificationObligation
 from maid_runner.core.result import (
     Severity,
     ValidationError,
@@ -42,6 +43,7 @@ class VerifySummary:
     raw_warning_count: int
     raw_info_count: int
     recovery_groups: tuple[VerifyRecoveryGroup, ...] = ()
+    obligations: tuple[VerificationObligation, ...] = ()
 
 
 def build_verify_summary(result: VerificationResult) -> VerifySummary:

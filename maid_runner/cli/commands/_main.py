@@ -126,6 +126,22 @@ def build_parser() -> argparse.ArgumentParser:
     _register_test_parser(sub)
     _register_pgtap_parser(sub)
     _register_verify_parser(sub)
+    view = sub.add_parser(
+        "obligations", help="Inspect verification obligations without running checks"
+    )
+    view.add_argument("manifest", help="Active manifest path")
+    view.add_argument(
+        "--manifest-dir",
+        action=_StoreManifestDirExplicit,
+        default="manifests",
+        help="Directory of active manifests",
+    )
+    view.add_argument("--report", help="Trusted local verify summary JSON")
+    view.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the versioned obligation report as JSON",
+    )
     _register_assess_parser(sub)
     _register_plan_parser(sub)
     _register_task_parser(sub)
@@ -412,6 +428,11 @@ def _register_verify_parser(sub: argparse._SubParsersAction) -> None:
     )
 
     p = sub.add_parser("verify", help="Run the full MAID verification gate")
+    p.add_argument(
+        "--obligations",
+        metavar="MANIFEST",
+        help="Show verification obligations with --summary",
+    )
     p.set_defaults(test_jobs_explicit=False, pytest_workers_explicit=False)
     p.add_argument(
         "--profile",
@@ -1884,7 +1905,27 @@ def _register_audit_parser(sub: argparse._SubParsersAction) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    tokens = sys.argv[1:] if argv is None else argv
+    private_view = tokens[:1] == ["obligations"] or (
+        tokens[:1] == ["verify"]
+        and any(token.split("=", 1)[0] == "--obligations" for token in tokens)
+    )
+    if private_view:
+        # argparse normally includes rejected argument values in its error.
+        from contextlib import redirect_stderr
+        from io import StringIO
+
+        try:
+            with redirect_stderr(StringIO()):
+                args = parser.parse_args(tokens)
+        except SystemExit as exc:
+            if exc.code == 0:
+                return 0
+            from .obligations import _invalid
+
+            return _invalid(argparse.Namespace(json="--json" in tokens))
+    else:
+        args = parser.parse_args(argv)
     args._maid_argv = list(sys.argv if argv is None else ["maid", *argv])
 
     if not args.command:
@@ -1897,6 +1938,7 @@ def main(argv: list[str] | None = None) -> int:
         "test": "_cmd_test",
         "pgtap": "_cmd_pgtap",
         "verify": "_cmd_verify",
+        "obligations": "_cmd_obligations",
         "assess": "_cmd_assess",
         "plan": "_cmd_plan",
         "task": "_cmd_task",
@@ -1939,6 +1981,7 @@ def main(argv: list[str] | None = None) -> int:
         test as test_mod,
         pgtap as pgtap_mod,
         verify as verify_mod,
+        obligations as obligations_mod,
         assess as assess_mod,
         plan as plan_mod,
         task as task_mod,
@@ -1973,6 +2016,7 @@ def main(argv: list[str] | None = None) -> int:
         "_cmd_test": test_mod.cmd_test,
         "_cmd_pgtap": pgtap_mod.cmd_pgtap,
         "_cmd_verify": verify_mod.cmd_verify,
+        "_cmd_obligations": obligations_mod.cmd_obligations,
         "_cmd_assess": assess_mod.cmd_assess,
         "_cmd_plan": plan_mod.cmd_plan,
         "_cmd_task": task_mod.cmd_task,
@@ -2006,7 +2050,7 @@ def main(argv: list[str] | None = None) -> int:
     handler = handlers[handler_name]
     try:
         directory_wide = (
-            args.command == "verify"
+            args.command in ("verify", "obligations")
             or (args.command == "validate" and args.manifest_path is None)
             or (args.command == "test" and args.manifest is None)
         )
@@ -2016,6 +2060,8 @@ def main(argv: list[str] | None = None) -> int:
             args.manifest_dir = load_config(".").manifest_dir
         return handler(args)
     except Exception as e:
+        if args.command == "obligations" or getattr(args, "obligations", None):
+            return obligations_mod._invalid(args)
         if getattr(args, "json", False):
             import json
 

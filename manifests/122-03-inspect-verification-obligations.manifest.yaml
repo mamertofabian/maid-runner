@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Inspect ordered obligations from a live verify summary or an explicit saved report
 type: feature
-created: '2026-12-20T04:11:22+08:00'
+created: '2026-12-19T20:21:17Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: high
   epic: 122-00-verification-obligations
   tags:
@@ -29,8 +32,8 @@ description: |
   task membership and original argv mappings to 122-02. Derive from resolved
   selection and actual results, never reverse-engineer synthetic batch
   membership by string splitting. Preserve uncertainty where unavailable. Test
-  a live combined pytest batch, acceptance declaration and excluded task
-  manifest alongside a one-to-one executable rewrite. Never rerun producers.
+  a live combined pytest batch. Cover acceptance declaration and excluded task
+  manifest alongside a one-to-one executable rewrite in 122-02. Never rerun producers.
 
   maid obligations <manifest> [--report PATH] [--json] reads only local files.
   Without a report plan the default verify stages and show pending
@@ -59,7 +62,8 @@ description: |
   contract, project content, selected commands, tool and environment
   fingerprints against current values without executing project code. Use one
   passive fingerprint before and after live verification and again on
-  inspection: hash project files using existing content selection semantics,
+  inspection: apply existing content exclusions and conservatively include
+  ignored files too to avoid executing Git hooks during inspection. Hash
   effective manifest bytes, normalized plan, runner version, resolved
   executable bytes, lockfiles and relevant environment identity. Persist
   digests only. Reject reuse on drift during the run or unverifiable identity.
@@ -74,7 +78,7 @@ description: |
 
   Red: the new CLI is unknown and VerifySummary lacks obligations. Exercise
   the public entry point, direct handler and summary value. Round-trip live
-  JSON from a temporary project, compare text and JSON on a six-state fixture,
+  JSON from a temporary project, compare all six status counts in text and JSON,
   check a no-report run leaves a sentinel command and tree untouched, and
   compare verify with and without the view on both green and failing runs.
 temptations:
@@ -100,31 +104,56 @@ files:
     artifacts:
     - kind: test_function
       name: test_inspection_without_report_is_read_only_and_pending
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_verify_summary_round_trips_ordered_obligations_and_counts
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_inspection_rejects_malformed_wrong_scope_and_stale_reports
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_obligation_view_preserves_verify_exits_and_default_output
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_inspection_distinguishes_required_and_advisory_rows
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_inspection_redacts_secrets_and_rejects_untrusted_paths
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_live_batch_and_excluded_commands_preserve_attribution
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_failing_opt_in_output_redacts_argv_and_captured_output
-      args: []
+      args:
+      - name: project
+      - name: capsys
     - kind: test_function
       name: test_report_reads_are_passive_and_reject_live_content_drift
-      args: []
+      args:
+      - name: project
+      - name: capsys
+      - name: monkeypatch
+    - kind: test_function
+      name: test_unreadable_fingerprint_preserves_live_verdict_and_packet
+      args:
+      - name: project
+      - name: capsys
+      - name: monkeypatch
   edit:
   - path: maid_runner/core/verify_summary.py
     artifacts:
@@ -133,6 +162,8 @@ files:
       of: VerifySummary
       type: tuple[VerificationObligation, ...]
   scope:
+  - path: docs/ROADMAP.md
+    reason: Register maid obligations with inspection, report freshness and exit examples.
   - path: maid_runner/cli/commands/_main.py
     reason: Register the inspection command, dispatch and opt-in verify option.
   - path: maid_runner/cli/commands/verify.py
@@ -149,8 +180,62 @@ files:
   - maid_runner/core/verify_profiles.py
   - maid_runner/core/manifest.py
   - maid_runner/core/test_runner.py
+  - maid_runner/core/_test_command_batching.py
+  - maid_runner/core/_test_command_execution.py
   - maid_runner/cli/commands/validate.py
   - maid_runner/core/worktree.py
   - maid_runner/core/config.py
 validate:
 - uv run python -m pytest -q tests/cli/test_inspect_verification_obligations.py
+outcome:
+  status: completed
+  summary: Added read-only obligation inspection and an opt-in verify summary with versioned report replay.
+  lessons:
+  - lesson_type: test-design
+    summary: Bind the verify verdict and all participating executables to freshness. Preserve exact scheduling
+      provenance for rewritten commands.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed redaction, task selection, worker attribution, delivery failure reporting and passive
+      replay. Independent implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_inspect_verification_obligations.py
+    status: passed
+    summary: 10 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 397 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - be8acc4d
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T04:50:12+08:00'
