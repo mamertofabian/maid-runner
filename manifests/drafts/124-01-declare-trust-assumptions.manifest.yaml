@@ -1,0 +1,139 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Declare scoped trust assumptions and protect them through manifest revisions
+type: feature
+created: '2026-12-20T06:02:55+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 124-00-trust-boundaries
+  tags:
+  - verification
+  - evidence
+  - trust-boundaries
+description: |
+  First child of Epic 124. Extend the closed v2 schema and typed model without
+  adding evidence requirements. A declaration records what the author assumes.
+  A mocked response cannot establish that a real payment settled.
+
+  Add an optional nonempty top-level assumptions array of closed objects with
+  exactly id, dependency, guarantee and evidence. Use case-sensitive local IDs
+  matching [a-z][a-z0-9-]{0,63} with full-string validation. Require nonblank
+  single-line labels for dependency (up to 128 characters) and guarantee (up to
+  512). Reject controls and accept only mocked, external or unverified for
+  evidence. Allow assumption_ids on ArtifactSpec as a nonempty unique list of
+  local IDs. Reject nulls, duplicate declarations even with different bodies,
+  blank values, unknown fields and unresolved or cross-manifest references.
+  Apply semantic checks after shape validation. JSON Schema uniqueItems alone
+  cannot enforce uniqueness by ID. Report field paths without echoing input.
+
+  Use frozen Assumption values and append empty tuple defaults to Manifest and
+  ArtifactSpec. Round-trip YAML and JSON in input order. Validate programmatic
+  values before opening the destination. Preserve absent keys, v1 conversion,
+  artifact identity, existing constructors and verification.require behavior.
+  Expose the shared definitions through maid schema --version 2 and show them
+  in the generated reference. Keep the old strict reader rejection boundary.
+
+  A declaration with no references in the source manifest is manifest-wide.
+  Once referenced, it applies only to the referencing declarations. Keep raw
+  links intact for later projection. Do not infer references from import names.
+
+  Check both direct lock tampering and red preservation. Include declaration
+  content and links keyed by section, normalized file, kind, qualified name and
+  signature in contract snapshots. Keep the existing verification snapshot
+  compatible. Reject automatic reuse and explicit --preserve-red-evidence when
+  guarantees, categories or links change, including moves between overloads.
+  A rejected explicit revision leaves lock bytes intact. Legacy absent lists
+  and outcome-only changes retain existing behavior.
+
+  Red: valid assumptions currently fail v2 schema validation. Exercise the
+  public loader, serializer, schema command and real plan lock/revise/status
+  commands. Leave reporting and failure packet changes to the next children.
+temptations:
+- risk: Treat uniqueItems as a unique ID constraint.
+  instead: Index declarations per manifest and reject a second occurrence of the same ID.
+- risk: Silently discard empty or malformed programmatic fields.
+  instead: Validate both scopes before writing and compare destination bytes after failure.
+- risk: Compare only file and command deltas on revise.
+  instead: Bind assumption content and exact link owners on automatic and explicit preservation paths.
+files:
+  create:
+  - path: tests/core/test_declare_trust_assumptions.py
+    artifacts:
+    - kind: test_function
+      name: test_yaml_and_json_preserve_assumptions_and_local_references
+      args: []
+    - kind: test_function
+      name: test_schema_cli_and_reference_describe_strict_trust_fields
+      args: []
+    - kind: test_function
+      name: test_blank_oversized_unknown_and_duplicate_assumptions_are_rejected
+      args: []
+    - kind: test_function
+      name: test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup
+      args: []
+    - kind: test_function
+      name: test_invalid_programmatic_assumptions_leave_destination_unchanged
+      args: []
+    - kind: test_function
+      name: test_legacy_inputs_keep_omitted_fields_and_existing_policy
+      args: []
+    - kind: test_function
+      name: test_lock_status_detects_changed_guarantees_and_evidence
+      args: []
+    - kind: test_function
+      name: test_red_preservation_rejects_link_moves_between_overloads
+      args: []
+    - kind: test_function
+      name: test_outcome_only_revisions_preserve_assumption_locks
+      args: []
+  edit:
+  - path: maid_runner/core/types.py
+    artifacts:
+    - kind: class
+      name: Assumption
+    - kind: attribute
+      name: id
+      of: Assumption
+      type: str
+    - kind: attribute
+      name: dependency
+      of: Assumption
+      type: str
+    - kind: attribute
+      name: guarantee
+      of: Assumption
+      type: str
+    - kind: attribute
+      name: evidence
+      of: Assumption
+      type: str
+    - kind: attribute
+      name: assumptions
+      of: Manifest
+      type: tuple[Assumption, ...]
+    - kind: attribute
+      name: assumption_ids
+      of: ArtifactSpec
+      type: tuple[str, ...]
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Add strict declarations and artifact reference arrays without opening existing objects.
+  - path: maid_runner/core/manifest.py
+    reason: Check local identity and reference integrity and round-trip declarations through load and
+      save.
+  - path: maid_runner/core/plan_lock.py
+    reason: Bind normalized assumption declarations and artifact links to contract snapshots and red
+      preservation.
+  - path: maid_runner/cli/commands/plan.py
+    reason: Reject explicit red preservation across assumption edits before rewriting the lock.
+  - path: docs/reference/examples.rst
+    reason: Document v2 declaration syntax, scope defaults, limits and compatibility.
+  read:
+  - manifests/drafts/124-00-trust-boundaries.epic.yaml
+  - maid_runner/cli/commands/schema.py
+  - maid_runner/compat/v1_loader.py
+  - docs/reference/api.rst
+validate:
+- uv run python -m pytest -q tests/core/test_declare_trust_assumptions.py

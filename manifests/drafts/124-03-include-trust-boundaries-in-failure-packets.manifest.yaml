@@ -1,0 +1,119 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Carry bounded author-declared assumptions into failure packets and document mocked settlement
+type: feature
+created: '2026-12-20T06:02:57+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 124-00-trust-boundaries
+  tags:
+  - verification
+  - evidence
+  - trust-boundaries
+description: |
+  Requires 124-02. Reuse the evaluated TrustBoundary inventory and existing
+  failure packet owner resolution. A repair agent needs to distinguish the
+  failing check from the external guarantee the test cannot establish.
+
+  For verification failures include a trust_boundaries section for affected
+  owners, keyed by project-relative manifest path and local ID. Carry the
+  category, scope and affected IDs from the report, including every shared
+  assumption only once. Link an artifact failure to its own applicable IDs.
+  When only manifest ownership is known, retain precise artifact scopes and
+  mark attribution as manifest-only. Never assign one artifact's external
+  guarantee to another. A run-wide failure with no known owner must identify
+  the attribution gap instead of guessing. Use captured run data even when the
+  manifest changes or disappears before packet creation. Keep validation and
+  test-only packet formats unchanged where no projection exists.
+
+  Use only non-sensitive identifiers, scope links, counts, categories and
+  fixed explanatory labels in the new packet section. Omit free-form guarantee
+  and dependency text, raw commands, output, absolute checkout paths and
+  environment values. Preserve the existing handling of unrelated packet
+  fields. Escape control characters in diagnostics. Cap serialized trust data
+  at 16 KiB UTF-8 including any truncation notice. Measure the byte increase
+  between the same packet persisted with and without this section, using
+  the writer's actual JSON indentation, separators and Unicode escaping.
+  Test the exact limit and overflow with escaped and multibyte labels.
+  Keep complete entries in deterministic order. Disclose total and omitted
+  counts. Never silently
+  truncate a link set or manufacture an ID to fit the budget.
+
+  Extend the strict packet ownership check to accept only the documented
+  optional section, alone or alongside requirements. Validate types and shape,
+  keep existing unknown-key, symlink, hard-link and path-change defenses, and
+  refuse writes or clears on malformed input without altering its bytes.
+  Clear trust data and stale requirements together in the existing success
+  tombstone. Preserve exit codes, repair actions and legacy packet shapes.
+
+  Document a runnable local example with a mocked payment gateway shared by
+  authorize and capture, plus external rollback on capture only. Demonstrate
+  a passing fake response, then a deliberately unmet runtime requirement.
+  Show expected counts, selected IDs and the remaining external assumption in
+  the report and packet. Keep credentials and live payment calls out of tests
+  and docs. Verify the example against actual CLI behavior.
+
+  Red: failure packets currently omit the projection. Exercise public packet
+  build/write/clear and verify --packet with synthetic canaries in declaration
+  text. Check ownership, terminal escaping, exact size and disclosed omissions,
+  then repair and assert successful cleanup.
+temptations:
+- risk: Reload changed assumptions while writing a packet.
+  instead: Use the same captured projection as the verdict and report.
+- risk: Copy free-form guarantee text into diagnostics.
+  instead: Emit only approved identifiers, categories and bounded scope links.
+- risk: Loosen packet ownership to accept arbitrary new fields.
+  instead: Validate the new section and reject unrelated shapes before any write.
+- risk: Leave stale assumptions after repair.
+  instead: Verify in-place clearing with and without existing requirement records.
+files:
+  create:
+  - path: tests/cli/test_include_trust_boundaries_in_failure_packets.py
+    artifacts:
+    - kind: test_function
+      name: test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once
+      args: []
+    - kind: test_function
+      name: test_unknown_owner_never_implies_an_artifact_link
+      args: []
+    - kind: test_function
+      name: test_captured_boundaries_survive_manifest_removal
+      args: []
+    - kind: test_function
+      name: test_trust_section_omits_sensitive_text_and_escapes_controls
+      args: []
+    - kind: test_function
+      name: test_oversize_projection_reports_omissions_within_utf8_budget
+      args: []
+    - kind: test_function
+      name: test_malformed_or_linked_packets_refuse_overwrite_and_clear
+      args: []
+    - kind: test_function
+      name: test_successful_repair_clears_assumptions_and_requirements_in_place
+      args: []
+    - kind: test_function
+      name: test_legacy_packets_keep_existing_shapes_and_exit_codes
+      args: []
+    - kind: test_function
+      name: test_documented_mocked_settlement_example_runs_without_external_calls
+      args: []
+  scope:
+  - path: maid_runner/core/failure_packet.py
+    reason: Build, strictly validate, safely write and clear the optional scoped projection.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Forward captured run context through existing packet finalization without changing the verdict.
+  - path: docs/reference/examples.rst
+    reason: Provide the mocked settlement example and bounded diagnostic contract.
+  read:
+  - manifests/drafts/124-00-trust-boundaries.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/trust_boundaries.py
+  - maid_runner/core/result.py
+  - maid_runner/core/requirement_verdict.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/cli/commands/obligations.py
+  - maid_runner/cli/commands/_format.py
+validate:
+- uv run python -m pytest -q tests/cli/test_include_trust_boundaries_in_failure_packets.py

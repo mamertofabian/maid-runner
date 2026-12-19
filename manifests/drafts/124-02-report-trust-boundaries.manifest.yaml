@@ -1,0 +1,188 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Show which assumptions apply to each verification obligation without changing its verdict
+type: feature
+created: '2026-12-20T06:02:56+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 124-00-trust-boundaries
+  tags:
+  - verification
+  - evidence
+  - trust-boundaries
+description: |
+  Requires 124-01. Integrate with the Epic 122 obligation identities and Epic
+  123 requirement results. Keep author statements separate from checks and
+  observations so a passing fake gateway test cannot verify settlement.
+
+  project_trust_boundaries is pure. Supply the original active manifest with
+  project-relative paths, effective keys after replacement, ordered obligations
+  and an explicit in_test_scope flag from the resolved test selection. Each key
+  is (normalized file path, artifact contract key). For each declaration return
+  one frozen TrustBoundary with owner, the typed assumption, manifest_wide,
+  in_test_scope, sorted unique effective artifact keys and
+  sorted unique affected obligation IDs. Validate owner identity. Use the
+  original references to determine breadth before filtering retired artifacts.
+  An explicitly scoped declaration never expands to manifest-wide when its
+  last target is retired. Exclude retired-only links from active counts.
+  Keep effective targets visible even when no producer emitted a matching row.
+
+  Apply manifest-wide assumptions to all rows of their owner. Match explicit
+  links by file, kind, qualified name and overload signature. Keep stage and
+  command observations at their original scope. Never infer artifact links
+  from a passing command. Aggregate once per (manifest path, assumption ID),
+  including cases where two manifests reuse the same ID. Sort deterministically
+  across checkout relocation, declaration order and task selection.
+
+  Append empty trust_boundaries tuples to VerificationResult and VerifySummary.
+  Build the projection even without verification.require or an explicit CLI view.
+  Carry it through fail-fast, task exclusions, delivery and summary construction.
+  Capture the selected owner paths even without a verification policy. Preserve
+  the raw active owners before _effective filters retired references, during
+  live verification and passive replay alike. Bind the selected paths in v3
+  separately from any Epic 123 policy context. Replay the recorded selection
+  after validating it against active owners, without a fresh Git query.
+  Test two no-policy runs with the same declarations and swapped owner
+  selections, including a scoped owner with zero matched rows. Compare text,
+  JSON and passive replay for distinct totals and exclusion labels.
+  Use the selected active owners for totals. Label exclusions separately and
+  avoid counting excluded owners. Separate observed tests and verified checks
+  from declared assumptions in text and JSON. Group assumption counts by
+  mocked, external and unverified. Show none declared when the selected scope
+  has no declarations. Use non-sensitive labels and escape control characters
+  from all rendered identity fields. Never let assumptions add or remove checks,
+  alter obligation IDs, trigger producers, change exit codes or satisfy a gate.
+
+  Expose the same projection in maid verify, --summary and maid obligations.
+  Extend the existing trusted local report protocol to v3 for runs containing
+  assumptions, with or without Epic 123 policy. Bind scoped declarations, links,
+  counts and selection to provenance. Reconstruct them from the local effective
+  chain on passive replay. Reject altered, stripped, stale or downgraded trust
+  data with exit 2. Preserve v1 and v2 JSON for legacy inputs and keep replay
+  read-only. Local inspection without a report shows pending evidence and
+  declared assumptions. No inference of mock fidelity or external calls.
+
+  Red: even valid declarations have no projected links or report section after
+  124-01. Exercise the projection API, real verification and replay. Two
+  artifacts sharing a mocked gateway, with one additionally assuming external
+  rollback, must yield one mocked and one external boundary with exact scopes.
+temptations:
+- risk: Count a shared gateway once per obligation.
+  instead: Deduplicate by owner and ID, then verify exact affected identities.
+- risk: Apply a retired reference to every surviving target.
+  instead: Establish explicit scope from original declarations before filtering replacements.
+- risk: Let mocked evidence satisfy a real runtime requirement.
+  instead: Compare paired runs with and without assumptions for unchanged evidence and exits.
+- risk: Trust saved report labels and totals.
+  instead: Rebuild links from local inputs and reject tampering and downgrade attempts.
+files:
+  create:
+  - path: maid_runner/core/trust_boundaries.py
+    artifacts:
+    - kind: class
+      name: TrustBoundary
+    - kind: attribute
+      name: manifest_path
+      of: TrustBoundary
+      type: str
+    - kind: attribute
+      name: assumption
+      of: TrustBoundary
+      type: Assumption
+    - kind: attribute
+      name: manifest_wide
+      of: TrustBoundary
+      type: bool
+    - kind: attribute
+      name: in_test_scope
+      of: TrustBoundary
+      type: bool
+    - kind: attribute
+      name: artifact_keys
+      of: TrustBoundary
+      type: tuple[tuple[str, str], ...]
+    - kind: attribute
+      name: obligation_ids
+      of: TrustBoundary
+      type: tuple[str, ...]
+    - kind: function
+      name: project_trust_boundaries
+      args:
+      - name: manifest
+        type: Manifest
+      - name: effective_keys
+        type: tuple[tuple[str, str], ...]
+      - name: obligations
+        type: tuple[VerificationObligation, ...]
+      - name: in_test_scope
+        type: bool
+      returns: tuple[TrustBoundary, ...]
+  - path: tests/cli/test_report_trust_boundaries.py
+    artifacts:
+    - kind: test_function
+      name: test_shared_gateway_and_rollback_have_exact_links_and_counts
+      args: []
+    - kind: test_function
+      name: test_unreferenced_assumptions_cover_only_the_owning_manifest
+      args: []
+    - kind: test_function
+      name: test_duplicate_local_ids_across_manifests_stay_distinct
+      args: []
+    - kind: test_function
+      name: test_overloads_replacements_and_reordering_preserve_scope
+      args: []
+    - kind: test_function
+      name: test_task_exclusions_and_early_failures_preserve_selected_boundaries
+      args: []
+    - kind: test_function
+      name: test_text_and_json_distinguish_checks_observations_and_assumptions
+      args: []
+    - kind: test_function
+      name: test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers
+      args: []
+    - kind: test_function
+      name: test_passive_v3_replay_rejects_drift_stripping_and_downgrades
+      args: []
+    - kind: test_function
+      name: test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior
+      args: []
+    - kind: test_function
+      name: test_inspection_without_report_links_pending_checks_without_execution
+      args: []
+    - kind: test_function
+      name: test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner
+      args: []
+  edit:
+  - path: maid_runner/core/result.py
+    artifacts:
+    - kind: attribute
+      name: trust_boundaries
+      of: VerificationResult
+      type: tuple[TrustBoundary, ...]
+  - path: maid_runner/core/verify_summary.py
+    artifacts:
+    - kind: attribute
+      name: trust_boundaries
+      of: VerifySummary
+      type: tuple[TrustBoundary, ...]
+  scope:
+  - path: maid_runner/cli/commands/verify.py
+    reason: Collect active-owner projections through normal, scoped and early-return paths.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Render distinct facts, observations, scoped declarations and deduplicated category totals.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Support passive no-report planning and provenance-bound v3 inspection while preserving legacy
+      readers.
+  read:
+  - manifests/drafts/124-00-trust-boundaries.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/obligation_evidence.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/requirement_verdict.py
+  - maid_runner/core/manifest.py
+validate:
+- uv run python -m pytest -q tests/cli/test_report_trust_boundaries.py
