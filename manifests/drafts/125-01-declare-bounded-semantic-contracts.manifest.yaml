@@ -1,0 +1,200 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Declare finite Python function contracts and bind their meaning to plan locks
+type: feature
+created: '2026-12-20T07:16:40+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 125-00-bounded-semantic-contracts
+  tags:
+  - verification
+  - evidence
+  - semantic-contracts
+description: |
+  Start Epic 125 after 123 and 124. Add an optional closed contract object to
+  v2 ArtifactSpec. Limit this first backend to author-declared pure synchronous
+  top-level functions in present project Python files. Example artifact fragment:
+
+    kind: function
+    name: maximum
+    args: [{name: a, type: int}, {name: b, type: int}]
+    returns: int
+    contract:
+      domains: {a: {min: 0, max: 255}, b: {min: 0, max: 255}}
+      requires: []
+      ensures:
+        - {id: lower-a, expression: "result >= a"}
+        - {id: lower-b, expression: "result >= b"}
+        - {id: member, expression: "result == a or result == b"}
+
+  Require explicit args and returns. Allow exact int and bool only. Bind by
+  unique ASCII Python parameter names. Reserve result and reject keywords,
+  defaults, variadics, overload selectors and non-function targets. Require
+  one inclusive min/max pair per integer and no other bounds. Reject reversed
+  bounds, fractions, bool-as-int and non-integer JSON numbers even if integral.
+  Booleans range over false then true. Omit domains when no integer is present.
+  A zero-argument function has one candidate tuple. An omitted requires list
+  means true. Preconditions are conjunctive. Require nonempty ensures with
+  unique local IDs matching [a-z][a-z0-9-]{0,63} and nonblank expressions.
+  Bound input sizes before parsing. Defer expression typing to 125-02.
+
+  Use frozen values. Append contract=None to ArtifactSpec and preserve argument
+  order in domains, source order in requires and ensures, and existing artifact
+  identity. Round-trip strict YAML and JSON, including explicit args: [] on
+  zero-argument contracts. Validate programmatic input before opening a file.
+  Keep absent keys absent and legacy v1/v2 behavior unchanged. Expose definitions
+  via maid schema --version 2 and the generated reference. Test old strict
+  reader rejection. No release bump or duplicate schema.
+
+  semantic_contract_digest returns a versioned SHA-256 digest over canonical
+  UTF-8 JSON including ordered names and types, return type, ordered domains,
+  requires, and ensures keyed by property ID. Ignore mapping order, formatting
+  of the enclosing YAML and ensures list order. Preserve exact expression text.
+  Use this digest for evidence identity, never as the stable obligation ID.
+  Bind snapshots to section, normalized path and exact artifact contract key.
+  Keep raw manifest lock hashing. Reject automatic and explicit red preservation
+  on changes to scope, domains, parameter binding, predicates or IDs. Confirm
+  an outcome-only change can preserve red. Keep verification and trust intact.
+
+  A declared contract alone must activate the existing unsupported property
+  gate until 125-04. Do not inject verification.require into saved manifests.
+  Never import a target in schema validation, loading, locking metadata or
+  inspection. Test a sentinel import and a durable unsupported-without-contract
+  case from Epic 123. Separately verify a contract-only faulty maximum with
+  no verification.require at either scope. Use the singleton (42,10), returning
+  zero, with green ordinary tests. Assert both CLI and public API block on a
+  required property. This denial remains valid through 125-04: initially the
+  backend is unsupported and later the same input violates the contract.
+  Keep this test independent of reason wording and backend availability.
+  125-04 adds the precise status and repair assertions in its own test file.
+  Hold release of the partial pipeline until enforcement.
+
+  Red: valid declarations fail the current schema. Exercise the public schema,
+  loader, saver, lock status and revision interfaces and the canonical digest.
+temptations:
+- risk: Allow a missing integer bound to imply machine-sized values.
+  instead: Match domain keys to the integer parameters and validate exact scalar types.
+- risk: Identify properties by expression position.
+  instead: Use local IDs and lock a separate semantic digest against edits.
+- risk: Let a policy-only revision preserve previous evidence.
+  instead: Compare scoped contract snapshots on both automatic and explicit preservation paths.
+- risk: Accept unenforced contracts during staged delivery.
+  instead: Route declarations to a blocking property requirement until the backend is wired.
+files:
+  create:
+  - path: maid_runner/core/semantic_contract.py
+    artifacts:
+    - kind: function
+      name: semantic_contract_digest
+      args:
+      - name: artifact
+        type: ArtifactSpec
+      returns: str
+  - path: tests/core/test_declare_bounded_semantic_contracts.py
+    artifacts:
+    - kind: test_function
+      name: test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits
+      args: []
+    - kind: test_function
+      name: test_closed_schema_rejects_unknown_fields_nulls_and_duplicate_property_ids
+      args: []
+    - kind: test_function
+      name: test_bindings_reject_missing_reversed_extra_and_noninteger_domains
+      args: []
+    - kind: test_function
+      name: test_unsupported_kinds_and_ambiguous_parameters_are_rejected
+      args: []
+    - kind: test_function
+      name: test_programmatic_save_validates_before_replacing_files
+      args: []
+    - kind: test_function
+      name: test_zero_argument_and_legacy_manifests_keep_their_shapes
+      args: []
+    - kind: test_function
+      name: test_schema_cli_and_reference_explain_the_compatibility_boundary
+      args: []
+    - kind: test_function
+      name: test_canonical_digest_separates_stable_ids_from_changed_expressions
+      args: []
+    - kind: test_function
+      name: test_lock_and_both_revision_paths_detect_semantic_changes
+      args: []
+    - kind: test_function
+      name: test_metadata_operations_never_import_project_code
+      args: []
+    - kind: test_function
+      name: test_required_property_without_contract_cannot_pass
+      args: []
+    - kind: test_function
+      name: test_faulty_contract_alone_blocks_verify_without_explicit_policy
+      args: []
+  edit:
+  - path: maid_runner/core/types.py
+    artifacts:
+    - kind: class
+      name: IntegerDomain
+    - kind: attribute
+      name: parameter
+      of: IntegerDomain
+      type: str
+    - kind: attribute
+      name: minimum
+      of: IntegerDomain
+      type: int
+    - kind: attribute
+      name: maximum
+      of: IntegerDomain
+      type: int
+    - kind: class
+      name: Postcondition
+    - kind: attribute
+      name: id
+      of: Postcondition
+      type: str
+    - kind: attribute
+      name: expression
+      of: Postcondition
+      type: str
+    - kind: class
+      name: SemanticContract
+    - kind: attribute
+      name: domains
+      of: SemanticContract
+      type: tuple[IntegerDomain, ...]
+    - kind: attribute
+      name: requires
+      of: SemanticContract
+      type: tuple[str, ...]
+    - kind: attribute
+      name: ensures
+      of: SemanticContract
+      type: tuple[Postcondition, ...]
+    - kind: attribute
+      name: contract
+      of: ArtifactSpec
+      type: SemanticContract | None
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Define closed contract, integer domain and postcondition shapes on artifacts.
+  - path: maid_runner/core/manifest.py
+    reason: Parse, validate and serialize contracts and retain zero-argument declarations.
+  - path: maid_runner/core/plan_lock.py
+    reason: Persist scoped semantic digests and protect automatic red preservation.
+  - path: maid_runner/cli/commands/plan.py
+    reason: Reject explicit red preservation on changed semantic contracts.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Recognize implicit property requests and block unsupported enforcement during rollout.
+  - path: docs/reference/examples.rst
+    reason: Teach the finite domain syntax and initial execution limits.
+  read:
+  - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/result.py
+  - maid_runner/cli/commands/schema.py
+  - maid_runner/cli/commands/verify.py
+  - docs/reference/api.rst
+validate:
+- uv run python -m pytest -q tests/core/test_declare_bounded_semantic_contracts.py

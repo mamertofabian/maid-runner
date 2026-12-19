@@ -1,0 +1,159 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Type-check and interpret a restricted expression language under explicit budgets
+type: feature
+created: '2026-12-20T07:16:41+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 125-00-bounded-semantic-contracts
+  tags:
+  - verification
+  - evidence
+  - semantic-contracts
+description: |
+  Requires 125-01. Define one pure expression front end for validation and
+  execution. Use an existing parser in expression mode followed by an exhaustive
+  allowlist and a bounded interpreter. This is a small contract grammar. Do not
+  inspect or model the control flow of production functions.
+
+  Proposed initial limits are 16 parameters, 32 predicates total, 1024 UTF-8
+  bytes per predicate, 128 syntax nodes and depth 16 per predicate, 64-bit
+  signed literals, bounds and intermediate values, and 65,536 candidate tuples
+  per function. Check source and nesting limits before expensive parsing.
+  Use guarded multiplication of inclusive widths and boolean cardinalities
+  before filtering or allocating ranges. Reject excessive products even if a
+  precondition would exclude every tuple. Test each cap and the next value.
+  Treat the signed minimum deliberately when parsing unary minus.
+
+  Permit declared names, result only in ensures, True and False, decimal integer
+  literals, grouping, unary + and -, binary +, - and *, comparisons, chained
+  comparisons, and boolean not, and, or with short circuit semantics. Equality
+  requires equal scalar types, ordering and arithmetic require exact integers,
+  and Boolean operators and final predicates require exact booleans. Reject
+  everything else, including calls, attributes, subscriptions, imports, unknown
+  names, comprehensions, exponentiation and strings. Reject invalid subtrees
+  even on short-circuited branches. No eval, exec, generated code, arbitrary
+  object coercion or dynamic attribute lookup.
+
+  prepare_semantic_contract validates the complete declaration, returning an
+  immutable prepared value containing the typed artifact and candidate count.
+  Use private immutable parsed plans internally so evaluation does not reparse
+  per tuple. Invoke preparation during semantic validation of raw manifests,
+  typed loading and saving, including invalid programmatic contracts. Avoid
+  a manifest/parser import cycle. Report validation errors by field and ID
+  without echoing source text. Metadata operations remain passive.
+
+  accepts_semantic_inputs binds an exact ordered argument tuple and evaluates
+  all required preconditions as a conjunction. failed_postconditions returns
+  every violated ID in deterministic ID order for an eligible tuple and exact
+  result. Reject wrong arity, out-of-domain inputs, invalid types or ineligible
+  calls. Invalid contracts raise ValueError. A checked arithmetic overflow
+  during evaluation raises OverflowError and must later block exhaustive
+  success. Before evaluating any predicate, reject a supplied result outside
+  the signed 64-bit range with ValueError and the fixed code result-out-of-range.
+  Compare the exact int directly against the bounds before any arithmetic or
+  conversion to text. This target error is distinct from expression overflow.
+  Neither path performs I/O or imports project code.
+
+  Red: unsupported constructs are currently unchecked after shape validation.
+  Exercise public APIs and sentinel projects. The maximum example and all
+  65,536 pairs must fit the default budgets. No worker or CLI gate changes.
+temptations:
+- risk: Use Python truthiness for integer predicates.
+  instead: Validate operand and final types before interpretation and reject boolean arithmetic.
+- risk: Compile or evaluate arbitrary manifest text.
+  instead: Interpret a closed typed grammar and test forbidden nodes in dead branches.
+- risk: Construct the Cartesian product before checking size.
+  instead: Multiply bounded widths before allocating values and test rejection above the cap.
+- risk: Reparse expressions for every tuple.
+  instead: Prepare immutable expressions once and exercise repeated bindings independently.
+files:
+  create:
+  - path: maid_runner/core/semantic_expressions.py
+    artifacts:
+    - kind: class
+      name: PreparedSemanticContract
+    - kind: attribute
+      name: artifact
+      of: PreparedSemanticContract
+      type: ArtifactSpec
+    - kind: attribute
+      name: candidate_count
+      of: PreparedSemanticContract
+      type: int
+    - kind: function
+      name: prepare_semantic_contract
+      args:
+      - name: artifact
+        type: ArtifactSpec
+      returns: PreparedSemanticContract
+    - kind: function
+      name: accepts_semantic_inputs
+      args:
+      - name: plan
+        type: PreparedSemanticContract
+      - name: inputs
+        type: tuple[int | bool, ...]
+      returns: bool
+    - kind: function
+      name: failed_postconditions
+      args:
+      - name: plan
+        type: PreparedSemanticContract
+      - name: inputs
+        type: tuple[int | bool, ...]
+      - name: result
+        type: int | bool
+      returns: tuple[str, ...]
+  - path: tests/core/test_validate_semantic_expressions.py
+    artifacts:
+    - kind: test_function
+      name: test_maximum_accepts_the_exact_product_cap_and_rejects_one_more
+      args: []
+    - kind: test_function
+      name: test_boolean_domains_and_nullary_functions_have_exact_cardinality
+      args: []
+    - kind: test_function
+      name: test_unknown_names_and_result_in_requires_are_invalid
+      args: []
+    - kind: test_function
+      name: test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively
+      args: []
+    - kind: test_function
+      name: test_arithmetic_comparisons_and_short_circuiting_are_typed
+      args: []
+    - kind: test_function
+      name: test_booleans_and_integers_are_never_interchangeable
+      args: []
+    - kind: test_function
+      name: test_predicate_counts_sizes_depth_and_nodes_stop_at_limits
+      args: []
+    - kind: test_function
+      name: test_signed_boundaries_and_intermediate_overflow_are_checked
+      args: []
+    - kind: test_function
+      name: test_binding_rejects_bad_arity_types_and_ineligible_arguments
+      args: []
+    - kind: test_function
+      name: test_all_violated_ids_are_stable_across_repeated_bindings
+      args: []
+    - kind: test_function
+      name: test_raw_load_and_save_fail_before_target_import_or_write
+      args: []
+    - kind: test_function
+      name: test_oversized_integer_results_are_rejected_before_predicate_evaluation
+      args: []
+  scope:
+  - path: maid_runner/core/manifest.py
+    reason: Invoke one bounded preparation path for schema checks, typed loading and saving.
+  - path: docs/reference/examples.rst
+    reason: Specify accepted expressions and budget failures.
+  read:
+  - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/schemas/manifest.v2.schema.json
+validate:
+- uv run python -m pytest -q tests/core/test_validate_semantic_expressions.py

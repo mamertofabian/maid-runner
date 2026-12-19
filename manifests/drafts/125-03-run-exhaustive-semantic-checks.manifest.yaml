@@ -1,0 +1,253 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Enumerate eligible tuples in a supervised Python worker and return bounded evidence
+type: feature
+created: '2026-12-20T07:16:42+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 125-00-bounded-semantic-contracts
+  tags:
+  - verification
+  - evidence
+  - semantic-contracts
+description: |
+  Requires 125-01 and 125-02. Implement a trusted-project execution adapter
+  and deterministic accounting. The worker contains operational failures.
+  It provides no security sandbox. This child exposes the backend to callers
+  without enabling automatic execution from validation or inspection.
+
+  run_exhaustive_check takes the project root, project-relative Python file,
+  prepared declaration and positive timeout and output budgets. Reject absolute,
+  traversing, missing and symlink-escaping targets before import. Load the
+  specified source bytes in a fresh child per artifact, bypass stale bytecode,
+  verify provenance and bind declared names and order against the actual
+  top-level function. Reject ambiguous targets, incompatible signatures,
+  async functions, re-exports and generators. Keep import and execution out
+  of the coordinator. Treat purity as an explicit author promise. Do not claim
+  that a worker proves absence of side effects.
+
+  Enumerate lazily in declaration order with the last parameter varying fastest.
+  Use ascending inclusive integers and False before True. Evaluate preconditions
+  before invocation. Call once per eligible tuple, test all postconditions on
+  the same value and retain the first witness and count per ID. An eligible
+  exception or non-exact result type is a failed invocation shared by every
+  property. Check the exact returned int against signed 64-bit bounds before
+  evaluation or serialization. Classify an out-of-range return as an invocation
+  failure for all properties. Use reason result-out-of-range and actual=None,
+  never stringifying the value. Test both one-past limits and a huge integer.
+  Record one violating tuple in each such case, with a fixed failure code
+  and no raw exception text. Continue after ordinary target exceptions.
+  Arithmetic overflow in a predicate or budget loss is inconclusive, never
+  an exclusion. Report partial counts for fully classified tuples only.
+
+  For complete evidence require candidates = eligible + excluded, checked =
+  eligible and passed = checked - violating. For every complete or partial
+  report require candidates equal the prepared product, exact nonnegative
+  integer counters, eligible + excluded <= candidates, checked <= eligible,
+  violating <= checked, passed + violating = checked and
+  max(property counts) <= violating <= sum(property counts). Match the
+  complete declared property ID set. Require exactly one first witness iff
+  its property count is positive. Validate these invariants in the parent
+  and share the same pure validator with 125-04 saved-report inspection.
+  Each candidate contributes at most one violation even when several rules fail.
+  Complete nonempty runs may be satisfied or failed. Empty eligibility is
+  inconclusive. Set complete false on interruption and preserve proven failures
+  separately. No partial run can satisfy any property. The shared validator
+  validate_exhaustive_evidence returns None for consistent evidence and raises
+  ValueError for malformed evidence without running target code. Reject inconsistent,
+  duplicate, unknown or missing property records and malformed witnesses.
+
+  Use existing command supervision and descendant-cleanup conventions with a
+  monotonic deadline and bounded stdout/stderr drains. Pass only validated
+  descriptors over a dedicated size-limited structured channel. Keep user output
+  separate and never deserialize executable objects. Revalidate results and
+  witness types, scope, digest, counts and bounds in the parent. Reject invalid
+  limits before spawn. Timeout, excessive output, crash or invalid protocol
+  must stop the process tree and leave no reusable green report. Treat missing
+  supervision as unsupported. Exercise real child processes with deterministic
+  failure fixtures, including a noisy module import and descendant cleanup.
+
+  Red: there is no exhaustive evidence backend. Verify all 65,536 pairs for
+  maximum. Returning zero when a == 42 yields 256 violating tuples, 65,280
+  passes and counts 256, 255, 255 for lower-a, lower-b and member respectively.
+  First failures are (42,0), (42,1) and (42,1). A singleton domain containing
+  (42,10) fails all three with actual zero. The repaired implementation has
+  no witnesses. These counts are finite-domain evidence only.
+temptations:
+- risk: Run the function once per postcondition.
+  instead: Enumerate in order and feed one observed result to every rule.
+- risk: Count each failing predicate as a separate tuple.
+  instead: Assert both the union of violating inputs and exact per-rule counts.
+- risk: Import the target in the parent or trust stdout as evidence.
+  instead: Load source in the supervised child and validate a separate bounded result channel.
+- risk: Treat empty filters or truncated output as success.
+  instead: Require a complete nonempty eligible set and reject malformed or partial totals.
+files:
+  create:
+  - path: maid_runner/core/semantic_execution.py
+    artifacts:
+    - kind: class
+      name: SemanticWitness
+    - kind: attribute
+      name: inputs
+      of: SemanticWitness
+      type: tuple[int | bool, ...]
+    - kind: attribute
+      name: actual
+      of: SemanticWitness
+      type: int | bool | None
+    - kind: attribute
+      name: reason
+      of: SemanticWitness
+      type: str
+    - kind: class
+      name: PropertyEvidence
+    - kind: attribute
+      name: property_id
+      of: PropertyEvidence
+      type: str
+    - kind: attribute
+      name: violations
+      of: PropertyEvidence
+      type: int
+    - kind: attribute
+      name: first_failure
+      of: PropertyEvidence
+      type: SemanticWitness | None
+    - kind: class
+      name: ExhaustiveEvidence
+    - kind: attribute
+      name: file_path
+      of: ExhaustiveEvidence
+      type: str
+    - kind: attribute
+      name: function_name
+      of: ExhaustiveEvidence
+      type: str
+    - kind: attribute
+      name: contract_digest
+      of: ExhaustiveEvidence
+      type: str
+    - kind: attribute
+      name: source_digest
+      of: ExhaustiveEvidence
+      type: str
+    - kind: attribute
+      name: candidates
+      of: ExhaustiveEvidence
+      type: int
+    - kind: attribute
+      name: eligible
+      of: ExhaustiveEvidence
+      type: int
+    - kind: attribute
+      name: excluded
+      of: ExhaustiveEvidence
+      type: int
+    - kind: attribute
+      name: checked
+      of: ExhaustiveEvidence
+      type: int
+    - kind: attribute
+      name: passed
+      of: ExhaustiveEvidence
+      type: int
+    - kind: attribute
+      name: violating
+      of: ExhaustiveEvidence
+      type: int
+    - kind: attribute
+      name: complete
+      of: ExhaustiveEvidence
+      type: bool
+    - kind: attribute
+      name: status
+      of: ExhaustiveEvidence
+      type: str
+    - kind: attribute
+      name: diagnostic
+      of: ExhaustiveEvidence
+      type: str | None
+    - kind: attribute
+      name: properties
+      of: ExhaustiveEvidence
+      type: tuple[PropertyEvidence, ...]
+    - kind: function
+      name: run_exhaustive_check
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedSemanticContract
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: ExhaustiveEvidence
+    - kind: function
+      name: validate_exhaustive_evidence
+      args:
+      - name: plan
+        type: PreparedSemanticContract
+      - name: evidence
+        type: ExhaustiveEvidence
+      returns: None
+  - path: tests/core/test_run_exhaustive_semantic_checks.py
+    artifacts:
+    - kind: test_function
+      name: test_maximum_reports_exact_totals_and_first_witnesses
+      args: []
+    - kind: test_function
+      name: test_singleton_counterexample_and_repaired_domain_are_reproducible
+      args: []
+    - kind: test_function
+      name: test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple
+      args: []
+    - kind: test_function
+      name: test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic
+      args: []
+    - kind: test_function
+      name: test_eligible_exceptions_and_wrong_result_types_fail_every_rule
+      args: []
+    - kind: test_function
+      name: test_empty_filters_and_expression_overflow_never_pass
+      args: []
+    - kind: test_function
+      name: test_nonlocal_paths_and_incompatible_targets_are_rejected
+      args: []
+    - kind: test_function
+      name: test_fresh_child_uses_current_source_and_keeps_parent_imports_clean
+      args: []
+    - kind: test_function
+      name: test_deadline_output_and_descendant_limits_terminate_the_worker
+      args: []
+    - kind: test_function
+      name: test_malformed_transport_and_contradictory_totals_are_rejected
+      args: []
+    - kind: test_function
+      name: test_partial_results_retain_only_confirmed_observations
+      args: []
+    - kind: test_function
+      name: test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses
+      args: []
+    - kind: test_function
+      name: test_oversized_target_integers_fail_without_serializing_the_value
+      args: []
+  scope:
+  - path: maid_runner/core/_test_command_execution.py
+    reason: Reuse or extract private bounded process supervision without changing ordinary validation
+      command semantics.
+  read:
+  - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/_artifact_coverage_fallback_worker.py
+  - maid_runner/core/_knockout_worker.py
+validate:
+- uv run python -m pytest -q tests/core/test_run_exhaustive_semantic_checks.py

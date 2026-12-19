@@ -1,0 +1,201 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Require each postcondition in verify and expose exact finite-domain evidence across reports
+type: feature
+created: '2026-12-20T07:16:43+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 125-00-bounded-semantic-contracts
+  tags:
+  - verification
+  - evidence
+  - semantic-contracts
+description: |
+  Requires 125-01 through 125-03. Replace the transitional unsupported response
+  only for executable contracts. Resolve each ensures ID to an independent
+  required artifact obligation (rule and evidence_kind property, property_id
+  from the declaration). Reuse Epic 122 identity and Epic 123 origins. Combine
+  explicit global or local property requirements with implicit contracts.
+  Never leave an additional unsatisfiable generic row on a contracted target.
+  For uncontracted targets keep the unsupported required row. Preserve all
+  existing gates, exit codes and the independent trust projection from 124.
+
+  Resolve effective ownership, replacements and task membership before running.
+  No execution of excluded targets. Capture expected IDs before fail-fast.
+  Run after schema, behavioral and implementation gates, respecting applicable
+  lock and red checks. Never execute a contract whose prerequisites failed,
+  including under --keep-going. Run each eligible contract once per compatible
+  context even when several properties or profiles request it. Use the existing
+  process budget. Default to serial workers with a proposed 30-second deadline
+  and 64 KiB combined output per artifact. Bind the contract and source digests,
+  commands, tool version and environment identity before and after execution.
+  Drift precludes satisfaction. No new persistent evidence cache in this epic.
+
+  Map findings before apply_verification_requirements. A complete eligible run
+  satisfies only zero-violation rules. A proven counterexample fails its rule
+  even if another rule succeeds. Missing, stale or interrupted observations,
+  empty eligible domains, unavailable workers and unrun targets must remain
+  explicit and block mandatory checks. Preserve the evaluated inventory through
+  early returns, delivery aggregation, API verification and selected views.
+  A failed sibling still blocks the run. No semantic success can waive failed
+  tests or change mocked guarantees into verified evidence.
+
+  Expose immutable SemanticCheck records on VerificationResult. Include the
+  manifest, normalized file, qualified target, method exhaustive, ordered
+  domains, eligibility totals, per-rule counts, first failing scalar tuples,
+  actual results or safe failure codes, obligation IDs and assumption links.
+  Show this in plain text, summary and JSON. When reporting partial data label
+  it explicitly. Use the existing bounded diagnostics and packet ownership
+  rules for an unmet property. Keep reusable counterexample packets, shrinking,
+  generated inputs and maid replay for Epic 126.
+
+  Extend inspection to a provenance-bound v4 report only when semantic contracts
+  are present. Preserve legacy v1-v3 decoding for applicable reports. Rebuild
+  expected IDs, declared bounds and trust links locally. Reject stripped,
+  swapped, downgraded or stale results, inconsistent counts and out-of-domain
+  witnesses with exit 2. Call validate_exhaustive_evidence against the local
+  prepared plan before accepting a report. Exercise a changed candidate count,
+  positive union with zero property failures, impossible overlap, absent or
+  spurious witnesses and oversized actual values, even when outer metadata
+  looks consistent. Keep result-out-of-range failures redacted and blocking.
+  No report means pending planned checks. Metadata,
+  schema and inspection paths must never invoke the semantic worker or import
+  a project target. A failed verification exits 1 and successful verification
+  exits 0. No unrequested changes to legacy payloads or profile defaults.
+
+  Red and end-to-end acceptance: create two equivalent valid temporary projects
+  or separately approved contract revisions. Use a pair of behavioral examples
+  covering both orderings but omitting 42. The faulty maximum must pass
+  structural, behavioral, runtime and knockout gates without a contract.
+  Enable only the bounded contract and confirm those gates still pass while
+  the overall result fails. Check 65,280 passes, 256 violating tuples and the
+  three exact first witnesses from 125-03. Repair only the implementation and
+  require all checks and 65,536 tuples to pass. Compare IDs across the repair
+  and verify stale saved evidence is rejected. Exercise both API and CLI.
+temptations:
+- risk: Treat all postconditions as one success bit.
+  instead: Match each result by owner, artifact identity and property_id against the frozen plan.
+- risk: Let a stage success satisfy unsupported targets.
+  instead: Keep uncontracted property requests unsupported even when a sibling contract passes.
+- risk: Re-execute trusted code to inspect saved evidence.
+  instead: Rebuild local declarations passively and compare bound provenance and counts.
+- risk: Claim unlimited correctness or suppress an existing gate.
+  instead: State the exact finite domain and test the full verdict with independent failures.
+files:
+  create:
+  - path: tests/cli/test_enforce_semantic_verification.py
+    artifacts:
+    - kind: test_function
+      name: test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it
+      args: []
+    - kind: test_function
+      name: test_each_property_has_one_stable_required_id_and_independent_status
+      args: []
+    - kind: test_function
+      name: test_uncontracted_property_requests_remain_unsupported
+      args: []
+    - kind: test_function
+      name: test_profiles_and_task_scope_run_each_selected_contract_once
+      args: []
+    - kind: test_function
+      name: test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations
+      args: []
+    - kind: test_function
+      name: test_missing_stale_and_incomplete_semantic_evidence_cannot_pass
+      args: []
+    - kind: test_function
+      name: test_semantic_success_cannot_override_a_failing_test_or_sibling
+      args: []
+    - kind: test_function
+      name: test_text_json_summary_api_and_failure_packets_agree
+      args: []
+    - kind: test_function
+      name: test_property_rows_preserve_shared_and_external_trust_links
+      args: []
+    - kind: test_function
+      name: test_passive_inspection_never_imports_or_executes_targets
+      args: []
+    - kind: test_function
+      name: test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence
+      args: []
+    - kind: test_function
+      name: test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility
+      args: []
+    - kind: test_function
+      name: test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses
+      args: []
+  edit:
+  - path: maid_runner/core/result.py
+    artifacts:
+    - kind: class
+      name: SemanticCheck
+    - kind: attribute
+      name: manifest_path
+      of: SemanticCheck
+      type: str
+    - kind: attribute
+      name: qualified_name
+      of: SemanticCheck
+      type: str
+    - kind: attribute
+      name: method
+      of: SemanticCheck
+      type: str
+    - kind: attribute
+      name: domains
+      of: SemanticCheck
+      type: tuple[tuple[str, int | bool, int | bool], ...]
+    - kind: attribute
+      name: obligation_ids
+      of: SemanticCheck
+      type: tuple[str, ...]
+    - kind: attribute
+      name: evidence
+      of: SemanticCheck
+      type: ExhaustiveEvidence
+    - kind: attribute
+      name: semantic_checks
+      of: VerificationResult
+      type: tuple[SemanticCheck, ...]
+  - path: maid_runner/core/verify_summary.py
+    artifacts:
+    - kind: attribute
+      name: semantic_checks
+      of: VerifySummary
+      type: tuple[SemanticCheck, ...]
+  scope:
+  - path: maid_runner/core/verification_requirements.py
+    reason: Plan per-ID requirements and schedule selected compatible targets without generic duplicates.
+  - path: maid_runner/core/obligation_evidence.py
+    reason: Reconcile semantic rows separately from coverage and knockout observations.
+  - path: maid_runner/core/requirement_verdict.py
+    reason: Keep semantic failures and incomplete evidence in the existing shared verdict.
+  - path: maid_runner/core/trust_boundaries.py
+    reason: Bind the new property IDs to the effective trust scope without changing assumption counts.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Execute the semantic stage in verification only and preserve the full inventory on every
+      return.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Render finite-domain totals, property witnesses and partial diagnostics consistently.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Build and passively verify v4 envelopes including policy and trust data.
+  - path: maid_runner/core/failure_packet.py
+    reason: Carry scoped unmet IDs and bounded repair guidance within existing ownership and clearing
+      rules.
+  - path: docs/reference/examples.rst
+    reason: Document the verified maximum scenario, limitations and exit behavior.
+  read:
+  - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/core/chain.py
+validate:
+- uv run python -m pytest -q tests/cli/test_enforce_semantic_verification.py
