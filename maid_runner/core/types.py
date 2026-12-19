@@ -176,6 +176,7 @@ class ArtifactSpec:
     test_details: Optional[TestFunctionDetails] = None
     default_hook: bool = False
     signature: Optional[str] = None
+    replaces: Optional[str] = None
 
     def __post_init__(self) -> None:
         _validate_artifact_signature(self.kind, self.signature)
@@ -246,6 +247,14 @@ class RemovedArtifactSpec:
 
 
 @dataclass(frozen=True)
+class TestPinReplacement:
+    """One exact behavioral pin claimed from a prior active manifest."""
+
+    owner: str
+    path: str
+
+
+@dataclass(frozen=True)
 class Manifest:
     slug: str
     source_path: str
@@ -269,6 +278,7 @@ class Manifest:
     temptations: tuple[TemptationSpec, ...] = ()
     removed_artifacts: tuple[RemovedArtifactSpec, ...] = ()
     outcome: Optional[OutcomeRecord] = None
+    replaces_test_pins: tuple[TestPinReplacement, ...] = ()
 
     @property
     def all_file_specs(self) -> list[FileSpec]:

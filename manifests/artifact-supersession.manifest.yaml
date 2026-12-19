@@ -1,0 +1,88 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Replace one active artifact declaration without retiring its sibling obligations.
+type: feature
+created: '2026-12-19T05:07:28Z'
+description: |
+  Permit replaces on an edit artifact to name a prior active manifest slug.
+  Derive the exact file, kind, owner, name and overload from the new declaration.
+  Resolve in chain order, including selected drafts. Require a unique current
+  target and reject stale, missing, duplicate or competing claims. Exclude only
+  the targeted declaration from coherence comparisons. Preserve unmarked
+  conflicts, deletion checks, whole supersession, strict scope, behavioral
+  obligations and historical pins. Lock replacement intent. Document the
+  minimal workflow, new red tests, and full supersession for changed old pins
+  or wider changes in docs/draft-manifest-workflow.md.
+temptations:
+  - risk: Skipping a whole manifest hides sibling obligations and test drift.
+    instead: Keep all active manifests and their locks intact and filter exact declarations only.
+  - risk: Last writer wins can hide unmarked conflicts.
+    instead: Resolve explicit claims in order and compare all remaining declarations.
+  - risk: A selected draft can accidentally validate against the old signature.
+    instead: Exercise both draft and active chain validation without altering cached history.
+files:
+  edit:
+    - path: maid_runner/core/types.py
+      artifacts:
+        - {kind: attribute, of: ArtifactSpec, name: replaces, type: 'Optional[str]'}
+  scope:
+    - {path: maid_runner/schemas/manifest.v2.schema.json, reason: Constrain the optional slug on v2 artifact declarations.}
+    - {path: maid_runner/core/manifest.py, reason: Round trip replacement intent.}
+    - {path: maid_runner/core/chain.py, reason: Resolve exact replacements and diagnose invalid claims including draft views.}
+    - {path: maid_runner/core/validate.py, reason: Ensure selected replacements use chain diagnostics.}
+    - {path: maid_runner/core/plan_lock.py, reason: Protect replacement intent in contract comparisons.}
+    - {path: maid_runner/coherence/checks/duplicate.py, reason: Compare surviving declarations only.}
+    - {path: maid_runner/coherence/checks/signature.py, reason: Compare surviving signatures only.}
+    - {path: docs/draft-manifest-workflow.md, reason: Explain the add-on workflow and pin reconciliation.}
+    - {path: maid_runner/docs/draft-manifest-workflow.md, reason: Keep the guide distributed by maid init identical to its source.}
+  read:
+    - tests/integration/test_artifact_supersession.py
+    - tests/coherence/test_optional_argument_extensions.py
+    - maid_runner/core/_implementation_validation.py
+    - maid_runner/core/supersession_audit.py
+    - maid_runner/core/_validate_all.py
+    - maid_runner/core/result.py
+    - maid_runner/cli/commands/plan.py
+    - maid_runner/cli/commands/validate.py
+    - maid_runner/cli/commands/verify.py
+validate:
+  - uv run python -m pytest -q tests/integration/test_artifact_supersession.py tests/coherence/test_optional_argument_extensions.py
+
+outcome:
+  status: completed
+  summary: |
+    Edit artifacts can replace the current declaration by manifest slug and
+    exact artifact identity. Coherence omits that declaration while validation
+    preserves sibling contracts and test pins. Type changes and parameter
+    renames pass with the new implementation and reject the old one.
+  lessons:
+    - lesson_type: compatibility
+      summary: Empty argument lists can be partial declarations. Use distinct return types when testing unrelated conflicts.
+      paths:
+        - tests/integration/test_artifact_supersession.py
+    - lesson_type: compatibility
+      summary: Update the source and packaged workflow guides together so init distributes the documented contract.
+      paths:
+        - docs/draft-manifest-workflow.md
+        - maid_runner/docs/draft-manifest-workflow.md
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: Removed the checkout prefix from the red traceback. Independent re-review found no blockers. A manual same-owner overload check confirmed the other overload and its conflicting signature remain visible.
+  validation:
+    - command: [uv, run, maid, test, --manifest, manifests/artifact-supersession.manifest.yaml]
+      status: passed
+      summary: Both the replacement suite and optional argument suite passed.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 393 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: With umask 022, 342 of 343 commands passed. Three descendant-process timeout tests failed in the batch and also failed on the unmodified baseline in this Linux environment.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "bc3a9306279d241e2d31c1a82b3b768462260b6d"]
+      status: passed
+      summary: All 11 stages passed including knockout, artifact coverage, locks and red evidence. The existing CJS validator warning was advisory.

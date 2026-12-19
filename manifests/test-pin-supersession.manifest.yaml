@@ -1,0 +1,103 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Replace individual behavioral test pins through a red-backed add-on while keeping historical locks intact.
+type: feature
+created: '2026-12-19T05:50:53Z'
+description: |
+  Add v2 replaces_test_pins entries with owner (active manifest slug) and path
+  (exact project-relative behavioral test). Require the add-on to pin and target
+  each file in its own validation commands, with valid fresh red evidence.
+  Record owner, path, predecessor_hash and replacement_hash per claim in the
+  add-on lock. Bind the claims to its locked manifest and command evidence.
+  Preserve this binding across draft promotion and enforce it on revision.
+  Resolve ownership in chain order. Only replace one exact active pin at a time.
+  Reject unknown, duplicate, conflicting, stale, ambiguous, self or cyclic claims.
+  Keep independent co-owners, unclaimed tests, commands, scope and artifact checks
+  intact. Invalid transfers must fail closed even with task-scoped verification or
+  only --require-plan-lock. Preserve old locks and support AST and byte hashes.
+  Share the effective owner view between verify, plan status and plan dependents.
+  Status should show historical mismatches as replaced_by when valid and identify
+  drift at the current owner. Document the minimal lifecycle and limits in both
+  workflow guides. No implicit transfers via artifact replacement or file reads.
+temptations:
+  - risk: A path-wide exception hides drift for shared tests.
+    instead: Track the exact owner and path and verify each remaining active obligation.
+  - risk: Trusting an unlocked manifest or stale evidence can silence E701.
+    instead: Check both lock hashes, claim identity, command binding and red evidence before retiring a pin.
+  - risk: Comparing an intermediate hash to the working tree breaks successive transfers.
+    instead: Validate each link against immutable pins and check live content at the effective owner.
+  - risk: An add-on can list tests that its commands never target.
+    instead: Use existing test discovery and command target resolution and keep original validation commands active.
+files:
+  edit:
+    - path: maid_runner/core/types.py
+      artifacts:
+        - {kind: class, name: TestPinReplacement}
+        - {kind: attribute, of: TestPinReplacement, name: owner, type: str}
+        - {kind: attribute, of: TestPinReplacement, name: path, type: str}
+        - {kind: attribute, of: Manifest, name: replaces_test_pins, type: 'tuple[TestPinReplacement, ...]'}
+    - path: maid_runner/core/plan_lock.py
+      artifacts:
+        - {kind: class, name: TestPinEvidence}
+        - {kind: attribute, of: TestPinEvidence, name: owner, type: str}
+        - {kind: attribute, of: TestPinEvidence, name: path, type: str}
+        - {kind: attribute, of: TestPinEvidence, name: predecessor_hash, type: str}
+        - {kind: attribute, of: TestPinEvidence, name: replacement_hash, type: str}
+        - {kind: attribute, of: PlanLock, name: test_pin_replacements, type: 'tuple[TestPinEvidence, ...]'}
+  scope:
+    - {path: maid_runner/schemas/manifest.v2.schema.json, reason: Define strict owner and path declarations.}
+    - {path: maid_runner/core/manifest.py, reason: Parse and serialize claims and check project path boundaries.}
+    - {path: maid_runner/cli/commands/plan.py, reason: Guard lock and revision evidence and report effective ownership.}
+    - {path: maid_runner/cli/commands/manifest.py, reason: Preserve valid transfer evidence through draft promotion.}
+    - {path: docs/draft-manifest-workflow.md, reason: Explain the add-on workflow and limits.}
+    - {path: maid_runner/docs/draft-manifest-workflow.md, reason: Keep the packaged workflow guide identical.}
+  read:
+    - tests/integration/test_test_pin_supersession.py
+    - maid_runner/core/chain.py
+    - maid_runner/core/result.py
+    - maid_runner/core/_command_integrity_test_discovery.py
+    - maid_runner/core/_test_command_targets.py
+    - maid_runner/cli/commands/verify.py
+    - maid_runner/core/test_runner.py
+validate:
+  - uv run python -m pytest -q tests/integration/test_test_pin_supersession.py
+outcome:
+  status: completed
+  summary: |
+    Locked add-ons can claim current behavioral pins by owner and exact path.
+    The three-of-twelve regression preserved both original files byte for byte,
+    enforced the nine remaining pins and retained original commands and artifact
+    checks. Status, dependents and verification resolve successive transfers.
+  lessons:
+    - lesson_type: compatibility
+      summary: File discovery includes mentions in non-executing commands. Use execution-aware target coverage before transferring a test obligation.
+      paths:
+        - maid_runner/core/plan_lock.py
+    - lesson_type: compatibility
+      summary: Revising an earlier owner for another test must preserve the transferred hashes that downstream locks reference.
+      paths:
+        - maid_runner/core/plan_lock.py
+  review_notes:
+    - source: independent-implementation-review
+      severity: fixed
+      summary: Required executing command targets and supported hash formats, aligned command ordering across revision and verification, and preserved historical hashes on predecessor revisions.
+    - source: independent-implementation-review
+      severity: ready
+      summary: Independent re-review found no blockers. Disposable projects also exercised non-executing commands, malformed hashes, reordered commands, promotion rollback and revision of original and intermediate owners.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/integration/test_test_pin_supersession.py]
+      status: passed
+      summary: Nine failures and one passing E701 control before implementation. All ten passed after implementation, including the Node byte-hash test.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 394 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: 342 of 343 commands passed. Three descendant-process timeout tests also failed on baseline d4009bf9 in this Linux environment.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "d4009bf90229ff8d8e4da900ae6f6ff8bbc5f645"]
+      status: passed
+      summary: All 11 stages passed with one advisory E307 for the CJS resolver.

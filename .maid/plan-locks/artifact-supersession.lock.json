@@ -1,0 +1,214 @@
+{
+  "manifest_path": "manifests/artifact-supersession.manifest.yaml",
+  "manifest_hash": "sha256-contract:1d87ddadb990c65018b978c2d5b1708939b189133ad0f57b0c473f6c85c3dfcf",
+  "test_hashes": {
+    "tests/integration/test_artifact_supersession.py": "sha256-pyast:v2:6fe2d4d42f8183d0a907c8a8614ed24641b37fac637ef5612be8428d5aaf3a24",
+    "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+  },
+  "created_at": "2026-12-19T05:07:27.764323+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a2e303549638a1429d1f7587c9b26320b3aa7733f51abaf37dcb19a4ac515539",
+      "prior_test_hashes": {
+        "tests/integration/test_artifact_supersession.py": "sha256-pyast:v2:461c3d34ad689ece4f57b4bec31fc98ed837ece0b1fe83ced7188103e05efd21",
+        "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+      },
+      "revised_at": "2026-12-19T05:07:28.701627+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/artifact-supersession.manifest.yaml -> manifests/artifact-supersession.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:edad51d6b707f35bae654142501ba3f3ef5c586775f8416553309a0737865a33",
+      "prior_test_hashes": {
+        "tests/integration/test_artifact_supersession.py": "sha256-pyast:v2:461c3d34ad689ece4f57b4bec31fc98ed837ece0b1fe83ced7188103e05efd21",
+        "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+      },
+      "revised_at": "2026-12-19T05:14:56.466744+00:00",
+      "reason": "Exercise a real sibling return conflict and run the declared optional argument suite",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/integration/test_artifact_supersession.py tests/coherence/test_optional_argument_extensions.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/integration/test_artifact_supersession.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b98d33c91faa125b82d0c05a3f920da3f3772bfc63ff83eac4521274acce7637",
+      "prior_test_hashes": {
+        "tests/integration/test_artifact_supersession.py": "sha256-pyast:v2:6fe2d4d42f8183d0a907c8a8614ed24641b37fac637ef5612be8428d5aaf3a24",
+        "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+      },
+      "revised_at": "2026-12-19T05:18:32.899866+00:00",
+      "reason": "Recapture the approved red run without machine-specific traceback paths",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b98d33c91faa125b82d0c05a3f920da3f3772bfc63ff83eac4521274acce7637",
+      "prior_test_hashes": {
+        "tests/integration/test_artifact_supersession.py": "sha256-pyast:v2:6fe2d4d42f8183d0a907c8a8614ed24641b37fac637ef5612be8428d5aaf3a24",
+        "tests/coherence/test_optional_argument_extensions.py": "sha256-pyast:v2:4a75b7c82ac84ece54d886d88b6393da54660f544c8b12cce10f65b4c0185e7e"
+      },
+      "revised_at": "2026-12-19T05:19:18.937505+00:00",
+      "reason": "Include the packaged copy of the add-on workflow required by maid init",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:maid_runner/docs/draft-manifest-workflow.md"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T05:19:19.558127+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_artifact_supersession.py tests/coherence/test_optional_argument_extensions.py",
+        "exit_code": 1,
+        "output_tail": "\ntests/integration/test_artifact_supersession.py:82: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_artifact_supersession.py::test_replace_signature[body-str]\nFAILED tests/integration/test_artifact_supersession.py::test_replace_signature[payload-int]\nFAILED tests/integration/test_artifact_supersession.py::test_draft_is_isolated\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[missing]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[future]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[ambiguous]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[competing]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[stale]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[inactive]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[owner]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[overload]\nFAILED tests/integration/test_artifact_supersession.py::test_invalid_target[file]\nFAILED tests/integration/test_artifact_supersession.py::test_replacement_requires_its_own_behavioral_coverage\nFAILED tests/integration/test_artifact_supersession.py::test_locks_and_test_drift\nFAILED tests/integration/test_artifact_supersession.py::test_unrelated_conflict_remains_visible\nFAILED tests/integration/test_artifact_supersession.py::test_exact_method_overload\n16 failed, 15 passed in 0.41s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/types.py:attribute:ArtifactSpec.replaces",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.replaces:kind=attribute",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.replaces:of=ArtifactSpec",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.replaces:type=Optional[str]"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/validate.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_implementation_validation.py",
+        "maid_runner/core/_validate_all.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/supersession_audit.py",
+        "tests/coherence/test_optional_argument_extensions.py",
+        "tests/integration/test_artifact_supersession.py"
+      ],
+      "scope": [
+        "docs/draft-manifest-workflow.md",
+        "maid_runner/coherence/checks/duplicate.py",
+        "maid_runner/coherence/checks/signature.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/validate.py",
+        "maid_runner/docs/draft-manifest-workflow.md",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "replaces",
+              "of": "ArtifactSpec",
+              "type": "Optional[str]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/integration/test_artifact_supersession.py",
+        "tests/coherence/test_optional_argument_extensions.py",
+        "maid_runner/core/_implementation_validation.py",
+        "maid_runner/core/supersession_audit.py",
+        "maid_runner/core/_validate_all.py",
+        "maid_runner/core/result.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/validate.py",
+        "maid_runner/cli/commands/verify.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Constrain the optional slug on v2 artifact declarations."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Round trip replacement intent."
+        },
+        {
+          "path": "maid_runner/core/chain.py",
+          "reason": "Resolve exact replacements and diagnose invalid claims including draft views."
+        },
+        {
+          "path": "maid_runner/core/validate.py",
+          "reason": "Ensure selected replacements use chain diagnostics."
+        },
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "reason": "Protect replacement intent in contract comparisons."
+        },
+        {
+          "path": "maid_runner/coherence/checks/duplicate.py",
+          "reason": "Compare surviving declarations only."
+        },
+        {
+          "path": "maid_runner/coherence/checks/signature.py",
+          "reason": "Compare surviving signatures only."
+        },
+        {
+          "path": "docs/draft-manifest-workflow.md",
+          "reason": "Explain the add-on workflow and pin reconciliation."
+        },
+        {
+          "path": "maid_runner/docs/draft-manifest-workflow.md",
+          "reason": "Keep the guide distributed by maid init identical to its source."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/coherence/test_optional_argument_extensions.py",
+      "tests/integration/test_artifact_supersession.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_artifact_supersession.py tests/coherence/test_optional_argument_extensions.py"
+    ],
+    "acceptance_commands": []
+  }
+}

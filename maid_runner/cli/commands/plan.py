@@ -157,6 +157,10 @@ def cmd_plan_lock(args: argparse.Namespace) -> int:
         lock = create_plan_lock(
             ctx.manifest_path, ctx.project_root, agent=provenance.provenance
         )
+        if lock.test_pin_replacements and (
+            legacy_baseline or getattr(args, "no_run", False)
+        ):
+            raise ValueError("Test pin replacement requires a fresh red run")
         if legacy_baseline:
             lock = replace(
                 lock,
@@ -214,6 +218,7 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
     """Re-lock with current hashes; require a non-empty --reason."""
     from maid_runner.core.plan_lock import (
         PlanLock,
+        _pin_red_matches,
         capture_red_phase_evidence,
         revise_plan_lock,
         revision_preserves_red_evidence,
@@ -387,6 +392,18 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
                 preserve_red_evidence or auto_preserve or getattr(args, "no_run", False)
             ),
         )
+        if revised.test_pin_replacements:
+            if getattr(args, "no_run", False):
+                raise ValueError("Test pin replacement requires red evidence")
+            if (
+                revised.test_pin_replacements != existing.test_pin_replacements
+                or revised.test_hashes != existing.test_hashes
+            ):
+                if preserve_red_evidence:
+                    raise ValueError(
+                        "Changed test pin replacements require fresh red evidence"
+                    )
+                auto_preserve = False
         if preserve_red_evidence or auto_preserve:
             revised = replace(revised, red_evidence=existing.red_evidence)
         elif not getattr(args, "no_run", False):
@@ -399,6 +416,10 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
                 ).to_payload(),
                 legacy_baseline=None,
             )
+        if revised.test_pin_replacements and not _pin_red_matches(
+            revised, load_manifest(ctx.manifest_path), ctx.project_root
+        ):
+            raise ValueError("Test pin replacement requires valid red evidence")
     except _plan_input_errors() as exc:
         print_error(str(exc), json_mode=ctx.json_mode)
         return 2
@@ -435,6 +456,8 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
         PlanLock,
         _PlanLockLoadError,
         _current_test_hash_or_none,
+        _pin_chain,
+        _resolve_test_pins,
         manifest_hash_matches,
         test_hash_matches,
     )
@@ -472,6 +495,10 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
         manifest_error = (
             f"YAML parse error: {exc}" if isinstance(exc, YAMLError) else str(exc)
         )
+    resolved = _resolve_test_pins(
+        _pin_chain(ctx.manifest_path, ctx.project_root), ctx.project_root
+    )
+    replacement_error = resolved.invalid.get(ctx.slug)
     test_files: dict[str, dict] = {}
     for rel, locked_hash in lock.test_hashes.items():
         full = ctx.project_root / rel
@@ -481,8 +508,16 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
             "current_hash": current_hash,
             "match": test_hash_matches(locked_hash, full),
         }
-    has_mismatch = not manifest_match or any(
-        not entry["match"] for entry in test_files.values()
+        successor = resolved.successors.get((ctx.slug, rel))
+        if successor:
+            test_files[rel]["replaced_by"] = successor
+    has_mismatch = (
+        not manifest_match
+        or replacement_error is not None
+        or any(
+            not entry["match"] and "replaced_by" not in entry
+            for entry in test_files.values()
+        )
     )
 
     if ctx.json_mode:
@@ -496,6 +531,7 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
             **(
                 {"manifest_error": manifest_error} if manifest_error is not None else {}
             ),
+            **({"replacement_error": replacement_error} if replacement_error else {}),
             "test_files": test_files,
             "red_evidence": lock.red_evidence,
             "legacy_baseline": lock.legacy_baseline,
@@ -517,8 +553,13 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
         print(f"  Manifest: {'match' if manifest_match else 'MISMATCH'}")
         if manifest_error is not None:
             print(f"  Manifest error: {manifest_error}")
+        if replacement_error:
+            print(f"  {replacement_error}")
         for rel, entry in test_files.items():
-            print(f"  {rel}: {'match' if entry['match'] else 'MISMATCH'}")
+            if "replaced_by" in entry:
+                print(f"  {rel}: replaced by {entry['replaced_by']}")
+            else:
+                print(f"  {rel}: {'match' if entry['match'] else 'MISMATCH'}")
         print(f"  Red evidence: {'recorded' if lock.red_evidence else 'none'}")
         print(f"  Legacy baseline: {'recorded' if lock.legacy_baseline else 'none'}")
         if lock.agent is not None:
@@ -904,6 +945,8 @@ def _cmd_plan_revise_test_only_green(
             )
             return 1
 
+        if revised.test_pin_replacements:
+            raise ValueError("Test pin replacement requires red evidence")
         evidence = captured.to_payload()
         evidence["red"] = False
         evidence["mode"] = "test_only_green"

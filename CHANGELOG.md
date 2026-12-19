@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.30.0] - 2026-12-19
+
+### Added
+- A v2 add-on can use `replaces` on a `files.edit` artifact to change a parameter name or type without copying the rest of the original manifest. The earlier manifest’s other declarations and test pins stay active. Unmarked breaking changes still trigger coherence warnings. See [Replace one declaration in an add-on](docs/draft-manifest-workflow.md#replace-one-declaration-in-an-add-on).
+
 ## [2.29.5] - 2026-12-18
 
 ### Fixed
@@ -1447,7 +1452,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.29.5...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.30.0...HEAD
+[2.30.0]: https://github.com/mamertofabian/maid-runner/compare/v2.29.5...v2.30.0
 [2.29.5]: https://github.com/mamertofabian/maid-runner/compare/v2.29.4...v2.29.5
 [2.29.4]: https://github.com/mamertofabian/maid-runner/compare/v2.29.3...v2.29.4
 [2.29.3]: https://github.com/mamertofabian/maid-runner/compare/v2.29.2...v2.29.3

@@ -96,6 +96,21 @@
     "outcome": {
       "$ref": "#/definitions/OutcomeRecord"
     },
+    "replaces_test_pins": {
+      "description": "Transfer exact test pins from active manifest slugs with fresh red evidence.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["owner", "path"],
+        "properties": {
+          "owner": { "type": "string", "pattern": "^[^/\\\\\\s]+$" },
+          "path": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "supersedes": {
       "type": "array",
       "items": { "type": "string" }
@@ -390,6 +405,11 @@
         },
         "returns": {
           "type": "string"
+        },
+        "replaces": {
+          "type": "string",
+          "pattern": "^[^/\\\\\\s]+$",
+          "description": "On a files.edit artifact, the prior active manifest slug declaring this same file, kind, owner, name and overload."
         },
         "signature": {
           "type": "string",
