@@ -214,6 +214,11 @@ def _cmd_promote(args: argparse.Namespace) -> int:
         print_error(lock_state)
         return 2
 
+    if data.get("replaces_test_pins") and lock_state is None:
+        print_error(
+            "Lock test pin replacements with fresh red evidence before promotion."
+        )
+        return 2
     created = _current_utc_timestamp()
     _apply_promotion_mutations(data, old_rel, new_rel, created)
     try:
@@ -301,6 +306,10 @@ def _load_promotion_lock(project_root: Path, draft_path: Path, old_rel: str):
             f"'{lock.manifest_path}', not the draft being promoted "
             f"('{old_rel}'); refusing to promote."
         )
+    if lock.test_pin_replacements and not manifest_hash_matches(
+        lock.manifest_hash, draft_path
+    ):
+        return "The test pin replacement draft changed after locking. Revise it before promotion."
     if lock.legacy_baseline is not None:
         try:
             matches_draft = isinstance(
@@ -335,6 +344,7 @@ def _migrate_promotion_lock(
         revision_preserves_red_evidence,
         revise_plan_lock,
         _load_locked_contract,
+        _pin_red_matches,
     )
 
     reason = f"Migrated by maid manifest promote: {old_rel} -> {new_rel}"
@@ -367,6 +377,10 @@ def _migrate_promotion_lock(
             prior_contract=prior_contract,
             preserve_legacy_baseline=True,
         )
+        if migrated.test_pin_replacements != lock.test_pin_replacements:
+            raise ValueError(
+                "Test pin evidence changed. Revise the draft before promotion."
+            )
         if lock.red_evidence is not None and preserve_evidence:
             migrated = replace(migrated, red_evidence=lock.red_evidence)
         elif not no_run and migrated.legacy_baseline is None:
@@ -376,6 +390,11 @@ def _migrate_promotion_lock(
                     output_path, project_root
                 ).to_payload(),
             )
+        if migrated.test_pin_replacements:
+            from maid_runner.core.manifest import load_manifest
+
+            if not _pin_red_matches(migrated, load_manifest(output_path), project_root):
+                raise ValueError("Test pin promotion requires valid red evidence")
         migrated.save(lock_path)
     except (
         ManifestLoadError,

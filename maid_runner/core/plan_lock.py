@@ -21,12 +21,13 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 import shlex
 import subprocess
 import tempfile
 from collections import Counter
 from collections.abc import Collection
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -38,11 +39,16 @@ from maid_runner.core._command_integrity_test_discovery import (
     is_command_integrity_test_file,
 )
 from maid_runner.core._test_command_execution import _run_test_command
-from maid_runner.core.chain import ManifestChain
-from maid_runner.core.manifest import _manifest_to_dict, load_manifest, slug_from_path
+from maid_runner.core.chain import ManifestChain, _sort_manifests
+from maid_runner.core.manifest import (
+    _manifest_to_dict,
+    _path_is_within_project,
+    load_manifest,
+    slug_from_path,
+)
 from maid_runner.core.result import ErrorCode, Location, ValidationError
 from maid_runner.core.supersession_audit import compute_manifest_hash
-from maid_runner.core.types import AgentProvenance, Manifest
+from maid_runner.core.types import AgentProvenance, Manifest, TestPinReplacement
 
 _CONTRACT_HASH_PREFIX = "sha256-contract:"
 _PYAST_V2_HASH_PREFIX = "sha256-pyast:v2:"
@@ -187,6 +193,16 @@ class LegacyBaselineEvidence:
 
 
 @dataclass(frozen=True)
+class TestPinEvidence:
+    """Lock evidence joining one historical pin to the new one."""
+
+    owner: str
+    path: str
+    predecessor_hash: str
+    replacement_hash: str
+
+
+@dataclass(frozen=True)
 class PlanLock:
     """Tamper-evident per-manifest plan lock record."""
 
@@ -199,6 +215,7 @@ class PlanLock:
     red_evidence: Optional[dict] = None
     agent: Optional[AgentProvenance] = None
     legacy_baseline: Optional[dict] = None
+    test_pin_replacements: tuple[TestPinEvidence, ...] = ()
 
     @classmethod
     def load(cls, path: Path) -> "PlanLock":
@@ -216,6 +233,8 @@ class PlanLock:
             raise _PlanLockLoadError(p, f"invalid JSON ({exc})") from exc
         if not isinstance(data, dict):
             raise _PlanLockLoadError(p, "top-level value is not a JSON object")
+        if not isinstance(data.get("test_pin_replacements", []), list):
+            raise _PlanLockLoadError(p, "'test_pin_replacements' must be an array")
         raw_revisions = data.get("revisions", [])
         if not isinstance(raw_revisions, list):
             raise _PlanLockLoadError(p, "'revisions' must be an array")
@@ -237,6 +256,10 @@ class PlanLock:
                 manifest_path=data["manifest_path"],
                 manifest_hash=data["manifest_hash"],
                 test_hashes=dict(data["test_hashes"]),
+                test_pin_replacements=tuple(
+                    TestPinEvidence(**entry)
+                    for entry in data.get("test_pin_replacements", [])
+                ),
                 created_at=data["created_at"],
                 revision=int(data["revision"]),
                 revisions=revisions,
@@ -271,6 +294,10 @@ class PlanLock:
             "legacy_baseline": self.legacy_baseline,
             "agent": _agent_to_payload(self.agent),
         }
+        if self.test_pin_replacements:
+            payload["test_pin_replacements"] = [
+                asdict(pin) for pin in self.test_pin_replacements
+            ]
         contract = _load_manifest_contract_for_lock(self, p)
         if contract is not None:
             payload["_manifest_contract"] = contract
@@ -280,6 +307,185 @@ class PlanLock:
 def default_plan_lock_path(project_root: Path, manifest_slug: str) -> Path:
     """Return `.maid/plan-locks/<manifest-slug>.lock.json` under the root."""
     return Path(project_root) / ".maid" / "plan-locks" / f"{manifest_slug}.lock.json"
+
+
+def _pin_chain(manifest_path: Path, root: Path) -> ManifestChain:
+    from maid_runner.core.config import load_config
+
+    directory = root / load_config(root).manifest_dir
+    if not manifest_path.resolve().is_relative_to(directory.resolve()):
+        directory = manifest_path.parent
+        if directory.name == "drafts":
+            directory = directory.parent
+    return ManifestChain(directory, root)
+
+
+def _new_pin_evidence(
+    manifest: Manifest, root: Path, hashes: dict[str, str]
+) -> tuple[TestPinEvidence, ...]:
+    if not manifest.replaces_test_pins:
+        return ()
+    chain = _pin_chain(Path(manifest.source_path), root)
+    resolution = _resolve_test_pins(chain, root, pending=manifest, hashes=hashes)
+    if manifest.slug in resolution.invalid:
+        raise ValueError(resolution.invalid[manifest.slug])
+    return resolution.proposed
+
+
+@dataclass
+class _PinResolution:
+    # Keys are owner/path pairs. A shared path may have several independent owners.
+    successors: dict[tuple[str, str], str]
+    invalid: dict[str, str]
+    proposed: tuple[TestPinEvidence, ...] = ()
+
+
+def _pin_red_matches(lock: PlanLock, manifest: Manifest, root: Path) -> bool:
+    if lock.legacy_baseline is not None or not _red_evidence_dict_is_valid(
+        lock.red_evidence, root, lock.test_hashes
+    ):
+        return False
+    evidence = lock.red_evidence
+    assert evidence is not None
+    expected = [shlex.join(command) for command in manifest.validate_commands]
+    acceptance = []
+    if evidence.get("command_source") == _VALIDATE_AND_ACCEPTANCE_SOURCE:
+        if manifest.acceptance is None:
+            return False
+        acceptance = [shlex.join(command) for command in manifest.acceptance.tests]
+    return _evidence_commands_match(evidence["commands"], expected, acceptance)
+
+
+def _supported_pin_hash(value: str) -> bool:
+    if not isinstance(value, str):
+        return False
+    for prefix in (_PYAST_V2_HASH_PREFIX, _PYAST_HASH_PREFIX, _BYTE_HASH_PREFIX):
+        if value.startswith(prefix):
+            return re.fullmatch("[0-9a-f]{64}", value[len(prefix) :]) is not None
+    return False
+
+
+def _pin_evidence_for(
+    manifest: Manifest,
+    root: Path,
+    current: dict[str, str],
+    prior: dict[str, PlanLock],
+    claims: Counter[TestPinReplacement],
+) -> tuple[TestPinEvidence, ...]:
+    pins = manifest.replaces_test_pins
+    if not pins:
+        return ()
+    evidence = []
+    # Discovery includes paths mentioned by non-executing commands. Require
+    # the same execution-aware coverage used for red evidence attribution.
+    targets = set()
+    for command in manifest.validate_commands:
+        targets.update(_executing_test_files(command, current, root))
+    for pin in pins:
+        name = pin.path
+        if (
+            not _path_is_within_project(root, name)
+            or Path(name).as_posix() != name
+            or ".." in Path(name).parts
+            or name not in current
+            or name not in targets
+        ):
+            raise ValueError(
+                f"expected an exact test path targeted by validate: {name}"
+            )
+        if claims[pin] != 1:
+            raise ValueError(f"conflicting claims for {pin.owner}:{name}")
+        predecessor = prior.get(pin.owner)
+        if predecessor is None or name not in predecessor.test_hashes:
+            raise ValueError(f"no unique prior active pin for {pin.owner}:{name}")
+        before, after = predecessor.test_hashes[name], current[name]
+        if (
+            not _supported_pin_hash(before)
+            or not _supported_pin_hash(after)
+            or before == after
+        ):
+            raise ValueError(f"expected a changed test pin for {pin.owner}:{name}")
+        evidence.append(TestPinEvidence(pin.owner, name, before, after))
+
+    return tuple(evidence)
+
+
+def _resolve_test_pins(
+    chain: ManifestChain,
+    root: Path,
+    *,
+    pending: Manifest | None = None,
+    hashes: dict[str, str] | None = None,
+) -> _PinResolution:
+    """Validate each link against locks, never against a later live test version."""
+    result = _PinResolution({}, {})
+    active = chain.active_manifests()
+    if pending is not None:
+        selected = Path(pending.source_path).resolve()
+        if chain.is_superseded(pending.slug):
+            raise ValueError("A superseded manifest cannot replace test pins")
+        active = _sort_manifests(
+            [
+                m
+                for m in active
+                if Path(m.source_path).resolve() != selected
+                and m.slug not in pending.supersedes
+            ]
+            + [pending]
+        )
+    claims = Counter(pin for m in active for pin in m.replaces_test_pins)
+    if not claims:
+        return result
+    slugs = Counter(m.slug for m in active)
+    owners = {pin.owner for pin in claims}
+    prior: dict[str, PlanLock] = {}
+    for manifest in active:
+        slug = manifest.slug
+        pins = manifest.replaces_test_pins
+        if not pins and slug not in owners:
+            continue
+        try:
+            if slugs[slug] != 1:
+                raise ValueError("ambiguous manifest slug")
+            if manifest is pending:
+                assert hashes is not None
+                current = hashes
+            else:
+                path = default_plan_lock_path(root, slug)
+                lock = PlanLock.load(path)
+                source = Path(manifest.source_path)
+                if lock.manifest_path != _project_relative_path(
+                    source, root
+                ) or not manifest_hash_matches(lock.manifest_hash, source):
+                    raise ValueError("stale manifest binding")
+                current = lock.test_hashes
+
+            evidence = _pin_evidence_for(manifest, root, current, prior, claims)
+            if manifest is pending:
+                result.proposed = evidence
+                continue
+            if lock.test_pin_replacements != evidence:
+                raise ValueError(
+                    "replacement evidence differs from the declared pins and locked hashes"
+                )
+            if pins and (
+                not _pin_red_matches(lock, manifest, root)
+                or _red_evidence_command_mismatch_detail(path, lock)
+            ):
+                raise ValueError(
+                    "fresh red evidence matching the add-on commands is required"
+                )
+            for entry in evidence:
+                result.successors[entry.owner, entry.path] = slug
+            prior[slug] = lock
+        except (OSError, ValueError, _PlanLockLoadError) as exc:
+            result.invalid[slug] = f"Invalid test pin replacement for {slug}: {exc}"
+
+    # Each edge points strictly forward in active chain order. Collapse in
+    # reverse so status and dependents report the terminal owner in one lookup.
+    for key, successor in reversed(result.successors.items()):
+        result.successors[key] = result.successors.get((successor, key[1]), successor)
+    return result
 
 
 def find_plan_lock_dependents(
@@ -298,6 +504,7 @@ def find_plan_lock_dependents(
             f"Plan-lock dependency path is outside project root: {test_path}"
         ) from exc
 
+    resolved = _resolve_test_pins(chain, root)
     dependents: list[PlanLockDependent] = []
     for manifest in chain.active_manifests():
         lock_path = default_plan_lock_path(root, manifest.slug)
@@ -305,7 +512,10 @@ def find_plan_lock_dependents(
             continue
         lock = PlanLock.load(lock_path)
         locked_hash = lock.test_hashes.get(relative_test_path)
-        if locked_hash is None:
+        if (
+            locked_hash is None
+            or (manifest.slug, relative_test_path) in resolved.successors
+        ):
             continue
         manifest_path = _project_relative_path(Path(manifest.source_path), root)
         relative_lock_path = _project_relative_path(lock_path, root)
@@ -320,6 +530,12 @@ def find_plan_lock_dependents(
             '--reason "accept approved shared-test change" '
             "--preserve-red-evidence"
         )
+        if lock.test_pin_replacements:
+            recovery_command = (
+                f"maid plan revise {shlex.quote(recovery_manifest_path)} "
+                f"{project_root_option}"
+                '--reason "capture fresh red evidence for approved test changes"'
+            )
         dependents.append(
             PlanLockDependent(
                 manifest_slug=manifest.slug,
@@ -439,7 +655,7 @@ def manifest_hash_matches(lock_hash: str, manifest_path: Path) -> bool:
     False (fail closed).
     """
     path = Path(manifest_path)
-    if not path.is_file():
+    if not isinstance(lock_hash, str) or not path.is_file():
         return False
     if lock_hash.startswith(_CONTRACT_HASH_PREFIX):
         return lock_hash == compute_manifest_contract_hash(path)
@@ -518,7 +734,7 @@ def test_hash_matches(lock_hash: str, path: Path) -> bool:
     files return False (fail closed).
     """
     file_path = Path(path)
-    if not file_path.is_file():
+    if not isinstance(lock_hash, str) or not file_path.is_file():
         return False
     if lock_hash.startswith(_PYAST_V2_HASH_PREFIX):
         return lock_hash == compute_behavioral_test_hash(file_path)
@@ -537,13 +753,35 @@ def create_plan_lock(
     """Build a revision-1 lock over the manifest and its behavioral tests."""
     manifest = load_manifest(manifest_path)
     root = Path(project_root)
+    hashes = _hash_test_files(root, _behavioral_test_paths(manifest, root))
     return PlanLock(
         manifest_path=_project_relative_path(manifest_path, root),
         manifest_hash=compute_manifest_contract_hash(Path(manifest_path)),
-        test_hashes=_hash_test_files(root, _behavioral_test_paths(manifest, root)),
+        test_hashes=hashes,
+        test_pin_replacements=_new_pin_evidence(manifest, root, hashes),
         created_at=_utc_now(),
         agent=agent,
     )
+
+
+def _transferred_paths(manifest: Manifest, root: Path) -> set[str]:
+    """A revision cannot re-pin content that belongs to a later add-on."""
+    chain = _pin_chain(Path(manifest.source_path), root)
+    outgoing = {
+        pin.path
+        for successor in chain.active_manifests()
+        for pin in successor.replaces_test_pins
+        if pin.owner == manifest.slug
+    }
+    if outgoing:
+        resolved = _resolve_test_pins(chain, root)
+        for name in outgoing:
+            if (manifest.slug, name) not in resolved.successors:
+                raise ValueError(
+                    f"Resolve the invalid test pin replacement for {manifest.slug}:{name} "
+                    "before revising the predecessor lock"
+                )
+    return outgoing
 
 
 def revise_plan_lock(
@@ -558,10 +796,16 @@ def revise_plan_lock(
     """Re-lock with current hashes, appending the prior hashes to history."""
     if not reason or not reason.strip():
         raise ValueError("Plan-lock revision requires a non-empty reason")
-    fresh = create_plan_lock(manifest_path, project_root, agent=existing.agent)
     manifest = load_manifest(manifest_path)
+    root = Path(project_root)
+    hashes = _hash_test_files(root, _behavioral_test_paths(manifest, root))
+    if hashes != existing.test_hashes:
+        for name in _transferred_paths(manifest, root):
+            if name not in hashes or name not in existing.test_hashes:
+                raise ValueError(f"Cannot remove a transferred test pin: {name}")
+            hashes[name] = existing.test_hashes[name]
     scopes = {Path(entry.path) for entry in manifest.files_scope}
-    for previously_pinned in existing.test_hashes.keys() - fresh.test_hashes.keys():
+    for previously_pinned in existing.test_hashes.keys() - hashes.keys():
         path = Path(previously_pinned)
         if (path in scopes or not scopes.isdisjoint(path.parents)) and not (
             project_root / path
@@ -611,9 +855,10 @@ def revise_plan_lock(
             )
         legacy_baseline = existing.legacy_baseline
     return PlanLock(
-        manifest_path=fresh.manifest_path,
-        manifest_hash=fresh.manifest_hash,
-        test_hashes=fresh.test_hashes,
+        manifest_path=_project_relative_path(manifest_path, root),
+        manifest_hash=compute_manifest_contract_hash(Path(manifest_path)),
+        test_hashes=hashes,
+        test_pin_replacements=_new_pin_evidence(manifest, root, hashes),
         created_at=existing.created_at,
         revision=existing.revision + 1,
         revisions=existing.revisions + (entry,),
@@ -665,6 +910,10 @@ def revision_preserves_red_evidence(
         ):
             return False
     new_contract = _manifest_contract(manifest, root)
+    if prior_contract.get("replaces_test_pins") != new_contract.get(
+        "replaces_test_pins"
+    ):
+        return False
     if compute_contract_delta(prior_contract, new_contract) != ContractDelta():
         return False
     if preserves_red or preserves_test_only_green:
@@ -1073,10 +1322,37 @@ def enforce_plan_locks(
     changed_path_set = _normalize_changed_paths(changed_paths)
     errors: list[ValidationError] = []
     loaded_lock_paths: set[Path] = set()
+    resolved = _resolve_test_pins(chain, root)
+    if (
+        (resolved.successors or resolved.invalid)
+        and plan_lock_scope == "task"
+        and changed_path_set is not None
+    ):
+        # Follow transfers from a selected contract to its effective tests,
+        # including any other owners of those files.
+        for active in chain.active_manifests():
+            if {
+                _manifest_location(active, root),
+                _project_relative_path(default_plan_lock_path(root, active.slug), root),
+            }.isdisjoint(changed_path_set):
+                continue
+            changed_path_set.update(p.path for p in active.replaces_test_pins)
+            changed_path_set.update(
+                name for owner, name in resolved.successors if owner == active.slug
+            )
 
     for manifest in chain.active_manifests():
         lock_path = default_plan_lock_path(root, manifest.slug)
         loaded_lock_paths.add(lock_path)
+        if manifest.slug in resolved.invalid:
+            errors.append(
+                _lock_error(
+                    ErrorCode.PLAN_LOCK_STALE,
+                    manifest,
+                    root,
+                    detail=resolved.invalid[manifest.slug],
+                )
+            )
         requirement_in_scope = _manifest_in_changed_paths(
             manifest, root, changed_path_set
         )
@@ -1136,7 +1412,16 @@ def enforce_plan_locks(
             )
             continue
 
-        errors.extend(_test_hash_errors(lock_path, lock, manifest, root))
+        if lock.test_pin_replacements and not manifest.replaces_test_pins:
+            errors.append(
+                _lock_error(
+                    ErrorCode.MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK,
+                    manifest,
+                    root,
+                    detail="test pin replacements removed",
+                )
+            )
+        errors.extend(_test_hash_errors(lock_path, lock, manifest, root, resolved))
         weakening_detail = _contract_weakening_detail(lock_path, lock, manifest, root)
         if weakening_detail is not None:
             errors.append(
@@ -1288,6 +1573,8 @@ def _current_test_hash_or_none(
     try:
         if not path.is_file():
             return None
+        if lock_hash is not None and not isinstance(lock_hash, str):
+            return None
         if lock_hash is None or lock_hash.startswith(_PYAST_V2_HASH_PREFIX):
             return compute_behavioral_test_hash(path)
         if lock_hash.startswith(_PYAST_HASH_PREFIX):
@@ -1355,6 +1642,11 @@ def _manifest_contract(manifest: Manifest, project_root: Path) -> dict:
             "snapshot": sorted(file_spec.path for file_spec in manifest.files_snapshot),
         },
         "file_contract": serialized_manifest.get("files", {}),
+        **(
+            {"replaces_test_pins": serialized_manifest["replaces_test_pins"]}
+            if manifest.replaces_test_pins
+            else {}
+        ),
         "test_files": sorted(_behavioral_test_paths(manifest, project_root)),
         "validate_commands": [
             shlex.join(command) for command in manifest.validate_commands
@@ -1735,6 +2027,7 @@ def _test_hash_errors(
     lock: PlanLock,
     manifest: Manifest,
     project_root: Path,
+    resolved: _PinResolution,
 ) -> list[ValidationError]:
     errors: list[ValidationError] = []
     historical_production_paths = _historical_production_test_paths(
@@ -1744,6 +2037,7 @@ def _test_hash_errors(
         path: locked_hash
         for path, locked_hash in lock.test_hashes.items()
         if path not in historical_production_paths
+        and (manifest.slug, path) not in resolved.successors
     }
 
     for rel, locked_hash in locked_test_hashes.items():
@@ -1817,7 +2111,7 @@ def _red_evidence_command_mismatch_detail(
     if not isinstance(evidence, dict):
         return None
     command_source = evidence.get("command_source")
-    if command_source not in {None, _VALIDATE_AND_ACCEPTANCE_SOURCE}:
+    if command_source not in (None, _VALIDATE_AND_ACCEPTANCE_SOURCE):
         return f"red evidence uses unsupported command source {command_source!r}"
     commands = evidence.get("commands")
     if not isinstance(commands, list):
@@ -1838,19 +2132,7 @@ def _red_evidence_command_mismatch_detail(
                 "command snapshot"
             )
         return None
-    evidence_commands = [
-        command.get("command") for command in commands if isinstance(command, dict)
-    ]
-    validate_snapshot, acceptance_snapshot = snapshot_groups
-    validate_count = len(validate_snapshot)
-    evidence_validate = evidence_commands[:validate_count]
-    evidence_acceptance = evidence_commands[validate_count:]
-    if (
-        len(evidence_commands) != len(commands)
-        or len(evidence_commands) != len(validate_snapshot) + len(acceptance_snapshot)
-        or Counter(evidence_validate) != Counter(validate_snapshot)
-        or Counter(evidence_acceptance) != Counter(acceptance_snapshot)
-    ):
+    if not _evidence_commands_match(commands, *snapshot_groups):
         expected = (
             "locked validate and acceptance command partitions"
             if evidence.get("command_source") == _VALIDATE_AND_ACCEPTANCE_SOURCE
@@ -1858,6 +2140,19 @@ def _red_evidence_command_mismatch_detail(
         )
         return f"red evidence commands do not match the {expected}"
     return None
+
+
+def _evidence_commands_match(
+    commands: list[dict], validate: list[str], acceptance: list[str]
+) -> bool:
+    """Allow reordering within a command group, never across groups."""
+    recorded = [c.get("command") for c in commands if isinstance(c, dict)]
+    return (
+        len(recorded) == len(commands)
+        and all(isinstance(value, str) for value in recorded)
+        and Counter(recorded[: len(validate)]) == Counter(validate)
+        and Counter(recorded[len(validate) :]) == Counter(acceptance)
+    )
 
 
 def _red_evidence_contract_command_groups(
@@ -1888,10 +2183,7 @@ def _red_evidence_is_valid(
 ) -> bool:
     if not isinstance(evidence, dict) or evidence.get("red") is not True:
         return False
-    if evidence.get("command_source") not in {
-        None,
-        _VALIDATE_AND_ACCEPTANCE_SOURCE,
-    }:
+    if evidence.get("command_source") not in (None, _VALIDATE_AND_ACCEPTANCE_SOURCE):
         return False
     mode = evidence.get("mode")
     if mode == "stash_restoration":
@@ -1948,12 +2240,9 @@ def _stash_restoration_red_evidence_is_valid(
     )
 
 
-def _stash_restoration_behavioral_red_commands(
-    evidence: dict,
-    project_root: Path | None,
-    behavioral_test_files: Collection[str],
-) -> list[dict]:
-    """Attribute failed execution through the existing bounded target resolver."""
+def _executing_test_files(
+    argv: tuple[str, ...], behavioral_test_files: Collection[str], project_root: Path
+) -> set[str]:
     from functools import partial
 
     from maid_runner.core._django_test_targets import (
@@ -1964,9 +2253,26 @@ def _stash_restoration_behavioral_red_commands(
     )
     from maid_runner.core.config import load_config
 
+    wrappers = load_config(project_root).test_runner_wrappers
+    return test_files_covered_by_validate_command(
+        argv,
+        sorted(behavioral_test_files),
+        project_root,
+        django_test_paths_from_validate_segment=partial(
+            django_test_paths_from_validate_segment, test_runner_wrappers=wrappers
+        ),
+        test_runner_wrappers=wrappers,
+    )
+
+
+def _stash_restoration_behavioral_red_commands(
+    evidence: dict,
+    project_root: Path | None,
+    behavioral_test_files: Collection[str],
+) -> list[dict]:
+    """Attribute failed execution through the existing bounded target resolver."""
     if project_root is None or not behavioral_test_files:
         return []
-    wrappers = load_config(project_root).test_runner_wrappers
     attribution: list[dict] = []
     for phase, key in (("stashed", "commands"), ("restored", "restored_commands")):
         commands = evidence.get(key)
@@ -1982,16 +2288,7 @@ def _stash_restoration_behavioral_red_commands(
                 argv = tuple(shlex.split(command_text))
             except ValueError:
                 continue
-            covered = test_files_covered_by_validate_command(
-                argv,
-                sorted(behavioral_test_files),
-                project_root,
-                django_test_paths_from_validate_segment=partial(
-                    django_test_paths_from_validate_segment,
-                    test_runner_wrappers=wrappers,
-                ),
-                test_runner_wrappers=wrappers,
-            )
+            covered = _executing_test_files(argv, behavioral_test_files, project_root)
             if covered:
                 attribution.append(
                     {

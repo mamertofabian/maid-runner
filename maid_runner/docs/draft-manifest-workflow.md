@@ -489,11 +489,94 @@ checks, scope and test pins. Other declarations still participate in coherence
 checks. An unmarked breaking change still warns. Compatible trailing defaulted
 arguments need no marker.
 
-If an earlier pinned test changes, verification can report E701. Restore the
-original test and put new behavior in a separate test file where possible.
-If the old test must change, use full manifest supersession for the affected
-historical contracts. Carry forward surviving declarations and test obligations,
-review the changed pins, and capture fresh red evidence before implementation.
-Use full supersession for moves, symbol renames or overload identity changes
-as well. Use `removed_artifacts` for actual symbol removal and `files.delete`
-for deleting a file.
+Changing a pinned test still triggers E701. Keep new tests in a separate
+file where possible. If an existing test needs to change, declare its pin
+explicitly as shown below. Use full supersession for moves, symbol renames
+or overload identity changes. Use `removed_artifacts` for actual symbol
+removal and `files.delete` for deleting a file.
+
+## Replace individual behavioral test pins
+
+A pin records the version of a test file that a manifest approved. To change
+one test file while keeping the rest of its owner's contract, first inspect
+the active owners and their locked hashes.
+
+```sh
+uv run maid plan dependents tests/test_coverage.py
+uv run maid plan status manifests/coverage.manifest.yaml --json
+```
+
+Review the test diff against the approved version, including any changes
+already present before the task began. Suppose the new parameter type
+requires changing an existing call in `tests/test_coverage.py`. The following
+draft replaces that declaration and one test pin independently.
+
+```yaml
+schema: '2'
+goal: Exercise coverage creation with the new input type.
+type: feature
+created: '2026-12-19T13:00:00Z'
+replaces_test_pins:
+  - owner: coverage
+    path: tests/test_coverage.py
+files:
+  edit:
+    - path: app/coverage.py
+      artifacts:
+        - kind: function
+          name: add_coverage
+          replaces: coverage
+          args:
+            - {name: body, type: CoverageCreate}
+          returns: Coverage
+  read:
+    - tests/test_coverage.py
+validate:
+  - python -m pytest -q tests/test_coverage.py
+```
+
+Each entry names the current owning manifest slug and one exact,
+project-relative test file. List each changed pin separately. A shared
+file can have several owners. Each owner's pin remains binding until
+explicitly replaced. Target the latest owner for a subsequent change.
+The ownership chain must move forward in manifest order. Avoid duplicate
+claims, path aliases and globs. The add-on must itself pin the file and
+target it in a validation command. Declaring a pin grants no additional
+production write access.
+
+1. Set `baseline` to the starting commit. Write the changed tests and
+   confirm a real assertion failure against the previous implementation.
+   Run behavioral validation and obtain approval before locking.
+2. Lock the draft with fresh red evidence and promote it. Leave the earlier
+   manifest and lock untouched.
+
+   ```sh
+   draft=manifests/drafts/coverage-input.manifest.yaml
+   uv run maid validate "$draft" --mode behavioral
+   uv run maid plan lock "$draft"
+   uv run maid manifest promote "$draft"
+   ```
+
+3. Implement the change. Run the original and new commands and verify
+   the locks, including red evidence.
+
+   ```sh
+   uv run maid test
+   uv run maid verify --since "$baseline" --require-plan-lock --require-red-evidence
+   uv run maid plan status manifests/coverage.manifest.yaml
+   uv run maid plan dependents tests/test_coverage.py --json
+   ```
+
+The add-on lock records `test_pin_replacements` with the owner, path,
+`predecessor_hash` and `replacement_hash`. Python pins use the normalized
+AST. Other test files use a byte hash. Historical status retains both
+hashes and labels the intentional difference with `replaced_by` in JSON.
+The dependents command lists the effective owners. Later drift fails at
+the current owner. Revising a predecessor for an unrelated test preserves
+the historical hashes for pins it has transferred. A missing or invalid replacement lock cannot excuse the old pin.
+Changing a replacement test again within the same unmerged task requires
+fresh red evidence through `maid plan revise`.
+
+Use full manifest supersession when an earlier command must be retired,
+a pinned file is removed or renamed, or the old contract no longer applies.
+Carry forward surviving declarations and test obligations in that case.

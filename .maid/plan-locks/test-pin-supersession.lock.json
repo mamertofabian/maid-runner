@@ -1,0 +1,220 @@
+{
+  "manifest_path": "manifests/test-pin-supersession.manifest.yaml",
+  "manifest_hash": "sha256-contract:7e8c263d98e7c4e0948ab21f547cd49edb8fc5c4c51c5ef67f60870b7269e341",
+  "test_hashes": {
+    "tests/integration/test_test_pin_supersession.py": "sha256-pyast:v2:6aa3e46298b06a426ef0d9de731e1487a33f4c3dd4dbe41b6c809d22e35fee6a"
+  },
+  "created_at": "2026-12-19T05:50:50.003632+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:5b0cf8af619cd221b1c1fed5ce6f3987d4a52c66af6a40952f5f213a23442347",
+      "prior_test_hashes": {
+        "tests/integration/test_test_pin_supersession.py": "sha256-pyast:v2:6aa3e46298b06a426ef0d9de731e1487a33f4c3dd4dbe41b6c809d22e35fee6a"
+      },
+      "revised_at": "2026-12-19T05:50:53.531968+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/test-pin-supersession.manifest.yaml -> manifests/test-pin-supersession.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T05:50:53.262056+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_test_pin_supersession.py",
+        "exit_code": 1,
+        "output_tail": ">       assert main([\"plan\", \"lock\", str(path)]) == 0\nE       AssertionError: assert 2 == 0\nE        +  where 2 = main(['plan', 'lock', 'manifests/addon.manifest.yaml'])\n\ntests/integration/test_test_pin_supersession.py:121: AssertionError\n---------------------------- Captured stdout setup -----------------------------\nLocked plan 'base' at revision 1 (12 behavioral test file(s), .maid/plan-locks/base.lock.json)\n----------------------------- Captured stderr call -----------------------------\nError: Schema validation failed for manifests/addon.manifest.yaml: Additional properties are not allowed ('replaces_test_pins' was unexpected)\n=========================== short test summary info ============================\nFAILED tests/integration/test_test_pin_supersession.py::test_three_of_twelve_preserves_history_and_original_commands\nFAILED tests/integration/test_test_pin_supersession.py::test_unclaimed_and_live_pins_remain_enforced\nFAILED tests/integration/test_test_pin_supersession.py::test_omitted_pin_and_artifact_only_do_not_waive_drift\nFAILED tests/integration/test_test_pin_supersession.py::test_successive_active_owner_and_independent_shared_pin\nFAILED tests/integration/test_test_pin_supersession.py::test_invalid_proof_never_suppresses_original_checks\nFAILED tests/integration/test_test_pin_supersession.py::test_invalid_and_conflicting_targets_cannot_lock\nFAILED tests/integration/test_test_pin_supersession.py::test_cycle_and_ambiguous_owner_fail_closed\nFAILED tests/integration/test_test_pin_supersession.py::test_raw_test_pin_uses_byte_hash\nFAILED tests/integration/test_test_pin_supersession.py::test_revision_cannot_reuse_red_for_changed_replacement\n9 failed, 1 passed in 3.04s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/plan_lock.py:attribute:PlanLock.test_pin_replacements",
+      "maid_runner/core/plan_lock.py:attribute:PlanLock.test_pin_replacements:kind=attribute",
+      "maid_runner/core/plan_lock.py:attribute:PlanLock.test_pin_replacements:of=PlanLock",
+      "maid_runner/core/plan_lock.py:attribute:PlanLock.test_pin_replacements:type=tuple[TestPinEvidence, ...]",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.owner",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.owner:kind=attribute",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.owner:of=TestPinEvidence",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.owner:type=str",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.path",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.path:kind=attribute",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.path:of=TestPinEvidence",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.path:type=str",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.predecessor_hash",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.predecessor_hash:kind=attribute",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.predecessor_hash:of=TestPinEvidence",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.predecessor_hash:type=str",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.replacement_hash",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.replacement_hash:kind=attribute",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.replacement_hash:of=TestPinEvidence",
+      "maid_runner/core/plan_lock.py:attribute:TestPinEvidence.replacement_hash:type=str",
+      "maid_runner/core/plan_lock.py:class:TestPinEvidence",
+      "maid_runner/core/plan_lock.py:class:TestPinEvidence:kind=class",
+      "maid_runner/core/types.py:attribute:Manifest.replaces_test_pins",
+      "maid_runner/core/types.py:attribute:Manifest.replaces_test_pins:kind=attribute",
+      "maid_runner/core/types.py:attribute:Manifest.replaces_test_pins:of=Manifest",
+      "maid_runner/core/types.py:attribute:Manifest.replaces_test_pins:type=tuple[TestPinReplacement, ...]",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.owner",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.owner:kind=attribute",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.owner:of=TestPinReplacement",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.owner:type=str",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.path",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.path:kind=attribute",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.path:of=TestPinReplacement",
+      "maid_runner/core/types.py:attribute:TestPinReplacement.path:type=str",
+      "maid_runner/core/types.py:class:TestPinReplacement",
+      "maid_runner/core/types.py:class:TestPinReplacement:kind=class"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_test_command_targets.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/test_runner.py",
+        "tests/integration/test_test_pin_supersession.py"
+      ],
+      "scope": [
+        "docs/draft-manifest-workflow.md",
+        "maid_runner/cli/commands/manifest.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/docs/draft-manifest-workflow.md",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TestPinReplacement"
+            },
+            {
+              "kind": "attribute",
+              "name": "owner",
+              "of": "TestPinReplacement",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "TestPinReplacement",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "replaces_test_pins",
+              "of": "Manifest",
+              "type": "tuple[TestPinReplacement, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TestPinEvidence"
+            },
+            {
+              "kind": "attribute",
+              "name": "owner",
+              "of": "TestPinEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "TestPinEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "predecessor_hash",
+              "of": "TestPinEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "replacement_hash",
+              "of": "TestPinEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "test_pin_replacements",
+              "of": "PlanLock",
+              "type": "tuple[TestPinEvidence, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/integration/test_test_pin_supersession.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_test_command_targets.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/test_runner.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Define strict owner and path declarations."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Parse and serialize claims and check project path boundaries."
+        },
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "reason": "Guard lock and revision evidence and report effective ownership."
+        },
+        {
+          "path": "maid_runner/cli/commands/manifest.py",
+          "reason": "Preserve valid transfer evidence through draft promotion."
+        },
+        {
+          "path": "docs/draft-manifest-workflow.md",
+          "reason": "Explain the add-on workflow and limits."
+        },
+        {
+          "path": "maid_runner/docs/draft-manifest-workflow.md",
+          "reason": "Keep the packaged workflow guide identical."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/integration/test_test_pin_supersession.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_test_pin_supersession.py"
+    ],
+    "acceptance_commands": []
+  }
+}

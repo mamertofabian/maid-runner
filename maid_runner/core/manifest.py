@@ -44,6 +44,7 @@ from maid_runner.core.types import (
     TemptationSpec,
     TestFunctionDetails,
     TestFunctionSetup,
+    TestPinReplacement,
 )
 
 _SCHEMA_DIR = Path(__file__).parent.parent / "schemas"
@@ -296,6 +297,8 @@ def _iter_manifest_declared_paths(
         paths.append(("files.read", path))
     for ds in manifest.files_delete:
         paths.append(("files.delete", ds.path))
+    for pin in manifest.replaces_test_pins:
+        paths.append(("replaces_test_pins", pin.path))
     for spec in manifest.removed_artifacts:
         paths.append(("removed_artifacts", spec.file))
 
@@ -890,6 +893,9 @@ def _parse_manifest(data: dict, path: Path) -> Manifest:
         task_type=task_type,
         description=data.get("description"),
         supersedes=tuple(data.get("supersedes", [])),
+        replaces_test_pins=tuple(
+            TestPinReplacement(**pin) for pin in data.get("replaces_test_pins", [])
+        ),
         sequence_number=data.get("sequence_number"),
         version_tag=data.get("version_tag"),
         created=data.get("created"),
@@ -1116,6 +1122,11 @@ def _manifest_to_dict(manifest: Manifest) -> dict:
                 **({"reason": ra.reason} if ra.reason else {}),
             }
             for ra in manifest.removed_artifacts
+        ]
+    if manifest.replaces_test_pins:
+        data["replaces_test_pins"] = [
+            {"owner": pin.owner, "path": pin.path}
+            for pin in manifest.replaces_test_pins
         ]
     if manifest.supersedes:
         data["supersedes"] = list(manifest.supersedes)
