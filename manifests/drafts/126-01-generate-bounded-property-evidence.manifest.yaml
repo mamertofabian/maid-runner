@@ -1,0 +1,291 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Add an explicit, locked generated strategy for larger semantic domains
+type: feature
+created: '2026-12-20T10:45:37+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 126-00-counterexample-repair
+  tags:
+  - verification
+  - evidence
+  - counterexample-repair
+description: |
+  Requires Epic 125. Opt in per semantic contract. Existing contracts default
+  to exhaustive, retain their digest and keep the 65,536-tuple cap. Proposed
+  contract fragment alongside domains, requires and ensures:
+
+    strategy: generated
+    generation:
+      seed: 42
+      examples: 100
+      max_attempts: 1000
+      shrink_steps: 50
+
+  Use a strict versioned policy. Require exactly those four integer fields
+  for generated runs. Reject bool, negative seeds, seeds above 2^32-1, empty
+  budgets, examples above 10,000, attempts below examples or above 100,000,
+  and shrink_steps outside 0..1,000. Zero disables shrinking. Reject generation
+  on exhaustive contracts. Preserve exact int/bool typing, signed 64-bit
+  bounds and predicate limits. Permit larger products only for generated
+  mode. Never materialize large ranges or send them to the exhaustive path.
+  Preserve old serialized defaults. Bind policy version, strategy and budgets
+  to semantic digests, saved snapshots, automatic and explicit red preservation.
+  Changing policy invalidates existing evidence without renaming property IDs.
+
+  Use an optional Hypothesis extra, imported only in a supervised worker.
+  Pass validated descriptors through the existing bounded channel. Use public
+  generation APIs, an explicit seed, no example database or ambient profiles,
+  and fixed backend version in evidence. Draw in declared argument order.
+  Check preconditions before invocation. Count every candidate attempt, rejected
+  draw, eligible invocation and distinct eligible tuple. Stop on first violating
+  tuple or completed example budget. Count repeated eligible calls separately.
+  Require the requested distinct eligible count for sampled success. On early
+  backend exhaustion, rejected draws or excessive duplicates preventing that
+  count, return inconclusive. Never label a sample exhaustive. Missing optional
+  support is unsupported, with no automatic strategy switch.
+
+  Retain per-rule original witnesses for every violation on that tuple.
+  Minimize deterministically under an explicit shared shrink-attempt limit,
+  preserving eligibility, property ID and failure reason. Count every shrink
+  probe separately, including discarded candidates. Keep original evidence
+  even when shrinking fails. Mark unrelated rules inconclusive on early stop.
+  Never claim global minimality. Reuse the worker time, output, cleanup, source
+  and environment checks. A timeout cannot establish sampled success.
+
+  Add a separate immutable generated evidence type alongside ExhaustiveEvidence.
+  Keep generated reports distinct in API, verify, summaries and inspection.
+  Use a new report version for generated or mixed runs only. Validate method,
+  policy, backend version, sampled counts, witnesses and per-property states
+  on passive read without importing Hypothesis or the target. Preserve v1-v4
+  and reject downgraded generated payloads. Include both installed and absent
+  extra coverage. Keep the default CLI usable without the extra.
+
+  Red: strategy is currently rejected by v2. Exercise a seeded all-failing
+  domain and a passing domain under the actual extra. Avoid probabilistic
+  assertions about the rare maximum defect. Leave packet persistence to 126-02.
+temptations:
+- risk: Silently sample an expensive exhaustive contract.
+  instead: Require explicit strategy and reject excessive exhaustive products unchanged.
+- risk: Treat a vacuous or duplicate-heavy search as success.
+  instead: Reconcile attempts and distinct eligible tuples against the locked budget.
+- risk: Depend on undocumented shrink controls.
+  instead: Implement a bounded deterministic candidate loop using the checked predicate interpreter.
+- risk: Let backend installation alter default behavior.
+  instead: Exercise the same exhaustive fixture with and without the optional extra.
+files:
+  create:
+  - path: maid_runner/core/generated_evidence.py
+    artifacts:
+    - kind: class
+      name: GeneratedProperty
+    - kind: attribute
+      name: property_id
+      of: GeneratedProperty
+      type: str
+    - kind: attribute
+      name: status
+      of: GeneratedProperty
+      type: str
+    - kind: attribute
+      name: original
+      of: GeneratedProperty
+      type: SemanticWitness | None
+    - kind: attribute
+      name: minimized
+      of: GeneratedProperty
+      type: SemanticWitness | None
+    - kind: class
+      name: GeneratedEvidence
+    - kind: attribute
+      name: file_path
+      of: GeneratedEvidence
+      type: str
+    - kind: attribute
+      name: function_name
+      of: GeneratedEvidence
+      type: str
+    - kind: attribute
+      name: contract_digest
+      of: GeneratedEvidence
+      type: str
+    - kind: attribute
+      name: source_digest
+      of: GeneratedEvidence
+      type: str
+    - kind: attribute
+      name: backend_version
+      of: GeneratedEvidence
+      type: str | None
+    - kind: attribute
+      name: policy
+      of: GeneratedEvidence
+      type: GenerationPolicy
+    - kind: attribute
+      name: attempts
+      of: GeneratedEvidence
+      type: int
+    - kind: attribute
+      name: rejected
+      of: GeneratedEvidence
+      type: int
+    - kind: attribute
+      name: eligible
+      of: GeneratedEvidence
+      type: int
+    - kind: attribute
+      name: distinct
+      of: GeneratedEvidence
+      type: int
+    - kind: attribute
+      name: shrink_attempts
+      of: GeneratedEvidence
+      type: int
+    - kind: attribute
+      name: status
+      of: GeneratedEvidence
+      type: str
+    - kind: attribute
+      name: diagnostic
+      of: GeneratedEvidence
+      type: str | None
+    - kind: attribute
+      name: properties
+      of: GeneratedEvidence
+      type: tuple[GeneratedProperty, ...]
+    - kind: function
+      name: run_generated_check
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedSemanticContract
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: GeneratedEvidence
+    - kind: function
+      name: validate_generated_evidence
+      args:
+      - name: plan
+        type: PreparedSemanticContract
+      - name: evidence
+        type: GeneratedEvidence
+      returns: None
+  - path: tests/core/test_generate_bounded_property_evidence.py
+    artifacts:
+    - kind: test_function
+      name: test_strict_generated_policy_round_trips_and_locks_every_budget
+      args: []
+    - kind: test_function
+      name: test_default_exhaustive_digest_and_product_cap_remain_unchanged
+      args: []
+    - kind: test_function
+      name: test_generated_large_ranges_are_lazy_and_exactly_typed
+      args: []
+    - kind: test_function
+      name: test_seeded_generation_repeats_with_the_same_backend_version
+      args: []
+    - kind: test_function
+      name: test_only_eligible_inputs_reach_the_target
+      args: []
+    - kind: test_function
+      name: test_exhausted_filters_and_duplicate_inputs_are_inconclusive
+      args: []
+    - kind: test_function
+      name: test_missing_hypothesis_is_unsupported_without_fallback
+      args: []
+    - kind: test_function
+      name: test_guaranteed_violation_preserves_original_and_bounded_shrink
+      args: []
+    - kind: test_function
+      name: test_shrinking_keeps_the_same_property_and_failure_reason
+      args: []
+    - kind: test_function
+      name: test_timeouts_and_source_drift_prevent_sampled_success
+      args: []
+    - kind: test_function
+      name: test_mixed_strategy_verdicts_and_counts_stay_separate
+      args: []
+    - kind: test_function
+      name: test_passive_generated_reports_reject_tampering_and_downgrades
+      args: []
+  edit:
+  - path: maid_runner/core/types.py
+    artifacts:
+    - kind: class
+      name: GenerationPolicy
+    - kind: attribute
+      name: seed
+      of: GenerationPolicy
+      type: int
+    - kind: attribute
+      name: examples
+      of: GenerationPolicy
+      type: int
+    - kind: attribute
+      name: max_attempts
+      of: GenerationPolicy
+      type: int
+    - kind: attribute
+      name: shrink_steps
+      of: GenerationPolicy
+      type: int
+    - kind: attribute
+      name: strategy
+      of: SemanticContract
+      type: str
+    - kind: attribute
+      name: generation
+      of: SemanticContract
+      type: GenerationPolicy | None
+  - path: maid_runner/core/result.py
+    artifacts:
+    - kind: attribute
+      name: evidence
+      of: SemanticCheck
+      type: ExhaustiveEvidence | GeneratedEvidence
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Declare strategy and closed budget shapes on semantic contracts.
+  - path: maid_runner/core/manifest.py
+    reason: Validate, load and save opt-in policy without materializing legacy defaults.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Version policy digests while preserving exhaustive identity.
+  - path: maid_runner/core/semantic_expressions.py
+    reason: Allow large cardinalities only under explicit generated policy.
+  - path: maid_runner/core/plan_lock.py
+    reason: Bind generated policy through the semantic snapshot used by revision checks.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Share the supervised invocation path and guard the exhaustive entry point.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Schedule one compatible backend per selected contract and project per-rule outcomes.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Preserve task selection, prerequisites and verdict parity across mixed runs.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Label sampled evidence and shrink statistics independently.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Version and passively validate generated evidence and mixed reports.
+  - path: pyproject.toml
+    reason: Declare the optional hypothesis dependency and a test environment that exercises it.
+  - path: uv.lock
+    reason: Resolve the declared optional dependency with uv.
+  - path: docs/reference/examples.rst
+    reason: Describe generation limits, installation and the meaning of sampled success.
+  read:
+  - manifests/drafts/126-00-counterexample-repair.epic.yaml
+  - maid_runner/core/verify_summary.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/_test_command_execution.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/trust_boundaries.py
+  - maid_runner/core/requirement_verdict.py
+  - maid_runner/cli/commands/plan.py
+  - maid_runner/cli/commands/schema.py
+validate:
+- uv run python -m pytest -q tests/core/test_generate_bounded_property_evidence.py

@@ -1,0 +1,201 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Replay one approved scalar witness against the current trusted implementation
+type: feature
+created: '2026-12-20T10:45:39+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 126-00-counterexample-repair
+  tags:
+  - verification
+  - evidence
+  - counterexample-repair
+description: |
+  Requires 126-02. Register maid replay <counterexample-id> with --packet PATH
+  and --json. Default to .maid/last-failure-packet.json in the selected local
+  project. Resolve the root from the caller's working directory, never from
+  packet data. Keep maid chain replay and passive maid obligations --report
+  unchanged. Explain that this command executes trusted local Python code.
+
+  Before importing anything, open a bounded regular owned packet using the
+  126-02 reader, reject ambiguous or stale records and resolve one exact ID.
+  Require a failing packet, matching project identity, current active owner,
+  effective nonretired artifact, local disclosure approval, plan lock, red
+  evidence and unchanged behavioral pins. Compare the exact property and
+  obligation identity and semantic digest against the current manifest. Reject
+  absolute or traversing paths, symlink escapes, unsupported record versions,
+  unknown properties, duplicate IDs, missing fields and non-replayable entries.
+  Validate exact int/bool types, arity, bound order and every precondition via
+  the prepared contract. Invalid input must never cause a module import.
+
+  Treat the packet as data. Ignore its legacy command and environment fields.
+  Resolve the callable only from the trusted current manifest under the local
+  root. Run the approved tuple once in a fresh supervised worker, enforcing
+  the same output, deadline, descendant cleanup and result limits as 125.
+  Do not perform search, shrinking, ordinary tests or a full verification run.
+  Generated witnesses must replay with the scalar backend without requiring
+  Hypothesis. Keep the original method and backend version as provenance.
+  Assert that text and JSON expose the recorded backend_version even when
+  Hypothesis is absent or the local version has changed.
+
+  Allow an implementation-only source change against the same authorized
+  contract. Record original and current source digests and show a fresh repair
+  attempt on drift. Compare source and locked inputs again after execution.
+  A mid-run change, timeout, protocol error, unsupported supervision or missing
+  target is inconclusive or invalid and cannot report success. A still-failing
+  property, eligible exception or wrong type exits 1. A satisfied selected
+  property exits 0. Invalid input or unavailable execution exits 2. If the
+  original failure reason changes, distinguish that from exact reproduction.
+  Use a versioned JSON response and equivalent human text with safe scalar
+  results, IDs, method, source-change flag and fixed diagnostics. Do not echo
+  caller-provided secrets or target output.
+
+  No writes to the packet, lock, contract, behavioral files, gate cache or
+  Outcome during replay. A passing case never satisfies a verification gate.
+  Red: the new top-level command is absent. Test trusted projects through
+  the public handler and CLI. Reproduce (42,0) and (42,10), edit only the
+  implementation and confirm the singleton now returns 42 and exits 0.
+  Unrelated violations remain for the full gate in 126-04.
+temptations:
+- risk: Trust an embedded path, command or import string.
+  instead: Resolve the active artifact locally and use the supplied ID only to select data.
+- risk: Reject every source edit as stale.
+  instead: Allow implementation drift under unchanged approval and bind the fresh invocation to both
+    digests.
+- risk: Clear the packet after a passing case.
+  instead: Assert byte-for-byte preservation of the packet, lock, tests and manifest on every exit.
+- risk: Use a successful replay as a gate result.
+  instead: Return a single-property verdict and leave all verification obligations untouched.
+files:
+  create:
+  - path: maid_runner/core/counterexample_replay.py
+    artifacts:
+    - kind: class
+      name: ReplayResult
+    - kind: attribute
+      name: counterexample_id
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: obligation_id
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: property_id
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: method
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: backend_version
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: original_source_digest
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: current_source_digest
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: source_changed
+      of: ReplayResult
+      type: bool
+    - kind: attribute
+      name: status
+      of: ReplayResult
+      type: str
+    - kind: attribute
+      name: actual
+      of: ReplayResult
+      type: int | bool | None
+    - kind: attribute
+      name: diagnostic
+      of: ReplayResult
+      type: str | None
+    - kind: function
+      name: replay_counterexample
+      args:
+      - name: project_root
+        type: Path
+      - name: packet_path
+        type: Path
+      - name: counterexample_id
+        type: str
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: ReplayResult
+  - path: maid_runner/cli/commands/replay.py
+    artifacts:
+    - kind: function
+      name: cmd_replay
+      args:
+      - name: args
+        type: argparse.Namespace
+      returns: int
+  - path: tests/cli/test_replay_locked_counterexamples.py
+    artifacts:
+    - kind: test_function
+      name: test_replay_cli_resolves_real_first_failure_and_singleton_ids
+      args: []
+    - kind: test_function
+      name: test_source_only_repair_returns_42_and_discloses_fresh_attempt
+      args: []
+    - kind: test_function
+      name: test_wrong_owner_retirement_contract_and_pin_drift_block_before_import
+      args: []
+    - kind: test_function
+      name: test_unknown_duplicate_redacted_and_cleared_records_do_not_execute
+      args: []
+    - kind: test_function
+      name: test_unsafe_packet_and_target_paths_are_refused
+      args: []
+    - kind: test_function
+      name: test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected
+      args: []
+    - kind: test_function
+      name: test_embedded_commands_environment_and_output_never_control_dispatch
+      args: []
+    - kind: test_function
+      name: test_generated_witness_replays_without_search_or_optional_backend
+      args: []
+    - kind: test_function
+      name: test_timeout_crash_and_midrun_drift_cannot_report_success
+      args: []
+    - kind: test_function
+      name: test_changed_failure_reason_is_distinct_from_exact_reproduction
+      args: []
+    - kind: test_function
+      name: test_text_and_json_match_without_mutating_gate_state
+      args: []
+    - kind: test_function
+      name: test_chain_replay_and_obligation_inspection_remain_compatible
+      args: []
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: Register a distinct replay parser and dispatch with safe input errors and option help.
+  - path: docs/ROADMAP.md
+    reason: Keep the public command inventory synchronized with the new CLI.
+  read:
+  - manifests/drafts/126-00-counterexample-repair.epic.yaml
+  - maid_runner/core/counterexamples.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/core/types.py
+  - maid_runner/cli/commands/obligations.py
+  - maid_runner/cli/commands/verify.py
+validate:
+- uv run python -m pytest -q tests/cli/test_replay_locked_counterexamples.py

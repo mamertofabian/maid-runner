@@ -1,0 +1,111 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Exercise and document replay, scoped repair and full re-verification
+type: feature
+created: '2026-12-20T10:45:40+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 126-00-counterexample-repair
+  tags:
+  - verification
+  - evidence
+  - counterexample-repair
+description: |
+  Requires 126-03. Deliver one runnable example in the generated reference and
+  link it from the agent retry protocol. Keep the workflow within the existing
+  retry limit and next_action semantics. No new autonomous orchestrator or
+  automatic editing of source, tests, locks or manifests.
+
+  Exercise the published files and CLI steps in clean temporary projects. Use
+  real supervised execution and real red locks. Pin examples in both argument
+  orders that omit 42. Explicitly approve scalar disclosure on the fixture.
+  Preserve original lock, manifest and behavioral test bytes throughout each
+  implementation-only repair. Use separate projects for the full byte domain
+  and singleton. Never reuse a witness after a domain change.
+
+  In the first project verify the faulty maximum on a,b in 0..255 and select
+  the actual lower-a failure (42,0) from the emitted packet by property and
+  owner. Replay it. Repair only that case while keeping the ordinary examples
+  green. Confirm replay succeeds without clearing the packet, then rerun the
+  same required verify command. Expect 255 remaining violating tuples and a
+  nonzero verdict. Read the replacement packet, repair the general case and
+  rerun all required gates. Expect 65,536 passing tuples and the existing
+  cleared success marker. Replay must reject the cleared marker.
+
+  In a separate approved project restrict the domain to a=42 and b=10.
+  Show replay returning zero and exiting 1, then returning 42 and exiting 0
+  after replacing only the faulty implementation. Rerun the complete gate.
+  For the generated example use a deterministic guaranteed-failure domain,
+  show original and minimized roles when distinct, and explain why sampled
+  success cannot replace exhaustive coverage. Demonstrate missing-extra
+  handling, stale lock refusal, redaction and a bounded retry stop.
+
+  Document how an agent reads JSON and matches the correct counterexample ID,
+  keeps replay local, handles untrusted or sensitive fixtures, and returns
+  to planning for an authorized permanent regression test. Demonstrate a
+  separate approved revision in an isolated fixture. Add and declare the new
+  regression test first. Run it against the faulty implementation, confirm
+  the specific counterexample fails and capture fresh red with the new test
+  in place through maid plan revise. Assert the revised lock pins the new
+  test. Only then repair the implementation and rerun the complete gate.
+  Leave the original repair example and its behavioral pins unchanged.
+
+  Red: the documented example and executable repair sequence are absent.
+  Assert observed CLI outputs and file state transitions, including the
+  different remaining failure. Avoid checking prose substrings alone.
+temptations:
+- risk: Hard-code an ID or synthesize a packet in the tutorial.
+  instead: Select real IDs from a failed live verification using the owning manifest and property.
+- risk: Stop after a successful singleton replay.
+  instead: Demonstrate a passing local case with 255 other violations, then run the full gate.
+- risk: Add a witness to the pinned tests during repair.
+  instead: Keep the repair scope unchanged and teach a separate reviewed plan revision with fresh evidence.
+- risk: Claim seeded search always finds a rare defect.
+  instead: Use a domain in which every eligible input fails and label all generated counts as sampled.
+files:
+  create:
+  - path: tests/cli/test_document_counterexample_repair_loop.py
+    artifacts:
+    - kind: test_function
+      name: test_published_maximum_fixture_emits_real_scoped_counterexamples
+      args: []
+    - kind: test_function
+      name: test_single_case_repair_leaves_255_violations_for_full_gate
+      args: []
+    - kind: test_function
+      name: test_general_repair_passes_all_pairs_and_clears_stale_packet
+      args: []
+    - kind: test_function
+      name: test_separately_locked_singleton_replays_before_and_after_repair
+      args: []
+    - kind: test_function
+      name: test_generated_example_demonstrates_sampled_results_and_missing_extra
+      args: []
+    - kind: test_function
+      name: test_implementation_repairs_preserve_pins_and_retry_limits
+      args: []
+    - kind: test_function
+      name: test_permanent_regression_requires_separate_revision_and_fresh_red
+      args: []
+  scope:
+  - path: docs/reference/examples.rst
+    reason: Provide self-contained runnable files, commands, expected counters and repair stages.
+  - path: docs/agent-retry-protocol.md
+    reason: Integrate case replay into the existing bounded loop, approval boundaries and full-gate
+      cleanup semantics.
+  read:
+  - manifests/drafts/126-00-counterexample-repair.epic.yaml
+  - maid_runner/core/counterexamples.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/generated_evidence.py
+  - maid_runner/cli/commands/replay.py
+  - maid_runner/cli/commands/verify.py
+  - docs/draft-manifest-workflow.md
+  - docs/reference/index.rst
+validate:
+- uv run python -m pytest -q tests/cli/test_document_counterexample_repair_loop.py
