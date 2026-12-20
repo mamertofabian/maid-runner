@@ -1,0 +1,657 @@
+{
+  "manifest_path": "manifests/126-02-capture-semantic-counterexamples.manifest.yaml",
+  "manifest_hash": "sha256-contract:5d37a08b38056f1124bd00399159f52c8f7448ac9ae35d2c6a42c260b0421161",
+  "test_hashes": {
+    "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918"
+  },
+  "created_at": "2026-12-20T02:59:26.685328+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:0804eb07ad4c558291c685d67958029198d935e1f442a3d7e2b901bfc9dc5043",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:38faea45b0e7e7af203c6e4ded51b6a42d1d69ab0fcf334bd54e31ee2dc5dcab"
+      },
+      "revised_at": "2026-12-20T02:59:28.032874+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/126-02-capture-semantic-counterexamples.manifest.yaml -> manifests/126-02-capture-semantic-counterexamples.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a81233e116c96d207aa3f71ae0988bdbf84457cb65dc70a83ba9724446ebb515",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:38faea45b0e7e7af203c6e4ded51b6a42d1d69ab0fcf334bd54e31ee2dc5dcab"
+      },
+      "revised_at": "2026-12-20T03:11:24.765884+00:00",
+      "reason": "Require consistent generated counts and backend version, complete behavioral pins and current red command groups",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands",
+          "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands:arg=monkeypatch:type=None:default=None",
+          "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands:arg=tmp_path:type=None:default=None",
+          "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:22cca7f982fc12e21614d0a5eabeda1b59012fa8cba7662f030ec3b2edcb56ee",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:3be3f55600fd34162e3bce790b09e4d1f54b9751aae172c4bb8058e683ee7fb6"
+      },
+      "revised_at": "2026-12-20T03:18:30.077664+00:00",
+      "reason": "Replace stale packets on malformed locks and enforce deadlines for confirmed witnesses",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval",
+          "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval:arg=monkeypatch:type=None:default=None",
+          "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval:arg=tmp_path:type=None:default=None",
+          "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval:kind=test_function",
+          "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record",
+          "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record:arg=monkeypatch:type=None:default=None",
+          "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record:arg=tmp_path:type=None:default=None",
+          "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T03:18:30.880470+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_capture_semantic_counterexamples.py",
+        "exit_code": 1,
+        "output_tail": "    )\nE   ImportError: cannot import name '_run_semantic' from 'maid_runner.core.semantic_execution' (/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/maid_runner/core/semantic_execution.py)\n\nmaid_runner/core/generated_evidence.py:11: ImportError\n=========================== short test summary info ============================\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_generated_original_and_minimized_cases_reproduce_before_export\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_changed_source_or_flaky_results_never_become_replayable\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_packet_capture_runs_only_on_explicit_failed_verification\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_missing_approval_or_lock_redacts_inputs_and_results\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_typed_ids_distinguish_boolean_integer_roles_and_owners\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_malformed_duplicate_and_mismatched_records_are_rejected\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_legacy_policy_and_trust_sections_round_trip_and_clear_safely\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_protected_packet_paths_preserve_original_bytes_on_refusal\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_missing_or_invalid_red_blocks_reproduction_and_replayable_export\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_approval_requires_all_declared_pins_and_current_red_commands\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record\nFAILED tests/core/test_capture_semantic_counterexamples.py::test_budget_expiry_blocks_cached_reproduction_and_further_approval\n14 failed in 0.59s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/126-01-generate-bounded-property-evidence.lock.json",
+      ".maid/plan-locks/126-03-replay-locked-counterexamples.lock.json",
+      ".maid/plan-locks/126-04-document-counterexample-repair-loop.lock.json",
+      "docs/ROADMAP.md",
+      "docs/reference/examples.rst",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/_main.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/cli/commands/replay.py",
+      "maid_runner/core/counterexample_replay.py",
+      "maid_runner/core/generated_evidence.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/verification_requirements.py",
+      "manifests/126-01-generate-bounded-property-evidence.manifest.yaml",
+      "manifests/126-03-replay-locked-counterexamples.manifest.yaml",
+      "manifests/126-04-document-counterexample-repair-loop.manifest.yaml",
+      "manifests/drafts/126-01-generate-bounded-property-evidence.manifest.yaml",
+      "manifests/drafts/126-03-replay-locked-counterexamples.manifest.yaml",
+      "manifests/drafts/126-04-document-counterexample-repair-loop.manifest.yaml",
+      "pyproject.toml",
+      "tests/cli/test_document_counterexample_repair_loop.py",
+      "tests/cli/test_replay_locked_counterexamples.py",
+      "tests/core/test_generate_bounded_property_evidence.py",
+      "uv.lock"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.backend_version",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.backend_version:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.backend_version:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.backend_version:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.contract_digest",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.contract_digest:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.contract_digest:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.contract_digest:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.counterexample_id",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.counterexample_id:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.counterexample_id:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.counterexample_id:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.file_path",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.file_path:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.file_path:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.file_path:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.function_name",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.function_name:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.function_name:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.function_name:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.lock_digest",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.lock_digest:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.lock_digest:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.lock_digest:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.manifest_path",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.manifest_path:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.manifest_path:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.manifest_path:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.method",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.method:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.method:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.method:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.obligation_id",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.obligation_id:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.obligation_id:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.obligation_id:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.project_id",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.project_id:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.project_id:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.project_id:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.property_id",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.property_id:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.property_id:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.property_id:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.redaction_reason",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.redaction_reason:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.redaction_reason:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.redaction_reason:type=str | None",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.role",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.role:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.role:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.role:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.source_digest",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.source_digest:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.source_digest:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.source_digest:type=str",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.witness",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.witness:kind=attribute",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.witness:of=Counterexample",
+      "maid_runner/core/counterexamples.py:attribute:Counterexample.witness:type=SemanticWitness | None",
+      "maid_runner/core/counterexamples.py:class:Counterexample",
+      "maid_runner/core/counterexamples.py:class:Counterexample:kind=class",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples:arg=project_root:type=Path:default=None",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples:arg=result:type=VerificationResult:default=None",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples:kind=function",
+      "maid_runner/core/counterexamples.py:function:collect_counterexamples:returns=tuple[Counterexample, ...]",
+      "maid_runner/core/counterexamples.py:function:read_counterexamples",
+      "maid_runner/core/counterexamples.py:function:read_counterexamples:arg=packet_path:type=Path:default=None",
+      "maid_runner/core/counterexamples.py:function:read_counterexamples:kind=function",
+      "maid_runner/core/counterexamples.py:function:read_counterexamples:returns=tuple[Counterexample, ...]",
+      "maid_runner/core/types.py:attribute:SemanticContract.counterexample_inputs",
+      "maid_runner/core/types.py:attribute:SemanticContract.counterexample_inputs:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.counterexample_inputs:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.counterexample_inputs:type=bool",
+      "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands",
+      "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_approval_requires_all_declared_pins_and_current_red_commands:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval",
+      "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_budget_expiry_blocks_cached_reproduction_and_further_approval:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_changed_source_or_flaky_results_never_become_replayable",
+      "tests/core/test_capture_semantic_counterexamples.py:test_changed_source_or_flaky_results_never_become_replayable:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_changed_source_or_flaky_results_never_become_replayable:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_changed_source_or_flaky_results_never_become_replayable:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids",
+      "tests/core/test_capture_semantic_counterexamples.py:test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_generated_original_and_minimized_cases_reproduce_before_export",
+      "tests/core/test_capture_semantic_counterexamples.py:test_generated_original_and_minimized_cases_reproduce_before_export:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_generated_original_and_minimized_cases_reproduce_before_export:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_generated_original_and_minimized_cases_reproduce_before_export:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_legacy_policy_and_trust_sections_round_trip_and_clear_safely",
+      "tests/core/test_capture_semantic_counterexamples.py:test_legacy_policy_and_trust_sections_round_trip_and_clear_safely:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_legacy_policy_and_trust_sections_round_trip_and_clear_safely:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_legacy_policy_and_trust_sections_round_trip_and_clear_safely:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_duplicate_and_mismatched_records_are_rejected",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_duplicate_and_mismatched_records_are_rejected:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_duplicate_and_mismatched_records_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_duplicate_and_mismatched_records_are_rejected:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_approval_or_lock_redacts_inputs_and_results",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_approval_or_lock_redacts_inputs_and_results:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_approval_or_lock_redacts_inputs_and_results:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_approval_or_lock_redacts_inputs_and_results:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_or_invalid_red_blocks_reproduction_and_replayable_export",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_or_invalid_red_blocks_reproduction_and_replayable_export:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_or_invalid_red_blocks_reproduction_and_replayable_export:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_missing_or_invalid_red_blocks_reproduction_and_replayable_export:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_packet_capture_runs_only_on_explicit_failed_verification",
+      "tests/core/test_capture_semantic_counterexamples.py:test_packet_capture_runs_only_on_explicit_failed_verification:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_packet_capture_runs_only_on_explicit_failed_verification:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_packet_capture_runs_only_on_explicit_failed_verification:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_protected_packet_paths_preserve_original_bytes_on_refusal",
+      "tests/core/test_capture_semantic_counterexamples.py:test_protected_packet_paths_preserve_original_bytes_on_refusal:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_protected_packet_paths_preserve_original_bytes_on_refusal:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_protected_packet_paths_preserve_original_bytes_on_refusal:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases",
+      "tests/core/test_capture_semantic_counterexamples.py:test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases:kind=test_function",
+      "tests/core/test_capture_semantic_counterexamples.py:test_typed_ids_distinguish_boolean_integer_roles_and_owners",
+      "tests/core/test_capture_semantic_counterexamples.py:test_typed_ids_distinguish_boolean_integer_roles_and_owners:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_typed_ids_distinguish_boolean_integer_roles_and_owners:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_semantic_counterexamples.py:test_typed_ids_distinguish_boolean_integer_roles_and_owners:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/counterexamples.py",
+        "tests/core/test_capture_semantic_counterexamples.py"
+      ],
+      "edit": [
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml"
+      ],
+      "scope": [
+        "docs/agent-retry-protocol.md",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/counterexamples.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "Counterexample"
+            },
+            {
+              "kind": "attribute",
+              "name": "counterexample_id",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "project_id",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "manifest_path",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "lock_digest",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "file_path",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "function_name",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "obligation_id",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "property_id",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract_digest",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "source_digest",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "method",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "backend_version",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "role",
+              "of": "Counterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "witness",
+              "of": "Counterexample",
+              "type": "SemanticWitness | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "redaction_reason",
+              "of": "Counterexample",
+              "type": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "collect_counterexamples",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "result",
+                  "type": "VerificationResult"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "tuple[Counterexample, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "read_counterexamples",
+              "args": [
+                {
+                  "name": "packet_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "tuple[Counterexample, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_capture_semantic_counterexamples.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_original_and_minimized_cases_reproduce_before_export",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_source_or_flaky_results_never_become_replayable",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_capture_runs_only_on_explicit_failed_verification",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_approval_or_lock_redacts_inputs_and_results",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_typed_ids_distinguish_boolean_integer_roles_and_owners",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_duplicate_and_mismatched_records_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_policy_and_trust_sections_round_trip_and_clear_safely",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_protected_packet_paths_preserve_original_bytes_on_refusal",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_or_invalid_red_blocks_reproduction_and_replayable_export",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_requires_all_declared_pins_and_current_red_commands",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_budget_expiry_blocks_cached_reproduction_and_further_approval",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "counterexample_inputs",
+              "of": "SemanticContract",
+              "type": "bool"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/cli/commands/plan.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Add the explicit scalar disclosure field to the closed contract."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Round-trip the disclosure flag and reject implicit or malformed consent."
+        },
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "reason": "Bind disclosure changes into semantic locks without renaming legacy checks."
+        },
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Support a supervised single eligible input without rerunning enumeration."
+        },
+        {
+          "path": "maid_runner/core/failure_packet.py",
+          "reason": "Build and validate the bounded extension, maintain packet ownership and tombstones."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Collect confirmation results before writing a requested failure packet."
+        },
+        {
+          "path": "docs/agent-retry-protocol.md",
+          "reason": "Specify the optional section, retention rules and confidentiality limits."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_capture_semantic_counterexamples.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_capture_semantic_counterexamples.py"
+    ],
+    "acceptance_commands": []
+  }
+}

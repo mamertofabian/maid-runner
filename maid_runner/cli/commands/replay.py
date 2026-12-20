@@ -1,0 +1,28 @@
+"""Local scalar counterexample replay command."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+from maid_runner.core.counterexample_replay import replay_counterexample
+
+
+def cmd_replay(args: argparse.Namespace) -> int:
+    try:
+        result = replay_counterexample(
+            Path.cwd(), Path(args.packet), args.counterexample_id, 30.0, 65536
+        )
+    except Exception:
+        message = "Invalid or unavailable replay. Check the local packet, approval, test pins and source."
+        print(json.dumps({"version": 1, "error": message}) if args.json else message)
+        return 2
+    data = {"version": 1, **asdict(result)}
+    print(
+        json.dumps(data, indent=2)
+        if args.json
+        else "\n".join(f"{k}={v}" for k, v in data.items())
+    )
+    return 0 if result.status == "satisfied" else 1

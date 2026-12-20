@@ -184,10 +184,21 @@ class Postcondition:
 
 
 @dataclass(frozen=True)
+class GenerationPolicy:
+    seed: int
+    examples: int
+    max_attempts: int
+    shrink_steps: int
+
+
+@dataclass(frozen=True)
 class SemanticContract:
     domains: tuple[IntegerDomain, ...]
     requires: tuple[str, ...]
     ensures: tuple[Postcondition, ...]
+    strategy: str = "exhaustive"
+    generation: GenerationPolicy | None = None
+    counterexample_inputs: bool = False
 
 
 @dataclass(frozen=True)

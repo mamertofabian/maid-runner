@@ -323,6 +323,29 @@ def _semantic_lines(checks):
         lines.append(
             f"{check['method']} {ascii(check['manifest_path'])} {ascii(evidence['file_path'])} {check['qualified_name']} domains={check['domains']} {evidence['status']}"
         )
+        if check["method"] == "generated":
+            lines.append(
+                "sampled "
+                + " ".join(
+                    f"{key}={evidence[key]}"
+                    for key in (
+                        "backend_version",
+                        "attempts",
+                        "rejected",
+                        "eligible",
+                        "distinct",
+                        "shrink_attempts",
+                        "diagnostic",
+                    )
+                )
+            )
+            for oid, rule in zip(
+                check["obligation_ids"], evidence["properties"], strict=True
+            ):
+                lines.append(
+                    f"{oid} {rule['property_id']} {rule['status']} original={rule['original']} minimized={rule['minimized']}"
+                )
+            continue
         lines.append(
             ("complete " if evidence["complete"] else "partial ")
             + " ".join(

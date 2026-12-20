@@ -1,0 +1,524 @@
+{
+  "manifest_path": "manifests/126-03-replay-locked-counterexamples.manifest.yaml",
+  "manifest_hash": "sha256-contract:b025899fa9a73f3b138d186ec090cb35902fe428f903d1ad9bff9cb0b552b5a8",
+  "test_hashes": {
+    "tests/cli/test_replay_locked_counterexamples.py": "sha256-pyast:v2:0ea393a96c1a7716c2d598316ccd185dabde0f0ae125287700b8196d2ace7a1a"
+  },
+  "created_at": "2026-12-20T03:04:40.648731+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f8e6bb4811c3ccdc56ea3f4a5dbe1efb0662fadb13e8f6a6cdebc97c54b03597",
+      "prior_test_hashes": {
+        "tests/cli/test_replay_locked_counterexamples.py": "sha256-pyast:v2:0ea393a96c1a7716c2d598316ccd185dabde0f0ae125287700b8196d2ace7a1a"
+      },
+      "revised_at": "2026-12-20T03:04:48.158834+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/126-03-replay-locked-counterexamples.manifest.yaml -> manifests/126-03-replay-locked-counterexamples.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T03:04:47.898714+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_replay_locked_counterexamples.py",
+        "exit_code": 1,
+        "output_tail": "E       SystemExit: 2\n\n../../../.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/argparse.py:2637: SystemExit\n----------------------------- Captured stderr call -----------------------------\nusage: maid [-h] [--version] <command> ...\nmaid: error: argument <command>: invalid choice: 'replay' (choose from validate, validators, test, pgtap, verify, obligations, assess, plan, task, hook, snapshot, snapshot-system, bootstrap, learn, recall, insights, feedback, enrich, evaluate, benchmark, incident, daemon, skills, manifest, manifests, files, init, graph, coherence, schema, howto, chain, serve, audit)\n=========================== short test summary info ============================\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_replay_cli_resolves_real_first_failure_and_singleton_ids\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_source_only_repair_returns_42_and_discloses_fresh_attempt\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_wrong_owner_retirement_contract_and_pin_drift_block_before_import\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_unknown_duplicate_redacted_and_cleared_records_do_not_execute\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_unsafe_packet_and_target_paths_are_refused\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_embedded_commands_environment_and_output_never_control_dispatch\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_generated_witness_replays_without_search_or_optional_backend\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_timeout_crash_and_midrun_drift_cannot_report_success\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_changed_failure_reason_is_distinct_from_exact_reproduction\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_text_and_json_match_without_mutating_gate_state\nFAILED tests/cli/test_replay_locked_counterexamples.py::test_chain_replay_and_obligation_inspection_remain_compatible\n12 failed in 7.05s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/replay.py:function:cmd_replay",
+      "maid_runner/cli/commands/replay.py:function:cmd_replay:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/replay.py:function:cmd_replay:kind=function",
+      "maid_runner/cli/commands/replay.py:function:cmd_replay:returns=int",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.actual",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.actual:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.actual:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.actual:type=int | bool | None",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.backend_version",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.backend_version:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.backend_version:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.backend_version:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.counterexample_id",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.counterexample_id:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.counterexample_id:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.counterexample_id:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.current_source_digest",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.current_source_digest:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.current_source_digest:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.current_source_digest:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.diagnostic",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.diagnostic:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.diagnostic:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.diagnostic:type=str | None",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.method",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.method:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.method:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.method:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.obligation_id",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.obligation_id:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.obligation_id:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.obligation_id:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.original_source_digest",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.original_source_digest:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.original_source_digest:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.original_source_digest:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.property_id",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.property_id:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.property_id:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.property_id:type=str",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.source_changed",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.source_changed:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.source_changed:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.source_changed:type=bool",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.status",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.status:kind=attribute",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.status:of=ReplayResult",
+      "maid_runner/core/counterexample_replay.py:attribute:ReplayResult.status:type=str",
+      "maid_runner/core/counterexample_replay.py:class:ReplayResult",
+      "maid_runner/core/counterexample_replay.py:class:ReplayResult:kind=class",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=counterexample_id:type=str:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=packet_path:type=Path:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=project_root:type=Path:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:kind=function",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:returns=ReplayResult",
+      "tests/cli/test_replay_locked_counterexamples.py:test_chain_replay_and_obligation_inspection_remain_compatible",
+      "tests/cli/test_replay_locked_counterexamples.py:test_chain_replay_and_obligation_inspection_remain_compatible:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_chain_replay_and_obligation_inspection_remain_compatible:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_changed_failure_reason_is_distinct_from_exact_reproduction",
+      "tests/cli/test_replay_locked_counterexamples.py:test_changed_failure_reason_is_distinct_from_exact_reproduction:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_changed_failure_reason_is_distinct_from_exact_reproduction:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_changed_failure_reason_is_distinct_from_exact_reproduction:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_changed_failure_reason_is_distinct_from_exact_reproduction:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_embedded_commands_environment_and_output_never_control_dispatch",
+      "tests/cli/test_replay_locked_counterexamples.py:test_embedded_commands_environment_and_output_never_control_dispatch:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_embedded_commands_environment_and_output_never_control_dispatch:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_embedded_commands_environment_and_output_never_control_dispatch:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_embedded_commands_environment_and_output_never_control_dispatch:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_generated_witness_replays_without_search_or_optional_backend",
+      "tests/cli/test_replay_locked_counterexamples.py:test_generated_witness_replays_without_search_or_optional_backend:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_generated_witness_replays_without_search_or_optional_backend:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_generated_witness_replays_without_search_or_optional_backend:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_generated_witness_replays_without_search_or_optional_backend:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected",
+      "tests/cli/test_replay_locked_counterexamples.py:test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_replay_cli_resolves_real_first_failure_and_singleton_ids",
+      "tests/cli/test_replay_locked_counterexamples.py:test_replay_cli_resolves_real_first_failure_and_singleton_ids:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_replay_cli_resolves_real_first_failure_and_singleton_ids:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_replay_cli_resolves_real_first_failure_and_singleton_ids:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_replay_cli_resolves_real_first_failure_and_singleton_ids:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_source_only_repair_returns_42_and_discloses_fresh_attempt",
+      "tests/cli/test_replay_locked_counterexamples.py:test_source_only_repair_returns_42_and_discloses_fresh_attempt:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_source_only_repair_returns_42_and_discloses_fresh_attempt:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_source_only_repair_returns_42_and_discloses_fresh_attempt:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_source_only_repair_returns_42_and_discloses_fresh_attempt:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_text_and_json_match_without_mutating_gate_state",
+      "tests/cli/test_replay_locked_counterexamples.py:test_text_and_json_match_without_mutating_gate_state:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_text_and_json_match_without_mutating_gate_state:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_text_and_json_match_without_mutating_gate_state:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_text_and_json_match_without_mutating_gate_state:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_timeout_crash_and_midrun_drift_cannot_report_success",
+      "tests/cli/test_replay_locked_counterexamples.py:test_timeout_crash_and_midrun_drift_cannot_report_success:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_timeout_crash_and_midrun_drift_cannot_report_success:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_timeout_crash_and_midrun_drift_cannot_report_success:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_timeout_crash_and_midrun_drift_cannot_report_success:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unknown_duplicate_redacted_and_cleared_records_do_not_execute",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unknown_duplicate_redacted_and_cleared_records_do_not_execute:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unknown_duplicate_redacted_and_cleared_records_do_not_execute:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unknown_duplicate_redacted_and_cleared_records_do_not_execute:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unknown_duplicate_redacted_and_cleared_records_do_not_execute:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unsafe_packet_and_target_paths_are_refused",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unsafe_packet_and_target_paths_are_refused:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unsafe_packet_and_target_paths_are_refused:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unsafe_packet_and_target_paths_are_refused:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_unsafe_packet_and_target_paths_are_refused:kind=test_function",
+      "tests/cli/test_replay_locked_counterexamples.py:test_wrong_owner_retirement_contract_and_pin_drift_block_before_import",
+      "tests/cli/test_replay_locked_counterexamples.py:test_wrong_owner_retirement_contract_and_pin_drift_block_before_import:arg=capsys:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_wrong_owner_retirement_contract_and_pin_drift_block_before_import:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_wrong_owner_retirement_contract_and_pin_drift_block_before_import:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_locked_counterexamples.py:test_wrong_owner_retirement_contract_and_pin_drift_block_before_import:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/core/counterexample_replay.py",
+        "tests/cli/test_replay_locked_counterexamples.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml"
+      ],
+      "scope": [
+        "docs/ROADMAP.md",
+        "maid_runner/cli/commands/_main.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/counterexample_replay.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ReplayResult"
+            },
+            {
+              "kind": "attribute",
+              "name": "counterexample_id",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "obligation_id",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "property_id",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "method",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "backend_version",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "original_source_digest",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "current_source_digest",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "source_changed",
+              "of": "ReplayResult",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "ReplayResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "actual",
+              "of": "ReplayResult",
+              "type": "int | bool | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "diagnostic",
+              "of": "ReplayResult",
+              "type": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "replay_counterexample",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "packet_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "counterexample_id",
+                  "type": "str"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "ReplayResult"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/cli/commands/replay.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_replay",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_replay_locked_counterexamples.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_replay_cli_resolves_real_first_failure_and_singleton_ids",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_source_only_repair_returns_42_and_discloses_fresh_attempt",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_owner_retirement_contract_and_pin_drift_block_before_import",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_duplicate_redacted_and_cleared_records_do_not_execute",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsafe_packet_and_target_paths_are_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_embedded_commands_environment_and_output_never_control_dispatch",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_witness_replays_without_search_or_optional_backend",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeout_crash_and_midrun_drift_cannot_report_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_failure_reason_is_distinct_from_exact_reproduction",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_and_json_match_without_mutating_gate_state",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_chain_replay_and_obligation_inspection_remain_compatible",
+              "args": [
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/types.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Register a distinct replay parser and dispatch with safe input errors and option help."
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Keep the public command inventory synchronized with the new CLI."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_replay_locked_counterexamples.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_replay_locked_counterexamples.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Add an explicit, locked generated strategy for larger semantic domains
 type: feature
-created: '2026-12-20T10:45:37+08:00'
+created: '2026-12-20T02:54:42Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 126-00-counterexample-repair
   tags:
@@ -39,7 +42,9 @@ description: |
   Pass validated descriptors through the existing bounded channel. Use public
   generation APIs, an explicit seed, no example database or ambient profiles,
   and fixed backend version in evidence. Draw in declared argument order.
-  Check preconditions before invocation. Count every candidate attempt, rejected
+  Include the lower corner as the first counted boundary example to guarantee
+  an observable reducible failure for negative-only domains. Check
+  preconditions before invocation. Count every candidate attempt, rejected
   draw, eligible invocation and distinct eligible tuple. Stop on first violating
   tuple or completed example budget. Count repeated eligible calls separately.
   Require the requested distinct eligible count for sampled success. On early
@@ -181,40 +186,70 @@ files:
     artifacts:
     - kind: test_function
       name: test_strict_generated_policy_round_trips_and_locks_every_budget
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_default_exhaustive_digest_and_product_cap_remain_unchanged
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_generated_large_ranges_are_lazy_and_exactly_typed
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_seeded_generation_repeats_with_the_same_backend_version
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_only_eligible_inputs_reach_the_target
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_exhausted_filters_and_duplicate_inputs_are_inconclusive
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_missing_hypothesis_is_unsupported_without_fallback
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_guaranteed_violation_preserves_original_and_bounded_shrink
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_shrinking_keeps_the_same_property_and_failure_reason
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_timeouts_and_source_drift_prevent_sampled_success
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_mixed_strategy_verdicts_and_counts_stay_separate
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_passive_generated_reports_reject_tampering_and_downgrades
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_predicate_overflow_counts_real_invocation_and_never_retries
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_backend_and_impossible_sampling_states_are_refused
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mandatory_lower_corner_constrains_counts_and_original_witness
+      args:
+      - name: tmp_path
   edit:
   - path: maid_runner/core/types.py
     artifacts:
@@ -289,3 +324,56 @@ files:
   - maid_runner/cli/commands/schema.py
 validate:
 - uv run python -m pytest -q tests/core/test_generate_bounded_property_evidence.py
+outcome:
+  status: completed
+  summary: Added optional seeded Hypothesis runs, bounded shrinking, distinct eligible counts and passive
+    v5 inspection.
+  lessons:
+  - lesson_type: test-design
+    summary: Reconcile sampled counts against the deterministic first draw, including precondition rejection
+      and overflow at the stopping boundary.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Generation budgets, optional dependencies and report validation passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_generate_bounded_property_evidence.py
+    status: passed
+    summary: 15 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 411 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 47d7bd83
+    status: passed
+    summary: The assessed deep gate passed all 11 stages, including coverage, knockout and lock integrity.
+  completed_at: '2026-12-20T11:19:51+08:00'

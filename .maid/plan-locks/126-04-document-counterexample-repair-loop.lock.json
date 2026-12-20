@@ -1,0 +1,250 @@
+{
+  "manifest_path": "manifests/126-04-document-counterexample-repair-loop.manifest.yaml",
+  "manifest_hash": "sha256-contract:6d58ee94e03d6b72c6d95596dcf23a85093f32b0123995507c8f7c003bdebb8c",
+  "test_hashes": {
+    "tests/cli/test_document_counterexample_repair_loop.py": "sha256-pyast:v2:a37839535b36e89e3a4c26d3c95f91d58f127f45f313f81b2676b6fdc8b901ca"
+  },
+  "created_at": "2026-12-20T03:06:05.853388+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d3140c97cc43c45cf318f8403eb425bfbfdad0c9d5b23a2e88214bf732b934fb",
+      "prior_test_hashes": {
+        "tests/cli/test_document_counterexample_repair_loop.py": "sha256-pyast:v2:a37839535b36e89e3a4c26d3c95f91d58f127f45f313f81b2676b6fdc8b901ca"
+      },
+      "revised_at": "2026-12-20T03:06:06.471563+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/126-04-document-counterexample-repair-loop.manifest.yaml -> manifests/126-04-document-counterexample-repair-loop.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T03:06:06.238392+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_document_counterexample_repair_loop.py",
+        "exit_code": 1,
+        "output_tail": "\n    def _block(key):\n        doc = (ROOT / \"docs/reference/examples.rst\").read_text()\n        block = (\n>           doc.split(\".. repair-example \" + key + \"\\n\")[1]\n            .split(\"\\n\\n\", 1)[1]\n            .split(\"\\n\\n.. end-repair-example\")[0]\n        )\nE       IndexError: list index out of range\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/cli/test_document_counterexample_repair_loop.py:28: IndexError\n=========================== short test summary info ============================\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_published_maximum_fixture_emits_real_scoped_counterexamples\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_single_case_repair_leaves_255_violations_for_full_gate\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_general_repair_passes_all_pairs_and_clears_stale_packet\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_separately_locked_singleton_replays_before_and_after_repair\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_generated_example_demonstrates_sampled_results_and_missing_extra\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_implementation_repairs_preserve_pins_and_retry_limits\nFAILED tests/cli/test_document_counterexample_repair_loop.py::test_permanent_regression_requires_separate_revision_and_fresh_red\n7 failed in 0.20s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_document_counterexample_repair_loop.py:test_general_repair_passes_all_pairs_and_clears_stale_packet",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_general_repair_passes_all_pairs_and_clears_stale_packet:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_general_repair_passes_all_pairs_and_clears_stale_packet:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_general_repair_passes_all_pairs_and_clears_stale_packet:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_general_repair_passes_all_pairs_and_clears_stale_packet:kind=test_function",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_generated_example_demonstrates_sampled_results_and_missing_extra",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_generated_example_demonstrates_sampled_results_and_missing_extra:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_generated_example_demonstrates_sampled_results_and_missing_extra:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_generated_example_demonstrates_sampled_results_and_missing_extra:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_generated_example_demonstrates_sampled_results_and_missing_extra:kind=test_function",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_implementation_repairs_preserve_pins_and_retry_limits",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_implementation_repairs_preserve_pins_and_retry_limits:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_implementation_repairs_preserve_pins_and_retry_limits:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_implementation_repairs_preserve_pins_and_retry_limits:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_implementation_repairs_preserve_pins_and_retry_limits:kind=test_function",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_permanent_regression_requires_separate_revision_and_fresh_red",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_permanent_regression_requires_separate_revision_and_fresh_red:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_permanent_regression_requires_separate_revision_and_fresh_red:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_permanent_regression_requires_separate_revision_and_fresh_red:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_permanent_regression_requires_separate_revision_and_fresh_red:kind=test_function",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_published_maximum_fixture_emits_real_scoped_counterexamples",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_published_maximum_fixture_emits_real_scoped_counterexamples:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_published_maximum_fixture_emits_real_scoped_counterexamples:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_published_maximum_fixture_emits_real_scoped_counterexamples:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_published_maximum_fixture_emits_real_scoped_counterexamples:kind=test_function",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_separately_locked_singleton_replays_before_and_after_repair",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_separately_locked_singleton_replays_before_and_after_repair:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_separately_locked_singleton_replays_before_and_after_repair:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_separately_locked_singleton_replays_before_and_after_repair:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_separately_locked_singleton_replays_before_and_after_repair:kind=test_function",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_single_case_repair_leaves_255_violations_for_full_gate",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_single_case_repair_leaves_255_violations_for_full_gate:arg=capsys:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_single_case_repair_leaves_255_violations_for_full_gate:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_single_case_repair_leaves_255_violations_for_full_gate:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_counterexample_repair_loop.py:test_single_case_repair_leaves_255_violations_for_full_gate:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_document_counterexample_repair_loop.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/draft-manifest-workflow.md",
+        "docs/reference/index.rst",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_execution.py",
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml"
+      ],
+      "scope": [
+        "docs/agent-retry-protocol.md",
+        "docs/reference/examples.rst"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_document_counterexample_repair_loop.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_published_maximum_fixture_emits_real_scoped_counterexamples",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_single_case_repair_leaves_255_violations_for_full_gate",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_general_repair_passes_all_pairs_and_clears_stale_packet",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_separately_locked_singleton_replays_before_and_after_repair",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_example_demonstrates_sampled_results_and_missing_extra",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_implementation_repairs_preserve_pins_and_retry_limits",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permanent_regression_requires_separate_revision_and_fresh_red",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "docs/draft-manifest-workflow.md",
+        "docs/reference/index.rst"
+      ],
+      "scope": [
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Provide self-contained runnable files, commands, expected counters and repair stages."
+        },
+        {
+          "path": "docs/agent-retry-protocol.md",
+          "reason": "Integrate case replay into the existing bounded loop, approval boundaries and full-gate cleanup semantics."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_document_counterexample_repair_loop.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_document_counterexample_repair_loop.py"
+    ],
+    "acceptance_commands": []
+  }
+}

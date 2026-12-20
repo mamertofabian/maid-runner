@@ -1,0 +1,463 @@
+"""Data-only, explicitly approved failure witnesses for local repair."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import time
+from dataclasses import asdict, dataclass, replace
+from pathlib import Path
+
+from .chain import ManifestChain
+from .config import load_config
+from .plan_lock import (
+    PlanLock,
+    _PlanLockLoadError,
+    default_plan_lock_path,
+    enforce_plan_locks,
+    manifest_hash_matches,
+    _red_evidence_is_valid,
+    _manifest_contract,
+    _evidence_commands_match,
+    _red_evidence_contract_command_groups,
+)
+from .result import VerificationResult
+from .semantic_contract import _MIN, _MAX, _validate_target, semantic_contract_digest
+from .semantic_execution import (
+    SemanticWitness,
+    _witness_failures,
+    _run_semantic,
+    _source_digest,
+)
+from .semantic_expressions import prepare_semantic_contract
+from .verification_requirements import _effective, resolve_verification_requirements
+
+_LIMIT = 32768
+_DENIALS = ("not-approved", "not-reproduced", "budget-exhausted", "unsafe-label")
+_ERRORS = (
+    _PlanLockLoadError,
+    ValueError,
+    OSError,
+    TypeError,
+    KeyError,
+    RuntimeError,
+    OverflowError,
+)
+
+
+@dataclass(frozen=True)
+class Counterexample:
+    counterexample_id: str
+    project_id: str
+    manifest_path: str
+    lock_digest: str
+    file_path: str
+    function_name: str
+    obligation_id: str
+    property_id: str
+    contract_digest: str
+    source_digest: str
+    method: str
+    backend_version: str
+    role: str
+    witness: SemanticWitness | None
+    redaction_reason: str | None
+
+
+def _hash(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _project(root):
+    return _hash(os.fsencode(root.resolve()))
+
+
+def _identified(item):
+    values = asdict(item)
+    del values["counterexample_id"]
+    digest = _hash(json.dumps(values, sort_keys=True, separators=(",", ":")).encode())
+    return replace(item, counterexample_id="ce1-" + digest)
+
+
+def _check(ok):
+    if not ok:
+        raise ValueError("Invalid or unauthorized counterexample")
+
+
+def _local(root, path):
+    candidate = root / path
+    _check(
+        candidate.is_file()
+        and candidate.resolve() == candidate
+        and candidate.is_relative_to(root)
+    )
+    return candidate
+
+
+def _authorize(root, item):
+    """Reconstruct authority exclusively from the caller's active local chain."""
+    _check(item.project_id == _project(root))
+    folder = (root / load_config(root).manifest_dir).resolve()
+    _check(folder.is_relative_to(root))
+    owner = _local(root, item.manifest_path)
+    _check(owner.is_relative_to(folder))
+    chain = ManifestChain(folder, root)
+    _check(not chain.load_errors)
+    matches = [
+        m for m in _effective(chain.active_manifests()) if Path(m.source_path) == owner
+    ]
+    _check(len(matches) == 1)
+    m = matches[0]
+    lock_path = _local(root, default_plan_lock_path(root, m.slug))
+    raw = lock_path.read_bytes()
+    lock = PlanLock.load(lock_path)
+    _check(
+        lock.manifest_path == item.manifest_path
+        and manifest_hash_matches(lock.manifest_hash, owner)
+    )
+    _check(
+        lock.test_hashes
+        and _red_evidence_is_valid(lock.red_evidence, root, lock.test_hashes)
+    )
+    # Legacy locks may lack a command snapshot. Disclosure needs positive
+    # proof against every current command and every declared behavioral pin.
+    declared = _manifest_contract(m, root)
+    _check(set(lock.test_hashes) == set(declared["test_files"]))
+    groups = _red_evidence_contract_command_groups(declared, lock.red_evidence)
+    _check(groups and _evidence_commands_match(lock.red_evidence["commands"], *groups))
+    _check(
+        not enforce_plan_locks(
+            chain,
+            root,
+            True,
+            True,
+            changed_paths=(item.manifest_path,),
+            plan_lock_scope="task",
+        )
+    )
+    digest = _hash(raw)
+    _check(
+        lock_path.read_bytes() == raw
+        and (not item.lock_digest or digest == item.lock_digest)
+    )
+    source = _local(root, _validate_target(item.file_path))
+    arts = [
+        a
+        for f in m.all_file_specs
+        if f.path == item.file_path and not f.is_absent
+        for a in f.artifacts
+        if a.name == item.function_name and a.contract
+    ]
+    _check(len(arts) == 1)
+    art = arts[0]
+    _check(
+        art.contract.counterexample_inputs
+        and art.contract.strategy == item.method
+        and semantic_contract_digest(art) == item.contract_digest
+    )
+    requirements = resolve_verification_requirements(
+        replace(m, source_path=item.manifest_path), ("tests",), None, (), True
+    )
+    _check(
+        any(
+            r.obligation.obligation_id == item.obligation_id
+            and r.obligation.property_id == item.property_id
+            and r.obligation.file_path == item.file_path
+            and r.obligation.qualified_name == art.name
+            and r.obligation.required
+            for r in requirements
+        )
+    )
+    plan = prepare_semantic_contract(art)
+    _check(
+        item.witness is not None
+        and item.property_id in _witness_failures(plan, item.witness)
+    )
+    return plan, digest, _source_digest(source.read_bytes())
+
+
+def _candidates(result, project_id):
+    unmet = {
+        r.obligation.obligation_id: r.obligation
+        for r in result.requirements
+        if r.obligation.required
+        and r.obligation.rule == "property"
+        and r.obligation.status == "failed"
+    }
+    for check in result.semantic_checks:
+        evidence = check.evidence
+        if evidence.status != "failed":
+            continue
+        generated = check.method == "generated"
+        for oid, prop in zip(check.obligation_ids, evidence.properties, strict=True):
+            row = unmet.get(oid)
+            if not row or (
+                row.manifest_path,
+                row.file_path,
+                row.qualified_name,
+                row.property_id,
+            ) != (
+                check.manifest_path,
+                evidence.file_path,
+                check.qualified_name,
+                prop.property_id,
+            ):
+                continue
+            original = prop.original if generated else prop.first_failure
+            if not original:
+                continue
+            item = Counterexample(
+                "",
+                project_id,
+                check.manifest_path,
+                "",
+                evidence.file_path,
+                check.qualified_name,
+                oid,
+                prop.property_id,
+                evidence.contract_digest,
+                evidence.source_digest,
+                check.method,
+                evidence.backend_version if generated else "exhaustive-v1",
+                "original",
+                original,
+                None,
+            )
+            yield item
+            if generated and prop.minimized and prop.minimized != original:
+                yield replace(item, role="minimized", witness=prop.minimized)
+
+
+def collect_counterexamples(
+    project_root: Path,
+    result: VerificationResult,
+    timeout_seconds: float,
+    output_limit_bytes: int,
+) -> tuple[Counterexample, ...]:
+    root = project_root.resolve()
+    deadline = time.monotonic() + timeout_seconds
+    confirmed = {}
+    records = []
+    originals = set()
+    for item in sorted(
+        _candidates(result, _project(root)),
+        key=lambda r: (r.manifest_path, r.obligation_id, r.role != "original"),
+    ):
+        if item.role == "minimized" and item.obligation_id not in originals:
+            continue
+        reason = "not-approved"
+        try:
+            _check(time.monotonic() < deadline)
+            plan, digest, current = _authorize(root, item)
+            item = replace(item, lock_digest=digest)
+            reason = "not-reproduced"
+            _check(current == item.source_digest)
+            key = (
+                item.manifest_path,
+                item.file_path,
+                item.function_name,
+                item.contract_digest,
+                item.source_digest,
+                item.witness.inputs,
+            )
+            if key not in confirmed:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    reason = "budget-exhausted"
+                    raise ValueError
+                confirmed[key] = _run_semantic(
+                    root,
+                    item.file_path,
+                    plan,
+                    remaining,
+                    output_limit_bytes,
+                    inputs=item.witness.inputs,
+                )
+            _check(time.monotonic() < deadline)
+            _check(
+                confirmed[key] == item.witness and _authorize(root, item)[2] == current
+            )
+            _check(time.monotonic() < deadline)
+            if item.role == "original":
+                originals.add(item.obligation_id)
+        except _ERRORS:
+            if time.monotonic() >= deadline:
+                reason = "budget-exhausted"
+            if item.role == "minimized":
+                continue
+            item = replace(item, witness=None, redaction_reason=reason)
+        records.append(_identified(item))
+    return tuple(records)
+
+
+def _safe_record(item):
+    from .failure_packet import _relative_label
+
+    return (
+        _relative_label(item.manifest_path)
+        and _relative_label(item.file_path)
+        and item.function_name.isidentifier()
+        and item.function_name.isascii()
+    )
+
+
+def _section(records):
+    from .failure_packet import _packet_bytes
+
+    data = dict(version=1, total=len(records), omitted=len(records), records=[])
+    base = len(_packet_bytes({"base": 0}))
+    for item in records:
+        if not _safe_record(item):
+            continue
+        data["records"].append(asdict(item))
+        data["omitted"] -= 1
+        if len(_packet_bytes({"base": 0, "counterexamples": data})) - base > _LIMIT:
+            data["records"].pop()
+            data["omitted"] += 1
+            break
+    return data
+
+
+def _parse_section(section):
+    from .failure_packet import _packet_bytes
+
+    _check(
+        isinstance(section, dict)
+        and set(section) == {"version", "total", "omitted", "records"}
+        and type(section["version"]) is int
+        and section["version"] == 1
+    )
+    _check(
+        len(_packet_bytes({"base": 0, "counterexamples": section}))
+        - len(_packet_bytes({"base": 0}))
+        <= _LIMIT
+    )
+    raw = section["records"]
+    _check(
+        isinstance(raw, list)
+        and type(section["total"]) is int
+        and type(section["omitted"]) is int
+        and section["total"] == len(raw) + section["omitted"]
+        and section["omitted"] >= 0
+    )
+    records = []
+    originals = {}
+    for data in raw:
+        _check(isinstance(data, dict))
+        w = data["witness"]
+        if w is not None:
+            _check(
+                isinstance(w, dict)
+                and isinstance(w["inputs"], (tuple, list))
+                and len(w["inputs"]) <= 16
+            )
+            w = SemanticWitness(**dict(w, inputs=tuple(w["inputs"])))
+            _check(all(type(v) in (int, bool) and _MIN <= v <= _MAX for v in w.inputs))
+            _check(
+                (
+                    w.reason == "violation"
+                    and type(w.actual) in (int, bool)
+                    and _MIN <= w.actual <= _MAX
+                )
+                or (
+                    w.reason
+                    in ("exception", "wrong-result-type", "result-out-of-range")
+                    and w.actual is None
+                )
+            )
+        item = Counterexample(**dict(data, witness=w))
+        _check(
+            all(
+                type(v) is str
+                for k, v in data.items()
+                if k not in ("witness", "redaction_reason")
+            )
+        )
+        _check(_safe_record(item) and _identified(item) == item)
+        _check(re.fullmatch("[a-z][a-z0-9-]{0,63}", item.property_id))
+        _check(
+            re.fullmatch("[0-9a-f]{64}", item.project_id)
+            and (not item.lock_digest or re.fullmatch("[0-9a-f]{64}", item.lock_digest))
+        )
+        _check(re.fullmatch("sha256:[0-9a-f]{64}", item.source_digest))
+        _check(
+            all(
+                re.fullmatch("v1:[0-9a-f]{64}", s)
+                for s in (item.obligation_id, item.contract_digest)
+            )
+        )
+        _check(
+            (
+                item.method == "generated"
+                and re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", item.backend_version)
+            )
+            or (item.method == "exhaustive" and item.backend_version == "exhaustive-v1")
+        )
+        _check(
+            (w is None and item.redaction_reason in _DENIALS)
+            or (w is not None and item.lock_digest and item.redaction_reason is None)
+        )
+        if item.role == "original":
+            _check(item.obligation_id not in originals)
+            originals[item.obligation_id] = item
+        else:
+            _check(
+                item.role == "minimized"
+                and item.method == "generated"
+                and w
+                and records
+                and records[-1].role == "original"
+            )
+            prior = originals[item.obligation_id]
+            _check(
+                prior.witness
+                and prior.witness.reason == w.reason
+                and replace(
+                    item,
+                    counterexample_id=prior.counterexample_id,
+                    role="original",
+                    witness=prior.witness,
+                )
+                == prior
+            )
+            _check(sum(map(abs, w.inputs)) < sum(map(abs, prior.witness.inputs)))
+        records.append(item)
+    _check(
+        records
+        == sorted(
+            records,
+            key=lambda r: (r.manifest_path, r.obligation_id, r.role != "original"),
+        )
+    )
+    return tuple(records)
+
+
+def _valid_section(section):
+    try:
+        _parse_section(section)
+        return True
+    except _ERRORS:
+        return False
+
+
+def read_counterexamples(packet_path: Path) -> tuple[Counterexample, ...]:
+    from .failure_packet import (
+        _open_owned_packet,
+        _require_path_still_matches_fd,
+        _require_single_link,
+    )
+
+    path = Path(packet_path)
+    _check(path.absolute() == path.resolve() and ".." not in path.parts)
+    opened = _open_owned_packet(path, create=False, read_only=True)
+    _check(opened is not None)
+    fd, payload = opened
+    try:
+        _require_path_still_matches_fd(path, fd)
+        _require_single_link(path, fd)
+        _check(payload["exit_code"] == 1 and "counterexamples" in payload)
+        return _parse_section(payload["counterexamples"])
+    finally:
+        os.close(fd)

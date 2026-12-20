@@ -158,7 +158,7 @@ class PreparedSemanticContract:
         count = 1
         for bounds in domains:
             width = 2 if bounds is None else bounds[1] - bounds[0] + 1
-            if width > 65536 // count:
+            if c.strategy == "exhaustive" and width > 65536 // count:
                 raise ValueError("candidate limit exceeds 65536")
             count *= width
         names = {a.name: (i, a.type) for i, a in enumerate(self.artifact.args)}

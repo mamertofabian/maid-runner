@@ -428,9 +428,25 @@
     "SemanticExpression": {
       "type": "string", "maxLength": 1024, "pattern": "\\S"
     },
+    "GenerationPolicy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["seed", "examples", "max_attempts", "shrink_steps"],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "examples": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "shrink_steps": {"type": "integer", "minimum": 0, "maximum": 1000}
+      }
+    },
     "SemanticContract": {
+      "if": {"required": ["strategy"], "properties": {"strategy": {"const": "generated"}}},
+      "then": {"required": ["generation"]},
+      "else": {"not": {"required": ["generation"]}},
       "type": "object", "required": ["ensures"], "additionalProperties": false,
       "properties": {
+        "counterexample_inputs": {"type": "boolean"},
+        "strategy": {"enum": ["exhaustive", "generated"]},
+        "generation": {"$ref": "#/definitions/GenerationPolicy"},
         "domains": {
           "type": "object", "maxProperties": 16,
           "additionalProperties": {

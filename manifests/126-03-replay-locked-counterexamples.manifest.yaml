@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Replay one approved scalar witness against the current trusted implementation
 type: feature
-created: '2026-12-20T10:45:39+08:00'
+created: '2026-12-20T03:04:48Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 126-00-counterexample-repair
   tags:
@@ -62,8 +65,7 @@ temptations:
 - risk: Trust an embedded path, command or import string.
   instead: Resolve the active artifact locally and use the supplied ID only to select data.
 - risk: Reject every source edit as stale.
-  instead: Allow implementation drift under unchanged approval and bind the fresh invocation to both
-    digests.
+  instead: Allow implementation drift under unchanged approval and bind the fresh invocation to both digests.
 - risk: Clear the packet after a passing case.
   instead: Assert byte-for-byte preservation of the packet, lock, tests and manifest on every exit.
 - risk: Use a successful replay as a gate result.
@@ -144,40 +146,74 @@ files:
     artifacts:
     - kind: test_function
       name: test_replay_cli_resolves_real_first_failure_and_singleton_ids
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_source_only_repair_returns_42_and_discloses_fresh_attempt
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_wrong_owner_retirement_contract_and_pin_drift_block_before_import
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_unknown_duplicate_redacted_and_cleared_records_do_not_execute
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_unsafe_packet_and_target_paths_are_refused
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_malformed_types_out_of_domain_and_excluded_inputs_are_rejected
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_embedded_commands_environment_and_output_never_control_dispatch
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_generated_witness_replays_without_search_or_optional_backend
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_timeout_crash_and_midrun_drift_cannot_report_success
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_changed_failure_reason_is_distinct_from_exact_reproduction
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_text_and_json_match_without_mutating_gate_state
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_chain_replay_and_obligation_inspection_remain_compatible
-      args: []
+      args:
+      - name: capsys
   scope:
   - path: maid_runner/cli/commands/_main.py
     reason: Register a distinct replay parser and dispatch with safe input errors and option help.
@@ -199,3 +235,56 @@ files:
   - maid_runner/cli/commands/verify.py
 validate:
 - uv run python -m pytest -q tests/cli/test_replay_locked_counterexamples.py
+outcome:
+  status: completed
+  summary: Added local replay of one approved scalar witness against a stable implementation without
+    invoking generation or changing verification state.
+  lessons:
+  - lesson_type: test-design
+    summary: Resolve the callable from the active locked project and recheck its identity after execution.
+      Retain original method metadata across source-only repairs.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Single-case replay, provenance and command separation passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_replay_locked_counterexamples.py
+    status: passed
+    summary: 12 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 411 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 47d7bd83
+    status: passed
+    summary: The assessed deep gate passed all 11 stages, including coverage, knockout and lock integrity.
+  completed_at: '2026-12-20T11:19:51+08:00'

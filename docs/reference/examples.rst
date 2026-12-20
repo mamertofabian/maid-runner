@@ -307,3 +307,261 @@ the context digest, verdict and report body using compact sorted JSON.
 It checks freshness, not authenticity. Inspect trusted reports with
 ``maid obligations manifests/example.manifest.yaml --report PATH``.
 Inspection validates counts and witnesses without executing target code.
+
+Generated semantic checks
+-------------------------
+
+Install the optional ``generated`` extra (for a checkout, use
+``uv sync --extra generated``). The default strategy stays exhaustive.
+To sample larger finite domains, add these fields to ``contract``:
+
+.. code-block:: yaml
+
+   strategy: generated
+   generation: {seed: 42, examples: 100, max_attempts: 1000, shrink_steps: 50}
+
+The worker tries the lower corner first, then draws with the recorded
+Hypothesis version and seed. Rejected and repeated inputs consume attempts.
+Only distinct eligible inputs count toward the requested sample size.
+Search exhaustion is inconclusive. A missing backend is unsupported.
+After the first violation, bounded simplification keeps the same failing
+rule and reason. A smaller witness is not necessarily minimal.
+Version 5 inspection validates generated and mixed runs passively.
+Sampled success covers only the observed inputs.
+
+Counterexample repair
+---------------------
+
+Use a fresh directory for each exercise with MAID, Python and pytest on
+PATH. The example runs trusted Python on Linux with procfs. Use synthetic,
+non-sensitive inputs. A local packet is data, not permission to execute
+a project. Do not use a packet from an untrusted source.
+
+Lock an example
+~~~~~~~~~~~~~~~
+
+Create ``manifests/math.manifest.yaml``. The disclosure flag explicitly
+allows the following scalar fixtures to be copied into the local packet.
+
+.. repair-example manifest
+
+.. code-block:: yaml
+
+   schema: "2"
+   type: feature
+   goal: Return the larger integer
+   files:
+     create:
+       - path: calc.py
+         artifacts:
+           - kind: function
+             name: maximum
+             args: [{name: a, type: int}, {name: b, type: int}]
+             returns: int
+             contract:
+               counterexample_inputs: true
+               domains: {a: {min: 0, max: 255}, b: {min: 0, max: 255}}
+               ensures:
+                 - {id: lower-a, expression: "result >= a"}
+                 - {id: lower-b, expression: "result >= b"}
+                 - {id: member, expression: "result == a or result == b"}
+     read: [test_calc.py]
+   validate: [python -m pytest -q test_calc.py]
+
+.. end-repair-example
+
+Save these examples as ``test_calc.py``.
+
+.. repair-example test
+
+.. code-block:: python
+
+   from calc import maximum
+
+   def test_both_orders():
+       assert maximum(1, 2) == 2
+       assert maximum(3, 2) == 3
+
+.. end-repair-example
+
+Start ``calc.py`` with a deliberately failing implementation. Confirm that
+``python -m pytest -q test_calc.py`` fails for the intended reason.
+
+.. repair-example red
+
+.. code-block:: python
+
+   def maximum(a: int, b: int) -> int:
+       return -1
+
+.. end-repair-example
+
+After reviewing the contract, capture red evidence.
+
+.. repair-example lock
+
+.. code-block:: console
+
+   maid plan lock manifests/math.manifest.yaml
+
+.. end-repair-example
+
+Reproduce the defect
+~~~~~~~~~~~~~~~~~~~~
+
+Replace only ``calc.py``. Both examples now pass, but the special case
+violates the contract on 256 input pairs.
+
+.. repair-example faulty
+
+.. code-block:: python
+
+   def maximum(a: int, b: int) -> int:
+       return 0 if a == 42 else max(a, b)
+
+.. end-repair-example
+
+Run the same command after each edit. The first run exits 1.
+
+.. repair-example verify
+
+.. code-block:: console
+
+   maid verify --no-changed-scope --require-plan-lock --require-red-evidence --packet --json
+
+.. end-repair-example
+
+Save the selector below outside the project as ``../select_case.py``.
+Run it from the project root. Look for a non-null witness before replay.
+When disclosure is disabled, missing or stale, the record can instead
+contain a redaction reason. Stop there and review the current approval.
+
+.. repair-example selector
+
+.. code-block:: python
+
+   import json
+   from pathlib import Path
+
+   packet = json.loads(Path(".maid/last-failure-packet.json").read_text())
+   entry = next(r for r in packet["counterexamples"]["records"]
+                if r["manifest_path"] == "manifests/math.manifest.yaml"
+                and r["property_id"] == "lower-a" and r["role"] == "original")
+   print(entry["counterexample_id"])
+
+.. end-repair-example
+
+In a POSIX shell, set ``CASE_ID=$(python ../select_case.py)``. This case
+uses (42, 0). Expect actual zero and exit 1.
+
+.. repair-example replay
+
+.. code-block:: console
+
+   maid replay "$CASE_ID" --json
+
+.. end-repair-example
+
+Try this intentionally incomplete repair to see why replay alone cannot
+close the task.
+
+.. repair-example partial
+
+.. code-block:: python
+
+   def maximum(a: int, b: int) -> int:
+       return 0 if a == 42 and b != 0 else max(a, b)
+
+.. end-repair-example
+
+Replay the same ID. It returns 42 and exits 0 without clearing the packet.
+Run the full verify command again. It still exits 1 with 255 violations.
+Refresh CASE_ID using the replacement packet and reproduce (42, 1).
+Now apply the general repair.
+
+.. repair-example fixed
+
+.. code-block:: python
+
+   def maximum(a: int, b: int) -> int:
+       return max(a, b)
+
+.. end-repair-example
+
+Replay the new ID and repeat verification. All 65,536 pairs pass. The
+packet is cleared in place and the old ID is no longer replayable.
+
+Other domains and permanent tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In a separate fresh copy, replace only the domains before locking.
+
+.. repair-example singleton
+
+.. code-block:: yaml
+
+   domains: {a: {min: 42, max: 42}, b: {min: 10, max: 10}}
+
+.. end-repair-example
+
+Repeat the lock, faulty implementation, verify and selection steps.
+The single witness (42, 10) returns zero. Apply the general repair and
+observe 42 on replay. Run the full gate. A changed contract or test pin
+invalidates the previous approval and replay exits 2.
+
+With the generated extra installed, start another copy and set these
+contract fields before locking. Every eligible pair exposes the defect.
+
+.. repair-example generated
+
+.. code-block:: yaml
+
+   strategy: generated
+   generation: {seed: 11, examples: 3, max_attempts: 10, shrink_steps: 25}
+   domains: {a: {min: 42, max: 42}, b: {min: -100, max: -5}}
+
+.. end-repair-example
+
+Look for original (42, -100) and minimized (42, -5) records for lower-a.
+Missing Hypothesis leaves generation unsupported. Approved existing IDs
+still replay without search. A successful sample is not exhaustive proof.
+
+For an otherwise authorized retry, this example takes the number of
+completed repair attempts as its argument. Apply earlier escalation rules
+from the agent retry protocol first.
+
+.. repair-example stop
+
+.. code-block:: python
+
+   import sys
+   print("escalate-human" if int(sys.argv[1]) >= 5 else "retry")
+
+.. end-repair-example
+
+To retain a permanent test, use a separate approved revision of the
+singleton project with the faulty implementation in place. Append to
+the already declared ``test_calc.py``.
+
+.. repair-example regression
+
+.. code-block:: python
+
+   def test_regression():
+       assert maximum(42, 10) == 42
+
+.. end-repair-example
+
+Confirm the new test fails with zero instead of 42. Capture fresh red
+evidence with that test in place.
+
+.. repair-example revise
+
+.. code-block:: console
+
+   maid plan revise manifests/math.manifest.yaml --reason "Pin the singleton regression"
+
+.. end-repair-example
+
+Check the revised test pin with ``maid plan status manifests/math.manifest.yaml``.
+Then repair the function and rerun the full verify command.

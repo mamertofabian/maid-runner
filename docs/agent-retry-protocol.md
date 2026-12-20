@@ -37,7 +37,7 @@ manifests to make a gate pass.
 
 ## Packet Schema
 
-Failure packets use these eight top-level keys:
+Failure packets use these eight base keys and may carry the optional extensions below.
 
 - `packet_version`: integer schema version.
 - `command`: command argv list for the failed gate.
@@ -61,3 +61,45 @@ explicitly requests `escalate-human`, or when the agent cannot act within the
 manifest scope. Escalation output includes the final packet path and final
 packet content so a human can inspect the exact failing gate state without
 rerunning discovery.
+
+### Semantic counterexamples
+
+An explicit failed `maid verify --packet PATH` may add `counterexamples` to
+a version-1 packet alongside `requirements` and `trust_boundaries`. The
+section has its own version, total, omitted count and ordered records. Its
+32 KiB budget includes JSON escaping and indentation. Clearing the packet
+removes all three extensions. An implicit profile packet does not trigger
+additional executions.
+
+Use `contract.counterexample_inputs: true` only for non-sensitive scalar
+fixtures. This authorizes local export of inputs and results under a current
+lock, matching test pins and valid red evidence. Leave it absent to withhold
+those values. Redacted records have a null witness and a fixed reason. Report
+inspection, ordinary verification and successful gates do not reproduce
+counterexamples. The disclosure flag concerns this packet section. Verify
+reports and ordinary command logs may still contain test data.
+
+Each record identifies the local project, locked manifest, artifact, property,
+contract, source and backend. Its ID binds those fields and the witness role.
+Original and minimized observations must reproduce before export. A digest
+detects drift and is not authentication. Treat packets as trusted local data,
+keep them out of version control and never execute embedded commands.
+
+### Repair a single witness
+
+Follow the [executable maximum example](reference/examples.rst#counterexample-repair)
+in a trusted local project. Select an approved record by owner, property ID
+and role. A null witness is redacted. Never reconstruct it from logs.
+Run `maid replay <counterexample-id> --packet PATH --json`. It executes one
+tuple against the current local function. It ignores command strings and
+environment data from the packet. It does not run the suite or clear the
+packet. A changed source digest identifies a fresh repair attempt.
+
+Exit 1 signals a reproduced or changed failure. Exit 2 means the replay
+was invalid or unavailable. Check the owner, red evidence and pinned tests
+before proceeding. Exit 0 means the selected property held on this input.
+After an authorized implementation edit, replay and rerun the original gate.
+Read the replacement packet when that gate still fails. Count full repair
+attempts toward the default limit of five. Escalate sooner on an explicit
+human action, loss of scope or an untrusted packet. Adding a permanent
+regression test requires a separate approved revision with fresh red evidence.

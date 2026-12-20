@@ -61,6 +61,7 @@ Current CLI commands:
 - `maid pgtap`
 - `maid verify`
 - `maid obligations`
+- `maid replay`
 - `maid assess`
 - `maid plan`
 - `maid task`

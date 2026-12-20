@@ -105,6 +105,8 @@ def validate_exhaustive_evidence(
     plan: PreparedSemanticContract, evidence: ExhaustiveEvidence
 ) -> None:
     """Check structural and witness invariants without importing the target."""
+    if plan.artifact.contract.strategy != "exhaustive":
+        raise ValueError("Expected exhaustive contract")
     e = evidence
     _require(isinstance(e, ExhaustiveEvidence) and type(e.complete) is bool)
     _require(
@@ -339,7 +341,11 @@ def _worker(request, response):
     plan = prepare_semantic_contract(_parse_artifact(data["artifact"]))
     path = Path(data["path"])
     source = path.read_bytes()
-    base = _empty(plan, data["path"], _source_digest(source), "unsupported-target")
+    from . import generated_evidence as generated
+
+    sampled = "inputs" not in data and plan.artifact.contract.strategy == "generated"
+    empty = generated._empty_generated if sampled else _empty
+    base = empty(plan, data["path"], _source_digest(source), "unsupported-target")
 
     def save(report):
         encoded = json.dumps(asdict(report), separators=(",", ":")).encode()
@@ -351,6 +357,23 @@ def _worker(request, response):
 
     if base.source_digest != data["digest"]:
         save(replace(base, status="inconclusive", diagnostic="stale"))
+        return
+    if "inputs" in data:
+        inputs = tuple(data["inputs"])
+        if not accepts_semantic_inputs(plan, inputs):
+            raise ValueError
+        target = _load_function(source, path.resolve(), plan)
+        if target is None:
+            raise ValueError
+        value, reason, failed = _observe(plan, target, inputs)
+        save(
+            SemanticWitness(
+                inputs, value, reason if failed is None or failed else "satisfied"
+            )
+        )
+        return
+    if sampled:
+        generated._generate(plan, path.resolve(), source, base, save, request)
         return
     target = _load_function(source, path.resolve(), plan)
     save(base if target is None else _enumerate(plan, target, base, save))
@@ -387,6 +410,19 @@ def run_exhaustive_check(
     output_limit_bytes: int,
 ) -> ExhaustiveEvidence:
     """Run a bounded, fresh interpreter per target with a separate result channel."""
+    if plan.artifact.contract.strategy != "exhaustive":
+        raise ValueError("Expected exhaustive contract")
+    return _run_semantic(
+        project_root, file_path, plan, timeout_seconds, output_limit_bytes
+    )
+
+
+def _run_semantic(
+    project_root, file_path, plan, timeout_seconds, output_limit_bytes, *, inputs=None
+):
+    from . import generated_evidence as generated
+
+    sampled = inputs is None and plan.artifact.contract.strategy == "generated"
     if (
         type(timeout_seconds) not in (float, int)
         or not 0 < timeout_seconds <= 86400
@@ -402,13 +438,22 @@ def run_exhaustive_check(
     digest = _source_digest(path.read_bytes())
 
     def empty(reason):
-        return _empty(plan, relative, digest, reason)
+        if inputs is not None:
+            raise ValueError("Scalar verification unavailable")
+        factory = generated._empty_generated if sampled else _empty
+        return factory(plan, relative, digest, reason)
 
     if not _descendant_ownership_supported():
         return empty("supervision-unavailable")
+    if sampled and generated._version() is None:
+        return empty("missing-backend")
     request = dict(
         path=relative, digest=digest, artifact=_artifact_to_dict(plan.artifact)
     )
+    if inputs is not None:
+        if not accepts_semantic_inputs(plan, inputs):
+            raise ValueError("Excluded replay input")
+        request["inputs"] = inputs
     encoded = json.dumps(request).encode()
     if len(encoded) > _LIMIT:
         raise ValueError("Oversize semantic request")
@@ -449,11 +494,37 @@ def run_exhaustive_check(
                 payload = stream.read(_LIMIT + 1)
             if len(payload) > _LIMIT:
                 return empty("invalid-evidence")
-            report = _decode_evidence(json.loads(payload, object_pairs_hook=_unique))
-            validate_exhaustive_evidence(plan, report)
+            data = json.loads(payload, object_pairs_hook=_unique)
+            if inputs is not None:
+                if (
+                    run.exit_code
+                    or not isinstance(data, dict)
+                    or not isinstance(data.get("inputs"), list)
+                ):
+                    raise ValueError
+                witness = SemanticWitness(**dict(data, inputs=tuple(data["inputs"])))
+                _require(
+                    witness.inputs == inputs
+                    and accepts_semantic_inputs(plan, witness.inputs)
+                )
+                if witness.reason == "satisfied":
+                    _require(not failed_postconditions(plan, inputs, witness.actual))
+                else:
+                    _require(_witness_failures(plan, witness))
+                return witness
+            if sampled:
+                report = generated._decode_generated(data)
+                generated.validate_generated_evidence(plan, report)
+                if report.backend_version != generated._version():
+                    return empty("stale")
+            else:
+                report = _decode_evidence(data)
+                validate_exhaustive_evidence(plan, report)
             if report.file_path != relative or report.source_digest != digest:
                 return empty("invalid-evidence")
             if run.exit_code:
+                if sampled:
+                    return report if report.status == "failed" else empty(reason)
                 if reason == "supervision-unavailable":
                     return empty(reason)
                 return replace(

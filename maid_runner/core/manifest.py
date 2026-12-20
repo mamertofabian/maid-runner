@@ -28,6 +28,7 @@ from maid_runner.core.types import (
     IntegerDomain,
     Postcondition,
     SemanticContract,
+    GenerationPolicy,
     AgentProvenance,
     ArgSpec,
     ArtifactKind,
@@ -1122,6 +1123,11 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
             tuple(IntegerDomain(n, bounds[n]["min"], bounds[n]["max"]) for n in names),
             tuple(raw.get("requires", ())),
             tuple(Postcondition(**p) for p in raw["ensures"]),
+            counterexample_inputs=raw.get("counterexample_inputs", False),
+            strategy=raw.get("strategy", "exhaustive"),
+            generation=(
+                GenerationPolicy(**raw["generation"]) if "generation" in raw else None
+            ),
         )
     return ArtifactSpec(
         kind=kind,
@@ -1340,7 +1346,15 @@ def _artifact_to_dict(spec: ArtifactSpec) -> dict:
         from .semantic_contract import _validate_binding
 
         c = _validate_binding(spec)
+        from dataclasses import asdict
+
         d["contract"] = {
+            **({"counterexample_inputs": True} if c.counterexample_inputs else {}),
+            **(
+                {"strategy": c.strategy, "generation": asdict(c.generation)}
+                if c.generation
+                else {}
+            ),
             **(
                 {
                     "domains": {

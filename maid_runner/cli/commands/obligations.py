@@ -247,6 +247,15 @@ def _record(row):
     }
 
 
+def _has_generated(policies):
+    return any(
+        a.contract and a.contract.strategy == "generated"
+        for m in policies
+        for f in m.all_file_specs
+        for a in f.artifacts
+    )
+
+
 def _context(args, policies):
     if not policies:
         return None
@@ -318,6 +327,7 @@ def _payload(
     requirements=(),
     trust=None,
     checks=(),
+    generated=False,
 ):
     rows = _merge_rows(manifest, rows, requirements)
     data = dict(
@@ -338,7 +348,7 @@ def _payload(
         data.update(version=3, trust_boundaries=trust)
     if any(r.obligation.property_id for r in requirements):
         data.update(
-            version=4,
+            version=5 if generated else 4,
             context_digest=fingerprint,
             semantic_checks=[asdict(c) for c in checks],
         )
@@ -416,6 +426,7 @@ class _Capture:
             args.manifest_dir, args.obligations
         )
         self.trust_selection = set(owners) if owners else None
+        self.generated = _has_generated(policies)
         self.context = _context(args, policies)
         self.fail_fast = getattr(args, "fail_fast", True)
         self.options = _options(args)
@@ -479,6 +490,7 @@ class _Capture:
             result.requirements,
             _trust_data(summary.trust_boundaries, self.trust_selection),
             summary.semantic_checks,
+            self.generated,
         )
         return _format_obligations(
             payload, json_mode, summary.success, result.requirements
@@ -523,7 +535,9 @@ def _read_semantics(report, policies, requirements):
     if not any(r.obligation.property_id for r in requirements):
         return ()
     saved = report["semantic_checks"]
-    if not isinstance(saved, list) or report["version"] != 4:
+    if not isinstance(saved, list) or report["version"] != (
+        5 if _has_generated(policies) else 4
+    ):
         raise ValueError("Invalid semantic report")
     checks = []
     for target in _semantic_targets(policies, requirements):
@@ -532,8 +546,17 @@ def _read_semantics(report, policies, requirements):
         if len(checks) >= len(saved):
             raise ValueError("Missing semantic observations")
         item = saved[len(checks)]
-        evidence = _decode_evidence(item["evidence"])
-        validate_exhaustive_evidence(target.plan, evidence)
+        if target.plan.artifact.contract.strategy == "generated":
+            from maid_runner.core.generated_evidence import (
+                _decode_generated,
+                validate_generated_evidence,
+            )
+
+            evidence = _decode_generated(item["evidence"])
+            validate_generated_evidence(target.plan, evidence)
+        else:
+            evidence = _decode_evidence(item["evidence"])
+            validate_exhaustive_evidence(target.plan, evidence)
         source = Path(target.path)
         if (
             evidence.file_path != target.path
@@ -682,6 +705,7 @@ def _read(path, manifest, commands, policies, owners):
         requirements,
         trust,
         checks,
+        _has_generated(policies),
     )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")
@@ -710,6 +734,7 @@ def cmd_obligations(args: argparse.Namespace) -> int:
                 options,
                 _plan(manifest, options),
                 None,
+                generated=_has_generated(policies),
                 context=context,
                 requirements=requirements,
                 trust=_local_trust(owners, set(owners), options, requirements),

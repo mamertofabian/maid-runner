@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Persist bounded, reproducible counterexamples from both verification methods
 type: feature
-created: '2026-12-20T10:45:38+08:00'
+created: '2026-12-20T02:59:27Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 126-00-counterexample-repair
   tags:
@@ -158,37 +161,74 @@ files:
     artifacts:
     - kind: test_function
       name: test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_generated_original_and_minimized_cases_reproduce_before_export
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_changed_source_or_flaky_results_never_become_replayable
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_packet_capture_runs_only_on_explicit_failed_verification
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_missing_approval_or_lock_redacts_inputs_and_results
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_typed_ids_distinguish_boolean_integer_roles_and_owners
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_malformed_duplicate_and_mismatched_records_are_rejected
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_legacy_policy_and_trust_sections_round_trip_and_clear_safely
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_protected_packet_paths_preserve_original_bytes_on_refusal
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_missing_or_invalid_red_blocks_reproduction_and_replayable_export
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_approval_requires_all_declared_pins_and_current_red_commands
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_budget_expiry_blocks_cached_reproduction_and_further_approval
+      args:
+      - name: tmp_path
+      - name: monkeypatch
   edit:
   - path: maid_runner/core/types.py
     artifacts:
@@ -223,3 +263,56 @@ files:
   - maid_runner/cli/commands/plan.py
 validate:
 - uv run python -m pytest -q tests/core/test_capture_semantic_counterexamples.py
+outcome:
+  status: completed
+  summary: Added supervised witness reproduction and bounded data-only exports under explicit disclosure,
+    pin and red evidence checks.
+  lessons:
+  - lesson_type: test-design
+    summary: Verify all declared pins and current red command groups before capture. Expired authorization
+      or reproduction budgets must also block cached exports.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Packet integrity, disclosure control, redaction and cleanup passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_capture_semantic_counterexamples.py
+    status: passed
+    summary: 14 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 411 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 47d7bd83
+    status: passed
+    summary: The assessed deep gate passed all 11 stages, including coverage, knockout and lock integrity.
+  completed_at: '2026-12-20T11:19:51+08:00'

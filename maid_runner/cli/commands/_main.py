@@ -126,6 +126,23 @@ def build_parser() -> argparse.ArgumentParser:
     _register_test_parser(sub)
     _register_pgtap_parser(sub)
     _register_verify_parser(sub)
+    replay = sub.add_parser(
+        "replay",
+        help="Run one approved counterexample against trusted local Python code",
+    )
+    replay.add_argument(
+        "counterexample_id", help="ID from a local verification failure packet"
+    )
+    replay.add_argument(
+        "--packet",
+        default=".maid/last-failure-packet.json",
+        help="Owned failure packet path",
+    )
+    replay.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the versioned single-property outcome",
+    )
     view = sub.add_parser(
         "obligations", help="Inspect verification obligations without running checks"
     )
@@ -1906,7 +1923,7 @@ def _register_audit_parser(sub: argparse._SubParsersAction) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     tokens = sys.argv[1:] if argv is None else argv
-    private_view = tokens[:1] == ["obligations"] or (
+    private_view = tokens[:1] in (["obligations"], ["replay"]) or (
         tokens[:1] == ["verify"]
         and any(token.split("=", 1)[0] == "--obligations" for token in tokens)
     )
@@ -1921,6 +1938,15 @@ def main(argv: list[str] | None = None) -> int:
         except SystemExit as exc:
             if exc.code == 0:
                 return 0
+            if tokens[:1] == ["replay"]:
+                import json
+
+                print(
+                    json.dumps({"version": 1, "error": "Invalid replay arguments"})
+                    if "--json" in tokens
+                    else "Invalid replay arguments"
+                )
+                return 2
             from .obligations import _invalid
 
             return _invalid(argparse.Namespace(json="--json" in tokens))
@@ -1939,6 +1965,7 @@ def main(argv: list[str] | None = None) -> int:
         "pgtap": "_cmd_pgtap",
         "verify": "_cmd_verify",
         "obligations": "_cmd_obligations",
+        "replay": "_cmd_replay",
         "assess": "_cmd_assess",
         "plan": "_cmd_plan",
         "task": "_cmd_task",
@@ -1982,6 +2009,7 @@ def main(argv: list[str] | None = None) -> int:
         pgtap as pgtap_mod,
         verify as verify_mod,
         obligations as obligations_mod,
+        replay as replay_mod,
         assess as assess_mod,
         plan as plan_mod,
         task as task_mod,
@@ -2017,6 +2045,7 @@ def main(argv: list[str] | None = None) -> int:
         "_cmd_pgtap": pgtap_mod.cmd_pgtap,
         "_cmd_verify": verify_mod.cmd_verify,
         "_cmd_obligations": obligations_mod.cmd_obligations,
+        "_cmd_replay": replay_mod.cmd_replay,
         "_cmd_assess": assess_mod.cmd_assess,
         "_cmd_plan": plan_mod.cmd_plan,
         "_cmd_task": task_mod.cmd_task,

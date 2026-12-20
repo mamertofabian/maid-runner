@@ -14,6 +14,7 @@ from .types import (
     ArtifactSpec,
     ArgSpec,
     IntegerDomain,
+    GenerationPolicy,
     Postcondition,
     SemanticContract,
 )
@@ -112,6 +113,26 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
             or len(expression.encode()) > 1024
         ):
             raise ValueError("Invalid expression length")
+    if type(c.counterexample_inputs) is not bool:
+        raise ValueError("Invalid counterexample disclosure flag")
+    g = c.generation
+    if c.strategy == "generated":
+        if (
+            not isinstance(g, GenerationPolicy)
+            or not all(
+                type(x) is int
+                for x in (g.seed, g.examples, g.max_attempts, g.shrink_steps)
+            )
+            or not (
+                0 <= g.seed < 2**32
+                and 1 <= g.examples <= 10000
+                and g.examples <= g.max_attempts <= 100000
+                and 0 <= g.shrink_steps <= 1000
+            )
+        ):
+            raise ValueError("Invalid generated policy")
+    elif c.strategy != "exhaustive" or g is not None:
+        raise ValueError("Invalid semantic strategy")
     return c
 
 
@@ -125,5 +146,12 @@ def semantic_contract_digest(artifact: ArtifactSpec) -> str:
         c.requires,
         sorted((p.id, p.expression) for p in c.ensures),
     ]
+    if c.generation:
+        g = c.generation
+        payload.append(
+            ["generated-v1", g.seed, g.examples, g.max_attempts, g.shrink_steps]
+        )
+    if c.counterexample_inputs:
+        payload.append("counterexample-inputs-v1")
     raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode()
     return "v1:" + hashlib.sha256(raw).hexdigest()

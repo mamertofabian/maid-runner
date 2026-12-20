@@ -10,6 +10,7 @@ from ._file_discovery import is_test_file
 from .chain import _resolve_artifact_replacements
 from .obligation_evidence import expected_obligations, reconcile_obligations
 from .result import VerificationResult, SemanticCheck
+from .generated_evidence import GeneratedEvidence, run_generated_check
 from .semantic_contract import semantic_contract_digest
 from .semantic_execution import run_exhaustive_check, _source_digest
 from .semantic_expressions import PreparedSemanticContract, prepare_semantic_contract
@@ -281,7 +282,7 @@ class _SemanticTarget:
         return SemanticCheck(
             self.owner,
             self.plan.artifact.name,
-            "exhaustive",
+            self.plan.artifact.contract.strategy,
             tuple(
                 (a.name, *bounds.get(a.name, (False, True)))
                 for a in self.plan.artifact.args
@@ -320,6 +321,11 @@ def _property_status(evidence, prop):
         return "unsupported", "Backend unavailable"
     if evidence.diagnostic == "stale":
         return "inconclusive", "Incomplete or ambiguous evidence"
+    if isinstance(evidence, GeneratedEvidence):
+        return prop.status, {
+            "failed": "Check failed",
+            "inconclusive": "Incomplete or ambiguous evidence",
+        }.get(prop.status)
     if prop.violations:
         return "failed", "Check failed"
     if not evidence.complete or not evidence.eligible:
@@ -367,9 +373,12 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         )
         if key not in cache:
             try:
-                cache[key] = run_exhaustive_check(
-                    root, target.path, target.plan, 30.0, 65536
+                backend = (
+                    run_generated_check
+                    if target.plan.artifact.contract.strategy == "generated"
+                    else run_exhaustive_check
                 )
+                cache[key] = backend(root, target.path, target.plan, 30.0, 65536)
             except (OSError, ValueError):
                 consistent = False
                 break
@@ -387,9 +396,16 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
     for i, check in enumerate(checks):
         evidence = check.evidence
         if not fresh:
-            evidence = replace(
-                evidence, status="inconclusive", complete=False, diagnostic="stale"
-            )
+            if isinstance(evidence, GeneratedEvidence):
+                from .generated_evidence import _empty_generated
+
+                evidence = _empty_generated(
+                    targets[i].plan, evidence.file_path, evidence.source_digest, "stale"
+                )
+            else:
+                evidence = replace(
+                    evidence, status="inconclusive", complete=False, diagnostic="stale"
+                )
             checks[i] = replace(check, evidence=evidence)
         for oid, prop in zip(check.obligation_ids, evidence.properties, strict=True):
             observations[oid] = _property_status(evidence, prop)

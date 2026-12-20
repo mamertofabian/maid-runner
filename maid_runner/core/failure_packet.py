@@ -179,6 +179,7 @@ def clear_failure_packet(path: Union[str, Path]) -> bool:
             "test_output": [],
         }
         cleared.pop("requirements", None)
+        cleared.pop("counterexamples", None)
         cleared.pop("trust_boundaries", None)
         _write_packet_to_fd(fd, cleared)
         _require_path_still_matches_fd(packet_path, fd)
@@ -187,9 +188,11 @@ def clear_failure_packet(path: Union[str, Path]) -> bool:
         os.close(fd)
 
 
-def _open_owned_packet(packet_path: Path, *, create: bool) -> tuple[int, dict] | None:
+def _open_owned_packet(
+    packet_path: Path, *, create: bool, read_only: bool = False
+) -> tuple[int, dict] | None:
     """Open one stable packet inode without following ownership across paths."""
-    flags = os.O_RDWR | getattr(os, "O_BINARY", 0)
+    flags = (os.O_RDONLY if read_only else os.O_RDWR) | getattr(os, "O_BINARY", 0)
     for _attempt in range(3):
         try:
             path_stat = os.lstat(packet_path)
@@ -216,7 +219,17 @@ def _open_owned_packet(packet_path: Path, *, create: bool) -> tuple[int, dict] |
         try:
             _require_path_still_matches_fd(packet_path, fd)
             _require_single_link(packet_path, fd)
-            payload = _read_packet_from_fd(packet_path, fd)
+            if read_only:
+                stat_info = os.fstat(fd)
+                if stat_info.st_size > 4 * 1024 * 1024 or (
+                    hasattr(os, "getuid") and stat_info.st_uid != os.getuid()
+                ):
+                    raise ValueError("Unowned or oversized packet")
+            payload = (
+                _read_packet_from_fd(packet_path, fd, limited=True)
+                if read_only
+                else _read_packet_from_fd(packet_path, fd)
+            )
             return fd, payload
         except Exception:
             os.close(fd)
@@ -268,7 +281,7 @@ def _require_path_still_matches_fd(packet_path: Path, fd: int) -> None:
         )
 
 
-def _read_packet_from_fd(packet_path: Path, fd: int) -> dict:
+def _read_packet_from_fd(packet_path: Path, fd: int, *, limited=False) -> dict:
     os.lseek(fd, 0, os.SEEK_SET)
     chunks: list[bytes] = []
     while True:
@@ -276,8 +289,16 @@ def _read_packet_from_fd(packet_path: Path, fd: int) -> dict:
         if not chunk:
             break
         chunks.append(chunk)
+        if limited and len(chunks) > 64:
+            raise ValueError("Oversized failure packet")
+
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError("Duplicate packet field")
+        return dict(pairs)
+
     try:
-        payload = json.loads(b"".join(chunks).decode("utf-8"))
+        payload = json.loads(b"".join(chunks).decode("utf-8"), object_pairs_hook=unique)
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(
             f"Refusing failure packet destination {packet_path}: existing file "
@@ -524,10 +545,21 @@ def _packet_bytes(packet: dict) -> bytes:
 
 
 def _is_failure_packet_payload(payload: object) -> bool:
+    from .counterexamples import _valid_section
+
     return (
         isinstance(payload, dict)
         and payload.get("packet_version") == _PACKET_VERSION
-        and set(payload) - {"requirements", "trust_boundaries"} == _PACKET_KEYS
+        and set(payload) - {"requirements", "trust_boundaries", "counterexamples"}
+        == _PACKET_KEYS
+        and (
+            "counterexamples" not in payload
+            or (
+                type(payload.get("exit_code")) is int
+                and payload["exit_code"] == 1
+                and _valid_section(payload["counterexamples"])
+            )
+        )
         and ("requirements" not in payload or isinstance(payload["requirements"], list))
         and (
             "trust_boundaries" not in payload

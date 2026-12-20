@@ -399,6 +399,15 @@ def _finalize_packet(args, exit_code: int, result: VerificationResult) -> int:
             project_root=".",
             validation=result,
         )
+        if getattr(args, "packet_explicit", False) and result.semantic_checks:
+            from maid_runner.core.counterexamples import (
+                collect_counterexamples,
+                _section,
+            )
+
+            records = collect_counterexamples(Path.cwd(), result, 30.0, 65536)
+            if records:
+                packet["counterexamples"] = _section(records)
         write_failure_packet(packet, packet_path)
     except Exception as exc:
         print_error(
