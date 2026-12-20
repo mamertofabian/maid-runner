@@ -1,0 +1,180 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Require fresh dependent checks in assessment and verification
+type: feature
+created: '2026-12-20T12:45:04+08:00'
+metadata:
+  status: planning
+  priority: low
+  epic: 128-00-contract-dependency-propagation
+  tags:
+  - verification
+  - rattle
+  - contract-dependency-propagation
+description: |
+  Requires 128-01 and 128-02. Compute impact through the same comparison and
+  traversal APIs in assess and verify. Assessment stays passive.
+  Append optional contract_impact fields defaulting to None to the full and
+  summary result models. Preserve existing constructors and unrelated output. Report the
+  baseline identity, changed endpoint identifiers, conservative candidate
+  owners, reason paths and widening reasons in text and JSON. Keep observed
+  calls separate. Use stable ordering and no source, predicate or witness
+  values. Retain the requested manifest directory, baseline flag, risk floor,
+  human-gate advice and existing plan-lock and red-evidence requirements in
+  the printed verify command. Verify independently recomputes the result.
+  Do not trust prior output, reuse a caller list as proof or claim compatibility.
+
+  Union current affected owners with ordinary test selection before policy,
+  trust, obligation reporting, coverage, knockout and command grouping.
+  No narrowing of full runs or existing mandatory gates. Deduplicate owners,
+  preserve command identity and attribute grouped results to each owner.
+  Run applicable dependent checks even for unchanged consumer files. Missing
+  checks, incomplete evidence, required stages skipped by fail-fast or a failed
+  consumer must prevent a successful handoff. Keep the changed-file, writable
+  scope and lock-enforcement rules independent. Never grant writes, rewrite
+  manifests or relock consumers automatically. Keep passive report inspection
+  consistent with expanded selection and reject stale selection provenance.
+
+  Make affected evidence ineligible across transitive dependencies, including
+  aggregate and persisted coverage, knockout and ordinary test caches. Use
+  run-local bypass for affected owners or an entire group if attribution is
+  uncertain. No destructive cache purge. Reuse freshly produced same-run
+  evidence only under existing equivalence, identity and completeness checks.
+  The impact set is never a freshness key. Preserve source, command, environment,
+  tool, test pin, contract, selection and whole-project freshness checks for
+  every owner, including unaffected ones. Recheck comparison and graph inputs
+  at handoff. Block on drift. A changed whole-project digest still forces fresh
+  evidence for selected checks even when there is no semantic impact.
+
+  On uncertainty select all active owners and report why. Keep explicit
+  baseline errors and existing mandatory scope failures blocking if a sound
+  full run cannot be established. No baseline on an ordinary full verify must
+  not invent one or silently enable a narrow run. Preserve assess validation
+  of missing or conflicting flags. A complete formatting-only comparison adds
+  no semantic owners, while normal changed-manifest checks still apply.
+
+  Red at hardening: a task-selected provider change currently omits unchanged
+  consumers. Build the real Git fixture from 128-02. Warm evidence first, then
+  change only the provider precondition. Require one current check per reachable
+  owner, including the provider, zero added checks for U and a blocking result
+  when E fails. Demonstrate recovery after repair. Repeat for a deleted edge,
+  stale index, missing baseline, disconnected freshness change and formatting.
+  Count invocations externally to avoid changing the measured project.
+temptations:
+- risk: Change the suggested command without enforcing the result.
+  instead: Recompute under verify and block if a required consumer remains unchecked.
+- risk: Use graph reachability to waive existing freshness gates.
+  instead: Retain independent digest checks on every attempted reuse.
+- risk: Make all impacted files writable.
+  instead: Expand verification selection only and test denial of unauthorized edits.
+files:
+  create:
+  - path: tests/cli/test_enforce_contract_impact.py
+    artifacts:
+    - kind: test_function
+      name: test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets
+      args: []
+    - kind: test_function
+      name: test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates
+      args: []
+    - kind: test_function
+      name: test_verify_recomputes_impact_after_assessment_or_source_drift
+      args: []
+    - kind: test_function
+      name: test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control
+      args: []
+    - kind: test_function
+      name: test_failed_transitive_consumer_blocks_handoff_until_repaired
+      args: []
+    - kind: test_function
+      name: test_deleted_edge_preserves_historical_consumer_selection
+      args: []
+    - kind: test_function
+      name: test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope
+      args: []
+    - kind: test_function
+      name: test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors
+      args: []
+    - kind: test_function
+      name: test_formatting_only_change_preserves_normal_selection_without_semantic_expansion
+      args: []
+    - kind: test_function
+      name: test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider
+      args: []
+    - kind: test_function
+      name: test_empty_impact_never_overrides_changed_project_or_environment_identity
+      args: []
+    - kind: test_function
+      name: test_grouped_commands_remain_attributed_to_each_selected_owner
+      args: []
+    - kind: test_function
+      name: test_dependent_policy_and_trust_links_match_live_and_passive_reports
+      args: []
+    - kind: test_function
+      name: test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass
+      args: []
+    - kind: test_function
+      name: test_full_verification_and_unrelated_required_stages_are_never_narrowed
+      args: []
+    - kind: test_function
+      name: test_impact_never_expands_writable_scope_or_rewrites_consumer_locks
+      args: []
+  edit:
+  - path: maid_runner/core/result.py
+    artifacts:
+    - kind: attribute
+      name: contract_impact
+      of: VerificationResult
+      type: ContractImpact | None
+  - path: maid_runner/core/verify_summary.py
+    artifacts:
+    - kind: attribute
+      name: contract_impact
+      of: VerifySummary
+      type: ContractImpact | None
+  scope:
+  - path: maid_runner/cli/commands/assess.py
+    reason: Show impact and preserve a reproducible verify command.
+  - path: maid_runner/core/change_assessment.py
+    reason: Integrate impact with assessment without lowering the existing risk floor.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Expand execution selection before grouping and enforce current evidence at handoff.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Render conservative impact and explicit fallback in text and JSON.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Reconstruct expanded selection and retain report freshness checks.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Bind required dependent checks to the effective selection.
+  - path: maid_runner/core/requirement_verdict.py
+    reason: Prevent missing dependent checks from yielding a successful verdict.
+  - path: maid_runner/core/runtime_evidence.py
+    reason: Retain whole-project and per-command freshness during grouped reuse.
+  - path: maid_runner/core/test_runner.py
+    reason: Bypass affected cached command results while preserving ordinary scheduling.
+  - path: maid_runner/core/_maid_validate_command_cache.py
+    reason: Avoid reuse of affected nested validation commands.
+  - path: maid_runner/core/artifact_coverage.py
+    reason: Honor expanded ownership and fresh evidence for affected coverage.
+  - path: maid_runner/core/_artifact_coverage_cache.py
+    reason: Bypass stale aggregate coverage when owner attribution is unavailable.
+  - path: maid_runner/core/knockout.py
+    reason: Exclude affected cached results while retaining snapshot integrity checks.
+  - path: docs/reference/examples.rst
+    reason: Document the provider-only edit, fallback and authorized scope boundary.
+  read:
+  - manifests/drafts/128-00-contract-dependency-propagation.epic.yaml
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/worktree.py
+  - maid_runner/core/diff_scope.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/scope_check.py
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/trust_boundaries.py
+validate:
+- uv run python -m pytest -q tests/cli/test_enforce_contract_impact.py

@@ -1,0 +1,188 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Identify semantic contract changes against an explicit Git baseline
+type: feature
+created: '2026-12-20T12:45:04+08:00'
+metadata:
+  status: planning
+  priority: low
+  epic: 128-00-contract-dependency-propagation
+  tags:
+  - verification
+  - rattle
+  - contract-dependency-propagation
+description: |
+  First child of Epic 128, after Epics 125–127. Compare the effective active
+  declarations in two independently loaded snapshots. Use the repository's
+  explicit --since commit or --base-ref merge base semantics. Pin the resolved
+  commit object once. Compare to the working tree including staged, unstaged
+  and new active files in the selected manifest directory. Load historical
+  blobs from that commit without checkout, filters, hooks, executing source
+  or borrowing missing files from the current tree. Use project-relative
+  POSIX paths and existing chain rules for inactive inventory, supersession,
+  retired artifacts, shared files and custom manifest roots.
+
+  Expose an immutable comparison. Each endpoint identifies the owning manifest,
+  production path, kind and qualified artifact identity including overloads.
+  Store a versioned digest over canonical typed values, never raw manifest
+  text or object repr. Include signature, ordered arguments, manifest and
+  artifact verification requirements, assumption links and their resolved
+  guarantees, dependencies and evidence. Use the existing semantic digest
+  for predicate text, domains, strategy, generation budgets and disclosure,
+  including state shape, ordered fields, old values and preserves. Bind
+  owner-wide changes to all covered production endpoints. Include callable
+  declarations with required properties even when their contract is absent.
+  Preserve distinct owners. Ignore comments, YAML styling, mapping order,
+  equivalent defaults, set order, Outcome and unrelated explanatory text.
+  Do not attempt logical equivalence of rewritten predicates.
+
+  Match stable identities first. Emit sorted added, removed or modified
+  changes with both available endpoints. Treat a move, rename or successor
+  as removal plus addition when identities differ. Never discard the old
+  endpoint. A successful empty comparison has a resolved commit, current
+  snapshot identity and no reasons. Missing or invalid baseline, incomplete
+  load, unknown contract extension, unsafe path, unresolved owner or drift
+  must produce explicit reasons requiring full verification. Preserve any
+  known changes. A malformed current contract still fails its normal gate.
+  Bound diagnostics to identifiers and reason codes without predicate values,
+  assumption prose, source or fixture contents. Keep existing lock and
+  obligation IDs and scalar, generated and transition digest formats intact.
+
+  Red at hardening: no cross-revision semantic comparison exists. A provider
+  requires-only edit must yield one modified endpoint without a source diff.
+temptations:
+- risk: Compare changed filenames or Git rename scores alone.
+  instead: Compare typed effective declarations and retain removed providers.
+- risk: Treat a missing baseline as a clean tree.
+  instead: Distinguish a complete empty comparison from one requiring wider verification.
+- risk: Reuse the current chain to decode both sides.
+  instead: Bind each chain and assumption lookup to its own snapshot.
+files:
+  create:
+  - path: maid_runner/core/contract_changes.py
+    artifacts:
+    - kind: class
+      name: ContractEndpoint
+    - kind: attribute
+      name: owner
+      of: ContractEndpoint
+      type: str
+    - kind: attribute
+      name: file_path
+      of: ContractEndpoint
+      type: str
+    - kind: attribute
+      name: kind
+      of: ContractEndpoint
+      type: str
+    - kind: attribute
+      name: qualified_name
+      of: ContractEndpoint
+      type: str
+    - kind: attribute
+      name: signature
+      of: ContractEndpoint
+      type: str | None
+    - kind: attribute
+      name: digest
+      of: ContractEndpoint
+      type: str
+    - kind: class
+      name: ContractChange
+    - kind: attribute
+      name: kind
+      of: ContractChange
+      type: str
+    - kind: attribute
+      name: before
+      of: ContractChange
+      type: ContractEndpoint | None
+    - kind: attribute
+      name: after
+      of: ContractChange
+      type: ContractEndpoint | None
+    - kind: class
+      name: ContractComparison
+    - kind: attribute
+      name: baseline_commit
+      of: ContractComparison
+      type: str | None
+    - kind: attribute
+      name: current_digest
+      of: ContractComparison
+      type: str | None
+    - kind: attribute
+      name: changes
+      of: ContractComparison
+      type: tuple[ContractChange, ...]
+    - kind: attribute
+      name: widening_reasons
+      of: ContractComparison
+      type: tuple[str, ...]
+    - kind: function
+      name: compare_semantic_contracts
+      args:
+      - name: project_root
+        type: Path
+      - name: manifest_dir
+        type: str
+      - name: baseline
+        type: DiffScopeBaseline | None
+      returns: ContractComparison
+  - path: tests/core/test_compare_semantic_contracts.py
+    artifacts:
+    - kind: test_function
+      name: test_provider_precondition_alone_changes_one_endpoint
+      args: []
+    - kind: test_function
+      name: test_manifest_and_artifact_requirements_include_uncontracted_required_properties
+      args: []
+    - kind: test_function
+      name: test_linked_assumption_guarantee_and_evidence_edits_reach_their_owners
+      args: []
+    - kind: test_function
+      name: test_domain_argument_order_strategy_and_generation_policy_change_identity
+      args: []
+    - kind: test_function
+      name: test_transition_fields_preserves_and_disclosure_are_compared
+      args: []
+    - kind: test_function
+      name: test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops
+      args: []
+    - kind: test_function
+      name: test_add_remove_rename_and_supersession_retain_both_provider_paths
+      args: []
+    - kind: test_function
+      name: test_overloads_and_shared_owners_remain_distinct
+      args: []
+    - kind: test_function
+      name: test_since_and_merge_base_pin_distinct_historical_trees_without_checkout
+      args: []
+    - kind: test_function
+      name: test_custom_roots_include_untracked_active_files_and_ignore_inactive_drafts
+      args: []
+    - kind: test_function
+      name: test_missing_baseline_invalid_history_and_unknown_extensions_require_full_verification
+      args: []
+    - kind: test_function
+      name: test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success
+      args: []
+    - kind: test_function
+      name: test_metadata_comparison_does_not_import_targets_or_leak_values
+      args: []
+  read:
+  - manifests/drafts/128-00-contract-dependency-propagation.epic.yaml
+  - maid_runner/core/chain.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/trust_boundaries.py
+  - maid_runner/core/diff_scope.py
+  - maid_runner/core/worktree.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/schemas/manifest.v2.schema.json
+validate:
+- uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py
