@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Enumerate eligible tuples in a supervised Python worker and return bounded evidence
 type: feature
-created: '2026-12-20T07:16:42+08:00'
+created: '2026-12-19T23:41:45Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 125-00-bounded-semantic-contracts
   tags:
@@ -51,6 +54,11 @@ description: |
   complete declared property ID set. Require exactly one first witness iff
   its property count is positive. Validate these invariants in the parent
   and share the same pure validator with 125-04 saved-report inspection.
+  Recompute eligibility on the reported prefix with no target imports. Deduct
+  all known witness contributions before checking residual union bounds and
+  reject first failures contradicted by an earlier known witness.
+  Check the residual union against the available eligible slots after each
+  first witness, excluding already accounted witness tuples.
   Each candidate contributes at most one violation even when several rules fail.
   Complete nonempty runs may be satisfied or failed. Empty eligibility is
   inconclusive. Set complete false on interruption and preserve proven failures
@@ -68,6 +76,11 @@ description: |
   must stop the process tree and leave no reusable green report. Treat missing
   supervision as unsupported. Exercise real child processes with deterministic
   failure fixtures, including a noisy module import and descendant cleanup.
+
+  Invalid or escaping paths and invalid limits raise ValueError. Incompatible
+  targets return unsupported. Fixed failure reasons are violation, exception,
+  wrong-result-type and result-out-of-range. Use timeout and output-limit for
+  interrupted supervision. Require Linux descendant ownership for live runs.
 
   Red: there is no exhaustive evidence backend. Verify all 65,536 pairs for
   maximum. Returning zero when a == 42 yields 256 violating tuples, 65,280
@@ -200,47 +213,76 @@ files:
     artifacts:
     - kind: test_function
       name: test_maximum_reports_exact_totals_and_first_witnesses
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_singleton_counterexample_and_repaired_domain_are_reproducible
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_eligible_exceptions_and_wrong_result_types_fail_every_rule
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_empty_filters_and_expression_overflow_never_pass
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_nonlocal_paths_and_incompatible_targets_are_rejected
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_fresh_child_uses_current_source_and_keeps_parent_imports_clean
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_deadline_output_and_descendant_limits_terminate_the_worker
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_malformed_transport_and_contradictory_totals_are_rejected
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_partial_results_retain_only_confirmed_observations
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_oversized_target_integers_fail_without_serializing_the_value
-      args: []
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unavailable_supervision_never_imports_the_target
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_reported_eligibility_matches_the_declared_filter_and_classified_prefix
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_known_witnesses_constrain_remaining_union_counts_and_order
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_residual_union_cannot_assign_violations_before_first_witnesses
+      args:
+      - name: tmp_path
   scope:
   - path: maid_runner/core/_test_command_execution.py
-    reason: Reuse or extract private bounded process supervision without changing ordinary validation
-      command semantics.
+    reason: Reuse or extract private bounded process supervision without changing ordinary validation command semantics.
   read:
   - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
   - maid_runner/core/types.py
@@ -251,3 +293,55 @@ files:
   - maid_runner/core/_knockout_worker.py
 validate:
 - uv run python -m pytest -q tests/core/test_run_exhaustive_semantic_checks.py
+outcome:
+  status: completed
+  summary: Added supervised deterministic exhaustive execution, bounded output and per-property witnesses.
+  lessons:
+  - lesson_type: test-design
+    summary: Check the classified prefix and count each known witness against every rule before validating
+      residual overlap.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Eligibility, witness consistency, time and output limits, process cleanup passed independent
+      implementation review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_run_exhaustive_semantic_checks.py
+    status: passed
+    summary: 17 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 407 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a8a35238
+    status: passed
+    summary: All 11 deep stages passed including artifact coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T08:00:24+08:00'

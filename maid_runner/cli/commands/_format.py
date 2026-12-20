@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 import json
 import sys
 from typing import TYPE_CHECKING, Optional
@@ -315,6 +316,45 @@ def _trust_lines(report):
     return lines
 
 
+def _semantic_lines(checks):
+    lines = []
+    for check in checks:
+        evidence = check["evidence"]
+        lines.append(
+            f"{check['method']} {ascii(check['manifest_path'])} {ascii(evidence['file_path'])} {check['qualified_name']} domains={check['domains']} {evidence['status']}"
+        )
+        lines.append(
+            ("complete " if evidence["complete"] else "partial ")
+            + " ".join(
+                f"{k}={evidence[k]}"
+                for k in (
+                    "candidates",
+                    "eligible",
+                    "excluded",
+                    "checked",
+                    "passed",
+                    "violating",
+                )
+            )
+            + " "
+            + (evidence["diagnostic"] or "")
+        )
+        for oid, rule in zip(
+            check["obligation_ids"], evidence["properties"], strict=True
+        ):
+            witness = rule["first_failure"]
+            detail = (
+                f" inputs={witness['inputs']} actual={witness['actual']} reason={witness['reason']}"
+                if witness
+                else ""
+            )
+            lines.append(
+                f"  {oid} {rule['property_id']} violations={rule['violations']}"
+                + detail
+            )
+    return lines
+
+
 def _requirement_lines(rows):
     return [
         f"{r.obligation.obligation_id} {r.obligation.rule} {r.obligation.status} "
@@ -335,6 +375,8 @@ def format_verify_result(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.semantic_checks:
+            payload["semantic_checks"] = [asdict(c) for c in result.semantic_checks]
         if result.trust_boundaries:
             from maid_runner.core.trust_boundaries import _trust_report
 
@@ -369,6 +411,7 @@ def format_verify_result(
         lines.extend(_trust_lines(_trust_report(result.trust_boundaries)))
     else:
         lines.extend(_trust_lines(None))
+    lines.extend(_semantic_lines(asdict(c) for c in result.semantic_checks))
     return "\n".join(lines + _requirement_lines(result.requirements))
 
 
@@ -421,6 +464,8 @@ def format_verify_summary(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.semantic_checks:
+            payload["semantic_checks"] = [asdict(c) for c in result.semantic_checks]
         if result.trust_boundaries:
             from maid_runner.core.trust_boundaries import _trust_report
 
@@ -545,6 +590,7 @@ def format_verify_summary(
         # Use the first section separator to keep terse summaries compact.
         offset = lines.index("") if "" in lines else len(lines)
         lines[offset : offset + 1] = _trust_lines(None)
+    lines.extend(_semantic_lines(asdict(c) for c in result.semantic_checks))
     return "\n".join(lines + _requirement_lines(result.requirements))
 
 
@@ -1568,6 +1614,7 @@ def _format_obligations(
         if r.get("origins"):
             lines[-1] += " origins=" + ascii(r["origins"])
     lines.append(" ".join(f"{k}={v}" for k, v in data["counts"].items()))
+    lines.extend(_semantic_lines(data.get("semantic_checks", ())))
     lines.extend(_trust_lines(data.get("trust_boundaries")))
     if not success and data["version"] >= 2:
         lines.append("Verification requirements or run gates unmet")

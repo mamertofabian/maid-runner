@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Type-check and interpret a restricted expression language under explicit budgets
 type: feature
-created: '2026-12-20T07:16:41+08:00'
+created: '2026-12-19T23:37:45Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 125-00-bounded-semantic-contracts
   tags:
@@ -22,6 +25,11 @@ description: |
   bytes per predicate, 128 syntax nodes and depth 16 per predicate, 64-bit
   signed literals, bounds and intermediate values, and 65,536 candidate tuples
   per function. Check source and nesting limits before expensive parsing.
+  The signed-minimum literal exception requires an exact integer token.
+  Reject float and exponent syntax even when rounding gives the same value.
+  Count expression nodes excluding operator and context markers, with the root
+  at depth one. Cap parenthesis nesting separately at 16. Reject comments,
+  digit separators and non-ASCII names before parser normalization.
   Use guarded multiplication of inclusive widths and boolean cardinalities
   before filtering or allocating ranges. Reject excessive products even if a
   precondition would exclude every tuple. Test each cap and the next value.
@@ -120,7 +128,9 @@ files:
       args: []
     - kind: test_function
       name: test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_arithmetic_comparisons_and_short_circuiting_are_typed
       args: []
@@ -141,9 +151,14 @@ files:
       args: []
     - kind: test_function
       name: test_raw_load_and_save_fail_before_target_import_or_write
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_oversized_integer_results_are_rejected_before_predicate_evaluation
+      args: []
+    - kind: test_function
+      name: test_scientific_notation_cannot_alias_signed_minimum
       args: []
   scope:
   - path: maid_runner/core/manifest.py
@@ -157,3 +172,55 @@ files:
   - maid_runner/schemas/manifest.v2.schema.json
 validate:
 - uv run python -m pytest -q tests/core/test_validate_semantic_expressions.py
+outcome:
+  status: completed
+  summary: Implemented a restricted typed expression interpreter with bounded arithmetic and finite domains.
+  lessons:
+  - lesson_type: test-design
+    summary: Type-check both sides of short circuits and require exact integer literals before handling
+      the signed minimum.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Numeric type boundaries, syntax budgets and passive validation passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_validate_semantic_expressions.py
+    status: passed
+    summary: 13 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 407 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a8a35238
+    status: passed
+    summary: All 11 deep stages passed including artifact coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T08:00:24+08:00'

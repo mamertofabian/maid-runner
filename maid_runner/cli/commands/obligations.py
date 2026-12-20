@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 from maid_runner.__version__ import __version__
 from maid_runner.core.chain import ManifestChain
@@ -317,6 +317,7 @@ def _payload(
     context=None,
     requirements=(),
     trust=None,
+    checks=(),
 ):
     rows = _merge_rows(manifest, rows, requirements)
     data = dict(
@@ -335,6 +336,15 @@ def _payload(
             fingerprint = _digest([fingerprint, _records(requirements)])
     if trust is not None:
         data.update(version=3, trust_boundaries=trust)
+    if any(r.obligation.property_id for r in requirements):
+        data.update(
+            version=4,
+            context_digest=fingerprint,
+            semantic_checks=[asdict(c) for c in checks],
+        )
+        for item, row in zip(data["records"], rows, strict=True):
+            if row.property_id:
+                item["property_id"] = row.property_id
     data["provenance"] = _digest([fingerprint, success, data]) if fingerprint else None
     return data
 
@@ -468,6 +478,7 @@ class _Capture:
             self.context,
             result.requirements,
             _trust_data(summary.trust_boundaries, self.trust_selection),
+            summary.semantic_checks,
         )
         return _format_obligations(
             payload, json_mode, summary.success, result.requirements
@@ -496,6 +507,50 @@ def _local_trust(owners, selected, options, requirements):
         if owners
         else None
     )
+
+
+def _read_semantics(report, policies, requirements):
+    """Rebuild plan identity and verify evidence without importing project code."""
+    from maid_runner.core.verification_requirements import (
+        _semantic_targets,
+        _property_status,
+    )
+    from maid_runner.core.semantic_execution import (
+        _decode_evidence,
+        validate_exhaustive_evidence,
+    )
+
+    if not any(r.obligation.property_id for r in requirements):
+        return ()
+    saved = report["semantic_checks"]
+    if not isinstance(saved, list) or report["version"] != 4:
+        raise ValueError("Invalid semantic report")
+    checks = []
+    for target in _semantic_targets(policies, requirements):
+        if all(row.status == "pending" for row in target.obligations):
+            continue
+        if len(checks) >= len(saved):
+            raise ValueError("Missing semantic observations")
+        item = saved[len(checks)]
+        evidence = _decode_evidence(item["evidence"])
+        validate_exhaustive_evidence(target.plan, evidence)
+        source = Path(target.path)
+        if (
+            evidence.file_path != target.path
+            or not source.resolve().is_relative_to(Path.cwd())
+            or evidence.source_digest != "sha256:" + _file_hash(source)
+        ):
+            raise ValueError("Stale semantic source")
+        check = target.check(evidence)
+        if _digest(asdict(check)) != _digest(item):
+            raise ValueError("Invalid semantic identity")
+        for row, prop in zip(target.obligations, evidence.properties, strict=True):
+            if (row.status, row.diagnostic) != _property_status(evidence, prop):
+                raise ValueError("Contradictory semantic result")
+        checks.append(check)
+    if len(checks) != len(saved):
+        raise ValueError("Unexpected semantic evidence")
+    return tuple(checks)
 
 
 def _read(path, manifest, commands, policies, owners):
@@ -614,6 +669,7 @@ def _read(path, manifest, commands, policies, owners):
                 diagnostic=saved["diagnostic"],
             )
         )
+    checks = _read_semantics(report, policies, requirements)
     # A skipped gate can have success=True on verify and still be unmet
     # for inspection. Bind the producer verdict separately from inspection.
     expected = _payload(
@@ -625,6 +681,7 @@ def _read(path, manifest, commands, policies, owners):
         context,
         requirements,
         trust,
+        checks,
     )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")

@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Declare finite Python function contracts and bind their meaning to plan locks
 type: feature
-created: '2026-12-20T07:16:40+08:00'
+created: '2026-12-19T23:36:12Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 125-00-bounded-semantic-contracts
   tags:
@@ -96,7 +99,8 @@ files:
     artifacts:
     - kind: test_function
       name: test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_closed_schema_rejects_unknown_fields_nulls_and_duplicate_property_ids
       args: []
@@ -108,28 +112,41 @@ files:
       args: []
     - kind: test_function
       name: test_programmatic_save_validates_before_replacing_files
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_zero_argument_and_legacy_manifests_keep_their_shapes
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_schema_cli_and_reference_explain_the_compatibility_boundary
-      args: []
+      args:
+      - name: capsys
     - kind: test_function
       name: test_canonical_digest_separates_stable_ids_from_changed_expressions
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_lock_and_both_revision_paths_detect_semantic_changes
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_metadata_operations_never_import_project_code
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_required_property_without_contract_cannot_pass
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_faulty_contract_alone_blocks_verify_without_explicit_policy
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
   edit:
   - path: maid_runner/core/types.py
     artifacts:
@@ -198,3 +215,56 @@ files:
   - docs/reference/api.rst
 validate:
 - uv run python -m pytest -q tests/core/test_declare_bounded_semantic_contracts.py
+outcome:
+  status: completed
+  summary: Added strict finite Python contract declarations, canonical semantic digests and scope-aware
+    plan-lock comparisons.
+  lessons:
+  - lesson_type: test-design
+    summary: Bind names, exact types, ordered integer bounds and stable property IDs independently of
+      YAML mapping order.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Contract round trips, implicit requirements and revision protection passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_bounded_semantic_contracts.py
+    status: passed
+    summary: 12 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 407 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a8a35238
+    status: passed
+    summary: All 11 deep stages passed including artifact coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T08:00:24+08:00'

@@ -31,6 +31,10 @@ import time
 
 status_path = sys.argv[1]
 command = sys.argv[2:]
+budget = None
+if sys.flags.isolated and command[0] == '--bounded-output':
+    budget = int(command[1])
+    command = command[2:]
 child = None
 
 def direct_children(parent):
@@ -166,8 +170,8 @@ try:
     creation = {'start_new_session': True} if os.name != 'nt' else {
         'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP
     }
-    stdout_file = tempfile.TemporaryFile()
-    stderr_file = tempfile.TemporaryFile()
+    stdout_file = subprocess.PIPE if budget is not None else tempfile.TemporaryFile()
+    stderr_file = subprocess.STDOUT if budget is not None else tempfile.TemporaryFile()
     child = subprocess.Popen(
         command,
         stdout=stdout_file,
@@ -179,12 +183,34 @@ except Exception as exc:
         json.dump({'error': str(exc)}, stream)
     sys.exit(0)
 
-returncode = child.wait()
-cleanup()
-stdout_file.seek(0)
-stderr_file.seek(0)
-sys.stdout.buffer.write(stdout_file.read())
-sys.stderr.buffer.write(stderr_file.read())
+if budget is not None:
+    # Consume both streams without buffering target output. The caller
+    # receives only a fixed status and an independent evidence file.
+    import select
+    returncode = None
+    while True:
+        ready, _, _ = select.select([child.stdout], [], [], 0.05)
+        if not ready:
+            if child.poll() is not None:
+                break
+            continue
+        chunk = child.stdout.read1(65536)
+        if not chunk:
+            break
+        budget -= len(chunk)
+        if budget < 0:
+            returncode = -3
+            break
+    if returncode is None:
+        returncode = child.wait()
+    cleanup()
+else:
+    returncode = child.wait()
+    cleanup()
+    stdout_file.seek(0)
+    stderr_file.seek(0)
+    sys.stdout.buffer.write(stdout_file.read())
+    sys.stderr.buffer.write(stderr_file.read())
 with open(status_path, 'w', encoding='utf-8') as stream:
     json.dump({'returncode': returncode}, stream)
 sys.exit(0)
@@ -241,6 +267,7 @@ def _run_test_command(
     environment_overrides: Mapping[str, str] | None = None,
     environment_removals: Sequence[str] = (),
     require_descendant_ownership: bool = False,
+    output_limit_bytes: int | None = None,
 ) -> TestRunResult:
     env = _test_command_environment()
     for name in environment_removals:
@@ -249,7 +276,7 @@ def _run_test_command(
         env.update(environment_overrides)
     start = time.monotonic()
     if not _descendant_ownership_supported():
-        if require_descendant_ownership:
+        if require_descendant_ownership or output_limit_bytes is not None:
             return TestRunResult(
                 manifest_slug=manifest_slug,
                 command=command,
@@ -284,9 +311,15 @@ def _run_test_command(
             creation["start_new_session"] = True
         supervised_command = (
             sys.executable,
+            *(("-I", "-B") if output_limit_bytes is not None else ()),
             "-c",
             _COMMAND_SUPERVISOR_SOURCE,
             status_path,
+            *(
+                ("--bounded-output", str(output_limit_bytes))
+                if output_limit_bytes is not None
+                else ()
+            ),
             *command,
         )
         proc = subprocess.Popen(

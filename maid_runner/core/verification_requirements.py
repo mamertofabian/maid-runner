@@ -9,7 +9,12 @@ from pathlib import Path
 from ._file_discovery import is_test_file
 from .chain import _resolve_artifact_replacements
 from .obligation_evidence import expected_obligations, reconcile_obligations
-from .result import VerificationResult
+from .result import VerificationResult, SemanticCheck
+from .semantic_contract import semantic_contract_digest
+from .semantic_execution import run_exhaustive_check, _source_digest
+from .semantic_expressions import PreparedSemanticContract, prepare_semantic_contract
+from ._test_command_execution import _test_command_environment
+from maid_runner.__version__ import __version__
 from .runtime_evidence import _content_digest
 from .types import ArtifactKind, Manifest
 from .verification_obligation import VerificationObligation, order_obligations
@@ -48,7 +53,9 @@ def _has_policy(manifest):
     return bool(
         manifest.verification_require
         or any(
-            a.verification_require for f in manifest.all_file_specs for a in f.artifacts
+            a.contract is not None or a.verification_require
+            for f in manifest.all_file_specs
+            for a in f.artifacts
         )
     )
 
@@ -135,9 +142,28 @@ def resolve_verification_requirements(
                 origins = artifacts[(*identity, rule)]
                 if production and kind in manifest.verification_require:
                     origins.add(root)
-                if kind in art.verification_require:
+                if kind in art.verification_require or (
+                    kind == "property" and art.contract is not None
+                ):
                     origins.add(local)
-                if origins and (not production or kind == "property"):
+                if kind == "property" and art.contract is not None:
+                    origins.add(f"contract:{spec.path}:{art.contract_key()}")
+                    for predicate in art.contract.ensures:
+                        extras.append(
+                            VerificationObligation(
+                                manifest_path=manifest.source_path,
+                                scope="artifact",
+                                rule="property",
+                                file_path=spec.path,
+                                artifact_kind=art.kind.value,
+                                qualified_name=art.qualified_name,
+                                property_id=predicate.id,
+                                requirement=f"{art.qualified_name} ensures {predicate.id}",
+                                required=True,
+                                evidence_kind="property",
+                            )
+                        )
+                elif origins and (not production or kind == "property"):
                     extras.append(
                         _unsupported(
                             VerificationObligation(
@@ -230,9 +256,165 @@ def _records(rows):
             status=r.obligation.status,
             diagnostic=r.obligation.diagnostic,
             origins=list(r.origins),
+            **(
+                {"property_id": r.obligation.property_id}
+                if r.obligation.property_id
+                else {}
+            ),
         )
         for r in rows
     ]
+
+
+@dataclass(frozen=True)
+class _SemanticTarget:
+    owner: str
+    path: str
+    plan: PreparedSemanticContract
+    obligations: tuple[VerificationObligation, ...]
+
+    def check(self, evidence):
+        bounds = {
+            d.parameter: (d.minimum, d.maximum)
+            for d in self.plan.artifact.contract.domains
+        }
+        return SemanticCheck(
+            self.owner,
+            self.plan.artifact.name,
+            "exhaustive",
+            tuple(
+                (a.name, *bounds.get(a.name, (False, True)))
+                for a in self.plan.artifact.args
+            ),
+            tuple(o.obligation_id for o in self.obligations),
+            evidence,
+        )
+
+
+def _semantic_targets(manifests, requirements):
+    """Bind declarations to the exact planned owner and ID, including shared files."""
+    index = defaultdict(list)
+    for r in requirements:
+        row = r.obligation
+        if row.property_id and row.required:
+            index[row.manifest_path, row.file_path, row.qualified_name].append(row)
+    for m in manifests:
+        for spec in m.all_file_specs:
+            path = Path(spec.path).as_posix()
+            for art in spec.artifacts:
+                if art.contract is None:
+                    continue
+                rows = index.get((m.source_path, path, art.name))
+                if not rows:
+                    continue
+                yield _SemanticTarget(
+                    m.source_path,
+                    path,
+                    prepare_semantic_contract(art),
+                    tuple(sorted(rows, key=lambda row: row.property_id)),
+                )
+
+
+def _property_status(evidence, prop):
+    if evidence.status == "unsupported":
+        return "unsupported", "Backend unavailable"
+    if evidence.diagnostic == "stale":
+        return "inconclusive", "Incomplete or ambiguous evidence"
+    if prop.violations:
+        return "failed", "Check failed"
+    if not evidence.complete or not evidence.eligible:
+        return "inconclusive", "Incomplete or ambiguous evidence"
+    return "satisfied", None
+
+
+def _target_digests(root, paths):
+    # Git's content digest intentionally skips ignored files. Explicit inputs
+    # are still part of a semantic proof, regardless of ignore configuration.
+    digests = {}
+    for name in paths:
+        path = root / name
+        if not path.is_file() or not path.resolve().is_relative_to(root):
+            return None
+        digests[name] = _source_digest(path.read_bytes())
+    return digests
+
+
+def _observe_semantics(result, targets, root, current, fail_fast, baseline):
+    """Evaluate selected contracts only after their ordinary prerequisites."""
+    required = {"schema", "behavioral", "implementation", "plan_lock"}
+    if (
+        not targets
+        or not any(s.name == "tests" for s in result.stages)
+        or any(
+            (not s.success or s.skip_reason is not None)
+            and (s.name in required or (fail_fast and not s.success))
+            for s in result.stages
+        )
+    ):
+        return result
+    checks = []
+    observations = {}
+    cache = {}
+    consistent = True
+    for target in targets:
+        if not current():
+            consistent = False
+            break
+        key = (
+            target.path,
+            target.plan.artifact.name,
+            semantic_contract_digest(target.plan.artifact),
+        )
+        if key not in cache:
+            try:
+                cache[key] = run_exhaustive_check(
+                    root, target.path, target.plan, 30.0, 65536
+                )
+            except (OSError, ValueError):
+                consistent = False
+                break
+        evidence = cache[key]
+        if (
+            evidence.source_digest != baseline[target.path]
+            or evidence.contract_digest != key[2]
+        ):
+            consistent = False
+            break
+        checks.append(target.check(evidence))
+        if fail_fast and evidence.status != "satisfied":
+            break
+    fresh = consistent and current()
+    for i, check in enumerate(checks):
+        evidence = check.evidence
+        if not fresh:
+            evidence = replace(
+                evidence, status="inconclusive", complete=False, diagnostic="stale"
+            )
+            checks[i] = replace(check, evidence=evidence)
+        for oid, prop in zip(check.obligation_ids, evidence.properties, strict=True):
+            observations[oid] = _property_status(evidence, prop)
+
+    def update(r):
+        row = r.obligation
+        if row.property_id is None or not row.required:
+            return r
+        if fresh and row.obligation_id not in observations:
+            return r
+        status, reason = observations.get(
+            row.obligation_id, ("inconclusive", "Incomplete or ambiguous evidence")
+        )
+        return replace(
+            r,
+            obligation=replace(
+                row, status=status, diagnostic=reason, source="property"
+            ),
+        )
+
+    return replace(
+        result,
+        requirements=tuple(map(update, result.requirements)),
+        semantic_checks=tuple(checks),
+    )
 
 
 class _RequirementRun:
@@ -285,18 +467,39 @@ class _RequirementRun:
                         in keys,
                     )
         if self.plans:
+            self.semantic_targets = tuple(
+                _semantic_targets(
+                    (m for m, _ in self.plans.values()),
+                    (r for _, rows in self.plans.values() for r in rows),
+                )
+            )
+            self.semantic_inputs = {
+                name for t in self.semantic_targets for name in (t.path, t.owner)
+            }
             self.before = self._freshness()
 
     def _freshness(self):
         try:
-            return _content_digest(self.root)
-        except OSError:
+            inputs = _target_digests(self.root, self.semantic_inputs)
+            if inputs is None:
+                return None
+            return (
+                inputs,
+                _content_digest(self.root),
+                __version__,
+                _test_command_environment(),
+            )
+        except (OSError, RuntimeError, ValueError):
             return None
 
-    def finish(self, result: VerificationResult) -> VerificationResult:
+    def finish(self, result: VerificationResult, fail_fast: bool) -> VerificationResult:
         if not self.plans:
             return result
-        current = self.before is not None and self.before == self._freshness()
+
+        def fresh():
+            return self.before is not None and self.before == self._freshness()
+
+        current = fresh()
         expected = []
         observed = []
         origins = tuple(
@@ -324,8 +527,17 @@ class _RequirementRun:
         def ordered(items):
             return tuple(sorted(items, key=lambda r: r.obligation.obligation_id))
 
-        return replace(
+        projected = replace(
             result,
             expected_requirements=ordered(expected),
             requirements=ordered(observed),
+        )
+
+        return _observe_semantics(
+            projected,
+            self.semantic_targets,
+            self.root,
+            fresh,
+            fail_fast,
+            self.before[0] if self.before else {},
         )

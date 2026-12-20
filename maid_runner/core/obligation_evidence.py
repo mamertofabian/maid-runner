@@ -197,7 +197,7 @@ def reconcile_obligations(
     def project(row):
         if row.manifest_path != manifest.source_path:
             raise ValueError("Wrong manifest")
-        if row.status in ("skipped", "unsupported"):
+        if row.rule == "property" or row.status in ("skipped", "unsupported"):
             return row
         name = (
             row.rule

@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Require each postcondition in verify and expose exact finite-domain evidence across reports
 type: feature
-created: '2026-12-20T07:16:43+08:00'
+created: '2026-12-19T23:46:20Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: medium
   epic: 125-00-bounded-semantic-contracts
   tags:
@@ -31,6 +34,9 @@ description: |
   process budget. Default to serial workers with a proposed 30-second deadline
   and 64 KiB combined output per artifact. Bind the contract and source digests,
   commands, tool version and environment identity before and after execution.
+  Hash selected target and owning manifest bytes explicitly even when Git
+  ignores them. Compare worker identity with the pre-gate digest and check
+  all targets again after the last worker.
   Drift precludes satisfaction. No new persistent evidence cache in this epic.
 
   Map findings before apply_verification_requirements. A complete eligible run
@@ -52,7 +58,11 @@ description: |
   generated inputs and maid replay for Epic 126.
 
   Extend inspection to a provenance-bound v4 report only when semantic contracts
-  are present. Preserve legacy v1-v3 decoding for applicable reports. Rebuild
+  are present. Preserve legacy v1-v3 decoding for applicable reports.
+  For v4 include context_digest over the passive fingerprint and policy
+  rows. Hash the compact sorted JSON array [context_digest, success, body]
+  with SHA-256, omitting provenance from body. Recompute both digests from
+  local context. Test changed evidence with a recomputed outer digest. Rebuild
   expected IDs, declared bounds and trust links locally. Reject stripped,
   swapped, downgraded or stale results, inconsistent counts and out-of-domain
   witnesses with exit 2. Call validate_exhaustive_evidence against the local
@@ -89,43 +99,94 @@ files:
     artifacts:
     - kind: test_function
       name: test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_each_property_has_one_stable_required_id_and_independent_status
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_uncontracted_property_requests_remain_unsupported
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_profiles_and_task_scope_run_each_selected_contract_once
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_missing_stale_and_incomplete_semantic_evidence_cannot_pass
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_semantic_success_cannot_override_a_failing_test_or_sibling
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_text_json_summary_api_and_failure_packets_agree
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_property_rows_preserve_shared_and_external_trust_links
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_passive_inspection_never_imports_or_executes_targets
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_ignored_target_changed_by_green_test_invalidates_semantic_evidence
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
   edit:
   - path: maid_runner/core/result.py
     artifacts:
@@ -175,15 +236,13 @@ files:
   - path: maid_runner/core/trust_boundaries.py
     reason: Bind the new property IDs to the effective trust scope without changing assumption counts.
   - path: maid_runner/cli/commands/verify.py
-    reason: Execute the semantic stage in verification only and preserve the full inventory on every
-      return.
+    reason: Execute the semantic stage in verification only and preserve the full inventory on every return.
   - path: maid_runner/cli/commands/_format.py
     reason: Render finite-domain totals, property witnesses and partial diagnostics consistently.
   - path: maid_runner/cli/commands/obligations.py
     reason: Build and passively verify v4 envelopes including policy and trust data.
   - path: maid_runner/core/failure_packet.py
-    reason: Carry scoped unmet IDs and bounded repair guidance within existing ownership and clearing
-      rules.
+    reason: Carry scoped unmet IDs and bounded repair guidance within existing ownership and clearing rules.
   - path: docs/reference/examples.rst
     reason: Document the verified maximum scenario, limitations and exit behavior.
   read:
@@ -199,3 +258,56 @@ files:
   - maid_runner/core/chain.py
 validate:
 - uv run python -m pytest -q tests/cli/test_enforce_semantic_verification.py
+outcome:
+  status: completed
+  summary: Integrated required property checks into the verify verdict, trust links, failure reports and
+    passive v4 inspection.
+  lessons:
+  - lesson_type: test-design
+    summary: Hash explicitly selected sources including ignored targets before and after verification.
+      Validate evidence independently of the outer digest.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Scope selection, evidence freshness, legacy compatibility and verdict parity passed independent
+      implementation review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_enforce_semantic_verification.py
+    status: passed
+    summary: 15 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 407 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a8a35238
+    status: passed
+    summary: All 11 deep stages passed including artifact coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T08:00:24+08:00'

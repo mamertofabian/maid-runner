@@ -25,6 +25,9 @@ from maid_runner.core._test_runner_invocation import (
 from maid_runner.core.result import ErrorCode, Location, ValidationError
 from maid_runner.core.types import (
     AcceptanceConfig,
+    IntegerDomain,
+    Postcondition,
+    SemanticContract,
     AgentProvenance,
     ArgSpec,
     ArtifactKind,
@@ -199,6 +202,7 @@ def validate_manifest_schema(data: dict, schema_version: str = "2") -> list[str]
     errors = [_format_schema_error(e) for e in validator.iter_errors(data)]
     if not errors and schema_version == "2":
         errors.extend(_assumption_errors(data))
+        errors.extend(_semantic_errors(data))
     errors.extend(_validate_outcome_completed_at(data))
     return errors
 
@@ -210,6 +214,26 @@ _REMOVED_TEST_ARTIFACT_HINT = (
     "tests and declare the surviving contract (including its tests) in the "
     "superseding manifest."
 )
+
+
+def _semantic_errors(data):
+    from .semantic_contract import _validate_target
+    from .semantic_expressions import prepare_semantic_contract
+
+    for section in ("create", "edit", "snapshot"):
+        for i, spec in enumerate(data.get("files", {}).get(section, ())):
+            for j, art in enumerate(spec["artifacts"]):
+                if "contract" not in art:
+                    continue
+                location = f"files.{section}.{i}.artifacts.{j}.contract"
+                try:
+                    _validate_target(spec["path"])
+                    if spec.get("status") == "absent":
+                        raise ValueError("Target must be present")
+                    artifact = _parse_artifact(art)
+                    prepare_semantic_contract(artifact)
+                except (ValueError, TypeError) as exc:
+                    yield f"{location}: {exc}"
 
 
 def _assumption_errors(data: dict) -> list[str]:
@@ -231,6 +255,8 @@ def _assumption_errors(data: dict) -> list[str]:
 
 
 def _format_schema_error(error: jsonschema.ValidationError) -> str:
+    if "contract" in error.absolute_path:
+        return ".".join(map(str, error.absolute_path)) + ": invalid semantic contract"
     if any(key in error.absolute_path for key in ("assumptions", "assumption_ids")):
         path = ".".join(map(str, error.absolute_path))
         return f"{path}: invalid assumption ({error.validator})"
@@ -883,7 +909,14 @@ def save_manifest(manifest: Manifest, path: Union[str, Path]) -> None:
     ):
         raise ValueError("assumption_ids must be a tuple of local IDs")
     data = _manifest_to_dict(manifest)
-    if any(declarations) or manifest.assumptions or any(references):
+    if (
+        any(declarations)
+        or manifest.assumptions
+        or any(references)
+        or any(
+            a.contract is not None for f in manifest.all_file_specs for a in f.artifacts
+        )
+    ):
         errors = validate_manifest_schema(data)
         if errors:
             raise ValueError("Invalid manifest: " + "; ".join(errors))
@@ -1078,8 +1111,21 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
             dependencies=data.get("dependencies", nest.get("dependencies", {})),
         )
 
+    contract = None
+    if "contract" in data:
+        raw = data["contract"]
+        bounds = raw.get("domains", {})
+        names = [arg.name for arg in args if arg.type == "int"]
+        if set(names) != set(bounds):
+            raise ValueError("Provide bounds for exactly the integer parameters")
+        contract = SemanticContract(
+            tuple(IntegerDomain(n, bounds[n]["min"], bounds[n]["max"]) for n in names),
+            tuple(raw.get("requires", ())),
+            tuple(Postcondition(**p) for p in raw["ensures"]),
+        )
     return ArtifactSpec(
         kind=kind,
+        contract=contract,
         assumption_ids=tuple(data.get("assumption_ids", ())),
         name=data["name"],
         description=data.get("description"),
@@ -1290,7 +1336,25 @@ def _artifact_to_dict(spec: ArtifactSpec) -> dict:
         d["description"] = spec.description
     if spec.of:
         d["of"] = spec.of
-    if spec.args:
+    if spec.contract is not None:
+        from .semantic_contract import _validate_binding
+
+        c = _validate_binding(spec)
+        d["contract"] = {
+            **(
+                {
+                    "domains": {
+                        v.parameter: {"min": v.minimum, "max": v.maximum}
+                        for v in c.domains
+                    }
+                }
+                if c.domains
+                else {}
+            ),
+            "requires": list(c.requires),
+            "ensures": [{"id": v.id, "expression": v.expression} for v in c.ensures],
+        }
+    if spec.args or spec.contract is not None:
         d["args"] = [
             {
                 "name": a.name,

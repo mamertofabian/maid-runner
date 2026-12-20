@@ -249,3 +249,61 @@ unsafe paths or opaque artifact keys are omitted to avoid disclosing local
 data. Packet keys support qualified identifiers and simple parenthesized
 type lists such as ``(int,str)``. In scope labels, percent signs and control
 characters are escaped as a percent sign followed by six hexadecimal digits.
+
+Bounded semantic contracts
+--------------------------
+
+Use a runner whose v2 schema includes ``contract``. Earlier strict readers
+reject this field. A declared contract requires property evidence even when
+``verification.require`` is absent. This artifact fragment checks a finite
+domain of 65,536 pairs for a pure synchronous Python function.
+
+.. code-block:: yaml
+
+   kind: function
+   name: maximum
+   args: [{name: a, type: int}, {name: b, type: int}]
+   returns: int
+   contract:
+     domains: {a: {min: 0, max: 255}, b: {min: 0, max: 255}}
+     requires: []
+     ensures:
+       - {id: lower-a, expression: "result >= a"}
+       - {id: lower-b, expression: "result >= b"}
+       - {id: member, expression: "result == a or result == b"}
+
+Integer bounds are inclusive. Boolean parameters take both values automatically.
+Set ``args: []`` for a nullary function. Changing a bound, precondition or
+property requires fresh plan evidence.
+
+Predicates use names, decimal integers, True and False, parentheses,
+comparisons, ``and``, ``or``, ``not``, addition, subtraction and multiplication.
+Only postconditions may reference ``result``. The runner checks types and
+every branch before execution. All preconditions must hold. Expressions
+cannot call functions, access attributes, index values or import modules.
+
+The limits are 16 parameters, 32 predicates, 1024 UTF-8 bytes per expression,
+16 levels each of expression depth and parenthesis nesting, 128 expression
+nodes, signed 64-bit integers and 65,536 candidate tuples before filtering.
+Overflow in a predicate prevents a successful check.
+
+Use ``maid verify --summary`` only on trusted project code. MAID checks the
+declared pure function in a fresh supervised interpreter on Linux with procfs.
+The worker limits runtime to 30 seconds and combined output to 64 KiB per
+function. It does not sandbox filesystem, network or other side effects.
+Unsupported supervision, empty eligibility and interrupted enumeration
+cannot establish success. Verification also runs ordinary validation and tests.
+
+For the example, ``return 0 if a == 42 else max(a, b)`` passes examples
+using (1, 2) and (3, 2). Exhaustive checking reports 65,280 passes and 256
+violating tuples. The lower-a rule first fails at (42, 0), while lower-b
+and member first fail at (42, 1). Returning ``max(a, b)`` passes all 65,536
+pairs. This establishes results only within the specified bounds.
+
+Use ``maid verify --summary --obligations manifests/example.manifest.yaml --json``
+to save a v4 report outside the project. The report contains scalar
+counterexamples. Use non-sensitive fixtures. The provenance digest binds
+the context digest, verdict and report body using compact sorted JSON.
+It checks freshness, not authenticity. Inspect trusted reports with
+``maid obligations manifests/example.manifest.yaml --report PATH``.
+Inspection validates counts and witnesses without executing target code.

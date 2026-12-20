@@ -13,6 +13,7 @@ from maid_runner.core.result import (
     Severity,
     ValidationError,
     VerificationResult,
+    SemanticCheck,
 )
 
 
@@ -48,6 +49,7 @@ class VerifySummary:
     recovery_groups: tuple[VerifyRecoveryGroup, ...] = ()
     obligations: tuple[VerificationObligation, ...] = ()
     trust_boundaries: tuple[TrustBoundary, ...] = ()
+    semantic_checks: tuple[SemanticCheck, ...] = ()
 
 
 def build_verify_summary(result: VerificationResult) -> VerifySummary:
@@ -92,6 +94,7 @@ def build_verify_summary(result: VerificationResult) -> VerifySummary:
 
     return VerifySummary(
         trust_boundaries=result.trust_boundaries,
+        semantic_checks=result.semantic_checks,
         success=all(stage.success for stage in result.stages),
         blocking_stages=tuple(
             stage.name for stage in result.stages if not stage.success

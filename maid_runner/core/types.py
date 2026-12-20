@@ -171,6 +171,26 @@ class Assumption:
 
 
 @dataclass(frozen=True)
+class IntegerDomain:
+    parameter: str
+    minimum: int
+    maximum: int
+
+
+@dataclass(frozen=True)
+class Postcondition:
+    id: str
+    expression: str
+
+
+@dataclass(frozen=True)
+class SemanticContract:
+    domains: tuple[IntegerDomain, ...]
+    requires: tuple[str, ...]
+    ensures: tuple[Postcondition, ...]
+
+
+@dataclass(frozen=True)
 class ArtifactSpec:
     kind: ArtifactKind
     name: str
@@ -189,6 +209,7 @@ class ArtifactSpec:
     replaces: Optional[str] = None
     verification_require: tuple[str, ...] = ()
     assumption_ids: tuple[str, ...] = ()
+    contract: SemanticContract | None = None
 
     def __post_init__(self) -> None:
         _validate_artifact_signature(self.kind, self.signature)

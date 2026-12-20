@@ -551,7 +551,7 @@ def _run_verify(
             **({"capture": capture} if capture else {}),
         )
         if policy:
-            result = policy.finish(result)
+            result = policy.finish(result, fail_fast)
         if owners:
             result = replace(
                 result,

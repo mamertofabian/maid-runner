@@ -1,0 +1,129 @@
+"""Finite semantic contract identity and binding, without loading project code."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import keyword
+import re
+from pathlib import PurePosixPath, PureWindowsPath
+
+from ._file_discovery import is_test_file
+from .types import (
+    ArtifactKind,
+    ArtifactSpec,
+    ArgSpec,
+    IntegerDomain,
+    Postcondition,
+    SemanticContract,
+)
+
+_MIN = -(1 << 63)
+_MAX = (1 << 63) - 1
+
+
+def _identifier(value):
+    return (
+        isinstance(value, str)
+        and value.isascii()
+        and value.isidentifier()
+        and not keyword.iskeyword(value)
+    )
+
+
+def _validate_target(path):
+    if (
+        not isinstance(path, str)
+        or PureWindowsPath(path).drive
+        or "\\" in path
+        or "\0" in path
+    ):
+        raise ValueError("Invalid target path")
+    relative = PurePosixPath(path)
+    if (
+        relative.is_absolute()
+        or ".." in relative.parts
+        or relative.suffix != ".py"
+        or is_test_file(path)
+    ):
+        raise ValueError("Expected project-relative production Python file")
+    return relative.as_posix()
+
+
+def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
+    c = artifact.contract
+    if (
+        not isinstance(c, SemanticContract)
+        or artifact.kind != ArtifactKind.FUNCTION
+        or not _identifier(artifact.name)
+        or artifact.is_async
+        or artifact.of is not None
+        or artifact.signature is not None
+        or artifact.returns not in ("bool", "int")
+    ):
+        raise ValueError("Expected synchronous top-level int or bool function")
+    if not all(
+        isinstance(v, tuple) for v in (artifact.args, c.domains, c.requires, c.ensures)
+    ):
+        raise ValueError("Expected immutable declaration sequences")
+    if (
+        len(artifact.args) > 16
+        or not c.ensures
+        or len(c.ensures) + len(c.requires) > 32
+    ):
+        raise ValueError("Invalid parameter or predicate count")
+    seen = {"result"}
+    integers = []
+    for arg in artifact.args:
+        if (
+            not isinstance(arg, ArgSpec)
+            or not _identifier(arg.name)
+            or arg.name in seen
+            or arg.default is not None
+            or arg.type not in ("int", "bool")
+        ):
+            raise ValueError("Invalid semantic parameter")
+        seen.add(arg.name)
+        if arg.type == "int":
+            integers.append(arg.name)
+    for arg, domain in zip(integers, c.domains, strict=True):
+        if (
+            not isinstance(domain, IntegerDomain)
+            or domain.parameter != arg
+            or type(domain.minimum) is not int
+            or type(domain.maximum) is not int
+            or not _MIN <= domain.minimum <= domain.maximum <= _MAX
+        ):
+            raise ValueError("Invalid inclusive integer domain")
+    ids = set()
+    for rule in c.ensures:
+        if (
+            not isinstance(rule, Postcondition)
+            or not isinstance(rule.id, str)
+            or not re.fullmatch("[a-z][a-z0-9-]{0,63}", rule.id)
+            or rule.id in ids
+        ):
+            raise ValueError("Invalid or duplicate postcondition ID")
+        ids.add(rule.id)
+    for expression in (*c.requires, *(r.expression for r in c.ensures)):
+        if (
+            not isinstance(expression, str)
+            or not expression.strip()
+            or len(expression.encode()) > 1024
+        ):
+            raise ValueError("Invalid expression length")
+    return c
+
+
+def semantic_contract_digest(artifact: ArtifactSpec) -> str:
+    """Hash ordered bindings and predicate text separately from obligation identity."""
+    c = _validate_binding(artifact)
+    payload = [
+        [(arg.name, arg.type) for arg in artifact.args],
+        artifact.returns,
+        [(d.parameter, d.minimum, d.maximum) for d in c.domains],
+        c.requires,
+        sorted((p.id, p.expression) for p in c.ensures),
+    ]
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode()
+    return "v1:" + hashlib.sha256(raw).hexdigest()
