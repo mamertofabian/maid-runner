@@ -5,7 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from .counterexamples import _authorize, _check, _ERRORS, read_counterexamples
+from .transition_execution import TransitionObservation
+from .counterexamples import _inputs, _authorize, _check, _ERRORS, read_counterexamples
 from .semantic_execution import _run_semantic, _witness_failures
 
 
@@ -22,6 +23,7 @@ class ReplayResult:
     status: str
     actual: int | bool | None
     diagnostic: str | None
+    transition: TransitionObservation | None = None
 
 
 def replay_counterexample(
@@ -49,13 +51,18 @@ def replay_counterexample(
             plan,
             timeout_seconds,
             output_limit_bytes,
-            inputs=item.witness.inputs,
+            inputs=_inputs(plan, item.witness),
         )
         _check(_authorize(root, item)[1:] == (lock, current))
         _check(records == read_counterexamples(path))
+        transition = isinstance(observed, TransitionObservation)
         passed = (
-            observed.reason == "satisfied"
-            or item.property_id not in _witness_failures(plan, observed)
+            item.property_id not in observed.failed_ids
+            if transition
+            else (
+                observed.reason == "satisfied"
+                or item.property_id not in _witness_failures(plan, observed)
+            )
         )
         status = (
             "satisfied"
@@ -72,8 +79,9 @@ def replay_counterexample(
             current,
             current != item.source_digest,
             status,
-            observed.actual,
+            observed.result if transition else observed.actual,
             None if passed else observed.reason,
+            observed if transition else None,
         )
     except _ERRORS:
         raise ValueError(

@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Check one mutation per eligible input with fresh state and immutable snapshots
 type: feature
-created: '2026-12-20T12:01:13+08:00'
+created: '2026-12-20T04:11:13Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: low
   epic: 127-00-state-transition-contracts
   tags:
@@ -74,8 +77,7 @@ description: |
   execution API nor its passive evidence validator exists.
 temptations:
 - risk: Reuse a fixture or alias the old value to a mutated object.
-  instead: Allocate fresh storage per eligible tuple and compare immutable scalar snapshots in both
-    case orders.
+  instead: Allocate fresh storage per eligible tuple and compare immutable scalar snapshots in both case orders.
 - risk: Run a custom constructor, descriptor or getter while inspecting state.
   instead: Reject unsupported runtime shapes statically in the worker and prove hooks stay uncalled.
 - risk: Count one invocation for each violated rule.
@@ -126,6 +128,10 @@ files:
       name: first_failure
       of: TransitionProperty
       type: TransitionObservation | None
+    - kind: attribute
+      name: affected_fields
+      of: TransitionProperty
+      type: tuple[str, ...]
     - kind: class
       name: TransitionEvidence
     - kind: attribute
@@ -228,51 +234,65 @@ files:
     artifacts:
     - kind: test_function
       name: test_both_shapes_enumerate_exact_counts_and_filter_before_invocation
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_exact_withdrawal_reaches_zero_and_excluded_amounts_never_execute
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_independent_return_and_debit_rules_identify_only_the_fault
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_owner_mutation_and_currency_deletion_name_the_affected_rule
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_multiple_failed_rules_count_one_violating_tuple
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_reverse_case_order_and_repeat_calls_do_not_share_state
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_unsafe_runtime_shapes_are_rejected_without_side_effects
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_invalid_prestate_and_empty_domains_never_satisfy
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_exceptions_wrong_scalar_types_and_overflow_are_distinguished
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_timeout_output_and_protocol_failures_leave_no_green_evidence
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_passive_validator_rejects_bad_snapshots_counts_and_witness_order
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_single_case_revalidates_initial_inputs_and_calls_once
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_deleting_requires_only_field_blocks_both_fixture_shapes
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_missing_currency_and_wrong_debit_survive_passive_validation_together
-      args: []
+      args:
+      - name: tmp_path
   scope:
   - path: maid_runner/core/semantic_execution.py
-    reason: Share validated descriptors, target loading and process supervision with a distinct transition
-      worker mode.
+    reason: Share validated descriptors, target loading and process supervision with a distinct transition worker mode.
   read:
+  - tests/core/test_declare_state_transition_contracts.py
   - manifests/drafts/127-00-state-transition-contracts.epic.yaml
   - maid_runner/core/transition_contract.py
   - maid_runner/core/semantic_contract.py
@@ -280,4 +300,65 @@ files:
   - maid_runner/core/_test_command_execution.py
   - maid_runner/core/runtime_evidence.py
 validate:
-- uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py
+- uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py tests/core/test_declare_state_transition_contracts.py
+outcome:
+  status: completed
+  summary: Added supervised single-step execution and passive validation with fresh fixtures and independent
+    shape, return and field failures.
+  lessons:
+  - lesson_type: test-design
+    summary: Check storage and metadata descriptors before allocating a record. Read actual function
+      slots to avoid evaluating deferred annotations on Python 3.14.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted the descriptor guards, overflow handling, exact shape checks
+      and annotation-free parameter validation. Execution tests passed on Python 3.12 and 3.14.3.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_execute_isolated_state_transitions.py
+    - tests/core/test_declare_state_transition_contracts.py
+    status: passed
+    summary: 28 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 414 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a2c9f6e7
+    status: passed
+    summary: Deep verification passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T12:40:44+08:00'

@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
-from dataclasses import asdict, replace
+from dataclasses import replace
 
 from maid_runner.__version__ import __version__
 from maid_runner.core.chain import ManifestChain
@@ -35,7 +35,7 @@ from maid_runner.core.verification_requirements import (
     resolve_verification_requirements,
 )
 from maid_runner.core.verification_obligation import order_obligations
-from ._format import _format_obligations
+from ._format import _format_obligations, _semantic_data
 
 _STATUSES = ("pending", "satisfied", "failed", "skipped", "unsupported", "inconclusive")
 _OPTIONAL = (
@@ -247,12 +247,16 @@ def _record(row):
     }
 
 
-def _has_generated(policies):
-    return any(
-        a.contract and a.contract.strategy == "generated"
-        for m in policies
-        for f in m.all_file_specs
-        for a in f.artifacts
+def _semantic_version(policies):
+    return max(
+        (
+            6 if a.contract.state else 5 if a.contract.strategy == "generated" else 4
+            for m in policies
+            for f in m.all_file_specs
+            for a in f.artifacts
+            if a.contract
+        ),
+        default=4,
     )
 
 
@@ -327,7 +331,7 @@ def _payload(
     requirements=(),
     trust=None,
     checks=(),
-    generated=False,
+    semantic_version=4,
 ):
     rows = _merge_rows(manifest, rows, requirements)
     data = dict(
@@ -348,9 +352,9 @@ def _payload(
         data.update(version=3, trust_boundaries=trust)
     if any(r.obligation.property_id for r in requirements):
         data.update(
-            version=5 if generated else 4,
+            version=semantic_version,
             context_digest=fingerprint,
-            semantic_checks=[asdict(c) for c in checks],
+            semantic_checks=[_semantic_data(c) for c in checks],
         )
         for item, row in zip(data["records"], rows, strict=True):
             if row.property_id:
@@ -426,7 +430,7 @@ class _Capture:
             args.manifest_dir, args.obligations
         )
         self.trust_selection = set(owners) if owners else None
-        self.generated = _has_generated(policies)
+        self.semantic_version = _semantic_version(policies)
         self.context = _context(args, policies)
         self.fail_fast = getattr(args, "fail_fast", True)
         self.options = _options(args)
@@ -490,7 +494,7 @@ class _Capture:
             result.requirements,
             _trust_data(summary.trust_boundaries, self.trust_selection),
             summary.semantic_checks,
-            self.generated,
+            self.semantic_version,
         )
         return _format_obligations(
             payload, json_mode, summary.success, result.requirements
@@ -536,7 +540,7 @@ def _read_semantics(report, policies, requirements):
         return ()
     saved = report["semantic_checks"]
     if not isinstance(saved, list) or report["version"] != (
-        5 if _has_generated(policies) else 4
+        _semantic_version(policies)
     ):
         raise ValueError("Invalid semantic report")
     checks = []
@@ -546,7 +550,31 @@ def _read_semantics(report, policies, requirements):
         if len(checks) >= len(saved):
             raise ValueError("Missing semantic observations")
         item = saved[len(checks)]
-        if target.plan.artifact.contract.strategy == "generated":
+        if target.plan.artifact.contract.state:
+            from maid_runner.core.transition_execution import (
+                _decode,
+                validate_transition_evidence,
+            )
+            from maid_runner.core.counterexamples import _may_disclose
+
+            if not isinstance(item["evidence"], dict):
+                raise ValueError("Invalid transition evidence")
+            raw = dict(item["evidence"])
+            if not isinstance(raw["properties"], list) or not all(
+                isinstance(row, dict) for row in raw["properties"]
+            ):
+                raise ValueError("Invalid transition properties")
+            if raw.pop("backend_version") != "transition-v1":
+                raise ValueError("Unsupported transition evidence")
+            raw["properties"] = [
+                {k: v for k, v in row.items() if k != "deltas"}
+                for row in raw["properties"]
+            ]
+            evidence = _decode(raw)
+            if evidence.violating and not _may_disclose(Path.cwd(), target):
+                raise ValueError("Transition evidence not approved")
+            validate_transition_evidence(target.plan, evidence)
+        elif target.plan.artifact.contract.strategy == "generated":
             from maid_runner.core.generated_evidence import (
                 _decode_generated,
                 validate_generated_evidence,
@@ -565,7 +593,7 @@ def _read_semantics(report, policies, requirements):
         ):
             raise ValueError("Stale semantic source")
         check = target.check(evidence)
-        if _digest(asdict(check)) != _digest(item):
+        if _digest(_semantic_data(check)) != _digest(item):
             raise ValueError("Invalid semantic identity")
         for row, prop in zip(target.obligations, evidence.properties, strict=True):
             if (row.status, row.diagnostic) != _property_status(evidence, prop):
@@ -705,7 +733,7 @@ def _read(path, manifest, commands, policies, owners):
         requirements,
         trust,
         checks,
-        _has_generated(policies),
+        _semantic_version(policies),
     )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")
@@ -734,7 +762,7 @@ def cmd_obligations(args: argparse.Namespace) -> int:
                 options,
                 _plan(manifest, options),
                 None,
-                generated=_has_generated(policies),
+                semantic_version=_semantic_version(policies),
                 context=context,
                 requirements=requirements,
                 trust=_local_trust(owners, set(owners), options, requirements),

@@ -20,6 +20,10 @@ def cmd_replay(args: argparse.Namespace) -> int:
         print(json.dumps({"version": 1, "error": message}) if args.json else message)
         return 2
     data = {"version": 1, **asdict(result)}
+    if result.transition is None:
+        data.pop("transition")
+    else:
+        data["version"] = 2
     print(
         json.dumps(data, indent=2)
         if args.json

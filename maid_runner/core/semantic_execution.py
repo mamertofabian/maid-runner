@@ -105,10 +105,31 @@ def validate_exhaustive_evidence(
     plan: PreparedSemanticContract, evidence: ExhaustiveEvidence
 ) -> None:
     """Check structural and witness invariants without importing the target."""
-    if plan.artifact.contract.strategy != "exhaustive":
+    if (
+        plan.artifact.contract.mode != "pure"
+        or plan.artifact.contract.strategy != "exhaustive"
+    ):
         raise ValueError("Expected exhaustive contract")
-    e = evidence
-    _require(isinstance(e, ExhaustiveEvidence) and type(e.complete) is bool)
+    _require(isinstance(evidence, ExhaustiveEvidence))
+    _validate_finite(
+        plan,
+        evidence,
+        PropertyEvidence,
+        sorted(r.id for r in plan.artifact.contract.ensures),
+        _domain_values(plan),
+        accepts_semantic_inputs,
+        _scalar_observation,
+    )
+
+
+def _scalar_observation(plan, w):
+    failures = _witness_failures(plan, w)
+    return w.inputs, failures
+
+
+def _validate_finite(plan, e, property_type, ids, domains, accepts, observe):
+    """Check prefix accounting, first-witness order and residual union bounds."""
+    _require(type(e.complete) is bool)
     _require(
         _validate_target(e.file_path) == e.file_path
         and e.function_name == plan.artifact.name
@@ -120,9 +141,9 @@ def validate_exhaustive_evidence(
     )
     _require(
         isinstance(e.properties, tuple)
-        and all(isinstance(r, PropertyEvidence) for r in e.properties)
+        and all(isinstance(r, property_type) for r in e.properties)
     )
-    ids = sorted(rule.id for rule in plan.artifact.contract.ensures)
+    ids = list(ids)
     _require([r.property_id for r in e.properties] == ids)
     counts = [r.violations for r in e.properties]
     _require(
@@ -166,25 +187,23 @@ def validate_exhaustive_evidence(
         _require((w is not None) == bool(rule.violations))
         if w is None:
             continue
-        failures = _witness_failures(plan, w)
+        inputs, failures = observe(plan, w)
         _require(rule.property_id in failures)
-        _require(witnesses.setdefault(w.inputs, (w, failures)) == (w, failures))
-        first[rule.property_id] = w.inputs
+        _require(witnesses.setdefault(inputs, (w, failures)) == (w, failures))
+        first[rule.property_id] = inputs
 
     # Check the classified prefix only. Re-evaluate predicates in the bounded
     # interpreter, never the target. Every known tuple constrains all rules.
     if not plan.artifact.contract.requires and not witnesses:
         _require(not e.excluded)
         return
-    prefix = itertools.islice(
-        itertools.product(*_domain_values(plan)), e.checked + e.excluded
-    )
+    prefix = itertools.islice(itertools.product(*domains), e.checked + e.excluded)
     eligible = 0
     observed = set()
     slots = {}
     try:
         for inputs in prefix:
-            if not accepts_semantic_inputs(plan, inputs):
+            if not accepts(plan, inputs):
                 continue
             eligible += 1
             if inputs not in witnesses:
@@ -264,6 +283,19 @@ def _load_function(source, path, plan):
         inspect.CO_GENERATOR | inspect.CO_COROUTINE | inspect.CO_ASYNC_GENERATOR
     ):
         return None
+    if plan.artifact.contract.state:
+        # Signature inspection can evaluate deferred annotations on Python 3.14.
+        # The direct function's positional slots also ignore a spoofed __signature__.
+        actual = target.__code__
+        if (
+            actual.co_kwonlyargcount
+            or actual.co_flags & (inspect.CO_VARARGS | inspect.CO_VARKEYWORDS)
+            or target.__defaults__
+            or actual.co_varnames[: actual.co_argcount]
+            != tuple(a.name for a in plan.artifact.args)
+        ):
+            return None
+        return target
     params = inspect.signature(target, follow_wrapped=False).parameters
     if list(params) != [a.name for a in plan.artifact.args] or any(
         p.kind not in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
@@ -288,7 +320,11 @@ def _observe(plan, target, inputs):
     return result, "violation", failed
 
 
-def _enumerate(plan, target, base, save):
+def _enumerate(plan, target, base, save, fixture=None):
+    from . import transition_execution as transition
+
+    domains = plan._domains if fixture is not None else _domain_values(plan)
+    accepts = transition._accepts if fixture is not None else accepts_semantic_inputs
     excluded = checked = violating = 0
     rows = {r.property_id: r for r in base.properties}
 
@@ -309,12 +345,17 @@ def _enumerate(plan, target, base, save):
             diagnostic=diagnostic,
         )
 
-    for inputs in itertools.product(*_domain_values(plan)):
+    for inputs in itertools.product(*domains):
         try:
-            if not accepts_semantic_inputs(plan, inputs):
+            if not accepts(plan, inputs):
                 excluded += 1
                 continue
-            actual, reason, failed = _observe(plan, target, inputs)
+            if fixture is not None:
+                witness = transition._observe(plan, target, fixture, inputs)
+                failed = witness.failed_ids
+            else:
+                actual, reason, failed = _observe(plan, target, inputs)
+                witness = SemanticWitness(inputs, actual, reason)
         except OverflowError:
             return report(False, "predicate-overflow")
         checked += 1
@@ -326,11 +367,16 @@ def _enumerate(plan, target, base, save):
             for key in failed:
                 old = rows[key]
                 first |= old.first_failure is None
-                rows[key] = PropertyEvidence(
-                    key,
-                    old.violations + 1,
-                    old.first_failure or SemanticWitness(inputs, actual, reason),
+                rows[key] = replace(
+                    old,
+                    violations=old.violations + 1,
+                    first_failure=old.first_failure or witness,
                 )
+                if fixture is not None and old.first_failure is None:
+                    rows[key] = replace(
+                        rows[key],
+                        affected_fields=transition._affected(plan, key, witness),
+                    )
             if first or checked % 1024 == 0:
                 save(report(False, "interrupted"))
     return report(True, None if checked else "empty-domain")
@@ -338,13 +384,22 @@ def _enumerate(plan, target, base, save):
 
 def _worker(request, response):
     data = json.loads(Path(request).read_bytes())
-    plan = prepare_semantic_contract(_parse_artifact(data["artifact"]))
+    from .transition_contract import prepare_transition
+    from . import transition_execution as transition
+
+    artifact = _parse_artifact(data["artifact"])
+    mutable = artifact.contract.mode == "transition"
+    plan = (
+        prepare_transition(artifact) if mutable else prepare_semantic_contract(artifact)
+    )
     path = Path(data["path"])
     source = path.read_bytes()
     from . import generated_evidence as generated
 
     sampled = "inputs" not in data and plan.artifact.contract.strategy == "generated"
     empty = generated._empty_generated if sampled else _empty
+    if mutable:
+        empty = transition._empty
     base = empty(plan, data["path"], _source_digest(source), "unsupported-target")
 
     def save(report):
@@ -358,6 +413,20 @@ def _worker(request, response):
     if base.source_digest != data["digest"]:
         save(replace(base, status="inconclusive", diagnostic="stale"))
         return
+    if mutable:
+        if "inputs" in data:
+            inputs = tuple(data["inputs"])
+            _require(transition._accepts(plan, inputs))
+        target = _load_function(source, path.resolve(), plan)
+        if target is None:
+            return save(base)
+        try:
+            cls = transition._fixture(plan, target)
+            if "inputs" in data:
+                return save(transition._observe(plan, target, cls, inputs))
+            return save(_enumerate(plan, target, base, save, cls))
+        except transition._Unsupported:
+            return save(base)
     if "inputs" in data:
         inputs = tuple(data["inputs"])
         if not accepts_semantic_inputs(plan, inputs):
@@ -410,6 +479,8 @@ def run_exhaustive_check(
     output_limit_bytes: int,
 ) -> ExhaustiveEvidence:
     """Run a bounded, fresh interpreter per target with a separate result channel."""
+    if plan.artifact.contract.mode != "pure":
+        raise ValueError("Expected scalar contract")
     if plan.artifact.contract.strategy != "exhaustive":
         raise ValueError("Expected exhaustive contract")
     return _run_semantic(
@@ -422,6 +493,9 @@ def _run_semantic(
 ):
     from . import generated_evidence as generated
 
+    from . import transition_execution as transition
+
+    mutable = plan.artifact.contract.mode == "transition"
     sampled = inputs is None and plan.artifact.contract.strategy == "generated"
     if (
         type(timeout_seconds) not in (float, int)
@@ -440,6 +514,8 @@ def _run_semantic(
     def empty(reason):
         if inputs is not None:
             raise ValueError("Scalar verification unavailable")
+        if mutable:
+            return transition._empty(plan, relative, digest, reason)
         factory = generated._empty_generated if sampled else _empty
         return factory(plan, relative, digest, reason)
 
@@ -451,7 +527,9 @@ def _run_semantic(
         path=relative, digest=digest, artifact=_artifact_to_dict(plan.artifact)
     )
     if inputs is not None:
-        if not accepts_semantic_inputs(plan, inputs):
+        if not (transition._accepts if mutable else accepts_semantic_inputs)(
+            plan, inputs
+        ):
             raise ValueError("Excluded replay input")
         request["inputs"] = inputs
     encoded = json.dumps(request).encode()
@@ -495,6 +573,13 @@ def _run_semantic(
             if len(payload) > _LIMIT:
                 return empty("invalid-evidence")
             data = json.loads(payload, object_pairs_hook=_unique)
+            if mutable and inputs is not None:
+                witness = transition._decode_observation(data)
+                _require(
+                    not run.exit_code
+                    and transition._validate_observation(plan, witness)[0] == inputs
+                )
+                return witness
             if inputs is not None:
                 if (
                     run.exit_code
@@ -512,7 +597,10 @@ def _run_semantic(
                 else:
                     _require(_witness_failures(plan, witness))
                 return witness
-            if sampled:
+            if mutable:
+                report = transition._decode(data)
+                transition.validate_transition_evidence(plan, report)
+            elif sampled:
                 report = generated._decode_generated(data)
                 generated.validate_generated_evidence(plan, report)
                 if report.backend_version != generated._version():

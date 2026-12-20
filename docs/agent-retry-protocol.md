@@ -103,3 +103,18 @@ Read the replacement packet when that gate still fails. Count full repair
 attempts toward the default limit of five. Escalate sooner on an explicit
 human action, loss of scope or an untrusted packet. Adding a permanent
 regression test requires a separate approved revision with fresh red evidence.
+
+### Replay a state transition
+
+For [withdrawals](reference/examples.rst#one-withdrawal-per-fixture),
+version 6 reports cover transitions and mixed runs. Transition failures use
+version 2 of the counterexamples section. Disclosure requires a current
+plan lock with `counterexample_inputs: true`, pinned tests and red evidence
+even for transition report values. Without approval, use rule IDs and
+counts to diagnose the failure. Passive inspection rejects a redacted
+failure as incomplete witness evidence. Rerun verification locally.
+
+Replay rebuilds one fresh fixture from approved initial fields and arguments.
+The observed final fields serve only as evidence. Check the selected rule,
+source change and failure reason, then run the full gate to check sibling
+rules and every other eligible tuple. Keep ordinary test logs free of secrets.

@@ -13,6 +13,8 @@ from .result import VerificationResult, SemanticCheck
 from .generated_evidence import GeneratedEvidence, run_generated_check
 from .semantic_contract import semantic_contract_digest
 from .semantic_execution import run_exhaustive_check, _source_digest
+from .transition_contract import PreparedTransition, prepare_transition, _rule_ids
+from .transition_execution import run_transition_check
 from .semantic_expressions import PreparedSemanticContract, prepare_semantic_contract
 from ._test_command_execution import _test_command_environment
 from maid_runner.__version__ import __version__
@@ -149,7 +151,8 @@ def resolve_verification_requirements(
                     origins.add(local)
                 if kind == "property" and art.contract is not None:
                     origins.add(f"contract:{spec.path}:{art.contract_key()}")
-                    for predicate in art.contract.ensures:
+
+                    for rule_id in _rule_ids(art.contract):
                         extras.append(
                             VerificationObligation(
                                 manifest_path=manifest.source_path,
@@ -158,8 +161,8 @@ def resolve_verification_requirements(
                                 file_path=spec.path,
                                 artifact_kind=art.kind.value,
                                 qualified_name=art.qualified_name,
-                                property_id=predicate.id,
-                                requirement=f"{art.qualified_name} ensures {predicate.id}",
+                                property_id=rule_id,
+                                requirement=f"{art.qualified_name} ensures {rule_id}",
                                 required=True,
                                 evidence_kind="property",
                             )
@@ -271,10 +274,24 @@ def _records(rows):
 class _SemanticTarget:
     owner: str
     path: str
-    plan: PreparedSemanticContract
+    plan: PreparedSemanticContract | PreparedTransition
     obligations: tuple[VerificationObligation, ...]
 
     def check(self, evidence):
+        if isinstance(self.plan, PreparedTransition):
+            return SemanticCheck(
+                self.owner,
+                self.plan.artifact.name,
+                "transition",
+                tuple(
+                    (name, domain[0], domain[-1])
+                    for name, domain in zip(
+                        self.plan.slot_names, self.plan._domains, strict=True
+                    )
+                ),
+                tuple(o.obligation_id for o in self.obligations),
+                evidence,
+            )
         bounds = {
             d.parameter: (d.minimum, d.maximum)
             for d in self.plan.artifact.contract.domains
@@ -311,7 +328,11 @@ def _semantic_targets(manifests, requirements):
                 yield _SemanticTarget(
                     m.source_path,
                     path,
-                    prepare_semantic_contract(art),
+                    (
+                        prepare_transition(art)
+                        if art.contract.state
+                        else prepare_semantic_contract(art)
+                    ),
                     tuple(sorted(rows, key=lambda row: row.property_id)),
                 )
 
@@ -374,9 +395,13 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         if key not in cache:
             try:
                 backend = (
-                    run_generated_check
-                    if target.plan.artifact.contract.strategy == "generated"
-                    else run_exhaustive_check
+                    run_transition_check
+                    if isinstance(target.plan, PreparedTransition)
+                    else (
+                        run_generated_check
+                        if target.plan.artifact.contract.strategy == "generated"
+                        else run_exhaustive_check
+                    )
                 )
                 cache[key] = backend(root, target.path, target.plan, 30.0, 65536)
             except (OSError, ValueError):
@@ -389,6 +414,17 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         ):
             consistent = False
             break
+        if isinstance(target.plan, PreparedTransition) and evidence.violating:
+            from .counterexamples import _may_disclose
+
+            if not _may_disclose(root, target):
+                evidence = replace(
+                    evidence,
+                    diagnostic="redacted-not-approved",
+                    properties=tuple(
+                        replace(p, first_failure=None) for p in evidence.properties
+                    ),
+                )
         checks.append(target.check(evidence))
         if fail_fast and evidence.status != "satisfied":
             break

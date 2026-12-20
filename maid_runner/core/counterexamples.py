@@ -31,6 +31,12 @@ from .semantic_execution import (
     _run_semantic,
     _source_digest,
 )
+from .transition_contract import prepare_transition, _flatten
+from .transition_execution import (
+    TransitionObservation,
+    _validate_observation,
+    _decode_observation,
+)
 from .semantic_expressions import prepare_semantic_contract
 from .verification_requirements import _effective, resolve_verification_requirements
 
@@ -62,7 +68,7 @@ class Counterexample:
     method: str
     backend_version: str
     role: str
-    witness: SemanticWitness | None
+    witness: SemanticWitness | TransitionObservation | None
     redaction_reason: str | None
 
 
@@ -78,7 +84,10 @@ def _identified(item):
     values = asdict(item)
     del values["counterexample_id"]
     digest = _hash(json.dumps(values, sort_keys=True, separators=(",", ":")).encode())
-    return replace(item, counterexample_id="ce1-" + digest)
+    return replace(
+        item,
+        counterexample_id=("ce2-" if item.method == "transition" else "ce1-") + digest,
+    )
 
 
 def _check(ok):
@@ -96,12 +105,12 @@ def _local(root, path):
     return candidate
 
 
-def _authorize(root, item):
+def _approval(root, manifest_path):
     """Reconstruct authority exclusively from the caller's active local chain."""
-    _check(item.project_id == _project(root))
+
     folder = (root / load_config(root).manifest_dir).resolve()
     _check(folder.is_relative_to(root))
-    owner = _local(root, item.manifest_path)
+    owner = _local(root, manifest_path)
     _check(owner.is_relative_to(folder))
     chain = ManifestChain(folder, root)
     _check(not chain.load_errors)
@@ -114,7 +123,7 @@ def _authorize(root, item):
     raw = lock_path.read_bytes()
     lock = PlanLock.load(lock_path)
     _check(
-        lock.manifest_path == item.manifest_path
+        lock.manifest_path == manifest_path
         and manifest_hash_matches(lock.manifest_hash, owner)
     )
     _check(
@@ -133,15 +142,38 @@ def _authorize(root, item):
             root,
             True,
             True,
-            changed_paths=(item.manifest_path,),
+            changed_paths=(manifest_path,),
             plan_lock_scope="task",
         )
     )
-    digest = _hash(raw)
-    _check(
-        lock_path.read_bytes() == raw
-        and (not item.lock_digest or digest == item.lock_digest)
-    )
+    _check(lock_path.read_bytes() == raw)
+    return m, _hash(raw)
+
+
+def _may_disclose(root, target):
+    if not target.plan.artifact.contract.counterexample_inputs:
+        return False
+    try:
+        m, _ = _approval(root.resolve(), target.owner)
+        return any(
+            f.path == target.path and target.plan.artifact in f.artifacts
+            for f in m.all_file_specs
+            if not f.is_absent
+        )
+    except _ERRORS:
+        return False
+
+
+def _inputs(plan, w):
+    if isinstance(w, TransitionObservation):
+        return _flatten(plan, w.initial, w.arguments)
+    return w.inputs
+
+
+def _authorize(root, item):
+    _check(item.project_id == _project(root))
+    m, digest = _approval(root, item.manifest_path)
+    _check(not item.lock_digest or digest == item.lock_digest)
     source = _local(root, _validate_target(item.file_path))
     arts = [
         a
@@ -154,7 +186,8 @@ def _authorize(root, item):
     art = arts[0]
     _check(
         art.contract.counterexample_inputs
-        and art.contract.strategy == item.method
+        and ("transition" if art.contract.state else art.contract.strategy)
+        == item.method
         and semantic_contract_digest(art) == item.contract_digest
     )
     requirements = resolve_verification_requirements(
@@ -170,6 +203,10 @@ def _authorize(root, item):
             for r in requirements
         )
     )
+    if art.contract.state:
+        plan = prepare_transition(art)
+        _check(item.property_id in _validate_observation(plan, item.witness)[1])
+        return plan, digest, _source_digest(source.read_bytes())
     plan = prepare_semantic_contract(art)
     _check(
         item.witness is not None
@@ -206,7 +243,7 @@ def _candidates(result, project_id):
             ):
                 continue
             original = prop.original if generated else prop.first_failure
-            if not original:
+            if not original and not (check.method == "transition" and prop.violations):
                 continue
             item = Counterexample(
                 "",
@@ -220,7 +257,15 @@ def _candidates(result, project_id):
                 evidence.contract_digest,
                 evidence.source_digest,
                 check.method,
-                evidence.backend_version if generated else "exhaustive-v1",
+                (
+                    evidence.backend_version
+                    if generated
+                    else (
+                        "transition-v1"
+                        if check.method == "transition"
+                        else "exhaustive-v1"
+                    )
+                ),
                 "original",
                 original,
                 None,
@@ -250,6 +295,7 @@ def collect_counterexamples(
         reason = "not-approved"
         try:
             _check(time.monotonic() < deadline)
+            _check(item.witness is not None)
             plan, digest, current = _authorize(root, item)
             item = replace(item, lock_digest=digest)
             reason = "not-reproduced"
@@ -260,7 +306,7 @@ def collect_counterexamples(
                 item.function_name,
                 item.contract_digest,
                 item.source_digest,
-                item.witness.inputs,
+                _inputs(plan, item.witness),
             )
             if key not in confirmed:
                 remaining = deadline - time.monotonic()
@@ -273,7 +319,7 @@ def collect_counterexamples(
                     plan,
                     remaining,
                     output_limit_bytes,
-                    inputs=item.witness.inputs,
+                    inputs=_inputs(plan, item.witness),
                 )
             _check(time.monotonic() < deadline)
             _check(
@@ -306,7 +352,12 @@ def _safe_record(item):
 def _section(records):
     from .failure_packet import _packet_bytes
 
-    data = dict(version=1, total=len(records), omitted=len(records), records=[])
+    data = dict(
+        version=2 if any(r.method == "transition" for r in records) else 1,
+        total=len(records),
+        omitted=len(records),
+        records=[],
+    )
     base = len(_packet_bytes({"base": 0}))
     for item in records:
         if not _safe_record(item):
@@ -327,7 +378,7 @@ def _parse_section(section):
         isinstance(section, dict)
         and set(section) == {"version", "total", "omitted", "records"}
         and type(section["version"]) is int
-        and section["version"] == 1
+        and section["version"] in (1, 2)
     )
     _check(
         len(_packet_bytes({"base": 0, "counterexamples": section}))
@@ -347,7 +398,47 @@ def _parse_section(section):
     for data in raw:
         _check(isinstance(data, dict))
         w = data["witness"]
-        if w is not None:
+        if data["method"] == "transition":
+            _check(
+                section["version"] == 2
+                and data["role"] == "original"
+                and data["backend_version"] == "transition-v1"
+            )
+            if w is not None:
+                _check(isinstance(w, dict))
+                w = _decode_observation(
+                    {k: list(v) if isinstance(v, tuple) else v for k, v in w.items()}
+                )
+                _check(
+                    0 < len(w.initial) == len(w.final)
+                    and len(w.initial) + len(w.arguments) <= 16
+                )
+                _check(
+                    all(
+                        type(v) in (int, bool) and _MIN <= v <= _MAX
+                        for v in w.initial + w.arguments
+                    )
+                )
+                _check(
+                    all(
+                        v is None or type(v) in (int, bool) and _MIN <= v <= _MAX
+                        for v in (*w.final, w.result)
+                    )
+                )
+                _check(
+                    w.reason
+                    in ("violation", "invalid-return", "invalid-state", "exception")
+                    and data["property_id"] in w.failed_ids
+                )
+                _check(
+                    len(w.failed_ids) <= 34
+                    and all(
+                        isinstance(k, str) and re.fullmatch("[a-z][a-z0-9-]{0,63}", k)
+                        for k in w.failed_ids
+                    )
+                    and tuple(sorted(set(w.failed_ids))) == w.failed_ids
+                )
+        elif w is not None:
             _check(
                 isinstance(w, dict)
                 and isinstance(w["inputs"], (tuple, list))
@@ -393,6 +484,7 @@ def _parse_section(section):
                 item.method == "generated"
                 and re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", item.backend_version)
             )
+            or item.method == "transition"
             or (item.method == "exhaustive" and item.backend_version == "exhaustive-v1")
         )
         _check(
@@ -430,6 +522,11 @@ def _parse_section(section):
             records,
             key=lambda r: (r.manifest_path, r.obligation_id, r.role != "original"),
         )
+    )
+    _check(
+        section["version"] == 1
+        or section["omitted"]
+        or any(r.method == "transition" for r in records)
     )
     return tuple(records)
 

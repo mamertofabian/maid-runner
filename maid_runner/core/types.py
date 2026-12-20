@@ -192,6 +192,27 @@ class GenerationPolicy:
 
 
 @dataclass(frozen=True)
+class StateField:
+    name: str
+    type: str
+    minimum: int | None = None
+    maximum: int | None = None
+
+
+@dataclass(frozen=True)
+class StateFixture:
+    parameter: str
+    shape: str
+    fields: tuple[StateField, ...]
+
+
+@dataclass(frozen=True)
+class PreservationRule:
+    id: str
+    path: str
+
+
+@dataclass(frozen=True)
 class SemanticContract:
     domains: tuple[IntegerDomain, ...]
     requires: tuple[str, ...]
@@ -199,6 +220,9 @@ class SemanticContract:
     strategy: str = "exhaustive"
     generation: GenerationPolicy | None = None
     counterexample_inputs: bool = False
+    mode: str = "pure"
+    state: StateFixture | None = None
+    preserves: tuple[PreservationRule, ...] = ()
 
 
 @dataclass(frozen=True)

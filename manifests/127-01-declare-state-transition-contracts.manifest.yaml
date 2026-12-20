@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Lock finite state fixtures, pre-state expressions and preservation rules
 type: feature
-created: '2026-12-20T12:01:12+08:00'
+created: '2026-12-20T04:10:13Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: low
   epic: 127-00-state-transition-contracts
   tags:
@@ -95,8 +98,7 @@ temptations:
 - risk: Allow an old lock to survive a preservation-only change.
   instead: Compare the versioned semantic digest in both revision paths.
 - risk: Execute a transition using the pure or generated producer.
-  instead: Exercise public entry points and require a blocking result until the transition backend is
-    available.
+  instead: Exercise public entry points and require a blocking result until the transition backend is available.
 files:
   create:
   - path: maid_runner/core/transition_contract.py
@@ -149,7 +151,8 @@ files:
     artifacts:
     - kind: test_function
       name: test_dictionary_and_dataclass_declarations_round_trip_in_order
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_strict_schema_rejects_ambiguous_shapes_duplicates_and_aliases
       args: []
@@ -158,37 +161,49 @@ files:
       args: []
     - kind: test_function
       name: test_old_is_postcondition_only_and_paths_bind_to_declared_slots
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_unapproved_calls_and_nested_access_fail_without_import
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_combined_slot_rule_and_product_budgets_are_enforced
       args: []
     - kind: test_function
       name: test_invalid_programmatic_saves_leave_the_destination_unchanged
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_pure_and_generated_contracts_preserve_legacy_digests
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_transition_contracts_cannot_run_as_scalar_checks
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_owner_mutation_blocks_even_without_explicit_property_policy
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_shape_rule_ids_are_reserved_without_reducing_authored_budget
       args: []
     - kind: test_function
       name: test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_missing_return_fails_return_shape_and_only_result_dependent_predicates
-      args: []
+      args:
+      - name: tmp_path
   edit:
   - path: maid_runner/core/types.py
     artifacts:
@@ -273,3 +288,63 @@ files:
   - maid_runner/cli/commands/verify.py
 validate:
 - uv run python -m pytest -q tests/core/test_declare_state_transition_contracts.py
+outcome:
+  status: completed
+  summary: Added explicit bounded transition declarations for dictionaries and plain dataclasses, typed
+    state paths, old values and preservation rules.
+  lessons:
+  - lesson_type: test-design
+    summary: Check syntactic dependencies separately from predicate truth. Missing post-state values
+      must leave independent initial-state checks decidable.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted the locked declarations and compatibility checks for pure and
+      generated contracts.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_state_transition_contracts.py
+    status: passed
+    summary: 14 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 414 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a2c9f6e7
+    status: passed
+    summary: Deep verification passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T12:40:44+08:00'

@@ -73,6 +73,12 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
         or len(c.ensures) + len(c.requires) > 32
     ):
         raise ValueError("Invalid parameter or predicate count")
+    if c.mode == "transition":
+        from .transition_contract import _validate_state
+
+        _validate_state(artifact)
+    elif c.mode != "pure" or c.state is not None or c.preserves != ():
+        raise ValueError("Invalid semantic mode")
     seen = {"result"}
     integers = []
     for arg in artifact.args:
@@ -81,7 +87,10 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
             or not _identifier(arg.name)
             or arg.name in seen
             or arg.default is not None
-            or arg.type not in ("int", "bool")
+            or (
+                arg.type not in ("int", "bool")
+                and not (c.state and c.state.parameter == arg.name)
+            )
         ):
             raise ValueError("Invalid semantic parameter")
         seen.add(arg.name)
@@ -146,6 +155,16 @@ def semantic_contract_digest(artifact: ArtifactSpec) -> str:
         c.requires,
         sorted((p.id, p.expression) for p in c.ensures),
     ]
+    if c.state:
+        payload.append(
+            [
+                "transition-v1",
+                c.state.parameter,
+                c.state.shape,
+                [(f.name, f.type, f.minimum, f.maximum) for f in c.state.fields],
+                sorted((p.id, p.path) for p in c.preserves),
+            ]
+        )
     if c.generation:
         g = c.generation
         payload.append(

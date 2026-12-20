@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Enforce transition rules and replay approved state failures without trusting saved objects
 type: feature
-created: '2026-12-20T12:01:14+08:00'
+created: '2026-12-20T04:12:14Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: low
   epic: 127-00-state-transition-contracts
   tags:
@@ -78,63 +81,101 @@ description: |
   multi-step histories, external effects and database adapters.
 temptations:
 - risk: Let the packet supply a class or post-state to execute.
-  instead: Resolve the active local fixture and validate only its approved initial scalar tuple before
-    invocation.
+  instead: Resolve the active local fixture and validate only its approved initial scalar tuple before invocation.
 - risk: Expose state because scalar reports already expose witnesses.
-  instead: Check the locked disclosure flag before constructing any public transition payload and test
-    secret canaries.
+  instead: Check the locked disclosure flag before constructing any public transition payload and test secret canaries.
 - risk: Apply scalar codecs or shrinkers to transition data.
-  instead: Dispatch on the locally resolved mode and validate mixed payloads against their exact evidence
-    variants.
+  instead: Dispatch on the locally resolved mode and validate mixed payloads against their exact evidence variants.
 - risk: Treat one repaired preservation rule as full success.
-  instead: Verify a second failure survives a passing replay and require the original gate to clear
-    the packet.
+  instead: Verify a second failure survives a passing replay and require the original gate to clear the packet.
 files:
   create:
   - path: tests/cli/test_report_and_replay_state_transitions.py
     artifacts:
     - kind: test_function
       name: test_transition_contracts_schedule_once_and_block_per_rule
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_task_exclusions_and_failed_prerequisites_never_invoke_targets
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_independent_existing_gates_and_sibling_failures_remain_blocking
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_text_summary_and_json_identify_rule_field_and_typed_delta
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_v6_mixed_inspection_rebuilds_local_trust_links_without_imports
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_stale_and_forged_transition_reports_are_rejected
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_unapproved_values_are_redacted_in_all_transition_outputs
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_owned_packets_reproduce_witnesses_with_bounded_output_and_cleanup
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_unsafe_targets_tampered_pins_and_invalid_inputs_fail_before_import
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_reverse_replay_order_rebuilds_fresh_dictionary_and_dataclass_instances
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_single_rule_repair_leaves_an_independent_failure_blocking
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_documented_full_repair_checks_all_eligible_tuples_and_clears_packet
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_pure_generated_and_legacy_replay_payloads_remain_compatible
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_automatic_shape_failures_block_verify_and_replay_by_scoped_id
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
   edit:
   - path: maid_runner/core/result.py
     artifacts:
@@ -192,3 +233,63 @@ files:
   - maid_runner/core/requirement_verdict.py
 validate:
 - uv run python -m pytest -q tests/cli/test_report_and_replay_state_transitions.py
+outcome:
+  status: completed
+  summary: Integrated scoped transition obligations, version 6 inspection, approved packet export and
+    local single-case replay.
+  lessons:
+  - lesson_type: test-design
+    summary: Preserve affected field names before redaction and derive deltas only for observed scalar
+      pairs. Check resealed malformed reports through the handler and CLI.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted disclosure, passive report validation and replay. The documented
+      debit repair still blocked on owner mutation until the full repair passed all 24 eligible cases.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_report_and_replay_state_transitions.py
+    status: passed
+    summary: 14 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 414 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a2c9f6e7
+    status: passed
+    summary: Deep verification passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T12:40:44+08:00'

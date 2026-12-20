@@ -10,6 +10,7 @@ from typing import Optional, TYPE_CHECKING
 if TYPE_CHECKING:
     from .semantic_execution import ExhaustiveEvidence
     from .generated_evidence import GeneratedEvidence
+    from .transition_execution import TransitionEvidence
     from .trust_boundaries import TrustBoundary
     from maid_runner.core.verification_requirements import VerificationRequirement
     from maid_runner.core._pytest_worker_execution import TestSchedulingNotice
@@ -361,7 +362,7 @@ class SemanticCheck:
     method: str
     domains: tuple[tuple[str, int | bool, int | bool], ...]
     obligation_ids: tuple[str, ...]
-    evidence: ExhaustiveEvidence | GeneratedEvidence
+    evidence: ExhaustiveEvidence | GeneratedEvidence | TransitionEvidence
 
 
 @dataclass(frozen=True)

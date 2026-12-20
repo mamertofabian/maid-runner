@@ -565,3 +565,97 @@ evidence with that test in place.
 
 Check the revised test pin with ``maid plan status manifests/math.manifest.yaml``.
 Then repair the function and rerun the full verify command.
+
+One withdrawal per fixture
+--------------------------
+
+Use a transition contract for a synchronous function that mutates one flat
+dictionary or plain local dataclass. Use synthetic data in a trusted local
+project. The supervised worker bounds execution on Linux with procfs and
+runs project code with your permissions.
+
+Save this as ``manifests/bank.manifest.yaml``.
+
+.. code-block:: yaml
+
+   schema: "2"
+   type: feature
+   goal: Debit the account without changing its owner or currency
+   files:
+     create:
+       - path: bank.py
+         artifacts:
+           - kind: function
+             name: withdraw
+             args: [{name: account, type: dict}, {name: amount, type: int}]
+             returns: bool
+             contract:
+               mode: transition
+               counterexample_inputs: true
+               state:
+                 parameter: account
+                 shape: dict
+                 fields:
+                   - {name: balance, type: int, min: 0, max: 3}
+                   - {name: owner, type: int, min: 7, max: 8}
+                   - {name: currency, type: int, min: 1, max: 2}
+               domains: {amount: {min: 0, max: 4}}
+               requires: ["amount > 0 and amount <= account.balance"]
+               ensures:
+                 - {id: accepted, expression: "result == True"}
+                 - {id: debit, expression: "account.balance == old(account.balance) - amount"}
+               preserves:
+                 - {id: owner-fixed, path: account.owner}
+                 - {id: currency-fixed, path: account.currency}
+     read: [test_bank.py]
+   validate:
+     - python -m pytest test_bank.py -q
+
+Start ``bank.py`` with a failing implementation.
+
+.. code-block:: python
+
+   def withdraw(account: dict, amount: int) -> bool:
+       return False
+
+Save this example as ``test_bank.py``. It exercises the return value.
+
+.. code-block:: python
+
+   from bank import withdraw
+
+   def test_example():
+       assert withdraw(dict(balance=2, owner=7, currency=1), 1)
+
+Run ``maid plan lock manifests/bank.manifest.yaml`` to capture the failure.
+Replace the function with this faulty debit.
+
+.. code-block:: python
+
+   def withdraw(account: dict, amount: int) -> bool:
+       account["owner"] = 918279
+       account["balance"] -= amount + 1
+       return True
+
+Run ``maid verify --no-changed-scope --packet ../withdrawal.json``.
+Of 80 candidates, 56 fail the precondition. Each of the 24 eligible calls
+violates both ``debit`` and ``owner-fixed``. Select the debit record from
+``counterexamples.records`` and run
+``maid replay <counterexample_id> --packet ../withdrawal.json``.
+Remove ``+ 1`` and replay it again. The debit now passes. Full verification
+still blocks on the owner change. Remove the owner assignment and rerun
+the original verify command. All 24 cases pass and the packet is cleared
+in place.
+
+A precondition reads initial fields. A postcondition reads final fields
+and may use ``old(account.balance)`` for the initial value. Missing or
+mistyped fields fail ``state-shape`` and dependent rules. Invalid returns
+fail ``return-shape``. Bounds apply to initial inputs. The combined limit
+is 16 scalar slots, 32 authored predicates including preservation rules
+and 65,536 candidates before filtering. Boolean fields omit numeric bounds.
+
+For a dataclass, set ``shape: dataclass``, use the local class name as the
+parameter type and declare the class and its fields as artifacts. Use
+ordinary instance storage without inheritance, slots, factories or custom
+hooks. Each call gets fresh state. Generated strategies, nested state,
+external effects and multi-step histories are outside this contract.

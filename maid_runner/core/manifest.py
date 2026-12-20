@@ -232,7 +232,12 @@ def _semantic_errors(data):
                     if spec.get("status") == "absent":
                         raise ValueError("Target must be present")
                     artifact = _parse_artifact(art)
-                    prepare_semantic_contract(artifact)
+                    if artifact.contract.mode == "transition":
+                        from .transition_contract import prepare_transition
+
+                        prepare_transition(artifact)
+                    else:
+                        prepare_semantic_contract(artifact)
                 except (ValueError, TypeError) as exc:
                     yield f"{location}: {exc}"
 
@@ -1114,7 +1119,10 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
 
     contract = None
     if "contract" in data:
+        from .types import StateFixture, StateField, PreservationRule
+
         raw = data["contract"]
+        state = raw.get("state")
         bounds = raw.get("domains", {})
         names = [arg.name for arg in args if arg.type == "int"]
         if set(names) != set(bounds):
@@ -1123,6 +1131,20 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
             tuple(IntegerDomain(n, bounds[n]["min"], bounds[n]["max"]) for n in names),
             tuple(raw.get("requires", ())),
             tuple(Postcondition(**p) for p in raw["ensures"]),
+            mode=raw.get("mode", "pure"),
+            state=(
+                StateFixture(
+                    state["parameter"],
+                    state["shape"],
+                    tuple(
+                        StateField(f["name"], f["type"], f.get("min"), f.get("max"))
+                        for f in state["fields"]
+                    ),
+                )
+                if state
+                else None
+            ),
+            preserves=tuple(PreservationRule(**p) for p in raw.get("preserves", ())),
             counterexample_inputs=raw.get("counterexample_inputs", False),
             strategy=raw.get("strategy", "exhaustive"),
             generation=(
@@ -1368,6 +1390,27 @@ def _artifact_to_dict(spec: ArtifactSpec) -> dict:
             "requires": list(c.requires),
             "ensures": [{"id": v.id, "expression": v.expression} for v in c.ensures],
         }
+        if c.state:
+            d["contract"].update(
+                mode=c.mode,
+                state=dict(
+                    parameter=c.state.parameter,
+                    shape=c.state.shape,
+                    fields=[
+                        dict(
+                            name=f.name,
+                            type=f.type,
+                            **(
+                                {"min": f.minimum, "max": f.maximum}
+                                if f.type == "int"
+                                else {}
+                            ),
+                        )
+                        for f in c.state.fields
+                    ],
+                ),
+                preserves=[asdict(p) for p in c.preserves],
+            )
     if spec.args or spec.contract is not None:
         d["args"] = [
             {

@@ -316,6 +316,26 @@ def _trust_lines(report):
     return lines
 
 
+def _semantic_data(check):
+    """Derive labeled deltas only from already authorized scalar observations."""
+    data = asdict(check)
+    if check.method == "transition":
+        evidence = data["evidence"]
+        evidence["backend_version"] = "transition-v1"
+        fields = [name for name, *_ in check.domains if "." in name]
+        for rule in evidence["properties"]:
+            witness = rule["first_failure"]
+            if witness:
+                rule["deltas"] = {
+                    name: {"before": before, "after": after}
+                    for name, before, after in zip(
+                        fields, witness["initial"], witness["final"], strict=True
+                    )
+                    if after is not None and before != after
+                }
+    return data
+
+
 def _semantic_lines(checks):
     lines = []
     for check in checks:
@@ -366,6 +386,17 @@ def _semantic_lines(checks):
             check["obligation_ids"], evidence["properties"], strict=True
         ):
             witness = rule["first_failure"]
+            if check["method"] == "transition":
+                detail = (
+                    f" initial={witness['initial']} arguments={witness['arguments']} result={witness['result']} deltas={rule['deltas']} reason={witness['reason']}"
+                    if witness
+                    else ""
+                )
+                lines.append(
+                    f"  {oid} {rule['property_id']} fields={rule['affected_fields']} violations={rule['violations']}"
+                    + detail
+                )
+                continue
             detail = (
                 f" inputs={witness['inputs']} actual={witness['actual']} reason={witness['reason']}"
                 if witness
@@ -399,7 +430,9 @@ def format_verify_result(
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
         if result.semantic_checks:
-            payload["semantic_checks"] = [asdict(c) for c in result.semantic_checks]
+            payload["semantic_checks"] = [
+                _semantic_data(c) for c in result.semantic_checks
+            ]
         if result.trust_boundaries:
             from maid_runner.core.trust_boundaries import _trust_report
 
@@ -434,7 +467,7 @@ def format_verify_result(
         lines.extend(_trust_lines(_trust_report(result.trust_boundaries)))
     else:
         lines.extend(_trust_lines(None))
-    lines.extend(_semantic_lines(asdict(c) for c in result.semantic_checks))
+    lines.extend(_semantic_lines(_semantic_data(c) for c in result.semantic_checks))
     return "\n".join(lines + _requirement_lines(result.requirements))
 
 
@@ -488,7 +521,9 @@ def format_verify_summary(
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
         if result.semantic_checks:
-            payload["semantic_checks"] = [asdict(c) for c in result.semantic_checks]
+            payload["semantic_checks"] = [
+                _semantic_data(c) for c in result.semantic_checks
+            ]
         if result.trust_boundaries:
             from maid_runner.core.trust_boundaries import _trust_report
 
@@ -613,7 +648,7 @@ def format_verify_summary(
         # Use the first section separator to keep terse summaries compact.
         offset = lines.index("") if "" in lines else len(lines)
         lines[offset : offset + 1] = _trust_lines(None)
-    lines.extend(_semantic_lines(asdict(c) for c in result.semantic_checks))
+    lines.extend(_semantic_lines(_semantic_data(c) for c in result.semantic_checks))
     return "\n".join(lines + _requirement_lines(result.requirements))
 
 

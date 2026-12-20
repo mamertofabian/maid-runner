@@ -36,9 +36,12 @@ def _checked(value):
     return value
 
 
-def _syntax(text):
+def _syntax(text, paths=False):
     position = depth = 0
     while position < len(text):
+        if paths and text[position] == ".":
+            position += 1
+            continue
         match = _TOKEN.match(text, position)
         if not match:
             raise ValueError
@@ -57,7 +60,7 @@ def _syntax(text):
     return ast.parse(text.strip(), mode="eval").body
 
 
-def _prepare(text, names, location):
+def _prepare(text, names, location, *, paths=None, old=None, dependencies=None):
     """Build a tree of closed operations. Only scalar slots cross its boundary."""
     nodes = 0
 
@@ -70,7 +73,36 @@ def _prepare(text, names, location):
         def child(sub):
             return visit(sub, depth + 1)
 
+        if paths is not None and isinstance(node, (ast.Attribute, ast.Call)):
+            mapping = paths
+            if isinstance(node, ast.Call):
+                if (
+                    old is None
+                    or not isinstance(node.func, ast.Name)
+                    or node.func.id != "old"
+                    or len(node.args) != 1
+                    or node.keywords
+                ):
+                    raise ValueError
+                node = node.args[0]
+                mapping = old
+                nodes += 1
+                depth += 1
+            nodes += 1
+            if (
+                nodes > 128
+                or depth >= 16
+                or not isinstance(node, ast.Attribute)
+                or not isinstance(node.value, ast.Name)
+            ):
+                raise ValueError
+            index, kind = mapping[node.value.id + "." + node.attr]
+            if dependencies is not None:
+                dependencies.add(index)
+            return kind, operator.itemgetter(index)
         if isinstance(node, ast.Name):
+            if dependencies is not None:
+                dependencies.add(names[node.id][0])
             index, kind = names[node.id]
             return kind, operator.itemgetter(index)
         if isinstance(node, ast.Constant):
@@ -133,7 +165,7 @@ def _prepare(text, names, location):
         raise ValueError
 
     try:
-        result_type, fn = visit(_syntax(text))
+        result_type, fn = visit(_syntax(text, paths is not None))
         if result_type != "bool":
             raise ValueError
         return fn
@@ -153,6 +185,8 @@ class PreparedSemanticContract:
 
     def __post_init__(self):
         c = _validate_binding(self.artifact)
+        if c.mode != "pure":
+            raise ValueError("Expected scalar contract")
         limits = {d.parameter: (d.minimum, d.maximum) for d in c.domains}
         domains = tuple(limits.get(a.name) for a in self.artifact.args)
         count = 1

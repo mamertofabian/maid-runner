@@ -438,12 +438,30 @@
         "shrink_steps": {"type": "integer", "minimum": 0, "maximum": 1000}
       }
     },
+    "StateFixture": {
+      "type": "object", "additionalProperties": false, "required": ["parameter","shape","fields"],
+      "properties": {
+        "parameter": {"type":"string"}, "shape": {"enum":["dict","dataclass"]},
+        "fields": {"type":"array","minItems":1,"maxItems":16,"items":{
+          "type":"object","additionalProperties":false,"required":["name","type"],
+          "properties":{"name":{"type":"string"},"type":{"enum":["int","bool"]},"min":{"type":"integer"},"max":{"type":"integer"}},
+          "if":{"properties":{"type":{"const":"int"}}},"then":{"required":["min","max"]},
+          "else":{"properties":{"min":false,"max":false}}
+        }}
+      }
+    },
     "SemanticContract": {
+      "allOf":[{"if":{"required":["mode"],"properties":{"mode":{"const":"transition"}}},
+        "then":{"required":["state"],"properties":{"strategy":{"const":"exhaustive"}}},
+        "else":{"properties":{"state":false,"preserves":false}}}],
       "if": {"required": ["strategy"], "properties": {"strategy": {"const": "generated"}}},
       "then": {"required": ["generation"]},
       "else": {"not": {"required": ["generation"]}},
       "type": "object", "required": ["ensures"], "additionalProperties": false,
       "properties": {
+        "mode":{"enum":["pure","transition"]},
+        "state":{"$ref":"#/definitions/StateFixture"},
+        "preserves":{"type":"array","maxItems":31,"items":{"type":"object","additionalProperties":false,"required":["id","path"],"properties":{"id":{"type":"string"},"path":{"type":"string"}}}},
         "counterexample_inputs": {"type": "boolean"},
         "strategy": {"enum": ["exhaustive", "generated"]},
         "generation": {"$ref": "#/definitions/GenerationPolicy"},
@@ -473,12 +491,14 @@
       "if": {"required": ["contract"]},
       "then": {
         "required": ["args", "returns"],
+        "if":{"properties":{"contract":{"required":["mode"],"properties":{"mode":{"const":"transition"}}}}},
+        "else":{"properties":{"args":{"items":{"properties":{"type":{"enum":["int","bool"]}}}}}},
         "properties": {
           "kind": {"const": "function"}, "async": {"const": false},
           "returns": {"enum": ["int", "bool"]}, "signature": false, "of": false,
           "args": {"maxItems": 16, "items": {
             "required": ["name", "type"],
-            "properties": {"type": {"enum": ["int", "bool"]}, "default": false}
+            "properties": {"type": {"type":"string"}, "default": false}
           }}
         }
       },
