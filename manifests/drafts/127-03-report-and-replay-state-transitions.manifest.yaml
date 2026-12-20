@@ -1,0 +1,194 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Enforce transition rules and replay approved state failures without trusting saved objects
+type: feature
+created: '2026-12-20T12:01:14+08:00'
+metadata:
+  status: planning
+  priority: low
+  epic: 127-00-state-transition-contracts
+  tags:
+  - verification
+  - evidence
+  - state-transition-contracts
+description: |
+  Requires 127-01 and 127-02. Replace the temporary unsupported guard only
+  for validated transition plans. Use existing effective manifest selection,
+  profile requirements, fail-fast handling and pre-gate source identities.
+  Require one stable property obligation per ensures and preserves ID and
+  for each automatic state-shape and return-shape ID. Include these in
+  report completeness checks and replay selection. Identify affected declared
+  fields by name for state-shape without disclosing withheld values. Union
+  explicit requests with the implicit contract. Do not schedule the scalar
+  backend for a transition or run an excluded target. Group compatible rules
+  per owner and target. Keep red, plan lock, scope, ordinary tests, coverage,
+  knockout and trust boundaries independent. Recheck the target, environment
+  and contract after execution, including ignored source files.
+
+  Carry TransitionEvidence in SemanticCheck with method transition and ordered
+  flattened domains. Give each failed ID a scoped field or result label and
+  the first witness. Show counts, approved initial fields, arguments, actual
+  return and observed deltas in text, summary and JSON. Derive deltas only
+  from exact typed before and after scalars. Distinguish missing fields,
+  exceptions, unchanged values and a valid False or zero. Do not claim a
+  preserved field is verified when its observation is unavailable. Preserve
+  whole-run verdicts and the original scope of declarations in filtered views.
+
+  Use a v6 obligation report for transition or mixed runs only. Keep v1-v5
+  behavior and existing IDs for scalar contracts. Bind mode, field order,
+  shape, domains, rule IDs, ownership, trust links, selection, method, worker
+  version and source/contract/environment digests. In passive inspection rebuild
+  the local plan without loading target classes. Reuse 127-02 validation and
+  reject stale, stripped, contradictory, swapped and downgraded reports even
+  with a consistent outer digest. A no-report view lists pending rules.
+
+  Require locked counterexample_inputs: true before disclosing transition
+  values in reports, packets or replay. Withhold initial data, arguments,
+  returns and deltas by default. Expose counts, affected rule IDs and a fixed
+  redaction reason instead. A redacted saved view cannot supply positive
+  witness evidence. Reject replay without importing the target. Document the
+  redacted inspection behavior and keep pure-mode disclosure unchanged.
+
+  Extend the existing owned counterexamples section with a new version for
+  transition-containing failures. Preserve the scalar version on pure failures.
+  Use a typed transition witness variant, original role only. Include only
+  declared scalar inputs, approved snapshots and deltas. No object graphs,
+  constructor names, serialized classes, raw commands or exception text.
+  Bind the versioned ID to the complete typed witness and rule. Reproduce the
+  same failure under current owner, lock, red evidence, pin and source checks
+  before export. Keep the shared deadline, 32 KiB serialized budget, explicit
+  omissions, strict ownership checks and in-place cleanup from Epic 126.
+
+  maid replay resolves the target and state shape from the current local
+  locked contract. Reject malformed or out-of-domain inputs, failed preconditions,
+  changed approvals and unsafe paths before running the target. Reconstruct
+  from approved initial values only. Never seed state from recorded final
+  values. Use one supervised invocation. Preserve original source identity and
+  disclose a changed implementation. Check the selected rule, report any new
+  failure reason, and keep a passing replay separate from the full verdict.
+  Verify that neither packet nor pins change on replay. Exit 0 for a satisfied
+  case, 1 for a violation and 2 for invalid or unavailable execution.
+
+  Red: transition evidence is not integrated into verify, reports or replay.
+  Exercise both shapes with a real locked withdrawal fixture. Replay two
+  failures in opposite orders, repair only one rule and show another still
+  blocks the full gate. A full repair must pass all 24 eligible cases and
+  clear the packet. Document and run the example. Defer generated state,
+  multi-step histories, external effects and database adapters.
+temptations:
+- risk: Let the packet supply a class or post-state to execute.
+  instead: Resolve the active local fixture and validate only its approved initial scalar tuple before
+    invocation.
+- risk: Expose state because scalar reports already expose witnesses.
+  instead: Check the locked disclosure flag before constructing any public transition payload and test
+    secret canaries.
+- risk: Apply scalar codecs or shrinkers to transition data.
+  instead: Dispatch on the locally resolved mode and validate mixed payloads against their exact evidence
+    variants.
+- risk: Treat one repaired preservation rule as full success.
+  instead: Verify a second failure survives a passing replay and require the original gate to clear
+    the packet.
+files:
+  create:
+  - path: tests/cli/test_report_and_replay_state_transitions.py
+    artifacts:
+    - kind: test_function
+      name: test_transition_contracts_schedule_once_and_block_per_rule
+      args: []
+    - kind: test_function
+      name: test_task_exclusions_and_failed_prerequisites_never_invoke_targets
+      args: []
+    - kind: test_function
+      name: test_independent_existing_gates_and_sibling_failures_remain_blocking
+      args: []
+    - kind: test_function
+      name: test_text_summary_and_json_identify_rule_field_and_typed_delta
+      args: []
+    - kind: test_function
+      name: test_v6_mixed_inspection_rebuilds_local_trust_links_without_imports
+      args: []
+    - kind: test_function
+      name: test_stale_and_forged_transition_reports_are_rejected
+      args: []
+    - kind: test_function
+      name: test_unapproved_values_are_redacted_in_all_transition_outputs
+      args: []
+    - kind: test_function
+      name: test_owned_packets_reproduce_witnesses_with_bounded_output_and_cleanup
+      args: []
+    - kind: test_function
+      name: test_unsafe_targets_tampered_pins_and_invalid_inputs_fail_before_import
+      args: []
+    - kind: test_function
+      name: test_reverse_replay_order_rebuilds_fresh_dictionary_and_dataclass_instances
+      args: []
+    - kind: test_function
+      name: test_single_rule_repair_leaves_an_independent_failure_blocking
+      args: []
+    - kind: test_function
+      name: test_documented_full_repair_checks_all_eligible_tuples_and_clears_packet
+      args: []
+    - kind: test_function
+      name: test_pure_generated_and_legacy_replay_payloads_remain_compatible
+      args: []
+    - kind: test_function
+      name: test_automatic_shape_failures_block_verify_and_replay_by_scoped_id
+      args: []
+  edit:
+  - path: maid_runner/core/result.py
+    artifacts:
+    - kind: attribute
+      name: evidence
+      of: SemanticCheck
+      type: ExhaustiveEvidence | GeneratedEvidence | TransitionEvidence
+  - path: maid_runner/core/counterexamples.py
+    artifacts:
+    - kind: attribute
+      name: witness
+      of: Counterexample
+      type: SemanticWitness | TransitionObservation | None
+  - path: maid_runner/core/counterexample_replay.py
+    artifacts:
+    - kind: attribute
+      name: transition
+      of: ReplayResult
+      type: TransitionObservation | None
+  scope:
+  - path: maid_runner/core/verification_requirements.py
+    reason: Resolve and dispatch one transition producer per compatible contract with stable rule IDs.
+  - path: maid_runner/core/obligation_evidence.py
+    reason: Keep transition evidence independent of ordinary command and coverage evidence.
+  - path: maid_runner/core/trust_boundaries.py
+    reason: Retain scoped trust links for transition and preservation IDs.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Schedule selected plans, preserve gate verdicts and capture authorized failures.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Render bounded deltas and preserve legacy text and JSON.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Emit and validate v6 transition and mixed reports without executing project code.
+  - path: maid_runner/core/failure_packet.py
+    reason: Support the closed transition extension with bounded disclosure and ownership protections.
+  - path: maid_runner/cli/commands/replay.py
+    reason: Render transition observations with explicit versioning and unchanged scalar output.
+  - path: docs/reference/examples.rst
+    reason: Show a reproducible locked withdrawal and single-step repair for both supported state shapes.
+  - path: docs/agent-retry-protocol.md
+    reason: Describe approval, redaction, replay limits and full re-verification for state mutations.
+  read:
+  - manifests/drafts/127-00-state-transition-contracts.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/transition_execution.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/generated_evidence.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/verify_summary.py
+  - maid_runner/core/requirement_verdict.py
+validate:
+- uv run python -m pytest -q tests/cli/test_report_and_replay_state_transitions.py

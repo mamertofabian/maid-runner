@@ -1,0 +1,275 @@
+# manifest-kind: implementation
+# Planning inventory only. Add tests and establish red evidence before locking.
+schema: '2'
+goal: Lock finite state fixtures, pre-state expressions and preservation rules
+type: feature
+created: '2026-12-20T12:01:12+08:00'
+metadata:
+  status: planning
+  priority: low
+  epic: 127-00-state-transition-contracts
+  tags:
+  - verification
+  - evidence
+  - state-transition-contracts
+description: |
+  First child of 127 after Epics 125 and 126. Add an explicit transition mode
+  for a synchronous top-level Python function with one mutable argument.
+  Keep all other inputs and the result exact int or bool. A proposed artifact:
+
+    kind: function
+    name: withdraw
+    args: [{name: account, type: dict}, {name: amount, type: int}]
+    returns: bool
+    contract:
+      mode: transition
+      state:
+        parameter: account
+        shape: dict
+        fields:
+          - {name: balance, type: int, min: 0, max: 3}
+          - {name: owner, type: int, min: 7, max: 8}
+          - {name: currency, type: int, min: 1, max: 2}
+      domains: {amount: {min: 0, max: 4}}
+      requires: ["amount > 0 and amount <= account.balance"]
+      ensures:
+        - {id: accepted, expression: "result == True"}
+        - {id: debit, expression: "account.balance == old(account.balance) - amount"}
+      preserves:
+        - {id: owner-fixed, path: account.owner}
+        - {id: currency-fixed, path: account.currency}
+
+  Owner and currency are synthetic integer codes. For shape dataclass replace
+  the argument type with a simple class identifier such as Account, resolved
+  only in the target module by 127-02. No import strings or callable factories.
+  Use closed shapes. Append mode (default pure), state (default None) and
+  preserves (default empty tuple) to SemanticContract. Require nonempty unique
+  fields, one bound state parameter, inclusive signed 64-bit integer limits
+  and both bool values without numeric bounds. Reject duplicate or reserved
+  names, private paths, nested values, references to other fixtures and
+  aliasing. State paths have exactly two declared identifier components.
+  Require preservation IDs unique across ensures and preserves and reject
+  duplicate preservation paths. Keep ensures nonempty. Reject generated mode
+  with transitions. A missing mode retains pure behavior and forbids state
+  and preserves. Keep disclosure off by default.
+
+  Prepare a typed immutable plan. In preconditions read the initial field
+  slot. In postconditions a bare path selects the final slot and old(path)
+  selects the initial slot. Reject old in requires, unknown or nested paths,
+  arbitrary attribute access, subscripts, other calls and using the mutable
+  argument as a scalar. Keep pure syntax unchanged. Interpret only the existing
+  bounded predicate language over scalar slots. Never evaluate manifest code.
+  Count state fields in place of the mutable argument in the 16-slot limit,
+  include preserves in the 32-rule budget and reject products above 65,536
+  before filtering. Apply existing integer, node, size and depth checks.
+
+  Reserve state-shape and return-shape as two automatic blocking rule IDs
+  per transition artifact outside the 32 authored rules. Check every declared
+  final slot and the return for exact scalar type even when no expression
+  reads them. Normalize unavailable or invalid observations to None, never
+  a legal scalar. Fail state-shape for any such final slot and return-shape
+  for an unavailable or invalid result. Fail each authored rule with a missing
+  syntactic dependency even on a short-circuited branch. A bare post-state
+  path requires its final slot, preserves needs both slots, result requires
+  the return and old(path) needs only its initial slot. Evaluate all other
+  rules normally. Return sorted unique failing IDs including shape failures.
+
+  Round-trip YAML and JSON through public load/save, including programmatic
+  values and invalid saves that must leave destination bytes unchanged.
+  Expose the closed definitions via maid schema and the generated reference.
+  Bind mode, shape, class name, ordered fields, bounds, rules and paths in
+  the semantic digest. Preserve legacy pure digests, constructors and wire
+  formats. Cover direct lock drift and both red-preservation paths, including
+  a change affecting only preserves. No target imports during metadata work.
+
+  Until 127-03 wires enforcement, verification must block selected transitions
+  as unsupported without running a scalar backend. Guard direct scalar entry
+  points too. Keep a durable denial test for an owner-mutating implementation
+  that will still fail after enforcement. Runtime class safety belongs to 127-02.
+  Red begins with the current schema rejecting both valid shapes.
+temptations:
+- risk: Resolve a dotted expression through getattr or eval.
+  instead: Bind each approved path to a typed scalar slot before execution.
+- risk: Accept a state fixture as an ordinary integer domain.
+  instead: Expand field cardinalities before checking the product cap and refuse implicit mode changes.
+- risk: Allow an old lock to survive a preservation-only change.
+  instead: Compare the versioned semantic digest in both revision paths.
+- risk: Execute a transition using the pure or generated producer.
+  instead: Exercise public entry points and require a blocking result until the transition backend is
+    available.
+files:
+  create:
+  - path: maid_runner/core/transition_contract.py
+    artifacts:
+    - kind: class
+      name: PreparedTransition
+    - kind: attribute
+      name: artifact
+      of: PreparedTransition
+      type: ArtifactSpec
+    - kind: attribute
+      name: slot_names
+      of: PreparedTransition
+      type: tuple[str, ...]
+    - kind: attribute
+      name: candidate_count
+      of: PreparedTransition
+      type: int
+    - kind: function
+      name: prepare_transition
+      args:
+      - name: artifact
+        type: ArtifactSpec
+      returns: PreparedTransition
+    - kind: function
+      name: accepts_transition_inputs
+      args:
+      - name: plan
+        type: PreparedTransition
+      - name: initial
+        type: tuple[int | bool, ...]
+      - name: arguments
+        type: tuple[int | bool, ...]
+      returns: bool
+    - kind: function
+      name: failed_transition_rules
+      args:
+      - name: plan
+        type: PreparedTransition
+      - name: initial
+        type: tuple[int | bool, ...]
+      - name: arguments
+        type: tuple[int | bool, ...]
+      - name: final
+        type: tuple[int | bool | None, ...]
+      - name: result
+        type: int | bool | None
+      returns: tuple[str, ...]
+  - path: tests/core/test_declare_state_transition_contracts.py
+    artifacts:
+    - kind: test_function
+      name: test_dictionary_and_dataclass_declarations_round_trip_in_order
+      args: []
+    - kind: test_function
+      name: test_strict_schema_rejects_ambiguous_shapes_duplicates_and_aliases
+      args: []
+    - kind: test_function
+      name: test_preservation_paths_and_ids_share_the_postcondition_namespace
+      args: []
+    - kind: test_function
+      name: test_old_is_postcondition_only_and_paths_bind_to_declared_slots
+      args: []
+    - kind: test_function
+      name: test_unapproved_calls_and_nested_access_fail_without_import
+      args: []
+    - kind: test_function
+      name: test_combined_slot_rule_and_product_budgets_are_enforced
+      args: []
+    - kind: test_function
+      name: test_invalid_programmatic_saves_leave_the_destination_unchanged
+      args: []
+    - kind: test_function
+      name: test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse
+      args: []
+    - kind: test_function
+      name: test_pure_and_generated_contracts_preserve_legacy_digests
+      args: []
+    - kind: test_function
+      name: test_transition_contracts_cannot_run_as_scalar_checks
+      args: []
+    - kind: test_function
+      name: test_owner_mutation_blocks_even_without_explicit_property_policy
+      args: []
+    - kind: test_function
+      name: test_shape_rule_ids_are_reserved_without_reducing_authored_budget
+      args: []
+    - kind: test_function
+      name: test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies
+      args: []
+    - kind: test_function
+      name: test_missing_return_fails_return_shape_and_only_result_dependent_predicates
+      args: []
+  edit:
+  - path: maid_runner/core/types.py
+    artifacts:
+    - kind: class
+      name: StateField
+    - kind: attribute
+      name: name
+      of: StateField
+      type: str
+    - kind: attribute
+      name: type
+      of: StateField
+      type: str
+    - kind: attribute
+      name: minimum
+      of: StateField
+      type: int | None
+    - kind: attribute
+      name: maximum
+      of: StateField
+      type: int | None
+    - kind: class
+      name: StateFixture
+    - kind: attribute
+      name: parameter
+      of: StateFixture
+      type: str
+    - kind: attribute
+      name: shape
+      of: StateFixture
+      type: str
+    - kind: attribute
+      name: fields
+      of: StateFixture
+      type: tuple[StateField, ...]
+    - kind: class
+      name: PreservationRule
+    - kind: attribute
+      name: id
+      of: PreservationRule
+      type: str
+    - kind: attribute
+      name: path
+      of: PreservationRule
+      type: str
+    - kind: attribute
+      name: mode
+      of: SemanticContract
+      type: str
+    - kind: attribute
+      name: state
+      of: SemanticContract
+      type: StateFixture | None
+    - kind: attribute
+      name: preserves
+      of: SemanticContract
+      type: tuple[PreservationRule, ...]
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Define strict transition-only fields and conditional constraints.
+  - path: maid_runner/core/manifest.py
+    reason: Load and serialize fixtures and reject invalid bindings before writes.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Extend binding and digest logic while preserving the pure encoding.
+  - path: maid_runner/core/semantic_expressions.py
+    reason: Reuse the bounded typed interpreter with declared scalar slots and retain pure grammar limits.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Refuse transitions at the exhaustive scalar boundary.
+  - path: maid_runner/core/generated_evidence.py
+    reason: Refuse transition contracts at the generated boundary.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Prevent implicit scalar scheduling and expose a blocking transitional verdict.
+  - path: docs/reference/examples.rst
+    reason: Explain declaration shape, binding rules and compatibility.
+  read:
+  - manifests/drafts/127-00-state-transition-contracts.epic.yaml
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/result.py
+  - maid_runner/cli/commands/plan.py
+  - maid_runner/cli/commands/schema.py
+  - maid_runner/cli/commands/verify.py
+validate:
+- uv run python -m pytest -q tests/core/test_declare_state_transition_contracts.py
