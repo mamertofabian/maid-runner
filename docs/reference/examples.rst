@@ -659,3 +659,50 @@ parameter type and declare the class and its fields as artifacts. Use
 ordinary instance storage without inheritance, slots, factories or custom
 hooks. Each call gets fresh state. Generated strategies, nested state,
 external effects and multi-step histories are outside this contract.
+
+Contract changes and dependent verification
+-------------------------------------------
+
+Suppose a provider changes its precondition from ``x >= 0`` to ``x > 0``.
+The Python implementation and the consumer manifests are unchanged. From
+the project root, assess against the commit before the edit.
+
+.. code-block:: console
+
+   $ maid assess --since HEAD
+   $ maid assess --since HEAD --json
+
+Use ``--base-ref main`` instead to compare against the merge base with
+``main``. Run the verification command printed by assessment. Verification
+recomputes the comparison and adds affected owners to the ordinary task
+selection. A failing dependent blocks the run even if the provider passes.
+Inspect ``contract_impact.owners`` for the selected candidates and
+``contract_impact.reasons`` for the paths through declarations and imports.
+The paths label historical and current edges separately, so removing an
+import in the same edit still exposes the old dependency.
+
+Candidates indicate possible dependencies. Only separate runtime evidence
+can establish observed calls. The current resolver follows Python imports,
+declared reads and ownership links. It can narrow test selection for direct
+pytest commands with explicit file or directory targets. Shell wrappers,
+implicit discovery, ambiguous imports, an incomplete graph or unavailable
+history can require all active checks. The resolver treats imports outside
+the snapshot conservatively, including standard-library modules that can
+load local code. It follows local package initializers and ancestor pytest
+collection hooks. Explicit pytest configuration and plugin settings can
+also require a full run. Inspect
+``widening_reasons`` when this happens. Mandatory baseline and scope errors
+still block verification. Formatting alone adds no semantic candidates.
+Each attempt to reuse evidence remains subject to the existing project,
+source, command and environment freshness checks.
+
+Expanded verification grants no additional write access. Keep the provider's
+approved scope and the consumers' test pins intact. A consumer repair that
+requires new write permissions needs a separate planning decision.
+
+A saved obligations report with dependent candidates or a full-scope
+fallback uses version 7. Passive inspection reconstructs the comparison
+against the pinned local commit and checks that the selected dependent
+policies and trust links are still present. Keep the baseline available
+when sharing reports inside a checkout. Reports without added candidates
+or widening retain their existing format.

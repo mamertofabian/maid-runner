@@ -14,6 +14,17 @@ from maid_runner.core.coverage_recommendation import recommend_coverage
 from maid_runner.core.diff_scope import DiffScopeBaseline, collect_diff_scope
 
 
+def _contract_impact(root, manifest_dir, baseline):
+    from .contract_changes import compare_semantic_contracts
+    from .contract_impact import trace_contract_dependents
+
+    folder = Path(manifest_dir)
+    if folder.is_absolute() and folder.is_relative_to(root.resolve()):
+        folder = folder.relative_to(root.resolve())
+    comparison = compare_semantic_contracts(root, folder.as_posix(), baseline)
+    return trace_contract_dependents(root, folder.as_posix(), comparison)
+
+
 class AssessmentTier(str, Enum):
     """Monotonic ceremony tier derived from collected change signals."""
 

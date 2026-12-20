@@ -528,7 +528,29 @@ def _run_verify(
             policy = _RequirementRun(
                 root, manifests, profile, explicit_stages, tuple(stages)
             )
+        from maid_runner.core.change_assessment import _contract_impact
+        from maid_runner.core.diff_scope import DiffScopeBaseline
+
+        baseline = None
+        if since or base_ref:
+            baseline = DiffScopeBaseline(
+                "since" if since else "base-ref", since or base_ref
+            )
+        scoped = _should_scope_tests_to_task(
+            test_scope=test_scope,
+            file_tracking_scope=file_tracking_scope,
+            plan_lock_scope=plan_lock_scope,
+        )
+        impact = (
+            _contract_impact(root, manifest_dir, baseline)
+            if baseline or scoped
+            else None
+        )
+        if impact and (impact.owners or impact.full_scope):
+            # Aggregated caches cannot certify per-owner invalidation.
+            no_cache = True
         result = _run_verify_cached(
+            impact=impact,
             **({"trust_selection": selection} if owners else {}),
             **({"policy": policy} if policy else {}),
             manifest_dir=manifest_dir,
@@ -568,6 +590,30 @@ def _run_verify(
                     owners, selection, trust_stages, result.requirements
                 ),
             )
+        if impact is not None:
+            result = replace(result, contract_impact=impact)
+            empty_init = allow_empty and not active and not impact.comparison.changes
+            if _result_success(result) and not empty_init:
+                expected = {
+                    _project_relative_path(m.source_path, root): m for m in active
+                }
+                missing = any(
+                    owner not in expected or not expected[owner].validate_commands
+                    for owner in impact.owners
+                )
+                if missing or (
+                    impact.full_scope and (not impact.owners or not impact.graph_digest)
+                ):
+                    message = "Dependent verification unavailable"
+                elif impact != _contract_impact(root, manifest_dir, baseline):
+                    message = "Contract impact changed during verification"
+                else:
+                    message = None
+                if message:
+                    failure = VerificationStageResult(
+                        name="contract_impact", success=False, _errors=(message,)
+                    )
+                    result = replace(result, stages=(*result.stages, failure))
         return result
     finally:
         _exit_manifest_chain_cache_scope(chain_outermost)
@@ -604,6 +650,7 @@ def _run_verify_cached(
     capture=None,
     policy=None,
     trust_selection=None,
+    impact=None,
 ) -> VerificationResult:
     from maid_runner.core.types import ValidationMode
     from maid_runner.core.validate import ValidationEngine
@@ -631,6 +678,17 @@ def _run_verify_cached(
                 widening=test_scope_widening,
             )
 
+        if impact and test_manifest_paths is not None:
+            if impact.full_scope:
+                test_manifest_paths = None
+            else:
+                test_manifest_paths = tuple(
+                    sorted(
+                        set(test_manifest_paths).union(
+                            str(root.resolve() / name) for name in impact.owners
+                        )
+                    )
+                )
         if trust_selection is not None and test_manifest_paths is not None:
             trust_selection.intersection_update(
                 _project_relative_path(path, root) for path in test_manifest_paths

@@ -1,0 +1,563 @@
+{
+  "manifest_path": "manifests/128-03-enforce-contract-impact.manifest.yaml",
+  "manifest_hash": "sha256-contract:b7067e122d68d009410d702b5ae2eab6f9a07e70730ea92482ddacbb0f1f31ce",
+  "test_hashes": {
+    "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12"
+  },
+  "created_at": "2026-12-20T04:57:17.592547+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:49c38ed5d3a92442f16c5cc6f365d21fefa35adaa57a0b6d7ec554dfa70e09b6",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:c9a3570575fc3217ba3e0695d8a2b14428a7a66291b3a9223968d3fe65a58052"
+      },
+      "revised_at": "2026-12-20T04:57:32.307495+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/128-03-enforce-contract-impact.manifest.yaml -> manifests/128-03-enforce-contract-impact.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b7067e122d68d009410d702b5ae2eab6f9a07e70730ea92482ddacbb0f1f31ce",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:c9a3570575fc3217ba3e0695d8a2b14428a7a66291b3a9223968d3fe65a58052"
+      },
+      "revised_at": "2026-12-20T04:59:40.648788+00:00",
+      "reason": "Require provider and both consumers in grouped evidence and reject a resealed report omitting a dependent.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b7067e122d68d009410d702b5ae2eab6f9a07e70730ea92482ddacbb0f1f31ce",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:a36733570f7c72985b0b4332a581cd5c4cdaf52b1ff9c93da1339eff094f46ff"
+      },
+      "revised_at": "2026-12-20T05:04:02.736418+00:00",
+      "reason": "Expose changed identities, require impact record integrity and block source drift in widened verification.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T05:04:29.610110+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_enforce_contract_impact.py",
+        "exit_code": 1,
+        "output_tail": "E                   {\nE                     \"success\": true,\nE                     \"manifest\": \"a\",\nE                     \"manifest_path\": \"/tmp/pytest-of-atomrem/pytest-3162/test_missing_evidence_skipped_0/manifests/a.manifest.yaml\",\nE                     \"mode\": \"behavioral\",\nE                     \"errors\": [],\nE                     \"warnings\": [],\nE                     \"duration_ms\": 1.6767230117693543\nE                   },\nE                   {\nE                     \"success\": true,\nE                     \"manifest\nE       assert 0 == 1\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/cli/test_enforce_contract_impact.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_enforce_contract_impact.py::test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets\nFAILED tests/cli/test_enforce_contract_impact.py::test_dependent_policy_and_trust_links_match_live_and_passive_reports\nFAILED tests/cli/test_enforce_contract_impact.py::test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass\n3 failed, 13 passed in 26.46s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/result.py:attribute:VerificationResult.contract_impact",
+      "maid_runner/core/result.py:attribute:VerificationResult.contract_impact:kind=attribute",
+      "maid_runner/core/result.py:attribute:VerificationResult.contract_impact:of=VerificationResult",
+      "maid_runner/core/result.py:attribute:VerificationResult.contract_impact:type=ContractImpact | None",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.contract_impact",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.contract_impact:kind=attribute",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.contract_impact:of=VerifySummary",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.contract_impact:type=ContractImpact | None",
+      "tests/cli/test_enforce_contract_impact.py:test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets",
+      "tests/cli/test_enforce_contract_impact.py:test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_deleted_edge_preserves_historical_consumer_selection",
+      "tests/cli/test_enforce_contract_impact.py:test_deleted_edge_preserves_historical_consumer_selection:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_deleted_edge_preserves_historical_consumer_selection:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_deleted_edge_preserves_historical_consumer_selection:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_deleted_edge_preserves_historical_consumer_selection:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_dependent_policy_and_trust_links_match_live_and_passive_reports",
+      "tests/cli/test_enforce_contract_impact.py:test_dependent_policy_and_trust_links_match_live_and_passive_reports:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_dependent_policy_and_trust_links_match_live_and_passive_reports:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_dependent_policy_and_trust_links_match_live_and_passive_reports:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_dependent_policy_and_trust_links_match_live_and_passive_reports:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_empty_impact_never_overrides_changed_project_or_environment_identity",
+      "tests/cli/test_enforce_contract_impact.py:test_empty_impact_never_overrides_changed_project_or_environment_identity:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_empty_impact_never_overrides_changed_project_or_environment_identity:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_empty_impact_never_overrides_changed_project_or_environment_identity:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_empty_impact_never_overrides_changed_project_or_environment_identity:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_failed_transitive_consumer_blocks_handoff_until_repaired",
+      "tests/cli/test_enforce_contract_impact.py:test_failed_transitive_consumer_blocks_handoff_until_repaired:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_failed_transitive_consumer_blocks_handoff_until_repaired:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_failed_transitive_consumer_blocks_handoff_until_repaired:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_failed_transitive_consumer_blocks_handoff_until_repaired:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_formatting_only_change_preserves_normal_selection_without_semantic_expansion",
+      "tests/cli/test_enforce_contract_impact.py:test_formatting_only_change_preserves_normal_selection_without_semantic_expansion:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_formatting_only_change_preserves_normal_selection_without_semantic_expansion:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_formatting_only_change_preserves_normal_selection_without_semantic_expansion:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_formatting_only_change_preserves_normal_selection_without_semantic_expansion:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_full_verification_and_unrelated_required_stages_are_never_narrowed",
+      "tests/cli/test_enforce_contract_impact.py:test_full_verification_and_unrelated_required_stages_are_never_narrowed:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_full_verification_and_unrelated_required_stages_are_never_narrowed:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_full_verification_and_unrelated_required_stages_are_never_narrowed:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_full_verification_and_unrelated_required_stages_are_never_narrowed:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_grouped_commands_remain_attributed_to_each_selected_owner",
+      "tests/cli/test_enforce_contract_impact.py:test_grouped_commands_remain_attributed_to_each_selected_owner:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_grouped_commands_remain_attributed_to_each_selected_owner:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_grouped_commands_remain_attributed_to_each_selected_owner:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_grouped_commands_remain_attributed_to_each_selected_owner:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_impact_never_expands_writable_scope_or_rewrites_consumer_locks",
+      "tests/cli/test_enforce_contract_impact.py:test_impact_never_expands_writable_scope_or_rewrites_consumer_locks:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_impact_never_expands_writable_scope_or_rewrites_consumer_locks:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_impact_never_expands_writable_scope_or_rewrites_consumer_locks:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_impact_never_expands_writable_scope_or_rewrites_consumer_locks:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates",
+      "tests/cli/test_enforce_contract_impact.py:test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control",
+      "tests/cli/test_enforce_contract_impact.py:test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope",
+      "tests/cli/test_enforce_contract_impact.py:test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_verify_recomputes_impact_after_assessment_or_source_drift",
+      "tests/cli/test_enforce_contract_impact.py:test_verify_recomputes_impact_after_assessment_or_source_drift:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_verify_recomputes_impact_after_assessment_or_source_drift:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_verify_recomputes_impact_after_assessment_or_source_drift:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_verify_recomputes_impact_after_assessment_or_source_drift:kind=test_function",
+      "tests/cli/test_enforce_contract_impact.py:test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider",
+      "tests/cli/test_enforce_contract_impact.py:test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_contract_impact.py:test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_enforce_contract_impact.py"
+      ],
+      "edit": [
+        "maid_runner/core/result.py",
+        "maid_runner/core/verify_summary.py"
+      ],
+      "read": [
+        "maid_runner/core/chain.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/scope_check.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/worktree.py",
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/_maid_validate_command_cache.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/verification_requirements.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_enforce_contract_impact.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_verify_recomputes_impact_after_assessment_or_source_drift",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_transitive_consumer_blocks_handoff_until_repaired",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_deleted_edge_preserves_historical_consumer_selection",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_formatting_only_change_preserves_normal_selection_without_semantic_expansion",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_impact_never_overrides_changed_project_or_environment_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_grouped_commands_remain_attributed_to_each_selected_owner",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_dependent_policy_and_trust_links_match_live_and_passive_reports",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_full_verification_and_unrelated_required_stages_are_never_narrowed",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_impact_never_expands_writable_scope_or_rewrites_consumer_locks",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/result.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "contract_impact",
+              "of": "VerificationResult",
+              "type": "ContractImpact | None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/verify_summary.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "contract_impact",
+              "of": "VerifySummary",
+              "type": "ContractImpact | None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/scope_check.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/trust_boundaries.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/assess.py",
+          "reason": "Show impact and preserve a reproducible verify command."
+        },
+        {
+          "path": "maid_runner/core/change_assessment.py",
+          "reason": "Integrate impact with assessment without lowering the existing risk floor."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Expand execution selection before grouping and enforce current evidence at handoff."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Render conservative impact and explicit fallback in text and JSON."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Reconstruct expanded selection and retain report freshness checks."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Bind required dependent checks to the effective selection."
+        },
+        {
+          "path": "maid_runner/core/requirement_verdict.py",
+          "reason": "Prevent missing dependent checks from yielding a successful verdict."
+        },
+        {
+          "path": "maid_runner/core/runtime_evidence.py",
+          "reason": "Retain whole-project and per-command freshness during grouped reuse."
+        },
+        {
+          "path": "maid_runner/core/test_runner.py",
+          "reason": "Bypass affected cached command results while preserving ordinary scheduling."
+        },
+        {
+          "path": "maid_runner/core/_maid_validate_command_cache.py",
+          "reason": "Avoid reuse of affected nested validation commands."
+        },
+        {
+          "path": "maid_runner/core/artifact_coverage.py",
+          "reason": "Honor expanded ownership and fresh evidence for affected coverage."
+        },
+        {
+          "path": "maid_runner/core/_artifact_coverage_cache.py",
+          "reason": "Bypass stale aggregate coverage when owner attribution is unavailable."
+        },
+        {
+          "path": "maid_runner/core/knockout.py",
+          "reason": "Exclude affected cached results while retaining snapshot integrity checks."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Document the provider-only edit, fallback and authorized scope boundary."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_contract_impact.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_enforce_contract_impact.py"
+    ],
+    "acceptance_commands": []
+  }
+}

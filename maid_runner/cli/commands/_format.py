@@ -417,6 +417,33 @@ def _requirement_lines(rows):
     ]
 
 
+def _impact_lines(impact):
+    if impact is None or (not impact.full_scope and not impact.comparison.changes):
+        return []
+    lines = [
+        f"Contract impact candidates ({len(impact.owners)}) against {impact.comparison.baseline_commit or 'unavailable'}"
+    ]
+    if impact.full_scope:
+        lines.append(
+            "  Full verification required: " + ", ".join(impact.widening_reasons)
+        )
+    for change in impact.comparison.changes:
+        endpoint = change.after or change.before
+        lines.append(
+            f"  {change.kind} {ascii(endpoint.owner)} {ascii(endpoint.file_path)} {endpoint.kind} {ascii(endpoint.qualified_name)} signature={ascii(endpoint.signature)}"
+        )
+    for owner in impact.owners:
+        lines.append(f"  {ascii(owner)}")
+    for reason in impact.reasons:
+        parts = [ascii(reason.nodes[0])]
+        for snapshot, kind, node in zip(
+            reason.snapshots, reason.edge_kinds, reason.nodes[1:], strict=True
+        ):
+            parts.append(f"-[{snapshot} {kind}]-> {ascii(node)}")
+        lines.append("  " + " ".join(parts))
+    return lines
+
+
 def format_verify_result(
     result: VerificationResult,
     *,
@@ -427,6 +454,8 @@ def format_verify_result(
             "success": _verification_success(result),
             "stages": [_verify_stage_to_dict(stage) for stage in result.stages],
         }
+        if result.contract_impact is not None:
+            payload["contract_impact"] = asdict(result.contract_impact)
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
         if result.semantic_checks:
@@ -444,7 +473,7 @@ def format_verify_result(
         return json.dumps(payload, indent=2)
 
     status = "PASS" if _verification_success(result) else "FAIL"
-    lines = [f"Verify: {status}"]
+    lines = [f"Verify: {status}", *_impact_lines(result.contract_impact)]
     if result.duration_ms is not None:
         lines.append(f"  Duration: {result.duration_ms:.0f}ms")
 
@@ -520,6 +549,8 @@ def format_verify_summary(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if summary.contract_impact is not None:
+            payload["contract_impact"] = asdict(summary.contract_impact)
         if result.semantic_checks:
             payload["semantic_checks"] = [
                 _semantic_data(c) for c in result.semantic_checks
@@ -556,6 +587,7 @@ def format_verify_summary(
     if result.duration_ms is not None:
         lines.append(f"  Duration: {result.duration_ms:.0f}ms")
 
+    lines.extend(_impact_lines(summary.contract_impact))
     if blocking_stages:
         lines.append("")
         lines.append(f"BLOCKING ({len(blocking_stages)}):")

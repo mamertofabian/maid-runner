@@ -8,6 +8,7 @@ from enum import Enum
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .contract_impact import ContractImpact
     from .semantic_execution import ExhaustiveEvidence
     from .generated_evidence import GeneratedEvidence
     from .transition_execution import TransitionEvidence
@@ -375,3 +376,4 @@ class VerificationResult:
     requirements: tuple[VerificationRequirement, ...] = ()
     trust_boundaries: tuple[TrustBoundary, ...] = ()
     semantic_checks: tuple[SemanticCheck, ...] = ()
+    contract_impact: ContractImpact | None = None

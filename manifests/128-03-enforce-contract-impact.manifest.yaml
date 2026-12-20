@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Require fresh dependent checks in assessment and verification
 type: feature
-created: '2026-12-20T12:45:04+08:00'
+created: '2026-12-20T04:57:32Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: low
   epic: 128-00-contract-dependency-propagation
   tags:
@@ -74,52 +77,100 @@ files:
     artifacts:
     - kind: test_function
       name: test_assess_text_and_json_show_stable_candidate_reasons_without_running_targets
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_printed_verify_command_retains_baseline_directory_and_locked_profile_gates
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_verify_recomputes_impact_after_assessment_or_source_drift
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_provider_only_change_rechecks_reachable_owners_once_and_excludes_control
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_failed_transitive_consumer_blocks_handoff_until_repaired
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_deleted_edge_preserves_historical_consumer_selection
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_stale_index_or_incomplete_resolution_rebuilds_or_runs_full_scope
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_missing_baseline_widens_or_blocks_and_invalid_assess_flags_stay_errors
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_formatting_only_change_preserves_normal_selection_without_semantic_expansion
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_empty_impact_never_overrides_changed_project_or_environment_identity
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_grouped_commands_remain_attributed_to_each_selected_owner
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_dependent_policy_and_trust_links_match_live_and_passive_reports
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_missing_evidence_skipped_checks_and_midrun_drift_cannot_pass
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_full_verification_and_unrelated_required_stages_are_never_narrowed
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
     - kind: test_function
       name: test_impact_never_expands_writable_scope_or_rewrites_consumer_locks
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
   edit:
   - path: maid_runner/core/result.py
     artifacts:
@@ -178,3 +229,63 @@ files:
   - maid_runner/core/trust_boundaries.py
 validate:
 - uv run python -m pytest -q tests/cli/test_enforce_contract_impact.py
+outcome:
+  status: completed
+  summary: Report contract impact through assess and verify, expand task checks and bypass affected cache
+    reuse while preserving write boundaries.
+  lessons:
+  - lesson_type: test-design
+    summary: Warm evidence before changing a provider. Verify a previously passing dependent can block
+      the handoff and that source drift also blocks a widened run.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted grouped command coverage, freshness checks and passive rejection
+      of altered impact reports.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_enforce_contract_impact.py
+    status: passed
+    summary: 16 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 417 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - f3c4a191
+    status: passed
+    summary: Deep verification passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T13:35:31+08:00'

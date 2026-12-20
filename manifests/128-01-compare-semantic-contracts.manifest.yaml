@@ -1,11 +1,14 @@
 # manifest-kind: implementation
-# Planning inventory only. Add tests and establish red evidence before locking.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Identify semantic contract changes against an explicit Git baseline
 type: feature
-created: '2026-12-20T12:45:04+08:00'
+created: '2026-12-20T04:51:39Z'
 metadata:
-  status: planning
+  status: implementation-ready
   priority: low
   epic: 128-00-contract-dependency-propagation
   tags:
@@ -134,43 +137,57 @@ files:
     artifacts:
     - kind: test_function
       name: test_provider_precondition_alone_changes_one_endpoint
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_manifest_and_artifact_requirements_include_uncontracted_required_properties
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_linked_assumption_guarantee_and_evidence_edits_reach_their_owners
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_domain_argument_order_strategy_and_generation_policy_change_identity
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_transition_fields_preserves_and_disclosure_are_compared
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_add_remove_rename_and_supersession_retain_both_provider_paths
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_overloads_and_shared_owners_remain_distinct
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_since_and_merge_base_pin_distinct_historical_trees_without_checkout
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_custom_roots_include_untracked_active_files_and_ignore_inactive_drafts
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_missing_baseline_invalid_history_and_unknown_extensions_require_full_verification
-      args: []
+      args:
+      - name: tmp_path
     - kind: test_function
       name: test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success
-      args: []
+      args:
+      - name: tmp_path
+      - name: monkeypatch
     - kind: test_function
       name: test_metadata_comparison_does_not_import_targets_or_leak_values
-      args: []
+      args:
+      - name: tmp_path
   read:
   - manifests/drafts/128-00-contract-dependency-propagation.epic.yaml
   - maid_runner/core/chain.py
@@ -186,3 +203,63 @@ files:
   - maid_runner/schemas/manifest.v2.schema.json
 validate:
 - uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py
+outcome:
+  status: completed
+  summary: Compare effective semantic declarations against a pinned commit or merge base, including requirements,
+    assumptions and transition rules.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise diverged Git histories with matching endpoint values on distinct commits. Invalid
+      supersession and mid-read drift must widen verification.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted the baseline and chain checks including circular supersession
+      handling.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_compare_semantic_contracts.py
+    status: passed
+    summary: 13 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 417 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - f3c4a191
+    status: passed
+    summary: Deep verification passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T13:35:31+08:00'

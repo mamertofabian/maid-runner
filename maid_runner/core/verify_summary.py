@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .contract_impact import ContractImpact
     from .trust_boundaries import TrustBoundary
 
 from maid_runner.core.verification_obligation import VerificationObligation
@@ -50,6 +51,7 @@ class VerifySummary:
     obligations: tuple[VerificationObligation, ...] = ()
     trust_boundaries: tuple[TrustBoundary, ...] = ()
     semantic_checks: tuple[SemanticCheck, ...] = ()
+    contract_impact: ContractImpact | None = None
 
 
 def build_verify_summary(result: VerificationResult) -> VerifySummary:
@@ -95,6 +97,7 @@ def build_verify_summary(result: VerificationResult) -> VerifySummary:
     return VerifySummary(
         trust_boundaries=result.trust_boundaries,
         semantic_checks=result.semantic_checks,
+        contract_impact=result.contract_impact,
         success=all(stage.success for stage in result.stages),
         blocking_stages=tuple(
             stage.name for stage in result.stages if not stage.success

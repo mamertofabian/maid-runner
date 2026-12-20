@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 from maid_runner.__version__ import __version__
 from maid_runner.core.chain import ManifestChain
@@ -332,6 +332,7 @@ def _payload(
     trust=None,
     checks=(),
     semantic_version=4,
+    impact=None,
 ):
     rows = _merge_rows(manifest, rows, requirements)
     data = dict(
@@ -359,6 +360,9 @@ def _payload(
         for item, row in zip(data["records"], rows, strict=True):
             if row.property_id:
                 item["property_id"] = row.property_id
+    if impact and (impact.owners or impact.full_scope):
+        data["version"] = 7
+        data["contract_impact"] = asdict(impact)
     data["provenance"] = _digest([fingerprint, success, data]) if fingerprint else None
     return data
 
@@ -495,6 +499,7 @@ class _Capture:
             _trust_data(summary.trust_boundaries, self.trust_selection),
             summary.semantic_checks,
             self.semantic_version,
+            summary.contract_impact,
         )
         return _format_obligations(
             payload, json_mode, summary.success, result.requirements
@@ -539,9 +544,8 @@ def _read_semantics(report, policies, requirements):
     if not any(r.obligation.property_id for r in requirements):
         return ()
     saved = report["semantic_checks"]
-    if not isinstance(saved, list) or report["version"] != (
-        _semantic_version(policies)
-    ):
+    version = 7 if "contract_impact" in report else _semantic_version(policies)
+    if not isinstance(saved, list) or report["version"] != version:
         raise ValueError("Invalid semantic report")
     checks = []
     for target in _semantic_targets(policies, requirements):
@@ -604,7 +608,41 @@ def _read_semantics(report, policies, requirements):
     return tuple(checks)
 
 
-def _read(path, manifest, commands, policies, owners):
+def _read_impact(report, manifest, policies, owners, directory):
+    """Reconstruct the recorded comparison using a pinned local commit only."""
+    from maid_runner.core.change_assessment import _contract_impact
+    from maid_runner.core.diff_scope import DiffScopeBaseline
+    import re
+
+    if (report["version"] == 7) != ("contract_impact" in report):
+        raise ValueError("Missing or unexpected impact record")
+    if "contract_impact" not in report:
+        return None
+    saved = report["contract_impact"]
+    commit = saved["comparison"]["baseline_commit"]
+    if commit is not None and not re.fullmatch(
+        r"[0-9a-f]{40}(?:[0-9a-f]{24})?", commit
+    ):
+        raise ValueError("Invalid contract baseline")
+    baseline = DiffScopeBaseline("since", commit) if commit else None
+    impact = _contract_impact(Path.cwd(), directory, baseline)
+    affected = set(impact.owners)
+    if _digest(asdict(impact)) != _digest(saved):
+        raise ValueError("Stale contract impact")
+    if manifest.source_path in affected and not report["plan"]["in_test_scope"]:
+        raise ValueError("Missing dependent")
+    if policies and not affected.intersection(m.source_path for m in policies).issubset(
+        report["policy"]["selected"]
+    ):
+        raise ValueError("Incomplete dependent policies")
+    if owners and not affected.intersection(owners).issubset(
+        report["trust_boundaries"]["selected"]
+    ):
+        raise ValueError("Incomplete dependent trust links")
+    return impact
+
+
+def _read(path, manifest, commands, policies, owners, directory):
     envelope = json.loads(path.read_text(), object_pairs_hook=_unique)
     if (
         not isinstance(envelope, dict)
@@ -720,6 +758,7 @@ def _read(path, manifest, commands, policies, owners):
                 diagnostic=saved["diagnostic"],
             )
         )
+    impact = _read_impact(report, manifest, policies, owners, directory)
     checks = _read_semantics(report, policies, requirements)
     # A skipped gate can have success=True on verify and still be unmet
     # for inspection. Bind the producer verdict separately from inspection.
@@ -734,6 +773,7 @@ def _read(path, manifest, commands, policies, owners):
         trust,
         checks,
         _semantic_version(policies),
+        impact,
     )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")
@@ -748,7 +788,12 @@ def cmd_obligations(args: argparse.Namespace) -> int:
             if not Path(args.report).is_file():
                 return _invalid(args)
             data, requirements, success = _read(
-                Path(args.report), manifest, commands, policies, owners
+                Path(args.report),
+                manifest,
+                commands,
+                policies,
+                owners,
+                args.manifest_dir,
             )
         else:
             options = _options(args)
