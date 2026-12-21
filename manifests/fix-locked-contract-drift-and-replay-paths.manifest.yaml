@@ -1,0 +1,423 @@
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Block post-lock semantic, trust and evidence drift at verify and accept relative replay packet paths
+type: fix
+created: "2026-12-21T02:39:19Z"
+metadata:
+  maid_task_base: 50a0251bd3de921d02203874e798cff28a0f07f5
+  tags: [verification, rattle, plan-lock, counterexample-repair]
+description: |
+  Two defects found while reviewing the Rattle verification epics 122-128.
+
+  1. Verify ignored drift in locked contract sections. Plan locks already
+  snapshot the semantic contract digests (125-01, 127-01), trust assumptions
+  (124-01) and verification requirements (123-01) in `_manifest_contract`.
+  `maid plan revise` compares these sections. `maid plan status` reports a
+  mismatch for any change to the manifest hash (which excludes Outcome), so
+  it also flags goal edits and reordered postconditions that the E702 rule
+  below intentionally permits; status reporting and verify enforcement
+  stay distinct. The verify gate
+  (`enforce_plan_locks`, E702) only compared declared artifact names and
+  behavioral test files. After `maid plan lock`, deleting the `contract`
+  block, deleting an `ensures` rule or shrinking a domain let
+  `maid verify --require-plan-lock --require-red-evidence` pass with a
+  faulty implementation. The fix compares the three snapshot sections and
+  reports E702 with a section-specific detail when any of them differs.
+
+  Rationale for "any difference blocks" rather than "only weakening
+  blocks": the semantic snapshot is a digest, and deciding whether one
+  predicate set implies another is not decidable in general. The docs for
+  bounded contracts already state that changing a bound, precondition or
+  property requires fresh plan evidence, and `maid plan revise` already
+  refuses red preservation for these sections. `maid plan revise` is the
+  sanctioned path for intentional changes. Goal, description, outcome and
+  key-order edits do not touch these sections and stay legal after lock,
+  matching the existing additive-edit rule for outcome capture. The
+  comparison is exact and order-sensitive, as the snapshot already is:
+  reordering contracted files or requirement lists also counts as a change.
+  Reordering `ensures` rules does not, because the semantic contract digest
+  already canonicalizes them. Each section is enforced on its own, including
+  removing its last declaration and introducing it into a plain manifest.
+  The base E702 message changes from "manifest contract shrank" to the
+  neutral "manifest contract changed after lock" because these sections
+  can block on strengthening too; existing details are unchanged and no
+  test pins the old text. Each section-specific detail names only its own
+  section. Same-length requirement changes (substitution, reordering,
+  moving a requirement to another artifact) block like any other change,
+  and so does moving an assumption link to another artifact. Artifact-only
+  requirements and manifest-wide (unlinked) assumptions are covered as
+  their own forms. Relative packet paths keep the existing single-link
+  refusal and the second-read check that rejects a packet changed during
+  execution. The core
+  function enforces the path rule itself; the CLI adds only the trailing
+  separator check.
+  docs/maid_specs.md (and its two byte-identical copies) said additive
+  manifest changes are legal under E702; it now states that the three
+  sections are compared exactly. Independent plan review found zero
+  differences across these sections for all 313 locked active manifests in
+  this repository, so no existing lock starts failing.
+
+  A lock whose `_manifest_contract` predates these sections is read as
+  having empty sections. If the current manifest declares any of them,
+  verify fails closed with E702 instead of trusting the older snapshot; a
+  manifest without them still passes. A lock with no `_manifest_contract`
+  at all keeps the existing manifest-hash fallback unchanged; an empty
+  `_manifest_contract: {}` is a snapshot with empty sections, not a missing
+  one, so it never takes the manifest-hash fallback. Only the three section values are normalized for comparison, so
+  unrelated YAML-native values such as dates in test metadata cannot break
+  enforcement.
+
+  2. Replay rejected relative packet paths with `..`. `maid verify --packet
+  ../withdrawal.json` writes the packet, and the transition docs tell the
+  user to replay with the same path, but `read_counterexamples` refuses any
+  path with a `..` part, so `maid replay` exited 2. `replay_counterexample`
+  now walks the packet path component by component from the resolved
+  project root (or from `/` for an absolute path). Each component before
+  the last must be an existing real directory reached without a symlink,
+  checked with `lstat`; a `..` step moves to the parent of that verified
+  directory. Any symlink component, a `..` after a regular file, or a
+  missing component refuses the replay with exit 2. The walked path is then
+  passed to `read_counterexamples`, which keeps its strict checks
+  (no symlink, no `..`, owned single-link packet, descriptor recheck).
+  `Path()` drops a trailing `/` or `/.`, so `maid replay` refuses such an
+  argument (exit 2) before calling the core function, matching the kernel,
+  which rejects a regular file used as a directory.
+  After the walk, the original uncollapsed path must also open through the
+  kernel (`os.stat`) and land on the same file (device and inode) as the
+  walked path. This keeps kernel search-permission checks on every
+  original component. Both packet reads use the one walked path; the
+  strict reader rechecks that path on each read. The guarantee covers the
+  path as it exists when replay starts: components removed by the walk
+  cannot change which file is read. It does not promise inode identity
+  between the two reads; a same-user replacement with identical records
+  is outside scope, consistent with the documented rule that packets are
+  trusted local data. Refusal of an unsafe path happens before the target
+  module is imported.
+  Rationale: comparing the lexical path with `Path.resolve()` is not enough.
+  A symlink to a sibling directory followed by `..` yields equal paths, and
+  `resolve()` accepts `file/..` where the kernel raises NotADirectoryError.
+  Relative paths resolve against the supplied project root, not the process
+  working directory.
+
+  3. The seven Rattle epic drafts 122-00 to 128-00 still said
+  `status: planning` after all 23 children completed. They are set to
+  `status: completed`, matching manifests/drafts/chain-merge-defragmentation.epic.yaml.
+
+  Out of scope: verify ignoring other post-lock edits such as `goal`
+  (pre-existing, intentional additive-edit behavior), and the
+  `Declared assumptions: none declared` summary line, which 124-02 requires.
+temptations:
+  - risk: Compare the whole manifest hash at verify, which would make legal post-lock outcome capture fail E702.
+    instead: Compare only the semantic, trust and verification snapshot sections, and keep the outcome, goal and key-order case passing.
+  - risk: Fix replay by deleting the `..` check in read_counterexamples, which reopens symlink and traversal ambiguity for every reader.
+    instead: Walk the path in replay_counterexample with lstat checks on every component, confirm the original path reaches the same inode through os.stat, and keep every refusal test passing.
+  - risk: Check trust or verification only when semantic contracts exist, or collapse missing directories lexically.
+    instead: Keep the single-section remove/introduce cases and the missing-directory refusal with the import canary passing.
+  - risk: Assert only the E702 code, so one generic detail for every section passes.
+    instead: Report a section-specific detail and assert the section name for each drift case.
+  - risk: Treat a lock without the new snapshot sections as matching because the key is missing.
+    instead: Read missing sections as empty so a manifest that declares them fails closed with E702.
+files:
+  edit:
+    - path: maid_runner/core/plan_lock.py
+      artifacts:
+        - kind: function
+          name: enforce_plan_locks
+          description: Also reports E702 when the locked semantic, trust or verification snapshot section differs from the current manifest. Signature unchanged.
+          args:
+            - name: chain
+              type: ManifestChain
+            - name: project_root
+              type: Path
+            - name: require_plan_lock
+              type: bool
+            - name: require_red_evidence
+              type: bool
+            - name: changed_paths
+              type: Collection[str] | None
+              default: None
+            - name: plan_lock_scope
+              type: str
+              default: repository
+          returns: tuple[ValidationError, ...]
+    - path: maid_runner/core/counterexample_replay.py
+      artifacts:
+        - kind: function
+          name: replay_counterexample
+          description: Accepts relative packet paths with parent steps by walking each component from the supplied project root with lstat checks; refuses any symlink component or a parent step after a non-directory. Signature unchanged.
+          args:
+            - name: project_root
+              type: Path
+            - name: packet_path
+              type: Path
+            - name: counterexample_id
+              type: str
+            - name: timeout_seconds
+              type: float
+            - name: output_limit_bytes
+              type: int
+          returns: ReplayResult
+  create:
+    - path: tests/core/test_locked_contract_drift_and_replay_paths.py
+      artifacts:
+        - kind: test_function
+          name: test_post_lock_contract_drift_blocks_plan_lock_enforcement
+          args:
+            - name: tmp_path
+            - name: drift
+            - name: section
+        - kind: test_function
+          name: test_same_length_requirement_changes_block_plan_lock_enforcement
+          args:
+            - name: tmp_path
+            - name: drift
+        - kind: test_function
+          name: test_drift_is_an_integrity_error_outside_the_task_window
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_metadata_and_formatting_edits_after_lock_stay_legal
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_plan_revise_accepts_an_intentional_contract_change
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_lock_without_contract_snapshot_sections_blocks_declared_contracts
+          args:
+            - name: tmp_path
+            - name: declares
+            - name: expected_count
+        - kind: test_function
+          name: test_each_section_is_enforced_on_its_own
+          args:
+            - name: tmp_path
+            - name: form
+            - name: direction
+        - kind: test_function
+          name: test_contracted_file_order_is_part_of_the_snapshot
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_reordered_postconditions_keep_the_canonical_contract
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_empty_contract_snapshot_is_read_as_empty_sections
+          args:
+            - name: tmp_path
+            - name: declares
+            - name: expected_count
+        - kind: test_function
+          name: test_empty_contract_snapshot_skips_the_legacy_hash_fallback
+          args:
+            - name: tmp_path
+            - name: edit
+            - name: expected_count
+        - kind: test_function
+          name: test_yaml_dates_in_test_metadata_do_not_break_enforcement
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_lock_without_any_snapshot_keeps_the_manifest_hash_fallback
+          args:
+            - name: tmp_path
+        - kind: test_function
+          name: test_replay_accepts_relative_parent_packet_written_by_verify
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_relative_parent_replay_reports_a_repaired_function
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_relative_replay_still_refuses_symlinked_packets
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_parent_step_through_a_symlinked_directory_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_parent_step_after_a_real_directory_is_accepted
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_parent_step_through_a_sibling_symlink_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_parent_step_after_a_regular_file_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_parent_step_after_a_missing_directory_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_parent_step_after_an_unsearchable_directory_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_nested_sibling_symlink_before_a_parent_step_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_absolute_packet_path_with_a_parent_step_is_accepted
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_directory_symlink_earlier_in_the_path_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_packet_path_used_as_a_directory_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+            - name: suffix
+        - kind: test_function
+          name: test_core_replay_refuses_a_cancelled_sibling_symlink
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+            - name: form
+        - kind: test_function
+          name: test_relative_hard_linked_packet_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_packet_changed_during_relative_replay_is_rejected
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_packet_below_a_real_parent_directory_is_accepted
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_symlinked_directory_after_the_parent_step_is_refused
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+  scope:
+    - {path: maid_runner/cli/commands/replay.py, reason: "Refuse a packet argument ending in / or /. before Path() drops it; cmd_replay signature unchanged."}
+    - {path: docs/maid_specs.md, reason: "State that E702 compares the locked semantic, trust and verification sections exactly, and that explicit task plan-lock scope limits integrity errors to task manifests."}
+    - {path: maid_runner/docs/maid_specs.md, reason: "Packaged byte-identical copy of docs/maid_specs.md."}
+    - {path: .maid/docs/maid_specs.md, reason: "Project byte-identical copy of docs/maid_specs.md."}
+    - {path: manifests/drafts/122-00-verification-obligations.epic.yaml, reason: "Set metadata.status to completed."}
+    - {path: manifests/drafts/123-00-verification-strength.epic.yaml, reason: "Set metadata.status to completed."}
+    - {path: manifests/drafts/124-00-trust-boundaries.epic.yaml, reason: "Set metadata.status to completed."}
+    - {path: manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml, reason: "Set metadata.status to completed."}
+    - {path: manifests/drafts/126-00-counterexample-repair.epic.yaml, reason: "Set metadata.status to completed."}
+    - {path: manifests/drafts/127-00-state-transition-contracts.epic.yaml, reason: "Set metadata.status to completed."}
+    - {path: manifests/drafts/128-00-contract-dependency-propagation.epic.yaml, reason: "Set metadata.status to completed."}
+  read:
+    - maid_runner/core/counterexamples.py
+    - maid_runner/core/failure_packet.py
+    - maid_runner/core/semantic_contract.py
+    - maid_runner/cli/commands/verify.py
+    - docs/agent-retry-protocol.md
+    - docs/reference/examples.rst
+validate:
+  - uv run python -m pytest -q tests/core/test_locked_contract_drift_and_replay_paths.py
+outcome:
+  status: completed
+  summary: Verify now blocks post-lock changes to locked semantic contracts, trust assumptions and
+    verification requirements with a section-specific E702, and maid replay accepts relative packet
+    paths with parent steps while refusing symlinked, missing, unsearchable or non-directory components.
+    The seven Rattle epic drafts are marked completed.
+  lessons:
+  - lesson_type: test-design
+    summary: A lock snapshot that records a section is not protection until the verify gate compares
+      it. Test each section alone, both removing its last declaration and introducing it, so an
+      implementation that only checks sections when another section is present fails.
+  - lesson_type: implementation
+    summary: Normalize only the compared snapshot sections. Serializing the whole contract to JSON
+      crashed enforcement on YAML-native dates in unrelated test metadata.
+  - lesson_type: security
+    summary: Comparing a lexically normalized path with Path.resolve() misses a sibling symlink
+      cancelled by a parent step and accepts file/.. paths. Walk every component with lstat and
+      confirm the original path reaches the same inode through os.stat.
+  review_notes:
+  - source: maid-plan-review
+    severity: needs-changes
+    summary: Nine Codex gpt-6.3-astra xhigh plan reviews each found further wrong implementations the
+      tests would accept (lexical path equality, per-section diagnostics, root differing from cwd,
+      spec wording, single-section and same-length changes, missing, nested and trailing path forms,
+      core-API refusals, assumption moves, second packet read). Each was closed with a test before
+      the user approved locking.
+  - source: maid-implementation-review
+    severity: needs-changes
+    summary: Round 1 found whole-contract JSON serialization crashing on YAML dates and an empty
+      snapshot skipping the missing-section rule. Round 2 found the empty-snapshot fix still took
+      the legacy hash fallback. Both were fixed through maid plan revise --stash-implementation
+      with fresh red evidence (lock revisions 3 and 4).
+  - source: maid-implementation-review
+    severity: ready
+    summary: Round 3 returned Ready with zero errors across 314 active locks. Its one non-blocker,
+      that test-pin replacement errors (E703) are reported outside task scope, was fixed in the
+      three spec copies.
+  validation:
+  - command: [uv, run, python, -m, pytest, -q, tests/core/test_locked_contract_drift_and_replay_paths.py]
+    status: passed
+    summary: 58 behavioral tests passed; red evidence at lock revision 4 had 37 failed and 21 passed
+      with the implementation stashed.
+  - command: [uv, run, maid, validate, manifests/fix-locked-contract-drift-and-replay-paths.manifest.yaml, --mode, implementation]
+    status: passed
+    summary: Implementation validation passed.
+  - command: [uv, run, maid, validate]
+    status: passed
+    summary: 418 active manifests passed.
+  - command: [uv, run, maid, test]
+    status: passed
+    summary: 343 commands passed.
+  - command: [uv, run, python, -m, pytest, tests/, -q, -n, auto]
+    status: passed
+    summary: 7591 passed, 20 skipped.
+  - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 50a0251b]
+    status: passed
+    summary: Deep verification passed all 11 stages including plan lock and red evidence.
+  completed_at: '2026-12-21T12:05:00+08:00'

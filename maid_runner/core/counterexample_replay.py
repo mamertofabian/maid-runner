@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import stat
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,6 +28,27 @@ class ReplayResult:
     transition: TransitionObservation | None = None
 
 
+def _walk_packet_path(root: Path, packet_path: Path) -> Path:
+    """Resolve parent steps only through real, symlink-free directories."""
+    absolute = packet_path.is_absolute()
+    original = packet_path if absolute else root / packet_path
+    parts = packet_path.parts[1:] if absolute else packet_path.parts
+    current = Path(packet_path.anchor) if absolute else root
+    _check(bool(parts))
+    for index, part in enumerate(parts):
+        last = index == len(parts) - 1
+        if part == "..":
+            _check(not last)
+            current = current.parent
+            continue
+        current = current / part
+        mode = os.lstat(current).st_mode
+        _check(not stat.S_ISLNK(mode) and (last or stat.S_ISDIR(mode)))
+    # The kernel lookup keeps search-permission checks on every original component.
+    _check(os.path.samestat(os.stat(original), os.lstat(current)))
+    return current
+
+
 def replay_counterexample(
     project_root: Path,
     packet_path: Path,
@@ -36,7 +59,7 @@ def replay_counterexample(
     """Check only the selected property, without updating verification state."""
     try:
         root = project_root.resolve(strict=True)
-        path = root / packet_path
+        path = _walk_packet_path(root, packet_path)
         records = read_counterexamples(path)
         matches = [
             item for item in records if item.counterexample_id == counterexample_id

@@ -12,6 +12,9 @@ from maid_runner.core.counterexample_replay import replay_counterexample
 
 def cmd_replay(args: argparse.Namespace) -> int:
     try:
+        # Path() drops a trailing "/" or "/." that the kernel would reject.
+        if str(args.packet).endswith(("/", "/.")):
+            raise ValueError("Packet path names a directory")
         result = replay_counterexample(
             Path.cwd(), Path(args.packet), args.counterexample_id, 30.0, 65536
         )

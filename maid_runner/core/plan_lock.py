@@ -2161,7 +2161,7 @@ def _contract_weakening_detail(
         return "behavioral test entries shrank"
 
     locked_contract = _load_locked_contract(lock_path)
-    if not locked_contract:
+    if locked_contract is None:
         if manifest_hash_matches(lock.manifest_hash, Path(manifest.source_path)):
             return None
         return (
@@ -2172,7 +2172,21 @@ def _contract_weakening_detail(
     current_artifacts = set(current_contract["artifacts"])
     if locked_artifacts - current_artifacts:
         return "declared artifacts shrank"
+    # A section absent from an older snapshot reads as empty, so declarations
+    # added since then fail closed instead of trusting the older lock.
+    for key, label in _LOCKED_CONTRACT_SECTIONS:
+        # Round-trip only this section: tuples become lists as in the lock file.
+        current_section = json.loads(json.dumps(current_contract.get(key, [])))
+        if locked_contract.get(key, []) != current_section:
+            return f"{label} changed after lock; run maid plan revise to approve it"
     return None
+
+
+_LOCKED_CONTRACT_SECTIONS = (
+    ("semantic", "semantic contract"),
+    ("trust", "trust assumptions"),
+    ("verification", "verification requirements"),
+)
 
 
 def _load_locked_contract(lock_path: Path) -> dict | None:
@@ -2559,7 +2573,7 @@ def _lock_error(
             "BEHAVIORAL_TEST_MODIFIED_AFTER_LOCK: behavioral test hash changed"
         ),
         ErrorCode.MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK: (
-            "MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK: manifest contract shrank"
+            "MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK: manifest contract changed after lock"
         ),
         ErrorCode.PLAN_LOCK_STALE: "PLAN_LOCK_STALE: lock references a missing manifest",
         ErrorCode.RED_PHASE_EVIDENCE_MISSING: (
