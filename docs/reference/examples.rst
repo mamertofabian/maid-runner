@@ -141,6 +141,15 @@ with ``--report`` for trusted local inspection. Policy reports use version 2.
 A successful gate returns 0, unmet requirements return 1 and invalid inspection
 input returns 2. Old reports cannot prove newly declared requirements.
 
+Report freshness covers project files, the test command environment, the
+interpreter and validate-command tools. It ignores ``SHLVL``, ``_`` and
+``OLDPWD``, which can differ between equivalent shell invocations such as
+piped and unpiped commands; tests that read those variables are not
+protected by freshness. The interpreter is identified by its resolved path,
+content and resolved environment prefix, so ``python`` and ``python3`` links
+to one binary match when they belong to the same environment. Reports saved by
+runners before this rule are stale once and must be regenerated.
+
 Trust assumptions
 -----------------
 

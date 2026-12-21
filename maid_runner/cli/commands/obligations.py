@@ -207,13 +207,20 @@ def _fingerprint_inputs(manifest, commands):
             if path.is_symlink() or not path.is_file():
                 return None
             files[path.as_posix()] = _file_hash(path)
-    tools = {sys.executable}
+    tools = set()
     for command in commands:
         resolved = _tool_paths(_resolve_command(command))
         if not resolved:
             return None
         tools.update(resolved)
-    environment = _test_command_environment()
+    environment = {
+        name: value
+        for name, value in _test_command_environment().items()
+        if name not in _SHELL_BOOKKEEPING_VARIABLES
+    }
+    # Canonical interpreter identity: python and python3 symlinks to one binary
+    # match, while a venv and its base Python differ through the prefix.
+    interpreter = os.path.realpath(sys.executable)
     return _digest(
         [
             __version__,
@@ -223,8 +230,14 @@ def _fingerprint_inputs(manifest, commands):
             _file_hash(Path(manifest.source_path)),
             environment,
             {p: _file_hash(Path(p)) for p in tools},
+            [interpreter, _file_hash(Path(interpreter)), os.path.realpath(sys.prefix)],
         ]
     )
+
+
+# Shell state that changes between equivalent invocations (pipelines, launchers).
+# Test commands still receive these; only report freshness ignores them.
+_SHELL_BOOKKEEPING_VARIABLES = frozenset({"SHLVL", "_", "OLDPWD"})
 
 
 def _record(row):
