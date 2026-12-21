@@ -191,14 +191,7 @@ def _observe(plan, target, cls, values):
     except Exception:
         if type(obj) is not cls or _fixture(plan, target) is not cls:
             raise _Unsupported
-        return TransitionObservation(
-            initial,
-            arguments,
-            (None,) * len(fields),
-            None,
-            "exception",
-            _rule_ids(plan.artifact.contract),
-        )
+        return None, (None,) * len(fields), "exception"
     if type(obj) is not cls or _fixture(plan, target) is not cls:
         raise _Unsupported
     after = obj if cls is dict else object.__getattribute__(obj, "__dict__")
@@ -208,10 +201,7 @@ def _observe(plan, target, cls, values):
         raise _Unsupported
     final = tuple(_scalar(after.get(f.name), f.type) for f in fields)
     result = _scalar(result, plan.artifact.returns)
-    ids = failed_transition_rules(plan, initial, arguments, final, result)
-    return TransitionObservation(
-        initial, arguments, final, result, _reason(final, result, ids), ids
-    )
+    return result, final, None
 
 
 def _affected(plan, key, witness):

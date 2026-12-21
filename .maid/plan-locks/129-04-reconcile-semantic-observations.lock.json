@@ -1,0 +1,242 @@
+{
+  "manifest_path": "manifests/129-04-reconcile-semantic-observations.manifest.yaml",
+  "manifest_hash": "sha256-contract:6326837535a627753cb73bcf64ccc16a608317a04c53176d512477f3fbe6db42",
+  "test_hashes": {
+    "tests/cli/test_enforce_semantic_verification.py": "sha256-pyast:v2:618f187a272c8035acc272097ed7cbebf24119db9366dad9f56759a4926ee966",
+    "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+    "tests/cli/test_reconcile_semantic_observations.py": "sha256-pyast:v2:8a0e6ef89f04275673729071220f9be81607ffd69a73ad965a133b8c82004b57"
+  },
+  "created_at": "2026-12-21T11:25:37.278297+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:98a4ea14c4d51018319fa3db1e8c04c532f081c5ea883fea09f8069dd51afb4e",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_semantic_verification.py": "sha256-pyast:v2:618f187a272c8035acc272097ed7cbebf24119db9366dad9f56759a4926ee966",
+        "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+        "tests/cli/test_reconcile_semantic_observations.py": "sha256-pyast:v2:8a0e6ef89f04275673729071220f9be81607ffd69a73ad965a133b8c82004b57"
+      },
+      "revised_at": "2026-12-21T11:26:29.135911+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/129-04-reconcile-semantic-observations.manifest.yaml -> manifests/129-04-reconcile-semantic-observations.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T11:26:28.817011+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_reconcile_semantic_observations.py tests/cli/test_enforce_semantic_verification.py tests/cli/test_report_and_replay_state_transitions.py",
+        "exit_code": 1,
+        "output_tail": "\n    def test_contradictory_missing_duplicate_and_stale_checks_are_rejected(tmp_path):\n>       from maid_runner.core.semantic_reconciliation import validate_semantic_check\nE       ModuleNotFoundError: No module named 'maid_runner.core.semantic_reconciliation'\n\ntests/cli/test_reconcile_semantic_observations.py:98: ModuleNotFoundError\n_____ test_strategy_and_domain_substitution_cannot_discharge_requirements ______\n\ntmp_path = PosixPath('/tmp/pytest-of-atomrem/pytest-4826/test_strategy_and_domain_subst0')\n\n    def test_strategy_and_domain_substitution_cannot_discharge_requirements(tmp_path):\n>       from maid_runner.core.semantic_reconciliation import validate_semantic_check\nE       ModuleNotFoundError: No module named 'maid_runner.core.semantic_reconciliation'\n\ntests/cli/test_reconcile_semantic_observations.py:152: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/cli/test_reconcile_semantic_observations.py::test_shared_source_keeps_distinct_owner_and_property_ids\nFAILED tests/cli/test_reconcile_semantic_observations.py::test_contradictory_missing_duplicate_and_stale_checks_are_rejected\nFAILED tests/cli/test_reconcile_semantic_observations.py::test_strategy_and_domain_substitution_cannot_discharge_requirements\n3 failed, 32 passed in 51.32s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:arg=check:type=SemanticCheck:default=None",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:arg=obligations:type=tuple[VerificationObligation, ...]:default=None",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:arg=owner:type=str:default=None",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:arg=plan:type=PreparedSemanticContract | PreparedTransition:default=None",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:arg=source_digest:type=str:default=None",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:kind=function",
+      "maid_runner/core/semantic_reconciliation.py:function:validate_semantic_check:returns=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_contradictory_missing_duplicate_and_stale_checks_are_rejected",
+      "tests/cli/test_reconcile_semantic_observations.py:test_contradictory_missing_duplicate_and_stale_checks_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_contradictory_missing_duplicate_and_stale_checks_are_rejected:kind=test_function",
+      "tests/cli/test_reconcile_semantic_observations.py:test_fail_fast_and_mixed_requirements_keep_trust_and_packet_scope",
+      "tests/cli/test_reconcile_semantic_observations.py:test_fail_fast_and_mixed_requirements_keep_trust_and_packet_scope:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_fail_fast_and_mixed_requirements_keep_trust_and_packet_scope:kind=test_function",
+      "tests/cli/test_reconcile_semantic_observations.py:test_python_only_cli_and_legacy_reports_retain_identity",
+      "tests/cli/test_reconcile_semantic_observations.py:test_python_only_cli_and_legacy_reports_retain_identity:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_python_only_cli_and_legacy_reports_retain_identity:kind=test_function",
+      "tests/cli/test_reconcile_semantic_observations.py:test_saved_inspection_is_passive_and_preserves_disclosure",
+      "tests/cli/test_reconcile_semantic_observations.py:test_saved_inspection_is_passive_and_preserves_disclosure:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_saved_inspection_is_passive_and_preserves_disclosure:kind=test_function",
+      "tests/cli/test_reconcile_semantic_observations.py:test_shared_source_keeps_distinct_owner_and_property_ids",
+      "tests/cli/test_reconcile_semantic_observations.py:test_shared_source_keeps_distinct_owner_and_property_ids:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_shared_source_keeps_distinct_owner_and_property_ids:kind=test_function",
+      "tests/cli/test_reconcile_semantic_observations.py:test_strategy_and_domain_substitution_cannot_discharge_requirements",
+      "tests/cli/test_reconcile_semantic_observations.py:test_strategy_and_domain_substitution_cannot_discharge_requirements:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_reconcile_semantic_observations.py:test_strategy_and_domain_substitution_cannot_discharge_requirements:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/semantic_reconciliation.py",
+        "tests/cli/test_reconcile_semantic_observations.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verify_summary.py",
+        "manifests/drafts/129-00-semantic-backend-boundary.epic.yaml",
+        "tests/cli/test_enforce_semantic_verification.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/core/verification_requirements.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/semantic_reconciliation.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "validate_semantic_check",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "str"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract | PreparedTransition"
+                },
+                {
+                  "name": "obligations",
+                  "type": "tuple[VerificationObligation, ...]"
+                },
+                {
+                  "name": "source_digest",
+                  "type": "str"
+                },
+                {
+                  "name": "check",
+                  "type": "SemanticCheck"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_reconcile_semantic_observations.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_shared_source_keeps_distinct_owner_and_property_ids",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_contradictory_missing_duplicate_and_stale_checks_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_strategy_and_domain_substitution_cannot_discharge_requirements",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_saved_inspection_is_passive_and_preserves_disclosure",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fail_fast_and_mixed_requirements_keep_trust_and_packet_scope",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_python_only_cli_and_legacy_reports_retain_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/129-00-semantic-backend-boundary.epic.yaml",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/verify_summary.py",
+        "tests/cli/test_enforce_semantic_verification.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Validate raw checks before publishing property statuses and block inconsistent live evidence."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Apply the same binding after decoding with current policy while retaining report envelope and disclosure checks."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_semantic_verification.py",
+      "tests/cli/test_reconcile_semantic_observations.py",
+      "tests/cli/test_report_and_replay_state_transitions.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_reconcile_semantic_observations.py tests/cli/test_enforce_semantic_verification.py tests/cli/test_report_and_replay_state_transitions.py"
+    ],
+    "acceptance_commands": []
+  }
+}

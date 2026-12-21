@@ -20,7 +20,7 @@ from pathlib import Path
 
 from ._test_command_execution import _descendant_ownership_supported, _run_test_command
 from .manifest import _artifact_to_dict, _parse_artifact
-from .semantic_contract import _validate_target, semantic_contract_digest
+from .semantic_contract import _MIN, _MAX, _validate_target, semantic_contract_digest
 from .semantic_expressions import (
     PreparedSemanticContract,
     accepts_semantic_inputs,
@@ -107,7 +107,8 @@ def validate_exhaustive_evidence(
 ) -> None:
     """Check structural and witness invariants without importing the target."""
     if (
-        plan.artifact.contract.mode != "pure"
+        plan.artifact.contract is None
+        or plan.artifact.contract.mode != "pure"
         or plan.artifact.contract.strategy != "exhaustive"
     ):
         raise ValueError("Expected exhaustive contract")
@@ -321,79 +322,21 @@ def _load_function(source, path, plan):
     return target
 
 
-def _observe(plan, target, inputs):
-    try:
-        result = target(*inputs)
-    except Exception:
-        return None, "exception", None
-    try:
-        failed = failed_postconditions(plan, inputs, result)
-    except ValueError as exc:
-        if str(exc) not in ("wrong-result-type", "result-out-of-range"):
-            raise
-        return None, str(exc), None
-    return result, "violation", failed
+def _python_observer(plan, target):
+    expected = int if plan.artifact.returns == "int" else bool
 
-
-def _enumerate(plan, target, base, save, transition, fixture=None):
-
-    domains = plan._domains if fixture is not None else _domain_values(plan)
-    accepts = transition._accepts if fixture is not None else accepts_semantic_inputs
-    excluded = checked = violating = 0
-    rows = {r.property_id: r for r in base.properties}
-
-    def report(complete, diagnostic):
-        status = (
-            "inconclusive" if diagnostic else "failed" if violating else "satisfied"
-        )
-        return replace(
-            base,
-            checked=checked,
-            eligible=checked,
-            excluded=excluded,
-            violating=violating,
-            passed=checked - violating,
-            properties=tuple(rows.values()),
-            status=status,
-            complete=complete,
-            diagnostic=diagnostic,
-        )
-
-    for inputs in itertools.product(*domains):
+    def observe(inputs):
         try:
-            if not accepts(plan, inputs):
-                excluded += 1
-                continue
-            if fixture is not None:
-                witness = transition._observe(plan, target, fixture, inputs)
-                failed = witness.failed_ids
-            else:
-                actual, reason, failed = _observe(plan, target, inputs)
-                witness = SemanticWitness(inputs, actual, reason)
-        except OverflowError:
-            return report(False, "predicate-overflow")
-        checked += 1
-        if failed is None:
-            failed = tuple(rows)
-        if failed:
-            violating += 1
-            first = False
-            for key in failed:
-                old = rows[key]
-                first |= old.first_failure is None
-                rows[key] = replace(
-                    old,
-                    violations=old.violations + 1,
-                    first_failure=old.first_failure or witness,
-                )
-                if fixture is not None and old.first_failure is None:
-                    rows[key] = replace(
-                        rows[key],
-                        affected_fields=transition._affected(plan, key, witness),
-                    )
-            if first or checked % 1024 == 0:
-                save(report(False, "interrupted"))
-    return report(True, None if checked else "empty-domain")
+            result = target(*inputs)
+        except Exception:
+            return None, (), "exception"
+        if type(result) is not expected:
+            return None, (), "wrong-result-type"
+        if expected is int and not _MIN <= result <= _MAX:
+            return None, (), "result-out-of-range"
+        return result, (), None
+
+    return observe
 
 
 def _project_imports(startup_modules):
@@ -416,6 +359,13 @@ def _project_imports(startup_modules):
 
 
 def _worker(request, response, startup_modules):
+    from .semantic_invocation import (
+        _prepare_cases,
+        _judge_scalar,
+        _judge_transition,
+    )
+    from functools import partial
+
     data = json.loads(Path(request).read_bytes())
     from .transition_contract import prepare_transition
     from . import transition_execution as transition
@@ -447,7 +397,16 @@ def _worker(request, response, startup_modules):
     if base.source_digest != data["digest"]:
         save(replace(base, status="inconclusive", diagnostic="stale"))
         return
+
+    if not sampled and "inputs" not in data:
+        evaluate = _prepare_cases(plan, base)
+    # -B stops writes but still reads timestamp-matched stale bytecode.
+    # Use an empty cache for every project import, including those made by
+    # the optional generator. Keep project precedence identical across modes.
+    sys.pycache_prefix = str(Path(request).parent / "pycache")
     _project_imports(startup_modules)
+    if sampled:
+        return generated._generate(plan, path, source, base, save, request)
     if mutable:
         if "inputs" in data:
             inputs = tuple(data["inputs"])
@@ -457,9 +416,10 @@ def _worker(request, response, startup_modules):
             return save(base)
         try:
             cls = transition._fixture(plan, target)
+            observe = partial(transition._observe, plan, target, cls)
             if "inputs" in data:
-                return save(transition._observe(plan, target, cls, inputs))
-            return save(_enumerate(plan, target, base, save, transition, cls))
+                return save(_judge_transition(plan, inputs, observe(inputs)))
+            return save(evaluate(observe, save))
         except transition._Unsupported:
             return save(base)
     if "inputs" in data:
@@ -469,18 +429,17 @@ def _worker(request, response, startup_modules):
         target = _load_function(source, path, plan)
         if target is None:
             raise ValueError
-        value, reason, failed = _observe(plan, target, inputs)
+        value, reason, failed = _judge_scalar(
+            plan, inputs, _python_observer(plan, target)(inputs)
+        )
         save(
             SemanticWitness(
                 inputs, value, reason if failed is None or failed else "satisfied"
             )
         )
         return
-    if sampled:
-        generated._generate(plan, path, source, base, save, request)
-        return
     target = _load_function(source, path, plan)
-    save(base if target is None else _enumerate(plan, target, base, save, transition))
+    save(base if target is None else evaluate(_python_observer(plan, target), save))
 
 
 def _decode_evidence(data):
@@ -514,7 +473,7 @@ def run_exhaustive_check(
     output_limit_bytes: int,
 ) -> ExhaustiveEvidence:
     """Run a bounded, fresh interpreter per target with a separate result channel."""
-    if plan.artifact.contract.mode != "pure":
+    if plan.artifact.contract is None or plan.artifact.contract.mode != "pure":
         raise ValueError("Expected scalar contract")
     if plan.artifact.contract.strategy != "exhaustive":
         raise ValueError("Expected exhaustive contract")

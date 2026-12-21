@@ -551,7 +551,6 @@ def _read_semantics(report, policies, requirements):
     )
     from maid_runner.core.semantic_execution import (
         _decode_evidence,
-        validate_exhaustive_evidence,
     )
 
     if not any(r.obligation.property_id for r in requirements):
@@ -570,7 +569,6 @@ def _read_semantics(report, policies, requirements):
         if target.plan.artifact.contract.state:
             from maid_runner.core.transition_execution import (
                 _decode,
-                validate_transition_evidence,
             )
             from maid_runner.core.counterexamples import _may_disclose
 
@@ -590,26 +588,22 @@ def _read_semantics(report, policies, requirements):
             evidence = _decode(raw)
             if evidence.violating and not _may_disclose(Path.cwd(), target):
                 raise ValueError("Transition evidence not approved")
-            validate_transition_evidence(target.plan, evidence)
+
         elif target.plan.artifact.contract.strategy == "generated":
             from maid_runner.core.generated_evidence import (
                 _decode_generated,
-                validate_generated_evidence,
             )
 
             evidence = _decode_generated(item["evidence"])
-            validate_generated_evidence(target.plan, evidence)
+
         else:
             evidence = _decode_evidence(item["evidence"])
-            validate_exhaustive_evidence(target.plan, evidence)
+
         source = Path(target.path)
-        if (
-            evidence.file_path != target.path
-            or not source.resolve().is_relative_to(Path.cwd())
-            or evidence.source_digest != "sha256:" + _file_hash(source)
-        ):
+        if not source.resolve().is_relative_to(Path.cwd()):
             raise ValueError("Stale semantic source")
         check = target.check(evidence)
+        target.validate(check, "sha256:" + _file_hash(source))
         if _digest(_semantic_data(check)) != _digest(item):
             raise ValueError("Invalid semantic identity")
         for row, prop in zip(target.obligations, evidence.properties, strict=True):

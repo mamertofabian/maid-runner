@@ -11,6 +11,8 @@ from .chain import _resolve_artifact_replacements
 from .obligation_evidence import expected_obligations, reconcile_obligations
 from .result import VerificationResult, SemanticCheck
 from .generated_evidence import GeneratedEvidence, run_generated_check
+from .semantic_reconciliation import _method_and_domains, validate_semantic_check
+from .semantic_backend import resolve_semantic_backend
 from .semantic_contract import semantic_contract_digest
 from .semantic_execution import run_exhaustive_check, _source_digest
 from .transition_contract import PreparedTransition, prepare_transition, _rule_ids
@@ -118,7 +120,7 @@ def resolve_verification_requirements(
     manifest = _filter_files(manifest, lambda f, a: True)
     defaults = resolve_verify_profile(profile).defaults if profile else {}
     owners = defaultdict(set)
-    artifacts = defaultdict(set)
+    artifacts: dict[tuple, set[str]] = defaultdict(set)
     root = f"manifest:{manifest.source_path}"
     for stage in stages:
         if defaults.get({"plan_lock": "require_plan_lock"}.get(stage, stage)):
@@ -130,6 +132,7 @@ def resolve_verification_requirements(
     for kind in manifest.verification_require:
         for stage in _STAGE_KINDS.get(kind, ()):
             owners[stage].add(root)
+    unsupported = set()
     eligible = 0
     extras = []
     for spec in manifest.all_file_specs:
@@ -149,6 +152,11 @@ def resolve_verification_requirements(
                     kind == "property" and art.contract is not None
                 ):
                     origins.add(local)
+                if origins and (
+                    not production
+                    or resolve_semantic_backend(spec.path, art, kind) is None
+                ):
+                    unsupported.add((*identity, rule))
                 if kind == "property" and art.contract is not None:
                     origins.add(f"contract:{spec.path}:{art.contract_key()}")
 
@@ -161,6 +169,7 @@ def resolve_verification_requirements(
                                 file_path=spec.path,
                                 artifact_kind=art.kind.value,
                                 qualified_name=art.qualified_name,
+                                signature=art.signature,
                                 property_id=rule_id,
                                 requirement=f"{art.qualified_name} ensures {rule_id}",
                                 required=True,
@@ -216,20 +225,19 @@ def resolve_verification_requirements(
         elif row.scope == "manifest":
             origins = {root}
         else:
-            origins = artifacts[
-                (
-                    row.file_path,
-                    row.artifact_kind,
-                    row.qualified_name,
-                    row.signature,
-                    row.rule,
-                )
-            ]
+            key = (
+                row.file_path,
+                row.artifact_kind,
+                row.qualified_name,
+                row.signature,
+                row.rule,
+            )
+            origins = artifacts[key]
             if origins and row.status != "unsupported":
                 row = replace(
                     row, required=True, status="pending", source=None, diagnostic=None
                 )
-                if not row.file_path.endswith(".py"):
+                if key in unsupported:
                     row = _unsupported(row)
         if not in_test_scope:
             row = replace(
@@ -278,34 +286,19 @@ class _SemanticTarget:
     obligations: tuple[VerificationObligation, ...]
 
     def check(self, evidence):
-        if isinstance(self.plan, PreparedTransition):
-            return SemanticCheck(
-                self.owner,
-                self.plan.artifact.name,
-                "transition",
-                tuple(
-                    (name, domain[0], domain[-1])
-                    for name, domain in zip(
-                        self.plan.slot_names, self.plan._domains, strict=True
-                    )
-                ),
-                tuple(o.obligation_id for o in self.obligations),
-                evidence,
-            )
-        bounds = {
-            d.parameter: (d.minimum, d.maximum)
-            for d in self.plan.artifact.contract.domains
-        }
+        method, domains = _method_and_domains(self.plan)
         return SemanticCheck(
             self.owner,
             self.plan.artifact.name,
-            self.plan.artifact.contract.strategy,
-            tuple(
-                (a.name, *bounds.get(a.name, (False, True)))
-                for a in self.plan.artifact.args
-            ),
+            method,
+            domains,
             tuple(o.obligation_id for o in self.obligations),
             evidence,
+        )
+
+    def validate(self, check, source_digest):
+        validate_semantic_check(
+            self.owner, self.path, self.plan, self.obligations, source_digest, check
         )
 
 
@@ -314,15 +307,21 @@ def _semantic_targets(manifests, requirements):
     index = defaultdict(list)
     for r in requirements:
         row = r.obligation
-        if row.property_id and row.required:
-            index[row.manifest_path, row.file_path, row.qualified_name].append(row)
+        if (
+            row.property_id
+            and row.required
+            and not (row.status == "unsupported" and row.source == "plan")
+        ):
+            index[
+                row.manifest_path, row.file_path, row.qualified_name, row.signature
+            ].append(row)
     for m in manifests:
         for spec in m.all_file_specs:
             path = Path(spec.path).as_posix()
             for art in spec.artifacts:
                 if art.contract is None:
                     continue
-                rows = index.get((m.source_path, path, art.name))
+                rows = index.get((m.source_path, path, art.name, art.signature))
                 if not rows:
                     continue
                 yield _SemanticTarget(
@@ -408,10 +407,10 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
                 consistent = False
                 break
         evidence = cache[key]
-        if (
-            evidence.source_digest != baseline[target.path]
-            or evidence.contract_digest != key[2]
-        ):
+        check = target.check(evidence)
+        try:
+            target.validate(check, baseline[target.path])
+        except ValueError:
             consistent = False
             break
         if isinstance(target.plan, PreparedTransition) and evidence.violating:
@@ -425,7 +424,8 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
                         replace(p, first_failure=None) for p in evidence.properties
                     ),
                 )
-        checks.append(target.check(evidence))
+                check = replace(check, evidence=evidence)
+        checks.append(check)
         if fail_fast and evidence.status != "satisfied":
             break
     fresh = consistent and current()
@@ -553,7 +553,7 @@ class _RequirementRun:
 
         current = fresh()
         expected = []
-        observed = []
+        observed: list[VerificationRequirement] = []
         origins = tuple(
             ()
             for stage in result.stages

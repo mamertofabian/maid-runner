@@ -1,11 +1,14 @@
 # manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 # Planning inventory only. Write behavioral tests and capture red evidence before promotion.
 schema: '2'
 goal: Bind live and saved semantic observations to the exact approved requirements
 type: feature
-created: '2026-12-21T18:00:00+08:00'
+created: '2026-12-21T11:26:29Z'
 metadata:
-  status: planning
   priority: high
   epic: 129-00-semantic-backend-boundary
   tags:
@@ -96,11 +99,9 @@ files:
       - name: tmp_path
   scope:
   - path: maid_runner/core/verification_requirements.py
-    reason: Validate raw checks before publishing property statuses and block inconsistent live
-      evidence.
+    reason: Validate raw checks before publishing property statuses and block inconsistent live evidence.
   - path: maid_runner/cli/commands/obligations.py
-    reason: Apply the same binding after decoding with current policy while retaining report
-      envelope and disclosure checks.
+    reason: Apply the same binding after decoding with current policy while retaining report envelope and disclosure checks.
   read:
   - manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
   - maid_runner/core/semantic_backend.py
@@ -118,4 +119,103 @@ files:
   - tests/cli/test_report_and_replay_state_transitions.py
   - tools/semantic_parity.py
 validate:
-- uv run python -m pytest -q tests/cli/test_reconcile_semantic_observations.py
+- uv run python -m pytest -q tests/cli/test_reconcile_semantic_observations.py tests/cli/test_enforce_semantic_verification.py tests/cli/test_report_and_replay_state_transitions.py
+outcome:
+  status: completed
+  summary: Bound raw live evidence and decoded saved checks to independent planned identities before
+    reconciliation, with strict scalar domain comparison.
+  lessons:
+  - lesson_type: test-design
+    summary: Test mutated report contents with a recomputed envelope as well as malformed live producer
+      output.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted reconciliation across all three strategies. Reviewer rejected
+      485 mutated observations and 15 altered reports.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_reconcile_semantic_observations.py
+    - tests/cli/test_enforce_semantic_verification.py
+    - tests/cli/test_report_and_replay_state_transitions.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/129-04-reconcile-semantic-observations.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 424 active manifests passed, 383 superseded.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - b5b309a9
+    status: passed
+    summary: Deep profile recommended, human gate expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - b5b309a9
+    status: passed
+    summary: All 11 stages passed with one nonblocking E307 warning for the CJS bridge.
+  completed_at: '2026-12-21T19:30:38+08:00'
+  rationale: Linux x86_64 6.8, CPython 3.12.15, MAID 2.30.1, Hypothesis 6.177.1. Runner working
+    tree over b5b309a9. Each pair shows three cold (recreated fixture) and three immediate warm
+    runs as (median, min, max seconds, peak KiB), then separate post-warm strace counts [successful
+    execve, Node, manifest opens]. OS cache retained. Clean b5b309a9 clone for maid assess --since
+    HEAD. Separate temporary parity projects for maid validate, verify --profile handoff or deep
+    (locked fixed maximum), verify --json for faulty maximum/generated and passing withdrawal, and
+    replay --json after repair. Fixture verification used --no-changed-scope. Expected failures
+    checked. validate [(0.2, 0.19, 0.2, 41044.0), (0.2, 0.19, 0.2, 41084.0)] [1, 0, 1]; handoff
+    [(0.72, 0.72, 0.73, 41840.0), (0.73, 0.71, 0.86, 41492.0)] [15, 0, 15]; deep [(2.23, 2.1, 2.26,
+    46288.0), (2.1, 2.06, 2.2, 46912.0)] [37, 0, 21]; maximum [(0.78, 0.76, 0.88, 41552.0), (0.76,
+    0.76, 0.81, 41428.0)] [11, 0, 9]; generated [(0.72, 0.71, 0.73, 44904.0), (0.72, 0.71, 0.74,
+    44668.0)] [11, 0, 9]; withdrawal [(0.57, 0.57, 0.62, 41472.0), (0.56, 0.55, 0.59, 41204.0)]
+    [11, 0, 9]; replay [(0.34, 0.34, 0.35, 40960.0), (0.34, 0.34, 0.34, 40960.0)] [3, 0, 4]; assess
+    [(17.39, 17.28, 17.45, 466652.0), (17.81, 17.22, 17.89, 466472.0)] [18, 0, 7272] Compared with
+    129-01, identical startup and manifest-open counts. Generated verification rose from 0.61/0.62
+    to 0.72/0.72 seconds. A separate seven-run Hypothesis import probe measured 0.081 seconds cached
+    and 0.331 seconds with an empty bytecode prefix. Keep source freshness and collision behavior
+    ahead of startup savings.

@@ -1,0 +1,321 @@
+{
+  "manifest_path": "manifests/129-03-separate-semantic-invocation.manifest.yaml",
+  "manifest_hash": "sha256-contract:6b487b0902874cdd8c632aa34f786600f2ffc38ec4a7703c7869f07f876e43c0",
+  "test_hashes": {
+    "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+    "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+    "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+    "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef"
+  },
+  "created_at": "2026-12-21T11:11:49.060873+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7f0d783925f8650dd84b5b2a802594fa80624152ada0a2ca88eec5b2caabe349",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:631ccf90f901acf9a2f433652c32ac90db5c56a3c0b0c130ef9f7d05a4675d13"
+      },
+      "revised_at": "2026-12-21T11:12:15.423104+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/129-03-separate-semantic-invocation.manifest.yaml -> manifests/129-03-separate-semantic-invocation.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6b487b0902874cdd8c632aa34f786600f2ffc38ec4a7703c7869f07f876e43c0",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:631ccf90f901acf9a2f433652c32ac90db5c56a3c0b0c130ef9f7d05a4675d13"
+      },
+      "revised_at": "2026-12-21T11:16:50.977875+00:00",
+      "reason": "Reject impossible boolean error observations and distinguish adapter failures from predicate overflow",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6b487b0902874cdd8c632aa34f786600f2ffc38ec4a7703c7869f07f876e43c0",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:d520e27366a0bf5abaa58cbb4e969a577b0041d79c4267fbff385632b727a00b"
+      },
+      "revised_at": "2026-12-21T11:19:40.898319+00:00",
+      "reason": "Preserve baseline availability diagnostics when local modules shadow generated backend imports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6b487b0902874cdd8c632aa34f786600f2ffc38ec4a7703c7869f07f876e43c0",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:f5c9dff345eadfe01372a48c0114f9226ef368960725cbb610983716d86c1a41"
+      },
+      "revised_at": "2026-12-21T11:22:23.931538+00:00",
+      "reason": "Preserve transition identity under unrelated project module collisions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T11:22:50.445374+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_separate_semantic_invocation.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_generate_bounded_property_evidence.py tests/core/test_execute_isolated_state_transitions.py",
+        "exit_code": 1,
+        "output_tail": "        )\n        before = cache.read_bytes()\n        body = \"from provider import OFFSET; return x+OFFSET\"\n        assert _run(tmp_path, body).status == \"satisfied\"\n        dep.write_text(\"OFFSET = 1\\n\")\n        os.utime(dep, ns=(original.st_atime_ns, original.st_mtime_ns))\n        changed = _run(tmp_path, body)\n>       assert changed.status == \"failed\" and changed.violating == 4\nE       AssertionError: assert ('satisfied' == 'failed'\nE         \nE         - failed\nE         + satisfied)\n\ntests/core/test_separate_semantic_invocation.py:360: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_separate_semantic_invocation.py::test_injected_observations_preserve_eligible_order_counts_and_first_witness\nFAILED tests/core/test_separate_semantic_invocation.py::test_transition_observations_attribute_shape_and_preservation_independently\nFAILED tests/core/test_separate_semantic_invocation.py::test_malformed_and_untyped_observations_cannot_pass\nFAILED tests/core/test_separate_semantic_invocation.py::test_worker_reloads_same_size_dependency_with_matching_timestamp\n4 failed, 51 passed in 26.31s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/129-01-python-semantic-parity.lock.json",
+      ".maid/plan-locks/129-02-resolve-semantic-capabilities.lock.json",
+      "maid_runner/core/semantic_backend.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/verification_requirements.py",
+      "manifests/129-01-python-semantic-parity.manifest.yaml",
+      "manifests/129-02-resolve-semantic-capabilities.manifest.yaml",
+      "manifests/drafts/129-01-python-semantic-parity.manifest.yaml",
+      "manifests/drafts/129-02-resolve-semantic-capabilities.manifest.yaml",
+      "manifests/drafts/129-04-reconcile-semantic-observations.manifest.yaml",
+      "tests/cli/test_python_semantic_parity.py",
+      "tests/core/test_resolve_semantic_capabilities.py",
+      "tools/semantic_parity.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases",
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases:arg=base:type=ExhaustiveEvidence | TransitionEvidence:default=None",
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases:arg=observe:type=Callable[[tuple[int | bool, ...]], tuple[int | bool | None, tuple[int | bool | None, ...], str | None]]:default=None",
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases:arg=plan:type=PreparedSemanticContract | PreparedTransition:default=None",
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases:arg=save:type=Callable[[ExhaustiveEvidence | TransitionEvidence], None]:default=None",
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases:kind=function",
+      "maid_runner/core/semantic_invocation.py:function:evaluate_semantic_cases:returns=ExhaustiveEvidence | TransitionEvidence",
+      "tests/core/test_separate_semantic_invocation.py:test_fresh_state_and_return_errors_keep_independent_rules",
+      "tests/core/test_separate_semantic_invocation.py:test_fresh_state_and_return_errors_keep_independent_rules:arg=tmp_path:type=None:default=None",
+      "tests/core/test_separate_semantic_invocation.py:test_fresh_state_and_return_errors_keep_independent_rules:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_generated_reduction_and_replay_keep_first_witnesses",
+      "tests/core/test_separate_semantic_invocation.py:test_generated_reduction_and_replay_keep_first_witnesses:arg=tmp_path:type=None:default=None",
+      "tests/core/test_separate_semantic_invocation.py:test_generated_reduction_and_replay_keep_first_witnesses:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_ineligible_and_overflow_cases_preserve_partial_counts",
+      "tests/core/test_separate_semantic_invocation.py:test_ineligible_and_overflow_cases_preserve_partial_counts:arg=tmp_path:type=None:default=None",
+      "tests/core/test_separate_semantic_invocation.py:test_ineligible_and_overflow_cases_preserve_partial_counts:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_injected_observations_preserve_eligible_order_counts_and_first_witness",
+      "tests/core/test_separate_semantic_invocation.py:test_injected_observations_preserve_eligible_order_counts_and_first_witness:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_malformed_and_untyped_observations_cannot_pass",
+      "tests/core/test_separate_semantic_invocation.py:test_malformed_and_untyped_observations_cannot_pass:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_python_errors_remain_distinct_from_invalid_returns",
+      "tests/core/test_separate_semantic_invocation.py:test_python_errors_remain_distinct_from_invalid_returns:arg=tmp_path:type=None:default=None",
+      "tests/core/test_separate_semantic_invocation.py:test_python_errors_remain_distinct_from_invalid_returns:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_transition_observations_attribute_shape_and_preservation_independently",
+      "tests/core/test_separate_semantic_invocation.py:test_transition_observations_attribute_shape_and_preservation_independently:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_worker_imports_limits_and_cleanup_remain_isolated",
+      "tests/core/test_separate_semantic_invocation.py:test_worker_imports_limits_and_cleanup_remain_isolated:arg=tmp_path:type=None:default=None",
+      "tests/core/test_separate_semantic_invocation.py:test_worker_imports_limits_and_cleanup_remain_isolated:kind=test_function",
+      "tests/core/test_separate_semantic_invocation.py:test_worker_reloads_same_size_dependency_with_matching_timestamp",
+      "tests/core/test_separate_semantic_invocation.py:test_worker_reloads_same_size_dependency_with_matching_timestamp:arg=tmp_path:type=None:default=None",
+      "tests/core/test_separate_semantic_invocation.py:test_worker_reloads_same_size_dependency_with_matching_timestamp:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/semantic_invocation.py",
+        "tests/core/test_separate_semantic_invocation.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/transition_contract.py",
+        "manifests/drafts/129-00-semantic-backend-boundary.epic.yaml",
+        "tests/core/test_execute_isolated_state_transitions.py",
+        "tests/core/test_generate_bounded_property_evidence.py",
+        "tests/core/test_run_exhaustive_semantic_checks.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/transition_execution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/semantic_invocation.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "evaluate_semantic_cases",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract | PreparedTransition"
+                },
+                {
+                  "name": "base",
+                  "type": "ExhaustiveEvidence | TransitionEvidence"
+                },
+                {
+                  "name": "observe",
+                  "type": "Callable[[tuple[int | bool, ...]], tuple[int | bool | None, tuple[int | bool | None, ...], str | None]]"
+                },
+                {
+                  "name": "save",
+                  "type": "Callable[[ExhaustiveEvidence | TransitionEvidence], None]"
+                }
+              ],
+              "returns": "ExhaustiveEvidence | TransitionEvidence"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_separate_semantic_invocation.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_injected_observations_preserve_eligible_order_counts_and_first_witness"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_transition_observations_attribute_shape_and_preservation_independently"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_and_untyped_observations_cannot_pass"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_python_errors_remain_distinct_from_invalid_returns",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ineligible_and_overflow_cases_preserve_partial_counts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_reduction_and_replay_keep_first_witnesses",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fresh_state_and_return_errors_keep_independent_rules",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worker_imports_limits_and_cleanup_remain_isolated",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worker_reloads_same_size_dependency_with_matching_timestamp",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/129-00-semantic-backend-boundary.epic.yaml",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/counterexample_replay.py",
+        "tests/core/test_run_exhaustive_semantic_checks.py",
+        "tests/core/test_generate_bounded_property_evidence.py",
+        "tests/core/test_execute_isolated_state_transitions.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Bind the worker callable and separate eligibility, invocation and postcondition evaluation across enumeration and replay."
+        },
+        {
+          "path": "maid_runner/core/transition_execution.py",
+          "reason": "Keep fixture observation local and route the call through the same worker adapter before transition judgement."
+        },
+        {
+          "path": "maid_runner/core/generated_evidence.py",
+          "reason": "Bind the scalar observer after loading the target and reuse it during generation and reduction."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_execute_isolated_state_transitions.py",
+      "tests/core/test_generate_bounded_property_evidence.py",
+      "tests/core/test_run_exhaustive_semantic_checks.py",
+      "tests/core/test_separate_semantic_invocation.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_separate_semantic_invocation.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_generate_bounded_property_evidence.py tests/core/test_execute_isolated_state_transitions.py"
+    ],
+    "acceptance_commands": []
+  }
+}

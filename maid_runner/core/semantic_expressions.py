@@ -30,6 +30,13 @@ _OP = {
 _TOKEN = re.compile(r"[A-Za-z_][a-zA-Z_0-9]*|[0-9]+|==|!=|<=|>=|[()<>+*-]|[ \t]+")
 
 
+def _scalar_kind(declared: str | None) -> str:
+    """Keep predicate types independent of the native artifact declaration."""
+    if declared in ("int", "bool"):
+        return declared
+    raise ValueError("Unknown semantic scalar type")
+
+
 def _checked(value):
     if not _MIN <= value <= _MAX:
         raise OverflowError("semantic integer overflow")
@@ -195,11 +202,13 @@ class PreparedSemanticContract:
             if c.strategy == "exhaustive" and width > 65536 // count:
                 raise ValueError("candidate limit exceeds 65536")
             count *= width
-        names = {a.name: (i, a.type) for i, a in enumerate(self.artifact.args)}
+        names = {
+            a.name: (i, _scalar_kind(a.type)) for i, a in enumerate(self.artifact.args)
+        }
         predicates = tuple(
             _prepare(text, names, f"requires.{i}") for i, text in enumerate(c.requires)
         )
-        names["result"] = (len(domains), self.artifact.returns)
+        names["result"] = (len(domains), _scalar_kind(self.artifact.returns))
         checks = tuple(
             sorted(
                 (p.id, _prepare(p.expression, names, f"ensures.{p.id}"))
@@ -233,7 +242,9 @@ def accepts_semantic_inputs(
 def failed_postconditions(
     plan: PreparedSemanticContract, inputs: tuple[int | bool, ...], result: int | bool
 ) -> tuple[str, ...]:
-    if type(result) is not (int if plan.artifact.returns == "int" else bool):
+    if type(result) is not (
+        int if _scalar_kind(plan.artifact.returns) == "int" else bool
+    ):
         raise ValueError("wrong-result-type")
     if type(result) is int and not _MIN <= result <= _MAX:
         raise ValueError("result-out-of-range")

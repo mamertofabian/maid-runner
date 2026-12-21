@@ -1,0 +1,209 @@
+{
+  "manifest_path": "manifests/129-02-resolve-semantic-capabilities.manifest.yaml",
+  "manifest_hash": "sha256-contract:2037fe219df4319728279cd68bf68009115459181e7382e3252d4f5a1bb17714",
+  "test_hashes": {
+    "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+    "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:3bf12918e0f651624a2b696351c699c9e85907f994efbba2a2abec7e34f1630c",
+    "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479"
+  },
+  "created_at": "2026-12-21T11:05:23.322680+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:05507095c08e537fcd1abf6b3b04664f6fd37365db358faeab35b393470aa8fb",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+        "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:3bf12918e0f651624a2b696351c699c9e85907f994efbba2a2abec7e34f1630c",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:96a0057d097d1e86f334cfbc0fece6107bc080f623c02325aed5936910c0d8e8"
+      },
+      "revised_at": "2026-12-21T11:05:36.526194+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/129-02-resolve-semantic-capabilities.manifest.yaml -> manifests/129-02-resolve-semantic-capabilities.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:2037fe219df4319728279cd68bf68009115459181e7382e3252d4f5a1bb17714",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+        "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:3bf12918e0f651624a2b696351c699c9e85907f994efbba2a2abec7e34f1630c",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:96a0057d097d1e86f334cfbc0fece6107bc080f623c02325aed5936910c0d8e8"
+      },
+      "revised_at": "2026-12-21T11:08:09.989718+00:00",
+      "reason": "Pin unsupported overload identity and origins through public planning",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T11:08:22.057671+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_resolve_semantic_capabilities.py tests/core/test_declare_bounded_semantic_contracts.py tests/cli/test_resolve_verification_requirements.py",
+        "exit_code": 1,
+        "output_tail": "\n    def test_passive_binding_preserves_native_hashes_and_does_not_import(tmp_path):\n>       from maid_runner.core.semantic_backend import resolve_semantic_backend\nE       ModuleNotFoundError: No module named 'maid_runner.core.semantic_backend'\n\ntests/core/test_resolve_semantic_capabilities.py:151: ModuleNotFoundError\n________ test_boolean_integer_and_transition_plans_retain_exact_domains ________\n\n    def test_boolean_integer_and_transition_plans_retain_exact_domains():\n>       from maid_runner.core.semantic_backend import resolve_semantic_backend\nE       ModuleNotFoundError: No module named 'maid_runner.core.semantic_backend'\n\ntests/core/test_resolve_semantic_capabilities.py:169: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_resolve_semantic_capabilities.py::test_python_capabilities_follow_mode_strategy_and_evidence_kind\nFAILED tests/core/test_resolve_semantic_capabilities.py::test_unknown_conflicting_and_nonproduction_bindings_have_no_backend\nFAILED tests/core/test_resolve_semantic_capabilities.py::test_planning_preserves_methods_and_independent_unsupported_requirements\nFAILED tests/core/test_resolve_semantic_capabilities.py::test_passive_binding_preserves_native_hashes_and_does_not_import\nFAILED tests/core/test_resolve_semantic_capabilities.py::test_boolean_integer_and_transition_plans_retain_exact_domains\n5 failed, 22 passed in 11.85s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/129-01-python-semantic-parity.lock.json",
+      "manifests/129-01-python-semantic-parity.manifest.yaml",
+      "manifests/drafts/129-01-python-semantic-parity.manifest.yaml",
+      "manifests/drafts/129-03-separate-semantic-invocation.manifest.yaml",
+      "manifests/drafts/129-04-reconcile-semantic-observations.manifest.yaml",
+      "tests/cli/test_python_semantic_parity.py",
+      "tools/semantic_parity.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/semantic_backend.py:function:resolve_semantic_backend",
+      "maid_runner/core/semantic_backend.py:function:resolve_semantic_backend:arg=artifact:type=ArtifactSpec:default=None",
+      "maid_runner/core/semantic_backend.py:function:resolve_semantic_backend:arg=evidence_kind:type=str:default=None",
+      "maid_runner/core/semantic_backend.py:function:resolve_semantic_backend:arg=file_path:type=str:default=None",
+      "maid_runner/core/semantic_backend.py:function:resolve_semantic_backend:kind=function",
+      "maid_runner/core/semantic_backend.py:function:resolve_semantic_backend:returns=str | None",
+      "tests/core/test_resolve_semantic_capabilities.py:test_boolean_integer_and_transition_plans_retain_exact_domains",
+      "tests/core/test_resolve_semantic_capabilities.py:test_boolean_integer_and_transition_plans_retain_exact_domains:kind=test_function",
+      "tests/core/test_resolve_semantic_capabilities.py:test_passive_binding_preserves_native_hashes_and_does_not_import",
+      "tests/core/test_resolve_semantic_capabilities.py:test_passive_binding_preserves_native_hashes_and_does_not_import:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_semantic_capabilities.py:test_passive_binding_preserves_native_hashes_and_does_not_import:kind=test_function",
+      "tests/core/test_resolve_semantic_capabilities.py:test_planning_preserves_methods_and_independent_unsupported_requirements",
+      "tests/core/test_resolve_semantic_capabilities.py:test_planning_preserves_methods_and_independent_unsupported_requirements:kind=test_function",
+      "tests/core/test_resolve_semantic_capabilities.py:test_python_capabilities_follow_mode_strategy_and_evidence_kind",
+      "tests/core/test_resolve_semantic_capabilities.py:test_python_capabilities_follow_mode_strategy_and_evidence_kind:kind=test_function",
+      "tests/core/test_resolve_semantic_capabilities.py:test_unknown_conflicting_and_nonproduction_bindings_have_no_backend",
+      "tests/core/test_resolve_semantic_capabilities.py:test_unknown_conflicting_and_nonproduction_bindings_have_no_backend:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/semantic_backend.py",
+        "tests/core/test_resolve_semantic_capabilities.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_obligation.py",
+        "manifests/drafts/129-00-semantic-backend-boundary.epic.yaml",
+        "tests/cli/test_resolve_verification_requirements.py",
+        "tests/core/test_declare_bounded_semantic_contracts.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/verification_requirements.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/semantic_backend.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "resolve_semantic_backend",
+              "args": [
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "artifact",
+                  "type": "ArtifactSpec"
+                },
+                {
+                  "name": "evidence_kind",
+                  "type": "str"
+                }
+              ],
+              "returns": "str | None"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_resolve_semantic_capabilities.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_python_capabilities_follow_mode_strategy_and_evidence_kind"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_conflicting_and_nonproduction_bindings_have_no_backend"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planning_preserves_methods_and_independent_unsupported_requirements"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passive_binding_preserves_native_hashes_and_does_not_import",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_boolean_integer_and_transition_plans_retain_exact_domains"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/129-00-semantic-backend-boundary.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/verification_obligation.py",
+        "tests/core/test_declare_bounded_semantic_contracts.py",
+        "tests/cli/test_resolve_verification_requirements.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Use passive selection in requirement planning and semantic scheduling while retaining unsupported rows."
+        },
+        {
+          "path": "maid_runner/core/semantic_expressions.py",
+          "reason": "Use private scalar normalization in predicate preparation without altering prepared public values."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_resolve_verification_requirements.py",
+      "tests/core/test_declare_bounded_semantic_contracts.py",
+      "tests/core/test_resolve_semantic_capabilities.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_resolve_semantic_capabilities.py tests/core/test_declare_bounded_semantic_contracts.py tests/cli/test_resolve_verification_requirements.py"
+    ],
+    "acceptance_commands": []
+  }
+}

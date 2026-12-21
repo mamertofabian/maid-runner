@@ -1,11 +1,14 @@
 # manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 # Planning inventory only. Write behavioral tests and capture red evidence before promotion.
 schema: '2'
 goal: Characterize supervised Python verification with reusable parity projects
 type: feature
-created: '2026-12-21T18:00:00+08:00'
+created: '2026-12-21T10:59:09Z'
 metadata:
-  status: planning
   priority: high
   epic: 129-00-semantic-backend-boundary
   tags:
@@ -99,4 +102,99 @@ files:
   - tests/core/test_semantic_imports_and_inventory_reuse.py
   - tests/cli/test_document_counterexample_repair_loop.py
 validate:
-- uv run python -m pytest -q tests/cli/test_python_semantic_parity.py
+- uv run python -m pytest -q tests/cli/test_python_semantic_parity.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_document_counterexample_repair_loop.py
+outcome:
+  status: completed
+  summary: Added six Python parity projects and exercised approved repair, eligibility, trust and
+    import identity.
+  lessons:
+  - lesson_type: test-design
+    summary: Use separate cases for resolution and same-size stale bytecode. Execute every read-only
+      regression pin.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted the factory and expanded regression command. Completed
+      all eight baseline measurements after review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_python_semantic_parity.py
+    - tests/core/test_semantic_imports_and_inventory_reuse.py
+    - tests/cli/test_document_counterexample_repair_loop.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/129-01-python-semantic-parity.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 424 active manifests passed, 383 superseded.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - b5b309a9
+    status: passed
+    summary: Deep profile recommended, human gate expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - b5b309a9
+    status: passed
+    summary: All 11 stages passed with one nonblocking E307 warning for the CJS bridge.
+  completed_at: '2026-12-21T19:04:14+08:00'
+  rationale: Linux x86_64 6.8, CPython 3.12.15, MAID 2.30.1, Hypothesis 6.177.1. Runner b5b309a9
+    before production changes. Each pair shows three cold (recreated fixture) and three immediate
+    warm runs as (median, min, max seconds, peak KiB), then separate post-warm strace counts [successful
+    execve, Node, manifest opens]. OS cache retained. Clean b5b309a9 clone for maid assess --since
+    HEAD. Separate temporary parity projects for maid validate, verify --profile handoff or deep
+    (locked fixed maximum), verify --json for faulty maximum/generated and passing withdrawal, and
+    replay --json after repair. Fixture verification used --no-changed-scope. Expected failures
+    checked. validate [(0.19, 0.19, 0.2, 40896.0), (0.19, 0.18, 0.2, 41288.0)] [1, 0, 1]; handoff
+    [(0.72, 0.71, 0.72, 41580.0), (0.71, 0.71, 0.75, 41700.0)] [15, 0, 15]; deep [(2.09, 2.06, 2.2,
+    46980.0), (2.12, 2.07, 2.12, 46712.0)] [37, 0, 21]; maximum [(0.76, 0.75, 0.83, 41344.0), (0.74,
+    0.73, 0.76, 41584.0)] [11, 0, 9]; generated [(0.61, 0.61, 0.73, 41580.0), (0.62, 0.6, 0.64,
+    41448.0)] [11, 0, 9]; withdrawal [(0.56, 0.55, 0.57, 41028.0), (0.57, 0.56, 0.58, 41172.0)]
+    [11, 0, 9]; replay [(0.34, 0.33, 0.34, 40764.0), (0.35, 0.33, 0.38, 40860.0)] [3, 0, 4]; assess
+    [(17.45, 17.19, 17.79, 466740.0), (17.37, 17.37, 17.42, 466748.0)] [18, 0, 7272]

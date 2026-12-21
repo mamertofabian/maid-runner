@@ -1,11 +1,14 @@
 # manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 # Planning inventory only. Write behavioral tests and capture red evidence before promotion.
 schema: '2'
 goal: Resolve Python verification capabilities without importing project code
 type: feature
-created: '2026-12-21T18:00:00+08:00'
+created: '2026-12-21T11:05:36Z'
 metadata:
-  status: planning
   priority: high
   epic: 129-00-semantic-backend-boundary
   tags:
@@ -81,11 +84,9 @@ files:
       args: []
   scope:
   - path: maid_runner/core/verification_requirements.py
-    reason: Use passive selection in requirement planning and semantic scheduling while retaining
-      unsupported rows.
+    reason: Use passive selection in requirement planning and semantic scheduling while retaining unsupported rows.
   - path: maid_runner/core/semantic_expressions.py
-    reason: Use private scalar normalization in predicate preparation without altering prepared
-      public values.
+    reason: Use private scalar normalization in predicate preparation without altering prepared public values.
   read:
   - manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
   - maid_runner/core/types.py
@@ -98,4 +99,85 @@ files:
   - tests/cli/test_resolve_verification_requirements.py
   - tools/semantic_parity.py
 validate:
-- uv run python -m pytest -q tests/core/test_resolve_semantic_capabilities.py
+- uv run python -m pytest -q tests/core/test_resolve_semantic_capabilities.py tests/core/test_declare_bounded_semantic_contracts.py tests/cli/test_resolve_verification_requirements.py
+outcome:
+  status: completed
+  summary: Resolved Python eligibility by production path, callable, mode, strategy and evidence
+    kind. Preserved exact signatures and origins.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise unsupported overloads beside an eligible same-name function so scheduling
+      cannot cross bindings.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Fixed missing overload identity found in planning calls. Independent re-review confirmed
+      unsupported rows stay visible without scheduling and runtime and knockout remain separate.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_resolve_semantic_capabilities.py
+    - tests/core/test_declare_bounded_semantic_contracts.py
+    - tests/cli/test_resolve_verification_requirements.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/129-02-resolve-semantic-capabilities.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 424 active manifests passed, 383 superseded.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - b5b309a9
+    status: passed
+    summary: Deep profile recommended, human gate expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - b5b309a9
+    status: passed
+    summary: All 11 stages passed with one nonblocking E307 warning for the CJS bridge.
+  completed_at: '2026-12-21T19:10:12+08:00'

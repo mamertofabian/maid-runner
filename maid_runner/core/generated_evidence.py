@@ -11,7 +11,7 @@ from .semantic_contract import _validate_target, semantic_contract_digest
 from .semantic_execution import (
     SemanticWitness,
     _load_function,
-    _observe,
+    _python_observer,
     _require,
     _run_semantic,
     _witness_failures,
@@ -20,6 +20,7 @@ from .semantic_execution import (
 )
 from .semantic_expressions import PreparedSemanticContract, accepts_semantic_inputs
 from .types import GenerationPolicy
+from .semantic_invocation import _judge_scalar
 
 
 @dataclass(frozen=True)
@@ -98,7 +99,7 @@ def _simpler(plan, inputs):
                 distance //= 2
 
 
-def _reduce(plan, target, report, save):
+def _reduce(plan, invoke, report, save):
     rows = list(report.properties)
     probes = 0
     for i, rule in enumerate(rows):
@@ -113,7 +114,7 @@ def _reduce(plan, target, report, save):
                 try:
                     if not accepts_semantic_inputs(plan, inputs):
                         continue
-                    value, reason, failed = _observe(plan, target, inputs)
+                    value, reason, failed = _judge_scalar(plan, inputs, invoke(inputs))
                 except OverflowError:
                     continue
                 if reason == best.reason and (
@@ -159,6 +160,7 @@ def _generate(plan, path, source, base, save, request):
     if target is None:
         save(base)
         return
+    invoke = _python_observer(plan, target)
     policy = base.policy
     distinct = set()
     attempts = rejected = 0
@@ -184,7 +186,7 @@ def _generate(plan, path, source, base, save, request):
         else:
             distinct.add(inputs)
             try:
-                actual, reason, ids = _observe(plan, target, inputs)
+                actual, reason, ids = _judge_scalar(plan, inputs, invoke(inputs))
             except OverflowError:
                 diagnostic = "predicate-overflow"
                 raise _Finished from None
@@ -255,7 +257,7 @@ def _generate(plan, path, source, base, save, request):
     )
     save(report)
     if failure:
-        save(_reduce(plan, target, report, save))
+        save(_reduce(plan, invoke, report, save))
 
 
 def _decode_generated(data):
@@ -288,6 +290,8 @@ def validate_generated_evidence(
 
     e = evidence
     c = plan.artifact.contract
+    if c is None:
+        raise ValueError("Missing generated contract")
     _require(c.strategy == "generated" and isinstance(e, GeneratedEvidence))
     _require(
         isinstance(e.policy, GenerationPolicy)
@@ -374,6 +378,8 @@ def validate_generated_evidence(
         return
     _require(e.distinct and e.diagnostic is None)
     original = next((p.original for p in e.properties if p.original is not None), None)
+    if original is None:
+        raise ValueError("Missing generated witness")
     failures = _witness_failures(plan, original)
     _require(bool(failures))
     if first_eligible and e.distinct == 1:
@@ -411,7 +417,7 @@ def run_generated_check(
     timeout_seconds: float,
     output_limit_bytes: int,
 ) -> GeneratedEvidence:
-    if plan.artifact.contract.strategy != "generated":
+    if plan.artifact.contract is None or plan.artifact.contract.strategy != "generated":
         raise ValueError("Expected generated contract")
     return _run_semantic(
         project_root, file_path, plan, timeout_seconds, output_limit_bytes
