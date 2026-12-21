@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.30.1] - 2026-12-21
+
+### Fixed
+- The `maid-evolver`, planning and review skills for Claude, Codex and Antigravity now explain how to use `replaces` for a signature change that keeps the same symbol and `replaces_test_pins` for individual test pins. The [workflow guide](docs/draft-manifest-workflow.md#replace-one-declaration-in-an-add-on) includes examples that preserve the rest of the original contract.
+- `maid init --check` now flags installations with the previous guidance as stale.
+
 ## [2.30.0] - 2026-12-19
 
 ### Added
@@ -1452,7 +1458,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.30.0...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.30.1...HEAD
+[2.30.1]: https://github.com/mamertofabian/maid-runner/compare/v2.30.0...v2.30.1
 [2.30.0]: https://github.com/mamertofabian/maid-runner/compare/v2.29.5...v2.30.0
 [2.29.5]: https://github.com/mamertofabian/maid-runner/compare/v2.29.4...v2.29.5
 [2.29.4]: https://github.com/mamertofabian/maid-runner/compare/v2.29.3...v2.29.4

@@ -252,7 +252,8 @@ Requirements:
 - Tests must be deterministic and independent.
 - Type artifacts must be referenced through type annotations, variables, callbacks, object shapes, or field access.
 - In multi-manifest sessions, prefer a dedicated behavioral test file per manifest.
-  For existing pins, run `maid plan dependents <test-path>` before editing.
+  Before editing shared test files, run `maid plan dependents <test-path>`
+  to identify every active pin.
   Unapproved changes still trigger E701. For accepted contracts on 2.30.0+,
   use `maid-evolver` to plan `replaces` on a same-identity edit artifact and
   independent `replaces_test_pins` entries for changed owner/path pairs.

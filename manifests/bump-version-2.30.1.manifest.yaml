@@ -1,0 +1,118 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Release MAID Runner 2.30.1 with updated supersession guidance
+type: fix
+created: "2026-12-21T03:04:36Z"
+supersedes: [bump-version-2.30.0]
+description: |
+  Advance the package, editable lock entry, CLI and roadmap to 2.30.1.
+  Document the corrected artifact and test pin guidance in the dated
+  changelog. Advance the instruction version to 2026.12.21.1 so existing
+  2.30.0 installations are flagged by maid init --check. Limit the notes to changes since the v2.30.0 tag and keep
+  past comparisons intact.
+  Replace the version-specific integration test so only the current
+  release contract asserts the live version.
+temptations:
+  - risk: A source-only bump can leave stale installed or distribution metadata.
+    instead: Regenerate the lock with uv, sync the environment, and check the installed CLI and built distribution.
+  - risk: Replacing the version-pinned test can invalidate a second active plan lock.
+    instead: Refresh the dependent snapshot lock through plan revise after switching the release test.
+  - risk: A package bump alone leaves outdated agent guidance marked current.
+    instead: Check fresh and previous instruction metadata for Claude, Codex and Antigravity.
+files:
+  edit:
+    - path: maid_runner/instruction_payload.py
+      artifacts:
+        - kind: attribute
+          name: INSTRUCTION_PAYLOAD_VERSION
+          type: str
+          description: Identify the updated supersession guidance as 2026.12.21.1.
+  create:
+    - path: tests/integration/test_release_2_30_1.py
+      artifacts:
+        - kind: test_function
+          name: test_package_lock_and_cli_report_2_30_1
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_records_supersession_guidance
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_changelog_links_preserve_release_comparisons
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_roadmap_reports_current_patch_and_date
+          args: []
+          returns: None
+        - kind: test_function
+          name: test_init_detects_outdated_supersession_guidance
+          args: []
+          returns: None
+  scope:
+    - path: .claude/skills/maid-planner/SKILL.md
+      reason: Restore explicit guidance for shared test files while retaining the pin replacement rules.
+    - path: .codex/skills/maid-planner/SKILL.md
+      reason: Restore explicit guidance for shared test files while retaining the pin replacement rules.
+    - path: maid_runner/claude/skills/maid-planner/SKILL.md
+      reason: Restore explicit guidance for shared test files while retaining the pin replacement rules.
+    - path: maid_runner/codex/skills/maid-planner/SKILL.md
+      reason: Restore explicit guidance for shared test files while retaining the pin replacement rules.
+    - path: maid_runner/antigravity/skills/maid-planner/SKILL.md
+      reason: Restore explicit guidance for shared test files while retaining the pin replacement rules.
+    - path: pyproject.toml
+      reason: Bump the package version.
+    - path: uv.lock
+      reason: Regenerate the editable project version with uv.
+    - path: CHANGELOG.md
+      reason: Add the dated patch release notes and comparison links.
+    - path: docs/ROADMAP.md
+      reason: Update the current version, date and CLI example.
+    - path: .maid/plan-locks/snapshot-cli-commands--main-2.lock.json
+      reason: Refresh the dependent test snapshot through MAID.
+  delete:
+    - path: tests/integration/test_release_2_30_0.py
+      reason: Replace the release test that asserts 2.30.0 is current.
+  read:
+    - tests/integration/test_library_api.py
+    - maid_runner/__version__.py
+    - maid_runner/cli/commands/init.py
+    - docs/agent-skills.md
+    - manifests/bump-version-2.30.0.manifest.yaml
+    - manifests/snapshot-cli-commands--main-2.manifest.yaml
+validate:
+  - [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_30_1.py, tests/integration/test_library_api.py]
+outcome:
+  status: completed
+  summary: |
+    Prepared MAID Runner 2.30.1 with instruction payload 2026.12.21.1.
+    Fresh Claude, Codex and Antigravity installations reported current and
+    previous payload metadata reported stale for both distribution formats.
+  lessons:
+    - lesson_type: release-version-consistency
+      summary: Advance the instruction version when shipping updated agent skills. Verify stale detection against previous metadata and check the editable lock without changing its format.
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: No blocking findings. Revision 3 preserves both pins and red evidence. The shared test files guidance regression is resolved in all three payloads.
+  validation:
+    - command: [uv, run, python, -m, pytest, -q, tests/integration/test_release_2_30_1.py, tests/integration/test_library_api.py, tests/test_cross_tool_skill_parity.py, tests/test_agent_payload_distribution.py, tests/cli/test_init_portable_contract_lifecycle.py, tests/test_review_convergence_guidance.py]
+      status: passed
+      summary: All 56 tests passed, including the planner wording check that failed before revision 3. All five release tests failed before implementation.
+    - command: [uv, run, python, -m, build]
+      status: passed
+      summary: Wheel and source distribution passed strict Twine checks and isolated installation tests on Python 3.12.
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 394 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: With umask 022, 342 of 343 commands passed. Only three process timeout tests failed, all also reproduced on baseline 45d5f01e.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, "45d5f01e53ccd544279efa436bd1852fd178b2bd"]
+      status: passed
+      summary: All 11 stages passed with an advisory E307 for the CJS resolver.

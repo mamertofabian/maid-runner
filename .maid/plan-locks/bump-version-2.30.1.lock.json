@@ -1,0 +1,233 @@
+{
+  "manifest_path": "manifests/bump-version-2.30.1.manifest.yaml",
+  "manifest_hash": "sha256-contract:b9019a1bd45ae8efa4bc6dc4b808a30e2f47cc157308b6c6cbc8c43bdbca7d91",
+  "test_hashes": {
+    "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+    "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:36d94eda9764a1f03b2de6785a04d2e43e2a8715df0c36fea209670a335f663f"
+  },
+  "created_at": "2026-12-21T03:04:35.008869+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:01e15289a10ccc3f5010f8b0e6f952f8a6d8c2c92575c055ddb714a59560e8f5",
+      "prior_test_hashes": {
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+        "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:36d94eda9764a1f03b2de6785a04d2e43e2a8715df0c36fea209670a335f663f"
+      },
+      "revised_at": "2026-12-21T03:04:36.805807+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/bump-version-2.30.1.manifest.yaml -> manifests/bump-version-2.30.1.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ba3583991684ccb5257ea56b34b86b6b9cacd171d46043e8efb2ea30bd9b6ac5",
+      "prior_test_hashes": {
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0",
+        "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:36d94eda9764a1f03b2de6785a04d2e43e2a8715df0c36fea209670a335f663f"
+      },
+      "revised_at": "2026-12-21T03:42:55.527257+00:00",
+      "reason": "Include planner guidance for shared test files and synchronized payloads",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:.claude/skills/maid-planner/SKILL.md",
+          "scope:.codex/skills/maid-planner/SKILL.md",
+          "scope:maid_runner/antigravity/skills/maid-planner/SKILL.md",
+          "scope:maid_runner/claude/skills/maid-planner/SKILL.md",
+          "scope:maid_runner/codex/skills/maid-planner/SKILL.md"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T03:04:36.524240+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_release_2_30_1.py tests/integration/test_library_api.py",
+        "exit_code": 1,
+        "output_tail": "  Created: .maidrc.yaml\n  Created: docs/draft-manifest-workflow.md\n  Created: docs/manifest-outcome-records.md\n  Created: manifests/drafts/README.md\n  Created: .pre-commit-config.yaml\n  Created: .gitignore\n  Updated: .claude/\n  Updated: CLAUDE.md\n  Ensure your Git hook runner invokes .pre-commit-config.yaml (standard setup: pre-commit install).\n  If core.hooksPath is configured, keep its dispatcher and have it run the project pre-commit configuration.\n\nNext steps:\n  maid howto quickstart\n=========================== short test summary info ============================\nFAILED tests/integration/test_release_2_30_1.py::test_package_lock_and_cli_report_2_30_1\nFAILED tests/integration/test_release_2_30_1.py::test_changelog_records_supersession_guidance\nFAILED tests/integration/test_release_2_30_1.py::test_changelog_links_preserve_release_comparisons\nFAILED tests/integration/test_release_2_30_1.py::test_roadmap_reports_current_patch_and_date\nFAILED tests/integration/test_release_2_30_1.py::test_init_detects_outdated_supersession_guidance\n5 failed, 29 passed in 1.23s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/instruction_payload.py:attribute:INSTRUCTION_PAYLOAD_VERSION",
+      "maid_runner/instruction_payload.py:attribute:INSTRUCTION_PAYLOAD_VERSION:kind=attribute",
+      "maid_runner/instruction_payload.py:attribute:INSTRUCTION_PAYLOAD_VERSION:type=str",
+      "tests/integration/test_release_2_30_1.py:test_changelog_links_preserve_release_comparisons",
+      "tests/integration/test_release_2_30_1.py:test_changelog_links_preserve_release_comparisons:kind=test_function",
+      "tests/integration/test_release_2_30_1.py:test_changelog_links_preserve_release_comparisons:returns=None",
+      "tests/integration/test_release_2_30_1.py:test_changelog_records_supersession_guidance",
+      "tests/integration/test_release_2_30_1.py:test_changelog_records_supersession_guidance:kind=test_function",
+      "tests/integration/test_release_2_30_1.py:test_changelog_records_supersession_guidance:returns=None",
+      "tests/integration/test_release_2_30_1.py:test_init_detects_outdated_supersession_guidance",
+      "tests/integration/test_release_2_30_1.py:test_init_detects_outdated_supersession_guidance:kind=test_function",
+      "tests/integration/test_release_2_30_1.py:test_init_detects_outdated_supersession_guidance:returns=None",
+      "tests/integration/test_release_2_30_1.py:test_package_lock_and_cli_report_2_30_1",
+      "tests/integration/test_release_2_30_1.py:test_package_lock_and_cli_report_2_30_1:kind=test_function",
+      "tests/integration/test_release_2_30_1.py:test_package_lock_and_cli_report_2_30_1:returns=None",
+      "tests/integration/test_release_2_30_1.py:test_roadmap_reports_current_patch_and_date",
+      "tests/integration/test_release_2_30_1.py:test_roadmap_reports_current_patch_and_date:kind=test_function",
+      "tests/integration/test_release_2_30_1.py:test_roadmap_reports_current_patch_and_date:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_release_2_30_1.py"
+      ],
+      "edit": [
+        "maid_runner/instruction_payload.py"
+      ],
+      "read": [
+        "docs/agent-skills.md",
+        "maid_runner/__version__.py",
+        "maid_runner/cli/commands/init.py",
+        "manifests/bump-version-2.30.0.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml",
+        "tests/integration/test_library_api.py"
+      ],
+      "scope": [
+        ".claude/skills/maid-planner/SKILL.md",
+        ".codex/skills/maid-planner/SKILL.md",
+        ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+        "CHANGELOG.md",
+        "docs/ROADMAP.md",
+        "maid_runner/antigravity/skills/maid-planner/SKILL.md",
+        "maid_runner/claude/skills/maid-planner/SKILL.md",
+        "maid_runner/codex/skills/maid-planner/SKILL.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "delete": [
+        "tests/integration/test_release_2_30_0.py"
+      ],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_release_2_30_1.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_package_lock_and_cli_report_2_30_1",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changelog_records_supersession_guidance",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changelog_links_preserve_release_comparisons",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_roadmap_reports_current_patch_and_date",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_init_detects_outdated_supersession_guidance",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/instruction_payload.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "INSTRUCTION_PAYLOAD_VERSION",
+              "description": "Identify the updated supersession guidance as 2026.12.21.1.",
+              "type": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/integration/test_library_api.py",
+        "maid_runner/__version__.py",
+        "maid_runner/cli/commands/init.py",
+        "docs/agent-skills.md",
+        "manifests/bump-version-2.30.0.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": ".claude/skills/maid-planner/SKILL.md",
+          "reason": "Restore explicit guidance for shared test files while retaining the pin replacement rules."
+        },
+        {
+          "path": ".codex/skills/maid-planner/SKILL.md",
+          "reason": "Restore explicit guidance for shared test files while retaining the pin replacement rules."
+        },
+        {
+          "path": "maid_runner/claude/skills/maid-planner/SKILL.md",
+          "reason": "Restore explicit guidance for shared test files while retaining the pin replacement rules."
+        },
+        {
+          "path": "maid_runner/codex/skills/maid-planner/SKILL.md",
+          "reason": "Restore explicit guidance for shared test files while retaining the pin replacement rules."
+        },
+        {
+          "path": "maid_runner/antigravity/skills/maid-planner/SKILL.md",
+          "reason": "Restore explicit guidance for shared test files while retaining the pin replacement rules."
+        },
+        {
+          "path": "pyproject.toml",
+          "reason": "Bump the package version."
+        },
+        {
+          "path": "uv.lock",
+          "reason": "Regenerate the editable project version with uv."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "reason": "Add the dated patch release notes and comparison links."
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Update the current version, date and CLI example."
+        },
+        {
+          "path": ".maid/plan-locks/snapshot-cli-commands--main-2.lock.json",
+          "reason": "Refresh the dependent test snapshot through MAID."
+        }
+      ],
+      "delete": [
+        {
+          "path": "tests/integration/test_release_2_30_0.py",
+          "reason": "Replace the release test that asserts 2.30.0 is current."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/integration/test_library_api.py",
+      "tests/integration/test_release_2_30_1.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_release_2_30_1.py tests/integration/test_library_api.py"
+    ],
+    "acceptance_commands": []
+  }
+}
