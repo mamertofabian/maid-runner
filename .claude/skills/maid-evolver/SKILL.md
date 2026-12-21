@@ -1,6 +1,6 @@
 ---
 name: maid-evolver
-description: Evolve an existing MAID manifest contract intentionally. Handles signature changes, renames, removals, and splits. Determines whether chain merging suffices or superseding is required. Use when you need to change something that a prior manifest already declared.
+description: Choose between current-task revision, compatible additions, individual artifact or test pin replacement, and full manifest supersession.
 ---
 
 # MAID Evolver Skill
@@ -14,7 +14,7 @@ description: Evolve an existing MAID manifest contract intentionally. Handles si
   of branch name (including integration and release branches). Intentional
   changes to a durable contract require a new manifest; do not create follow-on
   or superseding manifests just to revise unmerged work.
-- ALWAYS choose the least disruptive evolution strategy (chain merge before supersede).
+- Choose the smallest change that preserves all unaffected obligations.
 - ALWAYS validate that the evolution does not break dependent manifests.
 - ALWAYS update behavioral tests to match the new contract.
 
@@ -42,303 +42,132 @@ weaken tests, or bypass evidence requirements. See
 `docs/draft-manifest-workflow.md`, "Revision Evidence After Implementation",
 for the evidence decision path.
 
-The two evolution paths below apply to durable contracts in accepted shared history:
+## Phase 1 — Identify the current owners
 
-```
-Does the change ADD to the contract, or ALTER it?
-  ├─ ADD (new artifact, new file) → Chain merge (no supersede)
-  └─ ALTER (rename, remove, change signature) → Supersede (replace contract)
-```
+Run `maid --version` in the target project using its configured runner.
+Individual replacements require 2.30.0 or later. If the project pins an
+older runner, report the version gap before proposing the new syntax.
 
-This skill determines which path applies and executes it correctly.
-
----
-
-## Phase 1 — Identify the Change
-
-### Locate the Affected Manifest
-
-```bash
-# Find which manifest(s) declare the artifact you want to change
-maid manifests <file-path>
+```sh
+maid manifests src/auth/service.py
+maid plan dependents tests/auth/test_service.py
+maid plan status manifests/add-auth.manifest.yaml --json
 ```
 
-Read the affected manifest(s) to understand the current contract.
+Read the active declarations in chain order. Identify the latest declaration
+for the exact artifact, including any intervening edit. Test owners can
+differ from artifact owners. Review the entire test diff, including changes
+that predate the task, before accepting any pin change.
 
-### Classify the Change
+## Phase 2 — Choose the scope for a durable contract
 
-| Change | Example | Path |
-|--------|---------|------|
-| **Add artifact** | New method `verify(token)` | Chain merge |
-| **Add file** | New module `auth/middleware.py` | Chain merge |
-| **Add arg (optional)** | `login(user, pass)` → `login(user, pass, mfa=None)` | Chain merge (if backward compatible) |
-| **Change signature (breaking)** | `login(user, pass)` → `authenticate(credentials)` | Supersede |
-| **Rename** | `Token` → `Session` | Supersede |
-| **Remove artifact** | Delete `refresh()` | Supersede |
-| **Move artifact** | Method moves from `AuthService` to `SessionManager` | Supersede |
-| **Change return type** | `-> Token` → `-> Session` | Supersede |
-| **Split class** | `AuthService` → `AuthHandler` + `TokenManager` | Supersede |
+| Change | Action |
+|---|---|
+| New file or artifact | Add an incremental manifest. |
+| Compatible trailing defaulted argument | Declare the updated signature with the original prefix intact. No marker is needed. |
+| Same symbol, changed parameter name, type, required arguments or return type | Declare the complete replacement on `files.edit` with `replaces`. Unmarked breaking changes still warn. |
+| Changed contents of a pinned behavioral test | Independently declare each approved owner/path pair under `replaces_test_pins`. |
+| Symbol rename, removal, move, split, different overload identity, retired command or renamed test file | Use full manifest supersession and carry forward the surviving obligations. |
 
-### Decision Rule
+### Replace one declaration or individual test pins
 
-**If an old artifact in a durable contract must stop existing, you MUST
-supersede.** Chain merging is additive only — it combines artifacts from all
-active manifests. It cannot remove or rename. For the current unmerged task,
-revise the existing contract instead.
-
----
-
-## Phase 2A — Chain Merge Path (Additive Changes)
-
-Use this when the change **adds** to a durable contract without removing anything.
-
-### Steps
-
-1. **Create a new manifest** with `files.edit` for the affected file(s).
-2. **Declare only the new artifacts** — chain merging combines them with the existing manifest.
-3. **Do NOT use `supersedes`.**
-4. **Write behavioral tests** for the new artifacts.
-5. **Validate:**
-
-```bash
-maid validate manifests/<new-slug>.manifest.yaml --mode behavioral
-maid validate manifests/<new-slug>.manifest.yaml --mode implementation
-maid validate              # Full codebase — ensures no conflicts
-```
-
-### Example: Adding a Method
+Suppose `add-auth` declares `AuthService.login` with a parameter named
+`request`. Rename that parameter to `credentials` and update a pinned test
+that calls it by keyword. This draft assumes `add-auth` owns both.
 
 ```yaml
+# manifest-kind: implementation
 schema: "2"
-goal: "Add token refresh validation to AuthService"
+goal: Accept credentials by keyword in AuthService.login.
 type: feature
-created: "2026-04-24"
-
+created: "2026-12-21T12:00:00Z"
+replaces_test_pins:
+  - owner: add-auth
+    path: tests/auth/test_service.py
 files:
   edit:
     - path: src/auth/service.py
       artifacts:
         - kind: method
-          name: validate_refresh
           of: AuthService
+          name: login
+          replaces: add-auth
           args:
-            - name: token
-              type: str
-          returns: bool
+            - {name: credentials, type: Credentials}
+          returns: Session
   read:
     - tests/auth/test_service.py
-
 validate:
-  - pytest tests/auth/test_service.py -v
+  - python -m pytest -q tests/auth/test_service.py
 ```
 
-Chain merging combines this with the original `add-auth.manifest.yaml`:
-- Original: `login`, `logout`
-- New: `validate_refresh`
-- Merged: `login`, `logout`, `validate_refresh` ✅
+- Use a later chain position and the current slug without a path or suffix.
+  Match file, kind, name, `of` and exact `signature` where applicable.
+  Omit unrelated artifacts. The earlier manifest and its commands stay active.
+- The two markers are independent. Omit `replaces_test_pins` for unchanged
+  pins or new test files. Omit `replaces` when only the test pin changes.
+  Artifact replacement alone never clears E701.
+- List each changed test by exact project-relative path and current owner.
+  A shared file can have multiple owners. Transferring one pin leaves the
+  others enforced. Use `maid plan dependents` again for subsequent changes.
+- Target every claimed file with an executing test command. Reading a file,
+  printing its path or collecting tests is insufficient. Preserve earlier
+  locks. The add-on lock records both hashes in `test_pin_replacements`.
+  Never use `--no-run` or reuse old red evidence for a changed replacement.
+  Resolve missing, ambiguous, stale, competing or cyclic claims before locking.
 
----
+### Replace a whole manifest
 
-## Phase 2B — Supersede Path (Breaking Changes)
+Use top-level `supersedes: [add-auth]` only when retiring that manifest.
+Its commands stop running. Review every affected file and dependent manifest.
+Carry forward the surviving artifacts and behavioral coverage. Account for
+actual removals with `removed_artifacts` and file deletions with `files.delete`.
+Never mark a retained function as removed to change its signature.
 
-Use this when the change **alters or removes** artifacts from a durable contract.
+### Check dependent contracts
 
-### Steps
+Run `maid manifests <path>` for each affected file. Inspect callers, imports,
+type references and tests in the dependent manifests. For example, replacing
+`login` leaves a sibling method intact, but a caller using `request=` still
+needs updating. Include affected callers in the approved scope. Choose the
+smallest appropriate change for each dependent contract and validate the
+combined chain before retiring any manifest.
 
-1. **Create a new manifest** that declares the COMPLETE new contract for the affected file(s).
-2. **Set `supersedes`** to the manifest(s) being replaced.
-3. **Declare ALL current artifacts** (old ones that remain + new ones + modified ones).
-4. **Write behavioral tests** for the complete new contract.
-5. **Remove or update old behavioral tests** that reference the superseded contract.
-6. **Validate:**
+## Phase 3 — Lock and verify
 
-```bash
-maid validate manifests/<new-slug>.manifest.yaml --mode behavioral
-maid validate manifests/<new-slug>.manifest.yaml --mode implementation
-maid validate              # Full codebase — ensures no conflicts
-maid test                  # All tests — old superseded tests should not run
+Record the task baseline before editing (for Git, `baseline=$(git rev-parse HEAD)`). Follow the project's planning and
+approval process. For the example above, write the changed test, confirm
+the intended failure, and validate the draft before requesting approval.
+
+```sh
+draft=manifests/drafts/login-credentials.manifest.yaml
+maid validate "$draft" --mode behavioral
+# After approval, before implementing the change
+maid plan lock "$draft"
+maid manifest promote "$draft"
 ```
 
-### Example: Renaming a Method
+After implementation, check the combined contract and all active commands.
 
-```yaml
-schema: "2"
-goal: "Rename AuthService.login to authenticate with credentials object"
-type: refactor
-created: "2026-04-24"
-supersedes:
-  - add-auth.manifest.yaml
-
-files:
-  edit:
-    - path: src/auth/service.py
-      artifacts:
-        # All current artifacts (complete state after change)
-        - kind: method
-          name: authenticate          # renamed from login
-          of: AuthService
-          args:
-            - name: credentials
-              type: Credentials
-          returns: Session            # changed from Token
-        - kind: method
-          name: logout                # unchanged, but must be declared
-          of: AuthService
-          args:
-            - name: session
-              type: Session
-          returns: bool
-  read:
-    - tests/auth/test_service.py
-
-validate:
-  - pytest tests/auth/test_service.py -v
-```
-
-### Why the Complete Declaration Is Required
-
-When you supersede `add-auth.manifest.yaml`, it is completely excluded from validation. The new manifest is the sole source of truth for that file. It must declare everything that should exist.
-
-**This is the transition pattern from snapshot to natural evolution:**
-- The superseding manifest is comprehensive (lists ALL current artifacts)
-- Future manifests can be incremental (chain merging picks up from here)
-
-### Impact on Tests
-
-**Critical:** When a manifest is superseded, its `validate` commands stop running. You MUST ensure the new manifest's `validate` commands cover all the behavioral tests.
-
-```
-Before:
-  add-auth.manifest.yaml → pytest tests/auth/test_service.py -v  (RUNS)
-
-After supersede:
-  add-auth.manifest.yaml → pytest tests/auth/test_service.py -v  (SKIPPED)
-  rename-auth-login.manifest.yaml → pytest tests/auth/test_service.py -v  (RUNS)
-```
-
-The test file may be the same, but the `validate` command in the NEW manifest is what triggers it.
-
----
-
-## Phase 3 — Check Dependent Manifests
-
-Before finalizing the evolution, check if other manifests depend on the changed artifacts:
-
-```bash
-# Find all manifests that reference the affected file
-maid manifests <file-path>
-
-# Check coherence for cross-manifest issues
-maid coherence
-```
-
-### Common Dependency Issues
-
-| Issue | Fix |
-|-------|-----|
-| Another manifest imports the old method name | Update that manifest (supersede it too) |
-| Coherence check finds signature mismatch | Align all references to new signature |
-| Test file in another manifest references old artifact | Update the test and the manifest's validate command |
-
-### Order of Supersede
-
-If multiple manifests need superseding, do them in dependency order:
-1. Supersede the leaf manifest first (the one being changed)
-2. Then supersede dependent manifests (the ones that reference it)
-3. Validate after each step
-
----
-
-## Phase 4 — Validate the Evolution
-
-Run the complete validation suite:
-
-```bash
-# 1. New manifest validates structurally
-maid validate manifests/<new-slug>.manifest.yaml --mode implementation
-
-# 2. New manifest validates behaviorally
-maid validate manifests/<new-slug>.manifest.yaml --mode behavioral
-
-# 3. Behavioral tests pass
-maid test --manifest manifests/<new-slug>.manifest.yaml
-
-# 4. Full codebase validates (chain merging works correctly)
-maid validate
-
-# 5. All tests pass (superseded tests should not run)
+```sh
+maid validate manifests/login-credentials.manifest.yaml --mode implementation
+maid validate --coherence
 maid test
-
-# 6. Coherence is clean
-maid coherence
+maid plan status manifests/add-auth.manifest.yaml --json
+maid plan dependents tests/auth/test_service.py
+maid assess --since "$baseline"
 ```
 
-### Expected Results After Supersede
+Run the exact verify command from assessment with `--require-plan-lock` and
+`--require-red-evidence`. Check that `replaced_by` identifies the effective
+owner and that unclaimed pins still match. A missing lock or invalid proof
+cannot waive historical checks. Investigate E701 before revising any lock.
 
-```
-Validation Results: 60 manifests
-  Passed: 58
-  Failed: 0
-  Skipped: 2 (superseded)    ← includes the old manifest
-```
+## Phase 4 — Report
 
-The superseded manifest should appear in "Skipped" — not "Failed." If it appears in "Failed," the supersede is not recognized (check the slug spelling in `supersedes`).
-
----
-
-## Phase 5 — Report
-
-Present the evolution summary to the user:
-
-```
-## Contract Evolution: manifests/<new-slug>.manifest.yaml
-
-**Goal:** <goal text>
-**Type:** <feature|fix|refactor>
-**Path:** <chain merge | supersede>
-
-### Changes
-- Superseded: <old manifest slug>
-- Artifacts added: <list>
-- Artifacts removed: <list>
-- Artifacts modified: <list>
-- Artifacts unchanged: <list>
-
-### Impact
-- Tests updated: <test files>
-- Dependent manifests: <list or "none">
-
-### Validation
-✅ Structural: all artifacts defined
-✅ Behavioral: all tests passing
-✅ Integration: all manifests valid
-✅ Coherence: no violations
-```
-
----
-
-## Quick Reference
-
-### Chain Merge vs. Supersede
-
-| | Chain Merge | Supersede |
-|--|-------------|-----------|
-| **When** | Adding new artifacts | Changing/removing existing artifacts |
-| **Old manifest** | Stays active | Becomes superseded (archived) |
-| **Old tests** | Keep running | Stop running (new manifest must cover them) |
-| **New manifest declares** | Only new artifacts | ALL current artifacts |
-| **Regression detection** | Both manifests active | Only new manifest active |
-| **Friction** | Low | Higher (must list everything) |
-
-### Evolution Decision Tree
-
-```
-Need to change something a manifest declared?
-  ├─ Current unmerged task? → Revise the same contract; use maid plan revise if locked
-  └─ Durable contract in accepted shared history (any branch)?
-      ├─ Add a compatible artifact? → Chain merge in a new manifest
-      └─ Rename, remove, move, or break an artifact? → Supersede in a new manifest
-```
+List the strategy, affected slugs, changed declarations, transferred pins,
+remaining owners and commands, red evidence, verification results and any
+blockers. Follow the project's independent review and Outcome requirements.
 
 ### When to Use This Skill
 

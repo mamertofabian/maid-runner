@@ -252,8 +252,13 @@ Requirements:
 - Tests must be deterministic and independent.
 - Type artifacts must be referenced through type annotations, variables, callbacks, object shapes, or field access.
 - In multi-manifest sessions, prefer a dedicated behavioral test file per manifest.
-  Editing shared test files already hashed by sibling plan locks cascades E701
-  tamper failures to every lock that includes those files.
+  Before editing shared test files, run `maid plan dependents <test-path>`
+  to identify every active pin.
+  Unapproved changes still trigger E701. For accepted contracts on 2.30.0+,
+  use `maid-evolver` to plan `replaces` on a same-identity edit artifact and
+  independent `replaces_test_pins` entries for changed owner/path pairs.
+  Require executing test targets and fresh red evidence for transferred pins.
+  Preserve the earlier contracts and their other checks.
 
 ## Phase 5 — Confirm Red Phase
 

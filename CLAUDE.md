@@ -41,6 +41,19 @@ Repo-specific maid-runner skills (under `.claude/skills/`):
 - `maid-runner-cleanup-and-refactor`: audit for cleanup and safe-refactor work.
 - `maid-runner-performance-optimization`: profile and queue speedups.
 
+## Evolving durable MAID contracts
+
+For durable contracts on MAID Runner 2.30.0+, use an add-on for a parameter
+rename or type change. Put `replaces: <current-slug>` on the complete
+`files.edit` artifact with the same file, kind, name, owner and overload.
+For each changed test pin, run `maid plan dependents <test-path>` and declare
+`replaces_test_pins` separately with the current owner and exact path.
+Target the file in an executing validation command and capture fresh red
+evidence. Keep historical locks, sibling declarations and commands intact.
+Use full `supersedes` for a symbol rename, move, removal or retired command.
+See `docs/draft-manifest-workflow.md` for examples and `maid-evolver` for
+the distinction between durable history and current-task revision.
+
 ## Claude Role (this repo)
 
 Claude Code is the primary agent in this repository. By default, Claude runs
