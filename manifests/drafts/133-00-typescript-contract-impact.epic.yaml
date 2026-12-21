@@ -1,0 +1,69 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Recheck TypeScript consumers across both sides of a contract change"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: planning
+  priority: medium
+  tags: [verification, rattle, typescript-contract-impact]
+description: |
+  Prerequisite epics: 130.
+  Split each numbered step into a child draft after parent approval.
+
+  Python impact analysis widens on unfamiliar sources. Improve precision only when
+  both graphs can be defended. An import is a possible dependency, never proof of
+  a call. No expansion of execution support or write authority.
+
+  133-01 Extend canonical comparisons and snapshot inventories to TS targets,
+  requirements, assumptions, strategy, bounds and state extensions. Preserve
+  formatting neutrality, lineage, removal and rename handling. Unknown extensions
+  widen. Track resolver inputs separately from contract changes.
+  133-02 Build snapshot-local edges for relative, named and default imports,
+  re-exports and barrels using the existing compiler bridge and import collectors.
+  Test aliases, extended tsconfigs, package exports and conditions, project
+  references and workspace boundaries. Require complete matching source and
+  configuration per snapshot. Never substitute live files for historical inputs.
+  Treat unresolved dynamic imports, missing dependencies, stale declarations,
+  links and ambiguous resolution as incomplete.
+  133-03 Union old and new reverse paths with declared owners and test
+  dependencies. Deduplicate cycles, preserve reasons and propagate transitive
+  invalidation to assess and verify. Reuse inventories by exact paths and bytes
+  within a run. Key caches on both graphs, configuration, toolchain and resolution
+  inputs including newly appearing candidates. Keep whole-project freshness
+  independent. Fall back to all active owners or block when completeness is
+  uncertain.
+
+  Acceptance evidence includes a requirement-only change, removed edge, diamond,
+  cycle, disconnected control, alias retarget, stale index, absent baseline and
+  unchanged formatting. In complete graphs run each affected owner once, exclude
+  unrelated impact and block handoff on one failing consumer. Demonstrate
+  conservative fallback for unsupported workspaces and mixed history. Preserve
+  locks and writable scope.
+temptations:
+  - risk: "Infer an empty graph from missing compiler data."
+    instead: "Expand verification or block with a reason."
+files:
+  create:
+    - path: manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: typescript_contract_impact_roadmap
+          of: manifest
+          type: draft epic
+          description: "Recheck TypeScript consumers across both sides of a contract change"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+    - maid_runner/core/contract_changes.py
+    - maid_runner/core/contract_impact.py
+    - maid_runner/core/ts_module_paths.py
+    - maid_runner/core/_tsconfig_paths.py
+    - maid_runner/core/_js_ts_imports.py
+    - maid_runner/core/ts_compiler_resolver.py
+    - maid_runner/core/ts_compiler_resolver.cjs
+    - maid_runner/cli/commands/assess.py
+    - maid_runner/cli/commands/verify.py
+validate:
+  - uv run maid validate manifests/drafts/133-00-typescript-contract-impact.epic.yaml --mode schema --quiet

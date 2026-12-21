@@ -1,0 +1,65 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Check one bounded TypeScript object mutation per fresh fixture"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: planning
+  priority: medium
+  tags: [verification, rattle, typescript-state-transitions]
+description: |
+  Prerequisite epics: 130, 131.
+  Split each numbered step into a child draft after parent approval.
+
+  Scalar returns alone cannot establish preservation of a balance or owner. Reuse
+  transition policy and replay while separating object observation from Python
+  dict and dataclass construction. Exclude classes, proxies, nested aliases,
+  services, transactions, async and multi-step histories.
+
+  132-01 Define a TS-only plain object shape in schema v2 with an exact
+  compiler-checked record, declared own number and boolean fields, scalar
+  arguments and result. Lock field bounds, old paths, preserves and automatic
+  shape rules. Cap combined state and argument product at 65,536. Exhaustive only.
+  132-02 Construct a fresh ordinary object in the case realm. Retain its identity,
+  snapshot before and after on the same reference and ignore local parameter
+  reassignment as a replacement. Inspect own descriptors without invoking getters.
+  Require unchanged ordinary prototype, exact keys including checks for symbols
+  and nonenumerables, own writable enumerable configurable data fields and valid
+  130 scalars. Reject additions, deletion, missing fields, undefined, null,
+  accessors, changed prototype and object-valued aliases. Observe final state
+  only.
+  132-03 Reuse preconditions, old values, preservation, shape and return
+  obligations, scoped failure packets and approved replay. Block malformed
+  observations and preserve independently evaluable failures. Apply disclosure
+  controls to both snapshots.
+
+  Acceptance evidence uses balance 0 through 3, owner 7 through 8 and amount 0
+  through 4. Require positive affordable withdrawals, true result, exact debit and
+  stable owner. Check 40 candidates and 12 eligible cases, wrong debit, lost
+  owner, return mismatch, getter trap, rebind and fixture leakage. Reproduce one
+  failure then recheck all cases.
+temptations:
+  - risk: "Serialize a mutated object directly."
+    instead: "Validate descriptors and scalar tags before sending observations."
+files:
+  create:
+    - path: manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: typescript_state_transitions_roadmap
+          of: manifest
+          type: draft epic
+          description: "Check one bounded TypeScript object mutation per fresh fixture"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+    - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+    - maid_runner/core/transition_contract.py
+    - maid_runner/core/transition_execution.py
+    - maid_runner/core/semantic_expressions.py
+    - maid_runner/core/counterexamples.py
+    - maid_runner/core/counterexample_replay.py
+    - maid_runner/schemas/manifest.v2.schema.json
+validate:
+  - uv run maid validate manifests/drafts/132-00-typescript-state-transitions.epic.yaml --mode schema --quiet

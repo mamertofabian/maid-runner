@@ -1,0 +1,109 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Verify bounded postconditions on trusted synchronous TypeScript exports"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: planning
+  priority: medium
+  tags: [verification, rattle, bounded-typescript-contracts]
+description: |
+  Prerequisite epics: 129.
+  Split each numbered step into a child draft after parent approval.
+
+  A passing example test can miss a whole slice of the domain. Start with direct
+  named top-level pure functions in production .ts under a reproducible Node ESM
+  profile. Exclude JS targets, CJS execution, TSX, transformed modules, async,
+  overloads, defaults, rest, generics and ambiguous exports.
+
+  130-01 Extend schema v2, loader, serialization, digest, locks and declaration
+  binding for number and boolean, without widening Python. Verify actual
+  declaration, export, arity and exact primitive types. Keep domains, optional
+  requires and ensures with stable IDs. Infer backend. Reject any, unions and
+  mismatches. Require finite safe integer bounds and for exhaustive checks cap the
+  full product at 65,536 before filtering.
+  130-02 Establish executable identity with project-local TypeScript program
+  diagnostics and fresh isolated emit. Initially allow dependency-free modules
+  with explicit module package and compatible NodeNext config. Compare actual
+  application and worker resolution, package scope and output bytes. Reject
+  imports, re-export targets, dynamic loading, ambient loaders, stale or shadow
+  output, linked ambiguity, compiler fallback, path rewrites and unsupported
+  transforms. Use the compiler checker to confirm 130-01 against source. Prove
+  parity with the normal project build or block. Separate graph support in 133
+  from execution.
+  130-03 Reject naive sequential VM context creation. A Node 26 probe linking and
+  evaluating a constant ESM module in fresh contexts reached only 32,768 at 69.7
+  seconds and timed out at 75 seconds with 4.1 GiB peak RSS. Before committing to
+  a worker design, evaluate bounded parallel batches with recycled workers and
+  fresh case state. Measure full-size runtime and peak memory including
+  compilation and transport. Set a measured memory ceiling and separate bounded
+  protocol frame, aggregate and diagnostic limits. Keep the 65,536-byte diagnostic
+  cap independent of case traffic. Supervise compilation and Node execution under
+  Linux procfs with total deadline, descendant cleanup on every exit, bounded
+  streams and dedicated framed protocol. Use a fresh supervised process per target
+  with bounded worker threads, bounded batches and fresh module state per case.
+  Gate isolated ESM realms on supported runtime flags, parity with native runs and
+  a full 65,536-case timing trial under the existing 30-second gate. If
+  infeasible, block and revisit the strategy before enabling it. Never trade
+  isolation for speed. Invoke the export as an unbound function, never as a
+  namespace method. Include this, import.meta.url, ambient globals and changed
+  working directories as parity negatives. Reject context-dependent targets unless
+  equivalent. No per-input process. Reject preloads, cross-case leaks,
+  out-of-order, missing, duplicate or trailing responses and invalid exits.
+  Trusted code only, no sandbox claim.
+  130-04 Python assigns case IDs and judges observations. Check
+  Number.isSafeInteger and reject negative zero before encoding. Use tagged
+  canonical decimal strings and exact booleans with strict round trips. Reject
+  coercion, null, undefined, promises, bigint, fractions, unsafe values, NaN and
+  infinities. Use typed equality and checked safe-range literals and predicate
+  intermediates, no division or remainder. Target internals retain JS rounding and
+  overflow semantics. Claim only observed results. Count violating tuples once
+  across rules and record per-rule failures. No success on empty eligibility,
+  predicate overflow or incomplete work.
+  130-05 Integrate property gates, inspection and failure packets. Bind evidence
+  to source, emitted bytes, backend/protocol, Node and compiler identity,
+  effective config, package conditions, environment and dependency snapshot. Check
+  before and after execution and at reuse. Compilation, unavailable tooling, drift
+  or protocol failures block required success. Keep incomplete features blocked
+  during rollout. Redact inputs from all output by default, including scalar
+  witnesses, stderr and exceptions containing arguments. Test a throwing target
+  and forbid leaking its error. Require locked counterexample_inputs approval and
+  fresh reproduction for any disclosure. Until 131, reject opt-in, generated
+  checks and replay for TS. Until 133, widen uncertain impact to all active owners
+  or block. Reject .svelte.ts from the outset.
+
+  Acceptance evidence includes a local maximum fixture (a equal to 42 returns
+  zero, otherwise Math.max, both inputs 0 through 255, 65,536 checked, 256
+  violating, zero after repair) later reused by 135, unsafe numeric and boolean
+  probes, stateful module counters, timeout and output floods, package shadowing,
+  stale JS siblings and config-only drift. Require matching native results and
+  exact coverage before accepting a pass.
+temptations:
+  - risk: "Trust a compiler lookup as executable identity."
+    instead: "Compare native loading and fresh output, failing closed on differences."
+files:
+  create:
+    - path: manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: bounded_typescript_contracts_roadmap
+          of: manifest
+          type: draft epic
+          description: "Verify bounded postconditions on trusted synchronous TypeScript exports"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
+    - maid_runner/core/semantic_contract.py
+    - maid_runner/core/semantic_execution.py
+    - maid_runner/core/semantic_expressions.py
+    - maid_runner/core/verification_requirements.py
+    - maid_runner/core/ts_compiler_resolver.py
+    - maid_runner/core/ts_compiler_resolver.cjs
+    - maid_runner/core/manifest.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/types.py
+    - maid_runner/schemas/manifest.v2.schema.json
+    - maid_runner/validators/typescript.py
+validate:
+  - uv run maid validate manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml --mode schema --quiet

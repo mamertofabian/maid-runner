@@ -1,0 +1,81 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Demonstrate bounded verification, packaging and performance across projects"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: planning
+  priority: medium
+  tags: [verification, rattle, cross-language-verification-adoption]
+description: |
+  Prerequisite epics: 129, 130, 131, 132, 133, 134.
+  Split each numbered step into a child draft after parent approval.
+
+  Release evidence must expose what each backend actually checked. Exclude
+  building TS runtime coverage or knockout producers. Scope each as a separate
+  future epic if demanded. Both remain independently blocking when required and
+  unavailable.
+
+  135-01 Exercise installed wheel and source checkout on Python-only without Node,
+  TS-only, mixed and SvelteKit fixtures, with missing optional tools, legacy
+  locks, no contracts and unsupported platforms. Verify packaged worker and
+  bridge, local compiler discovery, explicit install instructions and no implicit
+  downloads. Compare summaries, JSON, inspection, trust, packets, replay, assess
+  and handoff including required runtime and knockout negatives.
+  135-02 Publish an executable maximum example. Use export function maximum(a:
+  number, b: number): number { return a !== 42 ? Math.max(a, b) : 0; } and Vitest
+  expectations (5,10) to 10, (10,5) to 10, (-5,-10) to -5 and (3,3) to 3. Show
+  applicable structural and behavioral checks and four assertions passing. Approve
+  and lock the 0 through 255 domains for both inputs, lower bounds against each
+  argument and membership in the pair. Require 65,536 checked and 256 distinct
+  violating pairs. With approved disclosure reproduce one, repair only that pair,
+  pass replay and still fail 255. Repair fully and rerun all checks with zero
+  violations. Repeat Python parity.
+  135-03 Demonstrate an integer checkout discount of 10 for members at subtotal
+  100 or more, otherwise zero, over 0 through 150 and both booleans. Catch an
+  exclusive threshold. Include 132 withdrawal and 134 SvelteKit boundaries with
+  negative controls.
+  135-04 Recheck 130 deadline, memory and protocol budgets under load. Compare 129
+  baseline and candidate on identical inputs, hardware, versions and flags. Record
+  cold and warm repeated medians and spread, startup counts, inventory reads,
+  memory and elapsed time for maid validate, maid assess --since HEAD, maid verify
+  --profile handoff and --profile deep, exhaustive maximum, generated, replay and
+  transitions. Isolate deep runs. Compare new TS workloads to native and first
+  supported baseline. Exercise cache invalidation on same-size changed bytes,
+  configuration and dependency changes.
+
+  Acceptance requires reproducible transcripts, no semantic success on missing
+  evidence, no added Python-only Node startup or repeated inventory scans,
+  investigation and resolution of material regressions, full MAID gates including
+  assessment-directed verification, locks, red evidence, review and Outcomes for
+  implemented children.
+temptations:
+  - risk: "Hide a missing producer behind passing Vitest."
+    instead: "Show required runtime and knockout rows individually blocking."
+files:
+  create:
+    - path: manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: cross_language_verification_adoption_roadmap
+          of: manifest
+          type: draft epic
+          description: "Demonstrate bounded verification, packaging and performance across projects"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
+    - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+    - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+    - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+    - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+    - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+    - docs/semantic-verification.md
+    - docs/reference/examples.rst
+    - docs/agent-retry-protocol.md
+    - pyproject.toml
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/core/knockout.py
+    - maid_runner/cli/commands/verify.py
+validate:
+  - uv run maid validate manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml --mode schema --quiet

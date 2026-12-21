@@ -1,0 +1,74 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Preserve Python verification while separating target execution from evidence policy"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: planning
+  priority: medium
+  tags: [verification, rattle, semantic-backend-boundary]
+description: |
+  Prerequisite epics: 125, 126, 127, 128.
+  Split each numbered step into a child draft after parent approval.
+
+  Python binding rules currently reach schema checks, serialization and
+  scheduling. Isolate those decisions only where a second runtime needs them. Keep
+  Python as controller, including inside its existing supervised worker. No plugin
+  registry, new public backend field or Node dependency.
+
+  129-01 Establish executable Python parity fixtures for exhaustive, generated,
+  transition, replay, empty domains, package imports, trust and missing evidence.
+  Capture cold and warm baselines for 135 before refactoring.
+  129-02 Select capabilities by resolved production path, artifact, mode, strategy
+  and evidence kind. Keep native declarations for locks and identities. Normalize
+  scalar types privately for the existing typed predicate and domain machinery.
+  Reject unknown or conflicting bindings without importing targets.
+  129-03 Separate eligible-case ordering and judgement from invocation using a
+  small internal callable returning typed observations or explicit errors. Retain
+  Python loading, supervision, generated reduction and fixture semantics. Keep
+  enumeration and expression evaluation in Python. Never evaluate manifest text as
+  code.
+  129-04 Reconcile exact owner, artifact, rule, strategy and property IDs through
+  existing verdicts, packets, trust scope and inspection. Only satisfied
+  discharges a required row. Failed, pending, skipped, unsupported and
+  inconclusive remain distinct. Reject missing, duplicate, contradictory, stale or
+  misattributed evidence. Version new evidence when needed without silently
+  upgrading old reports.
+
+  Acceptance evidence includes differential CLI text and JSON, lock and ID
+  comparisons on legacy and current fixtures, and unchanged Python witnesses and
+  counts. Exercise mixed unsupported requirements, fail-fast, preloaded package
+  collisions and a machine without Node. No extra compiler probes or project walks
+  on Python paths.
+temptations:
+  - risk: "Treat successful execution as every evidence kind."
+    instead: "Resolve each required row independently, including runtime and knockout."
+files:
+  create:
+    - path: manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: semantic_backend_boundary_roadmap
+          of: manifest
+          type: draft epic
+          description: "Preserve Python verification while separating target execution from evidence policy"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+    - manifests/drafts/126-00-counterexample-repair.epic.yaml
+    - manifests/drafts/127-00-state-transition-contracts.epic.yaml
+    - manifests/drafts/128-00-contract-dependency-propagation.epic.yaml
+    - maid_runner/core/semantic_contract.py
+    - maid_runner/core/semantic_expressions.py
+    - maid_runner/core/semantic_execution.py
+    - maid_runner/core/verification_requirements.py
+    - maid_runner/core/verification_obligation.py
+    - maid_runner/core/requirement_verdict.py
+    - maid_runner/core/trust_boundaries.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/manifest.py
+    - maid_runner/core/types.py
+    - maid_runner/core/runtime_evidence.py
+validate:
+  - uv run maid validate manifests/drafts/129-00-semantic-backend-boundary.epic.yaml --mode schema --quiet
