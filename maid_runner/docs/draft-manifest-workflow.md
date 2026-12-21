@@ -426,8 +426,10 @@ it before rewriting the contract.
   follow-on or superseding manifest just to revise this unmerged task.
 - For a durable contract in accepted shared history, an additive change needs
   a new manifest that adds the artifact or file; chain merging combines the active
-  contracts. A breaking change needs a superseding manifest that declares the
-  complete replacement contract.
+  contracts. On 2.30.0+, use `replaces` for a breaking signature change
+  that retains artifact identity. Handle changed test pins independently
+  with `replaces_test_pins`. Use a superseding manifest to retire an entire
+  contract, carrying forward all surviving obligations.
 - If a selected draft depends on unimplemented work, stop the pass as blocked
   or add/refine the prerequisite draft rather than implementing outside scope.
 
@@ -442,6 +444,7 @@ the symbol remains. For example, if the active manifest `coverage` declares
 `add_coverage(body: CoverageIn)`, this draft changes the input type.
 
 ```yaml
+# manifest-kind: implementation
 schema: '2'
 goal: Accept the new coverage creation input.
 type: feature
@@ -512,6 +515,7 @@ requires changing an existing call in `tests/test_coverage.py`. The following
 draft replaces that declaration and one test pin independently.
 
 ```yaml
+# manifest-kind: implementation
 schema: '2'
 goal: Exercise coverage creation with the new input type.
 type: feature

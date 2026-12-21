@@ -77,6 +77,12 @@ Confirm:
 - type aliases include explicit `type`
 - every declared symbol is necessary and complete
 
+For 2.30.0+ add-ons, check `replaces` against the latest declaration for
+the same file, kind, name, owner and overload. Compare `replaces_test_pins`
+with `maid plan dependents <test-path>` for every changed test. Verify each
+owner/path pair, the executing test command and the intended red failure.
+Flag unnecessary full supersession or edits to historical locks.
+
 ## Phase 5 — Test Quality Review
 
 Read the behavioral tests and check:

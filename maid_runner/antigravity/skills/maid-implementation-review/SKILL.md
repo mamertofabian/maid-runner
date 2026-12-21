@@ -183,6 +183,13 @@ Compare implementation choices against the approved manifest:
 
 Treat a direct violation of a manifest temptation as a finding even when validation passes.
 
+For 2.30.0+ add-ons, verify that `replaces` retires only the intended
+declaration. For `replaces_test_pins`, compare both hashes in the add-on
+lock with the predecessor and replacement pins. Check fresh red evidence,
+`maid plan status` and `maid plan dependents`. Confirm that sibling checks,
+other owners and original commands remain active. An artifact change alone
+never excuses test drift.
+
 ## Phase 7 — Review Behavioral Coverage
 
 Check that the behavioral tests still exercise the approved contract and that implementation changes did not weaken validation.
