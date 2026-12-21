@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import importlib.machinery
+import importlib.util
 import inspect
 import itertools
 import json
 import re
 import sys
 import tempfile
-import types
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -265,13 +266,27 @@ def _load_function(source, path, plan):
     if len(definitions) != 1 or definitions[0].decorator_list:
         return None
     code = compile(tree, str(path), "exec", dont_inherit=True)
-    module = types.ModuleType("_maid_semantic_target")
-    module.__file__ = str(path)
-    sys.modules[module.__name__] = module
-    sys.path[:0] = [str(path.parent), str(Path.cwd())]
+    # Use the same absolute import root as a project launched from its root.
+    # find_spec imports parent packages, which may themselves import the target.
+    root = Path.cwd()
+    parts = path.relative_to(root).with_suffix("").parts
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+    if not parts or not all(part.isidentifier() for part in parts):
+        return None
+    module_name = ".".join(parts)
+    spec = importlib.util.find_spec(module_name)
+    if spec is None or spec.origin != str(path) or module_name in sys.modules:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
     # Only trusted project source is run here. Contract expressions are
     # interpreted separately and never interpolated into Python source.
     exec(code, module.__dict__)
+    if sys.modules.get(module_name) is not module:
+        return None
+    if len(parts) > 1:
+        setattr(sys.modules[".".join(parts[:-1])], parts[-1], module)
     target = module.__dict__.get(name)
     if (
         not inspect.isfunction(target)
@@ -320,8 +335,7 @@ def _observe(plan, target, inputs):
     return result, "violation", failed
 
 
-def _enumerate(plan, target, base, save, fixture=None):
-    from . import transition_execution as transition
+def _enumerate(plan, target, base, save, transition, fixture=None):
 
     domains = plan._domains if fixture is not None else _domain_values(plan)
     accepts = transition._accepts if fixture is not None else accepts_semantic_inputs
@@ -382,7 +396,26 @@ def _enumerate(plan, target, base, save, fixture=None):
     return report(True, None if checked else "empty-domain")
 
 
-def _worker(request, response):
+def _project_imports(startup_modules):
+    """Remove worker-only cache entries that would hide project modules."""
+    root = str(Path.cwd())
+    sys.path.insert(0, root)
+    for name in sys.modules.keys() - startup_modules:
+        if "." in name:
+            continue
+        loaded = getattr(sys.modules.get(name), "__spec__", None)
+        if loaded and loaded.origin in ("built-in", "frozen"):
+            continue
+        local = importlib.machinery.PathFinder.find_spec(name, [root])
+        if local and local.origin and (not loaded or local.origin != loaded.origin):
+            # Cached importers can retain references to a shadowed module even
+            # after eviction. Reset the worker-only cache in this child process.
+            for cached in sys.modules.keys() - startup_modules:
+                del sys.modules[cached]
+            break
+
+
+def _worker(request, response, startup_modules):
     data = json.loads(Path(request).read_bytes())
     from .transition_contract import prepare_transition
     from . import transition_execution as transition
@@ -392,7 +425,8 @@ def _worker(request, response):
     plan = (
         prepare_transition(artifact) if mutable else prepare_semantic_contract(artifact)
     )
-    path = Path(data["path"])
+    path = Path(data["path"]).absolute()
+    _require(path.resolve() == path)
     source = path.read_bytes()
     from . import generated_evidence as generated
 
@@ -413,25 +447,26 @@ def _worker(request, response):
     if base.source_digest != data["digest"]:
         save(replace(base, status="inconclusive", diagnostic="stale"))
         return
+    _project_imports(startup_modules)
     if mutable:
         if "inputs" in data:
             inputs = tuple(data["inputs"])
             _require(transition._accepts(plan, inputs))
-        target = _load_function(source, path.resolve(), plan)
+        target = _load_function(source, path, plan)
         if target is None:
             return save(base)
         try:
             cls = transition._fixture(plan, target)
             if "inputs" in data:
                 return save(transition._observe(plan, target, cls, inputs))
-            return save(_enumerate(plan, target, base, save, cls))
+            return save(_enumerate(plan, target, base, save, transition, cls))
         except transition._Unsupported:
             return save(base)
     if "inputs" in data:
         inputs = tuple(data["inputs"])
         if not accepts_semantic_inputs(plan, inputs):
             raise ValueError
-        target = _load_function(source, path.resolve(), plan)
+        target = _load_function(source, path, plan)
         if target is None:
             raise ValueError
         value, reason, failed = _observe(plan, target, inputs)
@@ -442,10 +477,10 @@ def _worker(request, response):
         )
         return
     if sampled:
-        generated._generate(plan, path.resolve(), source, base, save, request)
+        generated._generate(plan, path, source, base, save, request)
         return
-    target = _load_function(source, path.resolve(), plan)
-    save(base if target is None else _enumerate(plan, target, base, save))
+    target = _load_function(source, path, plan)
+    save(base if target is None else _enumerate(plan, target, base, save, transition))
 
 
 def _decode_evidence(data):
@@ -519,6 +554,10 @@ def _run_semantic(
         factory = generated._empty_generated if sampled else _empty
         return factory(plan, relative, digest, reason)
 
+    # Following a link can change the package and its relative imports.
+    # Check before selecting a backend, including replay and generated cases.
+    if path.resolve() != path:
+        return empty("unsupported-target")
     if not _descendant_ownership_supported():
         return empty("supervision-unavailable")
     if sampled and generated._version() is None:
@@ -535,7 +574,11 @@ def _run_semantic(
     encoded = json.dumps(request).encode()
     if len(encoded) > _LIMIT:
         raise ValueError("Oversize semantic request")
-    bootstrap = "import sys; sys.path.insert(0,sys.argv[1]); from maid_runner.core.semantic_execution import _worker; _worker(*sys.argv[2:])"
+    bootstrap = (
+        "import sys; startup = set(sys.modules); sys.path.insert(0,sys.argv[1]); "
+        "from maid_runner.core.semantic_execution import _worker; "
+        "sys.path.remove(sys.argv[1]); _worker(*sys.argv[2:], startup)"
+    )
     with tempfile.TemporaryDirectory(prefix="maid-semantic-") as tmp:
         req = Path(tmp) / "request.json"
         response = Path(tmp) / "evidence.json"
@@ -561,10 +604,7 @@ def _run_semantic(
             run.exit_code, "worker-error"
         )
         try:
-            if (
-                not path.resolve().is_relative_to(root)
-                or _source_digest(path.read_bytes()) != digest
-            ):
+            if path.resolve() != path or _source_digest(path.read_bytes()) != digest:
                 return empty("stale")
             if not response.is_file() or response.is_symlink():
                 return empty(reason)

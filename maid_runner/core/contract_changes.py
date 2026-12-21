@@ -8,6 +8,7 @@ import os
 import subprocess
 import tempfile
 from dataclasses import asdict, dataclass, replace
+from functools import lru_cache
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from .chain import (
@@ -44,6 +45,8 @@ class ContractComparison:
     changes: tuple[ContractChange, ...]
     widening_reasons: tuple[str, ...]
 
+
+_MAX_SNAPSHOT_BYTES = 128 * 1024 * 1024
 
 _ERRORS = (
     ValueError,
@@ -151,7 +154,7 @@ def _historical(root, commit, select, folder=None):
     sizes = _git(
         root, "cat-file", "--batch-check=%(objectsize)", data=request
     ).splitlines()
-    if sum(map(int, sizes)) > 128 * 1024 * 1024:
+    if sum(map(int, sizes)) > _MAX_SNAPSHOT_BYTES:
         raise ValueError("Snapshot too large")
     payload = _git(root, "cat-file", "--batch", data=request)
     result = {}
@@ -215,6 +218,19 @@ def _materialize(directory, blobs):
 
 
 def _active(folder, blobs):
+    # Comparison and tracing independently read each snapshot. Reuse parsing
+    # only for exactly equal paths and bytes, never Git refs or filesystem stats.
+    if sum(map(len, blobs.values())) > _MAX_SNAPSHOT_BYTES:
+        return _load_active(folder, blobs)
+    return _cached_active(folder, tuple(sorted(blobs.items())))
+
+
+@lru_cache(maxsize=2)
+def _cached_active(folder, entries):
+    return _load_active(folder, dict(entries))
+
+
+def _load_active(folder, blobs):
     # The normal loader resolves supersession relative to each snapshot.
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)
@@ -292,12 +308,18 @@ def compare_semantic_contracts(
         current = _identity(root, folder, live)
         prior = _manifest_blobs(root, folder, commit)
         old = _endpoints(_active(folder, prior))
-        new = _endpoints(_active(folder, live))
-        for key in sorted(old.keys() | new.keys()):
-            before, after = old.get(key), new.get(key)
-            if before != after:
-                kind = "added" if not before else "removed" if not after else "modified"
-                changes.append(ContractChange(kind, before, after))
+        # Equality avoids the second inventory only after validating ownership.
+        if prior != live:
+            new = _endpoints(_active(folder, live))
+            for key in sorted(old.keys() | new.keys()):
+                before, after = old.get(key), new.get(key)
+                if before != after:
+                    kind = (
+                        "added"
+                        if not before
+                        else "removed" if not after else "modified"
+                    )
+                    changes.append(ContractChange(kind, before, after))
         reason = "contract-input-drift"
         if live == _manifest_blobs(root, folder):
             return ContractComparison(commit, current, tuple(changes), ())

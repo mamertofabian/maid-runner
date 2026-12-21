@@ -1,0 +1,98 @@
+# Semantic verification
+
+Start with the [runnable examples](reference/examples.rst) for a maximum function, a payment gateway and a bank withdrawal. Use a version of MAID whose `maid schema --version 2` includes `contract`. The examples need Python and pytest. Semantic workers need Linux with procfs.
+
+Run verification and replay only in trusted projects. The worker runs project code with your permissions, including imports and package initializers. Its time and output limits provide no sandbox. Use synthetic fixtures. Treat saved reports and failure packets as sensitive local data.
+
+## Inspect the evidence
+
+In the maximum example, run these commands from the project root.
+
+```sh
+maid obligations manifests/math.manifest.yaml
+maid verify --summary --obligations manifests/math.manifest.yaml --json > ../summary.json
+maid obligations manifests/math.manifest.yaml --report ../summary.json
+```
+
+The first command lists obligations without running the target. The second runs verification and selects the manifest's evidence for display. The verdict still covers the whole run. The last command checks a trusted local report without rerunning the target. Store reports outside the project so the output file does not invalidate the project snapshot.
+
+At the manifest level, `verification: {require: [runtime]}` requires runtime evidence for production callables. Add `verification: {require: [knockout]}` on one artifact to require detection of its removal as well. Requirements combine with the profile. Supported kinds are structural, behavioral, runtime, knockout and property. Missing or inconclusive required evidence blocks success.
+
+Declare external assumptions at the manifest root and link affected artifacts with `assumption_ids: [gateway]`.
+
+```yaml
+assumptions:
+  - id: gateway
+    dependency: Fake bank
+    guarantee: A successful response means settlement
+    evidence: mocked
+```
+
+The test observes the fake response. Actual settlement remains an assumption.
+
+## Check a pure function
+
+Add this artifact under the Python file's `artifacts` list. A contract automatically requires property evidence. Use a direct synchronous function and imports that resolve from the project root.
+
+```yaml
+kind: function
+name: maximum
+args: [{name: a, type: int}, {name: b, type: int}]
+returns: int
+contract:
+  domains: {a: {min: 0, max: 255}, b: {min: 0, max: 255}}
+  requires: []
+  ensures:
+    - {id: lower-a, expression: "result >= a"}
+    - {id: lower-b, expression: "result >= b"}
+    - {id: member, expression: "result == a or result == b"}
+```
+
+The default exhaustive strategy checks all 65,536 pairs. A defect that returns `max(a, b) + 1` whenever `a == 42` violates membership on 256 pairs. The result covers only the declared bounds.
+
+For sampled evidence install the optional backend with `uv sync --extra generated` in a checkout and add these fields inside the scalar contract before locking it.
+
+```yaml
+strategy: generated
+generation: {seed: 42, examples: 100, max_attempts: 1000, shrink_steps: 50}
+```
+
+Only distinct eligible inputs count toward the sample. A successful sample can miss a defect. Exhausting the attempt budget is inconclusive.
+
+## Check a state transition
+
+For `withdraw(account: dict, amount: int) -> bool`, use this contract on the function artifact. Each eligible invocation receives a fresh dictionary. The debit rule compares the final balance with its initial value and the preservation rule checks that the owner stays the same.
+
+```yaml
+contract:
+  mode: transition
+  state:
+    parameter: account
+    shape: dict
+    fields:
+      - {name: balance, type: int, min: 0, max: 3}
+      - {name: owner, type: int, min: 7, max: 8}
+  domains: {amount: {min: 0, max: 4}}
+  requires: ["amount > 0 and amount <= account.balance"]
+  ensures:
+    - {id: accepted, expression: "result == True"}
+    - {id: debit, expression: "account.balance == old(account.balance) - amount"}
+  preserves:
+    - {id: owner-fixed, path: account.owner}
+```
+
+Transitions use exhaustive enumeration of a single step. See the [withdrawal example](reference/examples.rst#one-withdrawal-per-fixture) for the implementation, test and replay.
+
+## Replay a failure
+
+For non-sensitive data, set `counterexample_inputs: true` inside the contract before plan approval and locking. Follow the [worked repair](reference/examples.rst) to capture red evidence. Run the following in that fixture.
+
+```sh
+maid verify --no-changed-scope --require-plan-lock --require-red-evidence --packet --json
+```
+
+Choose a record with a witness for the intended manifest and property from `counterexamples.records` in `.maid/last-failure-packet.json`. Set `CASE_ID` to its `counterexample_id` and run `maid replay "$CASE_ID" --json`. Repeat after the repair, then rerun the original verification command. A single passing witness can leave 255 other failing pairs. Changes to the contract or test pins require renewed planning and evidence.
+
+## Recheck consumers
+
+Run `maid assess --since HEAD` for uncommitted changes or `maid assess --base-ref main` to compare with the merge base. Run the recommended verification command. A provider contract change can require unchanged consumer tests. Inspect `contract_impact.owners` and `contract_impact.reasons` in JSON for candidates and paths from both snapshots. Import and ownership links identify possible dependencies. Incomplete history or ambiguous resolution can expand checks to all active owners. Expanded verification leaves write permissions unchanged.
