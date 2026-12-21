@@ -1,0 +1,101 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Resolve Python verification capabilities without importing project code
+type: feature
+created: '2026-12-21T18:00:00+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 129-00-semantic-backend-boundary
+  tags:
+  - verification
+  - rattle
+  - python
+description: |
+  After 129-01, centralize passive capability selection. Return python for
+  supported declarations, None for unavailable producers. Resolve from the
+  canonical project-relative production path supplied by the caller, artifact,
+  evidence kind and declared mode and strategy. Preserve current callable
+  eligibility for runtime and knockout independently of contracts, including
+  methods. Property requires a direct synchronous Python function with a valid pure
+  exhaustive, pure generated or exhaustive transition contract. Capability means
+  eligibility only. Missing optional packages or supervision must still block
+  execution.
+
+  Accept evidence keys property, runtime and knockout using their existing
+  declaration names. Translate the coverage rule to runtime at its call site.
+  Reject test, absolute, traversing, conflicting and unknown targets. Never infer
+  Python from a function name. Keep .ts, .svelte.ts, .js and .svelte unsupported.
+  Return None for unknown evidence kinds and incompatible bindings. Keep existing
+  strict ValueError diagnostics for invalid manifest declarations at the loader
+  boundary. Use the existing binding and preparation rules without recursive loader
+  calls. Normalize scalar kinds privately to int and bool for predicate
+  preparation, retaining signed 64-bit limits and native artifact bytes. Preserve
+  state parameter handling, field types, domain order and the exhaustive-only
+  product cap.
+
+  Use the selector for semantic scheduling and runtime/knockout eligibility without
+  changing structural or behavioral scope. Keep unsupported required rows in the
+  inventory. Preserve absent-contract behavior, serialization, digests, legacy
+  locks, scoped IDs and generated optional dependency handling. No registry,
+  runtime probing, extra filesystem scans, new schema fields or TS support.
+
+  Red starts with the missing selector. Verify public resolution and actual
+  planning side by side, including a target whose top level would leave a marker on
+  import.
+temptations:
+- risk: Treat an eligible producer as satisfied evidence.
+  instead: Keep each required observation pending until its own producer returns.
+files:
+  create:
+  - path: maid_runner/core/semantic_backend.py
+    artifacts:
+    - kind: function
+      name: resolve_semantic_backend
+      args:
+      - name: file_path
+        type: str
+      - name: artifact
+        type: ArtifactSpec
+      - name: evidence_kind
+        type: str
+      returns: str | None
+  - path: tests/core/test_resolve_semantic_capabilities.py
+    artifacts:
+    - kind: test_function
+      name: test_python_capabilities_follow_mode_strategy_and_evidence_kind
+      args: []
+    - kind: test_function
+      name: test_unknown_conflicting_and_nonproduction_bindings_have_no_backend
+      args: []
+    - kind: test_function
+      name: test_planning_preserves_methods_and_independent_unsupported_requirements
+      args: []
+    - kind: test_function
+      name: test_passive_binding_preserves_native_hashes_and_does_not_import
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_boolean_integer_and_transition_plans_retain_exact_domains
+      args: []
+  scope:
+  - path: maid_runner/core/verification_requirements.py
+    reason: Use passive selection in requirement planning and semantic scheduling while retaining
+      unsupported rows.
+  - path: maid_runner/core/semantic_expressions.py
+    reason: Use private scalar normalization in predicate preparation without altering prepared
+      public values.
+  read:
+  - manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/verification_obligation.py
+  - tests/core/test_declare_bounded_semantic_contracts.py
+  - tests/cli/test_resolve_verification_requirements.py
+  - tools/semantic_parity.py
+validate:
+- uv run python -m pytest -q tests/core/test_resolve_semantic_capabilities.py
