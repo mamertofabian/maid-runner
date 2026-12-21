@@ -740,6 +740,13 @@ maid chain replay --version-tag v2.4.0
 
 The event log provides deterministic ordering via `sequence_number` (falls back to `created`), includes superseded manifests in the historical record, and supports point-in-time queries through `event_log_until()` and `replay_until()` APIs.
 
+### Replace one declaration or test pin
+
+MAID Runner 2.30.0 supports `replaces` on a `files.edit` artifact for a
+same-symbol signature change. Use `replaces_test_pins` independently for
+specific behavioral test pins. The earlier manifest, lock, other tests and
+commands remain active. See the [add-on examples](docs/draft-manifest-workflow.md#replace-one-declaration-in-an-add-on).
+
 ### Supersession Artifact Preservation
 
 When manifest A supersedes manifest B, MAID Runner audits every public artifact

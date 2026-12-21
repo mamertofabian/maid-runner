@@ -282,33 +282,24 @@ lock, promotion, implementation, review, and Outcome capture.
 
 **Purpose:** Intentionally change an existing manifest contract — rename, modify, remove, or split artifacts.
 
-**Core decision: chain merge vs. supersede.**
+Revise a current unmerged task in place with `maid plan revise` when locked.
+Use a new manifest for accepted shared history. Compatible additions use
+chain merging. For other changes, check ownership before choosing scope.
 
-| Change Type | Path | Old Manifest | New Manifest Declares |
-|-------------|------|-------------|-----------------------|
-| Add new artifact | Chain merge | Stays active | Only the new artifact |
-| Add optional arg (backward compatible) | Chain merge | Stays active | Updated signature |
-| Rename artifact | Supersede | Archived | ALL current artifacts |
-| Change signature (breaking) | Supersede | Archived | ALL current artifacts |
-| Remove artifact | Supersede | Archived | ALL remaining artifacts |
-| Move between files | Supersede | Archived | ALL artifacts at new location |
+For durable contracts on MAID Runner 2.30.0+, use an add-on for a parameter
+rename or type change. Put `replaces: <current-slug>` on the complete
+`files.edit` artifact with the same file, kind, name, owner and overload.
+For each changed test pin, run `maid plan dependents <test-path>` and declare
+`replaces_test_pins` separately with the current owner and exact path.
+Target the file in an executing validation command and capture fresh red
+evidence. Keep historical locks, sibling declarations and commands intact.
+Use full `supersedes` for a symbol rename, move, removal or retired command.
+See `docs/draft-manifest-workflow.md` for examples and `maid-evolver` for
+the distinction between durable history and current-task revision.
 
-**Decision rule:** If the old artifact must stop existing, you MUST supersede. Chain merging is additive only — it combines artifacts from all active manifests. It cannot remove or rename.
-
-**Supersede consequences (must be understood before proceeding):**
-1. The old manifest is completely excluded from validation
-2. The old manifest's `validate` commands stop running
-3. The new manifest must declare the COMPLETE current state (transition pattern)
-4. The new manifest's `validate` commands must cover all behavioral tests
-5. Dependent manifests may need updating
-
-**Workflow:**
-1. Identify the affected manifest: `maid manifests <file-path>`
-2. Classify the change (addition vs. alteration)
-3. Create new manifest (chain merge or supersede)
-4. Update behavioral tests
-5. Check dependent manifests: `maid coherence`
-6. Validate: structural, behavioral, integration, coherence
+Full supersession stops the old manifest's commands. Carry surviving checks
+forward and account for actual removals. Validate the combined chain and
+run all active tests before handoff.
 
 ---
 
@@ -373,25 +364,13 @@ lock, promotion, implementation, review, and Outcome capture.
 
 ---
 
-### Chain Merge Is Additive, Supersede Is Replace
+### Artifact ownership and test ownership can differ
 
-**Problem:** Not all changes are equal. Adding a method is cheap; renaming one is expensive. The methodology needed to distinguish between them.
-
-**Solution:** The evolver skill classifies every change:
-- **Additions** (new artifacts, backward-compatible changes) use chain merge — cheap, old contract stays alive
-- **Alterations** (renames, removals, breaking changes) use supersede — expensive, old contract dies, complete state must be declared
-
-**Principle:** The right tool depends on the change. One size does not fit all.
-
----
-
-### Supersede Has a Cost
-
-**Problem:** Superseding a manifest kills its regression detection. The old tests stop running. The old structural checks stop executing.
-
-**Solution:** The evolver skill makes this cost explicit before proceeding. The user must understand that superseding replaces the entire contract for that file, and the new manifest must be comprehensive.
-
-**Principle:** Every architectural decision has a cost. Make it visible.
+A parameter rename can affect one declaration and a test shared by several
+manifests. Inspect the declaration with `maid manifests <file-path>` and
+the pins with `maid plan dependents <test-path>`. Each owner retains its
+obligation until an approved add-on replaces that specific pin. Verify the
+effective owner in `maid plan status` and keep unrelated checks running.
 
 ---
 
@@ -474,18 +453,6 @@ lock, promotion, implementation, review, and Outcome capture.
 **Potential solution:** Integrate with git blame to attribute the breaking change to a specific commit. `maid audit --blame` could show: "Manifest X broke at commit Y by author Z, changing file W."
 
 **Priority:** Low — useful for debugging but not for the core workflow.
-
----
-
-### 7. Partial Supersede
-
-**Gap:** Currently, supersede is all-or-nothing. If a manifest declares 10 artifacts and you want to change 1, you must list all 10 in the new manifest. This is the transition pattern requirement, but it creates friction.
-
-**Potential solution:** A `partial-supersede` mode that replaces only specific artifacts while keeping the rest of the old manifest active. The chain merger would understand that artifact A from the old manifest is replaced by artifact A' from the new one.
-
-**Risk:** This complicates the chain merging logic and the validation model. The current all-or-nothing model is simple and correct.
-
-**Priority:** Low — the transition pattern works, it's just verbose.
 
 ---
 

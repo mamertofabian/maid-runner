@@ -135,13 +135,32 @@ output tail for human inspection, but it does not parse text output to decide
 whether evidence is red. `maid plan lock --no-run` records
 `red_evidence: null`.
 
+##### **Individual replacements in v2 manifests**
+
+For durable contracts on MAID Runner 2.30.0+, use an add-on for a parameter
+rename or type change. Put `replaces: <current-slug>` on the complete
+`files.edit` artifact with the same file, kind, name, owner and overload.
+For each changed test pin, run `maid plan dependents <test-path>` and declare
+`replaces_test_pins` separately with the current owner and exact path.
+Target the file in an executing validation command and capture fresh red
+evidence. Keep historical locks, sibling declarations and commands intact.
+Use full `supersedes` for a symbol rename, move, removal or retired command.
+See `docs/draft-manifest-workflow.md` for examples and `maid-evolver` for
+the distinction between durable history and current-task revision.
+
+The add-on lock records `test_pin_replacements` entries with `owner`, `path`,
+`predecessor_hash` and `replacement_hash`. A valid transfer appears as
+`replaced_by` in the earlier plan's JSON status. Other owners of the same
+path remain responsible for their pins. Artifact replacement alone never
+suppresses E701.
+
 When one behavioral test is shared by several manifests, use
 `maid plan dependents <test-path>` before revising any lock. The read-only
 query inspects the persisted test hashes of active manifests, excludes
 superseded manifests, reports whether each dependent lock currently matches,
-and prints one explicit `maid plan revise ... --preserve-red-evidence` command
-per lock. The query never changes locks or assumes preservation is valid: each
-explicit revise still runs the existing evidence and validate-command checks.
+and suggests a recovery command for each effective owner. A changed
+replacement pin requires fresh red evidence. The query leaves locks unchanged.
+Each explicit revision still runs the evidence and validate-command checks.
 Unreadable active locks and paths outside the project fail the whole query
 instead of producing a partial dependency report. E701 diagnostics point to
 this query using the structured changed-test path.
