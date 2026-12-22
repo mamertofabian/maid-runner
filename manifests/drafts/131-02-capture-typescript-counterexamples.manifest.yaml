@@ -1,0 +1,231 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Publish only approved and reproduced TypeScript failures in explicit local packets
+type: feature
+created: '2026-12-23T00:19:18+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 131-00-typescript-counterexample-repair
+  tags:
+  - verification
+  - typescript
+  - counterexamples
+description: |
+  Requires 131-01. Enable counterexample_inputs: true for trusted TS scalar
+  exhaustive and generated contracts only. Preserve absent or false as the existing
+  private default. Keep existing Python approval semantics, packet versions and wire
+  shapes. No transitions for TS, automatic tests, implicit profile capture, replay
+  execution or disclosure through ordinary reports. A declaration permits
+  consideration for disclosure only after lock approval.
+
+  Transfer just the tests/core/test_declare_typescript_contracts.py pin owned by
+  130-01-declare-typescript-contracts. At implementation recheck maid plan
+  dependents for that exact path. Revise
+  test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed in place only
+  where it forbids this approved opt-in. Assert valid true and explicit false round
+  trips, changed approval digest, rejection of non-booleans and invalid modes, and
+  no authorization from a declaration alone. Preserve generated-without-policy
+  rejection and every unrelated assertion. Require an assertion failure on the
+  changed test before implementation and fresh red for this add-on. Never edit the
+  previous manifest or lock. Do not pin this test in 131-01.
+
+  Integrate the TS collector into the single existing explicit failed verify
+  --packet flow. Return a frozen Counterexample subtype with inherited owner,
+  project, function, ID, source, method, property, role, witness, approval and
+  redaction fields. Add a versioned execution digest, original emit digest, nullable
+  generator version and a context digest binding every stable runtime, dependency,
+  compiler, bridge, worker, protocol and configuration input. Include negative
+  candidates and generator identity for samples. Only target source and derived emit
+  may vary during a later approved repair. Bind both to original execution now. Use
+  native typed canonical identities and a disjoint TS case ID namespace. Keep
+  existing counterexample IDs and Python records stable in mixed packets.
+
+  Before retaining a capture candidate, reconstruct effective ownership and the
+  exact required obligation from the active plan, current source, contract, lock
+  bytes, test hashes and positive red evidence for every executing group. Confirm
+  that the gate actually failed that property. Check authorization again after
+  reproduction and before release. Missing, changed, legacy-only, ambiguous or
+  expired authority cannot disclose. Recheck independently for each owner even on
+  shared files. Keep ordinary TS evidence witness-free. Do not recover inputs from a
+  historical report. For an explicitly requested packet only, retain each approved
+  original from the live execution in private run-local memory before sanitization.
+  Bind it to the exact run, owner, obligation, property, method and program
+  identity. Do not add raw values or value-derived tokens to public result
+  dataclasses. Reject collection without that matching live context, including
+  direct calls with only a reconstructed report. Discard private state on every
+  return, exception, timeout and cancellation. Isolate concurrent and consecutive
+  runs.
+
+  Under the existing capture deadline reproduce each original in a fresh isolated
+  worker before reduction or publication. Match the ordered tuple with exact scalar
+  types, typed result, reason and failed property IDs against the live observation.
+  Equal counts are insufficient. Reject a result changing from 0 to -1 for the same
+  lower-a violation even if two subsequent runs agree on -1. Never substitute the
+  later result for the original. Group candidates into bounded batches without
+  weakening per-case isolation. Preserve the public methods and failure counts when
+  export is denied, times out or fails. No unbounded rescans, per-input process
+  launches or persistent raw witness storage outside the selected packet.
+
+  For exhaustive checks retain the first failing tuple for each rule. For generated
+  checks start with every rule failing on the first failing tuple. Share the bounded
+  deterministic reducer and candidate ordering from Python. Count every probe,
+  including ineligible attempts, against one shared shrink_steps budget. Keep the
+  approved generation policy unchanged and account for reduction probes separately
+  from sample counts. Preserve the same property and reason, require strict
+  simplification and fresh confirmation of the observed result. Zero disables
+  shrinking. Keep a valid original if reduction runs out of budget. Omit unstable or
+  unconfirmed values and never export a minimized record without its original. Do
+  not claim global minimality. Reconfirm the selected role on a fresh worker,
+  independent of the initial observation. A successful reproduction of one property
+  never authorizes another. Correlate reads at the failed property and approved
+  owner level, even if several owners share a target.
+
+  Extend the existing bounded section to v3 for TS records. Preserve the outer
+  packet, deterministic ordering, strict data-only decoding, ownership and link
+  protections, duplicate rejection, omission counts, 32 KiB serialized cap and
+  success clearing. Without opt-in or a usable program identity, emit no TS witness
+  records, preserving 130 tests. After opt-in, a denied capture may expose only
+  fixed redaction reasons and safe public IDs. No private value-derived identifier
+  for denied cases. Never expose inputs, results, stream tails or stack traces in
+  CLI reports, logs, inspection or errors. Until 131-03 reject TS replay.
+
+  Red starts with existing opt-in rejection and missing collector. Use real plan
+  locks, source changes during capture, mixed owners, invalid pins, stale red,
+  rechecked limits and unstable results. For the maximum fixture verify exhaustive
+  lower-a first fails at (42,0), lower-b and member at (42,1). Repeat capture under
+  the same pinned Hypothesis version, seed and policy. Compare draw counts, shrink
+  probe counts, probe order and per-property original and minimized records. With a
+  fixed at 42 and b from -100 through -5 the generated lower-a original is (42,-100)
+  and reduces to (42,-5).
+temptations:
+- risk: Release an in-memory failure without reproducing it.
+  instead: Require affirmative lock, test and command authorization before and after fresh reproduction.
+- risk: Silently drop the original guard when enabling disclosure.
+  instead: Transfer the exact pin and replace only its opt-in assertion with stronger approval and
+    rejection cases.
+replaces_test_pins:
+- owner: 130-01-declare-typescript-contracts
+  path: tests/core/test_declare_typescript_contracts.py
+files:
+  create:
+  - path: maid_runner/core/typescript_counterexamples.py
+    artifacts:
+    - kind: class
+      name: TypeScriptCounterexample
+      bases:
+      - Counterexample
+    - kind: attribute
+      name: context_digest
+      of: TypeScriptCounterexample
+      type: str
+    - kind: attribute
+      name: execution_digest
+      of: TypeScriptCounterexample
+      type: str
+    - kind: attribute
+      name: generator_version
+      of: TypeScriptCounterexample
+      type: str | None
+    - kind: attribute
+      name: emit_digest
+      of: TypeScriptCounterexample
+      type: str
+    - kind: function
+      name: collect_typescript_counterexamples
+      args:
+      - name: project_root
+        type: Path
+      - name: result
+        type: VerificationResult
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: tuple[TypeScriptCounterexample, ...]
+  - path: tests/core/test_capture_typescript_counterexamples.py
+    artifacts:
+    - kind: test_function
+      name: test_locked_exhaustive_packet_attributes_each_first_witness
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_seeded_original_and_reduction_preserve_rule_and_reason
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_zero_and_shared_shrink_budgets_count_discarded_probes
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_ordinary_and_implicit_runs_keep_values_private_across_owners
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_expired_red_changed_pins_and_unstable_results_prevent_disclosure
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_source_and_toolchain_drift_during_confirmation_drop_witnesses
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_packet_ids_bounds_omission_and_success_clearing_are_stable
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_same_counts_different_results_and_cross_run_candidates_cannot_publish
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_fixed_version_and_seed_repeat_original_and_minimized_cases
+      args:
+      - name: tmp_path
+  edit:
+  - path: tests/core/test_declare_typescript_contracts.py
+    artifacts:
+    - kind: test_function
+      name: test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Permit strict boolean TS scalar disclosure metadata under the existing contract key.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Remove only the TS opt-in prohibition. Retain strategy and disclosure in semantic identity.
+  - path: maid_runner/core/typescript_evidence.py
+    reason: Provide bounded private exhaustive reproduction with no new public witness channel.
+  - path: maid_runner/core/typescript_generation.py
+    reason: Provide private failure reproduction and bounded reduction for approved generated cases.
+  - path: maid_runner/core/generated_evidence.py
+    reason: Share simplification and probe accounting without changing Python traversal.
+  - path: maid_runner/core/counterexamples.py
+    reason: Reuse active ownership, red and pin checks and merge TS records with existing candidates.
+      Support section v3 reading and IDs.
+  - path: maid_runner/core/failure_packet.py
+    reason: Honor typed v3 records in size accounting, ownership checks, safe writes and success clearing.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Keep the existing explicit packet trigger and shared capture budget for mixed strategies.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Bind private observations to the approved live owner and property before public sanitization.
+      Never share them between runs.
+  read:
+  - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_invocation.py
+  - maid_runner/core/result.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/counterexample_replay.py
+  - manifests/130-01-declare-typescript-contracts.manifest.yaml
+  - docs/draft-manifest-workflow.md
+  - tests/core/test_capture_semantic_counterexamples.py
+  - tests/cli/test_enforce_typescript_verification.py
+validate:
+- uv run python -m pytest -q tests/core/test_capture_typescript_counterexamples.py tests/core/test_declare_typescript_contracts.py
+  tests/core/test_capture_semantic_counterexamples.py tests/cli/test_enforce_typescript_verification.py

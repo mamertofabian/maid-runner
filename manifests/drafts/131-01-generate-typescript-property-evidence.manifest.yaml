@@ -1,0 +1,234 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Check generated TypeScript inputs with the shared seeded sampler and isolated worker
+type: feature
+created: '2026-12-23T00:19:18+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 131-00-typescript-counterexample-repair
+  tags:
+  - verification
+  - typescript
+  - counterexamples
+description: |
+  Requires 130-05. Add strategy generated to the existing schema v2 pure TypeScript
+  leaf profile. Keep implicit exhaustive, all 130 limits on syntax, types, path,
+  native compiler equivalence and isolation, and the locked disclosure prohibition
+  until 131-02. No JS, framework execution, transitions, fast-check, automatic
+  installs or expanded project resolution. No changes to Python signatures, digests
+  or historical reports.
+
+  Reuse the closed GenerationPolicy and strategy-specific digest. Require exact
+  integers for seed (0..4294967295), examples (1..10000), max_attempts
+  (examples..100000) and shrink_steps (0..1000). Reject absent, extra,
+  wrong-strategy and mistyped fields. Bind changes to approval, report freshness and
+  revision eligibility without changing obligation IDs. Never feed a generated plan
+  to either exhaustive entry point, including an empty or constant domain.
+  Exhaustive verification still rejects a 65,537-value product before filtering.
+  Generated verification must handle that domain and substantially larger safe
+  ranges lazily.
+
+  Extract the existing Hypothesis draw policy into shared private code. Import the
+  optional extra only under supervision, with fixed version and seed, no example
+  database, automatic shrinking, project plugins or ambient profiles. Check the
+  lower corner first. Count all draws, including duplicates, in declaration order.
+  Count rejected preconditions separately and distinguish eligible attempts from
+  distinct eligible tuples. Without resampling between chunks, preserve the ordered
+  draw prefix under duplicates, filters and finite exhaustion. Distinguish protocol
+  shortfall from a rule violation, including exceptional or malformed results. Use
+  only approved inputs, strict booleans and safe integers, tagged transport and
+  checked Python judgement. Stop at the first violating tuple or the requested
+  distinct count. Every failed rule on that tuple fails independently. Other rules
+  stay inconclusive on early stop. Preserve sequential semantics when batching and
+  never count an unobserved suffix.
+
+  Resolve one program per check and use bounded batches of fresh isolated cases. Do
+  not start a process per draw or materialize the candidate product. Stream or chunk
+  before the 65,536 worker ceiling. Share the existing monotonic budget across
+  generation, preconditions, compilation, execution, cleanup and freshness. Missing
+  generator or toolchain is unsupported. Budget exhaustion, empty eligibility,
+  partial or malformed execution, overflow or drift block success. No fallback to
+  another strategy. Mandatory lower-corner failure must remain observable even if
+  later candidates cannot be evaluated.
+
+  Return a frozen GeneratedEvidence subtype. Reuse GeneratedProperty rows and the
+  inherited GenerationPolicy, attempts, rejected, eligible, distinct,
+  shrink_attempts, diagnostic and status fields. Retain the inherited
+  backend_version for the Hypothesis version and use protocol_version for the TS
+  sampled protocol. Bind the full policy, runtime, compiler, source, emit, worker
+  and generator identities. Expose only counts, property statuses and sanitized
+  reasons. Keep original and minimized fields null publicly. Preserve the first
+  failure privately for 131-02 and report zero shrink probes until reduction is
+  implemented. Require distinct == examples for sampled success. Check execution
+  identity on every observation with program provenance, including incomplete
+  attempts. Keep denied attempts lacking a program inspectable. Check exact IDs,
+  type-sensitive counts, eligibility invariants, lower-corner constraints and
+  freshness independently. Use the generated status model, never assume an
+  exhaustive complete field.
+
+  Schedule and reconcile by exact owner and strategy without bypassing prior gates.
+  Use a distinct v9 envelope for TS generated policies with or without impact,
+  including mixed owners. Preserve v1 through v8 and enforce v8 consistency checks
+  on the new version too. Inspect without launching tools, label history unverified
+  and recheck every required observation on a fresh run. Preserve unrelated runtime,
+  knockout, trust and fail-fast behavior.
+
+  Red begins with a rejected valid generated declaration and absent generated
+  producer. Prove deterministic repeatability, property attribution, a passing
+  sample missing the a == 42 defect and a failing exhaustive run on the same source.
+  Exercise Hypothesis presence and absence, configuration-only drift, an unchanged
+  Python suite and no Node startup on Python-only paths.
+temptations:
+- risk: Treat a successful sample as full coverage.
+  instead: Require an exact method and policy match and expose the distinct eligible count.
+- risk: Materialize a large product or invoke Node for every candidate.
+  instead: Use lazy draws and bounded batches under one deadline.
+files:
+  create:
+  - path: maid_runner/core/typescript_generation.py
+    artifacts:
+    - kind: class
+      name: TypeScriptGeneratedEvidence
+      bases:
+      - GeneratedEvidence
+    - kind: attribute
+      name: execution_digest
+      of: TypeScriptGeneratedEvidence
+      type: str | None
+    - kind: attribute
+      name: emit_digest
+      of: TypeScriptGeneratedEvidence
+      type: str | None
+    - kind: attribute
+      name: runtime_version
+      of: TypeScriptGeneratedEvidence
+      type: str | None
+    - kind: attribute
+      name: compiler_version
+      of: TypeScriptGeneratedEvidence
+      type: str | None
+    - kind: attribute
+      name: input_digests
+      of: TypeScriptGeneratedEvidence
+      type: tuple[tuple[str, str], ...]
+    - kind: attribute
+      name: protocol_version
+      of: TypeScriptGeneratedEvidence
+      type: str
+    - kind: function
+      name: run_typescript_generated_check
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedSemanticContract
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: TypeScriptGeneratedEvidence
+    - kind: function
+      name: validate_typescript_generated_evidence
+      args:
+      - name: plan
+        type: PreparedSemanticContract
+      - name: evidence
+        type: TypeScriptGeneratedEvidence
+      returns: None
+    - kind: function
+      name: typescript_generated_evidence_is_current
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedSemanticContract
+      - name: evidence
+        type: TypeScriptGeneratedEvidence
+      returns: bool
+  - path: tests/core/test_generate_typescript_property_evidence.py
+    artifacts:
+    - kind: test_function
+      name: test_generated_policy_round_trips_and_changes_invalidate_approval
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_large_safe_domains_are_lazy_and_exhaustive_limit_remains
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_lower_corner_seed_and_multiple_failed_rules_are_deterministic
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_duplicate_draws_filters_and_early_exhaustion_never_inflate_coverage
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_generator_and_interrupted_batches_block_required_checks
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_sampled_success_cannot_discharge_exhaustive_maximum
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_v9_reports_check_generator_policy_identity_and_freshness
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_python_only_and_existing_exhaustive_contracts_preserve_behavior
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Permit the existing generated policy for TypeScript scalars while retaining the disclosure
+      guard.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Validate the native strategy and retain strict strategy-separated approval identities.
+  - path: maid_runner/core/generated_evidence.py
+    reason: Share supervised draw ordering, eligibility and sampling accounting while retaining Python
+      execution.
+  - path: maid_runner/core/typescript_evidence.py
+    reason: Fail closed for generated plans on exhaustive paths and reuse private fingerprint construction.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Select generated TS checks, including final freshness and stale handling, before the exhaustive
+      branch.
+  - path: maid_runner/core/semantic_reconciliation.py
+    reason: Dispatch only matching plan and evidence families and validate every generated property.
+  - path: maid_runner/core/typescript_freshness.py
+    reason: Factor private current-input reconstruction without weakening the exhaustive API.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Select and validate v9 generated TS envelopes and mixed impact views passively.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Distinguish sampled evidence and sample budgets in summaries, text and JSON.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Keep Python worker guards strict and expose shared private supervision plumbing if needed
+      for the isolated sampler.
+  - path: maid_runner/core/semantic_invocation.py
+    reason: Reuse typed observation judgement across search and reduction, retaining the Python-only
+      public callback boundary.
+  read:
+  - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_backend.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/result.py
+  - maid_runner/core/requirement_verdict.py
+  - pyproject.toml
+  - tests/core/test_generate_bounded_property_evidence.py
+  - tests/core/test_evaluate_typescript_properties.py
+  - tests/cli/test_enforce_typescript_verification.py
+validate:
+- uv run python -m pytest -q tests/core/test_generate_typescript_property_evidence.py tests/core/test_generate_bounded_property_evidence.py
+  tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py
