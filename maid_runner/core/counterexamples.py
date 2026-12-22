@@ -225,7 +225,7 @@ def _candidates(result, project_id):
     }
     for check in result.semantic_checks:
         evidence = check.evidence
-        if evidence.status != "failed":
+        if evidence.file_path.endswith(".ts") or evidence.status != "failed":
             continue
         generated = check.method == "generated"
         for oid, prop in zip(check.obligation_ids, evidence.properties, strict=True):

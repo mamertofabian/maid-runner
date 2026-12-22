@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Enforce fresh TypeScript property evidence across verification and passive inspection
 type: feature
-created: '2026-12-21T20:00:02+08:00'
+created: '2026-12-21T13:10:22Z'
 metadata:
-  status: planning
   priority: high
   epic: 130-00-bounded-typescript-contracts
   tags:
@@ -128,26 +130,21 @@ files:
   - path: maid_runner/core/semantic_backend.py
     reason: Enable only supported TS property plans, keeping all other evidence kinds independent.
   - path: maid_runner/core/verification_requirements.py
-    reason: Select the TS producer, preserve exact owner attribution, deadlines, final freshness
-      and failure statuses.
+    reason: Select the TS producer, preserve exact owner attribution, deadlines, final freshness and failure statuses.
   - path: maid_runner/core/semantic_reconciliation.py
-    reason: Validate TS-specific raw evidence and identity without relaxing any existing exact-type
-      checks.
+    reason: Validate TS-specific raw evidence and identity without relaxing any existing exact-type checks.
   - path: maid_runner/cli/commands/obligations.py
-    reason: Version TS payloads, decode passively and reconcile saved checks with optional impact
-      and policy.
+    reason: Version TS payloads, decode passively and reconcile saved checks with optional impact and policy.
   - path: maid_runner/cli/commands/_format.py
     reason: Report bounded results and sanitized diagnostics consistently in text and JSON.
   - path: maid_runner/core/counterexamples.py
-    reason: Exclude TS observations from witness collection and reproduction, retaining the Python
-      approval checks.
+    reason: Exclude TS observations from witness collection and reproduction, retaining the Python approval checks.
   - path: maid_runner/core/counterexample_replay.py
     reason: Fail closed on synthetic or transplanted TS records before loading any project target.
   - path: maid_runner/core/failure_packet.py
     reason: Preserve scoped TS unmet IDs and safe diagnostics without input or worker data.
   - path: package.json
-    reason: Pin a compatible Vitest development dependency for the real acceptance fixture. No runtime
-      dependency for Python consumers.
+    reason: Pin a compatible Vitest development dependency for the real acceptance fixture. No runtime dependency for Python consumers.
   - path: package-lock.json
     reason: Lock only the test tooling dependency closure through npm.
   read:
@@ -168,10 +165,111 @@ files:
   - maid_runner/cli/commands/verify.py
   - maid_runner/cli/commands/assess.py
   - maid_runner/core/_vitest_command_normalization.py
+  - maid_runner/core/_pytest_command_normalization.py
   - docs/agent-retry-protocol.md
+  - tools/semantic_parity.py
   - tests/cli/test_reconcile_semantic_observations.py
   - tests/cli/test_enforce_semantic_verification.py
   - tests/cli/test_obligations_report_freshness.py
 validate:
-- uv run python -m pytest -q tests/cli/test_enforce_typescript_verification.py tests/cli/test_reconcile_semantic_observations.py
-  tests/cli/test_enforce_semantic_verification.py tests/cli/test_obligations_report_freshness.py
+- uv run python -m pytest -q tests/cli/test_enforce_typescript_verification.py tests/cli/test_reconcile_semantic_observations.py tests/cli/test_enforce_semantic_verification.py tests/cli/test_obligations_report_freshness.py
+outcome:
+  status: completed
+  summary: Enabled exhaustive TypeScript property gates and version 8 live and historical observation
+    reporting. Kept runtime and knockout requirements independent and rechecked compiler inputs
+    at handoff.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise both passing and failed observations in mixed projects. Reconcile stage order,
+      execution capability, report context, prerequisites and scoped requirements independently
+      of the outer checksum.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review identified incomplete execution freshness, inconsistent stage and
+      producer labels, out-of-order evidence, dropped oversized-target results and mixed-owner Vitest
+      output. Verification now withholds non-independent command streams for TypeScript contracts.
+      Revised tests and implementation passed re-review.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Review confirmed the mixed-owner Vitest cases and inlined inspection assertions. The
+      strict behavioral gate and the complete deep profile passed.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_enforce_typescript_verification.py
+    - tests/cli/test_reconcile_semantic_observations.py
+    - tests/cli/test_enforce_semantic_verification.py
+    - tests/cli/test_obligations_report_freshness.py
+    status: passed
+    summary: Real locked Vitest examples passed with the defect, 65,536 pairs exposed 256 violations,
+      and repair reduced them to zero. Passive inspection and compatibility regressions passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/130-05-enforce-typescript-verification.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 429 active contracts passed and 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed, zero failures.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - 051788f0
+    status: passed
+    summary: Critical tier selected deep verification with plan locks and red evidence. Human review
+      expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 051788f0
+    status: passed
+    summary: 11 stages passed with no skips. The existing E307 compiler bridge warning remained
+      nonblocking.
+  completed_at: '2026-12-22T23:55:53+08:00'
+  rationale: Python-only control compared with 051788f0 on Linux and CPython 3.12.15. Three fresh
+    fixtures and three repeated runs. Median cold/warm seconds before to after. Validate 0.19/0.19
+    to 0.20/0.20. Handoff 0.74/0.72 to 0.73/0.74 in isolated repeats following a noisy concurrent
+    sample. Deep 2.04/2.05 to 2.14/2.11. Maximum 0.77/0.78 to 0.79/0.78. Generated 0.71/0.72 to
+    0.73/0.73. Withdrawal 0.56/0.55 to 0.58/0.57. Replay 0.35/0.34 to 0.35/0.34. Assess on clean
+    clones 17.29/17.03 to 17.10/16.99. No Node launches and no change in measured process starts
+    or manifest opens. Measurements preceded final passive report refinements.

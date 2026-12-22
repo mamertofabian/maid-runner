@@ -84,7 +84,19 @@ def validate_semantic_check(
 
     evidence = check.evidence
     try:
-        if (
+        if file_path.endswith(".ts"):
+            from .typescript_evidence import (
+                TypeScriptEvidence,
+                validate_typescript_evidence,
+            )
+
+            if (
+                not isinstance(plan, PreparedSemanticContract)
+                or type(evidence) is not TypeScriptEvidence
+            ):
+                raise ValueError("Expected TypeScript evidence")
+            validate_typescript_evidence(plan, evidence)
+        elif (
             isinstance(plan, PreparedTransition)
             and type(evidence) is TransitionEvidence
         ):

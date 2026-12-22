@@ -263,7 +263,15 @@ def _record(row):
 def _semantic_version(policies):
     return max(
         (
-            6 if a.contract.state else 5 if a.contract.strategy == "generated" else 4
+            (
+                8
+                if f.path.endswith(".ts")
+                else (
+                    6
+                    if a.contract.state
+                    else 5 if a.contract.strategy == "generated" else 4
+                )
+            )
             for m in policies
             for f in m.all_file_specs
             for a in f.artifacts
@@ -281,6 +289,200 @@ def _context(args, policies):
         explicit=list(_explicit_stages(args)),
         selected=[m.source_path for m in policies],
     )
+
+
+def _validate_ts_policy(policies, context, options):
+    """Only accept selections and option origins the v8 producer can emit."""
+    from maid_runner.core.verify_profiles import resolve_verify_profile
+
+    profile = context["profile"]
+    explicit = context["explicit"]
+    selected = context["selected"]
+    paths = [m.source_path for m in policies]
+    if selected != [p for p in paths if p in selected]:
+        raise ValueError("Noncanonical selection")
+    if profile is not None and type(profile) is not str:
+        raise ValueError("Invalid profile")
+    defaults = resolve_verify_profile(profile).defaults if profile is not None else {}
+    flags = {
+        "artifact_coverage": "artifact_coverage",
+        "knockout": "knockout",
+        "plan_lock": "require_plan_lock",
+    }
+    if explicit != [k for k in flags if k in explicit and options[k]]:
+        raise ValueError("Invalid explicit stage")
+    for key, flag in flags.items():
+        if options[key] != bool(key in explicit or defaults.get(flag)):
+            raise ValueError("Contradictory stage selection")
+
+
+def _validate_ts_label(row, status, source, diagnostic):
+    """Reject impossible source and status combinations independently of the hash."""
+    if row.source == "plan":
+        if (row.status, row.source, row.diagnostic) != (status, source, diagnostic):
+            raise ValueError("Contradictory planned status")
+        return
+    # Only the changed-scope producer emits a real stage skip. Planned
+    # exclusions above are independent of the run's execution stages.
+    if status == "skipped" and (row.scope != "stage" or row.rule != "changed_scope"):
+        raise ValueError("Unexpected producer skip")
+    if (
+        source == "verification"
+        and status == "inconclusive"
+        and diagnostic == "Missing or inconsistent evidence"
+    ):
+        return
+    expected = {
+        "satisfied": None,
+        "failed": "Check failed",
+        "inconclusive": "Incomplete or ambiguous evidence",
+        "unsupported": "Backend unavailable",
+        "skipped": "Stage skipped",
+        "pending": None,
+    }
+    producer = (
+        "tests"
+        if row.scope == "command"
+        else "artifact_coverage" if row.rule == "coverage" else row.rule
+    )
+    if status == "pending":
+        producer = None
+    if status not in expected or source != producer or diagnostic != expected[status]:
+        raise ValueError("Contradictory evidence labels")
+    if (row.scope == "stage" and status in ("unsupported", "inconclusive")) or (
+        row.scope == "command" and status == "unsupported"
+    ):
+        raise ValueError("Invalid stage status")
+
+
+def _validate_ts_progress(stages, options, hidden, requirements, checks):
+    """Require one execution mode to explain the visible run from start to finish."""
+    stopped = False
+    may_have_stopped = False
+    continued_after_failure = False
+    failed = False
+    # Manifest-scoped requirements run at the same point as explicit
+    # producers. Their observations establish progress, not a stage verdict.
+    enabled = dict(options, **dict.fromkeys(hidden, True))
+    for name in _stage_names(enabled):
+        # Delivery runs separately, even when verification stopped early.
+        if name == "delivery_attestation":
+            continue
+        if name not in stages and name not in hidden:
+            may_have_stopped = True
+            continue
+        status = stages.get(name, hidden.get(name))
+        if status == "pending":
+            if continued_after_failure or not may_have_stopped:
+                raise ValueError("Missing scheduled stage")
+            stopped = True
+            continue
+        if stopped:
+            raise ValueError("Stage ran after a pending prerequisite")
+        continued_after_failure |= failed
+        failed |= status == "failed"
+        may_have_stopped = status == "failed" or name in hidden
+
+    prerequisites = {"schema", "behavioral", "implementation", "plan_lock"}
+    eligible = stages.get("tests") in ("satisfied", "failed") and all(
+        stages[k] == "satisfied" for k in prerequisites.intersection(stages)
+    )
+    if not eligible:
+        if checks:
+            raise ValueError("Missing semantic prerequisites")
+        return
+
+    # A run can leave required properties pending only if fail-fast is still
+    # possible and the last executed stage or check caused it to stop.
+    if not any(
+        r.obligation.property_id
+        and r.obligation.required
+        and r.obligation.status == "pending"
+        for r in requirements
+    ):
+        return
+    if not checks:
+        if stages["tests"] != "failed" or continued_after_failure:
+            raise ValueError("Missing semantic run")
+    elif (
+        failed
+        or checks[-1].evidence.status == "satisfied"
+        or any(check.evidence.status != "satisfied" for check in checks[:-1])
+    ):
+        raise ValueError("Inconsistent early stop")
+
+
+def _validate_ts_stage_results(rows, requirements, success, report, options, checks):
+    """Command attribution can be ambiguous, but cannot contradict its stage."""
+    stages = {}
+    inventory = (*rows, *(r.obligation for r in requirements))
+    for row in inventory:
+        if row.scope != "stage" or row.source == "plan":
+            continue
+        if stages.setdefault(row.rule, row.status) != row.status:
+            raise ValueError("Conflicting run stage results")
+    if options["delivery_attestation"] and stages.get("delivery_attestation") not in (
+        "satisfied",
+        "failed",
+    ):
+        raise ValueError("Missing delivery verdict")
+    if success and any(row.source == "verification" for row in inventory):
+        raise ValueError("Unresolved verification observation")
+    if success and any(
+        status not in ("satisfied", "skipped") for status in stages.values()
+    ):
+        raise ValueError("Contradictory stage verdict")
+    # A fail-fast run executes a prefix. A task exclusion can hide a
+    # stage, and a scoped producer can run without a run-wide stage row.
+    producers = {"coverage": "artifact_coverage", "knockout": "knockout"}
+    hidden = {}
+    for row in inventory:
+        if row.scope != "artifact" or row.rule not in producers or row.source == "plan":
+            continue
+        # Neither Python producer can observe a TypeScript callable. An
+        # advisory observation is subject to the same limit as a required one.
+        if row.file_path.endswith(".ts") and row.status in ("satisfied", "failed"):
+            raise ValueError("Unsupported TypeScript producer result")
+        producer = producers[row.rule]
+        if producer not in stages:
+            if row.required:
+                progress = "pending" if row.status == "pending" else "observed"
+                if hidden.setdefault(producer, progress) != progress:
+                    raise ValueError("Conflicting scoped producer progress")
+        elif (stages[producer] == "pending") != (row.status == "pending"):
+            raise ValueError("Artifact observation contradicts producer stage")
+
+    _validate_ts_progress(stages, options, hidden, requirements, checks)
+    tests = stages.get("tests")
+    # Impact and implicitly enabled producers may fail outside the displayed
+    # stage inventory. Infer a verdict only for a fully observable run.
+    complete_view = not hidden and set(stages) == set(_stage_names(options))
+    gates_passed = complete_view and all(
+        status in ("satisfied", "skipped") for status in stages.values()
+    )
+    if (
+        not success
+        and gates_passed
+        and "contract_impact" not in report
+        and all(
+            (not r.obligation.required or r.obligation.status == "satisfied")
+            and r.obligation.source != "verification"
+            for r in requirements
+        )
+    ):
+        raise ValueError("No failed verification stage or requirement")
+    allowed = {
+        "satisfied": {"satisfied", "inconclusive"},
+        "failed": {"satisfied", "inconclusive", "failed", "pending"},
+        "pending": {"pending"},
+    }
+    for row in rows:
+        if (
+            row.scope == "command"
+            and row.source != "plan"
+            and row.status not in allowed.get(tests, set())
+        ):
+            raise ValueError("Contradictory test command")
 
 
 def _policy_plan(policies, context, options):
@@ -304,6 +506,8 @@ def _policy_plan(policies, context, options):
     explicit = context["explicit"]
     if not isinstance(explicit, list) or not set(explicit) <= set(_OPTIONAL):
         raise ValueError("Invalid stage origins")
+    if _semantic_version(policies) == 8:
+        _validate_ts_policy(policies, context, options)
     stages = (
         "schema",
         "behavioral",
@@ -374,7 +578,7 @@ def _payload(
             if row.property_id:
                 item["property_id"] = row.property_id
     if impact and (impact.owners or impact.full_scope):
-        data["version"] = 7
+        data["version"] = max(7, data["version"])
         data["contract_impact"] = asdict(impact)
     data["provenance"] = _digest([fingerprint, success, data]) if fingerprint else None
     return data
@@ -543,6 +747,22 @@ def _local_trust(owners, selected, options, requirements):
     )
 
 
+def _decode_typescript(raw):
+    from maid_runner.core.typescript_evidence import TypeScriptEvidence
+    from maid_runner.core.semantic_execution import PropertyEvidence
+
+    if (
+        not isinstance(raw, dict)
+        or type(raw.get("input_digests")) is not list
+        or type(raw.get("properties")) is not list
+    ):
+        raise ValueError("Invalid TypeScript evidence")
+    data = dict(raw)
+    data["properties"] = tuple(PropertyEvidence(**p) for p in raw["properties"])
+    data["input_digests"] = tuple(tuple(pair) for pair in raw["input_digests"])
+    return TypeScriptEvidence(**data)
+
+
 def _read_semantics(report, policies, requirements):
     """Rebuild plan identity and verify evidence without importing project code."""
     from maid_runner.core.verification_requirements import (
@@ -556,17 +776,23 @@ def _read_semantics(report, policies, requirements):
     if not any(r.obligation.property_id for r in requirements):
         return ()
     saved = report["semantic_checks"]
-    version = 7 if "contract_impact" in report else _semantic_version(policies)
+    version = max(7 if "contract_impact" in report else 0, _semantic_version(policies))
     if not isinstance(saved, list) or report["version"] != version:
         raise ValueError("Invalid semantic report")
     checks = []
+    pending = False
     for target in _semantic_targets(policies, requirements):
         if all(row.status == "pending" for row in target.obligations):
+            pending = True
             continue
+        if version == 8 and pending:
+            raise ValueError("Semantic observations must follow target order")
         if len(checks) >= len(saved):
             raise ValueError("Missing semantic observations")
         item = saved[len(checks)]
-        if target.plan.artifact.contract.state:
+        if target.path.endswith(".ts"):
+            evidence = _decode_typescript(item["evidence"])
+        elif target.plan.artifact.contract.state:
             from maid_runner.core.transition_execution import (
                 _decode,
             )
@@ -604,6 +830,11 @@ def _read_semantics(report, policies, requirements):
             raise ValueError("Stale semantic source")
         check = target.check(evidence)
         target.validate(check, "sha256:" + _file_hash(source))
+        if target.path.endswith(".ts") and evidence.execution_digest is not None:
+            from maid_runner.core.typescript_freshness import _execution_matches
+
+            if not _execution_matches(Path.cwd(), target.path, target.plan, evidence):
+                raise ValueError("Stale TypeScript evidence")
         if _digest(_semantic_data(check)) != _digest(item):
             raise ValueError("Invalid semantic identity")
         for row, prop in zip(target.obligations, evidence.properties, strict=True):
@@ -621,7 +852,9 @@ def _read_impact(report, manifest, policies, owners, directory):
     from maid_runner.core.diff_scope import DiffScopeBaseline
     import re
 
-    if (report["version"] == 7) != ("contract_impact" in report):
+    if report["version"] != 8 and (report["version"] == 7) != (
+        "contract_impact" in report
+    ):
         raise ValueError("Missing or unexpected impact record")
     if "contract_impact" not in report:
         return None
@@ -674,6 +907,13 @@ def _read(path, manifest, commands, policies, owners, directory):
     planned = _plan(manifest, options)
     context = report.get("policy")
     expected_policy = _policy_plan(policies, context, options)
+    typescript = _semantic_version(policies) == 8
+    if (
+        typescript
+        and any(m.source_path == manifest.source_path for m in policies)
+        and ((manifest.source_path in context["selected"]) != options["in_test_scope"])
+    ):
+        raise ValueError("Contradictory owner selection")
     if bool(expected_policy) != ("requirements" in envelope):
         raise ValueError("Invalid requirements envelope")
     requirements = []
@@ -688,6 +928,8 @@ def _read(path, manifest, commands, policies, owners, directory):
             source = "artifact_coverage" if row.rule == "coverage" else row.rule
         if saved["diagnostic"] == "Missing or inconsistent evidence":
             source = "verification"
+        if typescript:
+            _validate_ts_label(row, saved["status"], source, saved["diagnostic"])
         requirements.append(
             replace(
                 req,
@@ -733,7 +975,21 @@ def _read(path, manifest, commands, policies, owners, directory):
     if not fingerprint:
         raise ValueError("Cannot establish freshness")
     rows = []
+    required_rows = {r.obligation.obligation_id: r.obligation for r in requirements}
     for row, saved in zip(planned, report["records"], strict=True):
+        if typescript:
+            _validate_ts_label(
+                row, saved["status"], saved["source"], saved["diagnostic"]
+            )
+            policy_row = required_rows.get(row.obligation_id)
+            if saved["source"] == "verification" and policy_row is None:
+                raise ValueError("Unexpected reconciliation diagnostic")
+            if policy_row is not None and (
+                policy_row.status,
+                policy_row.source,
+                policy_row.diagnostic,
+            ) != (saved["status"], saved["source"], saved["diagnostic"]):
+                raise ValueError("Inconsistent requirement observation")
         status = saved["status"]
         if row.status in ("skipped", "unsupported") and status != row.status:
             raise ValueError("Invalid selection")
@@ -767,6 +1023,10 @@ def _read(path, manifest, commands, policies, owners, directory):
         )
     impact = _read_impact(report, manifest, policies, owners, directory)
     checks = _read_semantics(report, policies, requirements)
+    if typescript:
+        _validate_ts_stage_results(
+            rows, requirements, envelope["success"], report, options, checks
+        )
     # A skipped gate can have success=True on verify and still be unmet
     # for inspection. Bind the producer verdict separately from inspection.
     expected = _payload(
@@ -820,6 +1080,8 @@ def cmd_obligations(args: argparse.Namespace) -> int:
                 trust=_local_trust(owners, set(owners), options, requirements),
             )
             success = True
+        if args.report is not None and data["version"] == 8:
+            data["inspection"] = "historical-unverified"
         ok = success and all(
             not r["required"] or r["status"] == "satisfied" for r in data["records"]
         )

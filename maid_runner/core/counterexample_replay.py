@@ -66,6 +66,7 @@ def replay_counterexample(
         ]
         _check(len(matches) == 1)
         item = matches[0]
+        _check(item.file_path.endswith(".py"))
         _check(item.witness is not None and item.lock_digest)
         plan, lock, current = _authorize(root, item)
         observed = _run_semantic(

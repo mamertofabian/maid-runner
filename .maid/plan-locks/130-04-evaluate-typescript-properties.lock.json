@@ -1,0 +1,439 @@
+{
+  "manifest_path": "manifests/130-04-evaluate-typescript-properties.manifest.yaml",
+  "manifest_hash": "sha256-contract:06f4108b72f29c6f074b15c06da72a55f615bea0c06a4f4dc18dad8d9f16e78f",
+  "test_hashes": {
+    "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+    "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+    "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+    "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b"
+  },
+  "created_at": "2026-12-21T12:53:28.443045+00:00",
+  "revision": 6,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a55cc662df8c913b660cce4ff5fc87ac250d317f2d73339e9fe976b851cfbb26",
+      "prior_test_hashes": {
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:754777c5b77261f9b18ab0a7e45c4f73c06aa070d88dba8d8e2a3b8a67e3685e"
+      },
+      "revised_at": "2026-12-21T12:54:01.476236+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/130-04-evaluate-typescript-properties.manifest.yaml -> manifests/130-04-evaluate-typescript-properties.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:06f4108b72f29c6f074b15c06da72a55f615bea0c06a4f4dc18dad8d9f16e78f",
+      "prior_test_hashes": {
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:754777c5b77261f9b18ab0a7e45c4f73c06aa070d88dba8d8e2a3b8a67e3685e"
+      },
+      "revised_at": "2026-12-21T13:00:43.768778+00:00",
+      "reason": "Enforce total deadline through excluded tuples and both evidence validation passes",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:06f4108b72f29c6f074b15c06da72a55f615bea0c06a4f4dc18dad8d9f16e78f",
+      "prior_test_hashes": {
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:a4c022da62f15a6cf2cbd2bbfd40743b0d068f87ed893cafbd2224f5f1e285d8"
+      },
+      "revised_at": "2026-12-21T13:04:21.894949+00:00",
+      "reason": "Enforce Python-only public validation and coherent missing-worker evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:06f4108b72f29c6f074b15c06da72a55f615bea0c06a4f4dc18dad8d9f16e78f",
+      "prior_test_hashes": {
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:26a60ac27358a55ce2122a972833de7a67bf734960f3687c819a9fc3bfdbfbde"
+      },
+      "revised_at": "2026-12-22T15:03:49.205157+00:00",
+      "reason": "Keep TypeScript observations behind the private evaluator before callback dispatch",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:06f4108b72f29c6f074b15c06da72a55f615bea0c06a4f4dc18dad8d9f16e78f",
+      "prior_test_hashes": {
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:bf57a448978beae33779f1f1ddef61b244d272d5085dfd76c3a0813c0c404dd1"
+      },
+      "revised_at": "2026-12-22T15:08:00.064428+00:00",
+      "reason": "Require consistent failure provenance at the public TypeScript evidence boundary",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-22T15:08:32.123592+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py tests/cli/test_python_semantic_parity.py tests/core/test_resolve_typescript_programs.py",
+        "exit_code": 1,
+        "output_tail": "\ntests/core/test_evaluate_typescript_properties.py:214: ModuleNotFoundError\n________ test_python_signatures_witnesses_and_coverage_remain_unchanged ________\n\ntmp_path = PosixPath('/tmp/pytest-of-atomrem/pytest-5409/test_python_signatures_witness0')\n\n    @LIVE\n    def test_python_signatures_witnesses_and_coverage_remain_unchanged(tmp_path):\n>       from maid_runner.core.typescript_evidence import run_typescript_check\nE       ModuleNotFoundError: No module named 'maid_runner.core.typescript_evidence'\n\ntests/core/test_evaluate_typescript_properties.py:306: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_evaluate_typescript_properties.py::test_faulty_and_repaired_maximum_have_exact_union_and_rule_counts\nFAILED tests/core/test_evaluate_typescript_properties.py::test_shared_order_filters_cases_and_preserves_boolean_and_nullary_types\nFAILED tests/core/test_evaluate_typescript_properties.py::test_empty_domain_overflow_and_invalid_results_cannot_satisfy_properties\nFAILED tests/core/test_evaluate_typescript_properties.py::test_incomplete_transport_or_mutation_discards_success_within_total_budget\nFAILED tests/core/test_evaluate_typescript_properties.py::test_sanitized_evidence_rejects_forged_counts_ids_and_numeric_aliases\nFAILED tests/core/test_evaluate_typescript_properties.py::test_python_signatures_witnesses_and_coverage_remain_unchanged\n6 failed, 21 passed in 31.79s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/130-01-declare-typescript-contracts.lock.json",
+      ".maid/plan-locks/130-02-resolve-typescript-programs.lock.json",
+      ".maid/plan-locks/130-03-supervise-typescript-cases.lock.json",
+      ".maid/plan-locks/130-05-enforce-typescript-verification.lock.json",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/core/counterexample_replay.py",
+      "maid_runner/core/counterexamples.py",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/semantic_backend.py",
+      "maid_runner/core/semantic_contract.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/semantic_reconciliation.py",
+      "maid_runner/core/ts_semantic_compiler.cjs",
+      "maid_runner/core/ts_semantic_worker.cjs",
+      "maid_runner/core/typescript_contract.py",
+      "maid_runner/core/typescript_freshness.py",
+      "maid_runner/core/typescript_program.py",
+      "maid_runner/core/typescript_worker.py",
+      "maid_runner/core/verification_requirements.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+      "manifests/130-02-resolve-typescript-programs.manifest.yaml",
+      "manifests/130-03-supervise-typescript-cases.manifest.yaml",
+      "manifests/130-05-enforce-typescript-verification.manifest.yaml",
+      "manifests/drafts/130-01-declare-typescript-contracts.manifest.yaml",
+      "manifests/drafts/130-02-resolve-typescript-programs.manifest.yaml",
+      "manifests/drafts/130-03-supervise-typescript-cases.manifest.yaml",
+      "manifests/drafts/130-05-enforce-typescript-verification.manifest.yaml",
+      "package-lock.json",
+      "package.json",
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/core/test_declare_typescript_contracts.py",
+      "tests/core/test_resolve_typescript_programs.py",
+      "tests/core/test_supervise_typescript_cases.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.backend_version",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.backend_version:kind=attribute",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.backend_version:of=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.backend_version:type=str",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.compiler_version",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.compiler_version:kind=attribute",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.compiler_version:of=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.compiler_version:type=str | None",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.emit_digest",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.emit_digest:kind=attribute",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.emit_digest:of=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.emit_digest:type=str | None",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.execution_digest",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.execution_digest:kind=attribute",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.execution_digest:of=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.execution_digest:type=str | None",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.input_digests",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.input_digests:kind=attribute",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.input_digests:of=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.input_digests:type=tuple[tuple[str, str], ...]",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.runtime_version",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.runtime_version:kind=attribute",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.runtime_version:of=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:attribute:TypeScriptEvidence.runtime_version:type=str | None",
+      "maid_runner/core/typescript_evidence.py:class:TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:class:TypeScriptEvidence:base=ExhaustiveEvidence",
+      "maid_runner/core/typescript_evidence.py:class:TypeScriptEvidence:kind=class",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:kind=function",
+      "maid_runner/core/typescript_evidence.py:function:run_typescript_check:returns=TypeScriptEvidence",
+      "maid_runner/core/typescript_evidence.py:function:validate_typescript_evidence",
+      "maid_runner/core/typescript_evidence.py:function:validate_typescript_evidence:arg=evidence:type=TypeScriptEvidence:default=None",
+      "maid_runner/core/typescript_evidence.py:function:validate_typescript_evidence:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/typescript_evidence.py:function:validate_typescript_evidence:kind=function",
+      "maid_runner/core/typescript_evidence.py:function:validate_typescript_evidence:returns=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_empty_domain_overflow_and_invalid_results_cannot_satisfy_properties",
+      "tests/core/test_evaluate_typescript_properties.py:test_empty_domain_overflow_and_invalid_results_cannot_satisfy_properties:arg=tmp_path:type=None:default=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_empty_domain_overflow_and_invalid_results_cannot_satisfy_properties:kind=test_function",
+      "tests/core/test_evaluate_typescript_properties.py:test_faulty_and_repaired_maximum_have_exact_union_and_rule_counts",
+      "tests/core/test_evaluate_typescript_properties.py:test_faulty_and_repaired_maximum_have_exact_union_and_rule_counts:arg=tmp_path:type=None:default=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_faulty_and_repaired_maximum_have_exact_union_and_rule_counts:kind=test_function",
+      "tests/core/test_evaluate_typescript_properties.py:test_incomplete_transport_or_mutation_discards_success_within_total_budget",
+      "tests/core/test_evaluate_typescript_properties.py:test_incomplete_transport_or_mutation_discards_success_within_total_budget:arg=tmp_path:type=None:default=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_incomplete_transport_or_mutation_discards_success_within_total_budget:kind=test_function",
+      "tests/core/test_evaluate_typescript_properties.py:test_python_signatures_witnesses_and_coverage_remain_unchanged",
+      "tests/core/test_evaluate_typescript_properties.py:test_python_signatures_witnesses_and_coverage_remain_unchanged:arg=tmp_path:type=None:default=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_python_signatures_witnesses_and_coverage_remain_unchanged:kind=test_function",
+      "tests/core/test_evaluate_typescript_properties.py:test_sanitized_evidence_rejects_forged_counts_ids_and_numeric_aliases",
+      "tests/core/test_evaluate_typescript_properties.py:test_sanitized_evidence_rejects_forged_counts_ids_and_numeric_aliases:arg=tmp_path:type=None:default=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_sanitized_evidence_rejects_forged_counts_ids_and_numeric_aliases:kind=test_function",
+      "tests/core/test_evaluate_typescript_properties.py:test_shared_order_filters_cases_and_preserves_boolean_and_nullary_types",
+      "tests/core/test_evaluate_typescript_properties.py:test_shared_order_filters_cases_and_preserves_boolean_and_nullary_types:arg=tmp_path:type=None:default=None",
+      "tests/core/test_evaluate_typescript_properties.py:test_shared_order_filters_cases_and_preserves_boolean_and_nullary_types:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_evidence.py",
+        "tests/core/test_evaluate_typescript_properties.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "tests/cli/test_python_semantic_parity.py",
+        "tests/core/test_resolve_typescript_programs.py",
+        "tests/core/test_separate_semantic_invocation.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_invocation.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_evidence.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TypeScriptEvidence",
+              "bases": [
+                "ExhaustiveEvidence"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "execution_digest",
+              "of": "TypeScriptEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "emit_digest",
+              "of": "TypeScriptEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "backend_version",
+              "of": "TypeScriptEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "runtime_version",
+              "of": "TypeScriptEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "compiler_version",
+              "of": "TypeScriptEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "input_digests",
+              "of": "TypeScriptEvidence",
+              "type": "tuple[tuple[str, str], ...]"
+            },
+            {
+              "kind": "function",
+              "name": "run_typescript_check",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TypeScriptEvidence"
+            },
+            {
+              "kind": "function",
+              "name": "validate_typescript_evidence",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "evidence",
+                  "type": "TypeScriptEvidence"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_evaluate_typescript_properties.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_faulty_and_repaired_maximum_have_exact_union_and_rule_counts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shared_order_filters_cases_and_preserves_boolean_and_nullary_types",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_domain_overflow_and_invalid_results_cannot_satisfy_properties",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_incomplete_transport_or_mutation_discards_success_within_total_budget",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sanitized_evidence_rejects_forged_counts_ids_and_numeric_aliases",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_python_signatures_witnesses_and_coverage_remain_unchanged",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "tools/semantic_parity.py",
+        "tests/core/test_separate_semantic_invocation.py",
+        "tests/cli/test_python_semantic_parity.py",
+        "tests/core/test_resolve_typescript_programs.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/semantic_invocation.py",
+          "reason": "Share finite traversal and validation of the initial empty TS evidence without changing public call signatures."
+        },
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Allow internal finite accounting to validate TS observations under the TS path policy. Retain strict Python entry points."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_python_semantic_parity.py",
+      "tests/core/test_evaluate_typescript_properties.py",
+      "tests/core/test_resolve_typescript_programs.py",
+      "tests/core/test_separate_semantic_invocation.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py tests/cli/test_python_semantic_parity.py tests/core/test_resolve_typescript_programs.py"
+    ],
+    "acceptance_commands": []
+  }
+}

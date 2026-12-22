@@ -21,6 +21,13 @@ from .types import (
 
 _MIN = -(1 << 63)
 _MAX = (1 << 63) - 1
+_SAFE = (1 << 53) - 1
+
+
+def _limits(artifact: ArtifactSpec) -> tuple[int, int]:
+    return (
+        (-_SAFE, _SAFE) if artifact.returns in ("number", "boolean") else (_MIN, _MAX)
+    )
 
 
 def _identifier(value):
@@ -53,6 +60,9 @@ def _validate_target(path):
 
 def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
     c = artifact.contract
+    ts = artifact.returns in ("number", "boolean")
+    integer, boolean = ("number", "boolean") if ts else ("int", "bool")
+    lo, hi = _limits(artifact)
     if (
         not isinstance(c, SemanticContract)
         or artifact.kind != ArtifactKind.FUNCTION
@@ -60,9 +70,16 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
         or artifact.is_async
         or artifact.of is not None
         or artifact.signature is not None
-        or artifact.returns not in ("bool", "int")
+        or artifact.returns not in (integer, boolean)
     ):
-        raise ValueError("Expected synchronous top-level int or bool function")
+        raise ValueError("Expected synchronous top-level scalar function")
+    if ts and (
+        artifact.type_parameters
+        or c.mode != "pure"
+        or c.strategy != "exhaustive"
+        or c.counterexample_inputs
+    ):
+        raise ValueError("Expected a non-generic exhaustive TypeScript contract")
     if not all(
         isinstance(v, tuple) for v in (artifact.args, c.domains, c.requires, c.ensures)
     ):
@@ -88,21 +105,21 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
             or arg.name in seen
             or arg.default is not None
             or (
-                arg.type not in ("int", "bool")
+                arg.type not in (integer, boolean)
                 and not (c.state and c.state.parameter == arg.name)
             )
         ):
             raise ValueError("Invalid semantic parameter")
         seen.add(arg.name)
-        if arg.type == "int":
+        if arg.type == integer:
             integers.append(arg.name)
-    for arg, domain in zip(integers, c.domains, strict=True):
+    for parameter, domain in zip(integers, c.domains, strict=True):
         if (
             not isinstance(domain, IntegerDomain)
-            or domain.parameter != arg
+            or domain.parameter != parameter
             or type(domain.minimum) is not int
             or type(domain.maximum) is not int
-            or not _MIN <= domain.minimum <= domain.maximum <= _MAX
+            or not lo <= domain.minimum <= domain.maximum <= hi
         ):
             raise ValueError("Invalid inclusive integer domain")
     ids = set()
@@ -148,13 +165,15 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
 def semantic_contract_digest(artifact: ArtifactSpec) -> str:
     """Hash ordered bindings and predicate text separately from obligation identity."""
     c = _validate_binding(artifact)
-    payload = [
+    payload: list[object] = [
         [(arg.name, arg.type) for arg in artifact.args],
         artifact.returns,
         [(d.parameter, d.minimum, d.maximum) for d in c.domains],
         c.requires,
         sorted((p.id, p.expression) for p in c.ensures),
     ]
+    if artifact.returns in ("number", "boolean"):
+        payload.append("typescript-safe-integer-v1")
     if c.state:
         payload.append(
             [

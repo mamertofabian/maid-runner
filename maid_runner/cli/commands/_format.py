@@ -343,6 +343,8 @@ def _semantic_lines(checks):
         lines.append(
             f"{check['method']} {ascii(check['manifest_path'])} {ascii(evidence['file_path'])} {check['qualified_name']} domains={check['domains']} {evidence['status']}"
         )
+        if evidence.get("backend_version") == "typescript-v1":
+            lines.append("typescript-v1, exhaustive bounded scalars, inputs withheld")
         if check["method"] == "generated":
             lines.append(
                 "sampled "
@@ -1697,6 +1699,8 @@ def _format_obligations(
             output["requirements"] = _records(requirements)
         return json.dumps(output, indent=2)
     lines = ["VERIFICATION OBLIGATIONS: " + ascii(data["manifest"])]
+    if data.get("inspection") == "historical-unverified":
+        lines.append("historical-unverified: rerun verification for current evidence")
     for r in data["records"]:
         lines.append(
             f"{r['obligation_id']} {r['scope']} {ascii(r['requirement'])} {r['evidence_kind']} {r['status']} {r['source'] or '-'} {r['diagnostic'] or ''}".rstrip()

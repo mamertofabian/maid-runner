@@ -12,7 +12,7 @@ from .semantic_execution import (
     ExhaustiveEvidence,
     SemanticWitness,
     _domain_values,
-    validate_exhaustive_evidence,
+    _validate_exhaustive,
 )
 from .semantic_expressions import (
     PreparedSemanticContract,
@@ -91,7 +91,16 @@ def evaluate_semantic_cases(
     ],
     save: Callable[[ExhaustiveEvidence | TransitionEvidence], None],
 ) -> ExhaustiveEvidence | TransitionEvidence:
-    """Visit eligible cases in domain order and preserve partial progress."""
+    """Visit Python cases in domain order and preserve partial progress."""
+    # The TypeScript backend uses the private loop and validates its private
+    # witnesses before releasing counts. Public callbacks may not observe them.
+    expected = (
+        TransitionEvidence
+        if isinstance(plan, PreparedTransition)
+        else ExhaustiveEvidence
+    )
+    if plan.artifact.returns not in ("int", "bool") or type(base) is not expected:
+        raise ValueError("Expected Python plan and evidence")
     evaluate = _prepare_cases(plan, base)
     return evaluate(observe, save)
 
@@ -99,6 +108,8 @@ def evaluate_semantic_cases(
 def _prepare_cases(
     plan: PreparedSemanticContract | PreparedTransition,
     base: ExhaustiveEvidence | TransitionEvidence,
+    *,
+    checkpoint=None,
 ):
     """Validate and bind the plan before project imports can evict runner modules."""
     if isinstance(plan, PreparedTransition):
@@ -110,15 +121,15 @@ def _prepare_cases(
     else:
         if not isinstance(base, ExhaustiveEvidence):
             raise ValueError("Expected scalar evidence")
-        validate_exhaustive_evidence(plan, base)
+        _validate_exhaustive(plan, base)
         domains = _domain_values(plan)
         accepts = accepts_semantic_inputs
     if base.diagnostic != "unsupported-target" or base.checked or base.excluded:
         raise ValueError("Expected initial empty evidence")
-    return partial(_evaluate_cases, plan, base, domains, accepts)
+    return partial(_evaluate_cases, plan, base, domains, accepts, checkpoint=checkpoint)
 
 
-def _evaluate_cases(plan, base, domains, accepts, observe, save):
+def _evaluate_cases(plan, base, domains, accepts, observe, save, *, checkpoint=None):
     mutable = isinstance(plan, PreparedTransition)
     excluded = checked = violating = 0
     rows = {r.property_id: r for r in base.properties}
@@ -141,6 +152,8 @@ def _evaluate_cases(plan, base, domains, accepts, observe, save):
         )
 
     for inputs in itertools.product(*domains):
+        if checkpoint is not None and (checked + excluded) % 128 == 0:
+            checkpoint()
         try:
             if not accepts(plan, inputs):
                 excluded += 1

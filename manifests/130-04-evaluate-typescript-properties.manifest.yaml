@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Judge exhaustive TypeScript results with the shared Python evaluator
 type: feature
-created: '2026-12-21T20:00:02+08:00'
+created: '2026-12-21T12:54:01Z'
 metadata:
-  status: planning
   priority: high
   epic: 130-00-bounded-typescript-contracts
   tags:
@@ -147,11 +149,9 @@ files:
       - name: tmp_path
   scope:
   - path: maid_runner/core/semantic_invocation.py
-    reason: Share finite traversal and validation of the initial empty TS evidence without changing
-      public call signatures.
+    reason: Share finite traversal and validation of the initial empty TS evidence without changing public call signatures.
   - path: maid_runner/core/semantic_execution.py
-    reason: Allow internal finite accounting to validate TS observations under the TS path policy.
-      Retain strict Python entry points.
+    reason: Allow internal finite accounting to validate TS observations under the TS path policy. Retain strict Python entry points.
   read:
   - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
   - maid_runner/core/typescript_contract.py
@@ -163,6 +163,104 @@ files:
   - tools/semantic_parity.py
   - tests/core/test_separate_semantic_invocation.py
   - tests/cli/test_python_semantic_parity.py
+  - tests/core/test_resolve_typescript_programs.py
 validate:
-- uv run python -m pytest -q tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py
-  tests/cli/test_python_semantic_parity.py
+- uv run python -m pytest -q tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py tests/cli/test_python_semantic_parity.py tests/core/test_resolve_typescript_programs.py
+outcome:
+  status: completed
+  summary: Validated complete case streams with the Python evaluator, withheld private witnesses
+    and independently checked TypeScript counts and identity.
+  lessons:
+  - lesson_type: test-design
+    summary: Use a simulated deadline on fully excluded domains and recheck the public count projection
+      independently.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted deadline checks across scans, strict Python-only validation
+      and coherent missing-worker handling. Verified real nullary boolean execution and missing
+      inputs.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Revision 6 re-review confirmed that both public Python entry points reject TypeScript
+      evidence, raw witnesses stay private and the public validator rejects inconsistent failure
+      provenance. Eleven focused tests passed. The 2,048-entry inventory limit remains a compatibility
+      boundary.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_evaluate_typescript_properties.py
+    - tests/core/test_separate_semantic_invocation.py
+    - tests/cli/test_python_semantic_parity.py
+    - tests/core/test_resolve_typescript_programs.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/130-04-evaluate-typescript-properties.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 429 active contracts passed and 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed, zero failures.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - 051788f0
+    status: passed
+    summary: Critical tier selected deep verification with plan locks and red evidence. Human review
+      expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 051788f0
+    status: passed
+    summary: 11 stages passed with no skips. The existing E307 compiler bridge warning remained
+      nonblocking.
+  completed_at: '2026-12-22T23:55:53+08:00'
+  rationale: Linux x86_64, Node 26.0.0 and TypeScript 5.9.3. Fresh and repeated end-to-end checks
+    of 65,536 maximum cases, including resolution, native comparison, isolated execution, Python
+    judgement and freshness. Faulty cold 8.685/8.397/8.253 s, warm 8.499/8.365/8.266 s. Repaired
+    cold 8.139/8.258/8.190 s, warm 8.140/8.223/8.710 s. All faulty runs returned 256 violations,
+    all repaired runs zero. Peak sampled aggregate RSS 1,159,524,352 bytes, 74 observed processes
+    total, peak 18 threads across the process tree. Timings preceded additional deadline checks
+    and failure validation.

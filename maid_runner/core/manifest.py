@@ -200,7 +200,7 @@ def validate_manifest_schema(data: dict, schema_version: str = "2") -> list[str]
         schema,
         format_checker=jsonschema.FormatChecker(),
     )
-    errors = [_format_schema_error(e) for e in validator.iter_errors(data)]
+    errors = [_format_schema_error(e, data) for e in validator.iter_errors(data)]
     if not errors and schema_version == "2":
         errors.extend(_assumption_errors(data))
         errors.extend(_semantic_errors(data))
@@ -218,20 +218,36 @@ _REMOVED_TEST_ARTIFACT_HINT = (
 
 
 def _semantic_errors(data):
+    from collections import Counter
+    from .typescript_contract import prepare_typescript_contract
     from .semantic_contract import _validate_target
     from .semantic_expressions import prepare_semantic_contract
 
-    for section in ("create", "edit", "snapshot"):
+    sections = ("create", "edit", "snapshot")
+    targets = Counter(
+        (Path(f["path"]), a["name"])
+        for section in sections
+        for f in data.get("files", {}).get(section, ())
+        if f["path"].endswith(".ts")
+        for a in f["artifacts"]
+        if a["kind"] == "function"
+    )
+    for section in sections:
         for i, spec in enumerate(data.get("files", {}).get(section, ())):
             for j, art in enumerate(spec["artifacts"]):
                 if "contract" not in art:
                     continue
                 location = f"files.{section}.{i}.artifacts.{j}.contract"
                 try:
-                    _validate_target(spec["path"])
                     if spec.get("status") == "absent":
                         raise ValueError("Target must be present")
                     artifact = _parse_artifact(art)
+                    if spec["path"].endswith(".ts"):
+                        if targets[Path(spec["path"]), art["name"]] != 1:
+                            raise ValueError("Ambiguous TypeScript declaration")
+                        prepare_typescript_contract(spec["path"], artifact)
+                        continue
+                    _validate_target(spec["path"])
                     if artifact.contract.mode == "transition":
                         from .transition_contract import prepare_transition
 
@@ -260,7 +276,16 @@ def _assumption_errors(data: dict) -> list[str]:
     return errors
 
 
-def _format_schema_error(error: jsonschema.ValidationError) -> str:
+def _format_schema_error(error: jsonschema.ValidationError, data: dict) -> str:
+    parts = list(error.absolute_path)
+    if len(parts) >= 5 and parts[0] == "files" and parts[3] == "artifacts":
+        art = data["files"][parts[1]][parts[2]]["artifacts"][parts[4]]
+        if isinstance(art, dict) and "contract" in art:
+            if len(parts) == 5:
+                parts.extend(
+                    key for key in ("signature", "of", "type_parameters") if key in art
+                )
+            return ".".join(map(str, parts[:6])) + ": invalid semantic contract"
     if "contract" in error.absolute_path:
         return ".".join(map(str, error.absolute_path)) + ": invalid semantic contract"
     if any(key in error.absolute_path for key in ("assumptions", "assumption_ids")):
@@ -1124,7 +1149,8 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
         raw = data["contract"]
         state = raw.get("state")
         bounds = raw.get("domains", {})
-        names = [arg.name for arg in args if arg.type == "int"]
+        integer = "number" if returns in ("number", "boolean") else "int"
+        names = [arg.name for arg in args if arg.type == integer]
         if set(names) != set(bounds):
             raise ValueError("Provide bounds for exactly the integer parameters")
         contract = SemanticContract(

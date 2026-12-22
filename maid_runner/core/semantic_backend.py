@@ -13,6 +13,15 @@ def resolve_semantic_backend(
     if artifact.kind not in (ArtifactKind.FUNCTION, ArtifactKind.METHOD):
         return None
     try:
+        if (
+            evidence_kind == "property"
+            and isinstance(file_path, str)
+            and file_path.endswith(".ts")
+        ):
+            from .typescript_contract import prepare_typescript_contract
+
+            prepare_typescript_contract(file_path, artifact)
+            return "typescript"
         _validate_target(file_path)
         if evidence_kind in ("runtime", "knockout"):
             return "python"

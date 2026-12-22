@@ -106,6 +106,14 @@ def validate_exhaustive_evidence(
     plan: PreparedSemanticContract, evidence: ExhaustiveEvidence
 ) -> None:
     """Check structural and witness invariants without importing the target."""
+    _require(
+        plan.artifact.returns in ("int", "bool")
+        and type(evidence) is ExhaustiveEvidence
+    )
+    _validate_exhaustive(plan, evidence)
+
+
+def _validate_exhaustive(plan, evidence, *, checkpoint=None):
     if (
         plan.artifact.contract is None
         or plan.artifact.contract.mode != "pure"
@@ -121,6 +129,7 @@ def validate_exhaustive_evidence(
         _domain_values(plan),
         accepts_semantic_inputs,
         _scalar_observation,
+        checkpoint=checkpoint,
     )
 
 
@@ -129,13 +138,19 @@ def _scalar_observation(plan, w):
     return w.inputs, failures
 
 
-def _validate_finite(plan, e, property_type, ids, domains, accepts, observe):
+def _validate_finite(
+    plan, e, property_type, ids, domains, accepts, observe, *, checkpoint=None
+):
     """Check prefix accounting, first-witness order and residual union bounds."""
     _require(type(e.complete) is bool)
-    _require(
-        _validate_target(e.file_path) == e.file_path
-        and e.function_name == plan.artifact.name
-    )
+    if plan.artifact.returns in ("number", "boolean"):
+        from .typescript_contract import prepare_typescript_contract
+
+        _require(prepare_typescript_contract(e.file_path, plan.artifact) == plan)
+        _require(Path(e.file_path).as_posix() == e.file_path)
+    else:
+        _require(_validate_target(e.file_path) == e.file_path)
+    _require(e.function_name == plan.artifact.name)
     _require(e.contract_digest == semantic_contract_digest(plan.artifact))
     _require(
         isinstance(e.source_digest, str)
@@ -204,7 +219,9 @@ def _validate_finite(plan, e, property_type, ids, domains, accepts, observe):
     observed = set()
     slots = {}
     try:
-        for inputs in prefix:
+        for offset, inputs in enumerate(prefix):
+            if checkpoint is not None and offset % 128 == 0:
+                checkpoint()
             if not accepts(plan, inputs):
                 continue
             eligible += 1
@@ -499,6 +516,8 @@ def _run_semantic(
     ):
         raise ValueError("Invalid worker budget")
     root = project_root.resolve(strict=True)
+    if plan.artifact.returns not in ("int", "bool"):
+        raise ValueError("Expected a Python contract")
     relative = _validate_target(file_path)
     path = root / relative
     if not path.is_file() or not path.resolve().is_relative_to(root):

@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable
 
-from .semantic_contract import _MAX, _MIN, _validate_binding
+from .semantic_contract import _MAX, _MIN, _limits, _validate_binding
 from .types import ArtifactSpec
 
 _Values = tuple[int | bool, ...]
@@ -32,13 +32,15 @@ _TOKEN = re.compile(r"[A-Za-z_][a-zA-Z_0-9]*|[0-9]+|==|!=|<=|>=|[()<>+*-]|[ \t]+
 
 def _scalar_kind(declared: str | None) -> str:
     """Keep predicate types independent of the native artifact declaration."""
-    if declared in ("int", "bool"):
-        return declared
+    if declared in ("int", "number"):
+        return "int"
+    if declared in ("bool", "boolean"):
+        return "bool"
     raise ValueError("Unknown semantic scalar type")
 
 
-def _checked(value):
-    if not _MIN <= value <= _MAX:
+def _checked(value, limits):
+    if not limits[0] <= value <= limits[1]:
         raise OverflowError("semantic integer overflow")
     return value
 
@@ -67,7 +69,16 @@ def _syntax(text, paths=False):
     return ast.parse(text.strip(), mode="eval").body
 
 
-def _prepare(text, names, location, *, paths=None, old=None, dependencies=None):
+def _prepare(
+    text,
+    names,
+    location,
+    *,
+    paths=None,
+    old=None,
+    dependencies=None,
+    limits=(_MIN, _MAX),
+):
     """Build a tree of closed operations. Only scalar slots cross its boundary."""
     nodes = 0
 
@@ -116,13 +127,14 @@ def _prepare(text, names, location, *, paths=None, old=None, dependencies=None):
             value = node.value
             if type(value) is bool:
                 return "bool", lambda _: value
-            if type(value) is int and _MIN <= value <= _MAX:
+            if type(value) is int and limits[0] <= value <= limits[1]:
                 return "int", lambda _: value
         if isinstance(node, ast.UnaryOp):
             if (
                 isinstance(node.op, ast.USub)
                 and isinstance(node.operand, ast.Constant)
                 and type(node.operand.value) is int
+                and limits[0] == _MIN
                 and node.operand.value == 1 << 63
             ):
                 nodes += 1
@@ -134,7 +146,7 @@ def _prepare(text, names, location, *, paths=None, old=None, dependencies=None):
             if isinstance(node.op, ast.Not) and kind == "bool":
                 return kind, lambda values: not arg(values)
             if isinstance(node.op, (ast.UAdd, ast.USub)) and kind == "int":
-                return kind, lambda values: _checked(op(arg(values)))
+                return kind, lambda values: _checked(op(arg(values)), limits)
         if isinstance(node, ast.BinOp) and isinstance(
             node.op, (ast.Add, ast.Sub, ast.Mult)
         ):
@@ -142,7 +154,9 @@ def _prepare(text, names, location, *, paths=None, old=None, dependencies=None):
             right_type, right = child(node.right)
             if left_type == right_type == "int":
                 op = _OP[type(node.op)]
-                return "int", lambda values: _checked(op(left(values), right(values)))
+                return "int", lambda values: _checked(
+                    op(left(values), right(values)), limits
+                )
         if isinstance(node, ast.BoolOp):
             operands = tuple(child(sub) for sub in node.values)
             if all(kind == "bool" for kind, _ in operands):
@@ -205,13 +219,20 @@ class PreparedSemanticContract:
         names = {
             a.name: (i, _scalar_kind(a.type)) for i, a in enumerate(self.artifact.args)
         }
+        numeric_limits = _limits(self.artifact)
         predicates = tuple(
-            _prepare(text, names, f"requires.{i}") for i, text in enumerate(c.requires)
+            _prepare(text, names, f"requires.{i}", limits=numeric_limits)
+            for i, text in enumerate(c.requires)
         )
         names["result"] = (len(domains), _scalar_kind(self.artifact.returns))
         checks = tuple(
             sorted(
-                (p.id, _prepare(p.expression, names, f"ensures.{p.id}"))
+                (
+                    p.id,
+                    _prepare(
+                        p.expression, names, f"ensures.{p.id}", limits=numeric_limits
+                    ),
+                )
                 for p in c.ensures
             )
         )
@@ -222,6 +243,8 @@ class PreparedSemanticContract:
 
 
 def prepare_semantic_contract(artifact: ArtifactSpec) -> PreparedSemanticContract:
+    if artifact.returns not in ("bool", "int"):
+        raise ValueError("Expected a Python scalar function")
     return PreparedSemanticContract(artifact)
 
 
@@ -246,7 +269,8 @@ def failed_postconditions(
         int if _scalar_kind(plan.artifact.returns) == "int" else bool
     ):
         raise ValueError("wrong-result-type")
-    if type(result) is int and not _MIN <= result <= _MAX:
+    lo, hi = _limits(plan.artifact)
+    if type(result) is int and not lo <= result <= hi:
         raise ValueError("result-out-of-range")
     if not accepts_semantic_inputs(plan, inputs):
         raise ValueError("Excluded input")

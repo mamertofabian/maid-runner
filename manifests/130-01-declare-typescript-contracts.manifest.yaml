@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Bind native TypeScript scalar declarations to schema v2 and approved identities
 type: feature
-created: '2026-12-21T20:00:02+08:00'
+created: '2026-12-21T12:09:29Z'
 metadata:
-  status: planning
   priority: high
   epic: 130-00-bounded-typescript-contracts
   tags:
@@ -99,14 +101,11 @@ files:
   - path: maid_runner/schemas/manifest.v2.schema.json
     reason: Extend only scalar contract branches. Keep transitions and nonsemantic artifacts compatible.
   - path: maid_runner/core/manifest.py
-    reason: Bind path and native types on load and serialization, including number domains and nullary
-      targets.
+    reason: Bind path and native types on load and serialization, including number domains and nullary targets.
   - path: maid_runner/core/semantic_contract.py
-    reason: Separate language-specific binding and digest payloads while preserving Python-only
-      execution checks.
+    reason: Separate language-specific binding and digest payloads while preserving Python-only execution checks.
   - path: maid_runner/core/semantic_expressions.py
-    reason: Use the native declaration to select private predicate types, numeric limits, enumeration
-      and input/result checks.
+    reason: Use the native declaration to select private predicate types, numeric limits, enumeration and input/result checks.
   - path: maid_runner/core/semantic_execution.py
     reason: Prevent typed TS plans entering supervised Python execution.
   read:
@@ -119,9 +118,93 @@ files:
   - maid_runner/core/transition_contract.py
   - maid_runner/validators/typescript.py
   - docs/semantic-verification.md
+  - tools/semantic_parity.py
   - tests/core/test_declare_bounded_semantic_contracts.py
   - tests/core/test_validate_semantic_expressions.py
   - tests/core/test_resolve_semantic_capabilities.py
 validate:
-- uv run python -m pytest -q tests/core/test_declare_typescript_contracts.py tests/core/test_declare_bounded_semantic_contracts.py
-  tests/core/test_validate_semantic_expressions.py tests/core/test_resolve_semantic_capabilities.py
+- uv run python -m pytest -q tests/core/test_declare_typescript_contracts.py tests/core/test_declare_bounded_semantic_contracts.py tests/core/test_validate_semantic_expressions.py tests/core/test_resolve_semantic_capabilities.py
+outcome:
+  status: completed
+  summary: Bound native TypeScript declarations to safe-integer Python predicates and distinct approval
+    digests. Kept execution disabled during rollout.
+  lessons:
+  - lesson_type: test-design
+    summary: Check nullary declarations and cross-language type name collisions, including Python
+      dataclasses named number.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent reviews caught diagnostic leakage, ambiguous targets, suffix and dataclass
+      issues. Fresh review accepted the fixes and regression tests.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_typescript_contracts.py
+    - tests/core/test_declare_bounded_semantic_contracts.py
+    - tests/core/test_validate_semantic_expressions.py
+    - tests/core/test_resolve_semantic_capabilities.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/130-01-declare-typescript-contracts.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 429 active contracts passed and 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed, zero failures.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - 051788f0
+    status: passed
+    summary: Critical tier selected deep verification with plan locks and red evidence. Human review
+      expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 051788f0
+    status: passed
+    summary: 11 stages passed with no skips. The existing E307 compiler bridge warning remained
+      nonblocking.
+  completed_at: '2026-12-22T23:55:53+08:00'

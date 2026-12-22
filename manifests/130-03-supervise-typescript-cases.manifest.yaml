@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Execute ordered TypeScript cases in a supervised Node process with isolated state
 type: feature
-created: '2026-12-21T20:00:02+08:00'
+created: '2026-12-21T12:42:09Z'
 metadata:
-  status: planning
   priority: high
   epic: 130-00-bounded-typescript-contracts
   tags:
@@ -25,8 +27,11 @@ description: |
   judgement and final freshness, and repeat end to end in 130-04. Capture at least
   three cold and warm runs, peak aggregate RSS, process and thread counts, versions,
   limits and parity evidence in Outcome. Establish concrete enforced memory and
-  protocol budgets from the trial before production enablement. Do not use brittle
-  unit timing assertions. Stop and revisit design if the workload exceeds the total
+  protocol budgets from the trial before production enablement.
+  Compare sampled aggregate RSS to the measured ceiling. In a disposable copy of
+  the worker lower its aggregate RSS limit below startup usage, require a nonzero
+  exit without a result and check per-thread heap limits via the worker API.
+  Do not use brittle unit timing assertions. Stop and revisit design if the workload exceeds the total
   30-second deadline, native parity fails or state leaks. No relaxation to resolve a
   failed gate.
 
@@ -116,8 +121,7 @@ files:
       - name: tmp_path
   scope:
   - path: maid_runner/core/ts_semantic_worker.cjs
-    reason: Create the private packaged Node ESM execution and worker thread entry, verified through
-      Python protocol and native parity tests.
+    reason: Create the private packaged Node ESM execution and worker thread entry, verified through Python protocol and native parity tests.
   read:
   - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
   - maid_runner/core/typescript_program.py
@@ -127,5 +131,95 @@ files:
   - maid_runner/core/semantic_execution.py
   - pyproject.toml
   - package.json
+  - tests/core/test_resolve_typescript_programs.py
 validate:
-- uv run python -m pytest -q tests/core/test_supervise_typescript_cases.py
+- uv run python -m pytest -q tests/core/test_supervise_typescript_cases.py tests/core/test_resolve_typescript_programs.py
+outcome:
+  status: completed
+  summary: Executed ordered tagged cases in disposable Node ESM realms under owned-process supervision.
+  lessons:
+  - lesson_type: test-design
+    summary: Use primitive type checks before coercion and compare canonical bytes before decoding
+      a request as trusted.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review identified identity coercion and malformed UTF-8 acceptance. Re-review
+      confirmed isolation despite module, global and intrinsic mutations.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_supervise_typescript_cases.py
+    - tests/core/test_resolve_typescript_programs.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/130-03-supervise-typescript-cases.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 429 active contracts passed and 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed, zero failures.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - 051788f0
+    status: passed
+    summary: Critical tier selected deep verification with plan locks and red evidence. Human review
+      expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 051788f0
+    status: passed
+    summary: 11 stages passed with no skips. The existing E307 compiler bridge warning remained
+      nonblocking.
+  completed_at: '2026-12-22T23:55:53+08:00'
+  rationale: Linux x86_64, Node 26.0.0, TypeScript 5.9.3. 65,536 cases with discovery, private emit,
+    native build and transport. Three fresh and three repeated runs per build. Faulty cold 8.121/7.877/7.929
+    s, warm 7.875/7.878/7.833 s, 256 failures each. Repaired cold 7.969/8.088/7.826 s, warm 7.998/7.942/8.174
+    s, zero failures. Sampled aggregate peak RSS 1,165,680,640 bytes, 74 observed processes across
+    12 trials including harness and supervisors, peak 17 threads. Eight simultaneous workers recycled
+    after 512 fresh realms each. Worker RSS watchdog 1536 MiB, old heap 224 MiB per thread, 40/4
+    MiB request/response, 65536 bytes combined diagnostics. A disposable reduced RSS limit and wrong
+    heap expectation each terminated without output. Recheck the final protocol in 130-04.

@@ -492,10 +492,22 @@
       "then": {
         "required": ["args", "returns"],
         "if":{"properties":{"contract":{"required":["mode"],"properties":{"mode":{"const":"transition"}}}}},
-        "else":{"properties":{"args":{"items":{"properties":{"type":{"enum":["int","bool"]}}}}}},
+        "then": {"properties": {"returns": {"enum": ["int", "bool"]}}},
+        "else": {
+          "if": {"properties": {"returns": {"enum": ["number", "boolean"]}}},
+          "then": {"properties": {
+            "args": {"items": {"properties": {"type": {"enum": ["number", "boolean"]}}}},
+            "contract": {"properties": {
+              "strategy": {"const": "exhaustive"}, "counterexample_inputs": {"const": false},
+              "generation": false, "state": false, "preserves": false
+            }},
+            "type_parameters": false
+          }},
+          "else": {"properties": {"args": {"items": {"properties": {"type": {"enum": ["int", "bool"]}}}}}}
+        },
         "properties": {
           "kind": {"const": "function"}, "async": {"const": false},
-          "returns": {"enum": ["int", "bool"]}, "signature": false, "of": false,
+          "returns": {"enum": ["int", "bool", "number", "boolean"]}, "signature": false, "of": false,
           "args": {"maxItems": 16, "items": {
             "required": ["name", "type"],
             "properties": {"type": {"type":"string"}, "default": false}

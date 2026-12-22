@@ -12,6 +12,7 @@ from .obligation_evidence import expected_obligations, reconcile_obligations
 from .result import VerificationResult, SemanticCheck
 from .generated_evidence import GeneratedEvidence, run_generated_check
 from .semantic_reconciliation import _method_and_domains, validate_semantic_check
+from .typescript_contract import prepare_typescript_contract
 from .semantic_backend import resolve_semantic_backend
 from .semantic_contract import semantic_contract_digest
 from .semantic_execution import run_exhaustive_check, _source_digest
@@ -328,9 +329,13 @@ def _semantic_targets(manifests, requirements):
                     m.source_path,
                     path,
                     (
-                        prepare_transition(art)
-                        if art.contract.state
-                        else prepare_semantic_contract(art)
+                        prepare_typescript_contract(path, art)
+                        if path.endswith(".ts")
+                        else (
+                            prepare_transition(art)
+                            if art.contract.state
+                            else prepare_semantic_contract(art)
+                        )
                     ),
                     tuple(sorted(rows, key=lambda row: row.property_id)),
                 )
@@ -386,27 +391,48 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         if not current():
             consistent = False
             break
-        key = (
-            target.path,
-            target.plan.artifact.name,
-            semantic_contract_digest(target.plan.artifact),
-        )
-        if key not in cache:
-            try:
-                backend = (
-                    run_transition_check
-                    if isinstance(target.plan, PreparedTransition)
-                    else (
-                        run_generated_check
-                        if target.plan.artifact.contract.strategy == "generated"
-                        else run_exhaustive_check
-                    )
+        try:
+            if target.path.endswith(".ts"):
+                from .typescript_evidence import (
+                    TypeScriptEvidence,
+                    run_typescript_check,
                 )
-                cache[key] = backend(root, target.path, target.plan, 30.0, 65536)
-            except (OSError, ValueError):
-                consistent = False
-                break
-        evidence = cache[key]
+
+                evidence = run_typescript_check(
+                    root, target.path, target.plan, 30.0, 65536
+                )
+                # The runner may reject an oversized input before reading it.
+                # Only attribute that non-execution to the already hashed source.
+                if (
+                    type(evidence) is TypeScriptEvidence
+                    and evidence.status == "unsupported"
+                    and not evidence.complete
+                    and evidence.execution_digest is None
+                    and evidence.source_digest == "unavailable"
+                    and (root / target.path).stat().st_size > 65536
+                ):
+                    evidence = replace(evidence, source_digest=baseline[target.path])
+            else:
+                key = (
+                    target.path,
+                    target.plan.artifact.name,
+                    semantic_contract_digest(target.plan.artifact),
+                )
+                if key not in cache:
+                    backend = (
+                        run_transition_check
+                        if isinstance(target.plan, PreparedTransition)
+                        else (
+                            run_generated_check
+                            if target.plan.artifact.contract.strategy == "generated"
+                            else run_exhaustive_check
+                        )
+                    )
+                    cache[key] = backend(root, target.path, target.plan, 30.0, 65536)
+                evidence = cache[key]
+        except (OSError, ValueError):
+            consistent = False
+            break
         check = target.check(evidence)
         try:
             target.validate(check, baseline[target.path])
@@ -429,10 +455,32 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         if fail_fast and evidence.status != "satisfied":
             break
     fresh = consistent and current()
+    for target, check in zip(targets, checks):
+        if target.path.endswith(".ts") and check.evidence.complete:
+            from .typescript_freshness import typescript_evidence_is_current
+
+            if not typescript_evidence_is_current(
+                root, target.path, target.plan, check.evidence
+            ):
+                fresh = False
+                break
     for i, check in enumerate(checks):
         evidence = check.evidence
         if not fresh:
-            if isinstance(evidence, GeneratedEvidence):
+            if targets[i].path.endswith(".ts"):
+                from .typescript_evidence import _public
+                from .semantic_execution import _empty
+
+                evidence = _public(
+                    targets[i].plan,
+                    _empty(
+                        targets[i].plan,
+                        targets[i].path,
+                        evidence.source_digest,
+                        "stale",
+                    ),
+                )
+            elif isinstance(evidence, GeneratedEvidence):
                 from .generated_evidence import _empty_generated
 
                 evidence = _empty_generated(
@@ -467,6 +515,53 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         requirements=tuple(map(update, result.requirements)),
         semantic_checks=tuple(checks),
     )
+
+
+def _withhold_typescript_output(result, plans):
+    """Protect test streams before verify, summaries and packets diverge."""
+    owners = {
+        manifest.slug: manifest.validate_commands
+        for manifest, rows in plans
+        if any(
+            row.obligation.property_id and row.obligation.file_path.endswith(".ts")
+            for row in rows
+        )
+    }
+    if not owners:
+        return result
+
+    from ._pytest_command_normalization import _looks_like_pytest_invocation
+    from ._vitest_command_normalization import _normalize_vitest_command
+
+    commands = {command for group in owners.values() for command in group}
+    vitest_only = all(_normalize_vitest_command(c) for c in commands)
+
+    def filtered(run):
+        # Separate JS commands can import the same export. A different
+        # manifest slug alone does not make its diagnostics independent.
+        if (
+            run.manifest_slug not in owners
+            and run.command not in commands
+            and _looks_like_pytest_invocation(run.command)
+            and (run.manifest_slug != "batch" or vitest_only)
+        ):
+            return run
+        return replace(
+            run,
+            stdout="",
+            stderr="" if run.success else "TypeScript contract test output withheld",
+        )
+
+    stages = []
+    for stage in result.stages:
+        if stage.name == "tests" and stage._tests:
+            tests = stage._tests
+            stage = replace(
+                stage,
+                _tests=replace(tests, results=[filtered(r) for r in tests.results]),
+            )
+        stages.append(stage)
+    return replace(result, stages=tuple(stages))
 
 
 class _RequirementRun:
@@ -535,8 +630,17 @@ class _RequirementRun:
             inputs = _target_digests(self.root, self.semantic_inputs)
             if inputs is None:
                 return None
+            tools = {}
+            for target in self.semantic_targets:
+                if target.path.endswith(".ts"):
+                    from .typescript_freshness import _current_inputs
+
+                    tools[target.path, target.owner, target.plan.artifact.name] = (
+                        _current_inputs(self.root, target.path, target.plan)
+                    )
             return (
                 inputs,
+                tools,
                 _content_digest(self.root),
                 __version__,
                 _test_command_environment(),
@@ -551,6 +655,7 @@ class _RequirementRun:
         def fresh():
             return self.before is not None and self.before == self._freshness()
 
+        result = _withhold_typescript_output(result, self.plans.values())
         current = fresh()
         expected = []
         observed: list[VerificationRequirement] = []
