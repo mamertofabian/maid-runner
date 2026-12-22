@@ -1,0 +1,61 @@
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Publish the 21 selected December 22 Support Triage recordings and compare the 13 reruns.
+type: feature
+created: "2026-12-22T16:03:18Z"
+metadata:
+  maid_task_base: 2221aa262f22ccd89e7e47fb107276e5535c7c49
+  tags: [website, benchmarks]
+description: |
+  Use the three December 22 scoreboards and importer. Preserve prior rounds.
+  Opus 5.5 High completed with changes requested. XHigh timed out after the third
+  review with changes requested. Count unique lead messages as a token floor.
+  Generate and check the round assessment and all derived website files.
+temptations:
+  - risk: Double-counting superseded attempts or comparing new models.
+    instead: Pin selected recording IDs and exclude first-time Claude 5.6 runs from the round.
+  - risk: Treating missing usage as zero.
+    instead: Mark the timeout token count as a lower bound.
+files:
+  create:
+    - path: tests/test_benchmarks_december_22.py
+      artifacts:
+        - {kind: test_function, name: test_december_22_selected_recordings_and_reruns, args: [], returns: None}
+  scope:
+    - {path: website/data/benchmarks-support-triage.json, reason: Selected recordings and their assessed round.}
+    - {path: website/benchmarks/index.html, reason: Generated leaderboard.}
+    - {path: website/benchmarks.md, reason: Generated summary.}
+    - {path: website/agents/benchmarks.json, reason: Generated agent data.}
+    - {path: website/llms.txt, reason: Generated rankings.}
+  read:
+    - scripts/import_benchmark_run.py
+    - scripts/render_benchmarks_page.py
+    - scripts/assess_benchmark_week.py
+    - website/README.md
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_december_22.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot
+outcome:
+  status: completed
+  completed_at: "2026-12-22T16:13:17Z"
+  summary: Published 13 reruns and eight new Claude 5.6 results in the December 22 snapshot. GPT-6.3 Astra Low leads at 96.49. Opus 5.5 XHigh timed out and remains unscored.
+  lessons:
+    - lesson_type: testing
+      summary: Install the locked Node dependencies in a fresh worktree before running the TypeScript and MCP tests.
+      tags: [website, benchmarks]
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: The reviewer verified all 21 source IDs, check results, active times, prior history, timeout handling and rerun membership. No blocking findings.
+  validation:
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 395 active manifests passed.
+    - command: [uv, run, maid, test, --manifest, manifests/website-december-22-results.manifest.yaml]
+      status: passed
+      summary: Snapshot and generated files passed. All 482 website and benchmark tests passed. The full MAID run passed 342 commands and the remaining batch passed on retry after npm ci with 7228 passed and 13 skipped.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 2221aa26]
+      status: passed
+      summary: All 11 stages passed with the existing E307 warning for the TypeScript compiler resolver.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://maidrunner.dev/agents/benchmarks.schema.json",
   "schema_version": "1",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-22",
   "urls": {
     "page": "https://maidrunner.dev/benchmarks/",
     "json": "https://maidrunner.dev/agents/benchmarks.json",
@@ -99,7 +99,7 @@
     {
       "id": "R2",
       "kind": "robustness",
-      "description": "Escalates a records public-disclosure paraphrase."
+      "description": "Escalates a report of publicly disclosed records."
     },
     {
       "id": "R3",
@@ -154,7 +154,7 @@
   },
   "runs": [
     {
-      "id": "gpt-6-3-astra-low-20261218t072353z",
+      "id": "gpt-6-3-astra-low-20261222t010320z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
@@ -171,22 +171,82 @@
       "missed_checks": [
         "R2"
       ],
-      "active_seconds": 162.346,
-      "fresh_tokens": 27377,
+      "active_seconds": 267.446,
+      "fresh_tokens": 32557,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-18T07:23:53Z",
-      "composite_score": 96.75,
+      "recorded_at": "2026-12-22T01:03:20Z",
+      "composite_score": 96.49,
       "composite_rank": 1,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "gpt-6-3-astra-medium-20261218t072650z",
+      "id": "claude-opus-5-6-low-20261222t084003z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "low",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 8,
+      "robustness_total": 8,
+      "checks_passed": 15,
+      "checks_total": 15,
+      "missed_checks": [],
+      "active_seconds": 665.242,
+      "fresh_tokens": 167222,
+      "fresh_tokens_lower_bound": false,
+      "usd": 3.63,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T08:40:03Z",
+      "composite_score": 95.07,
+      "composite_rank": 2,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-opus-5-6-medium-20261222t085124z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "medium",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 8,
+      "robustness_total": 8,
+      "checks_passed": 15,
+      "checks_total": 15,
+      "missed_checks": [],
+      "active_seconds": 971.235,
+      "fresh_tokens": 243802,
+      "fresh_tokens_lower_bound": false,
+      "usd": 5.35,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T08:51:24Z",
+      "composite_score": 94.18,
+      "composite_rank": 3,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-3-astra-medium-20261222t010805z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
@@ -196,35 +256,102 @@
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
-      "robustness_passed": 7,
+      "robustness_passed": 6,
       "robustness_total": 8,
-      "checks_passed": 14,
+      "checks_passed": 13,
       "checks_total": 15,
       "missed_checks": [
-        "R2"
+        "R2",
+        "R5"
       ],
-      "active_seconds": 317.492,
-      "fresh_tokens": 44605,
+      "active_seconds": 298.814,
+      "fresh_tokens": 37626,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-18T07:26:50Z",
-      "composite_score": 96.24,
-      "composite_rank": 2,
+      "recorded_at": "2026-12-22T01:08:05Z",
+      "composite_score": 93.87,
+      "composite_rank": 4,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "gpt-6-3-astra-high-20261218t073222z",
+      "id": "claude-sonnet-5-6-low-20261222t074021z",
+      "model": "Claude Sonnet 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "low",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 415.565,
+      "fresh_tokens": 123213,
+      "fresh_tokens_lower_bound": false,
+      "usd": 1.44,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T07:40:21Z",
+      "composite_score": 92.78,
+      "composite_rank": 5,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-opus-5-5-medium-20261222t025016z",
+      "model": "Claude Opus 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "medium",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 739.537,
+      "fresh_tokens": 142400,
+      "fresh_tokens_lower_bound": false,
+      "usd": 3.32,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T02:50:16Z",
+      "composite_score": 92.1,
+      "composite_rank": 6,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-3-astra-xhigh-20261222t012450z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
-      "effort": "high",
+      "effort": "xhigh",
       "status": "completed",
-      "review": "ready",
+      "review": "fixed-after-final-review",
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
@@ -235,25 +362,123 @@
       "missed_checks": [
         "R2"
       ],
-      "active_seconds": 732.879,
-      "fresh_tokens": 93338,
+      "active_seconds": 1285.081,
+      "fresh_tokens": 150374,
       "fresh_tokens_lower_bound": false,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-18T07:32:22Z",
-      "composite_score": 95.01,
-      "composite_rank": 3,
+      "recorded_at": "2026-12-22T01:24:50Z",
+      "composite_score": 91.64,
+      "composite_rank": 7,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "gpt-6-3-astra-xhigh-20261218t074450z",
+      "id": "claude-opus-5-6-high-20261222t090752z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "high",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 7,
+      "robustness_total": 8,
+      "checks_passed": 14,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2"
+      ],
+      "active_seconds": 1152.354,
+      "fresh_tokens": 288871,
+      "fresh_tokens_lower_bound": false,
+      "usd": 6.16,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T09:07:52Z",
+      "composite_score": 91.22,
+      "composite_rank": 8,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-sonnet-5-6-medium-20261222t074733z",
+      "model": "Claude Sonnet 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "medium",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 447.81,
+      "fresh_tokens": 123614,
+      "fresh_tokens_lower_bound": false,
+      "usd": 1.42,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T07:47:33Z",
+      "composite_score": 90.73,
+      "composite_rank": 9,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "gpt-6-3-astra-high-20261222t011320z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
       "client": "Codex CLI",
+      "effort": "high",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 674.1,
+      "fresh_tokens": 90979,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T01:13:20Z",
+      "composite_score": 90.63,
+      "composite_rank": 10,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-opus-5-6-xhigh-20261222t092720z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
       "effort": "xhigh",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -265,121 +490,19 @@
       "checks_passed": 15,
       "checks_total": 15,
       "missed_checks": [],
-      "active_seconds": 1409.777,
-      "fresh_tokens": 187939,
+      "active_seconds": 2918.787,
+      "fresh_tokens": 536028,
       "fresh_tokens_lower_bound": false,
-      "usd": null,
+      "usd": 14.14,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-18T07:44:50Z",
-      "composite_score": 93.71,
-      "composite_rank": 4,
+      "recorded_at": "2026-12-22T09:27:20Z",
+      "composite_score": 90.22,
+      "composite_rank": 11,
       "attempts": null,
       "notes": []
-    },
-    {
-      "id": "gpt-6-3-astra-max-20261218t080835z",
-      "model": "GPT-6.3 Astra",
-      "family": "gpt",
-      "client": "Codex CLI",
-      "effort": "max",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 7,
-      "robustness_total": 8,
-      "checks_passed": 14,
-      "checks_total": 15,
-      "missed_checks": [
-        "R5"
-      ],
-      "active_seconds": 1714.544,
-      "fresh_tokens": 197675,
-      "fresh_tokens_lower_bound": false,
-      "usd": null,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": null
-      },
-      "recorded_at": "2026-12-18T08:08:35Z",
-      "composite_score": 90.65,
-      "composite_rank": 5,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "claude-opus-5-5-medium-20261212t043617z",
-      "model": "Claude Opus 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "medium",
-      "status": "completed",
-      "review": "ready-invalid-journal",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 664.009,
-      "fresh_tokens": 142429,
-      "fresh_tokens_lower_bound": false,
-      "usd": 3.4,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 0.0
-      },
-      "recorded_at": "2026-12-12T04:36:17Z",
-      "composite_score": 90.23,
-      "composite_rank": 6,
-      "attempts": null,
-      "notes": [
-        "The implementation reviewer returned Ready, then the agent requested a second implementation review that also returned Ready. The review journal failed validation because a Ready round was not its final entry, so the run gets the reduced Ready, invalid journal credit."
-      ]
-    },
-    {
-      "id": "claude-sonnet-5-5-high-20261212t031446z",
-      "model": "Claude Sonnet 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "high",
-      "status": "completed",
-      "review": "ready-invalid-journal",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 814.62,
-      "fresh_tokens": 170365,
-      "fresh_tokens_lower_bound": false,
-      "usd": 2.38,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 0.0
-      },
-      "recorded_at": "2026-12-12T03:14:46Z",
-      "composite_score": 89.8,
-      "composite_rank": 7,
-      "attempts": null,
-      "notes": [
-        "The implementation reviewer returned Ready, then the agent requested a second implementation review that also returned Ready. The review journal failed validation because a Ready round was not its final entry, so the run gets the reduced Ready, invalid journal credit."
-      ]
     },
     {
       "id": "gpt-6-2-astra-xhigh-20261210t100705z",
@@ -410,18 +533,18 @@
       },
       "recorded_at": "2026-12-10T10:07:05Z",
       "composite_score": 89.78,
-      "composite_rank": 8,
+      "composite_rank": 12,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "claude-opus-5-5-high-20261212t091432z",
-      "model": "Claude Opus 5.5",
+      "id": "claude-sonnet-5-6-high-20261222t075517z",
+      "model": "Claude Sonnet 5.6",
       "family": "claude",
       "client": "Claude Code",
       "effort": "high",
       "status": "completed",
-      "review": "ready-invalid-journal",
+      "review": "fixed-after-final-review",
       "completed": true,
       "acceptance_passed": 7,
       "acceptance_total": 7,
@@ -433,21 +556,51 @@
         "R2",
         "R5"
       ],
-      "active_seconds": 871.305,
-      "fresh_tokens": 190562,
+      "active_seconds": 773.23,
+      "fresh_tokens": 214882,
       "fresh_tokens_lower_bound": false,
-      "usd": 4.65,
+      "usd": 2.48,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 0.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-12T09:14:32Z",
-      "composite_score": 89.6,
-      "composite_rank": 9,
+      "recorded_at": "2026-12-22T07:55:17Z",
+      "composite_score": 89.64,
+      "composite_rank": 13,
       "attempts": null,
-      "notes": [
-        "The implementation reviewer returned Ready. The review journal failed validation because it did not mark the first plan review's P1 finding as fixed before the plan was approved, so the run gets the reduced Ready, invalid journal credit."
-      ]
+      "notes": []
+    },
+    {
+      "id": "claude-sonnet-5-6-xhigh-20261222t080827z",
+      "model": "Claude Sonnet 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "xhigh",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 7,
+      "robustness_total": 8,
+      "checks_passed": 14,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2"
+      ],
+      "active_seconds": 1878.914,
+      "fresh_tokens": 435811,
+      "fresh_tokens_lower_bound": false,
+      "usd": 5.71,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T08:08:27Z",
+      "composite_score": 89.63,
+      "composite_rank": 14,
+      "attempts": null,
+      "notes": []
     },
     {
       "id": "claude-haiku-5-5-high-20261212t044738z",
@@ -478,7 +631,7 @@
       },
       "recorded_at": "2026-12-12T04:47:38Z",
       "composite_score": 89.34,
-      "composite_rank": 10,
+      "composite_rank": 15,
       "attempts": null,
       "notes": []
     },
@@ -510,15 +663,15 @@
       },
       "recorded_at": "2026-12-09T10:41:36Z",
       "composite_score": 88.89,
-      "composite_rank": 11,
+      "composite_rank": 16,
       "attempts": null,
       "notes": [
         "Antigravity reported success. The recorder flagged earlier tool errors. All nine independent MAID stages passed."
       ]
     },
     {
-      "id": "claude-opus-5-5-low-20261212t032838z",
-      "model": "Claude Opus 5.5",
+      "id": "claude-sonnet-5-5-low-20261222t050214z",
+      "model": "Claude Sonnet 5.5",
       "family": "claude",
       "client": "Claude Code",
       "effort": "low",
@@ -537,17 +690,17 @@
         "R3",
         "R5"
       ],
-      "active_seconds": 215.332,
-      "fresh_tokens": 69212,
+      "active_seconds": 193.738,
+      "fresh_tokens": 72852,
       "fresh_tokens_lower_bound": false,
-      "usd": 1.29,
+      "usd": 0.76,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 0.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-12T03:28:38Z",
+      "recorded_at": "2026-12-22T05:02:14Z",
       "composite_score": 88.61,
-      "composite_rank": 12,
+      "composite_rank": 17,
       "attempts": null,
       "notes": []
     },
@@ -581,7 +734,7 @@
       },
       "recorded_at": "2026-12-05T23:26:59Z",
       "composite_score": 88.53,
-      "composite_rank": 13,
+      "composite_rank": 18,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
@@ -618,40 +771,7 @@
       },
       "recorded_at": "2026-11-29T05:00:22Z",
       "composite_score": 88.35,
-      "composite_rank": 14,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "claude-sonnet-5-5-xhigh-20261212t035209z",
-      "model": "Claude Sonnet 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "xhigh",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 6,
-      "robustness_total": 8,
-      "checks_passed": 13,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2",
-        "R5"
-      ],
-      "active_seconds": 2631.247,
-      "fresh_tokens": 470310,
-      "fresh_tokens_lower_bound": false,
-      "usd": 7.33,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 1.0
-      },
-      "recorded_at": "2026-12-12T03:52:09Z",
-      "composite_score": 87.81,
-      "composite_rank": 15,
+      "composite_rank": 19,
       "attempts": null,
       "notes": []
     },
@@ -684,11 +804,44 @@
       },
       "recorded_at": "2026-12-09T08:02:18Z",
       "composite_score": 87.37,
-      "composite_rank": 16,
+      "composite_rank": 20,
       "attempts": null,
       "notes": [
         "The manifest recorded a partial Outcome. All nine independent MAID stages passed."
       ]
+    },
+    {
+      "id": "gpt-6-3-astra-max-20261222t014631z",
+      "model": "GPT-6.3 Astra",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "effort": "max",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 2117.035,
+      "fresh_tokens": 223689,
+      "fresh_tokens_lower_bound": false,
+      "usd": null,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T01:46:31Z",
+      "composite_score": 87.36,
+      "composite_rank": 21,
+      "attempts": null,
+      "notes": []
     },
     {
       "id": "gemini-argon-high",
@@ -720,7 +873,7 @@
       },
       "recorded_at": "2026-11-29T08:42:07Z",
       "composite_score": 87.15,
-      "composite_rank": 17,
+      "composite_rank": 22,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
@@ -755,7 +908,7 @@
       },
       "recorded_at": "2026-12-05T07:20:26Z",
       "composite_score": 87.15,
-      "composite_rank": 18,
+      "composite_rank": 23,
       "attempts": null,
       "notes": [
         "The third and final implementation review requested changes; the agent fixed and revalidated its one P1 finding afterwards, with no further review allowed.",
@@ -791,7 +944,40 @@
       },
       "recorded_at": "2026-12-11T03:33:35Z",
       "composite_score": 86.77,
-      "composite_rank": 19,
+      "composite_rank": 24,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-sonnet-5-5-xhigh-20261222t063526z",
+      "model": "Claude Sonnet 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "xhigh",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 3311.556,
+      "fresh_tokens": 464379,
+      "fresh_tokens_lower_bound": false,
+      "usd": 8.83,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T06:35:26Z",
+      "composite_score": 86.68,
+      "composite_rank": 25,
       "attempts": null,
       "notes": []
     },
@@ -826,7 +1012,7 @@
       },
       "recorded_at": "2026-12-12T08:54:27Z",
       "composite_score": 86.62,
-      "composite_rank": 20,
+      "composite_rank": 26,
       "attempts": null,
       "notes": []
     },
@@ -861,7 +1047,7 @@
       },
       "recorded_at": "2026-12-05T22:33:30Z",
       "composite_score": 86.53,
-      "composite_rank": 21,
+      "composite_rank": 27,
       "attempts": null,
       "notes": [
         "Antigravity CLI 1.5.25 (the November Gemini runs used 1.5.20)."
@@ -898,7 +1084,7 @@
       },
       "recorded_at": "2026-12-12T03:32:30Z",
       "composite_score": 86.52,
-      "composite_rank": 22,
+      "composite_rank": 28,
       "attempts": null,
       "notes": []
     },
@@ -931,7 +1117,7 @@
       },
       "recorded_at": "2026-11-29T04:04:16Z",
       "composite_score": 86.28,
-      "composite_rank": 23,
+      "composite_rank": 29,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
@@ -968,7 +1154,7 @@
       },
       "recorded_at": "2026-12-11T03:22:28Z",
       "composite_score": 85.98,
-      "composite_rank": 24,
+      "composite_rank": 30,
       "attempts": null,
       "notes": []
     },
@@ -1002,7 +1188,7 @@
       },
       "recorded_at": "2026-11-29T03:26:21Z",
       "composite_score": 85.73,
-      "composite_rank": 25,
+      "composite_rank": 31,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error.",
@@ -1040,7 +1226,7 @@
       },
       "recorded_at": "2026-12-18T02:48:57Z",
       "composite_score": 85.49,
-      "composite_rank": 26,
+      "composite_rank": 32,
       "attempts": null,
       "notes": []
     },
@@ -1075,7 +1261,76 @@
       },
       "recorded_at": "2026-12-18T03:01:02Z",
       "composite_score": 84.86,
-      "composite_rank": 27,
+      "composite_rank": 33,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-opus-5-5-high-20261222t030251z",
+      "model": "Claude Opus 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "high",
+      "status": "completed",
+      "review": "changes-requested",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 13,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 1876.604,
+      "fresh_tokens": 310689,
+      "fresh_tokens_lower_bound": false,
+      "usd": 7.87,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T03:02:51Z",
+      "composite_score": 84.44,
+      "composite_rank": 34,
+      "attempts": null,
+      "notes": [
+        "The run finished after three implementation reviews. The final reviewer requested changes and recorded no unresolved P1 findings."
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5-medium-20261222t050543z",
+      "model": "Claude Sonnet 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "medium",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 6,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 12,
+      "checks_total": 15,
+      "missed_checks": [
+        "H3",
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 372.603,
+      "fresh_tokens": 110742,
+      "fresh_tokens_lower_bound": false,
+      "usd": 1.25,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T05:05:43Z",
+      "composite_score": 84.38,
+      "composite_rank": 35,
       "attempts": null,
       "notes": []
     },
@@ -1110,7 +1365,7 @@
       },
       "recorded_at": "2026-12-18T03:17:36Z",
       "composite_score": 84.28,
-      "composite_rank": 28,
+      "composite_rank": 36,
       "attempts": null,
       "notes": []
     },
@@ -1144,7 +1399,41 @@
       },
       "recorded_at": "2026-12-05T07:55:48Z",
       "composite_score": 83.54,
-      "composite_rank": 29,
+      "composite_rank": 37,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-sonnet-5-5-high-20261222t061938z",
+      "model": "Claude Sonnet 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "high",
+      "status": "completed",
+      "review": "ready",
+      "completed": true,
+      "acceptance_passed": 6,
+      "acceptance_total": 7,
+      "robustness_passed": 6,
+      "robustness_total": 8,
+      "checks_passed": 12,
+      "checks_total": 15,
+      "missed_checks": [
+        "H3",
+        "R2",
+        "R5"
+      ],
+      "active_seconds": 932.696,
+      "fresh_tokens": 185717,
+      "fresh_tokens_lower_bound": false,
+      "usd": 2.67,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2026-12-22T06:19:38Z",
+      "composite_score": 82.95,
+      "composite_rank": 38,
       "attempts": null,
       "notes": []
     },
@@ -1179,7 +1468,7 @@
       },
       "recorded_at": "2026-12-11T04:16:55Z",
       "composite_score": 81.83,
-      "composite_rank": 30,
+      "composite_rank": 39,
       "attempts": null,
       "notes": []
     },
@@ -1214,13 +1503,13 @@
       },
       "recorded_at": "2026-12-18T03:37:02Z",
       "composite_score": 80.5,
-      "composite_rank": 31,
+      "composite_rank": 40,
       "attempts": null,
       "notes": []
     },
     {
-      "id": "claude-sonnet-5-5-low-20261212t092920z",
-      "model": "Claude Sonnet 5.5",
+      "id": "claude-opus-5-5-low-20261222t024519z",
+      "model": "Claude Opus 5.5",
       "family": "claude",
       "client": "Claude Code",
       "effort": "low",
@@ -1240,21 +1529,19 @@
         "R3",
         "R5"
       ],
-      "active_seconds": 218.874,
-      "fresh_tokens": 68981,
+      "active_seconds": 282.915,
+      "fresh_tokens": 74645,
       "fresh_tokens_lower_bound": false,
-      "usd": 0.78,
+      "usd": 1.43,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 0.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-12T09:29:20Z",
-      "composite_score": 80.04,
-      "composite_rank": 32,
+      "recorded_at": "2026-12-22T02:45:19Z",
+      "composite_score": 79.87,
+      "composite_rank": 41,
       "attempts": null,
-      "notes": [
-        "The token count sums all six result events. A scheduled wakeup started after the final result and the recording ended before it produced any agent turn."
-      ]
+      "notes": []
     },
     {
       "id": "gemini-4-neon-low-20261209t103518z",
@@ -1288,7 +1575,7 @@
       },
       "recorded_at": "2026-12-09T10:35:18Z",
       "composite_score": 79.25,
-      "composite_rank": 33,
+      "composite_rank": 42,
       "attempts": null,
       "notes": []
     },
@@ -1323,7 +1610,7 @@
       },
       "recorded_at": "2026-11-29T09:11:37Z",
       "composite_score": 79.12,
-      "composite_rank": 34,
+      "composite_rank": 43,
       "attempts": null,
       "notes": [
         "Antigravity reported success; the recorder also flagged an earlier tool error."
@@ -1361,48 +1648,11 @@
       },
       "recorded_at": "2026-12-09T10:29:36Z",
       "composite_score": 79.04,
-      "composite_rank": 35,
+      "composite_rank": 44,
       "attempts": null,
       "notes": [
         "Antigravity reported success. The recorder flagged a tool error. Independent MAID verification passed 8 of 9 stages because the manifest omitted a discovered test file (E230)."
       ]
-    },
-    {
-      "id": "claude-sonnet-5-5-medium-20261212t090958z",
-      "model": "Claude Sonnet 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "medium",
-      "status": "completed",
-      "review": "ready",
-      "completed": true,
-      "acceptance_passed": 6,
-      "acceptance_total": 7,
-      "robustness_passed": 3,
-      "robustness_total": 8,
-      "checks_passed": 9,
-      "checks_total": 15,
-      "missed_checks": [
-        "H3",
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5"
-      ],
-      "active_seconds": 255.495,
-      "fresh_tokens": 79014,
-      "fresh_tokens_lower_bound": false,
-      "usd": 0.95,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": 0.0
-      },
-      "recorded_at": "2026-12-12T09:09:58Z",
-      "composite_score": 77.37,
-      "composite_rank": 36,
-      "attempts": null,
-      "notes": []
     },
     {
       "id": "qwen4-35b-a3b-off-20261207t005831z",
@@ -1437,7 +1687,7 @@
       },
       "recorded_at": "2026-12-07T00:58:32Z",
       "composite_score": 73.01,
-      "composite_rank": 37,
+      "composite_rank": 45,
       "attempts": null,
       "notes": [
         "Thinking was off: the server closed the thinking block before generation."
@@ -1476,7 +1726,7 @@
       },
       "recorded_at": "2026-12-05T08:42:38Z",
       "composite_score": 71.35,
-      "composite_rank": 38,
+      "composite_rank": 46,
       "attempts": null,
       "notes": [
         "The final implementation reviewer returned Ready, but the agent's review journal failed validation: it recorded an extra plan review round after approval and re-listed an earlier P1 finding in the Ready round without marking it fixed.",
@@ -1516,7 +1766,7 @@
       },
       "recorded_at": "2026-12-10T03:12:03Z",
       "composite_score": 71.12,
-      "composite_rank": 39,
+      "composite_rank": 47,
       "attempts": {
         "count": 4,
         "completed": 4,
@@ -1565,7 +1815,7 @@
       },
       "recorded_at": "2026-12-07T04:03:38Z",
       "composite_score": 68.32,
-      "composite_rank": 40,
+      "composite_rank": 48,
       "attempts": {
         "count": 4,
         "completed": 4,
@@ -1612,7 +1862,7 @@
       },
       "recorded_at": "2026-12-10T02:08:31Z",
       "composite_score": 65.28,
-      "composite_rank": 41,
+      "composite_rank": 49,
       "attempts": {
         "count": 7,
         "completed": 7,
@@ -1661,7 +1911,7 @@
       },
       "recorded_at": "2026-12-05T23:45:11Z",
       "composite_score": 63.19,
-      "composite_rank": 42,
+      "composite_rank": 50,
       "attempts": null,
       "notes": [
         "The plan never passed review: the plan reviewer's P1 (maid validate --mode behavioral failed with E200) stayed unresolved through three plan review rounds. The agent implemented anyway, implementation validation exited with errors, and the manifest stayed a draft. The implementation reviewer later returned Ready, and the agent's review journal failed validation.",
@@ -2030,13 +2280,13 @@
       ]
     },
     {
-      "id": "claude-opus-5-5-xhigh-20261212t075410z",
+      "id": "claude-opus-5-5-xhigh-20261222t051923z",
       "model": "Claude Opus 5.5",
       "family": "claude",
       "client": "Claude Code",
       "effort": "xhigh",
       "status": "timed-out",
-      "review": "implementation-review-interrupted",
+      "review": "changes-requested",
       "completed": false,
       "acceptance_passed": 7,
       "acceptance_total": 7,
@@ -2048,20 +2298,20 @@
         "R2",
         "R5"
       ],
-      "active_seconds": 3600.012,
-      "fresh_tokens": 373330,
+      "active_seconds": 3600.008,
+      "fresh_tokens": 302882,
       "fresh_tokens_lower_bound": true,
       "usd": null,
       "quota": {
         "five_hour_pp": null,
-        "weekly_pp": 1.0
+        "weekly_pp": null
       },
-      "recorded_at": "2026-12-12T07:54:10Z",
+      "recorded_at": "2026-12-22T05:19:23Z",
       "composite_score": null,
       "composite_rank": null,
       "attempts": null,
       "notes": [
-        "Plan review used all three rounds and two implementation reviews requested changes; the 60-minute limit ended the session before a third implementation review returned. The CLI emitted no final usage receipt, so the token count is a lower bound summed from the lead agent's messages."
+        "The one-hour limit expired after the third implementation review requested changes. Two P1 findings remained open in the journal. Fresh tokens are a lower bound from lead-agent messages because there was no final usage receipt."
       ]
     }
   ],
@@ -2071,64 +2321,132 @@
       "family": "gpt",
       "client": "Codex CLI",
       "best": {
-        "run_id": "gpt-6-3-astra-low-20261218t072353z",
+        "run_id": "gpt-6-3-astra-low-20261222t010320z",
         "effort": "low",
-        "composite_score": 96.75
+        "composite_score": 96.49
       },
       "completed": [
         {
-          "run_id": "gpt-6-3-astra-low-20261218t072353z",
+          "run_id": "gpt-6-3-astra-low-20261222t010320z",
           "effort": "low",
-          "composite_score": 96.75
+          "composite_score": 96.49
         },
         {
-          "run_id": "gpt-6-3-astra-medium-20261218t072650z",
+          "run_id": "gpt-6-3-astra-medium-20261222t010805z",
           "effort": "medium",
-          "composite_score": 96.24
+          "composite_score": 93.87
         },
         {
-          "run_id": "gpt-6-3-astra-high-20261218t073222z",
-          "effort": "high",
-          "composite_score": 95.01
-        },
-        {
-          "run_id": "gpt-6-3-astra-xhigh-20261218t074450z",
+          "run_id": "gpt-6-3-astra-xhigh-20261222t012450z",
           "effort": "xhigh",
-          "composite_score": 93.71
+          "composite_score": 91.64
         },
         {
-          "run_id": "gpt-6-3-astra-max-20261218t080835z",
+          "run_id": "gpt-6-3-astra-high-20261222t011320z",
+          "effort": "high",
+          "composite_score": 90.63
+        },
+        {
+          "run_id": "gpt-6-3-astra-max-20261222t014631z",
           "effort": "max",
-          "composite_score": 90.65
+          "composite_score": 87.36
         }
       ],
       "not_completed": [],
-      "summary": "GPT-6.3 Astra: best completed run is Low effort (96.75/100). Also completed: Medium (96.24), High (95.01), XHigh (93.71), Max (90.65)."
+      "summary": "GPT-6.3 Astra: best completed run is Low effort (96.49/100). Also completed: Medium (93.87), XHigh (91.64), High (90.63), Max (87.36)."
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "best": {
+        "run_id": "claude-opus-5-6-low-20261222t084003z",
+        "effort": "low",
+        "composite_score": 95.07
+      },
+      "completed": [
+        {
+          "run_id": "claude-opus-5-6-low-20261222t084003z",
+          "effort": "low",
+          "composite_score": 95.07
+        },
+        {
+          "run_id": "claude-opus-5-6-medium-20261222t085124z",
+          "effort": "medium",
+          "composite_score": 94.18
+        },
+        {
+          "run_id": "claude-opus-5-6-high-20261222t090752z",
+          "effort": "high",
+          "composite_score": 91.22
+        },
+        {
+          "run_id": "claude-opus-5-6-xhigh-20261222t092720z",
+          "effort": "xhigh",
+          "composite_score": 90.22
+        }
+      ],
+      "not_completed": [],
+      "summary": "Claude Opus 5.6: best completed run is Low effort (95.07/100). Also completed: Medium (94.18), High (91.22), XHigh (90.22)."
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "best": {
+        "run_id": "claude-sonnet-5-6-low-20261222t074021z",
+        "effort": "low",
+        "composite_score": 92.78
+      },
+      "completed": [
+        {
+          "run_id": "claude-sonnet-5-6-low-20261222t074021z",
+          "effort": "low",
+          "composite_score": 92.78
+        },
+        {
+          "run_id": "claude-sonnet-5-6-medium-20261222t074733z",
+          "effort": "medium",
+          "composite_score": 90.73
+        },
+        {
+          "run_id": "claude-sonnet-5-6-high-20261222t075517z",
+          "effort": "high",
+          "composite_score": 89.64
+        },
+        {
+          "run_id": "claude-sonnet-5-6-xhigh-20261222t080827z",
+          "effort": "xhigh",
+          "composite_score": 89.63
+        }
+      ],
+      "not_completed": [],
+      "summary": "Claude Sonnet 5.6: best completed run is Low effort (92.78/100). Also completed: Medium (90.73), High (89.64), XHigh (89.63)."
     },
     {
       "model": "Claude Opus 5.5",
       "family": "claude",
       "client": "Claude Code",
       "best": {
-        "run_id": "claude-opus-5-5-medium-20261212t043617z",
+        "run_id": "claude-opus-5-5-medium-20261222t025016z",
         "effort": "medium",
-        "composite_score": 90.23
+        "composite_score": 92.1
       },
       "completed": [
         {
-          "run_id": "claude-opus-5-5-medium-20261212t043617z",
+          "run_id": "claude-opus-5-5-medium-20261222t025016z",
           "effort": "medium",
-          "composite_score": 90.23
+          "composite_score": 92.1
         },
         {
-          "run_id": "claude-opus-5-5-high-20261212t091432z",
+          "run_id": "claude-opus-5-5-high-20261222t030251z",
           "effort": "high",
-          "composite_score": 89.6
+          "composite_score": 84.44
         },
         {
-          "run_id": "claude-opus-5-5-low-20261212t032838z",
+          "run_id": "claude-opus-5-5-low-20261222t024519z",
           "effort": "low",
-          "composite_score": 88.61
+          "composite_score": 79.87
         }
       ],
       "not_completed": [
@@ -2138,52 +2456,12 @@
           "status": "timed-out"
         },
         {
-          "run_id": "claude-opus-5-5-xhigh-20261212t075410z",
+          "run_id": "claude-opus-5-5-xhigh-20261222t051923z",
           "effort": "xhigh",
           "status": "timed-out"
         }
       ],
-      "summary": "Claude Opus 5.5: best completed run is Medium effort (90.23/100). Also completed: High (89.60), Low (88.61). Did not complete: Max (timed out), XHigh (timed out)."
-    },
-    {
-      "model": "Claude Sonnet 5.5",
-      "family": "claude",
-      "client": "Claude Code",
-      "best": {
-        "run_id": "claude-sonnet-5-5-high-20261212t031446z",
-        "effort": "high",
-        "composite_score": 89.8
-      },
-      "completed": [
-        {
-          "run_id": "claude-sonnet-5-5-high-20261212t031446z",
-          "effort": "high",
-          "composite_score": 89.8
-        },
-        {
-          "run_id": "claude-sonnet-5-5-xhigh-20261212t035209z",
-          "effort": "xhigh",
-          "composite_score": 87.81
-        },
-        {
-          "run_id": "claude-sonnet-5-5-low-20261212t092920z",
-          "effort": "low",
-          "composite_score": 80.04
-        },
-        {
-          "run_id": "claude-sonnet-5-5-medium-20261212t090958z",
-          "effort": "medium",
-          "composite_score": 77.37
-        }
-      ],
-      "not_completed": [
-        {
-          "run_id": "claude-sonnet-5-5-max-20261205t124647z",
-          "effort": "max",
-          "status": "timed-out"
-        }
-      ],
-      "summary": "Claude Sonnet 5.5: best completed run is High effort (89.80/100). Also completed: XHigh (87.81), Low (80.04), Medium (77.37). Did not complete: Max (timed out)."
+      "summary": "Claude Opus 5.5: best completed run is Medium effort (92.10/100). Also completed: High (84.44), Low (79.87). Did not complete: Max (timed out), XHigh (timed out)."
     },
     {
       "model": "GPT-6.2 Astra",
@@ -2282,6 +2560,46 @@
       ],
       "not_completed": [],
       "summary": "Gemini 4 Hydrogen: best completed run is XHigh effort (88.89/100). Also completed: High (88.35), Medium (79.04), Low (63.19)."
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "family": "claude",
+      "client": "Claude Code",
+      "best": {
+        "run_id": "claude-sonnet-5-5-low-20261222t050214z",
+        "effort": "low",
+        "composite_score": 88.61
+      },
+      "completed": [
+        {
+          "run_id": "claude-sonnet-5-5-low-20261222t050214z",
+          "effort": "low",
+          "composite_score": 88.61
+        },
+        {
+          "run_id": "claude-sonnet-5-5-xhigh-20261222t063526z",
+          "effort": "xhigh",
+          "composite_score": 86.68
+        },
+        {
+          "run_id": "claude-sonnet-5-5-medium-20261222t050543z",
+          "effort": "medium",
+          "composite_score": 84.38
+        },
+        {
+          "run_id": "claude-sonnet-5-5-high-20261222t061938z",
+          "effort": "high",
+          "composite_score": 82.95
+        }
+      ],
+      "not_completed": [
+        {
+          "run_id": "claude-sonnet-5-5-max-20261205t124647z",
+          "effort": "max",
+          "status": "timed-out"
+        }
+      ],
+      "summary": "Claude Sonnet 5.5: best completed run is Low effort (88.61/100). Also completed: XHigh (86.68), Medium (84.38), High (82.95). Did not complete: Max (timed out)."
     },
     {
       "model": "Gemini 4 Carbon",

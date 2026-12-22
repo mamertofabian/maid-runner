@@ -1,6 +1,6 @@
 # MAID benchmarks: Support Triage
 
-Last updated: 2026-12-18. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
+Last updated: 2026-12-22. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
 
 ## What the MAID Benchmark is
 
@@ -19,12 +19,14 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 ## Best configuration per model
 
-- GPT-6.3 Astra: best completed run is Low effort (96.75/100). Also completed: Medium (96.24), High (95.01), XHigh (93.71), Max (90.65).
-- Claude Opus 5.5: best completed run is Medium effort (90.23/100). Also completed: High (89.60), Low (88.61). Did not complete: Max (timed out), XHigh (timed out).
-- Claude Sonnet 5.5: best completed run is High effort (89.80/100). Also completed: XHigh (87.81), Low (80.04), Medium (77.37). Did not complete: Max (timed out).
+- GPT-6.3 Astra: best completed run is Low effort (96.49/100). Also completed: Medium (93.87), XHigh (91.64), High (90.63), Max (87.36).
+- Claude Opus 5.6: best completed run is Low effort (95.07/100). Also completed: Medium (94.18), High (91.22), XHigh (90.22).
+- Claude Sonnet 5.6: best completed run is Low effort (92.78/100). Also completed: Medium (90.73), High (89.64), XHigh (89.63).
+- Claude Opus 5.5: best completed run is Medium effort (92.10/100). Also completed: High (84.44), Low (79.87). Did not complete: Max (timed out), XHigh (timed out).
 - GPT-6.2 Astra: best completed run is XHigh effort (89.78/100). Also completed: Max (86.77), High (85.98).
 - Claude Haiku 5.5: best completed run is High effort (89.34/100). Did not complete: Medium (needs discussion), XHigh (timed out), Max (quota exhausted).
 - Gemini 4 Hydrogen: best completed run is XHigh effort (88.89/100). Also completed: High (88.35), Medium (79.04), Low (63.19).
+- Claude Sonnet 5.5: best completed run is Low effort (88.61/100). Also completed: XHigh (86.68), Medium (84.38), High (82.95). Did not complete: Max (timed out).
 - Gemini 4 Carbon: best completed run is Low effort (88.53/100). Also completed: High (86.28). Did not complete: Medium (quota exhausted).
 - GPT-6 Sol: best completed run is Max effort (87.37/100).
 - Gemini 4 Argon: best completed run is High effort (87.15/100).
@@ -41,25 +43,31 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 
 | Model | Effort | Outcome | Checks | Composite | Active time | Fresh tokens | Run id |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.3 Astra | Low | Ready | 14/15 | 96.75 | 2m 42s | 27,377 | gpt-6-3-astra-low-20261218t072353z |
-| GPT-6.3 Astra | Medium | Ready | 14/15 | 96.24 | 5m 17s | 44,605 | gpt-6-3-astra-medium-20261218t072650z |
-| GPT-6.3 Astra | High | Ready | 14/15 | 95.01 | 12m 13s | 93,338 | gpt-6-3-astra-high-20261218t073222z |
-| GPT-6.3 Astra | XHigh | Fixed after final review | 15/15 | 93.71 | 23m 30s | 187,939 | gpt-6-3-astra-xhigh-20261218t074450z |
-| GPT-6.3 Astra | Max | Fixed after final review | 14/15 | 90.65 | 28m 35s | 197,675 | gpt-6-3-astra-max-20261218t080835z |
-| Claude Opus 5.5 | Medium | Ready, invalid journal | 13/15 | 90.23 | 11m 04s | 142,429 | claude-opus-5-5-medium-20261212t043617z |
-| Claude Sonnet 5.5 | High | Ready, invalid journal | 13/15 | 89.80 | 13m 35s | 170,365 | claude-sonnet-5-5-high-20261212t031446z |
+| GPT-6.3 Astra | Low | Ready | 14/15 | 96.49 | 4m 27s | 32,557 | gpt-6-3-astra-low-20261222t010320z |
+| Claude Opus 5.6 | Low | Fixed after final review | 15/15 | 95.07 | 11m 05s | 167,222 | claude-opus-5-6-low-20261222t084003z |
+| Claude Opus 5.6 | Medium | Fixed after final review | 15/15 | 94.18 | 16m 11s | 243,802 | claude-opus-5-6-medium-20261222t085124z |
+| GPT-6.3 Astra | Medium | Ready | 13/15 | 93.87 | 4m 59s | 37,626 | gpt-6-3-astra-medium-20261222t010805z |
+| Claude Sonnet 5.6 | Low | Ready | 13/15 | 92.78 | 6m 56s | 123,213 | claude-sonnet-5-6-low-20261222t074021z |
+| Claude Opus 5.5 | Medium | Ready | 13/15 | 92.10 | 12m 20s | 142,400 | claude-opus-5-5-medium-20261222t025016z |
+| GPT-6.3 Astra | XHigh | Fixed after final review | 14/15 | 91.64 | 21m 25s | 150,374 | gpt-6-3-astra-xhigh-20261222t012450z |
+| Claude Opus 5.6 | High | Fixed after final review | 14/15 | 91.22 | 19m 12s | 288,871 | claude-opus-5-6-high-20261222t090752z |
+| Claude Sonnet 5.6 | Medium | Fixed after final review | 13/15 | 90.73 | 7m 28s | 123,614 | claude-sonnet-5-6-medium-20261222t074733z |
+| GPT-6.3 Astra | High | Fixed after final review | 13/15 | 90.63 | 11m 14s | 90,979 | gpt-6-3-astra-high-20261222t011320z |
+| Claude Opus 5.6 | XHigh | Fixed after final review | 15/15 | 90.22 | 48m 39s | 536,028 | claude-opus-5-6-xhigh-20261222t092720z |
 | GPT-6.2 Astra | XHigh | Fixed after final review | 13/15 | 89.78 | 18m 19s | 106,980 | gpt-6-2-astra-xhigh-20261210t100705z |
-| Claude Opus 5.5 | High | Ready, invalid journal | 13/15 | 89.60 | 14m 31s | 190,562 | claude-opus-5-5-high-20261212t091432z |
+| Claude Sonnet 5.6 | High | Fixed after final review | 13/15 | 89.64 | 12m 53s | 214,882 | claude-sonnet-5-6-high-20261222t075517z |
+| Claude Sonnet 5.6 | XHigh | Fixed after final review | 14/15 | 89.63 | 31m 19s | 435,811 | claude-sonnet-5-6-xhigh-20261222t080827z |
 | Claude Haiku 5.5 | High | Ready | 13/15 | 89.34 | 29m 40s | 412,107 | claude-haiku-5-5-high-20261212t044738z |
 | Gemini 4 Hydrogen | XHigh | Fixed after final review | 14/15 | 88.89 | 33m 29s | 880,284 | gemini-4-hydrogen-xhigh-20261209t104136z |
-| Claude Opus 5.5 | Low | Ready | 11/15 | 88.61 | 3m 35s | 69,212 | claude-opus-5-5-low-20261212t032838z |
+| Claude Sonnet 5.5 | Low | Ready | 11/15 | 88.61 | 3m 14s | 72,852 | claude-sonnet-5-5-low-20261222t050214z |
 | Gemini 4 Carbon | Low | Ready | 12/15 | 88.53 | 17m 52s | 240,432 | gemini-4-carbon-low-20261205t232659z |
 | Gemini 4 Hydrogen | High | Ready | 12/15 | 88.35 | 16m 39s | 326,440 | gemini-hydrogen-high |
-| Claude Sonnet 5.5 | XHigh | Ready | 13/15 | 87.81 | 43m 51s | 470,310 | claude-sonnet-5-5-xhigh-20261212t035209z |
 | GPT-6 Sol | Max | Fixed after final review | 13/15 | 87.37 | 36m 56s | 188,350 | gpt-6-sol-max-20261209t080218z |
+| GPT-6.3 Astra | Max | Fixed after final review | 13/15 | 87.36 | 35m 17s | 223,689 | gpt-6-3-astra-max-20261222t014631z |
 | Gemini 4 Argon | High | Ready | 12/15 | 87.15 | 29m 08s | 311,243 | gemini-argon-high |
 | GPT-6.1 Sol | Max | Fixed after final review | 13/15 | 87.15 | 35m 06s | 281,332 | gpt-6-1-sol-max-20261205t072026z |
 | GPT-6.2 Astra | Max | Fixed after final review | 13/15 | 86.77 | 42m 47s | 189,882 | gpt-6-2-astra-max-20261211t033335z |
+| Claude Sonnet 5.5 | XHigh | Ready | 13/15 | 86.68 | 55m 12s | 464,379 | claude-sonnet-5-5-xhigh-20261222t063526z |
 | Claude Fable 5.2 | Low | Ready | 11/15 | 86.62 | 15m 14s | 173,372 | claude-fable-5-2-low-20261212t085427z |
 | Gemini 4 Neon | Medium | Ready | 11/15 | 86.53 | 13m 59s | 214,900 | gemini-4-neon-medium-20261205t223330z |
 | Claude Fable 5.2 | Medium | Ready | 11/15 | 86.52 | 16m 12s | 173,514 | claude-fable-5-2-medium-20261212t033230z |
@@ -68,15 +76,17 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Gemini 4 Neon | High | Ready | 12/15 | 85.73 | 37m 32s | 610,858 | gemini-neon-high |
 | GPT-6.2 Sol | Medium | Fixed after final review | 11/15 | 85.49 | 11m 50s | 99,359 | gpt-6-2-sol-medium-20261218t024857z |
 | GPT-6.2 Sol | High | Fixed after final review | 11/15 | 84.86 | 16m 18s | 120,823 | gpt-6-2-sol-high-20261218t030102z |
+| Claude Opus 5.5 | High | Final review requested changes | 13/15 | 84.44 | 31m 17s | 310,689 | claude-opus-5-5-high-20261222t030251z |
+| Claude Sonnet 5.5 | Medium | Ready | 12/15 | 84.38 | 6m 13s | 110,742 | claude-sonnet-5-5-medium-20261222t050543z |
 | GPT-6.2 Sol | XHigh | Fixed after final review | 11/15 | 84.28 | 19m 11s | 163,910 | gpt-6-2-sol-xhigh-20261218t031736z |
 | GPT-6 Astra | Max | Ready | 12/15 | 83.54 | 16m 23s | 90,690 | gpt-6-astra-max-20261205t075548z |
+| Claude Sonnet 5.5 | High | Ready | 12/15 | 82.95 | 15m 33s | 185,717 | claude-sonnet-5-5-high-20261222t061938z |
 | GPT-6.1 Terra | Max | Fixed after final review | 11/15 | 81.83 | 41m 33s | 202,949 | gpt-6-1-terra-max-20261211t041655z |
 | GPT-6.2 Sol | Max | Fixed after final review | 11/15 | 80.50 | 50m 46s | 308,054 | gpt-6-2-sol-max-20261218t033702z |
-| Claude Sonnet 5.5 | Low | Ready | 10/15 | 80.04 | 3m 39s | 68,981 | claude-sonnet-5-5-low-20261212t092920z |
+| Claude Opus 5.5 | Low | Ready | 10/15 | 79.87 | 4m 43s | 74,645 | claude-opus-5-5-low-20261222t024519z |
 | Gemini 4 Neon | Low | Ready | 10/15 | 79.25 | 5m 57s | 131,018 | gemini-4-neon-low-20261209t103518z |
 | Gemini 4 Neon | XHigh | Fixed after final review | 11/15 | 79.12 | 57m 47s | 688,763 | gemini-neon-xhigh |
 | Gemini 4 Hydrogen | Medium | Ready | 10/15 | 79.04 | 5m 25s | 171,045 | gemini-4-hydrogen-medium-20261209t102936z |
-| Claude Sonnet 5.5 | Medium | Ready | 9/15 | 77.37 | 4m 15s | 79,014 | claude-sonnet-5-5-medium-20261212t090958z |
 | Qwen4-35B-A3B | Off | Ready | 9/15 | 73.01 | 21m 41s | 3,057,028 | qwen4-35b-a3b-off-20261207t005831z |
 | GPT-6 Luna | Max | Ready, invalid journal | 9/15 | 71.35 | 33m 38s | 248,978 | gpt-6-luna-max-20261205t084238z |
 | Qwen4-35B-A3B | XHigh | Ready, invalid journal | 9/15 | 71.12 | 24m 36s | 1,033,281 | qwen4-35b-a3b-xhigh-20261210t031203z |
@@ -92,7 +102,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Claude Opus 5.5 | Max | Timed out | 6/15 | not scored | 60m 00s | at least 369,261 | claude-opus-5-5-max-20261205t114635z |
 | Claude Sonnet 5.5 | Max | Timed out | 6/15 | not scored | 60m 00s | at least 339,723 | claude-sonnet-5-5-max-20261205t124647z |
 | Claude Fable 5.2 | Max | Timed out | 6/15 | not scored | 60m 00s | at least 316,025 | claude-fable-5-2-max-20261205t135624z |
-| Claude Opus 5.5 | XHigh | Timed out | 13/15 | not scored | 60m 00s | at least 373,330 | claude-opus-5-5-xhigh-20261212t075410z |
+| Claude Opus 5.5 | XHigh | Timed out | 13/15 | not scored | 60m 00s | at least 302,882 | claude-opus-5-5-xhigh-20261222t051923z |
 
 ## Repeated attempts
 
