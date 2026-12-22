@@ -1,0 +1,101 @@
+{
+  "manifest_path": "manifests/website-december-22-results.manifest.yaml",
+  "manifest_hash": "sha256-contract:e6c6157df8e601b712a6cd58a4ddc1bcc891d01e39a68e26321b8410710c8325",
+  "test_hashes": {
+    "tests/test_benchmarks_december_22.py": "sha256-pyast:v2:333daabccbf17ff674c852d765758a5378e0403ed8b7240bbec592e7c002611b"
+  },
+  "created_at": "2026-12-22T16:04:45.458962+00:00",
+  "revision": 1,
+  "revisions": [],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-22T16:04:45.740610+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_december_22.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot",
+        "exit_code": 1,
+        "output_tail": "F..                                                                      [100%]\n=================================== FAILURES ===================================\n_______________ test_december_22_selected_recordings_and_reruns ________________\n\n    def test_december_22_selected_recordings_and_reruns() -> None:\n        snapshot = json.loads(\n            Path(\"website/data/benchmarks-support-triage.json\").read_text()\n        )\n        edition = next(\n            (e for e in snapshot[\"weeklyRounds\"] if e[\"date\"] == \"2026-12-22\"), None\n        )\n>       assert edition and edition[\"assessment\"][\"summary\"]\nE       assert (None)\n\ntests/test_benchmarks_december_22.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_december_22.py::test_december_22_selected_recordings_and_reruns\n1 failed, 2 passed in 0.06s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/test_benchmarks_december_22.py:test_december_22_selected_recordings_and_reruns",
+      "tests/test_benchmarks_december_22.py:test_december_22_selected_recordings_and_reruns:kind=test_function",
+      "tests/test_benchmarks_december_22.py:test_december_22_selected_recordings_and_reruns:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_benchmarks_december_22.py"
+      ],
+      "edit": [],
+      "read": [
+        "scripts/assess_benchmark_week.py",
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "website/README.md"
+      ],
+      "scope": [
+        "website/agents/benchmarks.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/llms.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_benchmarks_december_22.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_december_22_selected_recordings_and_reruns",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "scripts/assess_benchmark_week.py",
+        "website/README.md"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Selected recordings and their assessed round."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Generated leaderboard."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated summary."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated agent data."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated rankings."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_december_22.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_december_22.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot"
+    ],
+    "acceptance_commands": []
+  }
+}
