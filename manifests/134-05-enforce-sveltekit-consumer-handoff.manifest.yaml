@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Make the Kit consumer build independently blocking when a pricing requirement changes
 type: feature
-created: '2026-12-23T18:29:48+08:00'
+created: '2026-12-23T15:31:03Z'
 metadata:
-  status: planning
   priority: high
   epic: 134-00-svelte-semantic-boundaries
   tags:
@@ -78,11 +80,9 @@ description: |
   does not authorize a new report version or an execution adapter.
 temptations:
 - risk: Treat a selected owner or a passing leaf as proof of the build.
-  instead: Require the unchanged consumer's actual comparison to run, and isolate its failure from all prerequisite
-    gates.
+  instead: Require the unchanged consumer's actual comparison to run, and isolate its failure from all prerequisite gates.
 - risk: Make the route test look affected by editing it after the baseline.
-  instead: Put the divergent wiring in the baseline and verify the pending requirement-only change before
-    running assess.
+  instead: Put the divergent wiring in the baseline and verify the pending requirement-only change before running assess.
 - risk: Expand authority when the graph widens.
   instead: Compare consumer lock bytes and independently fail a read-only edit under changed scope.
 - risk: Assume the nested plan participates in root selection.
@@ -127,6 +127,8 @@ files:
       args: []
       returns: dict[str, str]
   read:
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/cli/test_verify_sveltekit_pricing_leaf.py
   - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
   - manifests/133-07-enforce-typescript-contract-impact.manifest.yaml
   - manifests/133-08-verify-typescript-impact-reuse.manifest.yaml
@@ -159,5 +161,50 @@ files:
   - tests/cli/test_enforce_typescript_contract_impact.py
   - tests/cli/test_keep_typescript_assessment_passive.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_compare_sveltekit_pricing_builds.py
-  tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_keep_typescript_assessment_passive.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_compare_sveltekit_pricing_builds.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_keep_typescript_assessment_passive.py
+outcome:
+  status: completed
+  summary: Added root provider and build consumer approvals. A requirement-only edit widened to
+    both owners and executed the unchanged comparison. The leaf stayed green when divergence blocked
+    handoff. Separate repair restored both gates.
+  lessons:
+  - lesson_type: test-design
+    summary: Observe actual route execution and check the failed stage independently of lock and
+      tracking gates. Test the read-only denial separately.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Live comparison failed at 91 versus 90, then passed
+      after repairing only the helper. The root regression checks stage and execution marker, with
+      exact values independently reproduced.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/cli/test_verify_sveltekit_pricing_leaf.py
+    - tests/cli/test_enforce_sveltekit_consumer_handoff.py
+    - tests/integration/test_compare_sveltekit_pricing_builds.py
+    - tests/cli/test_enforce_typescript_contract_impact.py
+    - tests/cli/test_keep_typescript_assessment_passive.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-05-enforce-sveltekit-consumer-handoff.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T23:39:53+08:00'

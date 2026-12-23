@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Prevent same-stem TypeScript and Svelte imports from satisfying each other's test obligations
 type: fix
-created: '2026-12-23T18:29:45+08:00'
+created: '2026-12-23T15:13:47Z'
 metadata:
-  status: planning
   priority: high
   epic: 134-00-svelte-semantic-boundaries
   tags:
@@ -64,8 +66,7 @@ temptations:
 - risk: Let an unqualified call rescue a mismatched import.
   instead: Test wrong-only, ambiguous and correct references to the very same exported name in both gates.
 - risk: Invalidate by test bytes alone.
-  instead: Exercise a warm run with unchanged tests and a changed sibling, alias or barrel before releasing
-    a match.
+  instead: Exercise a warm run with unchanged tests and a changed sibling, alias or barrel before releasing a match.
 files:
   create:
   - path: tests/core/validation/test_separate_svelte_import_evidence.py
@@ -110,16 +111,15 @@ files:
   - path: maid_runner/core/_validation_test_artifacts.py
     reason: Share private collision context across the two validation paths, retaining the test file and importer.
   - path: maid_runner/validators/_typescript_behavioral.py
-    reason: Preserve source-specifier and binding evidence from the existing import collector before suffix
-      normalization.
+    reason: Preserve source-specifier and binding evidence from the existing import collector before suffix normalization.
   - path: maid_runner/core/ts_module_paths.py
-    reason: Distinguish colliding physical candidates internally using current module selection and cache
-      boundaries.
+    reason: Distinguish colliding physical candidates internally using current module selection and cache boundaries.
   - path: maid_runner/core/_tsconfig_paths.py
     reason: Retain actual alias candidates before conversion to public module IDs.
   - path: maid_runner/core/_ts_export_scanner.py
     reason: Keep the physical re-export target available to the private collision check.
   read:
+  - maid_runner/core/result.py
   - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
   - manifests/086-01-fix-path-backed-e200-identities.manifest.yaml
   - manifests/fix-svelte5-props-artifact-collection.manifest.yaml
@@ -147,7 +147,55 @@ files:
   - tests/validators/test_typescript_identity.py
   - tests/validators/test_svelte.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/core/validation/test_separate_svelte_import_evidence.py
-  tests/core/validation/test_path_backed_e200_identities.py tests/core/validation/test_behavioral_coverage.py
-  tests/core/validation/test_artifact_collection_cache.py tests/core/test_ts_module_paths.py tests/core/test_tsconfig_paths.py
-  tests/core/test_identity_matching.py tests/validators/test_typescript_identity.py tests/validators/test_svelte.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/validation/test_separate_svelte_import_evidence.py tests/core/validation/test_path_backed_e200_identities.py tests/core/validation/test_behavioral_coverage.py tests/core/validation/test_artifact_collection_cache.py tests/core/test_ts_module_paths.py tests/core/test_tsconfig_paths.py tests/core/test_identity_matching.py tests/validators/test_typescript_identity.py tests/validators/test_svelte.py
+outcome:
+  status: completed
+  summary: Both E200 gates now bind same-stem references to physical sources, including planned
+    creates, aliases and one-level re-exports. Type-only declarations cannot grant value coverage.
+    Component named exports use only the module script. Public module IDs and ordinary entry precedence
+    remain unchanged.
+  lessons:
+  - lesson_type: test-design
+    summary: Pair each wrong-source probe with a positive match. Resolve the exported binding before
+      checking a class member or a same-name default, and check warm lookup order across separate
+      project roots.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Named, aliased, wildcard and namespace module re-exports
+      passed in both modes. Competing component stars and unquoted context=module can still conservatively
+      withhold coverage.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/validation/test_separate_svelte_import_evidence.py
+    - tests/core/validation/test_path_backed_e200_identities.py
+    - tests/core/validation/test_behavioral_coverage.py
+    - tests/core/validation/test_artifact_collection_cache.py
+    - tests/core/test_ts_module_paths.py
+    - tests/core/test_tsconfig_paths.py
+    - tests/core/test_identity_matching.py
+    - tests/validators/test_typescript_identity.py
+    - tests/validators/test_svelte.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-02-separate-svelte-import-evidence.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T01:21:38+08:00'

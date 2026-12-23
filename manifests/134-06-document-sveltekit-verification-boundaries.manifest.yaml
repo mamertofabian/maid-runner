@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Publish a reproducible SvelteKit pricing check and the limits of its evidence
 type: feature
-created: '2026-12-23T18:29:49+08:00'
+created: '2026-12-23T15:39:39Z'
 metadata:
-  status: planning
   priority: medium
   epic: 134-00-svelte-semantic-boundaries
   tags:
@@ -66,14 +68,11 @@ description: |
   Leave cross-repository rollout, benchmarks and maximum replay to 135.
 temptations:
 - risk: Turn the evidence boundary into a generic Svelte support claim.
-  instead: Give separate columns for what MAID checks, what the app actually ran and what still needs independent
-    evidence.
+  instead: Give separate columns for what MAID checks, what the app actually ran and what still needs independent evidence.
 - risk: Let a docs-only test pass on a copied transcript.
-  instead: Exercise the documented commands on the shared fixture and check a real failing application with
-    a passing leaf.
+  instead: Exercise the documented commands on the shared fixture and check a real failing application with a passing leaf.
 - risk: Silently skip framework setup.
-  instead: Show the exact pinned optional setup and test the missing-tool diagnostic separately from the live
-    run.
+  instead: Show the exact pinned optional setup and test the missing-tool diagnostic separately from the live run.
 files:
   create:
   - path: tests/docs/test_document_sveltekit_verification_boundaries.py
@@ -100,8 +99,7 @@ files:
       - name: tmp_path
   scope:
   - path: docs/reference/examples.rst
-    reason: Add one executable reference section demonstrating the shared pricing fixture and its negative
-      controls.
+    reason: Add one executable reference section demonstrating the shared pricing fixture and its negative controls.
   - path: docs/semantic-verification.md
     reason: Link the runnable section and document the compatibility matrix and explicit deferrals.
   read:
@@ -128,5 +126,46 @@ files:
   - tests/cli/test_enforce_sveltekit_consumer_handoff.py
   - tests/cli/test_verify_sveltekit_pricing_leaf.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_document_sveltekit_verification_boundaries.py
-  tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/cli/test_verify_sveltekit_pricing_leaf.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_document_sveltekit_verification_boundaries.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/cli/test_verify_sveltekit_pricing_leaf.py
+outcome:
+  status: completed
+  summary: Published the runnable two-root workflow and compatibility table, including the approval
+    sequence, unsupported targets, actual prerender coverage and independent browser boundary. The
+    live example and Sphinx warnings-as-errors build passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Observe real MAID invocations, exit codes and assertion failures in the published example.
+      Keep missing-tools diagnostics independent of live acceptance.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. The executed example verified 302 cases with one
+      violation then none, and the Kit-only failure followed by successful repair.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/docs/test_document_sveltekit_verification_boundaries.py
+    - tests/cli/test_enforce_sveltekit_consumer_handoff.py
+    - tests/cli/test_verify_sveltekit_pricing_leaf.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-06-document-sveltekit-verification-boundaries.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T23:48:44+08:00'

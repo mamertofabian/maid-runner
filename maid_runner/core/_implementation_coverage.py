@@ -7,6 +7,7 @@ from pathlib import Path
 from maid_runner.core._file_discovery import is_test_file
 from maid_runner.core._validation_test_artifacts import (
     collect_test_artifacts,
+    _coverage_references,
     find_test_files,
     get_validator_for_test,
 )
@@ -77,6 +78,9 @@ def _check_implementation_test_coverage(
                 file_to_module_path(fs.path, project_root) if fs.path else None
             )
             resolver = None
+        coverage, resolver = _coverage_references(
+            manifest, fs, test_artifacts, project_root, registry, resolver
+        )
         for artifact in fs.artifacts:
             if artifact.is_private or artifact.kind == ArtifactKind.TEST_FUNCTION:
                 continue
@@ -88,7 +92,7 @@ def _check_implementation_test_coverage(
                 signature=artifact.signature,
             )
             used = False
-            for refs in test_artifacts.values():
+            for refs in coverage.values():
                 if match_artifact_to_references(
                     identity,
                     refs,

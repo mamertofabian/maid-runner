@@ -1505,3 +1505,171 @@ an earlier selection, but only a fresh verification can establish a
 current verdict. These imports extend dependency analysis only. The
 bounded TypeScript execution profile still requires a supported leaf
 target.
+
+.. _sveltekit-pricing:
+
+Check a SvelteKit price
+-----------------------
+
+The checkout fixture charges members 10 less when the subtotal is at
+least 100. Its three ordinary tests miss the exact boundary for members.
+A separate Kit defect adds one at that boundary even when the leaf is
+correct. Both the leaf verdict and the real application verdict are
+required. The example asserts the expected failures to demonstrate them.
+
+Use a trusted, disposable MAID Runner checkout on Linux x64 GNU with
+procfs, Git, Node 26 and npm. From the checkout root install the development
+tools once. The second npm install has its own lock for Svelte 5.63.0,
+Kit 2.70.4, vite-plugin-svelte 7.4.0, adapter-static 3.0.11, Vite 8.4.5,
+TypeScript 5.9.3 and Vitest 4.1.7. Python-only projects can omit these tools.
+
+.. code-block:: bash
+
+   uv sync --group dev --extra typescript --extra svelte
+   source .venv/bin/activate
+   npm ci
+   npm ci --prefix tests/fixtures/sveltekit-pricing
+
+Run the Python block from this same directory with the environment
+active. It uses the checkout factories, local offline tools and two
+temporary verification roots. Review the synthetic contracts, test pins
+and commands before running them. The script assumes separate approval
+for the initial red locks, the provider requirement edit and both repairs.
+It commits only a temporary example baseline. The non-Git standalone
+package uses repository file tracking and has no changed-scope baseline.
+
+The leaf lock pins ``tests/pricing.test.ts`` within the standalone root.
+The provider lock pins ``src/lib/tests/pricing.test.ts`` in the app.
+The approval helper temporarily returns -1 so the ordinary assertions
+fail against a real defect. The lock records this red evidence along
+with the approved test hashes. The helper then restores the source.
+The consumer pins ``tests/kit.test.ts``. The baseline helper already
+charges 91 instead of 90, so the real comparison provides its red
+evidence without introducing another defect. Only the provider plan
+is revised for the later behavioral requirement.
+
+.. code-block:: python
+
+   import json
+   import os
+   import shutil
+   import subprocess
+   import tempfile
+   from pathlib import Path
+
+   import yaml
+   from tools.sveltekit_pricing import (
+       pricing_leaf_project, sveltekit_pricing_project, sveltekit_impact_manifests,
+   )
+
+   checkout = Path.cwd()
+   kit = checkout / "tests/fixtures/sveltekit-pricing"
+   if (not all(shutil.which(c) for c in ("git", "node", "npx", "maid"))
+           or not (kit / "node_modules/@sveltejs/kit").is_dir()
+           or not (checkout / "node_modules/typescript").is_dir()):
+       raise SystemExit("Missing tools. Complete the checkout and Kit setup first.")
+   os.environ["npm_config_offline"] = "true"
+
+   def run(root, *args, expected=0):
+       result = subprocess.run(args, cwd=root, text=True, capture_output=True, timeout=120)
+       if result.returncode != expected:
+           raise RuntimeError((args, result.returncode, result.stderr[-1000:], result.stdout[-1000:]))
+       return result.stdout
+
+   def write(root, tree):
+       for name, text in tree.items():
+           path = root / name
+           path.parent.mkdir(parents=True, exist_ok=True)
+           path.write_text(text)
+
+   def provision(source, target):
+       shutil.copytree(source / "node_modules", target / "node_modules",
+                       symlinks=True, ignore=shutil.ignore_patterns(".vite", ".vite-temp"))
+
+   def approve(root, plan, target, broken, revise=False):
+       original = target.read_bytes()
+       target.write_text(broken)
+       try:
+           action = ["revise", plan, "--reason", "Require behavioral evidence"] if revise else ["lock", plan]
+           run(root, "maid", "plan", *action)
+       finally:
+           target.write_bytes(original)
+
+   with tempfile.TemporaryDirectory() as tmp:
+       app = Path(tmp) / "shop"
+       leaf = Path(tmp) / "standalone/src/lib"
+       provider = "manifests/provider.manifest.yaml"
+       consumer = "manifests/consumer.manifest.yaml"
+       price = app / "src/lib/pricing.ts"
+       helper = app / "src/lib/server/discount.ts"
+       broken = "export function price(subtotal:number, member:boolean):number {return -1;}"
+       write(app, sveltekit_pricing_project("divergent"))
+       write(app, sveltekit_impact_manifests())
+       provision(kit, app)
+
+       # Stage only the five approved inputs, keeping server wiring outside the leaf.
+       names = pricing_leaf_project("correct").keys()
+       write(leaf, {n: (app / "src/lib" / n).read_text() for n in names})
+       provision(checkout, leaf)
+       approve(leaf, "manifests/pricing.manifest.yaml", leaf / "pricing.ts", broken)
+       def check_leaf(violations):
+           report = json.loads(run(leaf, "maid", "verify", "--no-changed-scope",
+               "--require-plan-lock", "--require-red-evidence", "--json", expected=violations))
+           evidence = report["semantic_checks"][0]["evidence"]
+           assert (evidence["checked"], evidence["violating"]) == (302, violations)
+           print("Leaf checked 302, violations", violations)
+
+       (leaf / "pricing.ts").write_text(pricing_leaf_project("exclusive")["pricing.ts"])
+       check_leaf(1)
+       (leaf / "pricing.ts").write_bytes(price.read_bytes())
+       check_leaf(0)
+
+       run(app, "git", "init", "-q")
+       approve(app, provider, price, broken)
+       approve(app, consumer, helper, helper.read_text())  # This baseline already fails.
+       run(app, "git", "add", ".")
+       run(app, "git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.org",
+           "commit", "-qm", "Record the Kit-only defect")
+       plan = yaml.safe_load((app / provider).read_text())
+       plan["verification"] = {"require": ["behavioral"]}
+       write(app, {provider: yaml.safe_dump(plan)})
+       approve(app, provider, price, broken, revise=True)
+       assert run(app, "git", "diff", "--name-only").strip() == provider
+       assessment = json.loads(run(app, "maid", "assess", "--since", "HEAD", "--json"))
+       impact = assessment["contract_impact"]
+       assert impact["full_scope"] and set(impact["owners"]) == {provider, consumer}
+       print(impact["widening_reasons"], assessment["verify_command"])
+
+       def check_app(expected):
+           for n in names:
+               assert (leaf / n).read_bytes() == (app / "src/lib" / n).read_bytes()
+           result = json.loads(run(app, *assessment["verify_argv"], "--json", expected=expected))
+           if expected:
+               assert any(row["name"] == "tests" for row in result["findings"]["blocking"])
+           else:
+               assert result["success"]
+           for n in names:
+               assert (leaf / n).read_bytes() == (app / "src/lib" / n).read_bytes()
+           print("Kit exit", expected)
+
+       check_app(1)
+       helper.write_text(sveltekit_pricing_project("correct")["src/lib/server/discount.ts"])
+       check_leaf(0)
+       check_app(0)
+
+.. end-pricing-program
+
+Expect leaf violation counts of 1 and 0. The initial application handoff
+exits 1 in the tests stage. After repairing the server helper the leaf
+again reports zero violations and the app exits 0. The Kit graph widens
+with ``incomplete-dependency-graph`` because the current
+profile cannot model the framework build. This rechecks the consumer
+without changing ownership or test pins. The command can be reused for
+the same baseline, but a cached success or historical report cannot
+authorize a later run.
+
+The Kit lane compares the actual prerender to local compiler output and
+an independent price rule for all 302 inputs. A matching table provides
+no general evidence about component lifecycle or browser interactions.
+
+.. end-sveltekit-pricing

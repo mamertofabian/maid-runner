@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Keep Kit entry points and generated or virtual modules out of TypeScript semantic execution
 type: fix
-created: '2026-12-23T18:29:44+08:00'
+created: '2026-12-23T15:11:52Z'
 metadata:
-  status: planning
   priority: high
   epic: 134-00-svelte-semantic-boundaries
   tags:
@@ -65,14 +67,11 @@ description: |
   and an adjacent passing control. Record tool versions and any skips.
 temptations:
 - risk: Deny every module in a Svelte application.
-  instead: Pair each reserved path with an ordinary utility in the same tree and preserve normal TypeScript
-    binding.
+  instead: Pair each reserved path with an ordinary utility in the same tree and preserve normal TypeScript binding.
 - risk: Extract a script into a temporary .ts target.
-  instead: Reject both module and instance script semantics and preserve the structural collector as a separate
-    check.
+  instead: Reject both module and instance script semantics and preserve the structural collector as a separate check.
 - risk: Trust a plan prepared under a different filename.
-  instead: Rebind the same declaration through public preparation, resolution and evidence entry points before
-    accepting any result.
+  instead: Rebind the same declaration through public preparation, resolution and evidence entry points before accepting any result.
 files:
   create:
   - path: tests/core/test_bound_svelte_semantic_targets.py
@@ -105,8 +104,7 @@ files:
   - path: maid_runner/core/typescript_contract.py
     reason: Apply the shared passive path boundary in the private leaf check used by both preparation APIs.
   - path: maid_runner/core/manifest.py
-    reason: Route unsupported component contracts to a precise field diagnostic without changing ordinary
-      artifact loading.
+    reason: Route unsupported component contracts to a precise field diagnostic without changing ordinary artifact loading.
   read:
   - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
   - manifests/130-01-declare-typescript-contracts.manifest.yaml
@@ -140,6 +138,48 @@ files:
   - tests/core/test_resolve_typescript_programs.py
   - tests/validators/test_svelte.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_bound_svelte_semantic_targets.py tests/core/test_declare_typescript_contracts.py
-  tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_resolve_typescript_programs.py
-  tests/validators/test_svelte.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_bound_svelte_semantic_targets.py tests/core/test_declare_typescript_contracts.py tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_resolve_typescript_programs.py tests/validators/test_svelte.py
+outcome:
+  status: completed
+  summary: Reject Kit entry points, generated and virtual files, components and state modules before
+    binding. Preserve standalone shared and server utilities.
+  lessons:
+  - lesson_type: test-design
+    summary: Pair hook file and directory forms with live ordinary utility controls and distinguish
+      unsupported sources from invalid declarations.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge after hook directory and ordinary physical name regressions.
+      Live NodeNext controls passed.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_bound_svelte_semantic_targets.py
+    - tests/core/test_declare_typescript_contracts.py
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/core/test_resolve_semantic_capabilities.py
+    - tests/core/test_resolve_typescript_programs.py
+    - tests/validators/test_svelte.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-01-bound-svelte-semantic-targets.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T23:19:09+08:00'

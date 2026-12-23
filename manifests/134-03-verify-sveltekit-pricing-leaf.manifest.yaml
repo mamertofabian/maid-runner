@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Verify the exact Kit pricing source in a dedicated NodeNext package with a failing boundary mutation
 type: feature
-created: '2026-12-23T18:29:46+08:00'
+created: '2026-12-23T15:15:54Z'
 metadata:
-  status: planning
   priority: high
   epic: 134-00-svelte-semantic-boundaries
   tags:
@@ -136,5 +138,46 @@ files:
   - tests/core/test_evaluate_typescript_properties.py
   - tests/cli/test_enforce_typescript_verification.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_verify_sveltekit_pricing_leaf.py tests/core/test_evaluate_typescript_properties.py
-  tests/cli/test_enforce_typescript_verification.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_verify_sveltekit_pricing_leaf.py tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py
+outcome:
+  status: completed
+  summary: Added the five-file NodeNext pricing package and verified all 302 cases. Three ordinary
+    Vitest checks pass for both thresholds while the exclusive threshold violates payable once.
+    Restoring the approved rule gives zero violations.
+  lessons:
+  - lesson_type: test-design
+    summary: Check exact domains and perturb each ordinary example separately to prove the assertions
+      execute.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Fresh emit and source identities changed on repair
+      with byte-identical locks and passing file tracking.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/cli/test_verify_sveltekit_pricing_leaf.py
+    - tests/core/test_evaluate_typescript_properties.py
+    - tests/cli/test_enforce_typescript_verification.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T23:20:26+08:00'

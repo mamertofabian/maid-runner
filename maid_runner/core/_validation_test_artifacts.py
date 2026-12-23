@@ -1182,11 +1182,33 @@ def get_cached_test_artifacts(
     except OSError as exc:
         return _test_file_read_error_table(test_path, exc)
 
+    # A cached canonical module ID alone cannot recover which project
+    # alias was used. Resolve against this root before examining siblings.
+    contextual = False
+    if full_path.suffix in (
+        ".ts",
+        ".js",
+        ".tsx",
+        ".jsx",
+        ".mts",
+        ".cts",
+        ".mjs",
+        ".cjs",
+        ".svelte",
+    ):
+        from maid_runner.validators.svelte import SvelteValidator
+        from maid_runner.validators.typescript import TypeScriptValidator
+
+        contextual = isinstance(validator, (TypeScriptValidator, SvelteValidator)) and (
+            project_root.resolve() != Path.cwd()
+            or (project_root / "tsconfig.json").exists()
+        )
     key = _test_artifact_cache_key(full_path, validator)
     cached = _TEST_ARTIFACT_CACHE.get(key)
     if (
         cached is not None
         and cached.signature == signature
+        and not contextual
         and full_path.suffix != ".rs"
     ):
         return _test_artifact_table_for_request(cached, test_path)
@@ -1196,7 +1218,15 @@ def get_cached_test_artifacts(
     except OSError as exc:
         return _test_file_read_error_table(test_path, exc)
 
-    if full_path.suffix == ".rs":
+    if contextual:
+        from maid_runner.validators._typescript_behavioral import _validation_root
+
+        token = _validation_root.set(project_root.resolve())
+        try:
+            result = validator.collect_behavioral_artifacts(source, test_path)
+        finally:
+            _validation_root.reset(token)
+    elif full_path.suffix == ".rs":
         # Rust module identities depend on the Cargo package and other source
         # files, not only this test's bytes. Supply project context and avoid
         # reusing a source-only cache when its module graph may have changed.
@@ -1222,7 +1252,8 @@ def get_cached_test_artifacts(
         )
         entry = _TestArtifactCacheEntry(signature, table)
 
-    _TEST_ARTIFACT_CACHE[key] = entry
+    if not contextual:
+        _TEST_ARTIFACT_CACHE[key] = entry
     return _test_artifact_table_for_request(entry, test_path)
 
 
@@ -1346,3 +1377,175 @@ def collection_errors_to_validation_errors(
             )
         )
     return errors
+
+
+def _no_reexport(module, name, root):
+    return None
+
+
+def _coverage_references(manifest, fs, tests, root, registry, resolver):
+    """Disambiguate raw references before either E200 gate can use a name fallback."""
+    from dataclasses import replace
+    from .ts_module_paths import (
+        _colliding_module,
+        _TS_PATH_SUFFIXES,
+        _physical_import,
+        ts_file_to_module_path,
+    )
+    from ._ts_export_scanner import _named_export_origin, _local_export_name
+
+    def canonical(path):
+        # Match the public TypeScript slash convention even before a
+        # planned file exists. Leave the manifest's original E200 path alone.
+        return Path(os.path.normpath(path.replace("\\", "/"))).as_posix()
+
+    source = canonical(fs.path)
+    if not source.endswith(_TS_PATH_SUFFIXES):
+        return tests, resolver
+    declared = {
+        canonical(f.path) for f in manifest.all_file_specs if f.status == "present"
+    }
+    collision = _colliding_module(source, root, declared)
+    # A paths mapping can prefer a pending create over an existing
+    # fallback. Use one candidate set for all owners of that alias.
+    if not collision and (root / "tsconfig.json").is_file():
+        collision = any(
+            not (root / name).is_file() and _colliding_module(name, root, declared)
+            for name in declared
+        )
+    # A barrel can have a conflicting sibling even when its provider does not.
+    ambiguous = set()
+    if not collision:
+        imports = {
+            ref.import_source
+            for refs in tests.values()
+            for ref in refs
+            if ref.import_source
+        }
+        for module in imports:
+            if _colliding_module(module + ".ts", root, declared):
+                ambiguous.add(module)
+        if not ambiguous:
+            return tests, resolver
+
+    from maid_runner.validators._typescript_behavioral import _raw_imports
+
+    target = ts_file_to_module_path(source, root)
+    selected = (
+        {
+            test: [
+                r
+                for r in refs
+                if not r.import_source
+                or not any(
+                    r.import_source == stem or r.import_source.startswith(stem + "/")
+                    for stem in ambiguous
+                )
+            ]
+            for test, refs in tests.items()
+        }
+        if not collision
+        else {}
+    )
+    for test in tests:
+        if not test.endswith(
+            (".ts", ".js", ".jsx", ".tsx", ".mts", ".cts", ".mjs", ".cjs", ".svelte")
+        ):
+            continue
+        validator = get_validator_for_test(test, registry)
+        if validator is None:
+            continue
+        try:
+            token = _raw_imports.set(True)
+            try:
+                result = validator.collect_behavioral_artifacts(
+                    (root / test).read_text(), test
+                )
+            finally:
+                _raw_imports.reset(token)
+            if result.errors:
+                continue
+            refs = []
+            for ref in result.artifacts:
+                if not ref.import_source or ref.reference_context == "import":
+                    continue
+                specifier, *members = ref.import_source.split("\0")
+                if len(members) > 1:
+                    continue
+                file = _physical_import(specifier, test, root, declared)
+                if file is None:
+                    continue
+                original = ref.alias_of or ref.name
+
+                # Resolve the imported binding first. A receiver can be a
+                # namespace re-export or a class with a static member.
+                def locate(spec):
+                    path = _physical_import(spec, file, root, declared)
+                    return root / path if path else None
+
+                type_use = ref.reference_context == "type"
+                symbol = members[0] if members else original
+                method = bool(members)
+                link = None
+                if (root / file).is_file() and not (
+                    file.endswith(".svelte") and symbol == "default"
+                ):
+                    if members:
+                        link = _named_export_origin(
+                            root / file,
+                            symbol,
+                            locate=locate,
+                            namespace=True,
+                            type_use=type_use,
+                        )
+                        if link:
+                            method = False
+                            symbol = original
+                    if not link:
+                        link = _named_export_origin(
+                            root / file, symbol, locate=locate, type_use=type_use
+                        )
+                        if link:
+                            symbol = link[1]
+                if link:
+                    if _physical_import(link[0], file, root, declared) != source:
+                        continue
+                elif file != source:
+                    continue
+                binding = _local_export_name(root / source, symbol, type_use=type_use)
+                if not binding:
+                    continue
+                if method:
+                    for member in fs.artifacts:
+                        if member.of == binding and member.name == original:
+                            refs.append(
+                                replace(
+                                    ref,
+                                    kind=member.kind,
+                                    of=binding,
+                                    import_source=target,
+                                    reference_context="exact",
+                                )
+                            )
+                    continue
+                original = binding
+                refs.append(replace(ref, import_source=target, alias_of=original))
+            # Component-owned props may be tested as local values alongside
+            # an independently established reference to the actual component.
+            if source.endswith(".svelte") and any(
+                (r.alias_of or r.name) == Path(source).stem for r in refs
+            ):
+                props = {
+                    a.name
+                    for a in fs.artifacts
+                    if a.of == Path(source).stem and a.kind.value == "attribute"
+                }
+                refs.extend(
+                    replace(r, of=Path(source).stem, import_source=target)
+                    for r in result.artifacts
+                    if not r.import_source and r.name in props
+                )
+            selected.setdefault(test, []).extend(refs)
+        except (OSError, ValueError, TypeError, RuntimeError):
+            continue
+    return selected, _no_reexport if collision else resolver

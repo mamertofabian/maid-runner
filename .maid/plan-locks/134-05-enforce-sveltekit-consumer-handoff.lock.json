@@ -1,0 +1,279 @@
+{
+  "manifest_path": "manifests/134-05-enforce-sveltekit-consumer-handoff.manifest.yaml",
+  "manifest_hash": "sha256-contract:a7a34461f8a5a22ea9cedd667d26332ff04f94881753957b594697e77685ebc9",
+  "test_hashes": {
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+    "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:d200a65ccd5a9fa246c8ae782e267cb2b19b66c4e075cdde749dd32249139a38",
+    "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+    "tests/cli/test_keep_typescript_assessment_passive.py": "sha256-pyast:v2:9cd6566db71e303e9c32265c755d71791aeadec736a766e63747deae18f3d7f0",
+    "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad"
+  },
+  "created_at": "2026-12-23T15:29:23.246993+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b7fa79d98eff44b8d5d4fb248c500218776be61f8a0e63bb9a8580c6c377fe94",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:6e1255c3c284695821af01a57ee8ab41af22666b8382a74af616bdf5707b218c",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_keep_typescript_assessment_passive.py": "sha256-pyast:v2:9cd6566db71e303e9c32265c755d71791aeadec736a766e63747deae18f3d7f0",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad"
+      },
+      "revised_at": "2026-12-23T15:31:03.834997+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/134-05-enforce-sveltekit-consumer-handoff.manifest.yaml -> manifests/134-05-enforce-sveltekit-consumer-handoff.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a7a34461f8a5a22ea9cedd667d26332ff04f94881753957b594697e77685ebc9",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:6e1255c3c284695821af01a57ee8ab41af22666b8382a74af616bdf5707b218c",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_keep_typescript_assessment_passive.py": "sha256-pyast:v2:9cd6566db71e303e9c32265c755d71791aeadec736a766e63747deae18f3d7f0",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad"
+      },
+      "revised_at": "2026-12-23T15:33:23.280633+00:00",
+      "reason": "Pin revised shared Kit verification tests and require a real Vitest assertion in the root handoff",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T15:34:49.928006+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_compare_sveltekit_pricing_builds.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_keep_typescript_assessment_passive.py",
+        "exit_code": 1,
+        "output_tail": "E               Tests  1 passed (1)\nE            Start at  23:34:03\nE            Duration  2.73s (transform 23ms, setup 0ms, import 36ms, tests 2.57s, environment 0ms)\nE         \nE         11:34:04 PM [vite] (ssr) warning: [TSCONFIG_ERROR] Failed to load tsconfig '.svelte-kit/tsconfig.json': Tsconfig not found\nE         \nE           Plugin: vite:oxc\nE           File: /tmp/pytest-of-atomrem/pytest-6885/popen-gw2/test_identical_decoy_and_chang0/app/tests/kit.test.ts\nE         \nE       assert (0 == 0) == False\nE        +  where 0 = CompletedProcess(args=['node', 'node_modules/vitest/vitest.mjs', 'run', 'tests/kit.test.ts'], returncode=0, stdout='\\n...ite:oxc\\n  File: /tmp/pytest-of-atomrem/pytest-6885/popen-gw2/test_identical_decoy_and_chang0/app/tests/kit.test.ts\\n\").returncode\n\ntests/integration/test_compare_sveltekit_pricing_builds.py:63: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_enforce_sveltekit_consumer_handoff.py::test_printed_verify_and_handoff_execute_the_unchanged_kit_comparison\nFAILED tests/cli/test_enforce_sveltekit_consumer_handoff.py::test_green_leaf_cannot_mask_failed_prerender_after_cache_warmup\nFAILED tests/cli/test_enforce_sveltekit_consumer_handoff.py::test_authorized_repair_requires_both_fresh_verdicts_without_repinning\nFAILED tests/cli/test_enforce_sveltekit_consumer_handoff.py::test_passive_inspection_preserves_the_boundary_and_rejects_app_drift\nFAILED tests/integration/test_compare_sveltekit_pricing_builds.py::test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf\n5 failed, 49 passed in 85.41s (0:01:25)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_authorized_repair_requires_both_fresh_verdicts_without_repinning",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_authorized_repair_requires_both_fresh_verdicts_without_repinning:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_authorized_repair_requires_both_fresh_verdicts_without_repinning:kind=test_function",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_green_leaf_cannot_mask_failed_prerender_after_cache_warmup",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_green_leaf_cannot_mask_failed_prerender_after_cache_warmup:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_green_leaf_cannot_mask_failed_prerender_after_cache_warmup:kind=test_function",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_passive_inspection_preserves_the_boundary_and_rejects_app_drift",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_passive_inspection_preserves_the_boundary_and_rejects_app_drift:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_passive_inspection_preserves_the_boundary_and_rejects_app_drift:kind=test_function",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_printed_verify_and_handoff_execute_the_unchanged_kit_comparison",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_printed_verify_and_handoff_execute_the_unchanged_kit_comparison:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_printed_verify_and_handoff_execute_the_unchanged_kit_comparison:kind=test_function",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_requirement_only_assessment_widens_without_loading_the_app",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_requirement_only_assessment_widens_without_loading_the_app:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_requirement_only_assessment_widens_without_loading_the_app:kind=test_function",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_sveltekit_impact_manifests_separate_leaf_and_app_approvals",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_sveltekit_impact_manifests_separate_leaf_and_app_approvals:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_sveltekit_impact_manifests_separate_leaf_and_app_approvals:kind=test_function",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_widened_selection_still_denies_changes_to_read_only_sources",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_widened_selection_still_denies_changes_to_read_only_sources:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py:test_widened_selection_still_denies_changes_to_read_only_sources:kind=test_function",
+      "tools/sveltekit_pricing.py:function:sveltekit_impact_manifests",
+      "tools/sveltekit_pricing.py:function:sveltekit_impact_manifests:kind=function",
+      "tools/sveltekit_pricing.py:function:sveltekit_impact_manifests:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py"
+      ],
+      "edit": [
+        "tools/sveltekit_pricing.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_file_tracking.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/worktree.py",
+        "manifests/133-07-enforce-typescript-contract-impact.manifest.yaml",
+        "manifests/133-08-verify-typescript-impact-reuse.manifest.yaml",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/cli/test_keep_typescript_assessment_passive.py",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_sveltekit_impact_manifests_separate_leaf_and_app_approvals",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_requirement_only_assessment_widens_without_loading_the_app",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_printed_verify_and_handoff_execute_the_unchanged_kit_comparison",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_green_leaf_cannot_mask_failed_prerender_after_cache_warmup",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_authorized_repair_requires_both_fresh_verdicts_without_repinning",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passive_inspection_preserves_the_boundary_and_rejects_app_drift",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_widened_selection_still_denies_changes_to_read_only_sources",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tools/sveltekit_pricing.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "sveltekit_impact_manifests",
+              "returns": "dict[str, str]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "manifests/133-07-enforce-typescript-contract-impact.manifest.yaml",
+        "manifests/133-08-verify-typescript-impact-reuse.manifest.yaml",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/core/_file_tracking.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/obligations.py",
+        "pyproject.toml",
+        "package.json",
+        "package-lock.json",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/cli/test_keep_typescript_assessment_passive.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+      "tests/cli/test_enforce_typescript_contract_impact.py",
+      "tests/cli/test_keep_typescript_assessment_passive.py",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_compare_sveltekit_pricing_builds.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_keep_typescript_assessment_passive.py"
+    ],
+    "acceptance_commands": []
+  }
+}

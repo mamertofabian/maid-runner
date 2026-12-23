@@ -220,6 +220,7 @@ _REMOVED_TEST_ARTIFACT_HINT = (
 def _semantic_errors(data):
     from collections import Counter
     from .typescript_contract import (
+        _check_svelte_boundary,
         prepare_typescript_contract,
         prepare_typescript_transition,
     )
@@ -255,6 +256,7 @@ def _semantic_errors(data):
                         )
                         binder(spec["path"], artifact)
                         continue
+                    _check_svelte_boundary(spec["path"])
                     _validate_target(spec["path"])
                     if artifact.contract.mode == "transition":
                         from .transition_contract import prepare_transition

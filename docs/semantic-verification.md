@@ -177,3 +177,52 @@ were recorded or that a run occurred. Run live verification for a handoff.
 Successful compiler results can be reused for a final check within one run
 after checking both snapshots, their configuration, owners and installed
 tools again. The next invocation resolves independently.
+
+## Svelte and SvelteKit boundaries
+
+[Check a SvelteKit price](reference/examples.rst#sveltekit-pricing)
+runs a standalone contract and a separate application build. Both must pass.
+An import or a structural reference alone establishes neither result.
+
+| Target | MAID evidence available | What the pricing app runs | Boundary |
+| --- | --- | --- | --- |
+| Ordinary TypeScript, e.g. `pricing.ts` | Eligible for the ordinary NodeNext leaf profile | A local compiler build and a Kit build | A Kit config alone does not establish equivalent execution. |
+| Shared helper in `src/lib` | The same profile for a self-contained named export | The server bundle uses the real pricing export | Resolve to a physical path first. An unresolved `$lib` alias is not a target. |
+| Server-only utility in `src/lib/server` or `price.server.ts` | An import-free utility can qualify on its own | The prerender calls discount through the server helper | An SSR request, server globals, secrets or an injected context require separate evidence. |
+| Kit routes, hooks and remote entry points | Structural checks and application tests | The page server load runs at build time. No hooks are tested. | Conventional `src/routes/+page.server.ts`, `src/hooks.server/index.ts`, and `src/**/*.remote.ts` are outside leaf execution. |
+| Svelte 5 rune module `cart.svelte.ts` | Structural and behavioral references | No rune module | The compound suffix excludes the module even without runes. |
+| Component module script | Module exports can be collected from `.svelte` | No component module script | Extracting TypeScript loses the component runtime. |
+| Component instance script | Instance declarations and supported `$props()` bindings | The price page projects its server data during prerender | Instance creation and lifecycle are unverified by extraction. |
+| Reactive behavior and DOM interaction | A separate application or browser test can exercise them | Only static HTML observations | The price example checks selected prerendered values only. |
+| `.svelte.js` and ordinary JavaScript | Existing structural and test checks where available | No JavaScript target | Neither is a TypeScript property target. |
+
+For example, a `Card.svelte` instance script can declare
+`let { title }: { title: string } = $props()`. The structural check
+can find `Card.title`, and a test importing `Card` from `./Card.svelte`
+and asserting on the component and the title can satisfy behavioral
+reference checks. Both can pass even though attaching a semantic
+property to the component is unsupported. Neither check determines
+what a user sees when the title changes.
+
+An invalid declaration fails at the contract field. Examples include
+`.svelte-kit/generated/pricing.ts`, `$types.ts` and `virtual:pricing.ts`.
+A physical `.ts` declaration can still be ineligible at execution because
+it imports `$app/server` or uses a framework global. Required evidence
+then remains unmet. TypeScript runtime coverage and knockout requirements
+remain independently blocking when unsupported.
+
+A test importing `./price.svelte` cannot stand in for one importing its
+plain `price.ts` sibling. MAID keeps extensionless module names but checks
+the actual source when they collide. An unresolved collision can yield
+E200. Incomplete dependency graphs widen verification to all active owners
+or block it. Widening never adds write authority.
+
+Future rune execution would require suitable TypeScript preprocessing,
+the official [Svelte compiler](https://svelte.dev/docs/svelte/svelte-compiler)
+and `compileModule` with the relevant runtime. Components need preprocessing
+where applicable, `compile`, a server or client environment and lifecycle
+tests. Rendering, hydration, reactivity and interactions need independent
+evidence, including browser tests for client behavior. See the Kit docs on
+[routing](https://svelte.dev/docs/kit/routing),
+[server-only modules](https://svelte.dev/docs/kit/server-only-modules) and
+[prerendering](https://svelte.dev/docs/kit/page-options#prerender).
