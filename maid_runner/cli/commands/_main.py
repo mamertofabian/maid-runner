@@ -128,7 +128,7 @@ def build_parser() -> argparse.ArgumentParser:
     _register_verify_parser(sub)
     replay = sub.add_parser(
         "replay",
-        help="Run one approved counterexample against trusted local Python code",
+        help="Run one approved counterexample against trusted local Python or TypeScript code",
     )
     replay.add_argument(
         "counterexample_id", help="ID from a local verification failure packet"

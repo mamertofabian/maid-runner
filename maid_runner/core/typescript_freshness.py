@@ -16,13 +16,21 @@ from .typescript_worker import _WORKER
 def _current_inputs(root, path, plan):
     try:
         snapshot = _snapshot(root.resolve(), path, _node())
+        extra = ()
+        protocol = _VERSION
+        if plan.artifact.contract.strategy == "generated":
+            from .typescript_generation import _PROTOCOL, _generator_inputs
+
+            extra = _generator_inputs()
+            protocol = _PROTOCOL
         return tuple(
             sorted(
                 (
                     *snapshot,
+                    *extra,
                     ("@contract", semantic_contract_digest(plan.artifact)),
                     ("@worker", _sha(_WORKER.read_bytes())),
-                    ("@protocol", _sha(_VERSION.encode())),
+                    ("@protocol", _sha(protocol.encode())),
                 )
             )
         )

@@ -57,6 +57,16 @@ def replay_counterexample(
     output_limit_bytes: int,
 ) -> ReplayResult:
     """Check only the selected property, without updating verification state."""
+    if isinstance(counterexample_id, str) and counterexample_id.startswith("ce3-"):
+        from .typescript_replay import replay_typescript_case
+
+        return replay_typescript_case(
+            project_root,
+            packet_path,
+            counterexample_id,
+            timeout_seconds,
+            output_limit_bytes,
+        )
     try:
         root = project_root.resolve(strict=True)
         path = _walk_packet_path(root, packet_path)

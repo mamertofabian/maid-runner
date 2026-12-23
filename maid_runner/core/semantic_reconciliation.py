@@ -84,7 +84,19 @@ def validate_semantic_check(
 
     evidence = check.evidence
     try:
-        if file_path.endswith(".ts"):
+        if file_path.endswith(".ts") and method == "generated":
+            from .typescript_generation import (
+                validate_typescript_generated_evidence,
+                TypeScriptGeneratedEvidence,
+            )
+
+            if (
+                not isinstance(plan, PreparedSemanticContract)
+                or type(evidence) is not TypeScriptGeneratedEvidence
+            ):
+                raise ValueError("Expected generated TypeScript evidence")
+            validate_typescript_generated_evidence(plan, evidence)
+        elif file_path.endswith(".ts"):
             from .typescript_evidence import (
                 TypeScriptEvidence,
                 validate_typescript_evidence,

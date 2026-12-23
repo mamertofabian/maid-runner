@@ -715,3 +715,364 @@ against the pinned local commit and checks that the selected dependent
 policies and trust links are still present. Keep the baseline available
 when sharing reports inside a checkout. Reports without added candidates
 or widening retain their existing format.
+
+Repair a TypeScript maximum
+---------------------------
+
+Use an empty disposable directory on Linux with procfs, Python 3.10 or
+newer and this version of MAID installed in the active Python environment.
+Keep the same environment throughout. Use Node 22.12+, 24 or 26 within
+those major versions, npm, local TypeScript 5.9.3 and Vitest 4.1.7.
+The verification worker runs trusted project code with your permissions.
+Use only nonsensitive fixtures and keep the parent directory private.
+Install MAID's Python ``typescript`` extra for the structural checks. It
+supplies tree-sitter and tree-sitter-typescript. The optional ``generated``
+extra supplies Hypothesis for the sampling exercise. In a MAID checkout,
+run ``uv sync --extra typescript --extra generated`` and activate its
+environment before entering the example directory.
+
+Create ``src``, ``tests`` and ``manifests``. Save this ``package.json``.
+
+.. ts-repair-example package
+
+.. code-block:: json
+
+   {
+     "private": true,
+     "type": "module",
+     "devDependencies": {"typescript": "5.9.3", "vitest": "4.1.7"}
+   }
+
+.. end-ts-repair-example
+
+Run ``npm install`` once and keep ``package-lock.json`` for subsequent
+``npm ci`` installs. Use this ``tsconfig.json``. Only the implementation
+belongs to the semantic compiler project.
+
+.. ts-repair-example config
+
+.. code-block:: json
+
+   {
+     "files": ["src/math.ts"],
+     "compilerOptions": {
+       "module": "NodeNext", "moduleResolution": "NodeNext",
+       "strict": true, "target": "ES2022", "types": [], "skipLibCheck": true
+     }
+   }
+
+.. end-ts-repair-example
+
+Save ``manifests/math.manifest.yaml``. These ``number`` arguments range
+over safe integers only. A ``boolean`` argument has its own two values.
+There is no conversion between booleans and numbers.
+
+.. ts-repair-example manifest
+
+.. code-block:: yaml
+
+   schema: "2"
+   type: feature
+   goal: Return the larger of two bounded integers
+   files:
+     create:
+       - path: src/math.ts
+         artifacts:
+           - kind: function
+             name: maximum
+             args: [{name: a, type: number}, {name: b, type: number}]
+             returns: number
+             contract:
+               domains:
+                 a: {min: 0, max: 255}
+                 b: {min: 0, max: 255}
+               ensures:
+                 - {id: lower-a, expression: "result >= a"}
+                 - {id: lower-b, expression: "result >= b"}
+                 - {id: member, expression: "result == a or result == b"}
+     read: [tests/math.test.ts]
+   validate:
+     - npx vitest run tests/math.test.ts
+
+.. end-ts-repair-example
+
+Save ``tests/math.test.ts``.
+
+.. ts-repair-example test
+
+.. code-block:: typescript
+
+   import { expect, test } from 'vitest';
+   import { maximum } from '../src/math';
+
+   test('ordinary orders', () => {
+     expect(maximum(5, 10)).toBe(10);
+     expect(maximum(10, 5)).toBe(10);
+     expect(maximum(-5, -10)).toBe(-5);
+     expect(maximum(3, 3)).toBe(3);
+   });
+
+.. end-ts-repair-example
+
+Start ``src/math.ts`` with the following deliberately incorrect result.
+
+.. ts-repair-example red
+
+.. code-block:: typescript
+
+   export function maximum(a: number, b: number): number {
+     return -1;
+   }
+
+.. end-ts-repair-example
+
+Run the ordinary tests and confirm that the assertions fail.
+
+.. ts-repair-example ordinary
+
+.. code-block:: bash
+
+   npx vitest run tests/math.test.ts
+
+.. end-ts-repair-example
+
+After review and approval, lock this red plan. MAID reruns Vitest
+and records the failures. Stop on installation or compilation errors.
+
+.. ts-repair-example lock
+
+.. code-block:: bash
+
+   maid plan lock manifests/math.manifest.yaml
+
+.. end-ts-repair-example
+
+Replace ``src/math.ts`` with this faulty implementation.
+
+.. ts-repair-example faulty
+
+.. code-block:: typescript
+
+   export function maximum(a: number, b: number): number {
+     return a !== 42 ? Math.max(a, b) : 0;
+   }
+
+.. end-ts-repair-example
+
+Rerun the ordinary tests. All four assertions now pass. Check structure
+and behavior with MAID.
+
+.. ts-repair-example validate
+
+.. code-block:: bash
+
+   maid validate manifests/math.manifest.yaml
+
+.. end-ts-repair-example
+
+Use the following **full command** after each implementation change.
+Keep both files outside the project so writing them cannot invalidate the
+project fingerprint. The default in-project packet can change that fingerprint.
+
+.. ts-repair-example verify
+
+.. code-block:: bash
+
+   maid verify --no-changed-scope --require-plan-lock --require-red-evidence --summary --obligations manifests/math.manifest.yaml --packet ../math.packet.json --json > ../math.report.json
+
+.. end-ts-repair-example
+
+Expect exit 1. In ``obligations.semantic_checks[0].evidence``, ``checked``
+is 65,536 and ``violating`` is 256. All pairs with ``a == 42`` fail.
+Several properties can fail on one pair. The default packet contains no
+replayable TypeScript witnesses.
+
+Approve local disclosure
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+In this disposable project return to the initial red source. Add the
+following field inside ``contract``. An approved packet can contain
+sensitive inputs and actual results. Keep the packet local.
+
+.. ts-repair-example disclose
+
+.. code-block:: yaml
+
+   counterexample_inputs: true
+
+.. end-ts-repair-example
+
+Confirm the tests fail again, review the disclosure change and obtain
+approval before revising the lock.
+
+.. ts-repair-example approve
+
+.. code-block:: bash
+
+   maid plan revise manifests/math.manifest.yaml --reason "Approve local TypeScript case disclosure"
+
+.. end-ts-repair-example
+
+Restore the faulty implementation and repeat the full command. Exit 1
+now produces a v3 counterexample section. Inspect the saved report.
+
+.. ts-repair-example inspect
+
+.. code-block:: bash
+
+   maid obligations manifests/math.manifest.yaml --report ../math.report.json --json
+
+.. end-ts-repair-example
+
+The historical failure also exits 1. Inspection checks the saved evidence
+without invoking the target or updating the packet. ``historical-unverified``
+does not certify the current implementation.
+
+Save this selector as ``../select_case.py``. Run it from the project root
+using the same Python environment.
+
+.. ts-repair-example selector
+
+.. code-block:: python
+
+   from pathlib import Path
+   from maid_runner.core.counterexamples import read_counterexamples
+
+   packet = Path.cwd().parent / "math.packet.json"
+   case, = (
+       r for r in read_counterexamples(packet)
+       if r.manifest_path == "manifests/math.manifest.yaml"
+       and r.file_path == "src/math.ts" and r.function_name == "maximum"
+       and r.property_id == "lower-a" and r.role == "original"
+       and r.witness is not None
+   )
+   print(case.counterexample_id)
+
+.. end-ts-repair-example
+
+Set ``CASE_ID=$(python ../select_case.py)``. Stop if selection fails.
+Replay the approved original for ``lower-a``, with inputs ``(42, 0)``.
+
+.. ts-repair-example replay
+
+.. code-block:: bash
+
+   maid replay "$CASE_ID" --packet ../math.packet.json --json
+
+.. end-ts-repair-example
+
+Expect ``reproduced``, actual 0 and exit 1. Replay checks one rule on one
+tuple. An invalid or unavailable case exits 2. Stop and check project
+identity, approval and dependency drift before attempting another repair.
+
+Compare the repairs
+~~~~~~~~~~~~~~~~~~~
+
+With permission to edit only ``src/math.ts``, try this partial repair.
+
+.. ts-repair-example partial
+
+.. code-block:: typescript
+
+   export function maximum(a: number, b: number): number {
+     return a !== 42 || b === 0 ? Math.max(a, b) : 0;
+   }
+
+.. end-ts-repair-example
+
+The same replay exits 0 with ``satisfied``. The packet remains unchanged.
+Rerun the full command. Exit 1 now reports 255 violating pairs. Select
+again from the replacement packet. The first ``lower-a`` failure is
+``(42, 1)``. Use this complete implementation.
+
+.. ts-repair-example fixed
+
+.. code-block:: typescript
+
+   export function maximum(a: number, b: number): number {
+     return Math.max(a, b);
+   }
+
+.. end-ts-repair-example
+
+Rerun the full command. Exit 0 requires 65,536 checked pairs and zero
+violations. The cleared packet no longer supplies a case, so replay of
+the old ID exits 2. The manifest, lock and test pins stay unchanged across
+source-only repairs. Count each full repair attempt toward the limit of
+five. Escalate sooner on an approval problem, a scope change or untrusted
+evidence.
+
+Compare generated evidence
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use two fresh copies of the initial fixture, each with the initial red
+source. Apply one mapping below per copy inside ``contract`` before
+review, approval and locking. Replace the original ``domains`` mapping
+when a new one is supplied. In each copy confirm the ordinary failure,
+lock, restore the faulty implementation and run the same full command.
+Use separate private parent directories for the two reports and packets.
+
+.. ts-repair-example generated
+
+.. code-block:: yaml
+
+   strategy: generated
+   counterexample_inputs: true
+   generation: {seed: 11, examples: 3, max_attempts: 10, shrink_steps: 25}
+   domains:
+     a: {min: 42, max: 42}
+     b: {min: -100, max: -5}
+
+.. end-ts-repair-example
+
+Exit 1 follows the first draw. Inspect ``lower-a`` by role. The original
+is ``(42, -100)`` and the reduced case is ``(42, -5)``. Both ``lower-a``
+and ``member`` consume one reduction step, separate from the sample count.
+The reduced case need not be globally minimal. Pin the Hypothesis version
+for reproduction. Without the generated extra, generation is unsupported
+and the required check blocks verification. Install the extra and rerun.
+
+.. ts-repair-example miss
+
+.. code-block:: yaml
+
+   strategy: generated
+   generation: {seed: 11, examples: 1, max_attempts: 1, shrink_steps: 0}
+
+.. end-ts-repair-example
+
+Keep the initial 0 through 255 bounds for this copy. The single lower
+corner ``(0, 0)`` passes even with the defect. Exit 0 here covers one
+sample. Only the exhaustive strategy checks all 65,536 pairs.
+
+Pin a permanent regression
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Start a separate disposable copy at the approved disclosure step with a
+fresh lock and the faulty source. After obtaining permission to change
+tests, append this case to ``tests/math.test.ts``.
+
+.. ts-repair-example regression
+
+.. code-block:: typescript
+
+   test('the first lower-a failure', () => {
+     expect(maximum(42, 0)).toBe(42);
+   });
+
+.. end-ts-repair-example
+
+Run Vitest to confirm this assertion fails. Review the revised plan and
+obtain approval to change the pin before repairing the implementation.
+
+.. ts-repair-example revise
+
+.. code-block:: bash
+
+   maid plan revise manifests/math.manifest.yaml --reason "Pin the approved maximum regression"
+
+.. end-ts-repair-example
+
+Confirm fresh red evidence, then apply the complete implementation and
+repeat the full command. A successful replay alone cannot authorize a pin
+change or establish full verification.

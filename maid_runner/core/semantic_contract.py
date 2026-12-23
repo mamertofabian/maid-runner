@@ -73,13 +73,8 @@ def _validate_binding(artifact: ArtifactSpec) -> SemanticContract:
         or artifact.returns not in (integer, boolean)
     ):
         raise ValueError("Expected synchronous top-level scalar function")
-    if ts and (
-        artifact.type_parameters
-        or c.mode != "pure"
-        or c.strategy != "exhaustive"
-        or c.counterexample_inputs
-    ):
-        raise ValueError("Expected a non-generic exhaustive TypeScript contract")
+    if ts and (artifact.type_parameters or c.mode != "pure"):
+        raise ValueError("Expected a non-generic TypeScript scalar contract")
     if not all(
         isinstance(v, tuple) for v in (artifact.args, c.domains, c.requires, c.ensures)
     ):

@@ -45,6 +45,8 @@ class TypeScriptEvidence(ExhaustiveEvidence):
 def _binding(path, plan):
     if (
         not isinstance(plan, PreparedSemanticContract)
+        or plan.artifact.contract is None
+        or plan.artifact.contract.strategy != "exhaustive"
         or prepare_typescript_contract(path, plan.artifact) != plan
         or Path(path).as_posix() != path
     ):
@@ -107,7 +109,7 @@ def _public(plan, raw, program=None, worker=None):
     return replace(e, execution_digest=_fingerprint(plan, e))
 
 
-def _check_identity(plan, e):
+def _check_identity(plan, e, protocol=_VERSION):
     _require(type(e.input_digests) is tuple and 0 < len(e.input_digests) <= 2048)
     for pair in e.input_digests:
         _require(
@@ -128,7 +130,7 @@ def _check_identity(plan, e):
     )
     _require(
         inputs.get("@contract") == e.contract_digest
-        and inputs.get("@protocol") == _sha(_VERSION.encode())
+        and inputs.get("@protocol") == _sha(protocol.encode())
     )
     for key in (
         "@worker",
@@ -320,6 +322,23 @@ def run_typescript_check(
         if worker != _sha(_WORKER.read_bytes()):
             raise OSError("Worker changed")
         _remaining(deadline)
+        if (
+            raw.status == "failed"
+            and plan.artifact.contract is not None
+            and plan.artifact.contract.counterexample_inputs
+        ):
+            from .typescript_counterexamples import _remember
+
+            _remember(
+                plan,
+                evidence,
+                program,
+                {
+                    p.property_id: p.first_failure
+                    for p in raw.properties
+                    if p.first_failure
+                },
+            )
         return evidence
     except RuntimeError:
         reason = "unsupported-target" if program is None else "stale"

@@ -557,7 +557,9 @@ def _is_failure_packet_payload(payload: object) -> bool:
             or (
                 type(payload.get("exit_code")) is int
                 and payload["exit_code"] == 1
-                and _valid_section(payload["counterexamples"])
+                and _valid_section(
+                    payload["counterexamples"], payload.get("requirements", ())
+                )
             )
         )
         and ("requirements" not in payload or isinstance(payload["requirements"], list))

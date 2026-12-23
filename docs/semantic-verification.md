@@ -1,6 +1,6 @@
 # Semantic verification
 
-Start with the [runnable examples](reference/examples.rst) for a maximum function, a payment gateway and a bank withdrawal. Use a version of MAID whose `maid schema --version 2` includes `contract`. The examples need Python and pytest. Semantic workers need Linux with procfs.
+Start with the [runnable examples](reference/examples.rst) for a maximum function, a payment gateway and a bank withdrawal. Use a version of MAID whose `maid schema --version 2` includes `contract`. The Python examples use pytest. The TypeScript example uses Node and Vitest. Semantic workers need Linux with procfs.
 
 Run verification and replay only in trusted projects. The worker runs project code with your permissions, including imports and package initializers. Its time and output limits provide no sandbox. Use synthetic fixtures. Treat saved reports and failure packets as sensitive local data.
 
@@ -96,3 +96,31 @@ Choose a record with a witness for the intended manifest and property from `coun
 ## Recheck consumers
 
 Run `maid assess --since HEAD` for uncommitted changes or `maid assess --base-ref main` to compare with the merge base. Run the recommended verification command. A provider contract change can require unchanged consumer tests. Inspect `contract_impact.owners` and `contract_impact.reasons` in JSON for candidates and paths from both snapshots. Import and ownership links identify possible dependencies. Incomplete history or ambiguous resolution can expand checks to all active owners. Expanded verification leaves write permissions unchanged.
+
+## Check a TypeScript function
+
+[Repair a TypeScript maximum](reference/examples.rst#repair-a-typescript-maximum)
+walks through a local NodeNext project, approval and a complete recheck.
+Use a trusted synchronous named export in a single import-free ESM TypeScript
+file. The example uses Linux with procfs, Node 26, local TypeScript 5.9.3
+and Vitest 4.1.7. Install MAID's Python `typescript` extra for structural
+checks and the optional `generated` extra for seeded Hypothesis samples.
+In a checkout use `uv sync --extra typescript --extra generated`.
+Python-only checks need no Node installation.
+
+Bound `number` inputs to safe integers. Numeric inputs and results must be
+exact integers from −9007199254740991 to 9007199254740991. Negative zero,
+fractions, infinities and NaN are unavailable as evidence. Use `boolean`
+for true and false. The shared property evaluator checks bounded integer
+operations. It cannot certify intermediate JavaScript arithmetic or
+floating-point behavior. This profile covers scalar functions. It provides
+no Svelte execution, state transition, runtime coverage or knockout evidence.
+
+Exhaustive verification visits every eligible tuple. Generated verification
+uses a bounded sample and records the generator version, seed and budgets.
+A passing sample can miss a defect. To capture a failure, approve
+`counterexample_inputs: true` in the contract and request an explicit local
+packet. Keep the raw inputs and results private. The report carries counts.
+Version 9 generated reports can be inspected without executing the target.
+Preserve the environment and store reports and packets outside the project.
+A changed compiler, worker, configuration or dependency can invalidate them.

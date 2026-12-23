@@ -1,0 +1,496 @@
+{
+  "manifest_path": "manifests/131-02-capture-typescript-counterexamples.manifest.yaml",
+  "manifest_hash": "sha256-contract:5f59241552b7165afa265ccd024cc9c05eeb91519c93ea1aa3e167eca02f90f8",
+  "test_hashes": {
+    "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918",
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:0d6d236fd27e72c9bf31833ebd82c8a72d23ad9bf5887129c0a9b9f81e883694",
+    "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+  },
+  "created_at": "2026-12-22T17:07:26.452871+00:00",
+  "revision": 6,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7a9d203aa358a9d709bc3a4add523a40a5cf20e3348ecb928caa99ff41c75e9a",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:91200e9dcf01fda5ae858bb5afb60a56b86186ec60c814cda1beabab12dd48d8",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+      },
+      "revised_at": "2026-12-22T17:09:15.731516+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/131-02-capture-typescript-counterexamples.manifest.yaml -> manifests/131-02-capture-typescript-counterexamples.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97bc27c87c0884a0d98ec8cd85b87dc83a983aeb1e21840f4c13a13a58f6476c",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:91200e9dcf01fda5ae858bb5afb60a56b86186ec60c814cda1beabab12dd48d8",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+      },
+      "revised_at": "2026-12-22T17:19:50.623580+00:00",
+      "reason": "Verify required property attribution and typed packet rejection plus exact shared reducer probe accounting",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97bc27c87c0884a0d98ec8cd85b87dc83a983aeb1e21840f4c13a13a58f6476c",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:75dc42fc1337446314fdeb70a8b540faad3bbc121e4205176709280abb981fd2",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+      },
+      "revised_at": "2026-12-22T17:31:28.483457+00:00",
+      "reason": "Bind disclosure to every command group and reuse one supervised process for adaptive probes with interruption counts and typed pair checks",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:maid_runner/core/ts_semantic_worker.cjs",
+          "scope:maid_runner/core/typescript_worker.py"
+        ],
+        "files_removed": [
+          "read:maid_runner/core/typescript_worker.py"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5f59241552b7165afa265ccd024cc9c05eeb91519c93ea1aa3e167eca02f90f8",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:24089ed3901885d4a541e1a55b193e321d539a76e5a5cc2a59c6b74f5f9d076e",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+      },
+      "revised_at": "2026-12-22T17:37:23.218152+00:00",
+      "reason": "Exercise runtime invalid number on the third reduction probe within the compiler profile",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5f59241552b7165afa265ccd024cc9c05eeb91519c93ea1aa3e167eca02f90f8",
+      "prior_test_hashes": {
+        "tests/core/test_capture_semantic_counterexamples.py": "sha256-pyast:v2:90880dff261d9f65282bbfdc9152834c95441d73c2506407286e19eeda4fd918",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:b47539894f8318bd210de28795f86686f224a682e8d1e491e061d0e6e744b551",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+      },
+      "revised_at": "2026-12-22T17:45:19.809791+00:00",
+      "reason": "Reject ambiguous lock and obligation bindings and enforce positive red per command group for TypeScript disclosure",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-22T17:47:15.285609+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_capture_typescript_counterexamples.py tests/core/test_declare_typescript_contracts.py tests/core/test_capture_semantic_counterexamples.py tests/cli/test_enforce_typescript_verification.py",
+        "exit_code": 1,
+        "output_tail": "        for opt_in in (False, True):\n            d = _data()\n            _art(d)[\"contract\"][\"counterexample_inputs\"] = opt_in\n>           assert not validate_manifest_schema(d)\nE           AssertionError: assert not ['files.create.0.artifacts.0.contract: invalid semantic contract']\nE            +  where ['files.create.0.artifacts.0.contract: invalid semantic contract'] = validate_manifest_schema({'files': {'create': [{'artifacts': [{'args': [...], 'contract': {...}, 'kind': 'function', 'name': 'maximum', ...}], 'path': 'src/math.ts'}], 'read': ['tests/math.test.ts']}, 'goal': 'maximum', 'schema': '2', 'type': 'feature', ...})\n\ntests/core/test_declare_typescript_contracts.py:214: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_locked_exhaustive_packet_attributes_each_first_witness\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_seeded_original_and_reduction_preserve_rule_and_reason\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_zero_and_shared_shrink_budgets_count_discarded_probes\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_ordinary_and_implicit_runs_keep_values_private_across_owners\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_expired_red_changed_pins_and_unstable_results_prevent_disclosure\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_source_and_toolchain_drift_during_confirmation_drop_witnesses\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_mixed_packet_ids_bounds_omission_and_success_clearing_are_stable\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_same_counts_different_results_and_cross_run_candidates_cannot_publish\nFAILED tests/core/test_capture_typescript_counterexamples.py::test_fixed_version_and_seed_repeat_original_and_minimized_cases\nFAILED tests/core/test_declare_typescript_contracts.py::test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed\n10 failed, 27 passed in 111.46s (0:01:51)",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/131-01-generate-typescript-property-evidence.lock.json",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/core/semantic_reconciliation.py",
+      "maid_runner/core/typescript_freshness.py",
+      "manifests/131-01-generate-typescript-property-evidence.manifest.yaml",
+      "manifests/drafts/131-01-generate-typescript-property-evidence.manifest.yaml",
+      "tests/core/test_generate_typescript_property_evidence.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "130-01-declare-typescript-contracts",
+      "path": "tests/core/test_declare_typescript_contracts.py",
+      "predecessor_hash": "sha256-pyast:v2:3eae7d4955dfd1b9210335580b6f7839346c77e5bafb3134ad279c43f2547288",
+      "replacement_hash": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.context_digest",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.context_digest:kind=attribute",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.context_digest:of=TypeScriptCounterexample",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.context_digest:type=str",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.emit_digest",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.emit_digest:kind=attribute",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.emit_digest:of=TypeScriptCounterexample",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.emit_digest:type=str",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.execution_digest",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.execution_digest:kind=attribute",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.execution_digest:of=TypeScriptCounterexample",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.execution_digest:type=str",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.generator_version",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.generator_version:kind=attribute",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.generator_version:of=TypeScriptCounterexample",
+      "maid_runner/core/typescript_counterexamples.py:attribute:TypeScriptCounterexample.generator_version:type=str | None",
+      "maid_runner/core/typescript_counterexamples.py:class:TypeScriptCounterexample",
+      "maid_runner/core/typescript_counterexamples.py:class:TypeScriptCounterexample:base=Counterexample",
+      "maid_runner/core/typescript_counterexamples.py:class:TypeScriptCounterexample:kind=class",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples:arg=result:type=VerificationResult:default=None",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples:kind=function",
+      "maid_runner/core/typescript_counterexamples.py:function:collect_typescript_counterexamples:returns=tuple[TypeScriptCounterexample, ...]",
+      "tests/core/test_capture_typescript_counterexamples.py:test_expired_red_changed_pins_and_unstable_results_prevent_disclosure",
+      "tests/core/test_capture_typescript_counterexamples.py:test_expired_red_changed_pins_and_unstable_results_prevent_disclosure:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_expired_red_changed_pins_and_unstable_results_prevent_disclosure:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_fixed_version_and_seed_repeat_original_and_minimized_cases",
+      "tests/core/test_capture_typescript_counterexamples.py:test_fixed_version_and_seed_repeat_original_and_minimized_cases:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_fixed_version_and_seed_repeat_original_and_minimized_cases:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_locked_exhaustive_packet_attributes_each_first_witness",
+      "tests/core/test_capture_typescript_counterexamples.py:test_locked_exhaustive_packet_attributes_each_first_witness:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_locked_exhaustive_packet_attributes_each_first_witness:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_mixed_packet_ids_bounds_omission_and_success_clearing_are_stable",
+      "tests/core/test_capture_typescript_counterexamples.py:test_mixed_packet_ids_bounds_omission_and_success_clearing_are_stable:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_mixed_packet_ids_bounds_omission_and_success_clearing_are_stable:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_ordinary_and_implicit_runs_keep_values_private_across_owners",
+      "tests/core/test_capture_typescript_counterexamples.py:test_ordinary_and_implicit_runs_keep_values_private_across_owners:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_ordinary_and_implicit_runs_keep_values_private_across_owners:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_same_counts_different_results_and_cross_run_candidates_cannot_publish",
+      "tests/core/test_capture_typescript_counterexamples.py:test_same_counts_different_results_and_cross_run_candidates_cannot_publish:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_same_counts_different_results_and_cross_run_candidates_cannot_publish:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_seeded_original_and_reduction_preserve_rule_and_reason",
+      "tests/core/test_capture_typescript_counterexamples.py:test_seeded_original_and_reduction_preserve_rule_and_reason:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_seeded_original_and_reduction_preserve_rule_and_reason:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_source_and_toolchain_drift_during_confirmation_drop_witnesses",
+      "tests/core/test_capture_typescript_counterexamples.py:test_source_and_toolchain_drift_during_confirmation_drop_witnesses:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_source_and_toolchain_drift_during_confirmation_drop_witnesses:kind=test_function",
+      "tests/core/test_capture_typescript_counterexamples.py:test_zero_and_shared_shrink_budgets_count_discarded_probes",
+      "tests/core/test_capture_typescript_counterexamples.py:test_zero_and_shared_shrink_budgets_count_discarded_probes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_capture_typescript_counterexamples.py:test_zero_and_shared_shrink_budgets_count_discarded_probes:kind=test_function",
+      "tests/core/test_declare_typescript_contracts.py:test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed",
+      "tests/core/test_declare_typescript_contracts.py:test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_contracts.py:test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_counterexamples.py",
+        "tests/core/test_capture_typescript_counterexamples.py"
+      ],
+      "edit": [
+        "tests/core/test_declare_typescript_contracts.py"
+      ],
+      "read": [
+        "docs/draft-manifest-workflow.md",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_program.py",
+        "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/core/test_capture_semantic_counterexamples.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_counterexamples.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TypeScriptCounterexample",
+              "bases": [
+                "Counterexample"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "context_digest",
+              "of": "TypeScriptCounterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "execution_digest",
+              "of": "TypeScriptCounterexample",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "generator_version",
+              "of": "TypeScriptCounterexample",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "emit_digest",
+              "of": "TypeScriptCounterexample",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "collect_typescript_counterexamples",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "result",
+                  "type": "VerificationResult"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "tuple[TypeScriptCounterexample, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_capture_typescript_counterexamples.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_locked_exhaustive_packet_attributes_each_first_witness",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_seeded_original_and_reduction_preserve_rule_and_reason",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_zero_and_shared_shrink_budgets_count_discarded_probes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ordinary_and_implicit_runs_keep_values_private_across_owners",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_expired_red_changed_pins_and_unstable_results_prevent_disclosure",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_source_and_toolchain_drift_during_confirmation_drop_witnesses",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mixed_packet_ids_bounds_omission_and_success_clearing_are_stable",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_counts_different_results_and_cross_run_candidates_cannot_publish",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fixed_version_and_seed_repeat_original_and_minimized_cases",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tests/core/test_declare_typescript_contracts.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/counterexample_replay.py",
+        "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+        "docs/draft-manifest-workflow.md",
+        "tools/semantic_parity.py",
+        "tests/core/test_capture_semantic_counterexamples.py",
+        "tests/cli/test_enforce_typescript_verification.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/typescript_worker.py",
+          "reason": "Reuse the canonical batch codec for a bounded adaptive reduction session under one supervised process."
+        },
+        {
+          "path": "maid_runner/core/ts_semantic_worker.cjs",
+          "reason": "Add a bounded request loop for adaptive probes with fresh per-case contexts. Preserve single-batch execution."
+        },
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Permit strict boolean TS scalar disclosure metadata under the existing contract key."
+        },
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "reason": "Remove only the TS opt-in prohibition. Retain strategy and disclosure in semantic identity."
+        },
+        {
+          "path": "maid_runner/core/typescript_evidence.py",
+          "reason": "Provide bounded private exhaustive reproduction with no new public witness channel."
+        },
+        {
+          "path": "maid_runner/core/typescript_generation.py",
+          "reason": "Provide private failure reproduction and bounded reduction for approved generated cases."
+        },
+        {
+          "path": "maid_runner/core/generated_evidence.py",
+          "reason": "Share simplification and probe accounting without changing Python traversal."
+        },
+        {
+          "path": "maid_runner/core/counterexamples.py",
+          "reason": "Reuse active ownership, red and pin checks and merge TS records with existing candidates. Support section v3 reading and IDs."
+        },
+        {
+          "path": "maid_runner/core/failure_packet.py",
+          "reason": "Honor typed v3 records in size accounting, ownership checks, safe writes and success clearing."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Keep the existing explicit packet trigger and shared capture budget for mixed strategies."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Bind private observations to the approved live owner and property before public sanitization. Never share them between runs."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "130-01-declare-typescript-contracts",
+        "path": "tests/core/test_declare_typescript_contracts.py"
+      }
+    ],
+    "test_files": [
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/core/test_capture_semantic_counterexamples.py",
+      "tests/core/test_capture_typescript_counterexamples.py",
+      "tests/core/test_declare_typescript_contracts.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_capture_typescript_counterexamples.py tests/core/test_declare_typescript_contracts.py tests/core/test_capture_semantic_counterexamples.py tests/cli/test_enforce_typescript_verification.py"
+    ],
+    "acceptance_commands": []
+  }
+}

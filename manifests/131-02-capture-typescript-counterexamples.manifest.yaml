@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Publish only approved and reproduced TypeScript failures in explicit local packets
 type: feature
-created: '2026-12-23T00:19:18+08:00'
+created: '2026-12-22T17:09:15Z'
 metadata:
-  status: planning
   priority: high
   epic: 131-00-typescript-counterexample-repair
   tags:
@@ -103,8 +105,7 @@ temptations:
 - risk: Release an in-memory failure without reproducing it.
   instead: Require affirmative lock, test and command authorization before and after fresh reproduction.
 - risk: Silently drop the original guard when enabling disclosure.
-  instead: Transfer the exact pin and replace only its opt-in assertion with stronger approval and
-    rejection cases.
+  instead: Transfer the exact pin and replace only its opt-in assertion with stronger approval and rejection cases.
 replaces_test_pins:
 - owner: 130-01-declare-typescript-contracts
   path: tests/core/test_declare_typescript_contracts.py
@@ -190,6 +191,10 @@ files:
       args:
       - name: tmp_path
   scope:
+  - path: maid_runner/core/typescript_worker.py
+    reason: Reuse the canonical batch codec for a bounded adaptive reduction session under one supervised process.
+  - path: maid_runner/core/ts_semantic_worker.cjs
+    reason: Add a bounded request loop for adaptive probes with fresh per-case contexts. Preserve single-batch execution.
   - path: maid_runner/schemas/manifest.v2.schema.json
     reason: Permit strict boolean TS scalar disclosure metadata under the existing contract key.
   - path: maid_runner/core/semantic_contract.py
@@ -201,20 +206,17 @@ files:
   - path: maid_runner/core/generated_evidence.py
     reason: Share simplification and probe accounting without changing Python traversal.
   - path: maid_runner/core/counterexamples.py
-    reason: Reuse active ownership, red and pin checks and merge TS records with existing candidates.
-      Support section v3 reading and IDs.
+    reason: Reuse active ownership, red and pin checks and merge TS records with existing candidates. Support section v3 reading and IDs.
   - path: maid_runner/core/failure_packet.py
     reason: Honor typed v3 records in size accounting, ownership checks, safe writes and success clearing.
   - path: maid_runner/cli/commands/verify.py
     reason: Keep the existing explicit packet trigger and shared capture budget for mixed strategies.
   - path: maid_runner/core/verification_requirements.py
-    reason: Bind private observations to the approved live owner and property before public sanitization.
-      Never share them between runs.
+    reason: Bind private observations to the approved live owner and property before public sanitization. Never share them between runs.
   read:
   - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
   - maid_runner/core/typescript_contract.py
   - maid_runner/core/typescript_program.py
-  - maid_runner/core/typescript_worker.py
   - maid_runner/core/typescript_freshness.py
   - maid_runner/core/semantic_expressions.py
   - maid_runner/core/semantic_invocation.py
@@ -224,8 +226,48 @@ files:
   - maid_runner/core/counterexample_replay.py
   - manifests/130-01-declare-typescript-contracts.manifest.yaml
   - docs/draft-manifest-workflow.md
+  - tools/semantic_parity.py
   - tests/core/test_capture_semantic_counterexamples.py
   - tests/cli/test_enforce_typescript_verification.py
 validate:
-- uv run python -m pytest -q tests/core/test_capture_typescript_counterexamples.py tests/core/test_declare_typescript_contracts.py
-  tests/core/test_capture_semantic_counterexamples.py tests/cli/test_enforce_typescript_verification.py
+- uv run python -m pytest -q tests/core/test_capture_typescript_counterexamples.py tests/core/test_declare_typescript_contracts.py tests/core/test_capture_semantic_counterexamples.py tests/cli/test_enforce_typescript_verification.py
+outcome:
+  status: completed
+  summary: Explicit TypeScript packets release only authorized, freshly reproduced failures with
+    typed originals and bounded reductions. Mixed-language authorization failures preserve public
+    results and replace stale witnesses.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise malformed pins and configuration changes during collection in mixed projects.
+      Count adaptive probes even when interrupted and validate every executing group.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review confirmed deterministic reduction, selective withholding after pin
+      drift, and private handling of malformed configuration. Resolved approval, packet identity,
+      worker reuse and error disclosure findings.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_capture_typescript_counterexamples.py
+    - tests/core/test_declare_typescript_contracts.py
+    - tests/core/test_capture_semantic_counterexamples.py
+    - tests/cli/test_enforce_typescript_verification.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/131-02-capture-typescript-counterexamples.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T03:27:34+08:00'

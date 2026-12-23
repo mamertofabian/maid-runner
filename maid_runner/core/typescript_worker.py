@@ -1,5 +1,8 @@
 """One supervised batch per trusted TypeScript target, no property judgements."""
 
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import time
 import json
 from pathlib import Path
 import re
@@ -109,20 +112,7 @@ def _check_program(root, program):
     return node
 
 
-def run_typescript_cases(
-    project_root: Path,
-    program: TypeScriptProgram,
-    cases: tuple[tuple[int | bool, ...], ...],
-    timeout_seconds: float,
-    output_limit_bytes: int,
-) -> tuple[int | bool, ...]:
-    """Return only complete ordered observations after process and identity checks."""
-    deadline = _deadline(timeout_seconds, output_limit_bytes)
-    root = project_root.resolve(strict=True)
-    if type(cases) is not tuple or not 1 <= len(cases) <= 65536:
-        raise ValueError("Invalid TypeScript batch")
-    node = _check_program(root, program)
-    worker_hash = _sha(_WORKER.read_bytes())
+def _request(program, cases):
     header = dict(
         version=1,
         nonce=secrets.token_hex(16),
@@ -155,6 +145,71 @@ def run_typescript_cases(
     )
     if len(packet) > _REQUEST:
         raise ValueError("Oversize request")
+    return header, packet
+
+
+@contextmanager
+def _probe_session(root, program, deadline, limit):
+    """Adaptive reduction uses one supervised process with fresh case contexts."""
+    node = _check_program(root, program)
+    worker_hash = _sha(_WORKER.read_bytes())
+    with (
+        tempfile.TemporaryDirectory(prefix="maid-ts-probes-") as tmp,
+        ThreadPoolExecutor(max_workers=1) as pool,
+    ):
+        folder = Path(tmp)
+        request, response = folder / "request", folder / "response"
+        command = (
+            node,
+            "--experimental-vm-modules",
+            "--no-warnings",
+            _WORKER,
+            request,
+            response,
+            "reduce",
+        )
+        job = pool.submit(_launch, root, command, deadline, limit)
+
+        def invoke(inputs):
+            _remaining(deadline)
+            header, packet = _request(program, (inputs,))
+            staging = folder / "staging"
+            staging.write_bytes(packet)
+            staging.rename(request)
+            while not response.exists():
+                if job.done():
+                    raise OSError("Incomplete TypeScript reduction")
+                time.sleep(min(0.002, _remaining(deadline)))
+            (value,) = _read_results(response, header, program.return_type)
+            response.unlink()
+            return value
+
+        try:
+            yield invoke
+        finally:
+            (folder / "request.stop").touch()
+            job.result()
+    _check_program(root, program)
+    if worker_hash != _sha(_WORKER.read_bytes()):
+        raise OSError("typescript-worker-drift")
+    _remaining(deadline)
+
+
+def run_typescript_cases(
+    project_root: Path,
+    program: TypeScriptProgram,
+    cases: tuple[tuple[int | bool, ...], ...],
+    timeout_seconds: float,
+    output_limit_bytes: int,
+) -> tuple[int | bool, ...]:
+    """Return only complete ordered observations after process and identity checks."""
+    deadline = _deadline(timeout_seconds, output_limit_bytes)
+    root = project_root.resolve(strict=True)
+    if type(cases) is not tuple or not 1 <= len(cases) <= 65536:
+        raise ValueError("Invalid TypeScript batch")
+    node = _check_program(root, program)
+    worker_hash = _sha(_WORKER.read_bytes())
+    header, packet = _request(program, cases)
     with tempfile.TemporaryDirectory(prefix="maid-ts-worker-") as tmp:
         req = Path(tmp) / "request"
         response = Path(tmp) / "response"

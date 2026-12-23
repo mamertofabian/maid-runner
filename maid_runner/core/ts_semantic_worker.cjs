@@ -73,10 +73,26 @@ function batch(data) {
   });
 }
 async function main() {
-  const [input,output] = process.argv.slice(2);
+  const [input,output,mode] = process.argv.slice(2);
   if (typeof vm.SourceTextModule !== "function") process.exit(42);
   const watchdog = setInterval(budget,25);
   watchdog.unref();
+  if (mode === undefined) return respond(input, output);
+  check(mode === "reduce");
+  // The supervisor enforces the shared deadline. Requests arrive serially.
+  for (let count = 0; ; count++) {
+    while (!fs.existsSync(input)) {
+      if (fs.existsSync(input + ".stop")) return;
+      await new Promise(resolve => setTimeout(resolve, 2));
+    }
+    check(count < 1000);
+    await respond(input, output + ".part");
+    fs.unlinkSync(input);
+    fs.renameSync(output + ".part", output);
+  }
+}
+
+async function respond(input, output) {
   budget();
   check(fs.statSync(input).size <= 40 * 1024 * 1024);
   const raw = fs.readFileSync(input);

@@ -118,3 +118,21 @@ Replay rebuilds one fresh fixture from approved initial fields and arguments.
 The observed final fields serve only as evidence. Check the selected rule,
 source change and failure reason, then run the full gate to check sibling
 rules and every other eligible tuple. Keep ordinary test logs free of secrets.
+
+### Replay a TypeScript property
+
+Follow [the TypeScript maximum example](reference/examples.rst#repair-a-typescript-maximum).
+Use a private, explicit packet outside the project. Without current locked
+disclosure, matching pins and positive red evidence for each executing group,
+the TypeScript collector withholds witnesses. The v3 section includes
+confirmed cases identified by `ce3-` IDs. Select by owner, target, property
+and role. A minimized case requires its original. Never infer inputs from a
+report or include sensitive packet contents in agent messages.
+
+Replay executes trusted local code with user permissions. It recompiles the
+current target and checks one approved rule. A source-only repair may change
+the result. Replay leaves the packet, plan and verification state unchanged.
+A stale environment, invalid packet or approval mismatch requires investigation.
+Repeat the full verification command even after exit 0 from replay and select
+any next case from the replacement packet. Stop after five repair attempts
+or earlier if human approval, broader scope or a new test pin is needed.

@@ -398,15 +398,25 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
                     run_typescript_check,
                 )
 
-                evidence = run_typescript_check(
-                    root, target.path, target.plan, 30.0, 65536
+                from .typescript_generation import (
+                    TypeScriptGeneratedEvidence,
+                    run_typescript_generated_check,
                 )
+
+                producer = (
+                    run_typescript_generated_check
+                    if target.plan.artifact.contract.strategy == "generated"
+                    else run_typescript_check
+                )
+                from .typescript_counterexamples import _observe_target
+
+                with _observe_target(root, target):
+                    evidence = producer(root, target.path, target.plan, 30.0, 65536)
                 # The runner may reject an oversized input before reading it.
                 # Only attribute that non-execution to the already hashed source.
                 if (
-                    type(evidence) is TypeScriptEvidence
+                    type(evidence) in (TypeScriptEvidence, TypeScriptGeneratedEvidence)
                     and evidence.status == "unsupported"
-                    and not evidence.complete
                     and evidence.execution_digest is None
                     and evidence.source_digest == "unavailable"
                     and (root / target.path).stat().st_size > 65536
@@ -456,18 +466,24 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
             break
     fresh = consistent and current()
     for target, check in zip(targets, checks):
-        if target.path.endswith(".ts") and check.evidence.complete:
-            from .typescript_freshness import typescript_evidence_is_current
+        if target.path.endswith(".ts") and check.evidence.execution_digest is not None:
+            from .typescript_freshness import _execution_matches
 
-            if not typescript_evidence_is_current(
-                root, target.path, target.plan, check.evidence
-            ):
+            if not _execution_matches(root, target.path, target.plan, check.evidence):
                 fresh = False
                 break
     for i, check in enumerate(checks):
         evidence = check.evidence
         if not fresh:
-            if targets[i].path.endswith(".ts"):
+            if targets[i].path.endswith(".ts") and isinstance(
+                evidence, GeneratedEvidence
+            ):
+                from .typescript_generation import _empty_ts
+
+                evidence = _empty_ts(
+                    targets[i].plan, targets[i].path, evidence.source_digest, "stale"
+                )
+            elif targets[i].path.endswith(".ts"):
                 from .typescript_evidence import _public
                 from .semantic_execution import _empty
 

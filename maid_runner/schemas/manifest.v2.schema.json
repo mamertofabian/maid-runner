@@ -498,8 +498,7 @@
           "then": {"properties": {
             "args": {"items": {"properties": {"type": {"enum": ["number", "boolean"]}}}},
             "contract": {"properties": {
-              "strategy": {"const": "exhaustive"}, "counterexample_inputs": {"const": false},
-              "generation": false, "state": false, "preserves": false
+              "state": false, "preserves": false
             }},
             "type_parameters": false
           }},

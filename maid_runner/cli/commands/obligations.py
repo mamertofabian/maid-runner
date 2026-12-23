@@ -264,7 +264,7 @@ def _semantic_version(policies):
     return max(
         (
             (
-                8
+                (9 if a.contract.strategy == "generated" else 8)
                 if f.path.endswith(".ts")
                 else (
                     6
@@ -506,7 +506,7 @@ def _policy_plan(policies, context, options):
     explicit = context["explicit"]
     if not isinstance(explicit, list) or not set(explicit) <= set(_OPTIONAL):
         raise ValueError("Invalid stage origins")
-    if _semantic_version(policies) == 8:
+    if _semantic_version(policies) in (8, 9):
         _validate_ts_policy(policies, context, options)
     stages = (
         "schema",
@@ -747,7 +747,7 @@ def _local_trust(owners, selected, options, requirements):
     )
 
 
-def _decode_typescript(raw):
+def _decode_typescript(raw, method):
     from maid_runner.core.typescript_evidence import TypeScriptEvidence
     from maid_runner.core.semantic_execution import PropertyEvidence
 
@@ -758,8 +758,16 @@ def _decode_typescript(raw):
     ):
         raise ValueError("Invalid TypeScript evidence")
     data = dict(raw)
-    data["properties"] = tuple(PropertyEvidence(**p) for p in raw["properties"])
     data["input_digests"] = tuple(tuple(pair) for pair in raw["input_digests"])
+    if method == "generated":
+        from maid_runner.core.typescript_generation import TypeScriptGeneratedEvidence
+        from maid_runner.core.generated_evidence import GeneratedProperty
+        from maid_runner.core.types import GenerationPolicy
+
+        data["properties"] = tuple(GeneratedProperty(**p) for p in raw["properties"])
+        data["policy"] = GenerationPolicy(**raw["policy"])
+        return TypeScriptGeneratedEvidence(**data)
+    data["properties"] = tuple(PropertyEvidence(**p) for p in raw["properties"])
     return TypeScriptEvidence(**data)
 
 
@@ -785,13 +793,15 @@ def _read_semantics(report, policies, requirements):
         if all(row.status == "pending" for row in target.obligations):
             pending = True
             continue
-        if version == 8 and pending:
+        if version in (8, 9) and pending:
             raise ValueError("Semantic observations must follow target order")
         if len(checks) >= len(saved):
             raise ValueError("Missing semantic observations")
         item = saved[len(checks)]
         if target.path.endswith(".ts"):
-            evidence = _decode_typescript(item["evidence"])
+            evidence = _decode_typescript(
+                item["evidence"], target.plan.artifact.contract.strategy
+            )
         elif target.plan.artifact.contract.state:
             from maid_runner.core.transition_execution import (
                 _decode,
@@ -852,7 +862,7 @@ def _read_impact(report, manifest, policies, owners, directory):
     from maid_runner.core.diff_scope import DiffScopeBaseline
     import re
 
-    if report["version"] != 8 and (report["version"] == 7) != (
+    if report["version"] not in (8, 9) and (report["version"] == 7) != (
         "contract_impact" in report
     ):
         raise ValueError("Missing or unexpected impact record")
@@ -907,7 +917,7 @@ def _read(path, manifest, commands, policies, owners, directory):
     planned = _plan(manifest, options)
     context = report.get("policy")
     expected_policy = _policy_plan(policies, context, options)
-    typescript = _semantic_version(policies) == 8
+    typescript = _semantic_version(policies) in (8, 9)
     if (
         typescript
         and any(m.source_path == manifest.source_path for m in policies)
@@ -1080,7 +1090,7 @@ def cmd_obligations(args: argparse.Namespace) -> int:
                 trust=_local_trust(owners, set(owners), options, requirements),
             )
             success = True
-        if args.report is not None and data["version"] == 8:
+        if args.report is not None and data["version"] in (8, 9):
             data["inspection"] = "historical-unverified"
         ok = success and all(
             not r["required"] or r["status"] == "satisfied" for r in data["records"]

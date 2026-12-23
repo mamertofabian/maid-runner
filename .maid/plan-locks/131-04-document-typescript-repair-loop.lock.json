@@ -1,0 +1,202 @@
+{
+  "manifest_path": "manifests/131-04-document-typescript-repair-loop.manifest.yaml",
+  "manifest_hash": "sha256-contract:4ae01fb2909e41c9ab8935093bb517c27566c95c011027cb177f5ed914bc43b6",
+  "test_hashes": {
+    "tests/cli/test_document_counterexample_repair_loop.py": "sha256-pyast:v2:a37839535b36e89e3a4c26d3c95f91d58f127f45f313f81b2676b6fdc8b901ca",
+    "tests/cli/test_document_typescript_repair_loop.py": "sha256-pyast:v2:e496a61784e1d01c869f6dfc672c13abb2955ec86e2667c3ebab8319fea2e2a0"
+  },
+  "created_at": "2026-12-22T18:15:16.943554+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:60ea8ec6ea42bd5c590d120447ba1344180b78a08798327632da253a6ea54d13",
+      "prior_test_hashes": {
+        "tests/cli/test_document_counterexample_repair_loop.py": "sha256-pyast:v2:a37839535b36e89e3a4c26d3c95f91d58f127f45f313f81b2676b6fdc8b901ca",
+        "tests/cli/test_document_typescript_repair_loop.py": "sha256-pyast:v2:e496a61784e1d01c869f6dfc672c13abb2955ec86e2667c3ebab8319fea2e2a0"
+      },
+      "revised_at": "2026-12-22T18:15:29.511942+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/131-04-document-typescript-repair-loop.manifest.yaml -> manifests/131-04-document-typescript-repair-loop.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-22T18:15:29.256509+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_document_typescript_repair_loop.py tests/cli/test_document_counterexample_repair_loop.py",
+        "exit_code": 1,
+        "output_tail": "key = 'manifest'\n\n    def _block(key):\n        marker = \".. ts-repair-example \" + key + \"\\n\"\n        doc = (ROOT / \"docs/reference/examples.rst\").read_text()\n>       assert doc.count(marker) == 1, key\nE       AssertionError: manifest\nE       assert 0 == 1\nE        +  where 0 = <built-in method count of str object at 0xb093f10>('.. ts-repair-example manifest\\n')\nE        +    where <built-in method count of str object at 0xb093f10> = 'Usage Examples\\n==============\\n\\nValidate One Manifest\\n---------------------\\n\\n:func:`maid_runner.validate` valida...nwhen sharing reports inside a checkout. Reports without added candidates\\nor widening retain their existing format.\\n'.count\n\ntests/cli/test_document_typescript_repair_loop.py:52: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_document_typescript_repair_loop.py::test_published_project_passes_four_examples_and_blocks_on_semantic_failure\nFAILED tests/cli/test_document_typescript_repair_loop.py::test_default_and_locked_disclosure_paths_follow_the_documented_commands\nFAILED tests/cli/test_document_typescript_repair_loop.py::test_singleton_repair_leaves_255_pairs_and_replaces_the_packet\nFAILED tests/cli/test_document_typescript_repair_loop.py::test_full_repair_clears_packet_and_preserves_test_pins\nFAILED tests/cli/test_document_typescript_repair_loop.py::test_published_sample_and_reduction_show_distinct_evidence_strength\nFAILED tests/cli/test_document_typescript_repair_loop.py::test_missing_extra_and_permanent_regression_require_explicit_recovery\n6 failed, 7 passed in 12.12s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_document_typescript_repair_loop.py:test_default_and_locked_disclosure_paths_follow_the_documented_commands",
+      "tests/cli/test_document_typescript_repair_loop.py:test_default_and_locked_disclosure_paths_follow_the_documented_commands:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_typescript_repair_loop.py:test_default_and_locked_disclosure_paths_follow_the_documented_commands:kind=test_function",
+      "tests/cli/test_document_typescript_repair_loop.py:test_full_repair_clears_packet_and_preserves_test_pins",
+      "tests/cli/test_document_typescript_repair_loop.py:test_full_repair_clears_packet_and_preserves_test_pins:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_typescript_repair_loop.py:test_full_repair_clears_packet_and_preserves_test_pins:kind=test_function",
+      "tests/cli/test_document_typescript_repair_loop.py:test_missing_extra_and_permanent_regression_require_explicit_recovery",
+      "tests/cli/test_document_typescript_repair_loop.py:test_missing_extra_and_permanent_regression_require_explicit_recovery:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_typescript_repair_loop.py:test_missing_extra_and_permanent_regression_require_explicit_recovery:kind=test_function",
+      "tests/cli/test_document_typescript_repair_loop.py:test_published_project_passes_four_examples_and_blocks_on_semantic_failure",
+      "tests/cli/test_document_typescript_repair_loop.py:test_published_project_passes_four_examples_and_blocks_on_semantic_failure:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_typescript_repair_loop.py:test_published_project_passes_four_examples_and_blocks_on_semantic_failure:kind=test_function",
+      "tests/cli/test_document_typescript_repair_loop.py:test_published_sample_and_reduction_show_distinct_evidence_strength",
+      "tests/cli/test_document_typescript_repair_loop.py:test_published_sample_and_reduction_show_distinct_evidence_strength:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_typescript_repair_loop.py:test_published_sample_and_reduction_show_distinct_evidence_strength:kind=test_function",
+      "tests/cli/test_document_typescript_repair_loop.py:test_singleton_repair_leaves_255_pairs_and_replaces_the_packet",
+      "tests/cli/test_document_typescript_repair_loop.py:test_singleton_repair_leaves_255_pairs_and_replaces_the_packet:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_document_typescript_repair_loop.py:test_singleton_repair_leaves_255_pairs_and_replaces_the_packet:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_document_typescript_repair_loop.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/draft-manifest-workflow.md",
+        "docs/reference/index.rst",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_replay.py",
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_document_counterexample_repair_loop.py"
+      ],
+      "scope": [
+        "docs/agent-retry-protocol.md",
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_document_typescript_repair_loop.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_published_project_passes_four_examples_and_blocks_on_semantic_failure",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_default_and_locked_disclosure_paths_follow_the_documented_commands",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_singleton_repair_leaves_255_pairs_and_replaces_the_packet",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_full_repair_clears_packet_and_preserves_test_pins",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_sample_and_reduction_show_distinct_evidence_strength",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_extra_and_permanent_regression_require_explicit_recovery",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "docs/reference/index.rst",
+        "docs/draft-manifest-workflow.md",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/cli/test_document_counterexample_repair_loop.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Publish runnable TS fixture, red runs, opt-in workflow, sampled and exhaustive repairs and exact expectations."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Document supported TypeScript targets, installation, disclosure and inspection boundaries and link to the example."
+        },
+        {
+          "path": "docs/agent-retry-protocol.md",
+          "reason": "Describe scoped TypeScript packet handling, replay limits, full revalidation and escalation."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_document_counterexample_repair_loop.py",
+      "tests/cli/test_document_typescript_repair_loop.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_document_typescript_repair_loop.py tests/cli/test_document_counterexample_repair_loop.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Exercise a published TypeScript repair loop from a red plan through full revalidation
 type: feature
-created: '2026-12-23T00:19:18+08:00'
+created: '2026-12-22T18:15:29Z'
 metadata:
-  status: planning
   priority: high
   epic: 131-00-typescript-counterexample-repair
   tags:
@@ -95,11 +97,9 @@ files:
       - name: tmp_path
   scope:
   - path: docs/reference/examples.rst
-    reason: Publish runnable TS fixture, red runs, opt-in workflow, sampled and exhaustive repairs
-      and exact expectations.
+    reason: Publish runnable TS fixture, red runs, opt-in workflow, sampled and exhaustive repairs and exact expectations.
   - path: docs/semantic-verification.md
-    reason: Document supported TypeScript targets, installation, disclosure and inspection boundaries
-      and link to the example.
+    reason: Document supported TypeScript targets, installation, disclosure and inspection boundaries and link to the example.
   - path: docs/agent-retry-protocol.md
     reason: Describe scoped TypeScript packet handling, replay limits, full revalidation and escalation.
   read:
@@ -122,3 +122,40 @@ files:
   - tests/cli/test_document_counterexample_repair_loop.py
 validate:
 - uv run python -m pytest -q tests/cli/test_document_typescript_repair_loop.py tests/cli/test_document_counterexample_repair_loop.py
+outcome:
+  status: completed
+  summary: Published the tested maximum workflow with locked disclosure, full revalidation, generated
+    sampling and an independently approved permanent test pin.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise the literal commands and check optional dependencies without the development
+      group. Vitest alone cannot supply the structural Python parser.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent shell reproduction confirmed the exhaustive 256 to 255 to zero progression
+      and cleared case rejection. Added the Python typescript extra and confirmed structural validation
+      in an isolated install.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_document_typescript_repair_loop.py
+    - tests/cli/test_document_counterexample_repair_loop.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/131-04-document-typescript-repair-loop.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T02:20:59+08:00'

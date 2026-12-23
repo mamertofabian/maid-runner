@@ -346,6 +346,10 @@ def _semantic_lines(checks):
         if evidence.get("backend_version") == "typescript-v1":
             lines.append("typescript-v1, exhaustive bounded scalars, inputs withheld")
         if check["method"] == "generated":
+            if "protocol_version" in evidence:
+                lines.append(
+                    f"{evidence['protocol_version']} examples={evidence['policy']['examples']} max_attempts={evidence['policy']['max_attempts']} inputs withheld"
+                )
             lines.append(
                 "sampled "
                 + " ".join(

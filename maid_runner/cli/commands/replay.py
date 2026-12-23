@@ -22,7 +22,10 @@ def cmd_replay(args: argparse.Namespace) -> int:
         message = "Invalid or unavailable replay. Check the local packet, approval, test pins and source."
         print(json.dumps({"version": 1, "error": message}) if args.json else message)
         return 2
-    data = {"version": 1, **asdict(result)}
+    data = {
+        "version": 3 if result.counterexample_id.startswith("ce3-") else 1,
+        **asdict(result),
+    }
     if result.transition is None:
         data.pop("transition")
     else:

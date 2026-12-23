@@ -51,6 +51,13 @@ _ADVISORY_CHAIN_WARNING_CODES = frozenset(
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
+    from maid_runner.core.typescript_counterexamples import _packet_session
+
+    with _packet_session(getattr(args, "packet_explicit", False)) as pending:
+        return _verify_with_packet(args, pending)
+
+
+def _verify_with_packet(args: argparse.Namespace, pending) -> int:
     json_mode = getattr(args, "json", False)
     view = getattr(args, "obligations", None) is not None
     if view:
@@ -148,6 +155,31 @@ def cmd_verify(args: argparse.Namespace) -> int:
             )
             result = replace(result, stages=(*result.stages, delivery_stage))
         result = apply_verification_requirements(result)
+        exit_code = 0 if _result_success(result) else 1
+        # Reduction is private packet work, performed after reconciliation.
+        # Project its counts onto a display copy only.
+        if pending:
+            if not _write_sarif_report_if_requested(args, result):
+                return _invalid(args) if view else 2
+            exit_code = _finalize_packet(args, exit_code, result)
+            counts = {id(c.evidence): c.probes for c in pending if c.probes}
+            result = replace(
+                result,
+                semantic_checks=tuple(
+                    (
+                        replace(
+                            check,
+                            evidence=replace(
+                                check.evidence,
+                                shrink_attempts=counts[id(check.evidence)],
+                            ),
+                        )
+                        if id(check.evidence) in counts
+                        else check
+                    )
+                    for check in result.semantic_checks
+                ),
+            )
         if capture is not None:
             output = capture.render(result, json_mode)
         else:
@@ -171,12 +203,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 output = json.dumps(payload, indent=2)
         if not view:
             print(output)
-        exit_code = 0 if _result_success(result) else 1
-        if not _write_sarif_report_if_requested(args, result):
+        if not pending and not _write_sarif_report_if_requested(args, result):
             return _invalid(args) if view else 2
         if view:
             print(output)
-        return _finalize_packet(args, exit_code, result)
+        return exit_code if pending else _finalize_packet(args, exit_code, result)
     except Exception as exc:
         if view:
             return _invalid(args)

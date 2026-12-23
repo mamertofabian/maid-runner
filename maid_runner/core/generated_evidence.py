@@ -99,7 +99,7 @@ def _simpler(plan, inputs):
                 distance //= 2
 
 
-def _reduce(plan, invoke, report, save):
+def _reduce(plan, invoke, report, save, *, on_probe=None):
     rows = list(report.properties)
     probes = 0
     for i, rule in enumerate(rows):
@@ -111,6 +111,8 @@ def _reduce(plan, invoke, report, save):
                 if probes >= report.policy.shrink_steps:
                     break
                 probes += 1
+                if on_probe is not None:
+                    on_probe(probes)
                 try:
                     if not accepts_semantic_inputs(plan, inputs):
                         continue
@@ -139,20 +141,49 @@ def _corner(plan):
     return tuple(False if b is None else b[0] for b in plan._domains)
 
 
-def _generate(plan, path, source, base, save, request):
+def _sampler(plan, policy, request):
+    """Create a seeded draw stream only in the supervised interpreter."""
     os.environ["HYPOTHESIS_STORAGE_DIRECTORY"] = str(
         Path(request).parent / "hypothesis"
     )
     os.environ["HYPOTHESIS_NO_PLUGINS"] = "1"
-    try:
-        from hypothesis import (
-            given,
-            seed,
-            settings,
-            Phase,
-            HealthCheck,
-            strategies as st,
+    from hypothesis import (
+        given,
+        seed,
+        settings,
+        Phase,
+        HealthCheck,
+        strategies as st,
+    )
+
+    domains = [
+        st.booleans() if b is None else st.integers(min_value=b[0], max_value=b[1])
+        for b in plan._domains
+    ]
+
+    def run(observe):
+        @seed(policy.seed)
+        @settings(
+            max_examples=policy.max_attempts,
+            database=None,
+            deadline=None,
+            phases=(Phase.generate,),
+            suppress_health_check=list(HealthCheck),
+            report_multiple_bugs=False,
         )
+        @given(st.tuples(*domains))
+        def generate(inputs):
+            observe(inputs)
+
+        observe(_corner(plan))
+        generate()
+
+    return run
+
+
+def _generate(plan, path, source, base, save, request):
+    try:
+        sample = _sampler(plan, base.policy, request)
     except ImportError:
         save(replace(base, diagnostic="missing-backend"))
         return
@@ -199,28 +230,9 @@ def _generate(plan, path, source, base, save, request):
         ):
             raise _Finished
 
-    domains = [
-        st.booleans() if b is None else st.integers(min_value=b[0], max_value=b[1])
-        for b in plan._domains
-    ]
-
-    @seed(policy.seed)
-    @settings(
-        max_examples=policy.max_attempts,
-        database=None,
-        deadline=None,
-        phases=(Phase.generate,),
-        suppress_health_check=list(HealthCheck),
-        report_multiple_bugs=False,
-    )
-    @given(st.tuples(*domains))
-    def generate(inputs):
-        observe(inputs)
-
     diagnostic = "search-exhausted"
     try:
-        observe(_corner(plan))
-        generate()
+        sample(observe)
     except _Finished:
         pass
     except OverflowError:

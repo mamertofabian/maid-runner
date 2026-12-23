@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import yaml
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -81,12 +82,19 @@ def _project(root):
 
 
 def _identified(item):
+    from .typescript_counterexamples import TypeScriptCounterexample
+
     values = asdict(item)
     del values["counterexample_id"]
     digest = _hash(json.dumps(values, sort_keys=True, separators=(",", ":")).encode())
     return replace(
         item,
-        counterexample_id=("ce2-" if item.method == "transition" else "ce1-") + digest,
+        counterexample_id=(
+            "ce3-"
+            if isinstance(item, TypeScriptCounterexample)
+            else "ce2-" if item.method == "transition" else "ce1-"
+        )
+        + digest,
     )
 
 
@@ -105,7 +113,17 @@ def _local(root, path):
     return candidate
 
 
-def _approval(root, manifest_path):
+def _approval(root, manifest_path, *, all_groups=False):
+    # Parsers can include private source lines in their diagnostics. A
+    # malformed approval must deny export for either language and allow
+    # the caller to replace stale packets with the current public failure.
+    try:
+        return _local_approval(root, manifest_path, all_groups=all_groups)
+    except (SyntaxError, AttributeError, RecursionError, yaml.YAMLError):
+        raise ValueError("Invalid counterexample approval") from None
+
+
+def _local_approval(root, manifest_path, *, all_groups):
     """Reconstruct authority exclusively from the caller's active local chain."""
 
     folder = (root / load_config(root).manifest_dir).resolve()
@@ -121,6 +139,13 @@ def _approval(root, manifest_path):
     m = matches[0]
     lock_path = _local(root, default_plan_lock_path(root, m.slug))
     raw = lock_path.read_bytes()
+    if all_groups:
+        from .typescript_program import _read_json
+
+        approval = _read_json(raw)
+        _check(isinstance(approval["test_hashes"], dict))
+        _check(all(isinstance(v, str) for v in approval["test_hashes"].values()))
+        _check(not approval.get("legacy_baseline"))
     lock = PlanLock.load(lock_path)
     _check(
         lock.manifest_path == manifest_path
@@ -135,6 +160,27 @@ def _approval(root, manifest_path):
     declared = _manifest_contract(m, root)
     _check(set(lock.test_hashes) == set(declared["test_files"]))
     groups = _red_evidence_contract_command_groups(declared, lock.red_evidence)
+    if all_groups:
+        # A malformed non-Python pin must never select an AST parser.
+        from .plan_lock import compute_behavioral_test_hash
+
+        for path, pinned in lock.test_hashes.items():
+            try:
+                _check(compute_behavioral_test_hash(_local(root, path)) == pinned)
+            except SyntaxError:
+                raise ValueError("Invalid behavioral test pin") from None
+        _check(groups and groups[1] == declared["acceptance_commands"])
+        start = 0
+        for commands in groups:
+            end = start + len(commands)
+            if commands:
+                _check(
+                    any(
+                        c["classification"] == "red"
+                        for c in lock.red_evidence["commands"][start:end]
+                    )
+                )
+            start = end
     _check(groups and _evidence_commands_match(lock.red_evidence["commands"], *groups))
     _check(
         not enforce_plan_locks(
@@ -171,10 +217,13 @@ def _inputs(plan, w):
 
 
 def _authorize(root, item):
+    from .typescript_counterexamples import TypeScriptCounterexample
+
+    ts = type(item) is TypeScriptCounterexample
     _check(item.project_id == _project(root))
-    m, digest = _approval(root, item.manifest_path)
+    m, digest = _approval(root, item.manifest_path, all_groups=ts)
     _check(not item.lock_digest or digest == item.lock_digest)
-    source = _local(root, _validate_target(item.file_path))
+    source = _local(root, item.file_path if ts else _validate_target(item.file_path))
     arts = [
         a
         for f in m.all_file_specs
@@ -207,7 +256,12 @@ def _authorize(root, item):
         plan = prepare_transition(art)
         _check(item.property_id in _validate_observation(plan, item.witness)[1])
         return plan, digest, _source_digest(source.read_bytes())
-    plan = prepare_semantic_contract(art)
+    if ts:
+        from .typescript_contract import prepare_typescript_contract
+
+        plan = prepare_typescript_contract(item.file_path, art)
+    else:
+        plan = prepare_semantic_contract(art)
     _check(
         item.witness is not None
         and item.property_id in _witness_failures(plan, item.witness)
@@ -335,6 +389,19 @@ def collect_counterexamples(
                 continue
             item = replace(item, witness=None, redaction_reason=reason)
         records.append(_identified(item))
+    if any(c.evidence.file_path.endswith(".ts") for c in result.semantic_checks):
+        from .typescript_counterexamples import collect_typescript_counterexamples
+
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            records.extend(
+                collect_typescript_counterexamples(
+                    root, result, remaining, output_limit_bytes
+                )
+            )
+            records.sort(
+                key=lambda r: (r.manifest_path, r.obligation_id, r.role != "original")
+            )
     return tuple(records)
 
 
@@ -352,8 +419,14 @@ def _safe_record(item):
 def _section(records):
     from .failure_packet import _packet_bytes
 
+    from .typescript_counterexamples import TypeScriptCounterexample, _wire
+
     data = dict(
-        version=2 if any(r.method == "transition" for r in records) else 1,
+        version=(
+            3
+            if any(isinstance(r, TypeScriptCounterexample) for r in records)
+            else 2 if any(r.method == "transition" for r in records) else 1
+        ),
         total=len(records),
         omitted=len(records),
         records=[],
@@ -362,7 +435,9 @@ def _section(records):
     for item in records:
         if not _safe_record(item):
             continue
-        data["records"].append(asdict(item))
+        data["records"].append(
+            _wire(item) if isinstance(item, TypeScriptCounterexample) else asdict(item)
+        )
         data["omitted"] -= 1
         if len(_packet_bytes({"base": 0, "counterexamples": data})) - base > _LIMIT:
             data["records"].pop()
@@ -378,7 +453,7 @@ def _parse_section(section):
         isinstance(section, dict)
         and set(section) == {"version", "total", "omitted", "records"}
         and type(section["version"]) is int
-        and section["version"] in (1, 2)
+        and section["version"] in (1, 2, 3)
     )
     _check(
         len(_packet_bytes({"base": 0, "counterexamples": section}))
@@ -398,9 +473,20 @@ def _parse_section(section):
     for data in raw:
         _check(isinstance(data, dict))
         w = data["witness"]
-        if data["method"] == "transition":
+        ts = (
+            data["counterexample_id"].startswith("ce3-")
+            if isinstance(data.get("counterexample_id"), str)
+            else False
+        )
+        if ts:
+            from .typescript_counterexamples import _parse_record
+
+            _check(section["version"] == 3)
+            item = _parse_record(data)
+            w = item.witness
+        elif data["method"] == "transition":
             _check(
-                section["version"] == 2
+                section["version"] in (2, 3)
                 and data["role"] == "original"
                 and data["backend_version"] == "transition-v1"
             )
@@ -458,12 +544,14 @@ def _parse_section(section):
                     and w.actual is None
                 )
             )
-        item = Counterexample(**dict(data, witness=w))
+        if not ts:
+            item = Counterexample(**dict(data, witness=w))
         _check(
             all(
                 type(v) is str
                 for k, v in data.items()
                 if k not in ("witness", "redaction_reason")
+                and not (ts and k == "generator_version")
             )
         )
         _check(_safe_record(item) and _identified(item) == item)
@@ -480,7 +568,8 @@ def _parse_section(section):
             )
         )
         _check(
-            (
+            ts
+            or (
                 item.method == "generated"
                 and re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", item.backend_version)
             )
@@ -514,6 +603,11 @@ def _parse_section(section):
                 )
                 == prior
             )
+            if ts:
+                _check(
+                    tuple(map(type, w.inputs)) == tuple(map(type, prior.witness.inputs))
+                    and type(w.actual) is type(prior.witness.actual)
+                )
             _check(sum(map(abs, w.inputs)) < sum(map(abs, prior.witness.inputs)))
         records.append(item)
     _check(
@@ -526,14 +620,61 @@ def _parse_section(section):
     _check(
         section["version"] == 1
         or section["omitted"]
-        or any(r.method == "transition" for r in records)
+        or (section["version"] == 2 and any(r.method == "transition" for r in records))
+        or (
+            section["version"] == 3
+            and any(r.counterexample_id.startswith("ce3-") for r in records)
+        )
     )
     return tuple(records)
 
 
-def _valid_section(section):
+def _valid_section(section, requirements=()):
     try:
-        _parse_section(section)
+        for item in _parse_section(section):
+            if not item.file_path.endswith(".ts"):
+                continue
+            from .verification_obligation import VerificationObligation
+
+            expected = VerificationObligation(
+                manifest_path=item.manifest_path,
+                scope="artifact",
+                rule="property",
+                file_path=item.file_path,
+                artifact_kind="function",
+                qualified_name=item.function_name,
+                property_id=item.property_id,
+                requirement=f"{item.function_name} ensures {item.property_id}",
+                required=True,
+                evidence_kind="property",
+            )
+            if not item.counterexample_id.startswith("ce3-"):
+                # Legacy data-only reads can expose a misplaced Python record.
+                # Never accept one for a TS obligation or in a mixed v3 packet.
+                _check(
+                    section["version"] < 3
+                    and item.obligation_id != expected.obligation_id
+                )
+                continue
+            _check(item.obligation_id == expected.obligation_id)
+            matches = [
+                r
+                for r in requirements
+                if isinstance(r, dict) and r.get("obligation_id") == item.obligation_id
+            ]
+            _check(len(matches) == 1)
+            row = matches[0]
+            _check(
+                row["required"] is True
+                and row["status"] == "failed"
+                and row["signature"] is None
+                and row["scope"] == "artifact"
+                and row["rule"] == "property"
+                and row["manifest"] == item.manifest_path
+                and row["property_id"] == item.property_id
+                and row["file_path"] == item.file_path
+                and row["qualified_name"] == item.function_name
+            )
         return True
     except _ERRORS:
         return False

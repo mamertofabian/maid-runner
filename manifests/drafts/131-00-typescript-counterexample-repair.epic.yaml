@@ -5,7 +5,7 @@ goal: "Generate, minimize and replay approved TypeScript counterexamples"
 type: feature
 created: "2026-12-21T18:00:00+08:00"
 metadata:
-  status: planning
+  status: completed
   priority: medium
   tags: [verification, rattle, typescript-counterexample-repair]
 description: |

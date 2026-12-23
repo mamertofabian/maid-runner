@@ -197,13 +197,33 @@ def test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed(tmp_pat
         assert validate_manifest_schema(d)
     for change in (
         dict(strategy="generated"),
-        dict(counterexample_inputs=True),
+        dict(counterexample_inputs=1),
+        dict(counterexample_inputs="true"),
+        dict(counterexample_inputs=None),
         dict(mode="transition"),
         dict(generation=dict(seed=0, examples=1, max_attempts=2, shrink_steps=1)),
     ):
         d = _data()
         _art(d)["contract"].update(change)
         assert validate_manifest_schema(d)
+    # Disclosure is a separately approved policy, never implicit in loading.
+    digests = []
+    for opt_in in (False, True):
+        d = _data()
+        _art(d)["contract"]["counterexample_inputs"] = opt_in
+        assert not validate_manifest_schema(d)
+        approved = load_manifest(_save(tmp_path, d))
+        out = tmp_path / "roundtrip.json"
+        save_manifest(approved, out)
+        assert (
+            load_manifest(out)
+            .files_create[0]
+            .artifacts[0]
+            .contract.counterexample_inputs
+            is opt_in
+        )
+        digests.append(compute_manifest_contract_hash(out))
+    assert digests[0] != digests[1]
     for change in (
         dict(returns="int"),
         dict(type_parameters=("T",)),
