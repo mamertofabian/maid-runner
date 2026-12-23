@@ -1,0 +1,140 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Bind aliases, package conditions and referenced TypeScript projects to their own snapshot
+type: feature
+created: '2026-12-23T12:03:03+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 133-00-typescript-contract-impact
+  tags:
+  - verification
+  - typescript
+  - contract-impact
+description: |
+  Requires 133-02. Complete parent 133-02 by extending the same snapshot resolver
+  without adding another API, execution backend or resolver cache. Resolve source
+  ownership using the configuration on the requested side, including local JSONC
+  extends, inherited baseUrl, ordered paths alternatives and project references.
+  Use compiler services with snapshot-only path handling. Exercise precise
+  supported NodeNext and Bundler examples independently. Include nearest package
+  type, explicit import conditions, subpath exports, wildcard precedence and
+  source versus type resolution. Preserve original compiler and collector
+  behavior outside the impact operation.
+
+  Require one defensible owning config for each importer. Exercise at least one
+  supported solution with a root references list and two disjoint local projects,
+  with an actual consumer importing the referenced provider source. Do not treat
+  reference membership itself as a call. Include one complete source workspace
+  with explicit local package directories and relative imports, and one complete
+  package self-reference through a source export. No live node_modules links for
+  historical workspaces. Support direct unique workspace source mappings when
+  package manifests, config and runtime agree. Reject unresolved or ambiguous
+  package instances, blocked or conflicting exports, mismatched conditions,
+  shadow candidates, project cycles, overlapping owners, linked packages, stale
+  declaration/output redirects and out-of-snapshot configs. Distinguish reference
+  cycles from ordinary module cycles.
+
+  Resolution for test execution must be conservative across the supported
+  compiler and runner. A type-only mapping cannot silently select the
+  implementation of a value import. Require agreement or explicit incompleteness
+  when a runner alias, package condition or plugin could select different bytes.
+  Preserve an explicit terminal boundary for imports of the pinned Vitest harness
+  from recognized test entries under the supported offline profile. Verify tool
+  identity and matching package declarations and lock metadata on each side. Do
+  not traverse an ambient installation as application code. No blanket exception
+  for third-party imports, package scripts, custom plugins, arbitrary configs or
+  a library named like a local module.
+
+  Retarget an alias and a package export in opposite snapshots, remove one
+  candidate, then introduce a higher priority candidate. Assert different exact
+  provider paths and provenance under one long-lived Python process. Show
+  independent resolution across roots, order of requests and changed nested
+  configs with identical timestamps. Verify absent historical metadata,
+  project-local replacements and incompatible tool versions widen with safe
+  reason codes. Test complete compiler profiles independently against real
+  TypeScript and supported runner behavior in disposable projects. A complete
+  compiler-only mapping test is not authorization to mark a different runtime
+  graph complete. Test import and require conditions separately, including
+  explicit conservative rejection of unsupported CommonJS. Red begins with the
+  restricted relative-only resolver unable to certify these cases. Existing
+  project-aware import APIs remain unchanged.
+
+  Acceptance requires the applicable live cases on a supported Linux installation
+  with procfs and pinned local tools. Record tool versions and skips. A skipped
+  integration test does not establish support.
+temptations:
+- risk: Accept the first project that lists an importer.
+  instead: Require unambiguous ownership and compare actual paths on both sides of a changed reference.
+- risk: Follow a live workspace symlink while interpreting historical sources.
+  instead: Resolve exact in-snapshot mappings only. Widen on links, unknown workspace topology or missing package
+    data.
+- risk: Assume compiler-only paths or declaration exports match the runtime.
+  instead: Compare the selected implementation under the supported modes and test disagreement explicitly.
+files:
+  create:
+  - path: tests/core/test_resolve_typescript_impact_projects.py
+    artifacts:
+    - kind: test_function
+      name: test_local_extends_and_ordered_aliases_resolve_against_each_tree
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_package_self_exports_conditions_and_wildcards_select_source
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_referenced_projects_and_local_workspaces_preserve_consumer_edges
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_ambiguous_ownership_links_and_stale_declarations_widen
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_value_and_type_resolution_disagreement_cannot_hide_an_implementation
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pinned_vitest_is_a_narrow_test_only_terminal
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_configs_and_new_higher_priority_candidates_invalidate_resolution
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_reused_sessions_cannot_cross_roots_or_equal_stat_config_edits
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_project_and_runner_condition_mismatch_widens_without_union_loss
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/typescript_impact_resolution.py
+    reason: Extend private completeness and tool identity validation for configured source projects and test
+      imports.
+  - path: maid_runner/core/ts_compiler_resolver.cjs
+    reason: Read owning projects and package boundaries using the snapshot host, with reference, alias, condition
+      and export checks isolated from live requests.
+  read:
+  - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+  - maid_runner/core/typescript_impact_snapshot.py
+  - maid_runner/core/ts_compiler_resolver.py
+  - maid_runner/core/ts_module_paths.py
+  - maid_runner/core/_tsconfig_paths.py
+  - maid_runner/core/_js_ts_imports.py
+  - maid_runner/core/_vitest_command_normalization.py
+  - maid_runner/core/_test_runner_invocation.py
+  - package.json
+  - package-lock.json
+  - manifests/characterize-typescript-workspace-package-boundary.manifest.yaml
+  - tests/core/test_tsconfig_paths.py
+  - tests/core/test_ts_compiler_resolver.py
+  - tests/core/test_ts_module_paths.py
+  - tests/core/test_resolve_typescript_impact_imports.py
+validate:
+- uv run python -m pytest -q tests/core/test_resolve_typescript_impact_projects.py tests/core/test_tsconfig_paths.py
+  tests/core/test_ts_compiler_resolver.py tests/core/test_ts_module_paths.py tests/core/test_resolve_typescript_impact_imports.py

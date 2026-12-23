@@ -1,0 +1,175 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Resolve direct TypeScript imports and barrel edges inside one closed snapshot
+type: feature
+created: '2026-12-23T12:03:02+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 133-00-typescript-contract-impact
+  tags:
+  - verification
+  - typescript
+  - contract-impact
+description: |
+  Requires 133-01. First part of parent 133-02. Add a bounded snapshot operation
+  to the existing packaged compiler bridge. Use the TypeScript parser and
+  resolver on the exact importer and syntax location. Reuse existing import
+  collection where it can signal additional uncertainty. The best-effort text
+  fallback, dotted module IDs, first successful re-export, live-session cache and
+  resolveMany nulls cannot certify completeness. Keep ordinary structural,
+  behavioral, import, return-contract and single-file semantic execution services
+  unchanged.
+
+  Use one supervised compiler analysis per distinct snapshot, batched across
+  files, under the existing Linux trusted tool model with finite time, process,
+  input and output limits, cleanup and a sanitized diagnostics channel. Branch
+  before live-project compiler discovery. Supply a fixed trusted analysis
+  toolchain independently of the project data being inspected. Initially use a
+  known supported Node and TypeScript 5.9.3 distribution, verifying compiler
+  bytes against an independently established distribution identity before
+  loading. Permit a verified installed copy as a tool only. Never evaluate a
+  project-selected or historical compiler, config script, plugin, loader, test,
+  source or emitted module. Bind the pinned analysis version to compatible
+  declarations and lock data on both sides for integrated narrowing. Detect a
+  replaced compiler before invoking it, independent of its self-reported version
+  or live package metadata. Never install or fetch tools. Unknown, replaced,
+  incompatible or missing tools require an explicit incomplete result. Preserve
+  Python-only operation without Node.
+
+  Use a closed compiler host rooted in supplied data for all file existence,
+  directory listing, realpath, case, package, config and module queries. Do not
+  allow ts.sys or ambient parent lookups to supply missing snapshot data. Start
+  with one unambiguous ESM project, local .ts files, explicit compiler
+  configuration and static literal imports. Collect direct provider-to-importer
+  edges at exact paths, including named, renamed, default, namespace, side-effect
+  and type-only imports, named and star re-exports, index files and recursive
+  barrels. Retain intermediate modules, all candidate consumers and cycles. Do
+  not collapse a barrel to one declaration. Treat every edge as possible
+  dependency only. Validate syntax and complete module binding, with explicit
+  failure on unresolved, missing or ambiguous providers. Reject unsupported
+  dynamic loading, require, script globals, ambient augmentation, stale
+  declaration-only targets, shadow builds, unsupported file kinds and
+  dependencies outside the closed profile. A dynamic form cannot disappear
+  because the simpler collector found no imports. No custom interpreter or
+  general flow analysis.
+
+  Return frozen TypeScriptImpactResolution with ordered unique (provider,
+  consumer) path pairs, matching snapshot digest, versioned resolver digest and
+  bounded reason codes. Include bridge, compiler, runtime, effective mode, lookup
+  inventory and protocol in provenance. Verify canonical request/response
+  identity, exact covered source set including zero-import files, endpoints,
+  completeness, ordering, duplicate keys and resource limits. Never turn
+  malformed output, timeout, missing tools or empty replies into a complete empty
+  graph. On failure return no usable edges, no resolver digest and at least one
+  safe reason. Recheck supplied ordering, inventory and digest before processing.
+  Prevent raw file bytes from appearing in argv or reports. Red starts with the
+  absent snapshot API. Compare live results with independent native TypeScript
+  resolution on disposable matching projects. Include same-spelling module IDs,
+  deleted baseline files, a poisoned live path and a changed request under the
+  same nonce.
+
+  Acceptance requires the applicable live cases on a supported Linux installation
+  with procfs and pinned local tools. Record tool versions and skips. A skipped
+  integration test does not establish support.
+temptations:
+- risk: Use live resolveImportFile one specifier at a time.
+  instead: Use the packaged bridge with the exact snapshot host, actual importer path and module mode. Check
+    batch and file coverage.
+- risk: Interpret an unresolved specifier as an external leaf.
+  instead: Widen for every unclassified dependency and prove a clean zero-import module has an affirmative
+    result.
+- risk: Preserve only the exported symbol origin.
+  instead: Keep both steps through every barrel and demonstrate reverse paths through renamed and default exports.
+files:
+  create:
+  - path: maid_runner/core/typescript_impact_resolution.py
+    artifacts:
+    - kind: class
+      name: TypeScriptImpactResolution
+    - kind: attribute
+      of: TypeScriptImpactResolution
+      name: snapshot_digest
+      type: str | None
+    - kind: attribute
+      of: TypeScriptImpactResolution
+      name: resolver_digest
+      type: str | None
+    - kind: attribute
+      of: TypeScriptImpactResolution
+      name: edges
+      type: tuple[tuple[str, str], ...]
+    - kind: attribute
+      of: TypeScriptImpactResolution
+      name: widening_reasons
+      type: tuple[str, ...]
+    - kind: function
+      name: resolve_typescript_impact_imports
+      args:
+      - name: project_root
+        type: Path
+      - name: snapshot
+        type: TypeScriptImpactSnapshot
+      returns: TypeScriptImpactResolution
+  - path: tests/core/test_resolve_typescript_impact_imports.py
+    artifacts:
+    - kind: test_function
+      name: test_direct_import_forms_preserve_exact_provider_and_importer_paths
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_renamed_star_and_recursive_barrels_retain_intermediates
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_native_resolution_and_snapshot_edges_agree_for_supported_esm
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_historical_queries_never_observe_live_or_ancestor_candidates
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsupported_loading_and_declaration_only_resolution_widen
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_zero_import_modules_require_positive_coverage
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_or_replaced_tools_and_invalid_replies_prevent_precision
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_one_bounded_batch_never_executes_project_or_config_code
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/ts_compiler_resolver.py
+    reason: Provide private bounded transport to the isolated snapshot operation without sharing live project
+      sessions.
+  - path: maid_runner/core/ts_compiler_resolver.cjs
+    reason: Add snapshot-only compiler host and direct import collection before normal live project discovery.
+      Preserve existing bridge commands.
+  read:
+  - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+  - maid_runner/core/typescript_impact_snapshot.py
+  - maid_runner/core/ts_module_paths.py
+  - maid_runner/core/_tsconfig_paths.py
+  - maid_runner/core/_js_ts_imports.py
+  - maid_runner/core/_dependency_index.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/_test_command_execution.py
+  - maid_runner/validators/typescript.py
+  - pyproject.toml
+  - package.json
+  - package-lock.json
+  - tests/core/test_js_ts_imports.py
+  - tests/core/test_ts_compiler_resolver.py
+  - tests/core/test_ts_compiler_resolver_session.py
+  - tests/core/test_ts_module_paths.py
+validate:
+- uv run python -m pytest -q tests/core/test_resolve_typescript_impact_imports.py tests/core/test_js_ts_imports.py
+  tests/core/test_ts_compiler_resolver.py tests/core/test_ts_compiler_resolver_session.py tests/core/test_ts_module_paths.py

@@ -1,0 +1,176 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Read bounded TypeScript resolution inputs separately from semantic contract changes
+type: feature
+created: '2026-12-23T12:03:01+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 133-00-typescript-contract-impact
+  tags:
+  - verification
+  - typescript
+  - contract-impact
+description: |
+  Implements parent 133-01 on top of Epics 128 and 130–132. Do not introduce a
+  second endpoint comparator. The effective-chain comparison already calls
+  semantic_contract_digest for native scalar, generated and object declarations.
+  Exercise it through compare_semantic_contracts and preserve its sorting, exact
+  owner identity, signature, supersession, individual replacement and custom-root
+  rules. Extend only the shared private snapshot plumbing needed for this child.
+  No resolution, traversal, CLI activation, schema, lock or public comparison
+  format changes.
+
+  Use a disposable Git project with different HEAD and merge base. Test explicit
+  since and base-ref, staged and unstaged changes and untracked active manifests.
+  Cover provider-only requires, manifest and artifact verification.require on an
+  uncontracted callable, linked assumptions and evidence, field order, preserves,
+  old expressions, generation budgets and disclosure. Check shared owners,
+  overloads, initial addition, removal, rename and successor, including a
+  surviving old provider path. Comments, mapping order, set ordering, equivalent
+  defaults and Outcomes alone must add no endpoints. Leave unrelated Python
+  identities intact. Malformed history, unknown contract extensions, broken
+  lineage and missing or moving baseline data must widen or block. Validate
+  identical malformed snapshots before any equality shortcut.
+
+  Return a frozen TypeScriptImpactSnapshot for one side. A commit is a full
+  immutable object ID already resolved for the comparison, or None for the actual
+  worktree. Never resolve a moving ref inside the reader. Use the existing
+  guarded Git blob reader for history. No checkout, filters, hooks, Node,
+  compiler, target imports or dependency index. Current files include eligible
+  ignored, staged, unstaged and untracked working bytes. Respect existing project
+  exclusions without assuming an excluded location is an empty module root.
+  Reject traversal, unsafe or colliding paths, linked components, hard-linked
+  source aliases, unsupported modes, submodules and unreadable or unstable
+  inputs. Enforce the existing 128 MiB and 10,000-file limits on both sides
+  before allocation where possible. A failed inventory returns fixed widening
+  reasons and no usable digest, never a partial precise result.
+
+  Store canonical sorted project-relative POSIX paths and exact bytes once,
+  hidden from repr, public errors and reports. Include production, tests, unowned
+  intermediates, potential shadowing files, declarations, root and nested configs
+  including JSONC and local extends candidates, package boundaries, workspace
+  definitions, lockfiles and test configuration signals. Preserve enough path
+  information to detect additions and deletions without following links. Unknown
+  languages or unsupported resolution inputs must remain visible as uncertainty.
+  Keep non-source documentation and inactive manifests out of the module graph.
+  Account for the contents of .gitignore separately from Git's visibility of
+  ignored current sources. Omit transient MAID state from resolution data without
+  weakening the separate project fingerprint. Fingerprint versioned paths, bytes,
+  presence and side identity independently of ContractComparison.current_digest.
+  Re-read for drift. Never use mtime, size or Git index alone.
+
+  TypeScriptImpactSnapshot.files contains the bounded resolution inventory, not
+  the active manifest payloads owned by the comparison. Keep source_paths a
+  sorted subset of files. Bind a complete live digest to the canonical project
+  root and a historical digest to its pinned commit. Keep identical content
+  distinguishable from snapshot identity for safe within-run reuse.
+
+  Red begins with the absent reader. Demonstrate identical semantic endpoints but
+  different snapshot identities for an alias retarget, an ignored candidate
+  appearing and a same-size edit with restored timestamps. Do not treat a
+  resolver input edit as a semantic predicate change. No process-wide cache of
+  live sources.
+temptations:
+- risk: Read a missing baseline config from the current checkout.
+  instead: Delete opposite files on each side and assert the exact historical and current inventories independently.
+- risk: Hash the whole manifest as the behavior change.
+  instead: Assert no formatting-only changes and a real requirement edit on unchanged source. Keep resolution
+    fingerprints separate.
+- risk: Reuse a clean-looking inventory before validating it.
+  instead: Use malformed identical sides, links, ignored files and byte edits with unchanged file statistics.
+files:
+  create:
+  - path: maid_runner/core/typescript_impact_snapshot.py
+    artifacts:
+    - kind: class
+      name: TypeScriptImpactSnapshot
+    - kind: attribute
+      of: TypeScriptImpactSnapshot
+      name: commit
+      type: str | None
+    - kind: attribute
+      of: TypeScriptImpactSnapshot
+      name: files
+      type: tuple[tuple[str, bytes], ...]
+    - kind: attribute
+      of: TypeScriptImpactSnapshot
+      name: source_paths
+      type: tuple[str, ...]
+    - kind: attribute
+      of: TypeScriptImpactSnapshot
+      name: digest
+      type: str | None
+    - kind: attribute
+      of: TypeScriptImpactSnapshot
+      name: widening_reasons
+      type: tuple[str, ...]
+    - kind: function
+      name: read_typescript_impact_snapshot
+      args:
+      - name: project_root
+        type: Path
+      - name: commit
+        type: str | None
+      returns: TypeScriptImpactSnapshot
+  - path: tests/core/test_inventory_typescript_impact_inputs.py
+    artifacts:
+    - kind: test_function
+      name: test_native_scalar_generated_and_state_changes_preserve_endpoint_identity
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_requirement_only_and_assumption_edits_include_uncontracted_callables
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_formatting_defaults_outcomes_and_resolver_edits_are_not_contract_changes
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_removals_moves_and_replacements_retain_both_owner_paths
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pinned_history_and_live_inputs_never_borrow_files
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_ignored_new_candidates_and_equal_stat_edits_change_inventory
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsafe_incomplete_or_oversize_snapshots_cannot_be_precise
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_history_and_invalid_equal_chains_widen_without_node
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/contract_changes.py
+    reason: Reuse bounded blob collection for source and resolution metadata, preserving manifest-only comparison
+      semantics and exact-byte active-chain reuse.
+  read:
+  - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/types.py
+  - maid_runner/core/diff_scope.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/_file_discovery.py
+  - docs/draft-manifest-workflow.md
+  - manifests/128-01-compare-semantic-contracts.manifest.yaml
+  - manifests/fix-semantic-imports-and-inventory-reuse.manifest.yaml
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/core/test_semantic_imports_and_inventory_reuse.py
+  - tests/core/test_declare_typescript_transitions.py
+validate:
+- uv run python -m pytest -q tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_compare_semantic_contracts.py
+  tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_declare_typescript_transitions.py

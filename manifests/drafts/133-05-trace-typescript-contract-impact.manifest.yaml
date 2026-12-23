@@ -1,0 +1,169 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Trace TypeScript consumers through both inventories using the existing reverse walk
+type: feature
+created: '2026-12-23T12:03:05+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 133-00-typescript-contract-impact
+  tags:
+  - verification
+  - typescript
+  - contract-impact
+description: |
+  Requires 133-01 through 133-04. Integrate with the public
+  trace_contract_dependents function and existing immutable ContractImpact and
+  ImpactReason types. Keep compare_semantic_contracts, trace_contract_dependents
+  and their public signatures and fields stable. Reuse one walk, reason model and
+  successor mechanism. Keep CLI callers conservative through the shared private
+  routing in change_assessment until 133-07 can both enforce and passively
+  inspect the selection. Selecting all active owners is safe at this intermediate
+  boundary. Do not let a saved-report read start a compiler.
+
+  Verify the caller's project and manifest root, pinned baseline commit, exact
+  current manifest inventory and effective comparison before trusting seeds.
+  Reject a forged subset of changes with a matching current_digest. A complete
+  empty semantic comparison adds no semantic owners, in particular for formatting
+  alone. Preserve normal changed-file checks. Use the existing fast path when
+  there are no changes and neither side can contain an active TS contract or
+  verification endpoint. Do not initialize TS analysis from incidental fixture
+  files. Resolution metadata is independent. For resolution-only changes
+  affecting an active TS graph, use a separate conservative full-scope reason
+  when target equivalence is uncertain, never invent a changed contract. Test a
+  pure alias retarget and the same retarget alongside a real contract change.
+  Avoid resolver startup for formatting-only and Python-only inputs.
+
+  Build independent ordered reverse edges for both sides using exact files,
+  compiler results and ownership on each side. A source declaration can be added
+  or removed while the module remains present. Start each changed endpoint
+  wherever its path exists, including the opposite snapshot. Cover retained and
+  deleted edges, requirements and assumption changes without source edits, shared
+  owners, intermediate files without owners, test imports, files.read and owners
+  with several provided files. Keep historical path identity and explicit unique
+  successor links. Project reachable old owners to active owners and continue
+  through current outputs. Union the reachable paths in both directions across
+  snapshots for continuing intermediate modules with unambiguous identity. Mark
+  cross-snapshot links explicitly in reasons, guard cycles by (snapshot, node),
+  and include the side in deterministic tie-breaking. Preserve a path that starts
+  with a deleted baseline edge and ends in a newly added current consumer. Never
+  connect unrelated same-named modules. Widen on uncertain identity, unresolved
+  deletion or ambiguous lineage.
+
+  Compute a fixed point with cycle-safe traversal and deterministic shortest
+  reasons per seed and active owner. Preserve sorted relative paths, edge kinds
+  and snapshot sides at every hop. Keep observed_calls separate and empty for
+  inferred edges. One incomplete side invalidates precision for the entire
+  comparison. On mixed Python and TS history, unsupported languages, inventory
+  drift, collector failure, graph limits or incomplete ownership, return all
+  enumerable active owners, no precise claims and stable reason codes. A missing
+  full-scope identity or unenumerable owner set must remain blocking downstream.
+  Keep existing Python package, pytest and legacy full-scope behavior. No changes
+  to import support for target execution.
+
+  Bind graph_digest to both inventories, their effective ownership and command
+  pins, baseline commit, current root and manifest identities, compiler bridge,
+  runtime, resolver profile, configuration, actual resolved paths and negative
+  candidates. Ignore stale persisted graphs. Verify current inputs again before
+  release. Share immutable parsing or resolution only when the appropriate side's
+  paths, bytes, settings and tool identities match. Test identical metadata with
+  changed bytes and a candidate appearing mid-read. Changes in the other graph
+  must invalidate the combined result. Provide the shared private walk with
+  validated data-only resolution facts for 133-07 without accepting
+  caller-provided facts as live authority.
+
+  Use a real Git fixture P to A and B, A and B to C, C to D, D to E, E back to C.
+  B declares a read, the other routes include barrels, an unowned hop and a test
+  importer. U is disconnected. A provider-only behavioral requirement change must
+  reach P, A, B, C, D and E exactly once, including after removing A's import on
+  the current side. Vary which side supplies a connection and verify precise
+  reasons. Red starts with today's unsupported TS source widening to U.
+
+  Acceptance requires the applicable live cases on a supported Linux installation
+  with procfs and pinned local tools. Record tool versions and skips. A skipped
+  integration test does not establish support.
+temptations:
+- risk: Invoke a bounded-depth dependency index and call the result complete.
+  instead: Assert the distant tail, cycle, diamond and disconnected control on real Git snapshots.
+- risk: Trace the new provider only through current consumers.
+  instead: Test a removed edge, a first contract on an existing source and a chain spanning old and new owner
+    relationships.
+- risk: Reuse a graph after an unchanged timestamp or stale comparison.
+  instead: Recompute authority from pinned manifests and content identities, then widen on drift.
+files:
+  create:
+  - path: tests/core/test_trace_typescript_contract_impact.py
+    artifacts:
+    - kind: test_function
+      name: test_behavioral_requirement_only_reaches_the_diamond_cycle_and_tail
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_removed_edges_and_new_contracts_retain_historical_paths
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_renamed_owners_and_multi_output_successors_reach_current_consumers
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_ownerless_paths_can_cross_from_deleted_to_new_edges
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_stable_reasons_deduplicate_shared_owners_without_claiming_calls
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_alias_retarget_and_new_resolution_candidates_change_graph_identity
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_stale_index_equal_stat_edits_and_forged_comparisons_cannot_narrow
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_incomplete_mixed_or_ambiguous_history_widens_both_sides
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_empty_and_python_only_comparisons_never_start_typescript
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_current_to_baseline_crossings_do_not_lose_unowned_hops
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/contract_impact.py
+    reason: Compose two complete TS inventories into the existing reverse walk, serialize deterministic reasons,
+      recheck graph inputs and widen conservatively.
+  - path: maid_runner/core/contract_changes.py
+    reason: Share exact-byte active inventory and pinned comparison internals for validating seeds without
+      re-resolving refs.
+  - path: maid_runner/core/change_assessment.py
+    reason: Keep existing CLI and saved-report consumers on the conservative path until their integration contract
+      activates precise selection.
+  read:
+  - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+  - maid_runner/core/typescript_impact_snapshot.py
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/typescript_impact_owners.py
+  - maid_runner/core/diff_scope.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/_dependency_index.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/types.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/worktree.py
+  - maid_runner/cli/commands/obligations.py
+  - manifests/128-02-trace-contract-dependents.manifest.yaml
+  - tests/core/test_trace_contract_dependents.py
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/core/test_semantic_imports_and_inventory_reuse.py
+  - tests/core/test_map_typescript_impact_owners.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_trace_typescript_contract_impact.py tests/core/test_trace_contract_dependents.py
+  tests/core/test_compare_semantic_contracts.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_map_typescript_impact_owners.py
