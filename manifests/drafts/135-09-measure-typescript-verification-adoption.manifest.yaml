@@ -1,0 +1,188 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Compare native, first-supported and current TypeScript runs and publish reproducible release checks
+type: feature
+created: '2026-12-24T07:32:42+08:00'
+metadata:
+  status: planning
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - performance
+description: |
+  Completes parent 135-04 after 135-02 through 135-08. Extend the existing
+  checkout measurement tool through the same main signature. Support
+  --suite typescript --repeat 3 with a labeled small smoke mode. Preserve
+  the Python suite, commands, independent tracing and failure conventions.
+  Publish operator instructions in the semantic guide. Do not add a public
+  MAID command or a production performance cache.
+
+  Use local Git objects for first support. Compare ordinary TS gates
+  and exhaustive maximum with 5ed31b25, generated verification and scalar
+  replay with 2c19ee76, and withdrawal and transition replay with 88e1e588.
+  For precise graph work use 1b9b29d4 and for the Kit application use
+  97a4dfe9. Resolve full revisions and confirm loaded runner origins and
+  packaged helpers. Use the same fixture inputs per comparison, including
+  an exhaustive declaration without later disclosure extensions on 130.
+  Generate genuine locks and approved packets under each runner. Keep
+  stable values and IDs separate from paths, versions and fresh digests.
+
+  Measure validate, assess --since HEAD, handoff and deep with comparable
+  flags and real baselines. Include a TS-only supported graph, mixed
+  fallback and the two-root Kit example as current CLI integration controls.
+  Check the six-versus-seven graph selection and distinct graph process
+  count, and distinguish the standalone property from a real consumer
+  build. Widening is valid only for the intended incomplete fixture.
+  Identify non-applicable historical combinations explicitly. Do not
+  run tools from a different release to fill a missing baseline.
+
+  First run a separate untimed calibration in an isolated process for
+  each runner and workload. Observe the real ordered worker requests
+  and responses at the batch boundary without replacing any results.
+  Distinguish submitted cases from the judged prefix through the first
+  failure. Track filtered draws, reduction probes, reproduction and
+  singleton replay separately. Use a control in which the failing case
+  is inside a larger batch. Compare every submitted observation with
+  native execution and reconcile only judged cases to public totals.
+  An approved packet may contain selected witnesses. Neither a report
+  nor a packet contains the complete execution stream. Do not infer
+  intervening draws or probes from those projections. Reject
+  missing, reordered or incomplete captures. Use synthetic data only,
+  retain counts and digests, and keep timed commands uninstrumented.
+
+  For maximum, generated cases, replay and withdrawal compare the
+  runner with a fresh native project build and local Node execution
+  using the same ordered eligible inputs. Compare values, return and
+  post-state, checked and excluded totals, selected-rule results and
+  violation counts. For sampled and replay workloads use approved synthetic
+  inputs and identical trial order. Preserve the distinction between
+  sampling, subset replay and exhaustive checking. Native results are
+  a parity and cost reference only. Separate native build and execution
+  costs from end-to-end MAID verification. Do not assign native timings
+  to MAID-only stages or report a speedup for a missing comparison.
+
+  Use the measurement protocol from 135-08, including three or more paired
+  cold/warm trials, median and spread, memory, process and inventory counts,
+  separate compiler, worker and graph launches, and isolated deep runs.
+  Tie conclusions to actual host, dependencies, flags and approved source.
+  Exercise representative invalidations from 135-06, outside clean timing.
+  Compare the 135-07 resource results separately from diagnostic CLI timings.
+  Keep unsupported runs and failed measurements visible. Reproduce and
+  resolve material regressions before closing the epic. If a fix needs
+  production scope, retain the reproducer and plan that change explicitly
+  before editing. Rerun the affected comparisons and gates after a fix.
+
+  Red starts with the unsupported suite argument in the 135-08 entry
+  point. Require an actual small comparison, not just parser acceptance.
+  Execute the immutable acceptance command separately from maid test.
+  Record compact reproducible commands, observed results, skips and limits
+  in Outcome. Finish with all child locks, real red evidence, independent
+  review, Outcomes and the learning refresh. Run repository validation,
+  tests, assessment and the exact recommended verification in isolation.
+  No automatic release, upload or new TS runtime or knockout producer.
+temptations:
+- risk: Compare different input populations across runtimes.
+  instead: Validate the complete ordered workload and native observations before computing any timings.
+- risk: Hide a compiler launch in an aggregate process count.
+  instead: Count actual worker and compiler invocations separately from supervisors and test launchers.
+- risk: Call a fallback run a precision improvement.
+  instead: Compare the selected owners, reasons, counts and verdicts across revisions before admitting
+    a timing row.
+files:
+  create:
+  - path: tests/performance/test_typescript_verification_adoption.py
+    artifacts:
+    - kind: test_function
+      name: test_typescript_smoke_runs_a_real_native_and_supervised_comparison
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_first_supported_baselines_use_matching_approvals_and_tools
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_generation_and_replay_never_count_as_exhaustive_trials
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_normal_and_mutating_targets_compare_native_post_state_and_results
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_graph_launch_counts_exclude_supervisors_and_test_commands
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_operator_commands_and_python_suite_stay_usable
+      args:
+      - name: tmp_path
+  edit:
+  - path: tools/measure_semantic_adoption.py
+    artifacts:
+    - kind: function
+      name: main
+      args:
+      - name: argv
+        type: Sequence[str] | None
+        default: None
+      returns: int
+  scope:
+  - path: docs/semantic-verification.md
+    reason: Publish setup, baseline mapping, measurement commands, supported interpretations and regression
+      recovery guidance.
+  read:
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/check_typescript_budgets.py
+  - tools/check_semantic_installation.py
+  - tools/semantic_parity.py
+  - tools/sveltekit_pricing.py
+  - docs/reference/examples.rst
+  - docs/agent-retry-protocol.md
+  - pyproject.toml
+  - uv.lock
+  - package.json
+  - package-lock.json
+  - tests/fixtures/sveltekit-pricing/package.json
+  - tests/fixtures/sveltekit-pricing/package-lock.json
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_generation.py
+  - maid_runner/core/typescript_counterexamples.py
+  - maid_runner/core/semantic_invocation.py
+  - maid_runner/core/semantic_reconciliation.py
+  - maid_runner/core/ts_semantic_worker.cjs
+  - maid_runner/core/typescript_transition_evidence.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/replay.py
+  - tests/performance/test_python_verification_baseline.py
+  - tests/performance/test_typescript_verification_budgets.py
+acceptance:
+  tests:
+  - uv run python -m tools.measure_semantic_adoption --suite typescript --repeat 3
+  immutable: true
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_typescript_verification_adoption.py
+  tests/performance/test_python_verification_baseline.py tests/performance/test_typescript_verification_budgets.py

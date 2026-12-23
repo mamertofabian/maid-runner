@@ -1,0 +1,149 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Reproduce the pre-refactor Python workloads with matched cold and warm measurements
+type: feature
+created: '2026-12-24T07:32:41+08:00'
+metadata:
+  status: planning
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - performance
+description: |
+  Python control for parent 135-04 after 135-01 and 135-06. Add a
+  checkout-only benchmark entry point main(argv: Sequence[str] | None =
+  None) -> int. Support --suite python --repeat 3 and a distinct --smoke
+  control. Reuse the 129 fixture and measurement protocol. The public
+  maid benchmark command uses different advisory stages. Preserve it and
+  its output unchanged. Do not introduce a second production verifier.
+
+  Run the candidate and the pre-refactor runner from b5b309a9 on the
+  same machine and matched isolated inputs. Resolve that Git object first
+  and record its full ID. Use local immutable snapshots or explicitly
+  provisioned isolated environments. Never check out over the user's
+  tree, fetch missing history implicitly or substitute the current CLI
+  for the baseline. Pin and verify the actual loaded runner, including
+  workers. The candidate includes approved uncommitted changes. Record
+  its base and content identity. Use the candidate checkout's fixture
+  driver for both runners. The baseline predates tools/semantic_parity.py.
+  Exclude setup, installation, locks and instrumentation from timed runs.
+  Published 129-01 and 129-04 numbers are context, not current measurements.
+
+  Run the eight original workloads. Use maid validate on a disposable
+  maximum, maid assess --since HEAD on the same clean Git corpus for
+  both runners, and the handoff and deep profiles with --no-changed-scope
+  on a genuinely red-locked repaired maximum in a non-Git fixture. Run
+  verify --no-changed-scope --json for faulty maximum, faulty seeded
+  generation and passing withdrawal. Replay the approved original lower-a
+  case after repair via replay ID --json. Leave Node off PATH throughout
+  and observe process starts including indirect launches. Require exact
+  verdicts and counts, expected failure exits and valid packet selection.
+  Record any additional current-tree assessment separately from the
+  matched corpus so growth in manifest inventory is visible.
+
+  For each workload collect at least three independent cold recreations
+  and three immediately paired warm runs per runner. Keep host OS caches,
+  interpreter, generator version, fixtures, flags, CPU allocation and
+  environment comparable. Run deep alone. Report each series as median,
+  minimum and maximum wall seconds and peak RSS with units. Count successful
+  process starts, Node launches, manifest opens and full inventory traversals
+  in separate matched traced runs. Distinguish logical reads from actual
+  file opens. Check the old single-snapshot reuse regression directly.
+  Reject extra Python-only Node startup and repeated inventories. Investigate
+  material slowdowns with isolated repeats and retain all valid samples.
+
+  Bounded JSON must carry run identity, flags, observed status and sample
+  counts without private inputs or raw output. Return 0 for complete valid
+  comparisons, 1 for a failed comparison, 2 for missing prerequisites or
+  invalid invocation. Never count a smoke run, skipped stage, truncated
+  trace or mismatched verdict as a valid measurement. Red begins with
+  the absent tool and a small live Python control. No fragile pytest
+  latency threshold. Run the immutable acceptance command separately
+  from maid test. Record commands, exits, host, versions, spread, counts and
+  findings in the Outcome. Keep raw traces outside measured trees.
+temptations:
+- risk: Time the current executable under two labels.
+  instead: Check the Git object and loaded package location for both interpreters and exercise a wrong-runner
+    control.
+- risk: Compare different assessment corpora or a stale checkout.
+  instead: Freeze the project corpus and vary only the runner. Identify the separate candidate source
+    bytes.
+- risk: Discard slow or failed trials.
+  instead: Expose failures, retain the original series and repeat isolated measurements before interpreting
+    regressions.
+files:
+  create:
+  - path: tools/measure_semantic_adoption.py
+    artifacts:
+    - kind: function
+      name: main
+      args:
+      - name: argv
+        type: Sequence[str] | None
+        default: None
+      returns: int
+  - path: tests/performance/test_python_verification_baseline.py
+    artifacts:
+    - kind: test_function
+      name: test_python_smoke_checks_real_outcomes_without_node
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_matched_runs_disambiguate_runner_identity_and_project_corpus
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_cold_warm_pairs_use_identical_commands_and_distinct_cache_states
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_traced_counts_distinguish_file_opens_from_full_inventory_scans
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_failed_or_missing_measurements_cannot_be_summarized_as_success
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_wrong_runner_and_missing_history_are_explicit
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_timing_summary_preserves_spread_units_and_sample_counts
+      args:
+      - name: tmp_path
+  read:
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/semantic_parity.py
+  - tools/check_pytest_parallel_equivalence.py
+  - manifests/129-01-python-semantic-parity.manifest.yaml
+  - manifests/129-04-reconcile-semantic-observations.manifest.yaml
+  - manifests/130-05-enforce-typescript-verification.manifest.yaml
+  - maid_runner/core/benchmark.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/generated_evidence.py
+  - maid_runner/core/transition_execution.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/replay.py
+  - pyproject.toml
+  - uv.lock
+  - tests/core/test_semantic_imports_and_inventory_reuse.py
+  - tests/cli/test_python_semantic_parity.py
+acceptance:
+  tests:
+  - uv run python -m tools.measure_semantic_adoption --suite python --repeat 3
+  immutable: true
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_python_verification_baseline.py
+  tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_python_semantic_parity.py
