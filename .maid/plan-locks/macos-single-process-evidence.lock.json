@@ -1,0 +1,201 @@
+{
+  "manifest_path": "manifests/macos-single-process-evidence.manifest.yaml",
+  "manifest_hash": "sha256-contract:4241b85632fc90c54a3582b5e7e5151c342d563d168849cd3f62c1750182038b",
+  "test_hashes": {
+    "tests/core/test_macos_single_process_evidence.py": "sha256-pyast:v2:a590f3983d0bcbd350cc7e285acb4614434e08016924c6ff5a399caeb761b3f4"
+  },
+  "created_at": "2026-12-22T16:03:54.890774+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:ad812fa005ab93ba0f8675240cf5b51e40421902f00c5eab6f79ad21e4043e26",
+      "prior_test_hashes": {
+        "tests/core/test_macos_single_process_evidence.py": "sha256-pyast:v2:ee2fe1ef0f641aa9810b77ba8d4e0f1e2f26bc6ce29395f96ac367adb5958b71"
+      },
+      "revised_at": "2026-12-22T16:03:55.810106+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/macos-single-process-evidence.manifest.yaml -> manifests/macos-single-process-evidence.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6e3e31244483a5e7a0e32051bdba5332c218f4d3026eec2d84479bd0c28b3250",
+      "prior_test_hashes": {
+        "tests/core/test_macos_single_process_evidence.py": "sha256-pyast:v2:ee2fe1ef0f641aa9810b77ba8d4e0f1e2f26bc6ce29395f96ac367adb5958b71"
+      },
+      "revised_at": "2026-12-23T01:33:36.506042+00:00",
+      "reason": "Approved external sandbox executable and parent-only SIGINT and SIGTERM regressions including threaded exec replacement and reaping before coordinator exit",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6e3e31244483a5e7a0e32051bdba5332c218f4d3026eec2d84479bd0c28b3250",
+      "prior_test_hashes": {
+        "tests/core/test_macos_single_process_evidence.py": "sha256-pyast:v2:90abc27767f214c3a112ce82003e284869c749ae70194d43dcef473d15413949"
+      },
+      "revised_at": "2026-12-23T01:41:47.372061+00:00",
+      "reason": "Extend approved cancellation regressions to interrupt during launch and direct parallel coverage outside the CLI. Include the isolated coverage scheduling boundary.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:maid_runner/core/artifact_coverage.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T01:41:49.813440+00:00",
+    "commands": [
+      {
+        "command": "python -m pytest -q tests/core/test_macos_single_process_evidence.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/test_macos_single_process_evidence.py::test_worker_status[os.kill(os.getpid(),9)--9]\nFAILED tests/core/test_macos_single_process_evidence.py::test_exact_coverage\nFAILED tests/core/test_macos_single_process_evidence.py::test_unproved_sandbox_never_runs_tests[1]\nFAILED tests/core/test_macos_single_process_evidence.py::test_unproved_sandbox_never_runs_tests[0]\nFAILED tests/core/test_macos_single_process_evidence.py::test_unproved_sandbox_never_runs_tests[-9]\nFAILED tests/core/test_macos_single_process_evidence.py::test_darwin_exact_only\nFAILED tests/core/test_macos_single_process_evidence.py::test_no_persistent_evidence\nFAILED tests/core/test_macos_single_process_evidence.py::test_failed_launcher_is_not_a_detected_mutation\nFAILED tests/core/test_macos_single_process_evidence.py::test_coverage_timeout_discards_evidence\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[main-2]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[main-15]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[thread-2]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[thread-15]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[thread_exec-2]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[thread_exec-15]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[launch-2]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[launch-15]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[coverage-2]\nFAILED tests/core/test_macos_single_process_evidence.py::test_parent_only_cancellation_reaps_worker[coverage-15]\n21 failed, 1 passed, 1 skipped in 2.21s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      "docs/plans/macos-deep-verification-experiments.md"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:arg=command:type=tuple[str, Ellipsis]:default=None",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:arg=environment_overrides:type=Mapping[str, str] | None:default=None",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:arg=environment_removals:type=Sequence[str]:default=()",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:arg=manifest_slug:type=str:default=None",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:arg=project_root:type=Path:default=None",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:kind=method",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:of=KnockoutCommandExecutor",
+      "maid_runner/core/knockout.py:method:KnockoutCommandExecutor.execute:returns=TestRunResult",
+      "maid_runner/core/runtime_evidence.py:function:grouped_evidence_preflight",
+      "maid_runner/core/runtime_evidence.py:function:grouped_evidence_preflight:arg=evidence_mode:type=str:default=None",
+      "maid_runner/core/runtime_evidence.py:function:grouped_evidence_preflight:arg=project_root:type=Path:default=None",
+      "maid_runner/core/runtime_evidence.py:function:grouped_evidence_preflight:kind=function",
+      "maid_runner/core/runtime_evidence.py:function:grouped_evidence_preflight:returns=bool"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/runtime_evidence.py"
+      ],
+      "read": [
+        "maid_runner/core/_runtime_command_executor.py",
+        "tests/core/test_macos_single_process_evidence.py"
+      ],
+      "scope": [
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/artifact_coverage.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/core/runtime_evidence.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "grouped_evidence_preflight",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "evidence_mode",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/knockout.py",
+          "artifacts": [
+            {
+              "kind": "method",
+              "name": "execute",
+              "of": "KnockoutCommandExecutor",
+              "args": [
+                {
+                  "name": "command",
+                  "type": "tuple[str, Ellipsis]"
+                },
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "manifest_slug",
+                  "type": "str"
+                },
+                {
+                  "name": "environment_overrides",
+                  "type": "Mapping[str, str] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "environment_removals",
+                  "type": "Sequence[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "TestRunResult"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/_runtime_command_executor.py",
+        "tests/core/test_macos_single_process_evidence.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/artifact_coverage.py",
+          "reason": "Enter the existing cancellation scope around isolated coverage lanes even outside the CLI."
+        },
+        {
+          "path": "maid_runner/core/_test_command_execution.py",
+          "reason": "Shared strict execution boundary for exact coverage and knockout."
+        },
+        {
+          "path": "maid_runner/core/_artifact_coverage_cache.py",
+          "reason": "Disable persistent read and write on Darwin."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_macos_single_process_evidence.py"
+    ],
+    "validate_commands": [
+      "python -m pytest -q tests/core/test_macos_single_process_evidence.py"
+    ],
+    "acceptance_commands": []
+  }
+}

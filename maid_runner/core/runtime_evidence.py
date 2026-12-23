@@ -1154,6 +1154,9 @@ def _digest_file(digest, path: Path, root: Path) -> None:
 
 def grouped_evidence_preflight(project_root: Path, evidence_mode: str) -> bool:
     """Return whether grouped coverage collection should run for this tree."""
+    if sys.platform == "darwin":
+        # Group preparation and plugin collection do not own their descendants.
+        return False
     root = Path(project_root).resolve()
     conftests = tuple(
         path

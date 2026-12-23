@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import os
 import tempfile
 from collections import Counter
@@ -87,6 +88,9 @@ def _load_artifact_coverage_cache(
     pytest_workers: int | str | None,
     manifest_paths: Sequence[str] | None,
 ):
+    if sys.platform == "darwin":
+        # Require a fresh sandbox capability check and execution.
+        return None
     path = _artifact_coverage_cache_path(
         root,
         _artifact_coverage_cache_key(
@@ -135,6 +139,9 @@ def _store_artifact_coverage_cache(
     pytest_workers: int | str | None,
     manifest_paths: Sequence[str] | None,
 ) -> None:
+    if sys.platform == "darwin":
+        # Require a fresh sandbox capability check and execution.
+        return
     path = _artifact_coverage_cache_path(
         root,
         _artifact_coverage_cache_key(

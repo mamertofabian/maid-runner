@@ -1,0 +1,126 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Run strict single-process Python evidence on macOS without losing knockout signal semantics
+type: feature
+created: '2026-12-22T16:03:55Z'
+description: |
+  On Darwin only, require a bounded runtime check of /usr/bin/sandbox-exec
+  process-fork denial with SIGKILL, including startup and fork and posix_spawn
+  evidence, before launching strict workers. Support direct Python module
+  pytest and coverage commands. Reject unsupported wrappers, missing capability,
+  failed launcher startup and signal termination as infrastructure failures.
+  Preserve original command identity, environment, timeouts and valid pytest
+  exits. Directly supervise a single worker, including cancellation cleanup.
+  Defer interruption until MAID owns the child, then kill and reap on
+  cancellation, including direct parallel coverage and knockout batches.
+  Route deep verification to exact coverage and bypass persistent coverage and
+  knockout evidence reads and writes on Darwin to prevent unchecked reuse.
+  Preserve ordinary commands and existing Linux ownership. Native experiments
+  matched 32 stage outcomes on Darwin. Simulate the external sandbox boundary
+  on Linux and exercise native enforcement on Mac where available.
+temptations:
+- risk: Catchable denial or a failed launcher can count as a detected mutation.
+  instead: Require a startup proof and preserve negative worker status through knockout.
+- risk: Cached or grouped evidence can avoid the strict worker.
+  instead: Use exact runs and bypass both persistent caches on Darwin.
+files:
+  edit:
+  - path: maid_runner/core/runtime_evidence.py
+    artifacts:
+    - kind: function
+      name: grouped_evidence_preflight
+      args:
+      - {name: project_root, type: Path}
+      - {name: evidence_mode, type: str}
+      returns: bool
+  - path: maid_runner/core/knockout.py
+    artifacts:
+    - kind: method
+      name: execute
+      of: KnockoutCommandExecutor
+      args:
+      - {name: command, type: 'tuple[str, Ellipsis]'}
+      - {name: project_root, type: Path}
+      - {name: manifest_slug, type: str}
+      - {name: environment_overrides, type: 'Mapping[str, str] | None', default: 'None'}
+      - {name: environment_removals, type: 'Sequence[str]', default: '()'}
+      returns: TestRunResult
+  scope:
+  - path: maid_runner/core/artifact_coverage.py
+    reason: Enter the existing cancellation scope around isolated coverage lanes even outside the CLI.
+  - path: maid_runner/core/_test_command_execution.py
+    reason: Shared strict execution boundary for exact coverage and knockout.
+  - path: maid_runner/core/_artifact_coverage_cache.py
+    reason: Disable persistent read and write on Darwin.
+  read:
+  - maid_runner/core/_runtime_command_executor.py
+  - tests/core/test_macos_single_process_evidence.py
+validate:
+- python -m pytest -q tests/core/test_macos_single_process_evidence.py
+outcome:
+  status: completed
+  completed_at: '2026-12-23T01:49:23Z'
+  summary: |
+    Darwin strict evidence uses a probed single-process sandbox with pytest
+    completion proof. Deep verification takes the exact path and bypasses
+    persistent evidence. The user ran the packaged implementation on
+    macOS with Python 3.12 and reported 23 passes in 12.34 seconds.
+    The full assessed deep CLI run was on Linux.
+  lessons:
+  - lesson_type: validation-trust
+    summary: |
+      A catchable process denial changes test behavior. Require signal denial
+      and separate pytest outcome proof from stderr and interpreter exit status.
+      Exercise fixture failures, coverage-wrapped assertions and plugin startup.
+    tags: [macos, knockout, coverage]
+    paths: [maid_runner/core/_test_command_execution.py]
+  - lesson_type: test-design
+    summary: |
+      Exercise cancellation with an external executable and send signals
+      only to the coordinator. Check waitpid before coordinator shutdown.
+      Include the launch interval and readiness after interpreter replacement.
+    tags: [cancellation, subprocess]
+    paths: [tests/core/test_macos_single_process_evidence.py]
+  review_notes:
+  - source: independent-implementation-review
+    severity: warning
+    summary: |
+      Addressed unproved launcher exits, fixture failure handling, stderr
+      interference, cancellation during startup and exec, SIGINT reaping,
+      plugin environment preservation and both coverage entry points.
+  - source: cancellation-review
+    severity: warning
+    summary: |
+      Signals during process creation could preempt handle ownership.
+      Deferred cancellation until cleanup and covered direct parallel
+      coverage outside the CLI. All four added cases failed before the fix.
+  - source: supervision-review
+    severity: ready
+    summary: |
+      Independent review found no blockers. Callers that install custom
+      signal handlers remain responsible for cancellation during launch.
+  validation:
+  - command: ["uv", "run", "--no-project", "--python", "3.12", "--with", "jsonschema>=4.25.1", "--with", "pyyaml", "--with", "ruamel-yaml", "--with", "pytest==8.4.2", "--with", "pytest-xdist==3.8.0", "--with", "coverage==7.13.1", "--with", "pytest-cov==7.0.0", "python", "-m", "pytest", "-q", "tests"]
+    status: passed
+    summary: |
+      User-reported native macOS run on 2026-12-23 in the extracted revision 4
+      package with PYTHONPATH set to its root. All 23 focused cases passed
+      in 12.34 seconds, including real sandbox enforcement and cancellation.
+  - command: [uv, run, python, -m, pytest, -q, tests/core/test_macos_single_process_evidence.py]
+    status: passed
+    summary: 22 passed on Linux including 10 cancellation cases. One native Darwin skip. Revision 4 captured 21 red failures with implementation stashed.
+  - command: [uv, run, maid, validate]
+    status: passed
+    summary: All 395 active manifests passed. Behavioral and implementation gates and the focused manifest test passed.
+  - command: [uv, run, maid, test]
+    status: failed
+    summary: |
+      342 of 343 commands passed. Three detached descendant cleanup tests
+      also failed on v2.30.1. This kernel lacks the proc task children file.
+  - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 6ce9a25f]
+    status: passed
+    summary: All 11 assessed stages passed in isolation. Concurrent verification previously detected changing project inputs.
