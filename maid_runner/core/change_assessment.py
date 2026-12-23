@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
+import os
+import subprocess
 from enum import Enum
 from pathlib import Path
 import re
@@ -11,18 +14,78 @@ import yaml
 
 from maid_runner.core.chain import _INACTIVE_MANIFEST_DIR_NAMES
 from maid_runner.core.coverage_recommendation import recommend_coverage
-from maid_runner.core.diff_scope import DiffScopeBaseline, collect_diff_scope
+from maid_runner.core.diff_scope import (
+    DiffScopeBaseline,
+    DiffScopeError,
+    collect_diff_scope,
+)
+from .worktree import _passive_discovery, _single_merge_head_exists
 
 
-def _contract_impact(root, manifest_dir, baseline):
+@contextmanager
+def _assessment_inputs(root, baseline):
+    """Use one immutable comparison from directory inference through reporting."""
+    from .contract_changes import _resolve, _git
+
+    def resolve():
+        try:
+            repository = Path(
+                os.fsdecode(
+                    _git(root, "rev-parse", "--show-toplevel").removesuffix(b"\n")
+                )
+            )
+            return _resolve(repository, _effective_baseline(root, baseline))
+        except (ValueError, subprocess.SubprocessError) as exc:
+            raise DiffScopeError("Invalid or unavailable assessment baseline") from exc
+
+    with _passive_discovery(root) as signals:
+        if baseline.source == "worktree":
+            yield baseline, signals
+            return
+        commit = resolve()
+        yield DiffScopeBaseline("since", commit), signals
+        if resolve() != commit:
+            raise DiffScopeError("Assessment baseline moved during discovery")
+
+
+def _effective_baseline(root, baseline):
+    if baseline == DiffScopeBaseline("since", "HEAD") and _single_merge_head_exists(
+        root
+    ):
+        return DiffScopeBaseline("since", "MERGE_HEAD")
+    return baseline
+
+
+def _baseline_identity(root, baseline):
+    """The tip of a branch can move without moving its merge base."""
+    from .contract_changes import _resolve, _ERRORS
+
+    if not baseline:
+        return None
+    try:
+        effective = _effective_baseline(root, baseline)
+        requested = DiffScopeBaseline("since", baseline.commitish)
+        tip = _resolve(root, requested)
+        if effective == requested:
+            return tip, tip
+        if effective.source == "base-ref":
+            effective = DiffScopeBaseline("base-ref", tip)
+        return tip, _resolve(root, effective)
+    except _ERRORS:
+        return None
+
+
+def _contract_impact(root, manifest_dir, baseline, *, resolve=None, reuse=None):
     from .contract_changes import compare_semantic_contracts
-    from .contract_impact import trace_contract_dependents
+    from .contract_impact import _trace
 
     folder = Path(manifest_dir)
     if folder.is_absolute() and folder.is_relative_to(root.resolve()):
         folder = folder.relative_to(root.resolve())
-    comparison = compare_semantic_contracts(root, folder.as_posix(), baseline)
-    return trace_contract_dependents(root, folder.as_posix(), comparison)
+    comparison = compare_semantic_contracts(
+        root, folder.as_posix(), _effective_baseline(root, baseline)
+    )
+    return _trace(root, folder.as_posix(), comparison, resolve=resolve, reuse=reuse)
 
 
 class AssessmentTier(str, Enum):
@@ -107,6 +170,11 @@ def assess_change_signals(
 ) -> ChangeSignalSummary:
     """Collect diff-scope and risk-v1 evidence for an explicit baseline."""
     root = project_root.resolve()
+    with _assessment_inputs(root, baseline) as (pinned, signals):
+        return _signals(root, pinned, manifest_dir, signals)
+
+
+def _signals(root, baseline, manifest_dir, signals):
     diff = collect_diff_scope(root, baseline)
     all_changed_paths = tuple(sorted({*diff.created, *diff.edited, *diff.deleted}))
     non_generated_paths = tuple(
@@ -149,6 +217,10 @@ def assess_change_signals(
         if candidate.path in changed_set
     )
 
+    # Unresolved importers elsewhere can affect a changed provider's
+    # fan-in. Omitting executable evidence must never lower the tier.
+    if signals and material_paths:
+        risk_priorities += ("high",)
     return ChangeSignalSummary(
         changed_paths=changed_paths,
         sensitive_paths=tuple(

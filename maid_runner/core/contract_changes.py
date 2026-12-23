@@ -131,22 +131,40 @@ def _resolve(root, baseline):
     return commit
 
 
-def _historical(root, commit, select, folder=None):
+def _historical(
+    root, commit, select, folder=None, *, file_limit=None, strict_modes=False
+):
     """Use immutable blob IDs. No checkout, smudge filters or working-tree imports."""
     tree = _git(
-        root, "ls-tree", "-rz", commit, *(() if folder is None else ("--", folder))
+        root,
+        "ls-tree",
+        "-rtz" if strict_modes else "-rz",
+        commit,
+        *(() if folder is None else ("--", folder)),
     )
     entries = []
+    seen = set()
     for row in tree.split(b"\0"):
         if not row:
             continue
         meta, raw = row.split(b"\t", 1)
         name = _safe(raw.decode())
-        if not select(name):
-            continue
         mode, kind, oid = meta.split()
-        if mode not in (b"100644", b"100755") or kind != b"blob":
+        if strict_modes:
+            if name.encode() != raw or name in seen:
+                raise ValueError("Ambiguous tree entry")
+            seen.add(name)
+            if (mode, kind) == (b"040000", b"tree"):
+                continue
+        selected = select(name)
+        if (strict_modes or selected) and (
+            mode not in (b"100644", b"100755") or kind != b"blob"
+        ):
             raise ValueError("Unsupported Git entry")
+        if not selected:
+            continue
+        if file_limit is not None and len(entries) >= file_limit:
+            raise ValueError("Snapshot file limit")
         entries.append((name, oid))
     if not entries:
         return {}
@@ -311,18 +329,18 @@ def compare_semantic_contracts(
         # Equality avoids the second inventory only after validating ownership.
         if prior != live:
             new = _endpoints(_active(folder, live))
-            for key in sorted(old.keys() | new.keys()):
-                before, after = old.get(key), new.get(key)
-                if before != after:
-                    kind = (
-                        "added"
-                        if not before
-                        else "removed" if not after else "modified"
-                    )
-                    changes.append(ContractChange(kind, before, after))
+            changes.extend(_endpoint_changes(old, new))
         reason = "contract-input-drift"
         if live == _manifest_blobs(root, folder):
             return ContractComparison(commit, current, tuple(changes), ())
     except _ERRORS:
         pass
     return ContractComparison(commit, current, tuple(changes), (reason,))
+
+
+def _endpoint_changes(old, new):
+    for key in sorted(old.keys() | new.keys()):
+        before, after = old.get(key), new.get(key)
+        if before != after:
+            kind = "added" if not before else "removed" if not after else "modified"
+            yield ContractChange(kind, before, after)

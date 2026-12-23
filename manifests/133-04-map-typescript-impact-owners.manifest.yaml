@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Connect declared TypeScript owners, reads and executable Vitest targets on one snapshot
 type: feature
-created: '2026-12-23T12:03:04+08:00'
+created: '2026-12-23T06:16:26Z'
 metadata:
-  status: planning
   priority: high
   epic: 133-00-typescript-contract-impact
   tags:
@@ -118,9 +120,14 @@ files:
       name: test_acceptance_only_edge_selects_the_owner_without_authorizing_execution
       args:
       - name: tmp_path
+  scope:
+  - path: maid_runner/core/typescript_impact_snapshot.py
+    reason: Expose private root-independent integrity checks for offline edge construction while retaining distinct snapshot identities.
   read:
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/core/test_resolve_typescript_impact_imports.py
+  - tests/core/test_inventory_typescript_impact_inputs.py
   - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
-  - maid_runner/core/typescript_impact_snapshot.py
   - maid_runner/core/typescript_impact_resolution.py
   - maid_runner/core/contract_impact.py
   - maid_runner/core/contract_changes.py
@@ -142,5 +149,46 @@ files:
   - tests/core/test_grouped_command_failure_projection.py
   - tests/core/test_test_runner.py
 validate:
-- uv run python -m pytest -q tests/core/test_map_typescript_impact_owners.py tests/core/test_trace_contract_dependents.py
-  tests/core/test_acceptance_command_integrity.py tests/core/test_grouped_command_failure_projection.py tests/core/test_test_runner.py
+- uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_map_typescript_impact_owners.py tests/core/test_trace_contract_dependents.py tests/core/test_acceptance_command_integrity.py tests/core/test_grouped_command_failure_projection.py tests/core/test_test_runner.py
+outcome:
+  status: completed
+  summary: Mapped present effective outputs, reads, validation filters and acceptance dependencies
+    to deterministic snapshot-local edges without executing commands.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise distinct owner sets, disappearing directory members and the runner's actual
+      hidden and substring selection.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent probes confirmed full and partial replacement, custom directories and actual
+      Vitest selection. Resolved trailing-slash, retired declaration and hidden-source gaps.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/core/test_resolve_typescript_impact_imports.py
+    - tests/core/test_inventory_typescript_impact_inputs.py
+    - tests/core/test_map_typescript_impact_owners.py
+    - tests/core/test_trace_contract_dependents.py
+    - tests/core/test_acceptance_command_integrity.py
+    - tests/core/test_grouped_command_failure_projection.py
+    - tests/core/test_test_runner.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/133-04-map-typescript-impact-owners.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T14:27:08+08:00'

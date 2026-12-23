@@ -1,0 +1,685 @@
+{
+  "manifest_path": "manifests/133-05-trace-typescript-contract-impact.manifest.yaml",
+  "manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+  "test_hashes": {
+    "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+    "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+    "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+    "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+    "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5"
+  },
+  "created_at": "2026-12-23T06:29:11.464124+00:00",
+  "revision": 20,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:19c2dc4f49069f7d179d4f00529a1e53a518f7fc06c04137a1c8c172bb2a0392",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:1595eccb52369a56b24d95d42b3f82ec7ccd48518349266c1fe33c706e775670"
+      },
+      "revised_at": "2026-12-23T06:29:28.725083+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/133-05-trace-typescript-contract-impact.manifest.yaml -> manifests/133-05-trace-typescript-contract-impact.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:1595eccb52369a56b24d95d42b3f82ec7ccd48518349266c1fe33c706e775670"
+      },
+      "revised_at": "2026-12-23T06:34:20.964838+00:00",
+      "reason": "Refresh fallback owners on drift, verify actual commit type and separate resolution changes from ordinary edits",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:8392170562ce14641293507f00e5df0f938516b66f34162390a15079ba5962e0"
+      },
+      "revised_at": "2026-12-23T06:37:47.277408+00:00",
+      "reason": "Bind Vite configuration bytes and recheck endpoint inventories before returning empty impact",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:c9c1628a6647393e1551140519fff8550130fa09b4396b482dc9194733eb4c49"
+      },
+      "revised_at": "2026-12-23T06:42:07.402479+00:00",
+      "reason": "Distinguish inherited resolver inputs and preserve uncertain JSONC changes on an empty semantic comparison",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:c8bdf84886c5511e96c2a50bc7aeac0bd96fb0cee944430bcf362706634518e7"
+      },
+      "revised_at": "2026-12-23T06:46:29.157968+00:00",
+      "reason": "Widen for executable resolver config and revalidate live paths after empty-graph comparison",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:458565c8b546ab4eb8182f68417d75d230aab1ea70daa944831fdeddded49f1d"
+      },
+      "revised_at": "2026-12-23T06:50:56.567214+00:00",
+      "reason": "Ensure independent resolver changes cannot lose consumers beside a semantic edit",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:dbbe67a116a00ba9bc682d0f3678871bec54c73b68ac9a0ebef3b37f95d84671"
+      },
+      "revised_at": "2026-12-23T06:56:46.874802+00:00",
+      "reason": "Require complete referenced project config inputs before reporting empty TypeScript impact",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:6614269125209fa56626801823c56a36a7b29bd324d2e62f0eab10fc5b49c6df"
+      },
+      "revised_at": "2026-12-23T07:02:31.245759+00:00",
+      "reason": "Check hidden alias candidates and nearer test installs before concluding resolution equivalence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:fef40f15c0d1d70679359ee8e4ba818a1947109f4d58214f9910b5bb5cb05a4e"
+      },
+      "revised_at": "2026-12-23T07:07:45.586983+00:00",
+      "reason": "Require closed relative and package targets for empty resolution evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:509645fcb6566e626dd9c6dcf0d3f4e5d241c8e64a90f85a20d5402245172512"
+      },
+      "revised_at": "2026-12-23T07:14:32.763368+00:00",
+      "reason": "Guard no-compiler equivalence with parsed module syntax and a closed configuration profile",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:028bae7025fa63c5516ed18ff1fc0805d29270a27f054f8745afeae84874c572"
+      },
+      "revised_at": "2026-12-23T07:20:15.252614+00:00",
+      "reason": "Reject implicit type lookup and preserve formatting-only behavior for supported self-exports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:16e617666bb54dc9dbb9e06840d801da74aa4c06f5b4596c507ed284da089743"
+      },
+      "revised_at": "2026-12-23T07:26:51.344691+00:00",
+      "reason": "Close passive equivalence over inherited config, compiler path overrides and Vitest imports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:c0f52bc6976e7e242759892cfa3535a6f0cc7ad14d075a49fcc3dde3e9faa8dd"
+      },
+      "revised_at": "2026-12-23T07:35:29.783054+00:00",
+      "reason": "Reject ambient TypeScript library overrides and check installed Vitest bytes on empty and nonempty comparisons",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:677e1b37493c46674af541c96af748c3102ee559c954172fd16122734529cf53"
+      },
+      "revised_at": "2026-12-23T07:40:26.473049+00:00",
+      "reason": "Preserve no-compiler formatting neutrality for unrelated fixture JSON and relative-only projects using a root baseUrl",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:e8412837c6d1e0d4db39e34ff8f24e41e718f629ebc2c5b644cf1fd45c8198f9"
+      },
+      "revised_at": "2026-12-23T07:45:43.491615+00:00",
+      "reason": "Preserve empty-delta neutrality for bounded literal paths, exact exports with wildcard alternatives and unrelated null subpaths",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:b47c7c71cb5eeb11e9012c5f97715f7fb7e54c17d4bab8e95ac1dd96f6bc370b"
+      },
+      "revised_at": "2026-12-23T07:50:34.260002+00:00",
+      "reason": "Treat comments in otherwise supported Vitest named imports as formatting",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:5a886636fa4b7cfdeeb43c4dfbb2a9492578e0144ace8041737f06962feb5fa0"
+      },
+      "revised_at": "2026-12-23T07:55:10.859914+00:00",
+      "reason": "Check live installed boundaries after comparing both snapshot resolution signals",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:22cac748248076268f132239aa28fbbee5469d1ae2e81d0a490c1f21e023b7f7"
+      },
+      "revised_at": "2026-12-23T08:01:07.853625+00:00",
+      "reason": "Keep formatting neutral for workspace self exports, bounded inherited configuration and valid import spellings",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b21837d86c1974ff98a33d131fce9921adf4bfb3b0db0204eb2a545b6c5e9a9e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:0a31620a9ac93b5a3231f7326bf8f010f9d1b5aaf09c1cb11cdfb444dabdd811"
+      },
+      "revised_at": "2026-12-23T08:07:15.375954+00:00",
+      "reason": "Validate inherited path substitutions against the effective baseUrl inside each project",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T08:08:06.029113+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_trace_contract_dependents.py tests/core/test_compare_semantic_contracts.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_map_typescript_impact_owners.py",
+        "exit_code": 1,
+        "output_tail": "                    if mode == \"export-exact\":\n                        spec = \"fixture/core\"\n                        exports = {\"./*\": \"./src/*.ts\", \"./core\": \"./src/p.ts\"}\n                    _json(r, \"package.json\", dict(pkg, exports=exports))\n                    _put(r, \"src/a.ts\", _src(\"a\", f\"import {{p}} from '{spec}';\", \"p(x)\"))\n                _json(r, \"tsconfig.json\", config)\n            _commit(r)\n            (r / M).write_text(\"# format only\\n\" + (r / M).read_text())\n            with pytest.MonkeyPatch.context() as mp:\n                mp.setattr(subprocess, \"Popen\", guard)\n                clean = _trace(r)\n>           assert not clean.full_scope and not clean.owners, mode\nE           AssertionError: export-paths-with-base\nE           assert (not True)\nE            +  where True = ContractImpact(comparison=ContractComparison(baseline_commit='c28a4a3fab166c0c85523742de6cba7cab337abb', current_diges...a5f0ccca8ec6f9d1e0c8c7416cfbf4fe9e4c47d665bed2f2c', full_scope=True, widening_reasons=('incomplete-dependency-graph',)).full_scope\n\ntests/core/test_trace_typescript_contract_impact.py:882: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_trace_typescript_contract_impact.py::test_empty_and_python_only_comparisons_never_start_typescript\n1 failed, 69 passed in 50.48s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/test_trace_typescript_contract_impact.py:test_alias_retarget_and_new_resolution_candidates_change_graph_identity",
+      "tests/core/test_trace_typescript_contract_impact.py:test_alias_retarget_and_new_resolution_candidates_change_graph_identity:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_alias_retarget_and_new_resolution_candidates_change_graph_identity:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_behavioral_requirement_only_reaches_the_diamond_cycle_and_tail",
+      "tests/core/test_trace_typescript_contract_impact.py:test_behavioral_requirement_only_reaches_the_diamond_cycle_and_tail:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_behavioral_requirement_only_reaches_the_diamond_cycle_and_tail:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_current_to_baseline_crossings_do_not_lose_unowned_hops",
+      "tests/core/test_trace_typescript_contract_impact.py:test_current_to_baseline_crossings_do_not_lose_unowned_hops:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_current_to_baseline_crossings_do_not_lose_unowned_hops:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_empty_and_python_only_comparisons_never_start_typescript",
+      "tests/core/test_trace_typescript_contract_impact.py:test_empty_and_python_only_comparisons_never_start_typescript:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_empty_and_python_only_comparisons_never_start_typescript:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_incomplete_mixed_or_ambiguous_history_widens_both_sides",
+      "tests/core/test_trace_typescript_contract_impact.py:test_incomplete_mixed_or_ambiguous_history_widens_both_sides:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_incomplete_mixed_or_ambiguous_history_widens_both_sides:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_ownerless_paths_can_cross_from_deleted_to_new_edges",
+      "tests/core/test_trace_typescript_contract_impact.py:test_ownerless_paths_can_cross_from_deleted_to_new_edges:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_ownerless_paths_can_cross_from_deleted_to_new_edges:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_removed_edges_and_new_contracts_retain_historical_paths",
+      "tests/core/test_trace_typescript_contract_impact.py:test_removed_edges_and_new_contracts_retain_historical_paths:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_removed_edges_and_new_contracts_retain_historical_paths:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_renamed_owners_and_multi_output_successors_reach_current_consumers",
+      "tests/core/test_trace_typescript_contract_impact.py:test_renamed_owners_and_multi_output_successors_reach_current_consumers:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_renamed_owners_and_multi_output_successors_reach_current_consumers:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_stable_reasons_deduplicate_shared_owners_without_claiming_calls",
+      "tests/core/test_trace_typescript_contract_impact.py:test_stable_reasons_deduplicate_shared_owners_without_claiming_calls:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_stable_reasons_deduplicate_shared_owners_without_claiming_calls:kind=test_function",
+      "tests/core/test_trace_typescript_contract_impact.py:test_stale_index_equal_stat_edits_and_forged_comparisons_cannot_narrow",
+      "tests/core/test_trace_typescript_contract_impact.py:test_stale_index_equal_stat_edits_and_forged_comparisons_cannot_narrow:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_typescript_contract_impact.py:test_stale_index_equal_stat_edits_and_forged_comparisons_cannot_narrow:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_trace_typescript_contract_impact.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/core/_dependency_index.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/worktree.py",
+        "manifests/128-02-trace-contract-dependents.manifest.yaml",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "tests/core/test_map_typescript_impact_owners.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py",
+        "tests/core/test_trace_contract_dependents.py"
+      ],
+      "scope": [
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_trace_typescript_contract_impact.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_behavioral_requirement_only_reaches_the_diamond_cycle_and_tail",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_removed_edges_and_new_contracts_retain_historical_paths",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_renamed_owners_and_multi_output_successors_reach_current_consumers",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ownerless_paths_can_cross_from_deleted_to_new_edges",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stable_reasons_deduplicate_shared_owners_without_claiming_calls",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_alias_retarget_and_new_resolution_candidates_change_graph_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_index_equal_stat_edits_and_forged_comparisons_cannot_narrow",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_incomplete_mixed_or_ambiguous_history_widens_both_sides",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_and_python_only_comparisons_never_start_typescript",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_current_to_baseline_crossings_do_not_lose_unowned_hops",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/_dependency_index.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/cli/commands/obligations.py",
+        "manifests/128-02-trace-contract-dependents.manifest.yaml",
+        "tests/core/test_trace_contract_dependents.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py",
+        "tests/core/test_map_typescript_impact_owners.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/contract_impact.py",
+          "reason": "Compose two complete TS inventories into the existing reverse walk, serialize deterministic reasons, recheck graph inputs and widen conservatively."
+        },
+        {
+          "path": "maid_runner/core/contract_changes.py",
+          "reason": "Share exact-byte active inventory and pinned comparison internals for validating seeds without re-resolving refs."
+        },
+        {
+          "path": "maid_runner/core/change_assessment.py",
+          "reason": "Keep existing CLI and saved-report consumers on the conservative path until their integration contract activates precise selection."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_inventory_typescript_impact_inputs.py",
+      "tests/core/test_map_typescript_impact_owners.py",
+      "tests/core/test_resolve_typescript_impact_imports.py",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py",
+      "tests/core/test_trace_contract_dependents.py",
+      "tests/core/test_trace_typescript_contract_impact.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_trace_contract_dependents.py tests/core/test_compare_semantic_contracts.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_map_typescript_impact_owners.py"
+    ],
+    "acceptance_commands": []
+  }
+}

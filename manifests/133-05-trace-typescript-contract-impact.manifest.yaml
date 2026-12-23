@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Trace TypeScript consumers through both inventories using the existing reverse walk
 type: feature
-created: '2026-12-23T12:03:05+08:00'
+created: '2026-12-23T06:29:28Z'
 metadata:
-  status: planning
   priority: high
   epic: 133-00-typescript-contract-impact
   tags:
@@ -87,8 +89,7 @@ temptations:
 - risk: Invoke a bounded-depth dependency index and call the result complete.
   instead: Assert the distant tail, cycle, diamond and disconnected control on real Git snapshots.
 - risk: Trace the new provider only through current consumers.
-  instead: Test a removed edge, a first contract on an existing source and a chain spanning old and new owner
-    relationships.
+  instead: Test a removed edge, a first contract on an existing source and a chain spanning old and new owner relationships.
 - risk: Reuse a graph after an unchanged timestamp or stale comparison.
   instead: Recompute authority from pinned manifests and content identities, then widen on drift.
 files:
@@ -137,15 +138,14 @@ files:
       - name: tmp_path
   scope:
   - path: maid_runner/core/contract_impact.py
-    reason: Compose two complete TS inventories into the existing reverse walk, serialize deterministic reasons,
-      recheck graph inputs and widen conservatively.
+    reason: Compose two complete TS inventories into the existing reverse walk, serialize deterministic reasons, recheck graph inputs and widen conservatively.
   - path: maid_runner/core/contract_changes.py
-    reason: Share exact-byte active inventory and pinned comparison internals for validating seeds without
-      re-resolving refs.
+    reason: Share exact-byte active inventory and pinned comparison internals for validating seeds without re-resolving refs.
   - path: maid_runner/core/change_assessment.py
-    reason: Keep existing CLI and saved-report consumers on the conservative path until their integration contract
-      activates precise selection.
+    reason: Keep existing CLI and saved-report consumers on the conservative path until their integration contract activates precise selection.
   read:
+  - tests/core/test_resolve_typescript_impact_imports.py
+  - tests/core/test_inventory_typescript_impact_inputs.py
   - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
   - maid_runner/core/typescript_impact_snapshot.py
   - maid_runner/core/typescript_impact_resolution.py
@@ -165,5 +165,51 @@ files:
   - tests/core/test_semantic_imports_and_inventory_reuse.py
   - tests/core/test_map_typescript_impact_owners.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_trace_typescript_contract_impact.py tests/core/test_trace_contract_dependents.py
-  tests/core/test_compare_semantic_contracts.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_map_typescript_impact_owners.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_trace_contract_dependents.py tests/core/test_compare_semantic_contracts.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_map_typescript_impact_owners.py
+outcome:
+  status: completed
+  summary: Trace candidate owners across independent Git and worktree imports, read and test edges,
+    continuations and unique owner successors. A provider requirement alone reaches six of seven
+    owners. Incomplete graphs widen.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise old-only and new-only edges together. Pair a formatting-only comparison with
+      an actual contract edit on the same fixture, including inherited aliases and shadow candidates.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge after checking cross-snapshot traversal, compiler-free
+      formatting neutrality, inherited configuration and conservative fallback. Revisions covered
+      ambient tools and libraries, fallback identities, alias retargets and discovery drift.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_resolve_typescript_impact_imports.py
+    - tests/core/test_inventory_typescript_impact_inputs.py
+    - tests/core/test_trace_typescript_contract_impact.py
+    - tests/core/test_trace_contract_dependents.py
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/core/test_semantic_imports_and_inventory_reuse.py
+    - tests/core/test_map_typescript_impact_owners.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/133-05-trace-typescript-contract-impact.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T16:11:41+08:00'

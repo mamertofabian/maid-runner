@@ -507,6 +507,9 @@ def _run_verify(
         _exit_manifest_chain_cache_scope,
     )
 
+    from maid_runner.core.contract_impact import _ImpactRun
+
+    reuse = _ImpactRun()
     chain_outermost = _enter_manifest_chain_cache_scope()
     try:
         from maid_runner.core.chain import get_cached_manifest_chain
@@ -559,7 +562,11 @@ def _run_verify(
             policy = _RequirementRun(
                 root, manifests, profile, explicit_stages, tuple(stages)
             )
-        from maid_runner.core.change_assessment import _contract_impact
+        from maid_runner.core.change_assessment import (
+            _contract_impact,
+            _baseline_identity,
+        )
+        from maid_runner.core.contract_impact import _fallback_identity
         from maid_runner.core.diff_scope import DiffScopeBaseline
 
         baseline = None
@@ -572,11 +579,32 @@ def _run_verify(
             file_tracking_scope=file_tracking_scope,
             plan_lock_scope=plan_lock_scope,
         )
+        # Source graph equality alone says nothing about plan locks or
+        # other project files excluded from compiler input discovery.
+        guard_project = bool(baseline or scoped) and any(
+            spec.path.lower().endswith((".ts", ".mts", ".cts", ".tsx"))
+            for manifest in active
+            for spec in manifest.all_file_specs
+        )
+        before_project = _fallback_identity(root) if guard_project else None
+        ref_state = _baseline_identity(root, baseline) if guard_project else None
         impact = (
-            _contract_impact(root, manifest_dir, baseline)
+            _contract_impact(
+                root,
+                manifest_dir,
+                baseline,
+                resolve=capture.resolve_graph if capture else None,
+                reuse=reuse,
+            )
             if baseline or scoped
             else None
         )
+        if guard_project and impact:
+            from maid_runner.core.typescript_impact_resolution import (
+                _verification_tools,
+            )
+
+            tool_state = _verification_tools(root, impact.full_scope)
         if impact and (impact.owners or impact.full_scope):
             # Aggregated caches cannot certify per-owner invalidation.
             no_cache = True
@@ -636,7 +664,25 @@ def _run_verify(
                     impact.full_scope and (not impact.owners or not impact.graph_digest)
                 ):
                     message = "Dependent verification unavailable"
-                elif impact != _contract_impact(root, manifest_dir, baseline):
+                elif impact != _contract_impact(
+                    root, manifest_dir, baseline, reuse=reuse
+                ) or (
+                    guard_project
+                    and (
+                        not before_project
+                        or before_project != _fallback_identity(root)
+                        or not tool_state
+                        or tool_state != _verification_tools(root, impact.full_scope)
+                        or ref_state != _baseline_identity(root, baseline)
+                        or (
+                            impact.comparison.baseline_commit is not None
+                            and (
+                                ref_state is None
+                                or ref_state[1] != impact.comparison.baseline_commit
+                            )
+                        )
+                    )
+                ):
                     message = "Contract impact changed during verification"
                 else:
                     message = None
@@ -647,6 +693,7 @@ def _run_verify(
                     result = replace(result, stages=(*result.stages, failure))
         return result
     finally:
+        reuse.clear()
         _exit_manifest_chain_cache_scope(chain_outermost)
 
 
@@ -709,6 +756,15 @@ def _run_verify_cached(
                 widening=test_scope_widening,
             )
 
+        if capture is not None and impact and not impact.full_scope and capture.graph:
+            capture.record_scope(
+                root,
+                test_manifest_paths,
+                impact,
+                test_scope,
+                file_tracking_scope,
+                plan_lock_scope,
+            )
         if impact and test_manifest_paths is not None:
             if impact.full_scope:
                 test_manifest_paths = None

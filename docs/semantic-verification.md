@@ -149,3 +149,31 @@ execution occurred. Keep snapshots private unless disclosure has been
 approved for synthetic local data. This profile covers one final state
 per invocation. It excludes classes, proxies, nested records, async work,
 transaction histories and generated transition sampling.
+
+## Recheck TypeScript consumers
+
+The [contract impact example](reference/examples.rst#typescript-contract-impact)
+changes only a provider's behavioral requirement. MAID compares the pinned
+Git tree with the working tree, follows dependencies in both directions
+across continuing files, and adds reachable owners to the ordinary task.
+A test import, re-export or declared read can make an owner a candidate.
+An import alone does not prove that a call ran. An acceptance dependency
+can select a consumer, but verification runs its declared validation stream.
+Existing write scope and plan locks still apply.
+
+Precise selection currently requires the supported Linux x64 GNU toolchain,
+a local TypeScript 5.9.3 and Vitest 4.1.7 installation matching the pinned
+npm v3 lock and runner dependencies, and compatible static ESM projects.
+Mixed histories, executable configuration, unresolved imports and unsupported
+workspaces widen selection to all active owners or block verification when
+the inventory cannot be established. The graph does not enable multi-file
+semantic execution, Svelte reactivity, runtime coverage or knockout evidence.
+
+A precise TypeScript graph uses version 11 of the obligations report, even
+for a behavioral requirement alone. Inspection recomputes the selection from
+local inputs and the recorded edges without running Node. The label
+`historical-unverified` means the report cannot establish that all edges
+were recorded or that a run occurred. Run live verification for a handoff.
+Successful compiler results can be reused for a final check within one run
+after checking both snapshots, their configuration, owners and installed
+tools again. The next invocation resolves independently.

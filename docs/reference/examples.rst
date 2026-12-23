@@ -1326,3 +1326,182 @@ The supported record has one local alias with exact, flat, mutable
 This exhaustive check excludes generated transitions, nested aliases,
 classes, proxies, asynchronous work, external services, Svelte reactivity
 and DOM behavior.
+
+.. _typescript-contract-impact:
+
+Recheck consumers of a TypeScript contract
+-------------------------------------------
+
+Changing P's required evidence can break a handoff even when no source
+file changed. A imports P through a barrel. B declares P as a read.
+C imports A, B and E. D imports C, and E's test imports D. This gives
+two paths to C and a cycle. U has no path to P. Import edges identify
+possible consumers. They do not establish that a function was called.
+
+Use a trusted MAID Runner checkout on Linux x64 GNU with procfs, Git and
+Node 22.12+ on the 22 line, 24 or 26. Run the following from its root.
+The example uses this checkout's exact npm lock and installed packages.
+Install them in a disposable checkout because npm ci replaces node_modules.
+
+.. code-block:: bash
+
+   uv sync --group dev --extra typescript
+   source .venv/bin/activate
+   npm ci
+
+Run the following Python block in that environment, with the checkout
+as the current directory. It creates one temporary Git repository and runs
+local Vitest offline. The example assumes review of the seven tiny identity
+functions and their tests, followed by approval of the evidence requirement
+for P alone. Each lock captures a real failure before the function is
+corrected. The local commit records a deliberately broken E for comparison.
+
+.. code-block:: python
+
+   import json
+   import os
+   import shutil
+   import subprocess
+   import tempfile
+   from pathlib import Path
+
+   checkout = Path.cwd()
+   os.environ["npm_config_offline"] = "true"
+
+   with tempfile.TemporaryDirectory() as scratch:
+       root = Path(scratch) / "project"
+       root.mkdir()
+
+       def run(*args, code=0):
+           process = subprocess.run(args, cwd=root, text=True, capture_output=True)
+           if process.returncode != code:
+               raise RuntimeError((args, process.stdout, process.stderr))
+           return process.stdout
+
+       def save(name, value):
+           path = root / name
+           path.parent.mkdir(parents=True, exist_ok=True)
+           path.write_text(value if isinstance(value, str) else json.dumps(value))
+
+       def commit():
+           run("git", "add", ".")
+           run("git", "-c", "user.name=Example", "-c", "user.email=dev@example.org",
+               "commit", "-qm", "Example comparison point")
+
+       run("git", "init", "-q")
+       save(".gitignore", "node_modules/\n.maid/\n")
+       shutil.copytree(checkout / "node_modules", root / "node_modules",
+                       symlinks=True, ignore=shutil.ignore_patterns(".vite", ".cache"))
+       deps = {"typescript": "5.9.3", "vitest": "4.1.7"}
+       package = dict(name="fixture", private=True, type="module", devDependencies=deps)
+       save("package.json", package)
+       lock = json.loads((checkout / "package-lock.json").read_text())
+       lock["name"] = "fixture"
+       lock["packages"][""] = dict(name="fixture", devDependencies=deps)
+       save("package-lock.json", lock)
+       save("tsconfig.json", dict(compilerOptions=dict(
+           target="ES2022", module="NodeNext", moduleResolution="NodeNext",
+           strict=True, noEmit=True, types=[]), include=["**/*.ts"]))
+
+       def owner(n):
+           return f"manifests/{n}.manifest.yaml"
+
+       def source(n, expression, imports=""):
+           save(f"src/{n}.ts", imports + f"""
+           export function {n}(x: number): number {{return {expression};}}
+           """)
+
+       def approve(n, *operation):
+           source(n, "x+1")
+           run("maid", "plan", *operation, owner(n))
+           evidence = json.loads((root / f".maid/plan-locks/{n}.lock.json").read_text())
+           assert evidence["red_evidence"]["red"]
+           source(n, "x")
+
+       save("src/bridge.ts", "export {p} from './p.js'")
+       for n in "pabcdeu":
+           test = f"tests/{n}.test.ts"
+           imports = "import {d} from '../src/d.js';" if n == "e" else ""
+           extra = "expect(d(1)).toBe(1);" if n == "e" else ""
+           save(test, f"""
+           import {{test,expect}} from 'vitest';
+           import {{{n}}} from '../src/{n}.js';
+           {imports}
+           test('{n}',()=>{{expect({n}(1)).toBe(1);{extra}}});
+           """)
+           read = [test] + {"p": ["src/bridge.ts"], "b": ["src/p.ts"]}.get(n, [])
+           fn = dict(kind="function", name=n, returns="number",
+                     args=[dict(name="x", type="number")])
+           create = [dict(path=f"src/{n}.ts", artifacts=[fn])]
+           save(owner(n), dict(schema="2", type="feature", goal=f"Check {n}",
+                files=dict(create=create, read=read), validate=[f"npx vitest run {test}"]))
+           approve(n, "lock")
+
+       source("a", "p(x)", "import {p} from './bridge.js';")
+       source("c", "b(a(x))", "import {a} from './a.js'; import {b} from './b.js'; import './e.js';")
+       source("d", "c(x)", "import {c} from './c.js';")
+       source("e", "x+1")  # Pre-existing failing consumer
+       commit()
+
+       import yaml
+       provider = yaml.safe_load((root / owner("p")).read_text())
+       provider["verification"] = dict(require=["behavioral"])
+       save(owner("p"), provider)
+       approve("p", "revise", "--reason", "Require behavioral evidence")
+       assert run("git", "diff", "--name-only").strip() == owner("p")
+
+       def assess():
+           return json.loads(run("maid", "assess", "--since", "HEAD", "--json"))
+
+       assessment = assess()
+       impact = assessment["contract_impact"]
+       six = sorted(owner(n) for n in "pabcde")
+       assert impact["owners"] == six and not impact["full_scope"]
+       print(six, assessment["verify_command"])
+       handoff = ["maid", "verify", "--profile", "handoff",
+                  "--file-tracking-scope", "task", "--since", "HEAD"]
+       for command in (assessment["verify_argv"], handoff):
+           result = json.loads(run(*command, "--json", code=1))
+           assert "tests" in str(result["findings"]) and "plan_lock" in str(result["passed_stages"])
+       print("blocked E")
+
+       source("e", "x")  # Separate authorization for the repair
+       report = Path(scratch) / "saved.json"
+       report.write_text(run(*handoff, "--summary", "--obligations", owner("p"), "--json"))
+       inspect = ["maid", "obligations", owner("p"), "--report", str(report), "--json"]
+       assert json.loads(run(*inspect))["obligations"]["inspection"] == "historical-unverified"
+       print("repaired")
+
+       source("a", "x")  # Separately authorized removal of A's import
+       run(*inspect, code=2)
+       result = json.loads(run(*handoff, "--json"))
+       assert result["contract_impact"]["owners"] == six
+       assert any("baseline" in r["snapshots"] and "src/a.ts" in r["nodes"]
+                  for r in result["contract_impact"]["reasons"])
+       print("historical edge")
+
+       deps["typescript"] = "^5.9.3"  # Remove exact tool identity
+       save("package.json", package)
+       result = json.loads(run(*handoff, "--json"))
+       fallback = result["contract_impact"]
+       assert fallback["full_scope"] and owner("u") in fallback["owners"]
+       print("full scope", fallback["widening_reasons"])
+
+.. end-impact-example
+
+Expect six candidates, followed by ``blocked E``, ``repaired``,
+``historical edge`` and ``full scope``. The explicit handoff uses
+``maid verify --profile handoff --file-tracking-scope task --since HEAD``
+because the barrel is read-only. Assessment prints its own complete
+command, which can request the deep profile. MAID selects each reachable
+validation once and may batch compatible Vitest commands. A shared
+command still needs evidence for each required owner.
+
+The separate edits to E and A require their own write authority.
+Rechecking consumers never grants it. Removing A's import retains the
+previous dependency until the comparison baseline moves. Unpinning the
+compiler widens the check to include U. A historical report can explain
+an earlier selection, but only a fresh verification can establish a
+current verdict. These imports extend dependency analysis only. The
+bounded TypeScript execution profile still requires a supported leaf
+target.

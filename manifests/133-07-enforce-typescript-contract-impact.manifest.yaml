@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Apply current TypeScript impact in assessment and verification while keeping saved inspection passive
 type: feature
-created: '2026-12-23T12:05:07+08:00'
+created: '2026-12-23T08:08:25Z'
 metadata:
-  status: planning
   priority: high
   epic: 133-00-typescript-contract-impact
   tags:
@@ -108,11 +110,9 @@ temptations:
 - risk: Rely on the previous assessment or a saved report for live selection.
   instead: Change a consumer and config between commands, and verify independently from the pinned baseline.
 - risk: Start the compiler again when opening a saved report.
-  instead: Use executable markers with a valid and malformed report. Rebuild reachability from validated data
-    only.
+  instead: Use executable markers with a valid and malformed report. Rebuild reachability from validated data only.
 - risk: Confuse selection with existing write authority.
-  instead: Modify an unowned bridge listed only in files.read and verify changed-scope denial. Compare the
-    consumer plan and pin bytes before and after.
+  instead: Modify an unowned bridge listed only in files.read and verify changed-scope denial. Compare the consumer plan and pin bytes before and after.
 files:
   create:
   - path: tests/cli/test_enforce_typescript_contract_impact.py
@@ -173,19 +173,22 @@ files:
   - path: maid_runner/core/change_assessment.py
     reason: Activate the authoritative TS graph path and carry the same pinned comparison through live calls.
   - path: maid_runner/core/contract_impact.py
-    reason: Expose private per-invocation resolution facts to verification capture and validate historical
-      inputs separately from live authority.
+    reason: Expose private per-invocation resolution facts to verification capture and validate historical inputs separately from live authority.
   - path: maid_runner/cli/commands/verify.py
-    reason: Carry expanded selection, source identities, command execution and drift checks through the existing
-      verify path.
+    reason: Carry expanded selection, source identities, command execution and drift checks through the existing verify path.
   - path: maid_runner/cli/commands/obligations.py
-    reason: Bind v11 graph facts to the existing report, rederive historical scope passively and preserve legacy
-      decoding.
+    reason: Bind v11 graph facts to the existing report, rederive historical scope passively and preserve legacy decoding.
   - path: maid_runner/cli/commands/_format.py
     reason: Identify candidate paths and fallback reasons without leaking source, compiler or fixture data.
   - path: maid_runner/core/verification_requirements.py
     reason: Ensure active TS owners enter effective policy and trust selection before execution and reconciliation.
   read:
+  - maid_runner/cli/commands/_main.py
+  - tests/core/test_generate_typescript_property_evidence.py
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/core/test_trace_typescript_contract_impact.py
+  - tests/core/test_resolve_typescript_impact_imports.py
+  - tests/core/test_inventory_typescript_impact_inputs.py
   - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
   - maid_runner/core/typescript_impact_snapshot.py
   - maid_runner/core/typescript_impact_resolution.py
@@ -215,6 +218,56 @@ files:
   - tests/cli/test_verify_task_scoped_tests_stage.py
   - tests/cli/test_verify_plan_lock_scope_cmd.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py
-  tests/cli/test_obligations_report_freshness.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py
-  tests/cli/test_verify_task_scoped_tests_stage.py tests/cli/test_verify_plan_lock_scope_cmd.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_generate_typescript_property_evidence.py tests/core/test_compare_semantic_contracts.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_obligations_report_freshness.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py tests/cli/test_verify_task_scoped_tests_stage.py tests/cli/test_verify_plan_lock_scope_cmd.py
+outcome:
+  status: completed
+  summary: Apply precise impact to live assessment and verification. Rebuild historical v11 graph
+    and owner selection passively, including behavioral-only requirements. The locked fixture blocks
+    a failing E and excludes U until ordinary selection or fallback requires it.
+  lessons:
+  - lesson_type: test-design
+    summary: Test independent invalidation of ordinary owner sets and dependencies, an active daemon
+      socket, and midrun changes to data outside the graph including a plan lock.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge after whole-project drift and default Unix socket
+      checks, and rejection of relabeled Python reports lacking reconstruction of both graph sides.
+      Live, passive and altered-report probes passed.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_generate_typescript_property_evidence.py
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/core/test_trace_typescript_contract_impact.py
+    - tests/core/test_resolve_typescript_impact_imports.py
+    - tests/core/test_inventory_typescript_impact_inputs.py
+    - tests/cli/test_enforce_typescript_contract_impact.py
+    - tests/cli/test_enforce_contract_impact.py
+    - tests/cli/test_obligations_report_freshness.py
+    - tests/cli/test_enforce_typescript_verification.py
+    - tests/cli/test_enforce_typescript_transitions.py
+    - tests/cli/test_verify_task_scoped_tests_stage.py
+    - tests/cli/test_verify_plan_lock_scope_cmd.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/133-07-enforce-typescript-contract-impact.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T16:40:59+08:00'

@@ -187,6 +187,8 @@ def _fingerprint(manifest, commands):
 
 
 def _fingerprint_inputs(manifest, commands):
+    from maid_runner.core.contract_impact import _local_serve_socket
+
     # Use a conservative superset of the Git-selected files. Even git ls-files
     # can execute a project's fsmonitor hook, so inspection walks files directly.
     root = Path.cwd()
@@ -202,7 +204,7 @@ def _fingerprint_inputs(manifest, commands):
             return None
         for name in names:
             path = folder / name
-            if _excluded_content_path(path):
+            if _excluded_content_path(path) or _local_serve_socket(path, path):
                 continue
             if path.is_symlink() or not path.is_file():
                 return None
@@ -260,7 +262,35 @@ def _record(row):
     }
 
 
-_TS_VERSIONS = (8, 9, 10)
+_TS_VERSIONS = (8, 9, 10, 11)
+_GRAPH_LIMIT = 16 * 1024 * 1024
+_SCOPE_FLAGS = ("test_scope", "file_tracking_scope", "plan_lock_scope")
+
+
+def _scope_record(scopes, active, ordinary, impact):
+    """Keep pre-impact scheduling distinct from dependency reachability."""
+    from .verify import _should_scope_tests_to_task
+
+    if set(scopes) != set(_SCOPE_FLAGS) or any(
+        value not in ("repository", "task") for value in scopes.values()
+    ):
+        raise ValueError("Invalid graph scope")
+    task = _should_scope_tests_to_task(**scopes)
+    widened = task and ordinary is None
+    initial = set(active if ordinary is None else ordinary)
+    return dict(
+        scopes=scopes,
+        mode="task" if task else "repository",
+        widened=widened,
+        ordinary=sorted(initial),
+        selected=sorted(initial.union(impact.owners)),
+    )
+
+
+def _bounded_graph(graph):
+    if len(json.dumps(graph, separators=(",", ":"))) > _GRAPH_LIMIT:
+        raise ValueError("Oversized TypeScript impact evidence")
+    return graph
 
 
 def _semantic_version(policies):
@@ -557,6 +587,7 @@ def _payload(
     checks=(),
     semantic_version=4,
     impact=None,
+    graph=None,
 ):
     rows = _merge_rows(manifest, rows, requirements)
     data = dict(
@@ -587,6 +618,16 @@ def _payload(
     if impact and (impact.owners or impact.full_scope):
         data["version"] = max(7, data["version"])
         data["contract_impact"] = asdict(impact)
+        if graph and not impact.full_scope:
+            # Behavioral requirements can have an impact without any
+            # semantic observations. Bind normalized scopes independently.
+            if fingerprint:
+                fingerprint = _digest([fingerprint, graph["scopes"]])
+            data.update(
+                version=11,
+                typescript_impact=_bounded_graph(graph),
+                context_digest=fingerprint,
+            )
     data["provenance"] = _digest([fingerprint, success, data]) if fingerprint else None
     return data
 
@@ -666,8 +707,47 @@ class _Capture:
         self.coverage = self.knockout = None
         self.expected = _plan(self.manifest, self.options)
         self.before = _fingerprint(self.manifest, self.commands)
+        self.graph = {}
+        self.directory = args.manifest_dir
+
+    def resolve_graph(self, root, snapshot):
+        from maid_runner.core.typescript_impact_resolution import (
+            resolve_typescript_impact_imports,
+        )
+
+        result = resolve_typescript_impact_imports(root, snapshot)
+        if not result.widening_reasons:
+            self.graph["baseline" if snapshot.commit else "current"] = dict(
+                snapshot_digest=result.snapshot_digest,
+                resolver_digest=result.resolver_digest,
+                edges=result.edges,
+            )
+        return result
+
+    def record_scope(self, root, paths, impact, *flags):
+        from .verify import _project_relative_path
+        from maid_runner.core.chain import get_cached_manifest_chain
+
+        active = get_cached_manifest_chain(
+            Path(self.directory).resolve(), root
+        ).active_manifests()
+        names = [_project_relative_path(m.source_path, root) for m in active]
+        ordinary = (
+            None if paths is None else [_project_relative_path(p, root) for p in paths]
+        )
+        self.graph.update(
+            _scope_record(
+                dict(zip(_SCOPE_FLAGS, flags, strict=True)), names, ordinary, impact
+            )
+        )
 
     def select(self, paths):
+        if paths is not None and "selected" in self.graph:
+            actual = sorted(
+                {Path(p).resolve().relative_to(Path.cwd()).as_posix() for p in paths}
+            )
+            if actual != self.graph["selected"]:
+                raise ValueError("Inconsistent live graph selection")
         if paths is not None:
             selected = {Path(p).resolve() for p in paths}
             if self.trust_selection is not None:
@@ -724,6 +804,7 @@ class _Capture:
             summary.semantic_checks,
             self.semantic_version,
             summary.contract_impact,
+            self.graph,
         )
         return _format_obligations(
             payload, json_mode, summary.success, result.requirements
@@ -812,6 +893,8 @@ def _read_semantics(report, policies, requirements):
         return ()
     saved = report["semantic_checks"]
     version = max(7 if "contract_impact" in report else 0, _semantic_version(policies))
+    if "typescript_impact" in report:
+        version = 11
     if not isinstance(saved, list) or report["version"] != version:
         raise ValueError("Invalid semantic report")
     checks = []
@@ -888,12 +971,97 @@ def _read_semantics(report, policies, requirements):
     return tuple(checks)
 
 
+def _saved_resolution(graph, snapshot):
+    """Decode only project-relative edges. The shared traversal rechecks
+    membership, canonical order, snapshot identity, tools and resolver digest.
+    No saved edges are ever passed into live verification.
+    """
+    from maid_runner.core.typescript_impact_resolution import (
+        TypeScriptImpactResolution,
+        _checked_edges,
+    )
+
+    if not graph:
+        raise ValueError("Passive graph unavailable")
+    side = graph["baseline" if snapshot.commit else "current"]
+    if not isinstance(side, dict) or set(side) != {
+        "snapshot_digest",
+        "resolver_digest",
+        "edges",
+    }:
+        raise ValueError("Invalid TypeScript graph side")
+    raw = side["edges"]
+    if (
+        not isinstance(raw, list)
+        or len(raw) > 100000
+        or any(not isinstance(edge, list) or len(edge) != 2 for edge in raw)
+    ):
+        raise ValueError("Invalid TypeScript graph edges")
+    edges = tuple(tuple(edge) for edge in raw)
+    _checked_edges(snapshot, edges)
+    return TypeScriptImpactResolution(
+        side["snapshot_digest"], side["resolver_digest"], edges, ()
+    )
+
+
+def _check_graph_scope(graph, impact, directory, manifest, report, policies, owners):
+    from maid_runner.core.worktree import (
+        _passive_discovery,
+        changed_files_since,
+        ChangedScopeBaseline,
+    )
+    from .verify import _project_relative_path
+
+    root = Path.cwd()
+    if impact.full_scope or not impact.owners or not impact.comparison.baseline_commit:
+        raise ValueError("Unverified TypeScript graph")
+    active = ManifestChain(Path(directory).resolve(), root).active_manifests()
+    names = {_project_relative_path(m.source_path, root) for m in active}
+    scopes = graph["scopes"]
+    if not isinstance(scopes, dict):
+        raise ValueError("Invalid graph scopes")
+    ordinary = None
+    if "task" in scopes.values():
+        # A failed reconstruction cannot justify a narrower selection.
+        with _passive_discovery(root):
+            changed = changed_files_since(
+                root, ChangedScopeBaseline("since", impact.comparison.baseline_commit)
+            )
+        ordinary = names.intersection(changed)
+    expected = _scope_record(scopes, names, ordinary, impact)
+    expected.update(baseline=graph["baseline"], current=graph["current"])
+    if _digest(expected) != _digest(graph):
+        raise ValueError("Stale TypeScript scheduling")
+    selected = set(expected["selected"])
+    if not selected <= names or report["plan"]["in_test_scope"] is not (
+        manifest.source_path in selected
+    ):
+        raise ValueError("Inconsistent verification scope")
+    if policies:
+        _validate_ts_policy(policies, report["policy"], report["plan"])
+        if report["policy"]["selected"] != [
+            m.source_path for m in policies if m.source_path in selected
+        ]:
+            raise ValueError("Inconsistent graph policies")
+    if owners and report["trust_boundaries"]["selected"] != sorted(
+        selected.intersection(owners)
+    ):
+        raise ValueError("Inconsistent graph trust selection")
+
+
 def _read_impact(report, manifest, policies, owners, directory):
     """Reconstruct the recorded comparison using a pinned local commit only."""
     from maid_runner.core.change_assessment import _contract_impact
     from maid_runner.core.diff_scope import DiffScopeBaseline
     import re
 
+    graph = report.get("typescript_impact")
+    if report["version"] == 11:
+        if not isinstance(graph, dict) or "contract_impact" not in report:
+            raise ValueError("Missing TypeScript graph")
+        _bounded_graph(graph)
+    elif "typescript_impact" in report:
+        raise ValueError("Unexpected TypeScript graph")
     if report["version"] not in _TS_VERSIONS and (report["version"] == 7) != (
         "contract_impact" in report
     ):
@@ -907,7 +1075,18 @@ def _read_impact(report, manifest, policies, owners, directory):
     ):
         raise ValueError("Invalid contract baseline")
     baseline = DiffScopeBaseline("since", commit) if commit else None
-    impact = _contract_impact(Path.cwd(), directory, baseline)
+    decoded = set()
+
+    def resolve_saved(root, snapshot):
+        resolution = _saved_resolution(graph, snapshot)
+        decoded.add(snapshot.commit)
+        return resolution
+
+    impact = _contract_impact(Path.cwd(), directory, baseline, resolve=resolve_saved)
+    if graph is not None:
+        if not commit or decoded != {commit, None}:
+            raise ValueError("Missing reconstruction of TypeScript graph")
+        _check_graph_scope(graph, impact, directory, manifest, report, policies, owners)
     affected = set(impact.owners)
     if _digest(asdict(impact)) != _digest(saved):
         raise ValueError("Stale contract impact")
@@ -949,7 +1128,7 @@ def _read(path, manifest, commands, policies, owners, directory):
     planned = _plan(manifest, options)
     context = report.get("policy")
     expected_policy = _policy_plan(policies, context, options)
-    typescript = _semantic_version(policies) in _TS_VERSIONS
+    typescript = report["version"] == 11 or _semantic_version(policies) in _TS_VERSIONS
     if (
         typescript
         and any(m.source_path == manifest.source_path for m in policies)
@@ -1083,6 +1262,7 @@ def _read(path, manifest, commands, policies, owners, directory):
         checks,
         _semantic_version(policies),
         impact,
+        report.get("typescript_impact"),
     )
     if _digest(expected) != _digest(report):
         raise ValueError("Inconsistent or stale report")
@@ -1129,5 +1309,13 @@ def cmd_obligations(args: argparse.Namespace) -> int:
         )
         print(_format_obligations(data, args.json, ok, requirements))
         return 0 if ok else 1
-    except (OSError, ValueError, TypeError, KeyError, RuntimeError, IndexError):
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        RuntimeError,
+        IndexError,
+        AttributeError,
+    ):
         return _invalid(args)

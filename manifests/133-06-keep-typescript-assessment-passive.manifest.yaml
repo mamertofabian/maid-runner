@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Keep assessment discovery and risk scoring independent of project executables
 type: feature
-created: '2026-12-23T12:05:06+08:00'
+created: '2026-12-23T07:52:53Z'
 metadata:
-  status: planning
   priority: high
   epic: 133-00-typescript-contract-impact
   tags:
@@ -56,13 +58,11 @@ description: |
   service during passive inspection.
 temptations:
 - risk: Protect only the new graph call.
-  instead: Start at the public assess command with automatic manifest selection and observe every earlier Git
-    and resolver action.
+  instead: Start at the public assess command with automatic manifest selection and observe every earlier Git and resolver action.
 - risk: Drop unknown dependencies to avoid compiler startup.
   instead: Retain uncertainty and verify that the recommended verification strength cannot silently decrease.
 - risk: Disable compiler resolution globally.
-  instead: Run normal compiler-backed resolution before and after assessment in the same process and check
-    cleanup on failure.
+  instead: Run normal compiler-backed resolution before and after assessment in the same process and check cleanup on failure.
 files:
   create:
   - path: tests/cli/test_keep_typescript_assessment_passive.py
@@ -101,8 +101,7 @@ files:
   - path: maid_runner/core/change_assessment.py
     reason: Keep risk and diff signals conservative without running a project-selected compiler.
   - path: maid_runner/core/coverage_recommendation.py
-    reason: Isolate internal assessment scoring from normal live dependency collection without changing public
-      APIs.
+    reason: Isolate internal assessment scoring from normal live dependency collection without changing public APIs.
   - path: maid_runner/core/_dependency_index.py
     reason: Skip executable fallbacks for passive risk analysis and preserve explicit uncertainty.
   - path: maid_runner/core/worktree.py
@@ -114,6 +113,11 @@ files:
   - path: maid_runner/core/_repository_history.py
     reason: Protect history-based risk signals from executable Git configuration.
   read:
+  - tests/core/validation/test_merge_head_since_baseline.py
+  - maid_runner/cli/commands/_main.py
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/core/test_resolve_typescript_impact_imports.py
+  - tests/core/test_inventory_typescript_impact_inputs.py
   - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
   - maid_runner/core/contract_changes.py
   - maid_runner/core/contract_impact.py
@@ -136,6 +140,52 @@ files:
   - tests/core/test_file_discovery.py
   - tests/core/test_coverage_recommendation.py
 validate:
-- uv run python -m pytest -q tests/cli/test_keep_typescript_assessment_passive.py tests/cli/test_assess_cmd.py
-  tests/cli/test_assess_manifest_directory.py tests/core/test_diff_scope.py tests/core/test_changed_scope.py
-  tests/core/test_file_discovery.py tests/core/test_coverage_recommendation.py
+- uv run python -m pytest -q tests/core/validation/test_merge_head_since_baseline.py tests/core/test_compare_semantic_contracts.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/cli/test_keep_typescript_assessment_passive.py tests/cli/test_assess_cmd.py tests/cli/test_assess_manifest_directory.py tests/core/test_diff_scope.py tests/core/test_changed_scope.py tests/core/test_file_discovery.py tests/core/test_coverage_recommendation.py
+outcome:
+  status: completed
+  summary: Guard Git discovery and pin the effective comparison before manifest selection. Passive
+    dependency signals preserve uncertainty without loading project compiler or external validators.
+    Ordinary coverage remains live.
+  lessons:
+  - lesson_type: test-design
+    summary: Use positive execution controls and change only one importer to isolate the risk tier.
+      Compare rename history from nested roots and distinguish an in-progress merge from literal
+      commit IDs.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge after adding checks for nested Git filters, unused
+      filters, merge baselines and project-relative history. Configured deep coverage remains disabled
+      during assessment.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/validation/test_merge_head_since_baseline.py
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/core/test_resolve_typescript_impact_imports.py
+    - tests/core/test_inventory_typescript_impact_inputs.py
+    - tests/cli/test_keep_typescript_assessment_passive.py
+    - tests/cli/test_assess_cmd.py
+    - tests/cli/test_assess_manifest_directory.py
+    - tests/core/test_diff_scope.py
+    - tests/core/test_changed_scope.py
+    - tests/core/test_file_discovery.py
+    - tests/core/test_coverage_recommendation.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/133-06-keep-typescript-assessment-passive.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T16:13:20+08:00'
