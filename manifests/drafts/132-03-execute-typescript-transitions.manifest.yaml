@@ -1,0 +1,248 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Observe isolated TypeScript object transitions and validate bounded count evidence
+type: feature
+created: '2026-12-23T08:20:03+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 132-00-typescript-state-transitions
+  tags:
+  - verification
+  - typescript
+  - transitions
+description: |
+  Requires 132-02. Implements parent 132-02 and the finite judgement part of
+  132-03. Provide a direct count-only evidence producer and validator. Hold back
+  CLI activation, disclosure, replay and public raw callbacks. Use a frozen
+  TransitionEvidence subtype with the same provenance fields as
+  TypeScriptEvidence, backend_version typescript-transition-v1. Reuse the
+  existing supervised resolver and worker with a distinct versioned transition
+  request. Validate that the resolved program binds this plan, export, native
+  types, field order, state index and contract. Reject scalar protocols in either
+  direction. Do not weaken the existing scalar worker.
+
+  Enumerate in Python with PreparedTransition, checking preconditions before
+  dispatch. Group eligible cases under one deadline, amortize Node startup and
+  use a new realm and module per invocation. Support the full product limit
+  without exceeding existing frame limits by chunking on encoded size and
+  worst-case reply width. Bind protocol, nonce, program, batch range, counts and
+  ordered case IDs. Reject duplicate, missing, reordered, surplus, misattributed
+  or malformed frames, tags and noncanonical scalars. Preserve Linux supervision,
+  process and thread cleanup, bounded output, deterministic order and pre/post
+  source, compiler and worker checks. Record cold and warm wall time, process
+  count and peak memory for 40 and 65,536 candidates. Use a state-only function
+  and 16 number fields with two values each near the safe integer limit, all
+  65,536 tuples eligible, to force multiple batches with wide replies. Require
+  exact complete evidence within the existing 30-second deadline on the supported
+  acceptance machine including compilation. Separately force expiry after a batch
+  and require incomplete, nonpassing evidence. An exhausted budget never
+  certifies a prefix. Keep project code trusted.
+
+  Construct an ordinary object using the case realm's own Object.prototype, with
+  declared writable, configurable, enumerable own data fields. Retain the
+  original reference and a detached initial tuple, verify both against the exact
+  requested case before calling once at the declared position. Observe the
+  retained object after return, even on local rebinding. Compare to the original
+  realm prototype by identity. Inspect all own keys including symbols and
+  nonenumerables and use descriptors only. Never call getters, coercion,
+  iterators or toJSON on the fixture. Send only ordered tagged scalars, explicit
+  invalid-slot markers and fixed shape or exception codes. Do not serialize
+  unknown names or objects. Check final state only. Reject classes, proxies and
+  escapes before invocation. No claims about transient writes, aliases outside
+  the function or multiple operations.
+
+  Reuse the private finite loop and Python rule evaluator. Distinguish a validly
+  reported bad value from broken transport. Missing, deleted, accessor, wrong
+  descriptor, null, undefined, nested object, unsafe, fractional, signed zero or
+  nonfinite fields fail state-shape and dependent rules. Use absent slot markers
+  solely for invalid fields. A bad return fails return-shape and its dependents.
+  Execute the numeric return variants from 132-02 in Node with valid final state.
+  Accept both safe endpoints and reject signed zero, infinity, NaN, fractions and
+  unsafe integers without losing otherwise satisfied state rules. Extra keys or
+  changed prototype fail state-shape independently, even if all declared fields
+  remain readable. Carry this structural defect separately from per-slot validity
+  through private judgement and validation, including when another slot or the
+  return is invalid. Use a TS-only invalid-structure reason for extra keys or a
+  prototype change, in addition to the fixed invalid slot markers, so the
+  historical observation can reconstruct the same shape judgement. Keep existing
+  invalid-state and invalid-return reasons for individual slot defects. Do not
+  attribute an unrecognized key to an unrelated declared field. Run real compiled
+  Object.defineProperty fixtures adding a nonenumerable string key or a symbol
+  key to an otherwise correct withdrawal. Each must fail only state-shape on all
+  12 eligible cases. Keep debit, owner-fixed, accepted and return-shape
+  satisfied. Do not expose keys or invoke getters. Keep unaffected predicates and
+  preserves independently decidable. For throws use the existing exception
+  convention with no raw exception data. A rejected source profile is
+  unsupported, never a measured object defect. Exercise compiler-reachable
+  negative cases through real Node. Exercise unreachable wire cases with bounded
+  data fixtures without expanding the compiler profile.
+
+  Validate private observations and first-failure order before removing values.
+  Public properties carry counts, fixed labels and no first_failure or deltas,
+  even with opt-in. Independently check public ownership inputs, typed domains,
+  eligibility, counts, union bounds, exact rule coverage, status and fingerprints
+  without requiring a redacted witness or starting Node. Reject inconsistent
+  totals and success with missing or empty evidence. Passive checks cannot
+  establish that an internally consistent report came from a real execution.
+  Preserve existing incomplete statuses for timeout, drift, overflow and
+  unsupported tools. The correct withdrawal must pass all 12 eligible tuples.
+  Cover wrong debit, changed owner, wrong boolean, getter trap, rebind, extra
+  keys, cross-case contamination and independent failures. Red starts with no TS
+  transition producer. No changes to the Python protocol, historical dataclasses
+  or public scalar signatures.
+
+  Acceptance requires live execution on supported Linux with procfs, Node,
+  project-local TypeScript and the required Python extras. Report tool versions
+  and skips. A skipped live scenario provides no acceptance evidence.
+temptations:
+- risk: Read properties to find a bad getter.
+  instead: Inspect the descriptor and test a getter that throws if observed. Keep the independent result.
+- risk: Treat a reassigned parameter as a mutated caller object.
+  instead: Retain the reference and verify the unchanged balance fails debit after a local replacement.
+- risk: Trust sanitized counts without checking original observations.
+  instead: Validate private snapshots against the enumerated inputs first, then independently validate the
+    public totals.
+- risk: Apply the scalar response limit to one unbounded array.
+  instead: Budget request and reply bytes across bounded batches and test boundary truncation and case order.
+files:
+  create:
+  - path: maid_runner/core/typescript_transition_evidence.py
+    artifacts:
+    - kind: class
+      name: TypeScriptTransitionEvidence
+      bases:
+      - TransitionEvidence
+    - kind: attribute
+      of: TypeScriptTransitionEvidence
+      name: execution_digest
+      type: str | None
+    - kind: attribute
+      of: TypeScriptTransitionEvidence
+      name: emit_digest
+      type: str | None
+    - kind: attribute
+      of: TypeScriptTransitionEvidence
+      name: backend_version
+      type: str
+    - kind: attribute
+      of: TypeScriptTransitionEvidence
+      name: runtime_version
+      type: str | None
+    - kind: attribute
+      of: TypeScriptTransitionEvidence
+      name: compiler_version
+      type: str | None
+    - kind: attribute
+      of: TypeScriptTransitionEvidence
+      name: input_digests
+      type: tuple[tuple[str, str], ...]
+    - kind: function
+      name: run_typescript_transition_check
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedTransition
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: TypeScriptTransitionEvidence
+    - kind: function
+      name: validate_typescript_transition_evidence
+      args:
+      - name: plan
+        type: PreparedTransition
+      - name: evidence
+        type: TypeScriptTransitionEvidence
+      returns: None
+  - path: tests/core/test_execute_typescript_transitions.py
+    artifacts:
+    - kind: test_function
+      name: test_withdrawal_filters_40_candidates_and_checks_12_distinct_cases
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_fresh_realm_and_original_identity_survive_rebinding
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_fields_and_returns_preserve_independent_rule_counts
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_extra_keys_and_prototype_drift_fail_shape_without_losing_scalars
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_getters_are_never_invoked_or_serialized
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_scalar_markers_are_distinct_from_broken_protocol
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_native_boolean_and_nonleading_state_keep_order
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_maximum_product_uses_bounded_ordered_batches
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_timeout_drift_empty_domain_and_missing_runtime_block_success
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_inconsistent_counts_and_wrong_rule_ids_are_rejected
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_numeric_results_enforce_safe_integer_boundaries_independently_of_state
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_hidden_and_symbol_additions_fail_only_state_shape_in_real_node
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/typescript_worker.py
+    reason: Extend private request and response handling with bounded transition batches and exact scalar tags.
+  - path: maid_runner/core/ts_semantic_worker.cjs
+    reason: Construct and inspect same-realm state in isolated cases and return only validated wire values.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Choose the transition binder in private finite validation for TS state plans.
+  - path: maid_runner/core/semantic_invocation.py
+    reason: Adapt private transition judgement for independent whole-object shape failures while retaining
+      Python behavior.
+  - path: maid_runner/core/transition_execution.py
+    reason: Check TS observation reasons, affected labels and consistency before public redaction.
+  - path: maid_runner/core/transition_contract.py
+    reason: Share private invalid-slot and extra-shape judgement without changing public function signatures.
+  - path: maid_runner/core/typescript_evidence.py
+    reason: Reuse private identity and count checks with the new protocol, preserving exact scalar type checks.
+  - path: maid_runner/core/typescript_freshness.py
+    reason: Derive the transition protocol fingerprint from trusted local inputs without executing the target.
+  read:
+  - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/types.py
+  - maid_runner/core/result.py
+  - maid_runner/core/_test_command_execution.py
+  - package.json
+  - tests/core/test_execute_isolated_state_transitions.py
+  - tests/core/test_supervise_typescript_cases.py
+  - tests/core/test_evaluate_typescript_properties.py
+  - tests/core/test_separate_semantic_invocation.py
+  - maid_runner/core/typescript_generation.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_execute_typescript_transitions.py tests/core/test_execute_isolated_state_transitions.py
+  tests/core/test_supervise_typescript_cases.py tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py

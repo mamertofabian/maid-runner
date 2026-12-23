@@ -1,0 +1,161 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Replay one approved transition and demonstrate a complete withdrawal repair
+type: feature
+created: '2026-12-23T08:20:06+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 132-00-typescript-state-transitions
+  tags:
+  - verification
+  - typescript
+  - transitions
+description: |
+  Requires 132-05. Complete parent 132-03. Extend replay_counterexample and
+  replay_typescript_case through existing signatures, returning ReplayResult with
+  the current approved transition. Preserve Python and TS scalar replay, chain
+  replay, prior JSON versions and command arguments. Render TS state success and
+  failure observations as version 4 before the Python transition formatter can
+  overwrite the version. Only the approved local replay may show the selected
+  tuple and observed declared fields. Keep the full approved plan for compilation
+  and historical validation. Distinguish a selected-rule replay from a complete
+  historical failed_ids set. Keep diagnostics fixed and generic. Never evaluate
+  packet code, commands or paths as authority.
+
+  Validate the owned bounded packet, exact ce4 ID, method, original role,
+  project, active manifest and selected required property, source and contract
+  before execution. Rebuild the TS plan locally. Verify strict native arity, safe
+  scalar tags, initial bounds, preconditions, post-state validity, reason and
+  historical failure of the selected rule. Use exact descriptor failure semantics
+  from 132-03. Reject a rehashed contradictory record even when its case ID is
+  internally consistent. Treat local history as trusted data, never as
+  authentication. Require current disclosure, command red, test pins and lock
+  bytes as in 132-05. Recompute original execution identity with historical
+  source and emit plus current trusted context. Permit only a target source
+  repair and its corresponding freshly resolved emit. Reject drift in
+  configuration, dependencies, resolution, toolchain, protocol, worker or role.
+  An unchanged source must match original emit. Recheck approval, packet identity
+  and bytes, source and execution inputs across compilation and execution. No
+  writes to verification state or project files.
+
+  Execute exactly the selected eligible tuple once with a fresh same-realm
+  fixture under one deadline. No search, shrink, cached result or full scan.
+  Evaluate only the selected current rule, including automatic shapes and
+  preservation. Do not let unrelated predicate overflow mask a selected success.
+  Never report sibling rules as verified by replay. A matching failure
+  reproduces, a different observation still failing that rule is changed-failure,
+  both exit 1. Compare exact types and snapshots. A selected success exits 0 even
+  if a sibling fails. Reject invalid, stale, unavailable or indeterminate replay
+  with exit 2 and sanitized direct API errors.
+
+  Publish a runnable withdrawal in the existing reference and link it from
+  semantic verification and the retry guide. Exercise the literal example offline
+  in disposable Linux projects with local Node, TypeScript, Vitest and the Python
+  typescript extra. Verify installation prerequisites in a clean environment
+  without the development dependency group. Use the 132-01 bounds and five rules.
+  Include genuine red, a faulty owner mutation that ordinary examples miss,
+  approved local capture outside project inputs and selection by owner, function,
+  role and owner-fixed ID. Confirm failure, repair just the selected tuple, show
+  a passing replay with a still-failing full gate, then repair generally and
+  rerun the same command. Assert 40 candidates, 28 excluded, 12 checked and zero
+  violations after repair, cleared packet, unchanged pins and no stale replay.
+  Document the single-call, final-state boundary and explicit exclusions. Red
+  starts with ce4 rejection and absent example. Never modify historical tests,
+  locks or example expectations.
+
+  Acceptance requires live execution on supported Linux with procfs, Node,
+  project-local TypeScript and the required Python extras. Report tool versions
+  and skips. A skipped live scenario provides no acceptance evidence.
+temptations:
+- risk: Report success for the entire transition after replay.
+  instead: Check just the requested property, then verify the complete domain with unchanged approval.
+- risk: Trust supplied metadata to choose a program.
+  instead: Compare the historical digest to locally reconstructed inputs and fresh compiler output.
+- risk: Compare results but ignore changed state.
+  instead: Replay a constant boolean return with distinct owner mutations and check changed-failure.
+files:
+  create:
+  - path: tests/cli/test_replay_typescript_transitions.py
+    artifacts:
+    - kind: test_function
+      name: test_approved_withdrawal_replays_one_fresh_fixture_across_all_entry_points
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_shape_preservation_and_result_rules_are_independent_on_replay
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_changed_post_state_with_equal_return_is_changed_failure
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_sibling_overflow_cannot_mask_selected_success
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_rehashed_invalid_or_foreign_cases_never_invoke_the_target
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_dependency_pin_packet_and_midrun_drift_discard_observations
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_replay_preserves_verification_state_and_sanitizes_errors
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_published_withdrawal_needs_full_revalidation_after_single_case_repair
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/counterexample_replay.py
+    reason: Dispatch ce4 through the trusted TypeScript entry point and retain prior replay behavior.
+  - path: maid_runner/core/typescript_replay.py
+    reason: Reuse bounded packet and source identity checks, bind the native transition and judge one repaired
+      fixture.
+  - path: maid_runner/core/counterexamples.py
+    reason: Select the TS transition binder for local historical authorization and recheck the recorded failure.
+  - path: maid_runner/core/typescript_transition_evidence.py
+    reason: Share the private single-tuple execution path with replay without exposing raw callbacks.
+  - path: maid_runner/core/transition_contract.py
+    reason: Isolate selected-rule evaluation for automatic, preserved and expression properties without weakening
+      full validation.
+  - path: maid_runner/cli/commands/replay.py
+    reason: Format v4 replay results with typed transitions and preserve existing exit conventions.
+  - path: docs/reference/examples.rst
+    reason: Publish the executable withdrawal project, opt-in failure and complete repair loop.
+  - path: docs/semantic-verification.md
+    reason: Describe native declaration, prerequisites, supported profile and final-state limits.
+  - path: docs/agent-retry-protocol.md
+    reason: Explain scoped replay, privacy, renewed approval and complete revalidation.
+  read:
+  - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+  - maid_runner/core/typescript_counterexamples.py
+  - maid_runner/core/transition_execution.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/semantic_invocation.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/cli/commands/verify.py
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - docs/reference/index.rst
+  - tests/cli/test_replay_typescript_counterexamples.py
+  - tests/cli/test_report_and_replay_state_transitions.py
+  - tests/core/test_locked_contract_drift_and_replay_paths.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/result.py
+  - maid_runner/cli/commands/_main.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_replay_typescript_transitions.py tests/cli/test_replay_typescript_counterexamples.py
+  tests/cli/test_report_and_replay_state_transitions.py tests/core/test_locked_contract_drift_and_replay_paths.py
