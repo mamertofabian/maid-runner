@@ -136,3 +136,19 @@ A stale environment, invalid packet or approval mismatch requires investigation.
 Repeat the full verification command even after exit 0 from replay and select
 any next case from the replacement packet. Stop after five repair attempts
 or earlier if human approval, broader scope or a new test pin is needed.
+
+### Replay a TypeScript transition
+
+Use the [withdrawal workflow](reference/examples.rst#verify-a-typescript-withdrawal)
+with the same approval and privacy controls. An explicit local failure
+packet may include v4 records with `ce4-` IDs. Transition witnesses are
+originals only. Protect both snapshots, arguments and results. Never copy
+their values into public logs or messages.
+
+Replay rebuilds one fresh object and compares the selected property on the
+current export. Version 4 replay JSON sets `selected_rule_only` to true.
+Its failed IDs cover only that selection. A changed final state can yield
+`changed-failure` even when the return value is identical. Exit 0 still
+requires a complete recheck. Rerun the original gate after every repair,
+use only the replacement packet and keep the existing five-attempt limit.
+Escalate loss of approval, unexpected dependency drift or a scope change.

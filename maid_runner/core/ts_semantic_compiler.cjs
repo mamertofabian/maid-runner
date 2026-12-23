@@ -10,14 +10,103 @@ function requireProfile(ok) {
   if (!ok) throw new RangeError("unsupported");
 }
 
-// A syntactic leaf profile, not a control-flow or purity analysis. Only a
-// direct export, primitive parameters and context-independent expressions.
+// Validate the one local, erased declaration before checking its symbol.
+function checkRecord(ts, alias, request) {
+  const type = request.args.find(([key]) => key === request.state.parameter)[1];
+  requireProfile(ts.isTypeAliasDeclaration(alias) && alias.name.text === type &&
+    !alias.modifiers && !alias.typeParameters && ts.isTypeLiteralNode(alias.type));
+  const fields = request.state.fields;
+  requireProfile(alias.type.members.length === fields.length);
+  for (const [i, member] of alias.type.members.entries()) {
+    requireProfile(ts.isPropertySignature(member) && ts.isIdentifier(member.name) &&
+      !member.questionToken && !member.modifiers && member.name.text === fields[i][0] &&
+      member.type?.kind === (fields[i][1] === "number" ? ts.SyntaxKind.NumberKeyword : ts.SyntaxKind.BooleanKeyword));
+  }
+}
+
+function checkStateSymbol(ts, checker, file, fn, state) {
+  const p = fn.parameters.find(param => param.name.text === state.parameter);
+  const alias = file.statements[0];
+  requireProfile(ts.isTypeReferenceNode(p.type) && ts.isIdentifier(p.type.typeName) &&
+    checker.getSymbolAtLocation(p.type.typeName) === checker.getSymbolAtLocation(alias.name));
+  const fields = checker.getPropertiesOfType(checker.getTypeAtLocation(p));
+  requireProfile(fields.length === state.fields.length && fields.every((field,i) =>
+    field.name === state.fields[i][0] && field.declarations?.length === 1 &&
+    field.valueDeclaration === alias.type.members[i] &&
+    checker.typeToString(checker.getTypeAtLocation(field.valueDeclaration)) === state.fields[i][1]));
+}
+
+// Keep direct record mutation separate from the scalar expression grammar.
+// Only a state parameter may receive a replacement record. Passing or using
+// that parameter as a scalar (including coercion) remains unsupported.
+function stateSyntax(ts, file, state, visit) {
+  const names = state.fields.map(([key]) => key);
+  const receiver = n => ts.isIdentifier(n) && n.text === state.parameter;
+  const field = n => ts.isPropertyAccessExpression(n) && !n.questionDotToken &&
+    receiver(n.expression) && names.includes(n.name.text);
+
+  function literal(node, descriptor) {
+    requireProfile(ts.isObjectLiteralExpression(node));
+    const seen = new Set();
+    for (const prop of node.properties) {
+      requireProfile(prop.name && ts.isIdentifier(prop.name) && !seen.has(prop.name.text));
+      const key = prop.name.text;
+      seen.add(key);
+      if (descriptor && key === "get") {
+        requireProfile(ts.isMethodDeclaration(prop) && !prop.modifiers && !prop.asteriskToken &&
+          !prop.parameters.length && !prop.typeParameters && prop.body?.statements.length === 1 &&
+          ts.isThrowStatement(prop.body.statements[0]));
+        // Admit only a closed throwing trap, including before type erasure.
+        const trap = prop.body.statements[0].expression;
+        requireProfile(!prop.type && ts.isNewExpression(trap) &&
+          ts.isIdentifier(trap.expression) && trap.expression.text === "Error" &&
+          trap.arguments?.length === 1 && ts.isStringLiteral(trap.arguments[0]));
+        visit(trap);
+      } else {
+        requireProfile(ts.isPropertyAssignment(prop) && (descriptor ?
+          ["value","configurable","writable","enumerable"].includes(key) : names.includes(key)));
+        if (descriptor && key === "value" &&
+            (prop.initializer.kind === ts.SyntaxKind.NullKeyword ||
+             (ts.isIdentifier(prop.initializer) && prop.initializer.text === "undefined"))) continue;
+        visit(prop.initializer);
+      }
+    }
+    requireProfile(descriptor || seen.size === names.length);
+  }
+
+  function mutation(expr) {
+    if (ts.isBinaryExpression(expr) && expr.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+      if (receiver(expr.left)) return literal(expr.right,false);
+      requireProfile(field(expr.left));
+      return visit(expr.right);
+    }
+    requireProfile(ts.isCallExpression(expr) && !expr.typeArguments && !expr.questionDotToken);
+    const [record,key,descriptor] = expr.arguments;
+    const op = expr.expression.getText(file);
+    requireProfile(record && receiver(record) && key);
+    if (op === "Reflect.deleteProperty") {
+      return requireProfile(expr.arguments.length === 2 && ts.isStringLiteral(key));
+    }
+    if (op === "Object.setPrototypeOf") {
+      return requireProfile(expr.arguments.length === 2 && key.kind === ts.SyntaxKind.NullKeyword);
+    }
+    requireProfile(op === "Object.defineProperty" && expr.arguments.length === 3 &&
+      (ts.isStringLiteral(key) || (ts.isCallExpression(key) && !key.questionDotToken &&
+        !key.typeArguments && !key.arguments.length && ts.isIdentifier(key.expression) &&
+        key.expression.text === "Symbol")));
+    literal(descriptor,true);
+  }
+  return {receiver,field,mutation};
+}
+
 function checkLeaf(ts, file, request, js = false) {
   requireProfile(!file.parseDiagnostics.length);
-  requireProfile(file.statements.length === 1 && !file.referencedFiles.length &&
+  const hasAlias = request.state && !js;
+  requireProfile(file.statements.length === (hasAlias ? 2 : 1) && !file.referencedFiles.length &&
     !file.typeReferenceDirectives.length && !file.libReferenceDirectives.length &&
     !file.hasNoDefaultLib && !/@ts-(ignore|nocheck|expect-error)/i.test(file.text));
-  const fn = file.statements[0];
+  if (hasAlias) checkRecord(ts, file.statements[0], request);
+  const fn = file.statements[hasAlias ? 1 : 0];
   requireProfile(ts.isFunctionDeclaration(fn) && fn.body && !fn.asteriskToken &&
     !fn.typeParameters && fn.name?.text === request.name &&
     fn.modifiers?.length === 1 && fn.modifiers[0].kind === ts.SyntaxKind.ExportKeyword &&
@@ -35,7 +124,19 @@ function checkLeaf(ts, file, request, js = false) {
     "PrefixUnaryExpression", "NumericLiteral", "TrueKeyword", "FalseKeyword",
     "StringLiteral", "QuestionToken", "ColonToken",
   ].map(k => ts.SyntaxKind[k]));
+  const record = request.state && stateSyntax(ts, file, request.state, visit);
+  if (record) {
+    // With no imports, locals or other top-level values, only these
+    // bindings could shadow a standard-library operation.
+    for (const global of ["Object","Reflect","Symbol","undefined"])
+      requireProfile(!params.has(global) && fn.name.text !== global);
+  }
   function visit(node) {
+    if (record) {
+      if (ts.isExpressionStatement(node)) return record.mutation(node.expression);
+      if (record.field(node)) return;
+      requireProfile(!record.receiver(node));
+    }
     if (ts.isIdentifier(node)) return requireProfile(params.has(node.text));
     if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
       const callee = node.expression;
@@ -86,6 +187,7 @@ function compile(request) {
   requireProfile(file && file.text === text && file.impliedNodeFormat === ts.ModuleKind.ESNext);
   const fn = checkLeaf(ts, file, request);
   const checker = program.getTypeChecker();
+  if (request.state) checkStateSymbol(ts, checker, file, fn, request.state);
   const symbol = checker.getExportsOfModule(checker.getSymbolAtLocation(file));
   requireProfile(symbol.length === 1 && symbol[0].valueDeclaration === fn &&
     symbol[0].declarations.length === 1);

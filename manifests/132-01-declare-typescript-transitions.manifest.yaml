@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Bind exact bounded TypeScript object declarations to shared transition rules
 type: feature
-created: '2026-12-23T08:20:01+08:00'
+created: '2026-12-23T00:38:29Z'
 metadata:
-  status: planning
   priority: high
   epic: 132-00-typescript-state-transitions
   tags:
@@ -138,5 +140,43 @@ files:
   - tests/core/test_compare_semantic_contracts.py
   - maid_runner/core/_file_discovery.py
 validate:
-- uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_declare_state_transition_contracts.py
-  tests/core/test_declare_typescript_contracts.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_compare_semantic_contracts.py
+- uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_declare_state_transition_contracts.py tests/core/test_declare_typescript_contracts.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_compare_semantic_contracts.py
+outcome:
+  status: completed
+  summary: Bound schema v2 TypeScript object declarations to shared ordered transition slots, native
+    scalar limits and independent shape and preservation rules.
+  lessons:
+  - lesson_type: test-design
+    summary: Check numeric results and requires separately from ensures. Exercise reserved state
+      roots, strict bindings and legal contextual type names.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review confirmed all state positions, boolean dependencies, invalid declarations
+      and Python compatibility. Reserved binding gaps were resolved.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/core/test_declare_state_transition_contracts.py
+    - tests/core/test_declare_typescript_contracts.py
+    - tests/core/test_resolve_semantic_capabilities.py
+    - tests/core/test_compare_semantic_contracts.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/132-01-declare-typescript-transitions.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T08:45:06+08:00'

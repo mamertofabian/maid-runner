@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Observe isolated TypeScript object transitions and validate bounded count evidence
 type: feature
-created: '2026-12-23T08:20:03+08:00'
+created: '2026-12-23T00:58:48Z'
 metadata:
-  status: planning
   priority: high
   epic: 132-00-typescript-state-transitions
   tags:
@@ -102,8 +104,7 @@ temptations:
 - risk: Treat a reassigned parameter as a mutated caller object.
   instead: Retain the reference and verify the unchanged balance fails debit after a local replacement.
 - risk: Trust sanitized counts without checking original observations.
-  instead: Validate private snapshots against the enumerated inputs first, then independently validate the
-    public totals.
+  instead: Validate private snapshots against the enumerated inputs first, then independently validate the public totals.
 - risk: Apply the scalar response limit to one unbounded array.
   instead: Budget request and reply bytes across bounded batches and test boundary truncation and case order.
 files:
@@ -218,8 +219,7 @@ files:
   - path: maid_runner/core/semantic_execution.py
     reason: Choose the transition binder in private finite validation for TS state plans.
   - path: maid_runner/core/semantic_invocation.py
-    reason: Adapt private transition judgement for independent whole-object shape failures while retaining
-      Python behavior.
+    reason: Adapt private transition judgement for independent whole-object shape failures while retaining Python behavior.
   - path: maid_runner/core/transition_execution.py
     reason: Check TS observation reasons, affected labels and consistency before public redaction.
   - path: maid_runner/core/transition_contract.py
@@ -229,6 +229,8 @@ files:
   - path: maid_runner/core/typescript_freshness.py
     reason: Derive the transition protocol fingerprint from trusted local inputs without executing the target.
   read:
+  - tests/core/test_resolve_typescript_transition_programs.py
+  - tests/core/test_declare_typescript_transitions.py
   - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
   - maid_runner/core/typescript_program.py
   - maid_runner/core/typescript_contract.py
@@ -244,5 +246,52 @@ files:
   - tests/core/test_separate_semantic_invocation.py
   - maid_runner/core/typescript_generation.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_execute_typescript_transitions.py tests/core/test_execute_isolated_state_transitions.py
-  tests/core/test_supervise_typescript_cases.py tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/core/test_execute_typescript_transitions.py tests/core/test_execute_isolated_state_transitions.py tests/core/test_supervise_typescript_cases.py tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py
+outcome:
+  status: completed
+  summary: Supervised isolated object checks validated all 12 eligible withdrawals from 40 in 1.43/1.41
+    s fresh/repeat. The 65,536 eligible 16-field project ran in 13.49/13.25 s with 1.26 GB peak
+    sampled process-tree RSS, peak three concurrent processes and 21 observed across each large
+    run on Linux Node 26 TS 5.9.3.
+  lessons:
+  - lesson_type: test-design
+    summary: Bind worker results to the exact request bytes. Test independent invalid fields, shape
+      and return overlap, first-failure ordering, compiler inventory and actual reserved-prefix
+      paths.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review confirmed mixed exceptions, hidden getters, signed zero, prototype
+      drift and overflow. Small exhaustive failure combinations matched the corrected public validation.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_resolve_typescript_transition_programs.py
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/core/test_execute_typescript_transitions.py
+    - tests/core/test_execute_isolated_state_transitions.py
+    - tests/core/test_supervise_typescript_cases.py
+    - tests/core/test_evaluate_typescript_properties.py
+    - tests/core/test_separate_semantic_invocation.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/132-03-execute-typescript-transitions.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T09:45:56+08:00'

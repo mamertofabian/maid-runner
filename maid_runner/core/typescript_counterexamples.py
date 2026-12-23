@@ -21,6 +21,10 @@ from .counterexamples import (
 from .generated_evidence import _reduce as _reduce_generated
 from .result import VerificationResult
 from .semantic_execution import SemanticWitness
+from .transition_execution import TransitionObservation, _validate_observation
+from .transition_contract import _flatten
+from .semantic_invocation import _judge_transition
+from .typescript_worker import _transition_cases
 from .semantic_expressions import failed_postconditions
 from .typescript_freshness import _execution_matches
 from .typescript_program import _remaining, _sha
@@ -41,7 +45,7 @@ class _Capture:
     lock: str
     evidence: object
     program: object
-    failures: dict[str, SemanticWitness]
+    failures: dict[str, SemanticWitness | TransitionObservation]
     probes: int = 0
 
 
@@ -122,7 +126,30 @@ def _observe_batch(root, entry, cases, deadline, limit):
     return result
 
 
+def _confirm_transitions(root, entry, candidates, deadline, limit):
+    plan = entry.target.plan
+    cases = tuple(
+        dict.fromkeys(_validate_observation(plan, w)[0] for w in candidates.values())
+    )
+    if not cases:
+        return {}
+    values = _transition_cases(root, entry.program, plan, cases, deadline, limit)
+    fresh = {
+        case: _judge_transition(plan, case, value)
+        for case, value in zip(cases, values, strict=True)
+    }
+    # Both sides have been checked against the same typed slots. Compare
+    # the entire observation, including sibling failures and invalid fields.
+    return {
+        key: w
+        for key, w in candidates.items()
+        if key in w.failed_ids and fresh[_flatten(plan, w.initial, w.arguments)] == w
+    }
+
+
 def _confirm(root, entry, candidates, deadline, limit):
+    if entry.target.plan.artifact.contract.state:
+        return _confirm_transitions(root, entry, candidates, deadline, limit)
     cases = tuple(dict.fromkeys(w.inputs for w in candidates.values()))
     if not cases:
         return {}
@@ -214,7 +241,11 @@ def _records(root, result, entry, deadline, limit):
     except _ERRORS:
         reduced = {}
     _current(root, entry, deadline)
-    method = t.plan.artifact.contract.strategy
+    method = (
+        "transition"
+        if t.plan.artifact.contract.state
+        else t.plan.artifact.contract.strategy
+    )
     for key, w in originals.items():
         item = TypeScriptCounterexample(
             "",
@@ -291,13 +322,79 @@ def _wire(item):
     def tagged(value):
         return _encode(value, "boolean" if type(value) is bool else "number")
 
-    if item.witness:
+    if isinstance(item.witness, TransitionObservation):
+        w = item.witness
+
+        def slot(v):
+            return ["invalid"] if v is None else tagged(v)
+
+        data["witness"] = dict(
+            initial=list(map(tagged, w.initial)),
+            arguments=list(map(tagged, w.arguments)),
+            final=list(map(slot, w.final)),
+            result=slot(w.result),
+            reason=w.reason,
+            failed_ids=list(w.failed_ids),
+        )
+    elif item.witness:
         data["witness"] = dict(
             inputs=[tagged(v) for v in item.witness.inputs],
             actual=tagged(item.witness.actual),
             reason=item.witness.reason,
         )
     return data
+
+
+def _parse_transition(w, key, value):
+    _check(
+        isinstance(w, dict)
+        and set(w)
+        == {"initial", "arguments", "final", "result", "reason", "failed_ids"}
+    )
+    _check(
+        all(type(w[k]) is list for k in ("initial", "arguments", "final", "failed_ids"))
+    )
+    _check(
+        0 < len(w["initial"]) == len(w["final"])
+        and len(w["initial"]) + len(w["arguments"]) <= 16
+    )
+    ids = tuple(w["failed_ids"])
+    _check(
+        key in ids
+        and len(ids) <= 34
+        and all(type(k) is str and re.fullmatch("[a-z][a-z0-9-]{0,63}", k) for k in ids)
+        and tuple(sorted(set(ids))) == ids
+    )
+
+    def slot(pair):
+        return None if pair == ["invalid"] else value(pair)
+
+    obs = TransitionObservation(
+        tuple(map(value, w["initial"])),
+        tuple(map(value, w["arguments"])),
+        tuple(map(slot, w["final"])),
+        slot(w["result"]),
+        w["reason"],
+        ids,
+    )
+    _check(
+        all(
+            a is None or type(a) is type(b)
+            for a, b in zip(obs.final, obs.initial, strict=True)
+        )
+    )
+    _check(("return-shape" in ids) == (obs.result is None))
+    _check(
+        ("state-shape" in ids)
+        == (obs.reason == "invalid-structure" or None in obs.final)
+    )
+    if obs.reason == "exception":
+        _check(obs.result is None and all(v is None for v in obs.final))
+    elif obs.reason != "invalid-structure":
+        from .transition_execution import _reason
+
+        _check(obs.reason == _reason(obs.final, obs.result, ids))
+    return obs
 
 
 def _parse_record(data):
@@ -309,15 +406,18 @@ def _parse_record(data):
         return _decode(pair, "boolean" if pair[0] == "b" else "number")
 
     w = data["witness"]
-    _check(
-        isinstance(w, dict)
-        and set(w) == {"inputs", "actual", "reason"}
-        and w["reason"] == "violation"
-    )
-    _check(type(w["inputs"]) is list and len(w["inputs"]) <= 16)
-    witness = SemanticWitness(
-        tuple(map(value, w["inputs"])), value(w["actual"]), "violation"
-    )
+    if data["method"] == "transition":
+        witness = _parse_transition(w, data["property_id"], value)
+    else:
+        _check(
+            isinstance(w, dict)
+            and set(w) == {"inputs", "actual", "reason"}
+            and w["reason"] == "violation"
+        )
+        _check(type(w["inputs"]) is list and len(w["inputs"]) <= 16)
+        witness = SemanticWitness(
+            tuple(map(value, w["inputs"])), value(w["actual"]), "violation"
+        )
     item = TypeScriptCounterexample(**dict(data, witness=witness))
     _check(
         type(item.file_path) is str
@@ -327,7 +427,15 @@ def _parse_record(data):
     )
     for digest in (item.execution_digest, item.context_digest, item.emit_digest):
         _check(_DIGEST.fullmatch(digest))
-    if item.method == "generated":
+    if item.method == "transition":
+        from .typescript_transition_evidence import _PROTOCOL as transition_version
+
+        _check(
+            item.role == "original"
+            and item.backend_version == transition_version
+            and item.generator_version is None
+        )
+    elif item.method == "generated":
         _check(
             item.backend_version == _PROTOCOL
             and re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", item.generator_version)

@@ -5,7 +5,7 @@ goal: "Check one bounded TypeScript object mutation per fresh fixture"
 type: feature
 created: "2026-12-21T18:00:00+08:00"
 metadata:
-  status: planning
+  status: completed
   priority: medium
   tags: [verification, rattle, typescript-state-transitions]
 description: |

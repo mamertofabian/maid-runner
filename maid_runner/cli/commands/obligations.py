@@ -260,11 +260,18 @@ def _record(row):
     }
 
 
+_TS_VERSIONS = (8, 9, 10)
+
+
 def _semantic_version(policies):
     return max(
         (
             (
-                (9 if a.contract.strategy == "generated" else 8)
+                (
+                    10
+                    if a.contract.state
+                    else 9 if a.contract.strategy == "generated" else 8
+                )
                 if f.path.endswith(".ts")
                 else (
                     6
@@ -506,7 +513,7 @@ def _policy_plan(policies, context, options):
     explicit = context["explicit"]
     if not isinstance(explicit, list) or not set(explicit) <= set(_OPTIONAL):
         raise ValueError("Invalid stage origins")
-    if _semantic_version(policies) in (8, 9):
+    if _semantic_version(policies) in _TS_VERSIONS:
         _validate_ts_policy(policies, context, options)
     stages = (
         "schema",
@@ -759,6 +766,26 @@ def _decode_typescript(raw, method):
         raise ValueError("Invalid TypeScript evidence")
     data = dict(raw)
     data["input_digests"] = tuple(tuple(pair) for pair in raw["input_digests"])
+    if method == "transition":
+        from maid_runner.core.typescript_transition_evidence import (
+            TypeScriptTransitionEvidence,
+        )
+        from maid_runner.core.transition_execution import TransitionProperty
+
+        rows = []
+        for prop in raw["properties"]:
+            if (
+                not isinstance(prop, dict)
+                or type(prop.get("affected_fields")) is not list
+            ):
+                raise ValueError("Invalid transition properties")
+            rows.append(
+                TransitionProperty(
+                    **dict(prop, affected_fields=tuple(prop["affected_fields"]))
+                )
+            )
+        data["properties"] = tuple(rows)
+        return TypeScriptTransitionEvidence(**data)
     if method == "generated":
         from maid_runner.core.typescript_generation import TypeScriptGeneratedEvidence
         from maid_runner.core.generated_evidence import GeneratedProperty
@@ -793,14 +820,19 @@ def _read_semantics(report, policies, requirements):
         if all(row.status == "pending" for row in target.obligations):
             pending = True
             continue
-        if version in (8, 9) and pending:
+        if version in _TS_VERSIONS and pending:
             raise ValueError("Semantic observations must follow target order")
         if len(checks) >= len(saved):
             raise ValueError("Missing semantic observations")
         item = saved[len(checks)]
         if target.path.endswith(".ts"):
             evidence = _decode_typescript(
-                item["evidence"], target.plan.artifact.contract.strategy
+                item["evidence"],
+                (
+                    "transition"
+                    if target.plan.artifact.contract.state
+                    else target.plan.artifact.contract.strategy
+                ),
             )
         elif target.plan.artifact.contract.state:
             from maid_runner.core.transition_execution import (
@@ -862,7 +894,7 @@ def _read_impact(report, manifest, policies, owners, directory):
     from maid_runner.core.diff_scope import DiffScopeBaseline
     import re
 
-    if report["version"] not in (8, 9) and (report["version"] == 7) != (
+    if report["version"] not in _TS_VERSIONS and (report["version"] == 7) != (
         "contract_impact" in report
     ):
         raise ValueError("Missing or unexpected impact record")
@@ -917,7 +949,7 @@ def _read(path, manifest, commands, policies, owners, directory):
     planned = _plan(manifest, options)
     context = report.get("policy")
     expected_policy = _policy_plan(policies, context, options)
-    typescript = _semantic_version(policies) in (8, 9)
+    typescript = _semantic_version(policies) in _TS_VERSIONS
     if (
         typescript
         and any(m.source_path == manifest.source_path for m in policies)
@@ -1090,7 +1122,7 @@ def cmd_obligations(args: argparse.Namespace) -> int:
                 trust=_local_trust(owners, set(owners), options, requirements),
             )
             success = True
-        if args.report is not None and data["version"] in (8, 9):
+        if args.report is not None and data["version"] in _TS_VERSIONS:
             data["inspection"] = "historical-unverified"
         ok = success and all(
             not r["required"] or r["status"] == "satisfied" for r in data["records"]

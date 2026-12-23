@@ -1,0 +1,299 @@
+{
+  "manifest_path": "manifests/132-06-replay-typescript-transitions.manifest.yaml",
+  "manifest_hash": "sha256-contract:d35c5efc3f3dd69b7cffcfcaf33dcd52b169dfd47f20d6050b02923e14a71449",
+  "test_hashes": {
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0",
+    "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+    "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+    "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+    "tests/cli/test_replay_typescript_counterexamples.py": "sha256-pyast:v2:70a2637d8f70e278c743ff5aded6da44d4cb021d027820627ff7deced4574b97",
+    "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+    "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:e79e2ba613bfb56a4836570fc2702c5dd73b1c66630c93d056a37316e87ad260",
+    "tests/cli/test_replay_typescript_transitions.py": "sha256-pyast:v2:71a70755468d1f3f6f1d4bed797b31ba86c5f2b7654c05c284e17572c67d1854"
+  },
+  "created_at": "2026-12-23T02:27:38.516040+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:42400106afc86c32a0c5384a0ea7c45538853fbdd7a4e7d896859bdc5a20ba2f",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/cli/test_replay_typescript_counterexamples.py": "sha256-pyast:v2:70a2637d8f70e278c743ff5aded6da44d4cb021d027820627ff7deced4574b97",
+        "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:e79e2ba613bfb56a4836570fc2702c5dd73b1c66630c93d056a37316e87ad260",
+        "tests/cli/test_replay_typescript_transitions.py": "sha256-pyast:v2:71a70755468d1f3f6f1d4bed797b31ba86c5f2b7654c05c284e17572c67d1854"
+      },
+      "revised_at": "2026-12-23T02:30:32.652637+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/132-06-replay-typescript-transitions.manifest.yaml -> manifests/132-06-replay-typescript-transitions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T02:30:32.146832+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py tests/core/test_execute_typescript_transitions.py tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/cli/test_replay_typescript_transitions.py tests/cli/test_replay_typescript_counterexamples.py tests/cli/test_report_and_replay_state_transitions.py tests/core/test_locked_contract_drift_and_replay_paths.py",
+        "exit_code": 1,
+        "output_tail": "key = 'manifest'\n\n    def _block(key):\n        doc = (ROOT / \"docs/reference/examples.rst\").read_text()\n        prefix = \".. ts-withdrawal \" + key + \"\\n\"\n>       assert doc.count(prefix) == 1\nE       AssertionError: assert 0 == 1\nE        +  where 0 = <built-in method count of str object at 0x7970000>('.. ts-withdrawal manifest\\n')\nE        +    where <built-in method count of str object at 0x7970000> = 'Usage Examples\\n==============\\n\\nValidate One Manifest\\n---------------------\\n\\n:func:`maid_runner.validate` valida...d\\nrepeat the full command. A successful replay alone cannot authorize a pin\\nchange or establish full verification.\\n'.count\n\ntests/cli/test_replay_typescript_transitions.py:252: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_replay_typescript_transitions.py::test_approved_withdrawal_replays_one_fresh_fixture_across_all_entry_points\nFAILED tests/cli/test_replay_typescript_transitions.py::test_shape_preservation_and_result_rules_are_independent_on_replay\nFAILED tests/cli/test_replay_typescript_transitions.py::test_changed_post_state_with_equal_return_is_changed_failure\nFAILED tests/cli/test_replay_typescript_transitions.py::test_sibling_overflow_cannot_mask_selected_success\nFAILED tests/cli/test_replay_typescript_transitions.py::test_dependency_pin_packet_and_midrun_drift_discard_observations\nFAILED tests/cli/test_replay_typescript_transitions.py::test_replay_preserves_verification_state_and_sanitizes_errors\nFAILED tests/cli/test_replay_typescript_transitions.py::test_published_withdrawal_needs_full_revalidation_after_single_case_repair\n7 failed, 125 passed in 172.96s (0:02:52)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_replay_typescript_transitions.py:test_approved_withdrawal_replays_one_fresh_fixture_across_all_entry_points",
+      "tests/cli/test_replay_typescript_transitions.py:test_approved_withdrawal_replays_one_fresh_fixture_across_all_entry_points:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_approved_withdrawal_replays_one_fresh_fixture_across_all_entry_points:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_changed_post_state_with_equal_return_is_changed_failure",
+      "tests/cli/test_replay_typescript_transitions.py:test_changed_post_state_with_equal_return_is_changed_failure:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_changed_post_state_with_equal_return_is_changed_failure:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_dependency_pin_packet_and_midrun_drift_discard_observations",
+      "tests/cli/test_replay_typescript_transitions.py:test_dependency_pin_packet_and_midrun_drift_discard_observations:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_dependency_pin_packet_and_midrun_drift_discard_observations:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_published_withdrawal_needs_full_revalidation_after_single_case_repair",
+      "tests/cli/test_replay_typescript_transitions.py:test_published_withdrawal_needs_full_revalidation_after_single_case_repair:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_published_withdrawal_needs_full_revalidation_after_single_case_repair:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_rehashed_invalid_or_foreign_cases_never_invoke_the_target",
+      "tests/cli/test_replay_typescript_transitions.py:test_rehashed_invalid_or_foreign_cases_never_invoke_the_target:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_rehashed_invalid_or_foreign_cases_never_invoke_the_target:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_replay_preserves_verification_state_and_sanitizes_errors",
+      "tests/cli/test_replay_typescript_transitions.py:test_replay_preserves_verification_state_and_sanitizes_errors:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_replay_preserves_verification_state_and_sanitizes_errors:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_shape_preservation_and_result_rules_are_independent_on_replay",
+      "tests/cli/test_replay_typescript_transitions.py:test_shape_preservation_and_result_rules_are_independent_on_replay:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_shape_preservation_and_result_rules_are_independent_on_replay:kind=test_function",
+      "tests/cli/test_replay_typescript_transitions.py:test_sibling_overflow_cannot_mask_selected_success",
+      "tests/cli/test_replay_typescript_transitions.py:test_sibling_overflow_cannot_mask_selected_success:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_transitions.py:test_sibling_overflow_cannot_mask_selected_success:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_replay_typescript_transitions.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/reference/index.rst",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_typescript_transitions.py",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/cli/test_replay_typescript_counterexamples.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tests/core/test_execute_typescript_transitions.py",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py",
+        "tests/core/test_resolve_typescript_transition_programs.py"
+      ],
+      "scope": [
+        "docs/agent-retry-protocol.md",
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_transition_evidence.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_replay_typescript_transitions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_approved_withdrawal_replays_one_fresh_fixture_across_all_entry_points",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shape_preservation_and_result_rules_are_independent_on_replay",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_post_state_with_equal_return_is_changed_failure",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sibling_overflow_cannot_mask_selected_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rehashed_invalid_or_foreign_cases_never_invoke_the_target",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_dependency_pin_packet_and_midrun_drift_discard_observations",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_replay_preserves_verification_state_and_sanitizes_errors",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_withdrawal_needs_full_revalidation_after_single_case_repair",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/cli/test_enforce_typescript_transitions.py",
+        "tests/core/test_execute_typescript_transitions.py",
+        "tests/core/test_resolve_typescript_transition_programs.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/verify.py",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "docs/reference/index.rst",
+        "tests/cli/test_replay_typescript_counterexamples.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/result.py",
+        "maid_runner/cli/commands/_main.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/counterexample_replay.py",
+          "reason": "Dispatch ce4 through the trusted TypeScript entry point and retain prior replay behavior."
+        },
+        {
+          "path": "maid_runner/core/typescript_replay.py",
+          "reason": "Reuse bounded packet and source identity checks, bind the native transition and judge one repaired fixture."
+        },
+        {
+          "path": "maid_runner/core/counterexamples.py",
+          "reason": "Select the TS transition binder for local historical authorization and recheck the recorded failure."
+        },
+        {
+          "path": "maid_runner/core/typescript_transition_evidence.py",
+          "reason": "Share the private single-tuple execution path with replay without exposing raw callbacks."
+        },
+        {
+          "path": "maid_runner/core/transition_contract.py",
+          "reason": "Isolate selected-rule evaluation for automatic, preserved and expression properties without weakening full validation."
+        },
+        {
+          "path": "maid_runner/cli/commands/replay.py",
+          "reason": "Format v4 replay results with typed transitions and preserve existing exit conventions."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Publish the executable withdrawal project, opt-in failure and complete repair loop."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Describe native declaration, prerequisites, supported profile and final-state limits."
+        },
+        {
+          "path": "docs/agent-retry-protocol.md",
+          "reason": "Explain scoped replay, privacy, renewed approval and complete revalidation."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_typescript_transitions.py",
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/cli/test_replay_typescript_counterexamples.py",
+      "tests/cli/test_replay_typescript_transitions.py",
+      "tests/cli/test_report_and_replay_state_transitions.py",
+      "tests/core/test_declare_typescript_transitions.py",
+      "tests/core/test_execute_typescript_transitions.py",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py",
+      "tests/core/test_resolve_typescript_transition_programs.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py tests/core/test_execute_typescript_transitions.py tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/cli/test_replay_typescript_transitions.py tests/cli/test_replay_typescript_counterexamples.py tests/cli/test_report_and_replay_state_transitions.py tests/core/test_locked_contract_drift_and_replay_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -90,7 +90,7 @@ def _identified(item):
     return replace(
         item,
         counterexample_id=(
-            "ce3-"
+            ("ce4-" if item.method == "transition" else "ce3-")
             if isinstance(item, TypeScriptCounterexample)
             else "ce2-" if item.method == "transition" else "ce1-"
         )
@@ -253,7 +253,12 @@ def _authorize(root, item):
         )
     )
     if art.contract.state:
-        plan = prepare_transition(art)
+        if ts:
+            from .typescript_contract import prepare_typescript_transition
+
+            plan = prepare_typescript_transition(item.file_path, art)
+        else:
+            plan = prepare_transition(art)
         _check(item.property_id in _validate_observation(plan, item.witness)[1])
         return plan, digest, _source_digest(source.read_bytes())
     if ts:
@@ -423,9 +428,16 @@ def _section(records):
 
     data = dict(
         version=(
-            3
-            if any(isinstance(r, TypeScriptCounterexample) for r in records)
-            else 2 if any(r.method == "transition" for r in records) else 1
+            4
+            if any(
+                isinstance(r, TypeScriptCounterexample) and r.method == "transition"
+                for r in records
+            )
+            else (
+                3
+                if any(isinstance(r, TypeScriptCounterexample) for r in records)
+                else 2 if any(r.method == "transition" for r in records) else 1
+            )
         ),
         total=len(records),
         omitted=len(records),
@@ -453,7 +465,7 @@ def _parse_section(section):
         isinstance(section, dict)
         and set(section) == {"version", "total", "omitted", "records"}
         and type(section["version"]) is int
-        and section["version"] in (1, 2, 3)
+        and section["version"] in (1, 2, 3, 4)
     )
     _check(
         len(_packet_bytes({"base": 0, "counterexamples": section}))
@@ -474,19 +486,22 @@ def _parse_section(section):
         _check(isinstance(data, dict))
         w = data["witness"]
         ts = (
-            data["counterexample_id"].startswith("ce3-")
+            data["counterexample_id"].startswith(("ce3-", "ce4-"))
             if isinstance(data.get("counterexample_id"), str)
             else False
         )
         if ts:
             from .typescript_counterexamples import _parse_record
 
-            _check(section["version"] == 3)
+            _check(
+                section["version"] in (3, 4)
+                and (data["method"] != "transition" or section["version"] == 4)
+            )
             item = _parse_record(data)
             w = item.witness
         elif data["method"] == "transition":
             _check(
-                section["version"] in (2, 3)
+                section["version"] in (2, 3, 4)
                 and data["role"] == "original"
                 and data["backend_version"] == "transition-v1"
             )
@@ -620,6 +635,10 @@ def _parse_section(section):
     _check(
         section["version"] == 1
         or section["omitted"]
+        or (
+            section["version"] == 4
+            and any(r.counterexample_id.startswith("ce4-") for r in records)
+        )
         or (section["version"] == 2 and any(r.method == "transition" for r in records))
         or (
             section["version"] == 3
@@ -629,34 +648,127 @@ def _parse_section(section):
     return tuple(records)
 
 
+def _property_id(target, key):
+    from .verification_obligation import VerificationObligation
+
+    owner, path, name = target
+    return VerificationObligation(
+        manifest_path=owner,
+        scope="artifact",
+        rule="property",
+        file_path=path,
+        artifact_kind="function",
+        qualified_name=name,
+        property_id=key,
+        requirement=f"{name} ensures {key}",
+        required=True,
+        evidence_kind="property",
+    ).obligation_id
+
+
+def _validate_v4(records, requirements):
+    """Correlate physical records, including legacy ones, to one failed run."""
+    from .typescript_counterexamples import TypeScriptCounterexample
+
+    _check(len({r.project_id for r in records}) <= 1)
+    groups = {}
+    for item in records:
+        target = item.manifest_path, item.file_path, item.function_name
+        groups.setdefault(target, []).append(item)
+
+    ids = set()
+    rules = {target: {} for target in groups}
+    for row in requirements:
+        _check(isinstance(row, dict))
+        oid = row["obligation_id"]
+        _check(type(oid) is str and oid not in ids)
+        ids.add(oid)
+        if "property_id" not in row:
+            continue
+        target = row["manifest"], row["file_path"], row["qualified_name"]
+        if target not in groups:
+            continue
+        key = row["property_id"]
+        _check(
+            type(key) is str
+            and key not in rules[target]
+            and re.fullmatch("[a-z][a-z0-9-]{0,63}", key)
+            and row["required"] is True
+            and row["scope"] == "artifact"
+            and row["rule"] == "property"
+            and row["signature"] is None
+            and oid == _property_id(target, key)
+        )
+        rules[target][key] = row
+
+    for target, items in groups.items():
+        owner_rules = rules[target]
+        first = items[0]
+        ts = isinstance(first, TypeScriptCounterexample)
+        _check(first.file_path.endswith(".ts" if ts else ".py"))
+        failed = {k for k, r in owner_rules.items() if r["status"] == "failed"}
+        for item in items:
+            _check(
+                item.property_id in failed
+                and item.obligation_id == owner_rules[item.property_id]["obligation_id"]
+            )
+            _check(
+                type(item) is type(first)
+                and item.method == first.method
+                and item.contract_digest == first.contract_digest
+                and item.source_digest == first.source_digest
+                and item.backend_version == first.backend_version
+            )
+            if ts:
+                _check(
+                    item.lock_digest == first.lock_digest
+                    and item.execution_digest == first.execution_digest
+                    and item.context_digest == first.context_digest
+                    and item.emit_digest == first.emit_digest
+                    and item.generator_version == first.generator_version
+                )
+        if ts and first.method == "transition":
+            _check({"return-shape", "state-shape"} < owner_rules.keys())
+            _validate_transition_group(items, set(owner_rules), failed)
+
+
+def _validate_transition_group(items, keys, failed):
+    observations = {}
+    layout = None
+    result_type = None
+    for item in items:
+        w = item.witness
+        current = tuple(map(type, w.initial)), tuple(map(type, w.arguments))
+        if layout is None:
+            layout = current
+        _check(layout == current and set(w.failed_ids) <= failed)
+        if w.result is not None:
+            if result_type is None:
+                result_type = type(w.result)
+            _check(type(w.result) is result_type)
+        if w.reason == "exception":
+            _check(set(w.failed_ids) == keys)
+        _check(observations.setdefault((w.initial, w.arguments), w) == w)
+
+
 def _valid_section(section, requirements=()):
     try:
-        for item in _parse_section(section):
+        records = _parse_section(section)
+        if section["version"] == 4:
+            _validate_v4(records, requirements)
+            return True
+        for item in records:
             if not item.file_path.endswith(".ts"):
                 continue
-            from .verification_obligation import VerificationObligation
-
-            expected = VerificationObligation(
-                manifest_path=item.manifest_path,
-                scope="artifact",
-                rule="property",
-                file_path=item.file_path,
-                artifact_kind="function",
-                qualified_name=item.function_name,
-                property_id=item.property_id,
-                requirement=f"{item.function_name} ensures {item.property_id}",
-                required=True,
-                evidence_kind="property",
+            expected = _property_id(
+                (item.manifest_path, item.file_path, item.function_name),
+                item.property_id,
             )
             if not item.counterexample_id.startswith("ce3-"):
-                # Legacy data-only reads can expose a misplaced Python record.
-                # Never accept one for a TS obligation or in a mixed v3 packet.
-                _check(
-                    section["version"] < 3
-                    and item.obligation_id != expected.obligation_id
-                )
+                # Preserve legacy data-only reads of misplaced Python records.
+                _check(section["version"] < 3 and item.obligation_id != expected)
                 continue
-            _check(item.obligation_id == expected.obligation_id)
+            _check(item.obligation_id == expected)
             matches = [
                 r
                 for r in requirements

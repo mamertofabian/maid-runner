@@ -18,7 +18,9 @@ def _current_inputs(root, path, plan):
         snapshot = _snapshot(root.resolve(), path, _node())
         extra = ()
         protocol = _VERSION
-        if plan.artifact.contract.strategy == "generated":
+        if plan.artifact.contract.state:
+            from .typescript_transition_evidence import _PROTOCOL as protocol
+        elif plan.artifact.contract.strategy == "generated":
             from .typescript_generation import _PROTOCOL, _generator_inputs
 
             extra = _generator_inputs()

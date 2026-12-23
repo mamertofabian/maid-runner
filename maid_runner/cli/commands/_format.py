@@ -319,7 +319,7 @@ def _trust_lines(report):
 def _semantic_data(check):
     """Derive labeled deltas only from already authorized scalar observations."""
     data = asdict(check)
-    if check.method == "transition":
+    if check.method == "transition" and not check.evidence.file_path.endswith(".ts"):
         evidence = data["evidence"]
         evidence["backend_version"] = "transition-v1"
         fields = [name for name, *_ in check.domains if "." in name]
@@ -345,6 +345,10 @@ def _semantic_lines(checks):
         )
         if evidence.get("backend_version") == "typescript-v1":
             lines.append("typescript-v1, exhaustive bounded scalars, inputs withheld")
+        elif evidence.get("backend_version") == "typescript-transition-v1":
+            lines.append(
+                "typescript-transition-v1, exhaustive bounded state, inputs withheld"
+            )
         if check["method"] == "generated":
             if "protocol_version" in evidence:
                 lines.append(

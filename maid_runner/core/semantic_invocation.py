@@ -23,7 +23,6 @@ from .transition_contract import (
     PreparedTransition,
     _rule_ids,
     _scalar,
-    failed_transition_rules,
 )
 from .transition_execution import TransitionEvidence, TransitionObservation
 
@@ -67,7 +66,7 @@ def _judge_transition(plan, inputs, observation):
         or (result is not None and _scalar(result, plan.artifact.returns) is None)
     ):
         raise ValueError("Invalid transition values")
-    if error is not None:
+    if error is not None and error != "invalid-structure":
         if (
             error != "exception"
             or result is not None
@@ -77,8 +76,14 @@ def _judge_transition(plan, inputs, observation):
         ids = _rule_ids(contract)
         reason = error
     else:
-        ids = failed_transition_rules(plan, initial, arguments, final, result)
-        reason = transition._reason(final, result, ids)
+        ids, reason = transition._judgement(
+            plan,
+            initial,
+            arguments,
+            final,
+            result,
+            structure=error == "invalid-structure",
+        )
     return TransitionObservation(initial, arguments, final, result, reason, ids)
 
 
@@ -115,7 +120,7 @@ def _prepare_cases(
     if isinstance(plan, PreparedTransition):
         if not isinstance(base, TransitionEvidence):
             raise ValueError("Expected transition evidence")
-        transition.validate_transition_evidence(plan, base)
+        transition._validate_transition(plan, base)
         domains = plan._domains
         accepts = transition._accepts
     else:

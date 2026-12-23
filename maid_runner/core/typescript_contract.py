@@ -4,12 +4,11 @@ from pathlib import PurePosixPath, PureWindowsPath
 
 from ._file_discovery import is_test_file
 from .semantic_expressions import PreparedSemanticContract
+from .transition_contract import PreparedTransition
 from .types import ArtifactSpec
 
 
-def prepare_typescript_contract(
-    file_path: str, artifact: ArtifactSpec
-) -> PreparedSemanticContract:
+def _validate_leaf(file_path: str, artifact: ArtifactSpec) -> None:
     """Accept only unambiguous production leaves and native scalar declarations."""
     if not isinstance(file_path, str) or "\\" in file_path or "\0" in file_path:
         raise ValueError("Invalid TypeScript target path")
@@ -25,4 +24,18 @@ def prepare_typescript_contract(
         or artifact.returns not in ("number", "boolean")
     ):
         raise ValueError("Expected a production TypeScript scalar function")
+
+
+def prepare_typescript_contract(
+    file_path: str, artifact: ArtifactSpec
+) -> PreparedSemanticContract:
+    _validate_leaf(file_path, artifact)
     return PreparedSemanticContract(artifact)
+
+
+def prepare_typescript_transition(
+    file_path: str, artifact: ArtifactSpec
+) -> PreparedTransition:
+    """Bind a native state parameter without starting a compiler."""
+    _validate_leaf(file_path, artifact)
+    return PreparedTransition(artifact)

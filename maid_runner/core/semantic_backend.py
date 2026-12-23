@@ -18,9 +18,15 @@ def resolve_semantic_backend(
             and isinstance(file_path, str)
             and file_path.endswith(".ts")
         ):
-            from .typescript_contract import prepare_typescript_contract
+            from .typescript_contract import (
+                prepare_typescript_contract,
+                prepare_typescript_transition,
+            )
 
-            prepare_typescript_contract(file_path, artifact)
+            if artifact.contract and artifact.contract.state:
+                prepare_typescript_transition(file_path, artifact)
+            else:
+                prepare_typescript_contract(file_path, artifact)
             return "typescript"
         _validate_target(file_path)
         if evidence_kind in ("runtime", "knockout"):

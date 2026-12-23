@@ -15,7 +15,11 @@ import time
 from ._test_command_execution import _descendant_ownership_supported, _run_test_command
 from .semantic_contract import semantic_contract_digest
 from .semantic_expressions import PreparedSemanticContract
-from .typescript_contract import prepare_typescript_contract
+from .transition_contract import PreparedTransition
+from .typescript_contract import (
+    prepare_typescript_contract,
+    prepare_typescript_transition,
+)
 
 _COMPILER = Path(__file__).with_name("ts_semantic_compiler.cjs")
 _LIB = Path("node_modules/typescript/lib")
@@ -324,12 +328,30 @@ def resolve_typescript_program(
     output_limit_bytes: int,
 ) -> TypeScriptProgram:
     """Compile and compare project emit without loading the exported function."""
+    if not isinstance(plan, PreparedSemanticContract):
+        raise ValueError("Expected scalar TypeScript plan")
+    return _resolve(project_root, file_path, plan, timeout_seconds, output_limit_bytes)
+
+
+def resolve_typescript_transition_program(
+    project_root: Path,
+    file_path: str,
+    plan: PreparedTransition,
+    timeout_seconds: float,
+    output_limit_bytes: int,
+) -> TypeScriptProgram:
+    """Check the state alias before erasure and match the exact emitted module."""
+    if not isinstance(plan, PreparedTransition):
+        raise ValueError("Expected TypeScript transition plan")
+    return _resolve(project_root, file_path, plan, timeout_seconds, output_limit_bytes)
+
+
+def _resolve(project_root, file_path, plan, timeout_seconds, output_limit_bytes):
     deadline = _deadline(timeout_seconds, output_limit_bytes)
     art = plan.artifact
-    if (
-        plan != prepare_typescript_contract(file_path, art)
-        or Path(file_path).as_posix() != file_path
-    ):
+    mutable = isinstance(plan, PreparedTransition)
+    bind = prepare_typescript_transition if mutable else prepare_typescript_contract
+    if plan != bind(file_path, art) or Path(file_path).as_posix() != file_path:
         raise ValueError("Invalid TypeScript plan")
     root = project_root.resolve(strict=True)
     node = _node()
@@ -338,11 +360,14 @@ def resolve_typescript_program(
     with tempfile.TemporaryDirectory(prefix="maid-ts-compile-") as tmp:
         req = Path(tmp) / "request"
         response = Path(tmp) / "response"
-        req.write_text(
-            json.dumps(
-                dict(path=file_path, name=art.name, args=args, result=art.returns)
+        request = dict(path=file_path, name=art.name, args=args, result=art.returns)
+        if mutable:
+            state = art.contract.state
+            request["state"] = dict(
+                parameter=state.parameter,
+                fields=[(f.name, f.type) for f in state.fields],
             )
-        )
+        req.write_text(json.dumps(request))
         _launch(root, (node, _COMPILER, req, response), deadline, output_limit_bytes)
         out = _response(response, 1024 * 1024)
         _validate_output(out)

@@ -7,6 +7,8 @@ import itertools
 from pathlib import Path
 import re
 
+from .transition_contract import PreparedTransition
+from . import transition_execution as transition
 from .semantic_contract import semantic_contract_digest
 from .semantic_execution import (
     ExhaustiveEvidence,
@@ -54,10 +56,13 @@ def _binding(path, plan):
 
 
 def _eligible(plan, deadline=None):
-    for i, case in enumerate(itertools.product(*_domain_values(plan))):
+    mutable = isinstance(plan, PreparedTransition)
+    domains = plan._domains if mutable else _domain_values(plan)
+    accepts = transition._accepts if mutable else accepts_semantic_inputs
+    for i, case in enumerate(itertools.product(*domains)):
         if deadline is not None and i % 256 == 0:
             _remaining(deadline)
-        if accepts_semantic_inputs(plan, case):
+        if accepts(plan, case):
             yield case
 
 
@@ -76,24 +81,28 @@ def _fingerprint(plan, e):
 
 
 def _public(plan, raw, program=None, worker=None):
+    return _publish(plan, raw, program, worker, TypeScriptEvidence, _VERSION)
+
+
+def _publish(plan, raw, program, worker, evidence_type, version):
     clean = replace(
         raw, properties=tuple(replace(p, first_failure=None) for p in raw.properties)
     )
     if program is None:
-        return TypeScriptEvidence(
+        return evidence_type(
             **vars(clean),
             execution_digest=None,
             emit_digest=None,
-            backend_version=_VERSION,
+            backend_version=version,
             runtime_version=None,
             compiler_version=None,
             input_digests=(),
         )
-    e = TypeScriptEvidence(
+    e = evidence_type(
         **vars(clean),
         execution_digest=None,
         emit_digest=program.emit_digest,
-        backend_version=_VERSION,
+        backend_version=version,
         runtime_version=program.runtime_version,
         compiler_version=program.compiler_version,
         input_digests=tuple(
@@ -101,7 +110,7 @@ def _public(plan, raw, program=None, worker=None):
                 (
                     *program.input_digests,
                     ("@worker", worker),
-                    ("@protocol", _sha(_VERSION.encode())),
+                    ("@protocol", _sha(version.encode())),
                 )
             )
         ),
@@ -141,6 +150,10 @@ def _check_identity(plan, e, protocol=_VERSION):
         "package.json",
         "tsconfig.json",
         "node_modules/typescript/lib/typescript.js",
+        "node_modules/typescript/package.json",
+        "node_modules/typescript/bin/tsc",
+        "node_modules/typescript/lib/tsc.js",
+        "node_modules/typescript/lib/_tsc.js",
     ):
         _require(_DIGEST.fullmatch(inputs.get(key, "")))
     _require(re.fullmatch(r"v(?:22|24|26)\.\d+\.\d+", e.runtime_version or ""))
@@ -180,6 +193,10 @@ def _validate_public(plan, e, deadline=None):
         tuple(p.property_id for p in e.properties)
         == tuple(sorted(p.id for p in contract.ensures))
     )
+    _validate_counts(plan, e, deadline, _VERSION)
+
+
+def _validate_counts(plan, e, deadline, protocol):
     counts = tuple(p.violations for p in e.properties)
     _require(
         all(
@@ -228,7 +245,7 @@ def _validate_public(plan, e, deadline=None):
             return
     _require(e.status != "unsupported")
     try:
-        _check_identity(plan, e)
+        _check_identity(plan, e, protocol)
     except (TypeError, AttributeError) as exc:
         raise ValueError("Invalid evidence identity") from exc
     if e.complete:
@@ -266,18 +283,28 @@ def _judge(plan, base, cases, results, deadline):
         )
         result = results[position]
         position += 1
-        return result, (), None
+        return result if isinstance(plan, PreparedTransition) else (result, (), None)
 
     def checkpoint():
         _remaining(deadline)
 
     evaluate = _prepare_cases(plan, base, checkpoint=checkpoint)
     raw = evaluate(observe, lambda _: None)
-    _require(type(raw) is ExhaustiveEvidence)
+    _require(
+        type(raw)
+        is (
+            transition.TransitionEvidence
+            if isinstance(plan, PreparedTransition)
+            else ExhaustiveEvidence
+        )
+    )
     if raw.diagnostic == "predicate-overflow":
         raise OverflowError
     _require(raw.complete and position == len(cases))
-    _validate_exhaustive(plan, raw, checkpoint=checkpoint)
+    if isinstance(plan, PreparedTransition):
+        transition._validate_transition(plan, raw, checkpoint=checkpoint)
+    else:
+        _validate_exhaustive(plan, raw, checkpoint=checkpoint)
     return raw
 
 

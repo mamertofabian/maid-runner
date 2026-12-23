@@ -1,4 +1,4 @@
-"""Local scalar counterexample replay command."""
+"""Local approved counterexample replay command."""
 
 from __future__ import annotations
 
@@ -29,7 +29,11 @@ def cmd_replay(args: argparse.Namespace) -> int:
     if result.transition is None:
         data.pop("transition")
     else:
-        data["version"] = 2
+        if result.counterexample_id.startswith("ce4-"):
+            data["version"] = 4
+            data["selected_rule_only"] = True
+        else:
+            data["version"] = 2
     print(
         json.dumps(data, indent=2)
         if args.json

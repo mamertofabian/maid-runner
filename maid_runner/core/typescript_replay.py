@@ -25,6 +25,7 @@ from .typescript_program import (
     _remaining,
     _sha,
     resolve_typescript_program,
+    resolve_typescript_transition_program,
 )
 from .typescript_worker import run_typescript_cases
 
@@ -110,7 +111,13 @@ def replay_typescript_case(
             _check(_authorize(root, original)[1:] == (lock, current))
         inputs = _current_inputs(root, item.file_path, plan)
         _check(inputs is not None and dict(inputs)[item.file_path] == current)
-        program = resolve_typescript_program(
+        transition = item.method == "transition"
+        resolve = (
+            resolve_typescript_transition_program
+            if transition
+            else resolve_typescript_program
+        )
+        program = resolve(
             root, item.file_path, plan, _remaining(deadline), output_limit_bytes
         )
         _check(current == program.source_digest)
@@ -124,25 +131,48 @@ def replay_typescript_case(
             _remaining(deadline)
 
         unchanged()
-        args = item.witness.inputs
-        (actual,) = run_typescript_cases(
-            root, program, (args,), _remaining(deadline), output_limit_bytes
-        )
-        # A sibling expression can overflow even when the selected rule
-        # passes. Narrow only this judgement, never the approved identity.
-        artifact = plan.artifact
-        contract = artifact.contract
-        rules = tuple(r for r in contract.ensures if r.id == item.property_id)
-        _check(len(rules) == 1)
-        selected_plan = prepare_typescript_contract(
-            item.file_path, replace(artifact, contract=replace(contract, ensures=rules))
-        )
-        failed = item.property_id in failed_postconditions(selected_plan, args, actual)
+        observation = None
+        if transition:
+            from .typescript_transition_evidence import _observe_selected
+
+            observation = _observe_selected(
+                root,
+                program,
+                plan,
+                item.witness,
+                item.property_id,
+                deadline,
+                output_limit_bytes,
+            )
+            actual = observation.result
+            failed = bool(observation.failed_ids)
+            reproduced = observation == replace(
+                item.witness, failed_ids=(item.property_id,)
+            )
+        else:
+            args = item.witness.inputs
+            (actual,) = run_typescript_cases(
+                root, program, (args,), _remaining(deadline), output_limit_bytes
+            )
+            # A sibling expression can overflow even when the selected rule
+            # passes. Narrow only this judgement, never the approved identity.
+            artifact = plan.artifact
+            contract = artifact.contract
+            rules = tuple(r for r in contract.ensures if r.id == item.property_id)
+            _check(len(rules) == 1)
+            selected_plan = prepare_typescript_contract(
+                item.file_path,
+                replace(artifact, contract=replace(contract, ensures=rules)),
+            )
+            failed = item.property_id in failed_postconditions(
+                selected_plan, args, actual
+            )
+            reproduced = actual == item.witness.actual
         unchanged()
         status = (
             "satisfied"
             if not failed
-            else "reproduced" if actual == item.witness.actual else "changed-failure"
+            else "reproduced" if reproduced else "changed-failure"
         )
         return ReplayResult(
             item.counterexample_id,
@@ -155,7 +185,8 @@ def replay_typescript_case(
             current != item.source_digest,
             status,
             actual,
-            "violation" if failed else None,
+            (observation.reason if observation else "violation") if failed else None,
+            observation,
         )
     except (*_ERRORS, SyntaxError, AttributeError, StopIteration, yaml.YAMLError):
         raise ValueError(

@@ -12,7 +12,10 @@ from .obligation_evidence import expected_obligations, reconcile_obligations
 from .result import VerificationResult, SemanticCheck
 from .generated_evidence import GeneratedEvidence, run_generated_check
 from .semantic_reconciliation import _method_and_domains, validate_semantic_check
-from .typescript_contract import prepare_typescript_contract
+from .typescript_contract import (
+    prepare_typescript_contract,
+    prepare_typescript_transition,
+)
 from .semantic_backend import resolve_semantic_backend
 from .semantic_contract import semantic_contract_digest
 from .semantic_execution import run_exhaustive_check, _source_digest
@@ -303,6 +306,16 @@ class _SemanticTarget:
         )
 
 
+def _bind_plan(path, art):
+    if path.endswith(".ts"):
+        if art.contract.state:
+            return prepare_typescript_transition(path, art)
+        return prepare_typescript_contract(path, art)
+    if art.contract.state:
+        return prepare_transition(art)
+    return prepare_semantic_contract(art)
+
+
 def _semantic_targets(manifests, requirements):
     """Bind declarations to the exact planned owner and ID, including shared files."""
     index = defaultdict(list)
@@ -328,15 +341,7 @@ def _semantic_targets(manifests, requirements):
                 yield _SemanticTarget(
                     m.source_path,
                     path,
-                    (
-                        prepare_typescript_contract(path, art)
-                        if path.endswith(".ts")
-                        else (
-                            prepare_transition(art)
-                            if art.contract.state
-                            else prepare_semantic_contract(art)
-                        )
-                    ),
+                    _bind_plan(path, art),
                     tuple(sorted(rows, key=lambda row: row.property_id)),
                 )
 
@@ -403,11 +408,17 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
                     run_typescript_generated_check,
                 )
 
-                producer = (
-                    run_typescript_generated_check
-                    if target.plan.artifact.contract.strategy == "generated"
-                    else run_typescript_check
+                from .typescript_transition_evidence import (
+                    TypeScriptTransitionEvidence,
+                    run_typescript_transition_check,
                 )
+
+                if isinstance(target.plan, PreparedTransition):
+                    producer = run_typescript_transition_check
+                elif target.plan.artifact.contract.strategy == "generated":
+                    producer = run_typescript_generated_check
+                else:
+                    producer = run_typescript_check
                 from .typescript_counterexamples import _observe_target
 
                 with _observe_target(root, target):
@@ -415,7 +426,12 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
                 # The runner may reject an oversized input before reading it.
                 # Only attribute that non-execution to the already hashed source.
                 if (
-                    type(evidence) in (TypeScriptEvidence, TypeScriptGeneratedEvidence)
+                    type(evidence)
+                    in (
+                        TypeScriptEvidence,
+                        TypeScriptGeneratedEvidence,
+                        TypeScriptTransitionEvidence,
+                    )
                     and evidence.status == "unsupported"
                     and evidence.execution_digest is None
                     and evidence.source_digest == "unavailable"
@@ -449,7 +465,11 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
         except ValueError:
             consistent = False
             break
-        if isinstance(target.plan, PreparedTransition) and evidence.violating:
+        if (
+            isinstance(target.plan, PreparedTransition)
+            and not target.path.endswith(".ts")
+            and evidence.violating
+        ):
             from .counterexamples import _may_disclose
 
             if not _may_disclose(root, target):
@@ -482,6 +502,21 @@ def _observe_semantics(result, targets, root, current, fail_fast, baseline):
 
                 evidence = _empty_ts(
                     targets[i].plan, targets[i].path, evidence.source_digest, "stale"
+                )
+            elif targets[i].path.endswith(".ts") and isinstance(
+                targets[i].plan, PreparedTransition
+            ):
+                from .typescript_transition_evidence import (
+                    _public as publish_transition,
+                )
+                from .transition_execution import _empty as empty_transition
+
+                target = targets[i]
+                evidence = publish_transition(
+                    target.plan,
+                    empty_transition(
+                        target.plan, target.path, evidence.source_digest, "stale"
+                    ),
                 )
             elif targets[i].path.endswith(".ts"):
                 from .typescript_evidence import _public

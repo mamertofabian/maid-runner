@@ -57,7 +57,9 @@ def replay_counterexample(
     output_limit_bytes: int,
 ) -> ReplayResult:
     """Check only the selected property, without updating verification state."""
-    if isinstance(counterexample_id, str) and counterexample_id.startswith("ce3-"):
+    if isinstance(counterexample_id, str) and counterexample_id.startswith(
+        ("ce3-", "ce4-")
+    ):
         from .typescript_replay import replay_typescript_case
 
         return replay_typescript_case(

@@ -144,9 +144,17 @@ def _validate_finite(
     """Check prefix accounting, first-witness order and residual union bounds."""
     _require(type(e.complete) is bool)
     if plan.artifact.returns in ("number", "boolean"):
-        from .typescript_contract import prepare_typescript_contract
+        from .typescript_contract import (
+            prepare_typescript_contract,
+            prepare_typescript_transition,
+        )
 
-        _require(prepare_typescript_contract(e.file_path, plan.artifact) == plan)
+        bind = (
+            prepare_typescript_transition
+            if plan.artifact.contract.state
+            else prepare_typescript_contract
+        )
+        _require(bind(e.file_path, plan.artifact) == plan)
         _require(Path(e.file_path).as_posix() == e.file_path)
     else:
         _require(_validate_target(e.file_path) == e.file_path)

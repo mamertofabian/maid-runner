@@ -124,3 +124,28 @@ packet. Keep the raw inputs and results private. The report carries counts.
 Version 9 generated reports can be inspected without executing the target.
 Preserve the environment and store reports and packets outside the project.
 A changed compiler, worker, configuration or dependency can invalidate them.
+
+## Verify a TypeScript object transition
+
+[Verify a TypeScript withdrawal](reference/examples.rst#verify-a-typescript-withdrawal)
+uses the same TypeScript tooling with one private, flat type alias and
+one synchronous named export. Use `mode: transition`, `shape: object` and
+an argument whose type names that alias. Declare required mutable fields
+in source order. Integers use `number` with explicit safe initial bounds.
+A `boolean` field needs no bounds. The combined product of fields and
+other parameters must fit 65,536 cases before filtering.
+
+Preconditions use the initial record. In postconditions use
+`old(account.balance)` for its original value and `account.balance` for
+the final value. Each eligible invocation receives a fresh object.
+MAID inspects own data descriptors on that same reference without calling
+getters. Missing fields, additional keys, invalid descriptors and prototype
+changes can fail `state-shape`. A bad result fails `return-shape`.
+Independently evaluable rules keep their own verdicts.
+
+Version 10 obligations reports contain counts and declared field labels.
+Inspection checks consistency and local inputs. It cannot establish an
+execution occurred. Keep snapshots private unless disclosure has been
+approved for synthetic local data. This profile covers one final state
+per invocation. It excludes classes, proxies, nested records, async work,
+transaction histories and generated transition sampling.

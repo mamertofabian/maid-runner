@@ -1076,3 +1076,253 @@ obtain approval to change the pin before repairing the implementation.
 Confirm fresh red evidence, then apply the complete implementation and
 repeat the full command. A successful replay alone cannot authorize a pin
 change or establish full verification.
+
+Verify a TypeScript withdrawal
+------------------------------
+
+A successful return can hide a change to the account owner. This example
+checks the caller's object after one synchronous invocation. Each case
+starts with a fresh object. MAID observes the original reference even
+when the function reassigns its parameter. The evidence covers final
+state only. It cannot certify intermediate writes or transaction histories.
+
+Use a private disposable directory on Linux with procfs, Python 3.10+
+and Node 22.12 or later within major 22, 24 or 26. From a MAID checkout
+run ``uv sync --no-dev --extra typescript`` and activate that environment
+before switching to the example directory. Use trusted code and synthetic
+data. Project code runs with your permissions. Create ``manifests``, ``src``
+and ``tests``. Save ``package.json`` and run ``npm install`` once.
+Retain the resulting lockfile for ``npm ci``.
+
+.. ts-withdrawal package
+
+.. code-block:: json
+
+   {
+     "private": true,
+     "type": "module",
+     "devDependencies": {"typescript": "5.9.3", "vitest": "4.1.7"}
+   }
+
+.. end-ts-withdrawal
+
+Use this single-file ``tsconfig.json``.
+
+.. ts-withdrawal config
+
+.. code-block:: json
+
+   {
+     "files": ["src/bank.ts"],
+     "compilerOptions": {
+       "module": "NodeNext", "moduleResolution": "NodeNext",
+       "target": "ES2022", "strict": true, "types": [], "skipLibCheck": true
+     }
+   }
+
+.. end-ts-withdrawal
+
+Save ``manifests/bank.manifest.yaml``. The explicit opt-in allows local
+disclosure of confirmed inputs, initial and final state, and results
+after approval. Omit it for private count-only verification.
+
+.. ts-withdrawal manifest
+
+.. code-block:: yaml
+
+   schema: "2"
+   goal: Debit an affordable withdrawal and preserve the owner
+   type: feature
+   files:
+     create:
+       - path: src/bank.ts
+         artifacts:
+           - kind: function
+             name: withdraw
+             args:
+               - {name: account, type: Account}
+               - {name: amount, type: number}
+             returns: boolean
+             contract:
+               mode: transition
+               counterexample_inputs: true
+               state:
+                 parameter: account
+                 shape: object
+                 fields:
+                   - {name: balance, type: number, min: 0, max: 3}
+                   - {name: owner, type: number, min: 7, max: 8}
+               domains: {amount: {min: 0, max: 4}}
+               requires: ["amount > 0 and amount <= account.balance"]
+               ensures:
+                 - {id: accepted, expression: "result == True"}
+                 - {id: debit, expression: "account.balance == old(account.balance) - amount"}
+               preserves:
+                 - {id: owner-fixed, path: account.owner}
+     read: [tests/bank.test.ts]
+   validate:
+     - npx vitest run tests/bank.test.ts
+
+.. end-ts-withdrawal
+
+Save ``tests/bank.test.ts``.
+
+.. ts-withdrawal test
+
+.. code-block:: typescript
+
+   import { expect, test } from 'vitest';
+   import { withdraw } from '../src/bank';
+
+   test('ordinary withdrawal', () => {
+     const account = { balance: 3, owner: 7 };
+     expect(withdraw(account, 2)).toBe(true);
+     expect(account).toEqual({ balance: 1, owner: 7 });
+   });
+
+.. end-ts-withdrawal
+
+Start ``src/bank.ts`` with a deliberately failing implementation.
+
+.. ts-withdrawal red
+
+.. code-block:: typescript
+
+   type Account = { balance: number; owner: number };
+   export function withdraw(account: Account, amount: number): boolean {
+     return false;
+   }
+
+.. end-ts-withdrawal
+
+Confirm the ordinary example fails on the returned boolean.
+
+.. ts-withdrawal ordinary
+
+.. code-block:: bash
+
+   npx vitest run tests/bank.test.ts
+
+.. end-ts-withdrawal
+
+Have the contract and disclosure reviewed and approved. Lock the plan
+with the failing source still in place. MAID records fresh red evidence.
+
+.. ts-withdrawal lock
+
+.. code-block:: bash
+
+   maid plan lock manifests/bank.manifest.yaml
+
+.. end-ts-withdrawal
+
+Replace ``src/bank.ts`` with this implementation. Vitest now passes
+because the example withdraws two units.
+
+.. ts-withdrawal faulty
+
+.. code-block:: typescript
+
+   type Account = { balance: number; owner: number };
+   export function withdraw(account: Account, amount: number): boolean {
+     account.balance = account.balance - amount;
+     if (amount === 1) account.owner = 0;
+     return true;
+   }
+
+.. end-ts-withdrawal
+
+Repeat this **full gate** after each change. Use a private packet
+outside the project so its creation cannot invalidate the report.
+
+.. ts-withdrawal verify
+
+.. code-block:: bash
+
+   maid verify --no-changed-scope --require-plan-lock --require-red-evidence --packet ../withdrawal.packet.json --json
+
+.. end-ts-withdrawal
+
+Expect exit 1. Four balances, two owners and five amounts give 40
+candidates. The precondition excludes 28. Six of the 12 eligible
+withdrawals fail ``owner-fixed``. The other four rules pass, including
+automatic checks ``state-shape`` and ``return-shape``. Field bounds
+limit initial values. A final owner of zero is a valid integer which
+violates preservation.
+
+Save ``../select_withdrawal.py`` and run it from the project root.
+
+.. ts-withdrawal selector
+
+.. code-block:: python
+
+   from pathlib import Path
+   from maid_runner.core.counterexamples import read_counterexamples
+
+   packet = Path.cwd().parent / "withdrawal.packet.json"
+   case, = (
+       r for r in read_counterexamples(packet)
+       if r.manifest_path == "manifests/bank.manifest.yaml"
+       and r.file_path == "src/bank.ts" and r.function_name == "withdraw"
+       and r.property_id == "owner-fixed" and r.role == "original"
+       and r.method == "transition" and r.counterexample_id.startswith("ce4-")
+       and r.witness is not None
+   )
+   print(case.counterexample_id)
+
+.. end-ts-withdrawal
+
+Set ``CASE_ID=$(python ../select_withdrawal.py)``. Stop if selection
+fails. Replay this case on the current implementation.
+
+.. ts-withdrawal replay
+
+.. code-block:: bash
+
+   maid replay "$CASE_ID" --packet ../withdrawal.packet.json --json
+
+.. end-ts-withdrawal
+
+Replay exits 1 with ``reproduced``. The selected case starts at balance
+1, owner 7 and withdraws 1. Replay checks just one rule and leaves the
+packet unchanged. Try this intentionally incomplete repair.
+
+.. ts-withdrawal partial
+
+.. code-block:: typescript
+
+   type Account = { balance: number; owner: number };
+   export function withdraw(account: Account, amount: number): boolean {
+     if (amount === 1 && !(account.balance === 1 && account.owner === 7))
+       account.owner = 0;
+     account.balance = account.balance - amount;
+     return true;
+   }
+
+.. end-ts-withdrawal
+
+Replay the same ID. It now exits 0, but the full gate still exits 1
+with five violating withdrawals. The replacement packet supplies a new
+ID. Select again and keep that ID while applying the general repair.
+
+.. ts-withdrawal fixed
+
+.. code-block:: typescript
+
+   type Account = { balance: number; owner: number };
+   export function withdraw(account: Account, amount: number): boolean {
+     account.balance = account.balance - amount;
+     return true;
+   }
+
+.. end-ts-withdrawal
+
+Repeat the full gate. Exit 0 means all 12 eligible cases passed and
+the packet was cleared. Replaying the previous ID now exits 2. No
+test, contract or approval changed during the repairs.
+
+The supported record has one local alias with exact, flat, mutable
+``number`` or ``boolean`` fields. A number must be a safe integer.
+This exhaustive check excludes generated transitions, nested aliases,
+classes, proxies, asynchronous work, external services, Svelte reactivity
+and DOM behavior.

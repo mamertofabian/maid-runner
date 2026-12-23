@@ -215,6 +215,12 @@ def _affected(plan, key, witness):
             for path, value in zip(paths, witness.final, strict=True)
             if value is None
         )
+    return _rule_labels(plan, key)
+
+
+def _rule_labels(plan, key):
+    fields = plan.artifact.contract.state.fields
+    paths = plan.slot_names[plan._offset : plan._offset + len(fields)]
     if key == "return-shape":
         return ("result",)
     for rule in plan.artifact.contract.preserves:
@@ -238,6 +244,14 @@ def _reason(final, result, ids):
     if result is None:
         return "invalid-return"
     return "violation" if ids else "satisfied"
+
+
+def _judgement(plan, initial, arguments, final, result, *, structure=False):
+    ids = failed_transition_rules(plan, initial, arguments, final, result)
+    if structure:
+        scalar._require(plan.artifact.contract.state.shape == "object")
+        return tuple(sorted(set(ids) | {"state-shape"})), "invalid-structure"
+    return ids, _reason(final, result, ids)
 
 
 def _validate_observation(plan, w):
@@ -268,11 +282,15 @@ def _check_observation(plan, w):
             and w.failed_ids == _rule_ids(plan.artifact.contract)
         )
     else:
-        require(
-            w.failed_ids
-            == failed_transition_rules(plan, w.initial, w.arguments, w.final, w.result)
+        expected = _judgement(
+            plan,
+            w.initial,
+            w.arguments,
+            w.final,
+            w.result,
+            structure=w.reason == "invalid-structure",
         )
-        require(w.reason == _reason(w.final, w.result, w.failed_ids))
+        require((w.failed_ids, w.reason) == expected)
     return _flatten(plan, w.initial, w.arguments), w.failed_ids
 
 
@@ -311,6 +329,14 @@ def _decode(data):
 def validate_transition_evidence(
     plan: PreparedTransition, evidence: TransitionEvidence
 ) -> None:
+    scalar._require(
+        plan.artifact.returns in ("int", "bool")
+        and type(evidence) is TransitionEvidence
+    )
+    _validate_transition(plan, evidence)
+
+
+def _validate_transition(plan, evidence, checkpoint=None):
     scalar._require(isinstance(evidence, TransitionEvidence))
     scalar._validate_finite(
         plan,
@@ -320,6 +346,7 @@ def validate_transition_evidence(
         plan._domains,
         _accepts,
         _validate_observation,
+        checkpoint=checkpoint,
     )
 
     for prop in evidence.properties:

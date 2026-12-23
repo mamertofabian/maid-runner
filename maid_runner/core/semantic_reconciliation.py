@@ -84,7 +84,16 @@ def validate_semantic_check(
 
     evidence = check.evidence
     try:
-        if file_path.endswith(".ts") and method == "generated":
+        if file_path.endswith(".ts") and isinstance(plan, PreparedTransition):
+            from .typescript_transition_evidence import (
+                validate_typescript_transition_evidence,
+                TypeScriptTransitionEvidence,
+            )
+
+            if type(evidence) is not TypeScriptTransitionEvidence:
+                raise ValueError("Expected TypeScript transition evidence")
+            validate_typescript_transition_evidence(plan, evidence)
+        elif file_path.endswith(".ts") and method == "generated":
             from .typescript_generation import (
                 validate_typescript_generated_evidence,
                 TypeScriptGeneratedEvidence,

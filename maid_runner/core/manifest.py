@@ -219,7 +219,10 @@ _REMOVED_TEST_ARTIFACT_HINT = (
 
 def _semantic_errors(data):
     from collections import Counter
-    from .typescript_contract import prepare_typescript_contract
+    from .typescript_contract import (
+        prepare_typescript_contract,
+        prepare_typescript_transition,
+    )
     from .semantic_contract import _validate_target
     from .semantic_expressions import prepare_semantic_contract
 
@@ -245,7 +248,12 @@ def _semantic_errors(data):
                     if spec["path"].endswith(".ts"):
                         if targets[Path(spec["path"]), art["name"]] != 1:
                             raise ValueError("Ambiguous TypeScript declaration")
-                        prepare_typescript_contract(spec["path"], artifact)
+                        binder = (
+                            prepare_typescript_transition
+                            if artifact.contract.state
+                            else prepare_typescript_contract
+                        )
+                        binder(spec["path"], artifact)
                         continue
                     _validate_target(spec["path"])
                     if artifact.contract.mode == "transition":
@@ -1428,7 +1436,7 @@ def _artifact_to_dict(spec: ArtifactSpec) -> dict:
                             type=f.type,
                             **(
                                 {"min": f.minimum, "max": f.maximum}
-                                if f.type == "int"
+                                if f.type in ("int", "number")
                                 else {}
                             ),
                         )

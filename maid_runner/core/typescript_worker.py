@@ -54,7 +54,32 @@ def _bytes(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
 
 
-def _read_results(path, header, kind):
+def _decode_optional(wire, kind):
+    return None if wire == ["invalid"] else _decode(wire, kind)
+
+
+def _decode_transition(row, fields, kind):
+    if (
+        type(row) is not list
+        or len(row) != 3
+        or type(row[0]) is not list
+        or len(row[0]) != len(fields)
+        or row[2] not in ("ok", "invalid-structure", "exception")
+    ):
+        raise ValueError("Malformed TypeScript transition")
+    final = tuple(
+        _decode_optional(v, f.type) for v, f in zip(row[0], fields, strict=True)
+    )
+    result = _decode_optional(row[1], kind)
+    error = None if row[2] == "ok" else row[2]
+    if error == "exception" and (
+        result is not None or any(v is not None for v in final)
+    ):
+        raise ValueError("Invalid TypeScript exception observation")
+    return result, final, error
+
+
+def _read_results(path, header, kind, fields=()):
     if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
         raise ValueError("Missing TypeScript results")
     with path.open("rb") as stream:
@@ -77,10 +102,14 @@ def _read_results(path, header, kind):
             type(row) is not list
             or len(row) != 2
             or type(row[0]) is not int
-            or row[0] != i
+            or row[0] != i + header.get("first", 0)
         ):
             raise ValueError("Unexpected TypeScript case ID")
-        results.append(_decode(row[1], kind))
+        results.append(
+            _decode_transition(row[1], fields, kind)
+            if fields
+            else _decode(row[1], kind)
+        )
     return tuple(results)
 
 
@@ -112,24 +141,26 @@ def _check_program(root, program):
     return node
 
 
-def _request(program, cases):
+def _request(program, cases, *, state=None, first=0):
     header = dict(
         version=1,
         nonce=secrets.token_hex(16),
         digest=program.execution_digest,
         count=len(cases),
     )
+    params = list(program.parameter_types)
+    if state:
+        header.update(version=2, first=first)
+        i = state["offset"]
+        params[i : i + 1] = [kind for _, kind in state["fields"]]
     rows = []
-    for i, args in enumerate(cases):
-        if type(args) is not tuple or len(args) != len(program.parameter_types):
+    for i, args in enumerate(cases, first):
+        if type(args) is not tuple or len(args) != len(params):
             raise ValueError("Invalid TypeScript arguments")
         rows.append(
             [
                 i,
-                [
-                    _encode(v, t)
-                    for v, t in zip(args, program.parameter_types, strict=True)
-                ],
+                [_encode(v, t) for v, t in zip(args, params, strict=True)],
             ]
         )
     packet = _bytes(
@@ -139,12 +170,16 @@ def _request(program, cases):
             source=program.emitted_js.decode(),
             emit=program.emit_digest,
             name=program.export_name,
-            params=program.parameter_types,
+            params=params,
+            **({"state": state} if state else {}),
             result=program.return_type,
         )
     )
     if len(packet) > _REQUEST:
         raise ValueError("Oversize request")
+    if state:
+        # Compare to what the worker actually decoded, not just an echoed ID.
+        header["request"] = _sha(packet)
     return header, packet
 
 
@@ -210,6 +245,17 @@ def run_typescript_cases(
     node = _check_program(root, program)
     worker_hash = _sha(_WORKER.read_bytes())
     header, packet = _request(program, cases)
+    results = _batch(root, node, program, header, packet, deadline, output_limit_bytes)
+    _check_program(root, program)
+    if worker_hash != _sha(_WORKER.read_bytes()):
+        raise OSError("typescript-worker-drift")
+    _remaining(deadline)
+    return results
+
+
+def _batch(
+    root, node, program, header, packet, deadline, output_limit_bytes, fields=()
+):
     with tempfile.TemporaryDirectory(prefix="maid-ts-worker-") as tmp:
         req = Path(tmp) / "request"
         response = Path(tmp) / "response"
@@ -227,9 +273,39 @@ def run_typescript_cases(
             deadline,
             output_limit_bytes,
         )
-        results = _read_results(response, header, program.return_type)
+        return _read_results(response, header, program.return_type, fields)
+
+
+def _transition_cases(root, program, plan, cases, deadline, limit):
+    from .semantic_contract import semantic_contract_digest
+
+    art = plan.artifact
+    if (
+        not 0 < len(cases) <= 65536
+        or program.export_name != art.name
+        or program.parameter_types != tuple(a.type for a in art.args)
+        or program.return_type != art.returns
+        or dict(program.input_digests).get("@contract") != semantic_contract_digest(art)
+    ):
+        raise ValueError("Mismatched TypeScript transition program")
+    fields = art.contract.state.fields
+    state = dict(offset=plan._offset, fields=[(f.name, f.type) for f in fields])
+    node = _check_program(root, program)
+    worker = _sha(_WORKER.read_bytes())
+    # At most 26 bytes per tagged scalar plus IDs, separators and status.
+    # Leave room for the response envelope. Requests are separately capped.
+    width = min(65536, (_RESPONSE - 1024) // (64 + 26 * (len(fields) + 1)))
+    results = []
+    for first in range(0, len(cases), width):
+        _remaining(deadline)
+        header, packet = _request(
+            program, cases[first : first + width], state=state, first=first
+        )
+        results.extend(
+            _batch(root, node, program, header, packet, deadline, limit, fields)
+        )
     _check_program(root, program)
-    if worker_hash != _sha(_WORKER.read_bytes()):
+    if worker != _sha(_WORKER.read_bytes()):
         raise OSError("typescript-worker-drift")
     _remaining(deadline)
-    return results
+    return tuple(results)
