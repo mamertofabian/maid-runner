@@ -1,0 +1,163 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Make the Kit consumer build independently blocking when a pricing requirement changes
+type: feature
+created: '2026-12-23T18:29:48+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 134-00-svelte-semantic-boundaries
+  tags:
+  - verification
+  - typescript
+  - svelte
+  - sveltekit
+description: |
+  Completes parent 134-02 after 134-04. Exercise the actual MAID commands
+  on the trusted disposable app rather than inventing a Svelte resolver.
+  Add sveltekit_impact_manifests() to the checkout fixture tool. Return
+  a fresh mapping of app-relative paths to text for the root provider
+  and consumer manifests in the 134-04 fixture. No edits to earlier fixture
+  functions or test pins. Keep fixture-only files in the temporary project.
+  No production changes to impact, command discovery, profiles or locks.
+
+  Keep two independent approval contexts. The isolated leaf view from
+  134-04 owns the property for pricing.ts. At the Git root a provider
+  with no semantic contract declares src/lib/pricing.ts and runs its
+  ordinary pricing test. A distinct
+  unchanged consumer owns the route integration wiring and requires the
+  real tests/kit.test.ts comparison as a normal validate command. Use
+  files.scope for the server helper, route, component and all JS/TS config
+  wiring without contracted public symbols. Cover every discovered app
+  source with a writable owner. Read pricing.ts from the consumer. Require
+  green repository file tracking. Keep sources with no writable owner
+  out of the positive fixture. Pin src/lib/tests/pricing.test.ts on the provider
+  and tests/kit.test.ts on the consumer, with local offline Vitest commands.
+  Keep test files listed and executed. Use actual failing assertions for
+  each initial approval. Capture red locks in the correct directories.
+  The root must not bind a property against a Kit tsconfig or claim a
+  successful component obligation. Preserve the separate leaf lock.
+
+  Start from a committed disposable baseline. Add only verification.require
+  [behavioral] to the ordinary root provider. Revise only that approval with
+  fresh red and restore source bytes. Inspect the actual baseline-to-current
+  diff. Use the existing 133 conservative fallback for the unsupported Kit
+  graph. Require the changed endpoint, all active root owners and a visible
+  reason in assess text and JSON. No asserted runtime call. Markers must
+  show no Kit, Vite, Vitest or project execution in assessment. Keep root
+  and leaf manifest discovery separate. Never infer that the leaf
+  approval automatically schedules a consumer in a different chain.
+
+  Run the printed verify argv and a task-scoped handoff against the same
+  baseline with real lock and red checks. Exercise successful and failing
+  app baselines separately so the Kit-only divergence is already present
+  before the provider-only edit. Warm evidence first. Verify actual consumer
+  execution with an external observation and attribute failures to the test
+  stage rather than a missing tool, empty selection, lock or configuration
+  error. Respect existing grouping. Neither acceptance-only commands nor
+  cached green leaf results can replace the comparison. Check passive report
+  inspection without starting the app and retain conservative report
+  semantics. Reject a stale report after a changed build input.
+
+  The complete demonstration requires the standalone property gate AND
+  the root consumer verification. Show a green property with a failed
+  application check, followed by a separately authorized repair and fresh
+  passes of both. Avoid output drift by building outside the measured
+  worktree. Use a separate negative fixture with a baseline .ts source
+  declared only in files.read across the root chain. Change it and run
+  task handoff with --keep-going. Require a changed_scope failure naming
+  that path even if file_tracking fails too. Assert consumer test and lock
+  bytes are unchanged across the provider edit and repair. Preserve the
+  precise six-owner TS-only control in the pinned Epic 133 suite.
+
+  Red starts with the absent manifest factory, imported inside a test.
+  Run live with installed 134-04 tooling, Python TypeScript and Svelte
+  extras, real Git and offline project commands. Report versions and skips.
+  Require the live passing and failing runs for acceptance. This fixture
+  does not authorize a new report version or an execution adapter.
+temptations:
+- risk: Treat a selected owner or a passing leaf as proof of the build.
+  instead: Require the unchanged consumer's actual comparison to run, and isolate its failure from all prerequisite
+    gates.
+- risk: Make the route test look affected by editing it after the baseline.
+  instead: Put the divergent wiring in the baseline and verify the pending requirement-only change before
+    running assess.
+- risk: Expand authority when the graph widens.
+  instead: Compare consumer lock bytes and independently fail a read-only edit under changed scope.
+- risk: Assume the nested plan participates in root selection.
+  instead: Run both gates from their own directories and combine their verdicts explicitly.
+files:
+  create:
+  - path: tests/cli/test_enforce_sveltekit_consumer_handoff.py
+    artifacts:
+    - kind: test_function
+      name: test_sveltekit_impact_manifests_separate_leaf_and_app_approvals
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_requirement_only_assessment_widens_without_loading_the_app
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_printed_verify_and_handoff_execute_the_unchanged_kit_comparison
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_green_leaf_cannot_mask_failed_prerender_after_cache_warmup
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_authorized_repair_requires_both_fresh_verdicts_without_repinning
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_passive_inspection_preserves_the_boundary_and_rejects_app_drift
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_widened_selection_still_denies_changes_to_read_only_sources
+      args:
+      - name: tmp_path
+  edit:
+  - path: tools/sveltekit_pricing.py
+    artifacts:
+    - kind: function
+      name: sveltekit_impact_manifests
+      args: []
+      returns: dict[str, str]
+  read:
+  - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+  - manifests/133-07-enforce-typescript-contract-impact.manifest.yaml
+  - manifests/133-08-verify-typescript-impact-reuse.manifest.yaml
+  - tests/fixtures/sveltekit-pricing/package.json
+  - tests/fixtures/sveltekit-pricing/package-lock.json
+  - maid_runner/core/chain.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/change_assessment.py
+  - maid_runner/core/typescript_impact_snapshot.py
+  - maid_runner/core/typescript_impact_owners.py
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/worktree.py
+  - maid_runner/core/_file_tracking.py
+  - maid_runner/core/test_runner.py
+  - maid_runner/core/_test_command_batching.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/cli/commands/plan.py
+  - maid_runner/cli/commands/_main.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/obligations.py
+  - pyproject.toml
+  - package.json
+  - package-lock.json
+  - tests/integration/test_compare_sveltekit_pricing_builds.py
+  - tests/cli/test_enforce_typescript_contract_impact.py
+  - tests/cli/test_keep_typescript_assessment_passive.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_compare_sveltekit_pricing_builds.py
+  tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_keep_typescript_assessment_passive.py

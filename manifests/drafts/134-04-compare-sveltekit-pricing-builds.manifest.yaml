@@ -1,0 +1,165 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Compare every standalone price with the same leaf in a real prerendered SvelteKit application
+type: feature
+created: '2026-12-23T18:29:47+08:00'
+metadata:
+  status: planning
+  priority: high
+  epic: 134-00-svelte-semantic-boundaries
+  tags:
+  - verification
+  - typescript
+  - svelte
+  - sveltekit
+description: |
+  Second part of parent 134-02 after 134-03. Add a compatible fixture
+  function to the checkout tool. Keep pricing_leaf_project and its pins
+  intact. sveltekit_pricing_project(scenario: str) returns fresh text
+  keyed by project-relative paths for "correct", "exclusive" and
+  "divergent", rejecting other names with ValueError. Compose the 134-03 tree under src/lib unchanged.
+  The divergent case uses the correct leaf with an app-only change that
+  produces the wrong price at one threshold. No production runner changes.
+
+  Give this fixture its own private ESM package and npm v3 lock under
+  tests/fixtures/sveltekit-pricing. Pin Svelte 5.63.0, @sveltejs/kit
+  2.70.4, @sveltejs/vite-plugin-svelte 7.4.0, @sveltejs/adapter-static
+  3.0.11, Vite 8.4.5, TypeScript 5.9.3 and Vitest 4.1.7. Validate the real
+  installation on Linux x64 GNU with Node 26. Keep the repository package
+  and Epic 133 tool fingerprints unchanged. Use explicit one-time npm ci
+  in the fixture directory after creating the metadata. No installation
+  from tests, harnesses or MAID commands. Materialize the app with those
+  metadata bytes and local dependencies. Preserve the independent leaf
+  compiler boundary. Keep installed modules and build products untracked.
+
+  Use a single canonical src/lib/pricing.ts in the app. Stage exactly the
+  five 134-03 inputs from this app in a separate standalone package view
+  before applying the leaf gate. Give it its own real approval and local
+  tools. Do not run the leaf gate in the larger tree with server/discount.ts
+  undeclared. Require green standalone file tracking. Compare exact bytes
+  and hashes of all five inputs at staging and again at completion. Keep
+  output and lock files in their respective roots. A second independent
+  generation of the source or copying an extracted script is insufficient.
+
+  Provide src/app.html, the official Kit Vite plugin and static adapter,
+  Kit and Vite configs and an app tsconfig distinct from the leaf config.
+  Use the ordinary file src/lib/pricing.ts from 134-03. Have
+  src/lib/server/discount.ts call it through $lib/pricing. Use that helper
+  from a prerendered src/routes/+page.server.ts load function. Deliver
+  the observed rows to src/routes/+page.svelte for a deterministic static
+  projection. Do not expose server-only imports to client code. Do not
+  execute an extracted script. No custom Svelte interpreter or mock build.
+
+  Include tests/kit.test.ts and a dedicated vitest.config.ts for the outer
+  command. Keep framework configuration and generated files out of the
+  measured tree when scheduling tests. Build only in the isolated copy.
+  Compare a fresh normal local tsc emit
+  of the single declared leaf with the actual Kit production build and
+  prerendered route. Bind each lane to its actual config and toolchain
+  and both lanes to the identical leaf inputs checked by MAID. Verify the resolved source
+  in the server build graph, with a negative control redirecting to a
+  same-name, same-behavior decoy. Require each input pair once, keyed by
+  subtotal and member. Compare all 302 actual outputs against each other
+  and against an independent integer oracle. Reject missing, duplicate,
+  reordered-as-different-pair, mistyped, nonfinite, negative-zero or extra
+  observations before lossy serialization. Never compare HTML or emitted
+  bundle bytes to NodeNext JS as a substitute for the result comparison.
+
+  Run build steps in fresh private directories with bounded time and
+  output. Ignore no failure. Do not reuse previous .svelte-kit, build,
+  dist or Vite caches. Keep verification inputs and checked-in files
+  unchanged. The correct fixture must pass both arms. The exclusive
+  mutation must fail the independent rule even when both builds agree.
+  With app-only divergence require a green leaf and a failing comparison.
+  Missing tools, stale output, a changed source during comparison or a
+  failed build must not yield a successful result. No claim about general
+  SSR, hydration, interactions, runes or component correctness.
+
+  Red starts with the absent function imported in a test, without breaking
+  collection. Exercise factory and negative prerequisites independently
+  of tool availability. For acceptance, explicitly install the pinned
+  fixture and require the real offline builds and both negative controls.
+  Report skips on unprovisioned machines. Do not make a Kit installation
+  mandatory for Python-only use or let a skipped test stand in for a pass.
+temptations:
+- risk: Resolve to a renamed copy or a stale bundle.
+  instead: Check the actual server build input and reject a decoy even when all observed values happen to
+    agree.
+- risk: Compare two equally wrong implementations.
+  instead: Check the approved price rule independently and require failures for both shared and Kit-only defects.
+- risk: Run the standalone function twice.
+  instead: Read the Kit lane from a clean prerender that used the actual server helper, route and component.
+- risk: Upgrade the runner's pinned dependency graph.
+  instead: Isolate the optional Kit install and lock, and leave ordinary TypeScript and Python installs untouched.
+files:
+  create:
+  - path: tests/integration/test_compare_sveltekit_pricing_builds.py
+    artifacts:
+    - kind: test_function
+      name: test_sveltekit_pricing_project_preserves_the_leaf_and_uses_isolated_locked_tooling
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_kit_build_consumes_the_declared_source_through_the_server_route
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_node_and_prerender_match_all_302_prices_and_the_oracle
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_exclusive_threshold_fails_even_when_both_builds_agree
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_kit_only_divergence_fails_despite_a_green_leaf
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_malformed_missing_and_duplicate_pricing_rows_never_pass
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_absent_framework_tools_or_a_failed_build_cannot_reuse_previous_output
+      args:
+      - name: tmp_path
+  edit:
+  - path: tools/sveltekit_pricing.py
+    artifacts:
+    - kind: function
+      name: sveltekit_pricing_project
+      args:
+      - name: scenario
+        type: str
+      returns: dict[str, str]
+  scope:
+  - path: tests/fixtures/sveltekit-pricing/package.json
+    reason: Create private development metadata for the single optional Kit acceptance fixture.
+  - path: tests/fixtures/sveltekit-pricing/package-lock.json
+    reason: Lock the fixture toolchain independently of the repository's existing TypeScript installation.
+  read:
+  - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+  - maid_runner/core/_file_tracking.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/ts_semantic_compiler.cjs
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/test_runner.py
+  - maid_runner/cli/commands/_main.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/validators/svelte.py
+  - .gitignore
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/cli/test_verify_sveltekit_pricing_leaf.py
+  - tests/validators/test_svelte.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_compare_sveltekit_pricing_builds.py
+  tests/cli/test_verify_sveltekit_pricing_leaf.py tests/validators/test_svelte.py

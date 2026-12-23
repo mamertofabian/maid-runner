@@ -1,0 +1,132 @@
+# manifest-kind: implementation
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Publish a reproducible SvelteKit pricing check and the limits of its evidence
+type: feature
+created: '2026-12-23T18:29:49+08:00'
+metadata:
+  status: planning
+  priority: medium
+  epic: 134-00-svelte-semantic-boundaries
+  tags:
+  - verification
+  - typescript
+  - svelte
+  - sveltekit
+description: |
+  Implements parent 134-03 after 134-05. Extend the current reference
+  examples and link the section from the semantic guide. Keep all earlier
+  anchors and examples. The guide is for a trusted project owner deciding
+  what to approve. Use the fixture supplied by the previous children so
+  the documented workflow and acceptance project do not drift apart.
+
+  Publish a compatibility table with distinct entries for ordinary .ts,
+  shared Kit helpers, server-only utilities, Kit route and hook entry points,
+  Svelte 5 .svelte.ts rune modules, component module scripts, component
+  instance scripts and reactive or DOM behavior. Explain .svelte.js and
+  plain JavaScript exclusions. Give a positive and a negative path example,
+  including unresolved $lib, virtual or generated paths, SSR dependencies
+  and same-stem collisions. Distinguish path rejection, unsupported runtime
+  evidence, behavioral reference checks and conservative impact widening.
+  Show that a component can retain structural and behavioral checks even
+  when a property on that component is unavailable. No component backend.
+
+  Describe the current profile and official future requirements precisely.
+  Runes require TypeScript preprocessing where applicable, Svelte 5
+  compileModule and the relevant runtime. Components need preprocessing as
+  appropriate, compile, a client or server environment and lifecycle tests.
+  Prerendered observations only check the declared values for that build.
+  Rendering behavior, hydration, reactivity and interaction need separate
+  evidence, including a browser where applicable. Never present a script
+  extraction, import, approved fixture, saved report or single example as
+  proof of those behaviors. Keep unsupported runtime and knockout gates
+  independent. Reference the official Svelte compiler and Kit routing,
+  server-only module and prerendering documentation.
+
+  Provide runnable commands from a MAID Runner checkout with exact working
+  directories, optional Python extras, root and isolated fixture npm setup,
+  versions, and an offline execution path using the existing factories.
+  Explain approval, test pins, real red locks, how to stage the identical
+  package in the separate leaf view with green file tracking, the two roots
+  and how a nonzero result from either blocks acceptance. Keep generated
+  apps, packets and logs disposable. Show the original threshold miss,
+  repair, and a separate Kit-only failure while the leaf is green. Include
+  the requirement-only comparison and the current widening reason. Make
+  clear which edits need separate authority and why cached or historical
+  results cannot authorize the next handoff.
+
+  Red starts with the absent reference section and executable example.
+  Execute the published workflow in isolation. Check actual exit codes,
+  302-case counts, selection and failure stage rather than just matching
+  paragraphs. Reuse the existing integration coverage and avoid a second
+  fixture or a recursive pytest run. Distinguish explicit setup from offline
+  checks. An unprovisioned example must report the missing prerequisite and
+  cannot claim success. During completion run Sphinx with warnings as errors
+  in a disposable build directory and run the example with installed tools.
+  Leave cross-repository rollout, benchmarks and maximum replay to 135.
+temptations:
+- risk: Turn the evidence boundary into a generic Svelte support claim.
+  instead: Give separate columns for what MAID checks, what the app actually ran and what still needs independent
+    evidence.
+- risk: Let a docs-only test pass on a copied transcript.
+  instead: Exercise the documented commands on the shared fixture and check a real failing application with
+    a passing leaf.
+- risk: Silently skip framework setup.
+  instead: Show the exact pinned optional setup and test the missing-tool diagnostic separately from the live
+    run.
+files:
+  create:
+  - path: tests/docs/test_document_sveltekit_verification_boundaries.py
+    artifacts:
+    - kind: test_function
+      name: test_guide_links_to_a_complete_sveltekit_compatibility_table
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsupported_examples_distinguish_declaration_execution_and_impact
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_documented_commands_report_missing_tools_without_claiming_success
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_published_pricing_workflow_proves_the_threshold_and_kit_only_failures
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_published_repair_rechecks_both_roots_with_correct_scope
+      args:
+      - name: tmp_path
+  scope:
+  - path: docs/reference/examples.rst
+    reason: Add one executable reference section demonstrating the shared pricing fixture and its negative
+      controls.
+  - path: docs/semantic-verification.md
+    reason: Link the runnable section and document the compatibility matrix and explicit deferrals.
+  read:
+  - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+  - tools/sveltekit_pricing.py
+  - tests/fixtures/sveltekit-pricing/package.json
+  - tests/fixtures/sveltekit-pricing/package-lock.json
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - docs/reference/index.rst
+  - docs/reference/conf.py
+  - docs/agent-retry-protocol.md
+  - docs/draft-manifest-workflow.md
+  - maid_runner/core/semantic_backend.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/validators/svelte.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/obligations.py
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/cli/test_enforce_sveltekit_consumer_handoff.py
+  - tests/cli/test_verify_sveltekit_pricing_leaf.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_document_sveltekit_verification_boundaries.py
+  tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/cli/test_verify_sveltekit_pricing_leaf.py
