@@ -128,6 +128,8 @@ description: |
   and Outcome, nothing is committed without permission, an unacknowledged sensitive
   path that expects a human gate stops and continues only after accept, and each
   rejection follows the state table.
+  The critical-change stop must also cover a changed file whose name contains a
+  backslash. maid assess leaves such a file out of its changed paths today.
   136-15 Child queue and limits, with the driver started by approve. Accept when a
   two-child run completes without the person, each limit blocks with its reason,
   extra attempts and higher limits are refused without the person's terminal, and
