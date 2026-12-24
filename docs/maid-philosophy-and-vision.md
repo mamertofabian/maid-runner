@@ -264,12 +264,15 @@ Manifests are MAID's intermediate representation. Essential during compilation, 
 
 ## Two-Project Architecture
 
-The MAID ecosystem splits into two complementary projects:
+The MAID ecosystem splits into two complementary projects. Since December 2026,
+maid-runner may also own a driver in `maid_runner/orchestration/` that sequences MAID
+phases with agent CLIs the user already installed. See
+`docs/plans/orchestrated-maid-runs.md`; only its run model exists so far.
 
 ### maid-runner (Validation Engine)
 
-- Pure deterministic CLI tool
-- No AI generation capabilities
+- Deterministic validation core that never imports the driver
+- No model SDK or API key handling; generation stays in the user's agent CLI
 - Validates manifests against schema
 - Runs behavioral and implementation validation
 - Tool-agnostic foundation
@@ -316,12 +319,12 @@ ccmaid implement manifest.json          # Phase 3 only
 │  - Validate manifests    │   │  - Generate manifests            │
 │  - Run behavioral tests  │   │  - Generate tests                │
 │  - Check compliance      │   │  - Generate code                 │
-│  - Pure deterministic    │   │  - Iterate on feedback           │
+│  - Deterministic core    │   │  - Iterate on feedback           │
 └──────────────────────────┘   └──────────────────────────────────┘
 ```
 
 This separation ensures:
-- **maid-runner** remains stable, testable, AI-independent
+- **maid-runner** keeps its validation core stable, testable, AI-independent
 - **maid-agents** can evolve with AI capabilities (swap Claude for other models)
 - **Validation logic** is centralized and deterministic
 - **Generation logic** is isolated and replaceable

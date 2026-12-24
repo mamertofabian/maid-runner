@@ -1,0 +1,549 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Define the pure run model for orchestrated MAID runs and the package boundary around it
+type: feature
+created: '2026-12-24T08:53:52Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - state-machine
+  - import-boundary
+description: |
+  Child 136-01 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by the "States" section of docs/plans/orchestrated-maid-runs.md.
+
+  Adds maid_runner/orchestration/ with a model that has no I/O: the state table, stop and
+  block reasons, resume conditions, RunPlan and limits. No command, store, driver or agent
+  adapter is added, and nothing imports the package yet.
+
+  Design choices.
+  - The model takes facts as input. It cannot check git or approvals itself, so RunFacts
+    defaults satisfy no condition and a forgotten fact rejects the transition.
+  - A blocked position remembers where it was blocked. Resume needs no other history.
+  - Each block reason maps to one named resume condition instead of a single "met" flag, so
+    a caller cannot resume a run on the wrong evidence.
+  - Rejecting the drafts commit withdraws the approval. The model has no approval record;
+    the driver reflects this by passing approval_current as false from then on.
+  - The import boundary is a narrow syntactic test in this repository, not a validator rule.
+    A module name assembled at runtime and a transitive import through another package are
+    outside its limits. A second test imports the core packages in a fresh process.
+  - run_model.py may import only __future__, collections.abc, dataclasses, enum, math, types
+    and typing. This keeps it free of I/O.
+  - Limits must be positive. Counts and minutes are whole numbers, and cost is finite.
+
+  Documents. ROADMAP, the vision document and the retry protocol permit a driver in
+  maid_runner/orchestration/. AGENTS.md and the draft workflow permit local commits under a
+  recorded maid run approval on that run's own branch, and keep the current rule for all
+  other sessions. The person accepted both changes on 2026-12-24.
+temptations:
+- risk: Accept an unlisted transition, or fall back to the current state, so a caller does not fail.
+  instead: Raise InvalidTransitionError for everything the design table does not list, including an unexpected stop or block argument.
+- risk: Default a RunFacts field to the permissive value to shorten driver code.
+  instead: Keep defaults that satisfy no condition, and make the driver state each fact.
+- risk: Resolve a gap in the state table inside the code.
+  instead: 'Stop and return to planning: the design document is corrected there, outside this manifest, and this contract is revised first.'
+- risk: Loosen the commit rule for every session while editing AGENTS.md.
+  instead: Add the exception only for a recorded maid run approval on its own branch, and keep the existing sentence.
+files:
+  create:
+  - path: maid_runner/orchestration/run_model.py
+    artifacts:
+    - kind: class
+      name: RunState
+      bases:
+      - str
+      - Enum
+      description: The nine states of the design table. Each value is the lower-case name.
+    - kind: attribute
+      name: DRAFTING
+      of: RunState
+      type: str
+    - kind: attribute
+      name: NEEDS_INPUT
+      of: RunState
+      type: str
+    - kind: attribute
+      name: AWAITING_APPROVAL
+      of: RunState
+      type: str
+    - kind: attribute
+      name: APPROVED
+      of: RunState
+      type: str
+    - kind: attribute
+      name: RUNNING
+      of: RunState
+      type: str
+    - kind: attribute
+      name: AWAITING_PERSON
+      of: RunState
+      type: str
+    - kind: attribute
+      name: BLOCKED
+      of: RunState
+      type: str
+    - kind: attribute
+      name: READY
+      of: RunState
+      type: str
+    - kind: attribute
+      name: CANCELLED
+      of: RunState
+      type: str
+    - kind: class
+      name: StopReason
+      bases:
+      - str
+      - Enum
+      description: Why a run waits in awaiting_person; decides where accept and reject lead.
+    - kind: attribute
+      name: DRAFTS_COMMIT
+      of: StopReason
+      type: str
+    - kind: attribute
+      name: CHILD_COMMIT
+      of: StopReason
+      type: str
+    - kind: attribute
+      name: CRITICAL_CHANGE
+      of: StopReason
+      type: str
+    - kind: attribute
+      name: WEAKER_TEST
+      of: StopReason
+      type: str
+    - kind: attribute
+      name: UNPROVEN_CRITERION
+      of: StopReason
+      type: str
+    - kind: class
+      name: BlockReason
+      bases:
+      - str
+      - Enum
+      description: Why a run is blocked.
+    - kind: attribute
+      name: ATTEMPTS_EXHAUSTED
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: NO_PROGRESS
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: REVIEW_UNRESOLVED
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: BUDGET_EXHAUSTED
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: SCOPE_VIOLATION
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: APPROVAL_INVALID
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: COMMIT_FAILED
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: EVIDENCE_UNAVAILABLE
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: ENVIRONMENT
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: AGENT_UNAVAILABLE
+      of: BlockReason
+      type: str
+    - kind: attribute
+      name: RECOVERY_AMBIGUOUS
+      of: BlockReason
+      type: str
+    - kind: class
+      name: ResumeCondition
+      bases:
+      - str
+      - Enum
+      description: What the driver must establish before a blocked run resumes.
+    - kind: attribute
+      name: FEEDBACK_GIVEN
+      of: ResumeCondition
+      type: str
+    - kind: attribute
+      name: HIGHER_LIMIT_CONFIRMED
+      of: ResumeCondition
+      type: str
+    - kind: attribute
+      name: CHANGE_REVERTED
+      of: ResumeCondition
+      type: str
+    - kind: attribute
+      name: COMMIT_READY
+      of: ResumeCondition
+      type: str
+    - kind: attribute
+      name: PREFLIGHT_PASSED
+      of: ResumeCondition
+      type: str
+    - kind: attribute
+      name: AGENT_ANSWERED
+      of: ResumeCondition
+      type: str
+    - kind: attribute
+      name: STEP_CLARIFIED
+      of: ResumeCondition
+      type: str
+    - kind: class
+      name: RunEvent
+      bases:
+      - str
+      - Enum
+      description: Everything that can move a run.
+    - kind: attribute
+      name: QUESTIONS_ASKED
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: ANSWER
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: PLAN_NEEDS_APPROVAL
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: CHANGE_SETTLED
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: APPROVE
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: REJECT
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: DRAFT_EDITED
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: DRIVER_STARTED
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: PERSON_NEEDED
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: CONTRACT_CHANGE
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: BLOCK
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: DELIVERED
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: RESUME
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: ACCEPT
+      of: RunEvent
+      type: str
+    - kind: attribute
+      name: CANCEL
+      of: RunEvent
+      type: str
+    - kind: class
+      name: InvalidTransitionError
+      bases:
+      - ValueError
+      description: Unlisted transition or unmet condition. The message names the state and the event.
+    - kind: class
+      name: RunFacts
+      description: Frozen inputs established by the driver. Defaults satisfy no condition, so a forgotten fact rejects.
+    - kind: attribute
+      name: approval_current
+      of: RunFacts
+      type: bool
+    - kind: attribute
+      name: drafts_committed
+      of: RunFacts
+      type: bool
+    - kind: attribute
+      name: driver_live
+      of: RunFacts
+      type: bool
+    - kind: attribute
+      name: delivery_conditions_met
+      of: RunFacts
+      type: bool
+    - kind: attribute
+      name: resume_conditions
+      of: RunFacts
+      type: frozenset[ResumeCondition]
+    - kind: class
+      name: RunPosition
+      description: Frozen state plus its reason. Refuses to be built when the reason does not fit the state.
+    - kind: attribute
+      name: state
+      of: RunPosition
+      type: RunState
+    - kind: attribute
+      name: stop
+      of: RunPosition
+      type: StopReason | None
+    - kind: attribute
+      name: block
+      of: RunPosition
+      type: BlockReason | None
+    - kind: attribute
+      name: blocked_from
+      of: RunPosition
+      type: RunState | None
+    - kind: class
+      name: AcceptanceCriterion
+      description: Frozen plain-language criterion with a stable ID and the child that delivers it.
+    - kind: attribute
+      name: id
+      of: AcceptanceCriterion
+      type: str
+    - kind: attribute
+      name: text
+      of: AcceptanceCriterion
+      type: str
+    - kind: attribute
+      name: child
+      of: AcceptanceCriterion
+      type: str
+    - kind: class
+      name: PlannedChild
+      description: Frozen child entry. Every child needs at least one planned test.
+    - kind: attribute
+      name: slug
+      of: PlannedChild
+      type: str
+    - kind: attribute
+      name: depends_on
+      of: PlannedChild
+      type: tuple[str, ...]
+    - kind: attribute
+      name: planned_tests
+      of: PlannedChild
+      type: tuple[str, ...]
+    - kind: class
+      name: RunPlan
+      description: Frozen plan. Refuses blank goals, duplicate IDs, unknown children and dependencies that are not earlier children.
+    - kind: attribute
+      name: goal
+      of: RunPlan
+      type: str
+    - kind: attribute
+      name: children
+      of: RunPlan
+      type: tuple[PlannedChild, ...]
+    - kind: attribute
+      name: criteria
+      of: RunPlan
+      type: tuple[AcceptanceCriterion, ...]
+    - kind: attribute
+      name: assumptions
+      of: RunPlan
+      type: tuple[str, ...]
+    - kind: attribute
+      name: out_of_scope
+      of: RunPlan
+      type: tuple[str, ...]
+    - kind: class
+      name: RunLimits
+      description: Frozen limits. Defaults are 5 attempts and 5 review rounds; None means unlimited.
+    - kind: attribute
+      name: attempts_per_gate
+      of: RunLimits
+      type: int
+    - kind: attribute
+      name: review_rounds
+      of: RunLimits
+      type: int
+    - kind: attribute
+      name: max_sessions
+      of: RunLimits
+      type: int | None
+    - kind: attribute
+      name: max_minutes
+      of: RunLimits
+      type: int | None
+    - kind: attribute
+      name: max_reported_cost
+      of: RunLimits
+      type: float | None
+    - kind: function
+      name: start_run
+      args: []
+      returns: RunPosition
+      description: 'The position of a new run: drafting.'
+    - kind: function
+      name: resume_condition
+      args:
+      - name: reason
+        type: BlockReason
+      returns: ResumeCondition | None
+      description: The one condition that lets this reason resume; None only for approval_invalid.
+    - kind: function
+      name: advance
+      args:
+      - name: position
+        type: RunPosition
+      - name: event
+        type: RunEvent
+      - name: facts
+        type: RunFacts
+      - name: stop
+        type: StopReason | None
+        default: None
+      - name: block
+        type: BlockReason | None
+        default: None
+      returns: RunPosition
+      description: Pure transition; stop and block are keyword-only. Raises InvalidTransitionError for anything the design table does not list.
+  - path: tests/orchestration/test_run_model_and_boundary.py
+    artifacts:
+    - kind: test_function
+      name: test_vocabulary_is_exactly_the_documented_one
+    - kind: test_function
+      name: test_enum_members_have_exactly_the_documented_values
+    - kind: test_function
+      name: test_start_run_begins_in_drafting
+    - kind: test_function
+      name: test_every_listed_transition_reaches_its_documented_state
+    - kind: test_function
+      name: test_listed_transition_needs_only_its_documented_facts
+    - kind: test_function
+      name: test_every_unlisted_transition_is_rejected_even_with_all_facts_true
+    - kind: test_function
+      name: test_rejected_transition_names_state_and_event
+    - kind: test_function
+      name: test_transition_is_rejected_when_its_condition_is_false
+    - kind: test_function
+      name: test_drafts_commit_stop_is_rejected_once_the_drafts_are_committed
+    - kind: test_function
+      name: test_default_facts_satisfy_no_condition
+    - kind: test_function
+      name: test_discarded_approval_can_only_return_to_work_through_a_new_approval
+    - kind: test_function
+      name: test_block_reason_resumes_only_on_its_own_condition
+    - kind: test_function
+      name: test_inconsistent_position_cannot_be_built
+    - kind: test_function
+      name: test_position_exposes_its_reason_and_is_immutable
+    - kind: test_function
+      name: test_run_plan_keeps_order_and_content
+    - kind: test_function
+      name: test_invalid_run_plan_is_refused_with_the_offending_item
+    - kind: test_function
+      name: test_run_limits_defaults_match_the_design
+    - kind: test_function
+      name: test_run_limits_must_be_positive
+    - kind: test_function
+      name: test_run_limits_refuse_values_that_cannot_limit
+    - kind: test_function
+      name: test_every_model_value_is_immutable
+    - kind: test_function
+      name: test_validation_core_does_not_import_orchestration
+    - kind: test_function
+      name: test_importing_the_core_does_not_load_orchestration
+    - kind: test_function
+      name: test_injected_core_import_is_reported
+    - kind: test_function
+      name: test_run_model_performs_no_io_and_uses_only_pure_modules
+    - kind: test_function
+      name: test_documents_state_the_new_boundary
+    - kind: test_function
+      name: test_packaged_workflow_document_matches_the_source
+  scope:
+  - path: maid_runner/orchestration/__init__.py
+    reason: Package marker with a docstring that states the boundary; exports nothing.
+  - path: tests/orchestration/__init__.py
+    reason: Test package marker, matching the other test packages.
+  - path: docs/ROADMAP.md
+    reason: Permit the driver in the scope statement, deferred orchestration and daemon entries, and exclusion list, with its limits.
+  - path: docs/maid-philosophy-and-vision.md
+    reason: Correct the two-project split so that MAID Runner may own the driver.
+  - path: docs/agent-retry-protocol.md
+    reason: State that the driver also follows this protocol.
+  - path: AGENTS.md
+    reason: Add the maid run session rule and the commit exception.
+  - path: docs/draft-manifest-workflow.md
+    reason: Add the commit exception for a recorded maid run approval.
+  - path: maid_runner/docs/draft-manifest-workflow.md
+    reason: Packaged copy, kept byte-identical by the sync script.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+validate:
+- uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v
+- uv run maid validate manifests/136-01-define-run-model-and-boundary.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-24T09:06:22Z"
+  summary: "Added the pure run model for orchestrated MAID runs, the import boundary that keeps the validation core independent of it, and the document changes that permit the driver. No command uses the model yet."
+  rationale: "The model takes facts from the driver and rejects a transition when a fact is missing, so approval and delivery cannot be reached by omission. running to ready also requires a current approval, which is stricter than the design row and fails closed."
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills: [maid-planner]
+  lessons:
+    - lesson_type: test-design
+      summary: "A transition table needs three runs: listed rows with all facts favourable, listed rows with only their documented facts, and every unlisted row. Without the second, an implementation that adds a condition and strands a run still passes."
+      tags: [state-machine, behavioral-tests]
+      paths: [tests/orchestration/test_run_model_and_boundary.py]
+    - lesson_type: test-design
+      summary: "An invalid fixture must break exactly one rule. Fixtures that broke two let an implementation without the intended check pass."
+      tags: [behavioral-tests]
+      paths: [tests/orchestration/test_run_model_and_boundary.py]
+    - lesson_type: validation-gap
+      summary: "Behavioral validation reports E200 for enum members that a test imports inside a function. A guarded module-level import is needed to keep both E200 and a clean red phase satisfied."
+      tags: [enum, red-phase]
+      paths: [tests/orchestration/test_run_model_and_boundary.py]
+    - lesson_type: environment
+      summary: "Repository-wide maid test fails four tests at the unmodified baseline in this container. Three check process reaping, and PID 1 is sleep, so orphans stay zombies; the file-mode failure is not explained. Step 136-11 requires this gate, so orchestrated runs would block here."
+      tags: [orchestration, maid-test, process-supervision]
+      paths: [docs/plans/orchestrated-maid-runs.md]
+  review_notes:
+    - source: implementation_review
+      severity: ready
+      summary: "Independent read-only review found no blocking issues. Two wording findings were then fixed in AGENTS.md and the draft workflow: approval belongs to the person, and maid run is planned. The code is unchanged since the review."
+    - source: implementation_review
+      severity: advisory
+      summary: "For 136-02, before a store deserialises these values: compare facts by identity instead of truthiness, reject plain strings where enums are expected, and require tuples of strings in RunPlan and PlannedChild."
+    - source: implementation_review
+      severity: advisory
+      summary: "At the next planning change, add the current-approval condition to the running to ready row of the design."
+  validation:
+    - command: [uv, run, python, -m, pytest, tests/orchestration, -q]
+      status: passed
+      summary: "112 passed. Red evidence at the lock was 77 failed and 35 passed."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, bdfad7bb]
+      status: passed
+      summary: "All 11 stages passed, including artifact coverage and knockout."
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: "7271 passed, 5 failed. Four also fail in a clone of the baseline commit. The fifth, a knockout test, passed in four separate runs; the cause is not confirmed."

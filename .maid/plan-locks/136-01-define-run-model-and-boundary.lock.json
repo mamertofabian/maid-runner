@@ -1,0 +1,1196 @@
+{
+  "manifest_path": "manifests/136-01-define-run-model-and-boundary.manifest.yaml",
+  "manifest_hash": "sha256-contract:43ea7f3fe764fb9420588e789c3afe88079af60d6d94b5daf4860f3b787c96af",
+  "test_hashes": {
+    "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+  },
+  "created_at": "2026-12-24T08:53:45.473931+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:4cb66cf03eff612727303061e30a622b1a5ded1bfef599301cd347974407a1fd",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T08:53:52.854833+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-01-define-run-model-and-boundary.manifest.yaml -> manifests/136-01-define-run-model-and-boundary.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-01-define-run-model-and-boundary.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-01-define-run-model-and-boundary.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T08:53:57.174838+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_must_be_positive[max_minutes]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_must_be_positive[max_reported_cost]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[attempts_per_gate-1.5]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[attempts_per_gate-True]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[review_rounds-None]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[max_sessions-1.5]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[max_minutes-True]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[max_reported_cost-inf]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_limits_refuse_values_that_cannot_limit[max_reported_cost-nan]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_every_model_value_is_immutable\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_validation_core_does_not_import_orchestration\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_importing_the_core_does_not_load_orchestration\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_run_model_performs_no_io_and_uses_only_pure_modules\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/ROADMAP.md-present0-absent0]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/maid-philosophy-and-vision.md-present1-absent1]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/agent-retry-protocol.md-present2-absent2]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[AGENTS.md-present3-absent3]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/draft-manifest-workflow.md-present4-absent4]\nFAILED tests/orchestration/test_run_model_and_boundary.py::test_packaged_workflow_document_matches_the_source\n======================== 77 failed, 35 passed in 0.72s =========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-01-define-run-model-and-boundary.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.child",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.child:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.child:of=AcceptanceCriterion",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.child:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.id",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.id:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.id:of=AcceptanceCriterion",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.id:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.text",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.text:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.text:of=AcceptanceCriterion",
+      "maid_runner/orchestration/run_model.py:attribute:AcceptanceCriterion.text:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.AGENT_UNAVAILABLE",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.AGENT_UNAVAILABLE:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.AGENT_UNAVAILABLE:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.AGENT_UNAVAILABLE:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.APPROVAL_INVALID",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.APPROVAL_INVALID:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.APPROVAL_INVALID:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.APPROVAL_INVALID:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ATTEMPTS_EXHAUSTED",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ATTEMPTS_EXHAUSTED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ATTEMPTS_EXHAUSTED:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ATTEMPTS_EXHAUSTED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.BUDGET_EXHAUSTED",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.BUDGET_EXHAUSTED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.BUDGET_EXHAUSTED:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.BUDGET_EXHAUSTED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.COMMIT_FAILED",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.COMMIT_FAILED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.COMMIT_FAILED:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.COMMIT_FAILED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ENVIRONMENT",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ENVIRONMENT:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ENVIRONMENT:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.ENVIRONMENT:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.EVIDENCE_UNAVAILABLE",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.EVIDENCE_UNAVAILABLE:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.EVIDENCE_UNAVAILABLE:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.EVIDENCE_UNAVAILABLE:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.NO_PROGRESS",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.NO_PROGRESS:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.NO_PROGRESS:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.NO_PROGRESS:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.RECOVERY_AMBIGUOUS",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.RECOVERY_AMBIGUOUS:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.RECOVERY_AMBIGUOUS:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.RECOVERY_AMBIGUOUS:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.REVIEW_UNRESOLVED",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.REVIEW_UNRESOLVED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.REVIEW_UNRESOLVED:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.REVIEW_UNRESOLVED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.SCOPE_VIOLATION",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.SCOPE_VIOLATION:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.SCOPE_VIOLATION:of=BlockReason",
+      "maid_runner/orchestration/run_model.py:attribute:BlockReason.SCOPE_VIOLATION:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.depends_on",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.depends_on:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.depends_on:of=PlannedChild",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.depends_on:type=tuple[str, ...]",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.planned_tests",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.planned_tests:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.planned_tests:of=PlannedChild",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.planned_tests:type=tuple[str, ...]",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.slug",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.slug:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.slug:of=PlannedChild",
+      "maid_runner/orchestration/run_model.py:attribute:PlannedChild.slug:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.AGENT_ANSWERED",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.AGENT_ANSWERED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.AGENT_ANSWERED:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.AGENT_ANSWERED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.CHANGE_REVERTED",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.CHANGE_REVERTED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.CHANGE_REVERTED:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.CHANGE_REVERTED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.COMMIT_READY",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.COMMIT_READY:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.COMMIT_READY:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.COMMIT_READY:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.FEEDBACK_GIVEN",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.FEEDBACK_GIVEN:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.FEEDBACK_GIVEN:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.FEEDBACK_GIVEN:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.HIGHER_LIMIT_CONFIRMED",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.HIGHER_LIMIT_CONFIRMED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.HIGHER_LIMIT_CONFIRMED:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.HIGHER_LIMIT_CONFIRMED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.PREFLIGHT_PASSED",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.PREFLIGHT_PASSED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.PREFLIGHT_PASSED:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.PREFLIGHT_PASSED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.STEP_CLARIFIED",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.STEP_CLARIFIED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.STEP_CLARIFIED:of=ResumeCondition",
+      "maid_runner/orchestration/run_model.py:attribute:ResumeCondition.STEP_CLARIFIED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ACCEPT",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ACCEPT:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ACCEPT:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ACCEPT:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ANSWER",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ANSWER:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ANSWER:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.ANSWER:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.APPROVE",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.APPROVE:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.APPROVE:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.APPROVE:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.BLOCK",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.BLOCK:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.BLOCK:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.BLOCK:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CANCEL",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CANCEL:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CANCEL:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CANCEL:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CHANGE_SETTLED",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CHANGE_SETTLED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CHANGE_SETTLED:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CHANGE_SETTLED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CONTRACT_CHANGE",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CONTRACT_CHANGE:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CONTRACT_CHANGE:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.CONTRACT_CHANGE:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DELIVERED",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DELIVERED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DELIVERED:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DELIVERED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRAFT_EDITED",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRAFT_EDITED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRAFT_EDITED:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRAFT_EDITED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRIVER_STARTED",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRIVER_STARTED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRIVER_STARTED:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.DRIVER_STARTED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PERSON_NEEDED",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PERSON_NEEDED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PERSON_NEEDED:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PERSON_NEEDED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PLAN_NEEDS_APPROVAL",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PLAN_NEEDS_APPROVAL:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PLAN_NEEDS_APPROVAL:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.PLAN_NEEDS_APPROVAL:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.QUESTIONS_ASKED",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.QUESTIONS_ASKED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.QUESTIONS_ASKED:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.QUESTIONS_ASKED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.REJECT",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.REJECT:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.REJECT:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.REJECT:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.RESUME",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.RESUME:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.RESUME:of=RunEvent",
+      "maid_runner/orchestration/run_model.py:attribute:RunEvent.RESUME:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.approval_current",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.approval_current:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.approval_current:of=RunFacts",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.approval_current:type=bool",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.delivery_conditions_met",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.delivery_conditions_met:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.delivery_conditions_met:of=RunFacts",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.delivery_conditions_met:type=bool",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.drafts_committed",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.drafts_committed:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.drafts_committed:of=RunFacts",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.drafts_committed:type=bool",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.driver_live",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.driver_live:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.driver_live:of=RunFacts",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.driver_live:type=bool",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.resume_conditions",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.resume_conditions:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.resume_conditions:of=RunFacts",
+      "maid_runner/orchestration/run_model.py:attribute:RunFacts.resume_conditions:type=frozenset[ResumeCondition]",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.attempts_per_gate",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.attempts_per_gate:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.attempts_per_gate:of=RunLimits",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.attempts_per_gate:type=int",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_minutes",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_minutes:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_minutes:of=RunLimits",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_minutes:type=int | None",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_reported_cost",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_reported_cost:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_reported_cost:of=RunLimits",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_reported_cost:type=float | None",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_sessions",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_sessions:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_sessions:of=RunLimits",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.max_sessions:type=int | None",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.review_rounds",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.review_rounds:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.review_rounds:of=RunLimits",
+      "maid_runner/orchestration/run_model.py:attribute:RunLimits.review_rounds:type=int",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.assumptions",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.assumptions:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.assumptions:of=RunPlan",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.assumptions:type=tuple[str, ...]",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.children",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.children:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.children:of=RunPlan",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.children:type=tuple[PlannedChild, ...]",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.criteria",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.criteria:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.criteria:of=RunPlan",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.criteria:type=tuple[AcceptanceCriterion, ...]",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.goal",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.goal:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.goal:of=RunPlan",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.goal:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.out_of_scope",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.out_of_scope:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.out_of_scope:of=RunPlan",
+      "maid_runner/orchestration/run_model.py:attribute:RunPlan.out_of_scope:type=tuple[str, ...]",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.block",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.block:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.block:of=RunPosition",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.block:type=BlockReason | None",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.blocked_from",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.blocked_from:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.blocked_from:of=RunPosition",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.blocked_from:type=RunState | None",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.state",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.state:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.state:of=RunPosition",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.state:type=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.stop",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.stop:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.stop:of=RunPosition",
+      "maid_runner/orchestration/run_model.py:attribute:RunPosition.stop:type=StopReason | None",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.APPROVED",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.APPROVED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.APPROVED:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.APPROVED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_APPROVAL",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_APPROVAL:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_APPROVAL:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_APPROVAL:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_PERSON",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_PERSON:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_PERSON:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.AWAITING_PERSON:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.BLOCKED",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.BLOCKED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.BLOCKED:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.BLOCKED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.CANCELLED",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.CANCELLED:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.CANCELLED:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.CANCELLED:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.DRAFTING",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.DRAFTING:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.DRAFTING:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.DRAFTING:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.NEEDS_INPUT",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.NEEDS_INPUT:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.NEEDS_INPUT:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.NEEDS_INPUT:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.READY",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.READY:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.READY:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.READY:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.RUNNING",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.RUNNING:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.RUNNING:of=RunState",
+      "maid_runner/orchestration/run_model.py:attribute:RunState.RUNNING:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CHILD_COMMIT",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CHILD_COMMIT:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CHILD_COMMIT:of=StopReason",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CHILD_COMMIT:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CRITICAL_CHANGE",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CRITICAL_CHANGE:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CRITICAL_CHANGE:of=StopReason",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.CRITICAL_CHANGE:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.DRAFTS_COMMIT",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.DRAFTS_COMMIT:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.DRAFTS_COMMIT:of=StopReason",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.DRAFTS_COMMIT:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.UNPROVEN_CRITERION",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.UNPROVEN_CRITERION:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.UNPROVEN_CRITERION:of=StopReason",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.UNPROVEN_CRITERION:type=str",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.WEAKER_TEST",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.WEAKER_TEST:kind=attribute",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.WEAKER_TEST:of=StopReason",
+      "maid_runner/orchestration/run_model.py:attribute:StopReason.WEAKER_TEST:type=str",
+      "maid_runner/orchestration/run_model.py:class:AcceptanceCriterion",
+      "maid_runner/orchestration/run_model.py:class:AcceptanceCriterion:kind=class",
+      "maid_runner/orchestration/run_model.py:class:BlockReason",
+      "maid_runner/orchestration/run_model.py:class:BlockReason:base=Enum",
+      "maid_runner/orchestration/run_model.py:class:BlockReason:base=str",
+      "maid_runner/orchestration/run_model.py:class:BlockReason:kind=class",
+      "maid_runner/orchestration/run_model.py:class:InvalidTransitionError",
+      "maid_runner/orchestration/run_model.py:class:InvalidTransitionError:base=ValueError",
+      "maid_runner/orchestration/run_model.py:class:InvalidTransitionError:kind=class",
+      "maid_runner/orchestration/run_model.py:class:PlannedChild",
+      "maid_runner/orchestration/run_model.py:class:PlannedChild:kind=class",
+      "maid_runner/orchestration/run_model.py:class:ResumeCondition",
+      "maid_runner/orchestration/run_model.py:class:ResumeCondition:base=Enum",
+      "maid_runner/orchestration/run_model.py:class:ResumeCondition:base=str",
+      "maid_runner/orchestration/run_model.py:class:ResumeCondition:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunEvent",
+      "maid_runner/orchestration/run_model.py:class:RunEvent:base=Enum",
+      "maid_runner/orchestration/run_model.py:class:RunEvent:base=str",
+      "maid_runner/orchestration/run_model.py:class:RunEvent:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunFacts",
+      "maid_runner/orchestration/run_model.py:class:RunFacts:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunLimits",
+      "maid_runner/orchestration/run_model.py:class:RunLimits:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunPlan",
+      "maid_runner/orchestration/run_model.py:class:RunPlan:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunPosition",
+      "maid_runner/orchestration/run_model.py:class:RunPosition:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunState",
+      "maid_runner/orchestration/run_model.py:class:RunState:base=Enum",
+      "maid_runner/orchestration/run_model.py:class:RunState:base=str",
+      "maid_runner/orchestration/run_model.py:class:RunState:kind=class",
+      "maid_runner/orchestration/run_model.py:class:StopReason",
+      "maid_runner/orchestration/run_model.py:class:StopReason:base=Enum",
+      "maid_runner/orchestration/run_model.py:class:StopReason:base=str",
+      "maid_runner/orchestration/run_model.py:class:StopReason:kind=class",
+      "maid_runner/orchestration/run_model.py:function:advance",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=block:type=BlockReason | None:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=event:type=RunEvent:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=facts:type=RunFacts:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=position:type=RunPosition:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=stop:type=StopReason | None:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:kind=function",
+      "maid_runner/orchestration/run_model.py:function:advance:returns=RunPosition",
+      "maid_runner/orchestration/run_model.py:function:resume_condition",
+      "maid_runner/orchestration/run_model.py:function:resume_condition:arg=reason:type=BlockReason:default=None",
+      "maid_runner/orchestration/run_model.py:function:resume_condition:kind=function",
+      "maid_runner/orchestration/run_model.py:function:resume_condition:returns=ResumeCondition | None",
+      "maid_runner/orchestration/run_model.py:function:start_run",
+      "maid_runner/orchestration/run_model.py:function:start_run:kind=function",
+      "maid_runner/orchestration/run_model.py:function:start_run:returns=RunPosition",
+      "tests/orchestration/test_run_model_and_boundary.py:test_block_reason_resumes_only_on_its_own_condition",
+      "tests/orchestration/test_run_model_and_boundary.py:test_block_reason_resumes_only_on_its_own_condition:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_default_facts_satisfy_no_condition",
+      "tests/orchestration/test_run_model_and_boundary.py:test_default_facts_satisfy_no_condition:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_discarded_approval_can_only_return_to_work_through_a_new_approval",
+      "tests/orchestration/test_run_model_and_boundary.py:test_discarded_approval_can_only_return_to_work_through_a_new_approval:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_documents_state_the_new_boundary",
+      "tests/orchestration/test_run_model_and_boundary.py:test_documents_state_the_new_boundary:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_drafts_commit_stop_is_rejected_once_the_drafts_are_committed",
+      "tests/orchestration/test_run_model_and_boundary.py:test_drafts_commit_stop_is_rejected_once_the_drafts_are_committed:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_enum_members_have_exactly_the_documented_values",
+      "tests/orchestration/test_run_model_and_boundary.py:test_enum_members_have_exactly_the_documented_values:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_every_listed_transition_reaches_its_documented_state",
+      "tests/orchestration/test_run_model_and_boundary.py:test_every_listed_transition_reaches_its_documented_state:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_every_model_value_is_immutable",
+      "tests/orchestration/test_run_model_and_boundary.py:test_every_model_value_is_immutable:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_every_unlisted_transition_is_rejected_even_with_all_facts_true",
+      "tests/orchestration/test_run_model_and_boundary.py:test_every_unlisted_transition_is_rejected_even_with_all_facts_true:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_importing_the_core_does_not_load_orchestration",
+      "tests/orchestration/test_run_model_and_boundary.py:test_importing_the_core_does_not_load_orchestration:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_inconsistent_position_cannot_be_built",
+      "tests/orchestration/test_run_model_and_boundary.py:test_inconsistent_position_cannot_be_built:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_injected_core_import_is_reported",
+      "tests/orchestration/test_run_model_and_boundary.py:test_injected_core_import_is_reported:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_invalid_run_plan_is_refused_with_the_offending_item",
+      "tests/orchestration/test_run_model_and_boundary.py:test_invalid_run_plan_is_refused_with_the_offending_item:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_listed_transition_needs_only_its_documented_facts",
+      "tests/orchestration/test_run_model_and_boundary.py:test_listed_transition_needs_only_its_documented_facts:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_packaged_workflow_document_matches_the_source",
+      "tests/orchestration/test_run_model_and_boundary.py:test_packaged_workflow_document_matches_the_source:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_position_exposes_its_reason_and_is_immutable",
+      "tests/orchestration/test_run_model_and_boundary.py:test_position_exposes_its_reason_and_is_immutable:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_rejected_transition_names_state_and_event",
+      "tests/orchestration/test_run_model_and_boundary.py:test_rejected_transition_names_state_and_event:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_limits_defaults_match_the_design",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_limits_defaults_match_the_design:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_limits_must_be_positive",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_limits_must_be_positive:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_limits_refuse_values_that_cannot_limit",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_limits_refuse_values_that_cannot_limit:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_model_performs_no_io_and_uses_only_pure_modules",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_model_performs_no_io_and_uses_only_pure_modules:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_plan_keeps_order_and_content",
+      "tests/orchestration/test_run_model_and_boundary.py:test_run_plan_keeps_order_and_content:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_start_run_begins_in_drafting",
+      "tests/orchestration/test_run_model_and_boundary.py:test_start_run_begins_in_drafting:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_transition_is_rejected_when_its_condition_is_false",
+      "tests/orchestration/test_run_model_and_boundary.py:test_transition_is_rejected_when_its_condition_is_false:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_validation_core_does_not_import_orchestration",
+      "tests/orchestration/test_run_model_and_boundary.py:test_validation_core_does_not_import_orchestration:kind=test_function",
+      "tests/orchestration/test_run_model_and_boundary.py:test_vocabulary_is_exactly_the_documented_one",
+      "tests/orchestration/test_run_model_and_boundary.py:test_vocabulary_is_exactly_the_documented_one:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/run_model.py",
+        "tests/orchestration/test_run_model_and_boundary.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml"
+      ],
+      "scope": [
+        "AGENTS.md",
+        "docs/ROADMAP.md",
+        "docs/agent-retry-protocol.md",
+        "docs/draft-manifest-workflow.md",
+        "docs/maid-philosophy-and-vision.md",
+        "maid_runner/docs/draft-manifest-workflow.md",
+        "maid_runner/orchestration/__init__.py",
+        "tests/orchestration/__init__.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/run_model.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RunState",
+              "description": "The nine states of the design table. Each value is the lower-case name.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "DRAFTING",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "NEEDS_INPUT",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "AWAITING_APPROVAL",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "APPROVED",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "RUNNING",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "AWAITING_PERSON",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "BLOCKED",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "READY",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CANCELLED",
+              "of": "RunState",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "StopReason",
+              "description": "Why a run waits in awaiting_person; decides where accept and reject lead.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "DRAFTS_COMMIT",
+              "of": "StopReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CHILD_COMMIT",
+              "of": "StopReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CRITICAL_CHANGE",
+              "of": "StopReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "WEAKER_TEST",
+              "of": "StopReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "UNPROVEN_CRITERION",
+              "of": "StopReason",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "BlockReason",
+              "description": "Why a run is blocked.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "ATTEMPTS_EXHAUSTED",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "NO_PROGRESS",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "REVIEW_UNRESOLVED",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "BUDGET_EXHAUSTED",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "SCOPE_VIOLATION",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "APPROVAL_INVALID",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "COMMIT_FAILED",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "EVIDENCE_UNAVAILABLE",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "ENVIRONMENT",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "AGENT_UNAVAILABLE",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "RECOVERY_AMBIGUOUS",
+              "of": "BlockReason",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "ResumeCondition",
+              "description": "What the driver must establish before a blocked run resumes.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "FEEDBACK_GIVEN",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "HIGHER_LIMIT_CONFIRMED",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CHANGE_REVERTED",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "COMMIT_READY",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "PREFLIGHT_PASSED",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "AGENT_ANSWERED",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "STEP_CLARIFIED",
+              "of": "ResumeCondition",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "RunEvent",
+              "description": "Everything that can move a run.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "QUESTIONS_ASKED",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "ANSWER",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "PLAN_NEEDS_APPROVAL",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CHANGE_SETTLED",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "APPROVE",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "REJECT",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "DRAFT_EDITED",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "DRIVER_STARTED",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "PERSON_NEEDED",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CONTRACT_CHANGE",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "BLOCK",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "DELIVERED",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "RESUME",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "ACCEPT",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CANCEL",
+              "of": "RunEvent",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "InvalidTransitionError",
+              "description": "Unlisted transition or unmet condition. The message names the state and the event.",
+              "bases": [
+                "ValueError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "RunFacts",
+              "description": "Frozen inputs established by the driver. Defaults satisfy no condition, so a forgotten fact rejects."
+            },
+            {
+              "kind": "attribute",
+              "name": "approval_current",
+              "of": "RunFacts",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "drafts_committed",
+              "of": "RunFacts",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "driver_live",
+              "of": "RunFacts",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "delivery_conditions_met",
+              "of": "RunFacts",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "resume_conditions",
+              "of": "RunFacts",
+              "type": "frozenset[ResumeCondition]"
+            },
+            {
+              "kind": "class",
+              "name": "RunPosition",
+              "description": "Frozen state plus its reason. Refuses to be built when the reason does not fit the state."
+            },
+            {
+              "kind": "attribute",
+              "name": "state",
+              "of": "RunPosition",
+              "type": "RunState"
+            },
+            {
+              "kind": "attribute",
+              "name": "stop",
+              "of": "RunPosition",
+              "type": "StopReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "block",
+              "of": "RunPosition",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "blocked_from",
+              "of": "RunPosition",
+              "type": "RunState | None"
+            },
+            {
+              "kind": "class",
+              "name": "AcceptanceCriterion",
+              "description": "Frozen plain-language criterion with a stable ID and the child that delivers it."
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "AcceptanceCriterion",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "AcceptanceCriterion",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "child",
+              "of": "AcceptanceCriterion",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "PlannedChild",
+              "description": "Frozen child entry. Every child needs at least one planned test."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "of": "PlannedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "depends_on",
+              "of": "PlannedChild",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "planned_tests",
+              "of": "PlannedChild",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "RunPlan",
+              "description": "Frozen plan. Refuses blank goals, duplicate IDs, unknown children and dependencies that are not earlier children."
+            },
+            {
+              "kind": "attribute",
+              "name": "goal",
+              "of": "RunPlan",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "children",
+              "of": "RunPlan",
+              "type": "tuple[PlannedChild, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "criteria",
+              "of": "RunPlan",
+              "type": "tuple[AcceptanceCriterion, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "assumptions",
+              "of": "RunPlan",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "out_of_scope",
+              "of": "RunPlan",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "RunLimits",
+              "description": "Frozen limits. Defaults are 5 attempts and 5 review rounds; None means unlimited."
+            },
+            {
+              "kind": "attribute",
+              "name": "attempts_per_gate",
+              "of": "RunLimits",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "review_rounds",
+              "of": "RunLimits",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "max_sessions",
+              "of": "RunLimits",
+              "type": "int | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "max_minutes",
+              "of": "RunLimits",
+              "type": "int | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "max_reported_cost",
+              "of": "RunLimits",
+              "type": "float | None"
+            },
+            {
+              "kind": "function",
+              "name": "start_run",
+              "description": "The position of a new run: drafting.",
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "resume_condition",
+              "description": "The one condition that lets this reason resume; None only for approval_invalid.",
+              "args": [
+                {
+                  "name": "reason",
+                  "type": "BlockReason"
+                }
+              ],
+              "returns": "ResumeCondition | None"
+            },
+            {
+              "kind": "function",
+              "name": "advance",
+              "description": "Pure transition; stop and block are keyword-only. Raises InvalidTransitionError for anything the design table does not list.",
+              "args": [
+                {
+                  "name": "position",
+                  "type": "RunPosition"
+                },
+                {
+                  "name": "event",
+                  "type": "RunEvent"
+                },
+                {
+                  "name": "facts",
+                  "type": "RunFacts"
+                },
+                {
+                  "name": "stop",
+                  "type": "StopReason | None",
+                  "default": "None"
+                },
+                {
+                  "name": "block",
+                  "type": "BlockReason | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_run_model_and_boundary.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_vocabulary_is_exactly_the_documented_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_enum_members_have_exactly_the_documented_values"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_start_run_begins_in_drafting"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_listed_transition_reaches_its_documented_state"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_listed_transition_needs_only_its_documented_facts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_unlisted_transition_is_rejected_even_with_all_facts_true"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_transition_names_state_and_event"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_transition_is_rejected_when_its_condition_is_false"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_drafts_commit_stop_is_rejected_once_the_drafts_are_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_default_facts_satisfy_no_condition"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_discarded_approval_can_only_return_to_work_through_a_new_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_block_reason_resumes_only_on_its_own_condition"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inconsistent_position_cannot_be_built"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_position_exposes_its_reason_and_is_immutable"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_plan_keeps_order_and_content"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_run_plan_is_refused_with_the_offending_item"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_limits_defaults_match_the_design"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_limits_must_be_positive"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_limits_refuse_values_that_cannot_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_model_value_is_immutable"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validation_core_does_not_import_orchestration"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_importing_the_core_does_not_load_orchestration"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_injected_core_import_is_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_model_performs_no_io_and_uses_only_pure_modules"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_documents_state_the_new_boundary"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packaged_workflow_document_matches_the_source"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/__init__.py",
+          "reason": "Package marker with a docstring that states the boundary; exports nothing."
+        },
+        {
+          "path": "tests/orchestration/__init__.py",
+          "reason": "Test package marker, matching the other test packages."
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Permit the driver in the scope statement, deferred orchestration and daemon entries, and exclusion list, with its limits."
+        },
+        {
+          "path": "docs/maid-philosophy-and-vision.md",
+          "reason": "Correct the two-project split so that MAID Runner may own the driver."
+        },
+        {
+          "path": "docs/agent-retry-protocol.md",
+          "reason": "State that the driver also follows this protocol."
+        },
+        {
+          "path": "AGENTS.md",
+          "reason": "Add the maid run session rule and the commit exception."
+        },
+        {
+          "path": "docs/draft-manifest-workflow.md",
+          "reason": "Add the commit exception for a recorded maid run approval."
+        },
+        {
+          "path": "maid_runner/docs/draft-manifest-workflow.md",
+          "reason": "Packaged copy, kept byte-identical by the sync script."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_run_model_and_boundary.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v",
+      "uv run maid validate manifests/136-01-define-run-model-and-boundary.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -115,4 +115,6 @@ If a non-release commit lands on `main` by mistake before it is pushed, preserve
 
 ## Agent-Specific Instructions
 
-Pure markdown-only documentation edits may skip the full MAID workflow, but verify accuracy against current files. Do not commit or push without explicit approval.
+Pure markdown-only documentation edits may skip the full MAID workflow, but verify accuracy against current files. Do not commit or push without explicit approval. One exception applies to commits: a recorded `maid run` approval that grants local commits covers the commits of that run, on that run's own branch. It never covers pushing or merging, and sessions outside `maid run` keep the rule above.
+
+Sessions started by `maid run` leave plan locks, promotion and commits to the driver, and approval to the person. They write only the files their step allows and return a structured result. `maid run` is planned and not available yet; see `docs/plans/orchestrated-maid-runs.md`.

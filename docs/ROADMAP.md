@@ -12,8 +12,13 @@ v0.1.3 feature-set roadmap, which mixed completed v2 work with speculative
 2025 milestones.
 
 MAID Runner remains a validation-first tool. It validates manifests, code,
-tests, chain history, file scope, and handoff gates. It does not own general AI
-agent orchestration, code generation, or product workflows outside validation.
+tests, chain history, file scope, and handoff gates. It may also own a driver, in
+`maid_runner/orchestration/`, that sequences MAID phases for `maid run` by starting
+agent CLIs the user already installed. The validation core stays deterministic and
+never imports the driver. The package gains no model SDK, API key handling, or model
+recommendation. General agent orchestration, code generation, and product workflows
+outside MAID remain out of scope. The design is in
+`docs/plans/orchestrated-maid-runs.md`; only its run model exists so far.
 
 ## Current State
 
@@ -189,17 +194,20 @@ roadmap unless a dedicated spec promotes them:
   Use the plugin path in `docs/validator-plugin-authoring.md` rather than
   adding new in-tree validators by default.
 - Cross-repository validation.
-- General AI agent orchestration and natural-language product workflows.
-- Long-lived daemon adoption beyond the current `maid serve` validator socket.
+- Agent orchestration beyond the `maid run` driver, and natural-language product
+  workflows that do not produce MAID contracts.
+- Long-lived daemon adoption beyond the `maid serve` validator socket and the
+  background driver planned for `maid run`.
 
 ## What MAID Runner Should Not Absorb
 
-MAID Runner should stay focused on validation. The following belong in external
-tools or separate specs:
+MAID Runner should stay focused on validation and on driving its own phases. The
+following belong in external tools or separate specs:
 
 - General code generation.
-- End-user product orchestration.
-- Model selection and LLM integration.
+- End-user product orchestration beyond sequencing MAID phases with `maid run`.
+- Model selection and LLM integration. The driver starts installed agent CLIs and
+  passes on the user's own settings.
 - Autonomous feature planning outside a MAID contract.
 - UI/editor experiences that require a separate product surface.
 

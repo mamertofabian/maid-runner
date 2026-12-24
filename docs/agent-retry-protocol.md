@@ -1,8 +1,8 @@
 # Agent Retry Protocol
 
 This protocol defines how MAID-aware agent loop tools retry failed gates with a
-self-contained failure packet. It is a loop contract for reference tools under
-`tools/`, not a new orchestrator product.
+self-contained failure packet. It is a loop contract for the reference tools under
+`tools/` and for the `maid run` driver planned in `maid_runner/orchestration/`.
 
 ## Loop Contract
 
