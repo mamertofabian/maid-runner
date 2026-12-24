@@ -1,0 +1,430 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Store orchestrated runs durably and privately where every worktree can read them
+type: feature
+created: '2026-12-24T09:55:42Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - run-store
+  - durability
+  - ownership
+description: |
+  Child 136-02 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Storage and recovery" in docs/plans/orchestrated-maid-runs.md.
+
+  Adds maid_runner/orchestration/run_store.py: run.json with the current position,
+  events.jsonl with an intent and a result for each step, and single-driver ownership,
+  below <git-common-dir>/maid-runs/. Also makes the 136-01 run model refuse wrongly typed
+  values, because the store now builds them from files.
+
+  Not included: plan.json, approval.json, sessions, gates and reports, which arrive with the
+  children that write them; any command; deciding what to do with an interrupted step, which
+  is 136-18. Nothing outside the tests uses the store yet.
+
+  Design choices.
+  - Ownership is a flock on a file in the run directory, not a recorded process ID. The
+    kernel releases it when the driver dies, so a stale owner cannot exist. The lock file is
+    never deleted. A child process must not inherit it.
+  - A status check takes a shared, non-blocking lock, so two checks never see each other as a
+    driver. It may still hold that lock for an instant, so own retries briefly before it
+    refuses.
+  - Without POSIX locks, own and is_owned raise RunStoreError. They never proceed unlocked.
+  - Reading needs no ownership. Every write does, through RunOwner.
+  - run.json is written to a sibling file, synced and then replaced. A new run is prepared
+    in a sibling directory whose name is not a valid run ID and then renamed.
+  - An event is one line, synced before the call returns, because recovery relies on an intent
+    being on disk before its step starts. The directory is synced after each rename, so a
+    power failure is covered as far as the filesystem allows. A last line without a newline is an interrupted write: readers
+    ignore it and the next owner removes it before appending. Any other invalid line is
+    corruption, which is reported and never repaired, even when an interrupted line follows.
+    create writes an empty events.jsonl, so a missing one is corruption too.
+  - run.json holds exactly version (1), run_id, created_at and position, with state, stop,
+    block and blocked_from. An event holds exactly sequence, kind, step, at and data. An
+    unknown or missing key is corruption, so a file from a newer version is not misread. The
+    version also covers events.jsonl. Progress such as the current child belongs in events or
+    in files of later children, not in run.json. Times are ISO 8601 with +00:00.
+  - Event data must survive JSON unchanged, so tuples, NaN and non-text keys are refused.
+  - Run IDs match [a-z0-9][a-z0-9-]{0,63}. They become directory and branch names.
+  - Files are 0600 and directories 0700 regardless of the umask.
+  - The store changes files only through os.open, os.mkdir, os.write, os.fsync, os.replace,
+    os.rename, os.link and os.ftruncate, called by those names, because the interruption test
+    kills the driver at each of them. Removing its own unfinished files is the exception.
+  - Steps are flat: one intent is pending at a time. A driver that takes over an unfinished
+    step records a result for it, with data that says it was interrupted, before any new
+    intent.
+  - A person's command cannot write while a driver owns the run. 136-09 must define cancel for
+    that case as a request the driver acts on, in a separate file, and never bypass RunOwner.
+  - The strict run model types beyond RunPosition are not used by this store. They are fixed
+    here because the 136-01 review asked for them before any child reads these values from
+    files.
+temptations:
+- risk: Record a process ID and treat a dead one as released.
+  instead: Hold a kernel lock for as long as the driver lives; process IDs are reused.
+- risk: Repair, skip or overwrite a corrupt line or file so the run can continue.
+  instead: Raise CorruptRunError with the path and leave the bytes unchanged. Only an unterminated last event line is dropped, by the next owner.
+- risk: Weaken the interruption test because a kill point fails.
+  instead: Change the order of writes, syncs and renames in the store.
+- risk: Coerce text to enums or lists to tuples in the run model.
+  instead: Refuse them there, and convert explicitly in the store decoder.
+files:
+  create:
+  - path: maid_runner/orchestration/run_store.py
+    artifacts:
+    - kind: class
+      name: RunStoreError
+      bases:
+      - Exception
+      description: Base of every store failure.
+    - kind: class
+      name: RunNotFoundError
+      bases:
+      - RunStoreError
+      description: No run has this ID.
+    - kind: class
+      name: RunOwnedError
+      bases:
+      - RunStoreError
+      description: Another driver owns the run.
+    - kind: class
+      name: CorruptRunError
+      bases:
+      - RunStoreError
+      description: Stored data cannot be trusted. The message contains the path; the file is not changed.
+    - kind: attribute
+      name: path
+      of: CorruptRunError
+      type: Path
+    - kind: class
+      name: StepEventKind
+      bases:
+      - str
+      - Enum
+      description: Whether a step is about to start or has ended.
+    - kind: attribute
+      name: INTENT
+      of: StepEventKind
+      type: str
+    - kind: attribute
+      name: RESULT
+      of: StepEventKind
+      type: str
+    - kind: class
+      name: StepEvent
+      description: Frozen history entry. Sequence numbers start at 1 without gaps.
+    - kind: attribute
+      name: sequence
+      of: StepEvent
+      type: int
+    - kind: attribute
+      name: kind
+      of: StepEvent
+      type: StepEventKind
+    - kind: attribute
+      name: step
+      of: StepEvent
+      type: str
+    - kind: attribute
+      name: at
+      of: StepEvent
+      type: str
+    - kind: attribute
+      name: data
+      of: StepEvent
+      type: dict[str, Any]
+    - kind: class
+      name: RunRecord
+      description: Frozen content of run.json. created_at is an ISO 8601 UTC time.
+    - kind: attribute
+      name: run_id
+      of: RunRecord
+      type: str
+    - kind: attribute
+      name: created_at
+      of: RunRecord
+      type: str
+    - kind: attribute
+      name: position
+      of: RunRecord
+      type: RunPosition
+    - kind: class
+      name: RunOwner
+      description: Write access to one run. Obtained only from RunStore.own; refuses to write after it ends.
+    - kind: attribute
+      name: run_id
+      of: RunOwner
+      type: str
+    - kind: method
+      name: save_position
+      of: RunOwner
+      args:
+      - name: position
+        type: RunPosition
+      returns: None
+      description: Replaces run.json atomically. The store does not judge transitions; the run model does.
+    - kind: method
+      name: record_intent
+      of: RunOwner
+      args:
+      - name: step
+        type: str
+      - &id001
+        name: data
+        type: Mapping[str, Any] | None
+        default: None
+      returns: StepEvent
+      description: Appends an intent. Refused while another intent has no result.
+    - kind: method
+      name: record_result
+      of: RunOwner
+      args:
+      - name: step
+        type: str
+      - *id001
+      returns: StepEvent
+      description: Appends the result of the pending intent. Refused for any other step.
+    - kind: class
+      name: RunStore
+      description: Runs below one root directory.
+    - kind: method
+      name: __init__
+      of: RunStore
+      args:
+      - name: root
+        type: Path
+      returns: None
+      description: Keeps the root; creates nothing.
+    - kind: method
+      name: create
+      of: RunStore
+      args:
+      - name: run_id
+        type: str | None
+        default: None
+      returns: RunRecord
+      description: Creates a complete run or none. Generates an ID when none is given; refuses an existing one.
+    - kind: method
+      name: list_runs
+      of: RunStore
+      args: []
+      returns: tuple[str, ...]
+      description: Sorted IDs, including runs whose files are corrupt.
+    - kind: method
+      name: load
+      of: RunStore
+      args:
+      - &id002
+        name: run_id
+        type: str
+      returns: RunRecord
+      description: Reads run.json strictly.
+    - kind: method
+      name: events
+      of: RunStore
+      args:
+      - *id002
+      returns: tuple[StepEvent, ...]
+      description: Reads the history strictly. Ignores only a last line without its newline.
+    - kind: method
+      name: pending_intent
+      of: RunStore
+      args:
+      - *id002
+      returns: StepEvent | None
+      description: The intent without a result, if any.
+    - kind: method
+      name: is_owned
+      of: RunStore
+      args:
+      - *id002
+      returns: bool
+      description: Whether a live driver owns the run.
+    - kind: method
+      name: own
+      of: RunStore
+      args:
+      - *id002
+      returns: Iterator[RunOwner]
+      description: Context manager for single-driver ownership. Refuses within a second when another driver owns the run.
+    - kind: function
+      name: find_run_root
+      args:
+      - name: project_root
+        type: Path
+      returns: Path
+      description: Absolute <git-common-dir>/maid-runs for any directory of any worktree. Ignores inherited GIT_ variables.
+  - path: tests/orchestration/test_run_store.py
+    artifacts:
+    - kind: test_function
+      name: test_created_run_is_drafting_and_readable_by_another_store
+    - kind: test_function
+      name: test_generated_run_ids_are_distinct_and_listed_in_order
+    - kind: test_function
+      name: test_creating_an_existing_run_is_refused_and_keeps_it
+    - kind: test_function
+      name: test_unsafe_run_id_is_refused_by_every_entry_point
+    - kind: test_function
+      name: test_missing_run_is_reported_without_creating_it
+    - kind: test_function
+      name: test_every_position_survives_a_round_trip
+    - kind: test_function
+      name: test_events_keep_order_kind_and_data
+    - kind: test_function
+      name: test_history_is_only_ever_appended
+    - kind: test_function
+      name: test_intents_and_results_must_pair_up
+    - kind: test_function
+      name: test_data_that_json_would_change_is_refused_before_writing
+    - kind: test_function
+      name: test_second_driver_is_refused_until_the_first_leaves
+    - kind: test_function
+      name: test_status_checks_never_cause_a_driver_to_be_refused
+    - kind: test_function
+      name: test_concurrent_status_checks_never_report_a_phantom_driver
+    - kind: test_function
+      name: test_store_never_proceeds_without_file_locks
+    - kind: test_function
+      name: test_owner_cannot_write_after_leaving
+    - kind: test_function
+      name: test_ownership_ends_when_the_body_fails
+    - kind: test_function
+      name: test_killed_driver_releases_the_run
+    - kind: test_function
+      name: test_surviving_child_process_does_not_keep_ownership
+    - kind: test_function
+      name: test_forked_child_neither_keeps_nor_uses_ownership
+    - kind: test_function
+      name: test_reading_and_status_checks_change_no_file
+    - kind: test_function
+      name: test_owner_refuses_a_position_of_the_wrong_type
+    - kind: test_function
+      name: test_a_driver_killed_at_any_write_point_leaves_a_readable_run
+    - kind: test_function
+      name: test_unfinished_last_line_is_ignored_then_replaced
+    - kind: test_function
+      name: test_corrupt_run_file_fails_with_its_path_and_is_left_alone
+    - kind: test_function
+      name: test_missing_run_file_is_corrupt_not_absent
+    - kind: test_function
+      name: test_missing_history_is_corrupt_not_empty
+    - kind: test_function
+      name: test_corrupt_history_fails_with_its_path_and_is_left_alone
+    - kind: test_function
+      name: test_run_data_is_private_even_with_an_open_umask
+    - kind: test_function
+      name: test_run_is_visible_from_every_worktree_and_unknown_to_git
+    - kind: test_function
+      name: test_inherited_git_variables_cannot_redirect_the_store
+    - kind: test_function
+      name: test_location_outside_a_repository_is_refused
+    - kind: test_function
+      name: test_run_facts_accept_only_real_booleans
+    - kind: test_function
+      name: test_run_facts_accept_only_a_frozen_set_of_conditions
+    - kind: test_function
+      name: test_run_position_refuses_text_in_place_of_enums
+    - kind: test_function
+      name: test_advance_refuses_text_in_place_of_enums
+    - kind: test_function
+      name: test_run_plan_refuses_values_that_are_not_tuples_of_text
+  edit:
+  - path: maid_runner/orchestration/run_model.py
+    artifacts:
+    - kind: class
+      name: RunFacts
+      description: Refuses values that are not booleans, and conditions that are not a frozenset of ResumeCondition.
+    - kind: class
+      name: RunPosition
+      description: Refuses text in place of enum members.
+    - kind: class
+      name: AcceptanceCriterion
+      description: Refuses fields that are not text.
+    - kind: class
+      name: PlannedChild
+      description: Refuses fields that are not text or tuples of text.
+    - kind: class
+      name: RunPlan
+      description: Refuses containers that are not tuples of the declared type.
+    - kind: function
+      name: advance
+      args:
+      - name: position
+        type: RunPosition
+      - name: event
+        type: RunEvent
+      - name: facts
+        type: RunFacts
+      - name: stop
+        type: StopReason | None
+        default: None
+      - name: block
+        type: BlockReason | None
+        default: None
+      returns: RunPosition
+      description: Raises InvalidTransitionError for text in place of an event or a reason.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - manifests/136-01-define-run-model-and-boundary.manifest.yaml
+  - tests/orchestration/test_run_model_and_boundary.py
+validate:
+- uv run python -m pytest tests/orchestration/test_run_store.py tests/orchestration/test_run_model_and_boundary.py -v
+- uv run maid validate manifests/136-02-store-runs-in-git-common-directory.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-24T10:17:51Z"
+  summary: "Added the run store for orchestrated MAID runs: atomic state, an append-only step history and single-driver ownership under the shared git directory. The run model now refuses wrongly typed values. No command uses the store yet."
+  rationale: "Ownership is a kernel lock, so a killed driver cannot leave a stale owner. Damaged data is reported and never repaired, because later recovery has to trust the history."
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills: [maid-planner]
+  lessons:
+    - lesson_type: process-supervision
+      summary: "Close-on-exec does not protect a flock from a child made by fork alone. The child shares the lock until it exits, so a fork hook has to close the descriptor and deactivate the owner."
+      tags: [flock, fork, ownership]
+      paths: [maid_runner/orchestration/run_store.py]
+    - lesson_type: test-design
+      summary: "Killing a driver at each patched os call proves crash safety only if the contract lists those calls and the test also checks the order of writes, syncs and renames."
+      tags: [crash-safety, behavioral-tests]
+      paths: [tests/orchestration/test_run_store.py]
+    - lesson_type: test-design
+      summary: "A race test that relies on a tiny window passes on wrong code. Holding the competing lock for 20 ms in the test made the failure reliable."
+      tags: [concurrency, behavioral-tests]
+      paths: [tests/orchestration/test_run_store.py]
+    - lesson_type: input-hardening
+      summary: "A format version stored in one file protects a second file only if every read and append of the second checks the first."
+      tags: [versioning, fail-closed]
+      paths: [maid_runner/orchestration/run_store.py]
+  review_notes:
+    - source: implementation_review_1
+      severity: needs_changes
+      summary: "A forked child kept ownership, and create used file operations outside the listed ones. Both were fixed, together with stricter JSON and time checks and read-only status checks."
+    - source: implementation_review_2
+      severity: needs_changes
+      summary: "The version in run.json did not guard the history. Fixed; run.json is now checked before every history read and append."
+    - source: implementation_review_3
+      severity: ready
+      summary: "No blocking findings. The code is unchanged since this review."
+    - source: coordinator
+      severity: info
+      summary: "Lock revisions 3 and 4 were made during implementation to pin the review fixes. They add three tests, cases and assertions, and remove or loosen none. The approved description, artifacts and commands are unchanged."
+    - source: implementation_review_3
+      severity: advisory
+      summary: "For 136-18: remove unfinished files left by a killed driver, and distinguish a change that failed from one that was applied but not synced."
+  validation:
+    - command: [uv, run, python, -m, pytest, tests/orchestration, -q]
+      status: passed
+      summary: "244 passed. Red evidence at the current lock revision is 132 failed and 112 passed; the 112 belong to 136-01."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, e4f9df61]
+      status: passed
+      summary: "All 11 stages passed, including artifact coverage and knockout."
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: "7404 passed, 4 failed. The same four fail without this work; see the 136-01 Outcome."

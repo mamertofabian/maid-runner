@@ -135,6 +135,21 @@ class RunFacts:
     delivery_conditions_met: bool = False
     resume_conditions: frozenset[ResumeCondition] = frozenset()
 
+    def __post_init__(self) -> None:
+        for name in (
+            "approval_current",
+            "drafts_committed",
+            "driver_live",
+            "delivery_conditions_met",
+        ):
+            if not isinstance(getattr(self, name), bool):
+                raise ValueError(f"{name} must be True or False")
+        if not isinstance(self.resume_conditions, frozenset) or not all(
+            isinstance(condition, ResumeCondition)
+            for condition in self.resume_conditions
+        ):
+            raise ValueError("resume_conditions must be a frozenset of ResumeCondition")
+
 
 @dataclass(frozen=True)
 class RunPosition:
@@ -146,6 +161,11 @@ class RunPosition:
     blocked_from: RunState | None = None
 
     def __post_init__(self) -> None:
+        if not isinstance(self.state, RunState):
+            raise ValueError("state must be a RunState")
+        _require_optional("stop", self.stop, StopReason)
+        _require_optional("block", self.block, BlockReason)
+        _require_optional("blocked_from", self.blocked_from, RunState)
         if (self.stop is not None) != (self.state is RunState.AWAITING_PERSON):
             raise ValueError(
                 f"{self.state.value}: a stop reason belongs to awaiting_person only"
@@ -174,6 +194,11 @@ class AcceptanceCriterion:
     text: str
     child: str
 
+    def __post_init__(self) -> None:
+        _require_text("id", self.id)
+        _require_text("text", self.text)
+        _require_text("child", self.child)
+
 
 @dataclass(frozen=True)
 class PlannedChild:
@@ -182,6 +207,11 @@ class PlannedChild:
     slug: str
     depends_on: tuple[str, ...]
     planned_tests: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        _require_text("slug", self.slug)
+        _require_tuple("depends_on", self.depends_on, str)
+        _require_tuple("planned_tests", self.planned_tests, str)
 
 
 @dataclass(frozen=True)
@@ -195,6 +225,11 @@ class RunPlan:
     out_of_scope: tuple[str, ...]
 
     def __post_init__(self) -> None:
+        _require_text("goal", self.goal)
+        _require_tuple("children", self.children, PlannedChild)
+        _require_tuple("criteria", self.criteria, AcceptanceCriterion)
+        _require_tuple("assumptions", self.assumptions, str)
+        _require_tuple("out_of_scope", self.out_of_scope, str)
         if not self.goal.strip():
             raise ValueError("a run plan needs a goal")
         if not self.children:
@@ -268,6 +303,23 @@ class RunLimits:
             raise ValueError("max_reported_cost must be a positive finite number")
 
 
+def _require_text(name: str, value: object) -> None:
+    if not isinstance(value, str):
+        raise ValueError(f"{name} must be text")
+
+
+def _require_tuple(name: str, value: object, item_type: type) -> None:
+    if not isinstance(value, tuple) or not all(
+        isinstance(item, item_type) for item in value
+    ):
+        raise ValueError(f"{name} must be a tuple of {item_type.__name__}")
+
+
+def _require_optional(name: str, value: object, enum_type: type[Enum]) -> None:
+    if value is not None and not isinstance(value, enum_type):
+        raise ValueError(f"{name} must be a {enum_type.__name__} or None")
+
+
 def _require_positive_count(name: str, value: int) -> None:
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
         raise ValueError(f"{name} must be a positive whole number")
@@ -300,6 +352,15 @@ def advance(
     Raises InvalidTransitionError for every transition that the design does not
     list, for an unmet condition, and for a reason the event does not take.
     """
+    for value, enum_type in (
+        (event, RunEvent),
+        (stop, StopReason),
+        (block, BlockReason),
+    ):
+        if value is not None and not isinstance(value, enum_type):
+            raise InvalidTransitionError(f"{value!r} is not a {enum_type.__name__}")
+    if event is None:
+        raise InvalidTransitionError("an event is required")
     target = None
     if event is RunEvent.BLOCK:
         if stop is None:

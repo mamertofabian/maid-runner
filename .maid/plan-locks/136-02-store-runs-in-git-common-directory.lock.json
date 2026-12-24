@@ -1,0 +1,869 @@
+{
+  "manifest_path": "manifests/136-02-store-runs-in-git-common-directory.manifest.yaml",
+  "manifest_hash": "sha256-contract:46f7c53de55478d1e7d4efd43dbf2a3fb84398d5a7e37fc049983fdd5fc9e6f0",
+  "test_hashes": {
+    "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895",
+    "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b"
+  },
+  "created_at": "2026-12-24T09:55:37.666569+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:0e5d569cb09e7f4ab94782f75b47d4904560927676fd5e892cb9fac16c30c9a5",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895",
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:f05db9ea25a38e2deec151b900386d2704b174406ba3327ba47cf32469a11b63"
+      },
+      "revised_at": "2026-12-24T09:55:42.764707+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-02-store-runs-in-git-common-directory.manifest.yaml -> manifests/136-02-store-runs-in-git-common-directory.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-02-store-runs-in-git-common-directory.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-02-store-runs-in-git-common-directory.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5dd7870ecf2742c39f7fd870a13ec7dafb5cb58ae786cb8b307f21c313463d7e",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895",
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:f05db9ea25a38e2deec151b900386d2704b174406ba3327ba47cf32469a11b63"
+      },
+      "revised_at": "2026-12-24T10:06:56.770580+00:00",
+      "reason": "Implementation review: pin fork safety, read-only status checks, position type and strict JSON",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_run_store.py:test_forked_child_neither_keeps_nor_uses_ownership",
+          "tests/orchestration/test_run_store.py:test_forked_child_neither_keeps_nor_uses_ownership:kind=test_function",
+          "tests/orchestration/test_run_store.py:test_owner_refuses_a_position_of_the_wrong_type",
+          "tests/orchestration/test_run_store.py:test_owner_refuses_a_position_of_the_wrong_type:kind=test_function",
+          "tests/orchestration/test_run_store.py:test_reading_and_status_checks_change_no_file",
+          "tests/orchestration/test_run_store.py:test_reading_and_status_checks_change_no_file:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:46f7c53de55478d1e7d4efd43dbf2a3fb84398d5a7e37fc049983fdd5fc9e6f0",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895",
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:6a17f4134db123f9911065ad7006b5c252ae4d974275a66eb38a357acc95512b"
+      },
+      "revised_at": "2026-12-24T10:11:49.786040+00:00",
+      "reason": "Implementation review: pin that run.json's version also guards the history",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T10:12:02.930480+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_store.py tests/orchestration/test_run_model_and_boundary.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-approval_current]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-drafts_committed]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-driver_live]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-delivery_conditions_met]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-approval_current]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-drafts_committed]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-driver_live]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-delivery_conditions_met]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-approval_current]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-drafts_committed]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-driver_live]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-delivery_conditions_met]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[None]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[feedback_given]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[conditions2]\nFAILED tests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[conditions3]\nFAILED tests/orchestration/test_run_store.py::test_run_position_refuses_text_in_place_of_enums\nFAILED tests/orchestration/test_run_store.py::test_advance_refuses_text_in_place_of_enums\nFAILED tests/orchestration/test_run_store.py::test_run_plan_refuses_values_that_are_not_tuples_of_text\n======================= 132 failed, 112 passed in 4.11s ========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-02-store-runs-in-git-common-directory.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/run_model.py:class:AcceptanceCriterion",
+      "maid_runner/orchestration/run_model.py:class:AcceptanceCriterion:kind=class",
+      "maid_runner/orchestration/run_model.py:class:PlannedChild",
+      "maid_runner/orchestration/run_model.py:class:PlannedChild:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunFacts",
+      "maid_runner/orchestration/run_model.py:class:RunFacts:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunPlan",
+      "maid_runner/orchestration/run_model.py:class:RunPlan:kind=class",
+      "maid_runner/orchestration/run_model.py:class:RunPosition",
+      "maid_runner/orchestration/run_model.py:class:RunPosition:kind=class",
+      "maid_runner/orchestration/run_model.py:function:advance",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=block:type=BlockReason | None:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=event:type=RunEvent:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=facts:type=RunFacts:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=position:type=RunPosition:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:arg=stop:type=StopReason | None:default=None",
+      "maid_runner/orchestration/run_model.py:function:advance:kind=function",
+      "maid_runner/orchestration/run_model.py:function:advance:returns=RunPosition",
+      "maid_runner/orchestration/run_store.py:attribute:CorruptRunError.path",
+      "maid_runner/orchestration/run_store.py:attribute:CorruptRunError.path:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:CorruptRunError.path:of=CorruptRunError",
+      "maid_runner/orchestration/run_store.py:attribute:CorruptRunError.path:type=Path",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.run_id",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.run_id:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.run_id:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.run_id:type=str",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.created_at",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.created_at:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.created_at:of=RunRecord",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.created_at:type=str",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.position",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.position:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.position:of=RunRecord",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.position:type=RunPosition",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.run_id",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.run_id:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.run_id:of=RunRecord",
+      "maid_runner/orchestration/run_store.py:attribute:RunRecord.run_id:type=str",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.at",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.at:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.at:of=StepEvent",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.at:type=str",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.data",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.data:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.data:of=StepEvent",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.data:type=dict[str, Any]",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.kind",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.kind:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.kind:of=StepEvent",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.kind:type=StepEventKind",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.sequence",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.sequence:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.sequence:of=StepEvent",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.sequence:type=int",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.step",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.step:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.step:of=StepEvent",
+      "maid_runner/orchestration/run_store.py:attribute:StepEvent.step:type=str",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.INTENT",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.INTENT:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.INTENT:of=StepEventKind",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.INTENT:type=str",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.RESULT",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.RESULT:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.RESULT:of=StepEventKind",
+      "maid_runner/orchestration/run_store.py:attribute:StepEventKind.RESULT:type=str",
+      "maid_runner/orchestration/run_store.py:class:CorruptRunError",
+      "maid_runner/orchestration/run_store.py:class:CorruptRunError:base=RunStoreError",
+      "maid_runner/orchestration/run_store.py:class:CorruptRunError:kind=class",
+      "maid_runner/orchestration/run_store.py:class:RunNotFoundError",
+      "maid_runner/orchestration/run_store.py:class:RunNotFoundError:base=RunStoreError",
+      "maid_runner/orchestration/run_store.py:class:RunNotFoundError:kind=class",
+      "maid_runner/orchestration/run_store.py:class:RunOwnedError",
+      "maid_runner/orchestration/run_store.py:class:RunOwnedError:base=RunStoreError",
+      "maid_runner/orchestration/run_store.py:class:RunOwnedError:kind=class",
+      "maid_runner/orchestration/run_store.py:class:RunOwner",
+      "maid_runner/orchestration/run_store.py:class:RunOwner:kind=class",
+      "maid_runner/orchestration/run_store.py:class:RunRecord",
+      "maid_runner/orchestration/run_store.py:class:RunRecord:kind=class",
+      "maid_runner/orchestration/run_store.py:class:RunStore",
+      "maid_runner/orchestration/run_store.py:class:RunStore:kind=class",
+      "maid_runner/orchestration/run_store.py:class:RunStoreError",
+      "maid_runner/orchestration/run_store.py:class:RunStoreError:base=Exception",
+      "maid_runner/orchestration/run_store.py:class:RunStoreError:kind=class",
+      "maid_runner/orchestration/run_store.py:class:StepEvent",
+      "maid_runner/orchestration/run_store.py:class:StepEvent:kind=class",
+      "maid_runner/orchestration/run_store.py:class:StepEventKind",
+      "maid_runner/orchestration/run_store.py:class:StepEventKind:base=Enum",
+      "maid_runner/orchestration/run_store.py:class:StepEventKind:base=str",
+      "maid_runner/orchestration/run_store.py:class:StepEventKind:kind=class",
+      "maid_runner/orchestration/run_store.py:function:find_run_root",
+      "maid_runner/orchestration/run_store.py:function:find_run_root:arg=project_root:type=Path:default=None",
+      "maid_runner/orchestration/run_store.py:function:find_run_root:kind=function",
+      "maid_runner/orchestration/run_store.py:function:find_run_root:returns=Path",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_intent",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_intent:arg=data:type=Mapping[str, Any] | None:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_intent:arg=step:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_intent:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_intent:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_intent:returns=StepEvent",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_result",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_result:arg=data:type=Mapping[str, Any] | None:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_result:arg=step:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_result:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_result:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.record_result:returns=StepEvent",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_position",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_position:arg=position:type=RunPosition:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_position:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_position:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_position:returns=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.__init__",
+      "maid_runner/orchestration/run_store.py:method:RunStore.__init__:arg=root:type=Path:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.__init__:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.__init__:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.__init__:returns=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.create",
+      "maid_runner/orchestration/run_store.py:method:RunStore.create:arg=run_id:type=str | None:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.create:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.create:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.create:returns=RunRecord",
+      "maid_runner/orchestration/run_store.py:method:RunStore.events",
+      "maid_runner/orchestration/run_store.py:method:RunStore.events:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.events:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.events:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.events:returns=tuple[StepEvent, ...]",
+      "maid_runner/orchestration/run_store.py:method:RunStore.is_owned",
+      "maid_runner/orchestration/run_store.py:method:RunStore.is_owned:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.is_owned:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.is_owned:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.is_owned:returns=bool",
+      "maid_runner/orchestration/run_store.py:method:RunStore.list_runs",
+      "maid_runner/orchestration/run_store.py:method:RunStore.list_runs:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.list_runs:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.list_runs:returns=tuple[str, ...]",
+      "maid_runner/orchestration/run_store.py:method:RunStore.load",
+      "maid_runner/orchestration/run_store.py:method:RunStore.load:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.load:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.load:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.load:returns=RunRecord",
+      "maid_runner/orchestration/run_store.py:method:RunStore.own",
+      "maid_runner/orchestration/run_store.py:method:RunStore.own:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.own:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.own:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.own:returns=Iterator[RunOwner]",
+      "maid_runner/orchestration/run_store.py:method:RunStore.pending_intent",
+      "maid_runner/orchestration/run_store.py:method:RunStore.pending_intent:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.pending_intent:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.pending_intent:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.pending_intent:returns=StepEvent | None",
+      "tests/orchestration/test_run_store.py:test_a_driver_killed_at_any_write_point_leaves_a_readable_run",
+      "tests/orchestration/test_run_store.py:test_a_driver_killed_at_any_write_point_leaves_a_readable_run:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_advance_refuses_text_in_place_of_enums",
+      "tests/orchestration/test_run_store.py:test_advance_refuses_text_in_place_of_enums:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_concurrent_status_checks_never_report_a_phantom_driver",
+      "tests/orchestration/test_run_store.py:test_concurrent_status_checks_never_report_a_phantom_driver:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_corrupt_history_fails_with_its_path_and_is_left_alone",
+      "tests/orchestration/test_run_store.py:test_corrupt_history_fails_with_its_path_and_is_left_alone:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_corrupt_run_file_fails_with_its_path_and_is_left_alone",
+      "tests/orchestration/test_run_store.py:test_corrupt_run_file_fails_with_its_path_and_is_left_alone:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_created_run_is_drafting_and_readable_by_another_store",
+      "tests/orchestration/test_run_store.py:test_created_run_is_drafting_and_readable_by_another_store:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_creating_an_existing_run_is_refused_and_keeps_it",
+      "tests/orchestration/test_run_store.py:test_creating_an_existing_run_is_refused_and_keeps_it:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_data_that_json_would_change_is_refused_before_writing",
+      "tests/orchestration/test_run_store.py:test_data_that_json_would_change_is_refused_before_writing:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_events_keep_order_kind_and_data",
+      "tests/orchestration/test_run_store.py:test_events_keep_order_kind_and_data:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_every_position_survives_a_round_trip",
+      "tests/orchestration/test_run_store.py:test_every_position_survives_a_round_trip:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_forked_child_neither_keeps_nor_uses_ownership",
+      "tests/orchestration/test_run_store.py:test_forked_child_neither_keeps_nor_uses_ownership:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_generated_run_ids_are_distinct_and_listed_in_order",
+      "tests/orchestration/test_run_store.py:test_generated_run_ids_are_distinct_and_listed_in_order:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_history_is_only_ever_appended",
+      "tests/orchestration/test_run_store.py:test_history_is_only_ever_appended:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_inherited_git_variables_cannot_redirect_the_store",
+      "tests/orchestration/test_run_store.py:test_inherited_git_variables_cannot_redirect_the_store:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_intents_and_results_must_pair_up",
+      "tests/orchestration/test_run_store.py:test_intents_and_results_must_pair_up:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_killed_driver_releases_the_run",
+      "tests/orchestration/test_run_store.py:test_killed_driver_releases_the_run:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_location_outside_a_repository_is_refused",
+      "tests/orchestration/test_run_store.py:test_location_outside_a_repository_is_refused:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_missing_history_is_corrupt_not_empty",
+      "tests/orchestration/test_run_store.py:test_missing_history_is_corrupt_not_empty:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_missing_run_file_is_corrupt_not_absent",
+      "tests/orchestration/test_run_store.py:test_missing_run_file_is_corrupt_not_absent:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_missing_run_is_reported_without_creating_it",
+      "tests/orchestration/test_run_store.py:test_missing_run_is_reported_without_creating_it:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_owner_cannot_write_after_leaving",
+      "tests/orchestration/test_run_store.py:test_owner_cannot_write_after_leaving:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_owner_refuses_a_position_of_the_wrong_type",
+      "tests/orchestration/test_run_store.py:test_owner_refuses_a_position_of_the_wrong_type:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_ownership_ends_when_the_body_fails",
+      "tests/orchestration/test_run_store.py:test_ownership_ends_when_the_body_fails:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_reading_and_status_checks_change_no_file",
+      "tests/orchestration/test_run_store.py:test_reading_and_status_checks_change_no_file:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_run_data_is_private_even_with_an_open_umask",
+      "tests/orchestration/test_run_store.py:test_run_data_is_private_even_with_an_open_umask:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_run_facts_accept_only_a_frozen_set_of_conditions",
+      "tests/orchestration/test_run_store.py:test_run_facts_accept_only_a_frozen_set_of_conditions:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_run_facts_accept_only_real_booleans",
+      "tests/orchestration/test_run_store.py:test_run_facts_accept_only_real_booleans:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_run_is_visible_from_every_worktree_and_unknown_to_git",
+      "tests/orchestration/test_run_store.py:test_run_is_visible_from_every_worktree_and_unknown_to_git:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_run_plan_refuses_values_that_are_not_tuples_of_text",
+      "tests/orchestration/test_run_store.py:test_run_plan_refuses_values_that_are_not_tuples_of_text:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_run_position_refuses_text_in_place_of_enums",
+      "tests/orchestration/test_run_store.py:test_run_position_refuses_text_in_place_of_enums:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_second_driver_is_refused_until_the_first_leaves",
+      "tests/orchestration/test_run_store.py:test_second_driver_is_refused_until_the_first_leaves:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_status_checks_never_cause_a_driver_to_be_refused",
+      "tests/orchestration/test_run_store.py:test_status_checks_never_cause_a_driver_to_be_refused:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_store_never_proceeds_without_file_locks",
+      "tests/orchestration/test_run_store.py:test_store_never_proceeds_without_file_locks:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_surviving_child_process_does_not_keep_ownership",
+      "tests/orchestration/test_run_store.py:test_surviving_child_process_does_not_keep_ownership:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_unfinished_last_line_is_ignored_then_replaced",
+      "tests/orchestration/test_run_store.py:test_unfinished_last_line_is_ignored_then_replaced:kind=test_function",
+      "tests/orchestration/test_run_store.py:test_unsafe_run_id_is_refused_by_every_entry_point",
+      "tests/orchestration/test_run_store.py:test_unsafe_run_id_is_refused_by_every_entry_point:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/run_store.py",
+        "tests/orchestration/test_run_store.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/run_model.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "manifests/136-01-define-run-model-and-boundary.manifest.yaml",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "tests/orchestration/test_run_model_and_boundary.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/run_store.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RunStoreError",
+              "description": "Base of every store failure.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "RunNotFoundError",
+              "description": "No run has this ID.",
+              "bases": [
+                "RunStoreError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "RunOwnedError",
+              "description": "Another driver owns the run.",
+              "bases": [
+                "RunStoreError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "CorruptRunError",
+              "description": "Stored data cannot be trusted. The message contains the path; the file is not changed.",
+              "bases": [
+                "RunStoreError"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "CorruptRunError",
+              "type": "Path"
+            },
+            {
+              "kind": "class",
+              "name": "StepEventKind",
+              "description": "Whether a step is about to start or has ended.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "INTENT",
+              "of": "StepEventKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "RESULT",
+              "of": "StepEventKind",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "StepEvent",
+              "description": "Frozen history entry. Sequence numbers start at 1 without gaps."
+            },
+            {
+              "kind": "attribute",
+              "name": "sequence",
+              "of": "StepEvent",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "StepEvent",
+              "type": "StepEventKind"
+            },
+            {
+              "kind": "attribute",
+              "name": "step",
+              "of": "StepEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "at",
+              "of": "StepEvent",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "data",
+              "of": "StepEvent",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "class",
+              "name": "RunRecord",
+              "description": "Frozen content of run.json. created_at is an ISO 8601 UTC time."
+            },
+            {
+              "kind": "attribute",
+              "name": "run_id",
+              "of": "RunRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "created_at",
+              "of": "RunRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "position",
+              "of": "RunRecord",
+              "type": "RunPosition"
+            },
+            {
+              "kind": "class",
+              "name": "RunOwner",
+              "description": "Write access to one run. Obtained only from RunStore.own; refuses to write after it ends."
+            },
+            {
+              "kind": "attribute",
+              "name": "run_id",
+              "of": "RunOwner",
+              "type": "str"
+            },
+            {
+              "kind": "method",
+              "name": "save_position",
+              "description": "Replaces run.json atomically. The store does not judge transitions; the run model does.",
+              "of": "RunOwner",
+              "args": [
+                {
+                  "name": "position",
+                  "type": "RunPosition"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "method",
+              "name": "record_intent",
+              "description": "Appends an intent. Refused while another intent has no result.",
+              "of": "RunOwner",
+              "args": [
+                {
+                  "name": "step",
+                  "type": "str"
+                },
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "StepEvent"
+            },
+            {
+              "kind": "method",
+              "name": "record_result",
+              "description": "Appends the result of the pending intent. Refused for any other step.",
+              "of": "RunOwner",
+              "args": [
+                {
+                  "name": "step",
+                  "type": "str"
+                },
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "StepEvent"
+            },
+            {
+              "kind": "class",
+              "name": "RunStore",
+              "description": "Runs below one root directory."
+            },
+            {
+              "kind": "method",
+              "name": "__init__",
+              "description": "Keeps the root; creates nothing.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "root",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "method",
+              "name": "create",
+              "description": "Creates a complete run or none. Generates an ID when none is given; refuses an existing one.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "RunRecord"
+            },
+            {
+              "kind": "method",
+              "name": "list_runs",
+              "description": "Sorted IDs, including runs whose files are corrupt.",
+              "of": "RunStore",
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "method",
+              "name": "load",
+              "description": "Reads run.json strictly.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunRecord"
+            },
+            {
+              "kind": "method",
+              "name": "events",
+              "description": "Reads the history strictly. Ignores only a last line without its newline.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "tuple[StepEvent, ...]"
+            },
+            {
+              "kind": "method",
+              "name": "pending_intent",
+              "description": "The intent without a result, if any.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "StepEvent | None"
+            },
+            {
+              "kind": "method",
+              "name": "is_owned",
+              "description": "Whether a live driver owns the run.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "method",
+              "name": "own",
+              "description": "Context manager for single-driver ownership. Refuses within a second when another driver owns the run.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "Iterator[RunOwner]"
+            },
+            {
+              "kind": "function",
+              "name": "find_run_root",
+              "description": "Absolute <git-common-dir>/maid-runs for any directory of any worktree. Ignores inherited GIT_ variables.",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                }
+              ],
+              "returns": "Path"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_run_store.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_created_run_is_drafting_and_readable_by_another_store"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_run_ids_are_distinct_and_listed_in_order"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_creating_an_existing_run_is_refused_and_keeps_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsafe_run_id_is_refused_by_every_entry_point"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_run_is_reported_without_creating_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_position_survives_a_round_trip"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_events_keep_order_kind_and_data"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_history_is_only_ever_appended"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_intents_and_results_must_pair_up"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_data_that_json_would_change_is_refused_before_writing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_second_driver_is_refused_until_the_first_leaves"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_checks_never_cause_a_driver_to_be_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_concurrent_status_checks_never_report_a_phantom_driver"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_store_never_proceeds_without_file_locks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_owner_cannot_write_after_leaving"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ownership_ends_when_the_body_fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_driver_releases_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_surviving_child_process_does_not_keep_ownership"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_forked_child_neither_keeps_nor_uses_ownership"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reading_and_status_checks_change_no_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_owner_refuses_a_position_of_the_wrong_type"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_a_driver_killed_at_any_write_point_leaves_a_readable_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unfinished_last_line_is_ignored_then_replaced"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_corrupt_run_file_fails_with_its_path_and_is_left_alone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_run_file_is_corrupt_not_absent"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_history_is_corrupt_not_empty"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_corrupt_history_fails_with_its_path_and_is_left_alone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_data_is_private_even_with_an_open_umask"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_is_visible_from_every_worktree_and_unknown_to_git"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inherited_git_variables_cannot_redirect_the_store"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_location_outside_a_repository_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_facts_accept_only_real_booleans"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_facts_accept_only_a_frozen_set_of_conditions"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_position_refuses_text_in_place_of_enums"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_advance_refuses_text_in_place_of_enums"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_plan_refuses_values_that_are_not_tuples_of_text"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/run_model.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RunFacts",
+              "description": "Refuses values that are not booleans, and conditions that are not a frozenset of ResumeCondition."
+            },
+            {
+              "kind": "class",
+              "name": "RunPosition",
+              "description": "Refuses text in place of enum members."
+            },
+            {
+              "kind": "class",
+              "name": "AcceptanceCriterion",
+              "description": "Refuses fields that are not text."
+            },
+            {
+              "kind": "class",
+              "name": "PlannedChild",
+              "description": "Refuses fields that are not text or tuples of text."
+            },
+            {
+              "kind": "class",
+              "name": "RunPlan",
+              "description": "Refuses containers that are not tuples of the declared type."
+            },
+            {
+              "kind": "function",
+              "name": "advance",
+              "description": "Raises InvalidTransitionError for text in place of an event or a reason.",
+              "args": [
+                {
+                  "name": "position",
+                  "type": "RunPosition"
+                },
+                {
+                  "name": "event",
+                  "type": "RunEvent"
+                },
+                {
+                  "name": "facts",
+                  "type": "RunFacts"
+                },
+                {
+                  "name": "stop",
+                  "type": "StopReason | None",
+                  "default": "None"
+                },
+                {
+                  "name": "block",
+                  "type": "BlockReason | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "manifests/136-01-define-run-model-and-boundary.manifest.yaml",
+        "tests/orchestration/test_run_model_and_boundary.py"
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_run_model_and_boundary.py",
+      "tests/orchestration/test_run_store.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_run_store.py tests/orchestration/test_run_model_and_boundary.py -v",
+      "uv run maid validate manifests/136-02-store-runs-in-git-common-directory.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
