@@ -1,0 +1,673 @@
+{
+  "manifest_path": "manifests/136-03-compare-contracts-with-approved-copy.manifest.yaml",
+  "manifest_hash": "sha256-contract:1695e596782a1b2f0b592305ff7081f56110afefad4817abe6ec5a8c23bd9289",
+  "test_hashes": {
+    "tests/orchestration/test_contract_comparison.py": "sha256-pyast:v2:a7af65aa73bec7315fb5882ea8d9f178aaba24e084ead75a12fa3c4ebddbb6e7",
+    "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+  },
+  "created_at": "2026-12-24T12:10:21.326952+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d54c84cc058d5f5c084da2d42b0befdd42e013f84e75bfb0c875611574be392f",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_comparison.py": "sha256-pyast:v2:cce71d5e81ff4e0c26da0c41be582623015b4cf3a855a2918d0bd24a52d90dc0",
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T12:10:27.089321+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-03-compare-contracts-with-approved-copy.manifest.yaml -> manifests/136-03-compare-contracts-with-approved-copy.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-03-compare-contracts-with-approved-copy.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-03-compare-contracts-with-approved-copy.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:df4660854e062699c098f09d0be5d37f9622d6a76f00c0f350864c058d117047",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_comparison.py": "sha256-pyast:v2:cce71d5e81ff4e0c26da0c41be582623015b4cf3a855a2918d0bd24a52d90dc0",
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T12:37:38.950296+00:00",
+      "reason": "Pin implementation review finding: entry order and absent or empty sections are reported. Adds three tests.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_contract_comparison.py:test_added_test_file_does_not_hide_reordered_entries",
+          "tests/orchestration/test_contract_comparison.py:test_added_test_file_does_not_hide_reordered_entries:kind=test_function",
+          "tests/orchestration/test_contract_comparison.py:test_copy_approved_again_after_promotion_is_compared_as_it_is",
+          "tests/orchestration/test_contract_comparison.py:test_copy_approved_again_after_promotion_is_compared_as_it_is:kind=test_function",
+          "tests/orchestration/test_contract_comparison.py:test_section_that_changes_without_a_changed_entry_needs_approval",
+          "tests/orchestration/test_contract_comparison.py:test_section_that_changes_without_a_changed_entry_needs_approval:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:dde74699b7be5138123a0491e2406c95cbf7253fdaaf29c733c0b30349b79de3",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_comparison.py": "sha256-pyast:v2:2a11f33e5e3f05a4f9bc8b43c1d220c0a4b6c8f80252de0d1ffc8e4f1fd1526b",
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T12:45:41.102232+00:00",
+      "reason": "Pin review findings: broken JSON manifests and malformed commands after promotion. Adds one test and rows.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_contract_comparison.py:test_malformed_command_is_compared_after_promotion_too",
+          "tests/orchestration/test_contract_comparison.py:test_malformed_command_is_compared_after_promotion_too:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5986636eecdeb444a2c7464a2c1652d375f7a11cb376db3f207fb272eeea26e3",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_comparison.py": "sha256-pyast:v2:dfa4c7973a6e1b2b8bac4a84831a253c2c2c8373ef9ae46608109e0ab9853bba",
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T13:00:35.991077+00:00",
+      "reason": "Pin review finding: names that mean something to a test runner are never permitted. Adds four tests and rows.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_name_that_means_something_to_the_runner",
+          "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_name_that_means_something_to_the_runner:kind=test_function",
+          "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_test_file_without_declared_tests",
+          "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_test_file_without_declared_tests:kind=test_function",
+          "tests/orchestration/test_contract_comparison.py:test_existing_data_file_declared_as_new_needs_approval",
+          "tests/orchestration/test_contract_comparison.py:test_existing_data_file_declared_as_new_needs_approval:kind=test_function",
+          "tests/orchestration/test_contract_comparison.py:test_ordinary_unusual_names_are_permitted",
+          "tests/orchestration/test_contract_comparison.py:test_ordinary_unusual_names_are_permitted:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T13:00:43.018000+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_contract_comparison.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[playwright.config.ts]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[cypress.config.ts]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[babel.config.js]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[test/support.py]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[web/spec/support.js]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[web/specs/support.js]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[e2e/support.ts]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[tests/README.md]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[\"tests/test_\\\\303\\\\251.py\"]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[Tests/test_existing.py]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[tests/test_api_v2.py]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[Tests/support.py]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[web/__tests__/setup.ts]\nFAILED tests/orchestration/test_contract_comparison.py::test_undeclared_test_helper_or_runner_file_needs_approval[.venv/test_limit.py]\nFAILED tests/orchestration/test_contract_comparison.py::test_existing_test_declared_only_as_new_or_scope_needs_approval\nFAILED tests/orchestration/test_contract_comparison.py::test_approved_edit_is_not_asked_about_again\nFAILED tests/orchestration/test_contract_comparison.py::test_existing_data_file_can_be_approved_through_scope\nFAILED tests/orchestration/test_contract_comparison.py::test_existing_data_file_declared_as_new_needs_approval\nFAILED tests/orchestration/test_contract_comparison.py::test_approved_deletion_of_a_test_is_permitted\n============================= 249 failed in 2.31s ==============================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v",
+        "exit_code": 0,
+        "output_tail": "tests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[from .. import orchestration-daemon] PASSED [ 84%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-core] PASSED [ 85%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-validators] PASSED [ 86%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-graph] PASSED [ 87%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-coherence] PASSED [ 88%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-daemon] PASSED [ 89%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-core] PASSED [ 90%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-validators] PASSED [ 91%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-graph] PASSED [ 91%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-coherence] PASSED [ 92%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-daemon] PASSED [ 93%]\ntests/orchestration/test_run_model_and_boundary.py::test_run_model_performs_no_io_and_uses_only_pure_modules PASSED [ 94%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/ROADMAP.md-present0-absent0] PASSED [ 95%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/maid-philosophy-and-vision.md-present1-absent1] PASSED [ 96%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/agent-retry-protocol.md-present2-absent2] PASSED [ 97%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[AGENTS.md-present3-absent3] PASSED [ 98%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/draft-manifest-workflow.md-present4-absent4] PASSED [ 99%]\ntests/orchestration/test_run_model_and_boundary.py::test_packaged_workflow_document_matches_the_source PASSED [100%]\n\n============================= 112 passed in 0.89s ==============================",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-03-compare-contracts-with-approved-copy.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.base_paths",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.base_paths:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.base_paths:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.base_paths:type=frozenset[str]",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.draft_path",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.draft_path:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.draft_path:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.draft_path:type=str",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.driver_outcome",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.driver_outcome:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.driver_outcome:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.driver_outcome:type=Mapping[str, Any] | None",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.other_child_paths",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.other_child_paths:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.other_child_paths:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.other_child_paths:type=frozenset[str]",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_created",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_created:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_created:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_created:type=str | None",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_path",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_path:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_path:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.promoted_path:type=str",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.after",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.after:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.after:of=ContractChange",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.after:type=Any",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.before",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.before:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.before:of=ContractChange",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.before:type=Any",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.location",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.location:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.location:of=ContractChange",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.location:type=str",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.permitted",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.permitted:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.permitted:of=ContractChange",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ContractChange.permitted:type=bool",
+      "maid_runner/orchestration/contract_comparison.py:class:ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:class:ChildContext:kind=class",
+      "maid_runner/orchestration/contract_comparison.py:class:ContractChange",
+      "maid_runner/orchestration/contract_comparison.py:class:ContractChange:kind=class",
+      "maid_runner/orchestration/contract_comparison.py:class:ContractError",
+      "maid_runner/orchestration/contract_comparison.py:class:ContractError:base=ValueError",
+      "maid_runner/orchestration/contract_comparison.py:class:ContractError:kind=class",
+      "maid_runner/orchestration/contract_comparison.py:function:compare_contracts",
+      "maid_runner/orchestration/contract_comparison.py:function:compare_contracts:arg=approved:type=Mapping[str, Any] | None:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:compare_contracts:arg=context:type=ChildContext:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:compare_contracts:arg=current:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:compare_contracts:kind=function",
+      "maid_runner/orchestration/contract_comparison.py:function:compare_contracts:returns=tuple[ContractChange, ...]",
+      "maid_runner/orchestration/contract_comparison.py:function:read_contract",
+      "maid_runner/orchestration/contract_comparison.py:function:read_contract:arg=path:type=Path:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:read_contract:kind=function",
+      "maid_runner/orchestration/contract_comparison.py:function:read_contract:returns=dict[str, Any]",
+      "maid_runner/orchestration/contract_comparison.py:function:unapproved_test_edits",
+      "maid_runner/orchestration/contract_comparison.py:function:unapproved_test_edits:arg=approved:type=Mapping[str, Any] | None:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:unapproved_test_edits:arg=changed_paths:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:unapproved_test_edits:arg=context:type=ChildContext:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:unapproved_test_edits:kind=function",
+      "maid_runner/orchestration/contract_comparison.py:function:unapproved_test_edits:returns=tuple[str, ...]",
+      "tests/orchestration/test_contract_comparison.py:test_added_command_and_other_changes_are_still_seen_after_promotion",
+      "tests/orchestration/test_contract_comparison.py:test_added_command_and_other_changes_are_still_seen_after_promotion:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_added_test_does_not_hide_another_change_to_the_file",
+      "tests/orchestration/test_contract_comparison.py:test_added_test_does_not_hide_another_change_to_the_file:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_added_test_file_does_not_hide_reordered_entries",
+      "tests/orchestration/test_contract_comparison.py:test_added_test_file_does_not_hide_reordered_entries:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_any_other_added_command_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_any_other_added_command_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_any_other_time_than_the_one_promotion_wrote_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_any_other_time_than_the_one_promotion_wrote_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_approved_deletion_of_a_test_is_permitted",
+      "tests/orchestration/test_contract_comparison.py:test_approved_deletion_of_a_test_is_permitted:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_approved_edit_is_not_asked_about_again",
+      "tests/orchestration/test_contract_comparison.py:test_approved_edit_is_not_asked_about_again:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_approved_launcher_that_sets_a_variable_is_not_reused",
+      "tests/orchestration/test_contract_comparison.py:test_approved_launcher_that_sets_a_variable_is_not_reused:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_change_inside_a_section_shows_the_whole_entry_before_and_after",
+      "tests/orchestration/test_contract_comparison.py:test_change_inside_a_section_shows_the_whole_entry_before_and_after:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_change_reports_where_and_what_changed",
+      "tests/orchestration/test_contract_comparison.py:test_change_reports_where_and_what_changed:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_changes_made_by_promotion_are_not_differences",
+      "tests/orchestration/test_contract_comparison.py:test_changes_made_by_promotion_are_not_differences:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_name_that_means_something_to_the_runner",
+      "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_name_that_means_something_to_the_runner:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_test_file_without_declared_tests",
+      "tests/orchestration/test_contract_comparison.py:test_command_cannot_target_a_test_file_without_declared_tests:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_copy_approved_again_after_promotion_is_compared_as_it_is",
+      "tests/orchestration/test_contract_comparison.py:test_copy_approved_again_after_promotion_is_compared_as_it_is:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_declared_own_new_and_unrelated_files_may_change",
+      "tests/orchestration/test_contract_comparison.py:test_declared_own_new_and_unrelated_files_may_change:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_draft_path_left_after_promotion_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_draft_path_left_after_promotion_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_every_other_change_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_every_other_change_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_existing_data_file_can_be_approved_through_scope",
+      "tests/orchestration/test_contract_comparison.py:test_existing_data_file_can_be_approved_through_scope:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_existing_data_file_declared_as_new_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_existing_data_file_declared_as_new_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_existing_test_declared_only_as_new_or_scope_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_existing_test_declared_only_as_new_or_scope_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_file_declared_twice_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_file_declared_twice_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_first_created_file_may_be_a_test",
+      "tests/orchestration/test_contract_comparison.py:test_first_created_file_may_be_a_test:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_first_read_entry_and_temptation_are_permitted",
+      "tests/orchestration/test_contract_comparison.py:test_first_read_entry_and_temptation_are_permitted:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_malformed_command_is_compared_after_promotion_too",
+      "tests/orchestration/test_contract_comparison.py:test_malformed_command_is_compared_after_promotion_too:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_missing_or_unreadable_contract_is_never_approved",
+      "tests/orchestration/test_contract_comparison.py:test_missing_or_unreadable_contract_is_never_approved:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_new_file_that_is_not_an_own_new_test_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_new_file_that_is_not_an_own_new_test_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_new_file_to_edit_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_new_file_to_edit_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_new_test_file_with_anything_else_declared_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_new_test_file_with_anything_else_declared_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_one_unknown_command_among_known_ones_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_one_unknown_command_among_known_ones_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_ordinary_unusual_names_are_permitted",
+      "tests/orchestration/test_contract_comparison.py:test_ordinary_unusual_names_are_permitted:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_other_artifacts_and_replacements_in_a_test_file_need_approval",
+      "tests/orchestration/test_contract_comparison.py:test_other_artifacts_and_replacements_in_a_test_file_need_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_other_javascript_test_commands_need_approval",
+      "tests/orchestration/test_contract_comparison.py:test_other_javascript_test_commands_need_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_outcome_is_permitted_only_as_the_driver_wrote_it",
+      "tests/orchestration/test_contract_comparison.py:test_outcome_is_permitted_only_as_the_driver_wrote_it:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_plain_command_for_declared_tests_is_permitted",
+      "tests/orchestration/test_contract_comparison.py:test_plain_command_for_declared_tests_is_permitted:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_plain_javascript_test_commands_are_permitted",
+      "tests/orchestration/test_contract_comparison.py:test_plain_javascript_test_commands_are_permitted:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_promotion_changes_before_promotion_need_approval",
+      "tests/orchestration/test_contract_comparison.py:test_promotion_changes_before_promotion_need_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_read_contract_gives_values_that_json_keeps",
+      "tests/orchestration/test_contract_comparison.py:test_read_contract_gives_values_that_json_keeps:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_reading_more_files_and_naming_more_temptations_is_permitted",
+      "tests/orchestration/test_contract_comparison.py:test_reading_more_files_and_naming_more_temptations_is_permitted:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_real_promotion_of_an_unchanged_draft_stays_approved",
+      "tests/orchestration/test_contract_comparison.py:test_real_promotion_of_an_unchanged_draft_stays_approved:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_reordered_reads_and_temptations_need_approval",
+      "tests/orchestration/test_contract_comparison.py:test_reordered_reads_and_temptations_need_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_section_that_changes_without_a_changed_entry_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_section_that_changes_without_a_changed_entry_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_status_added_after_promotion_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_status_added_after_promotion_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_test_added_to_a_production_file_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_test_added_to_a_production_file_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_tests_may_be_added_to_new_and_declared_test_files",
+      "tests/orchestration/test_contract_comparison.py:test_tests_may_be_added_to_new_and_declared_test_files:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_time_written_by_promotion_is_accepted_even_if_the_draft_named_a_later_one",
+      "tests/orchestration/test_contract_comparison.py:test_time_written_by_promotion_is_accepted_even_if_the_draft_named_a_later_one:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_unchanged_contract_has_no_changes_in_any_key_order",
+      "tests/orchestration/test_contract_comparison.py:test_unchanged_contract_has_no_changes_in_any_key_order:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_undeclared_test_helper_or_runner_file_needs_approval",
+      "tests/orchestration/test_contract_comparison.py:test_undeclared_test_helper_or_runner_file_needs_approval:kind=test_function",
+      "tests/orchestration/test_contract_comparison.py:test_values_of_another_type_are_changes",
+      "tests/orchestration/test_contract_comparison.py:test_values_of_another_type_are_changes:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/contract_comparison.py",
+        "tests/orchestration/test_contract_comparison.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/cli/commands/manifest.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/runner_recognition.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/contract_comparison.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ContractError",
+              "description": "A contract is missing or cannot be compared.",
+              "bases": [
+                "ValueError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "ChildContext",
+              "description": "Frozen dataclass: what the comparison must know about the run and the current child."
+            },
+            {
+              "kind": "attribute",
+              "name": "draft_path",
+              "of": "ChildContext",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "promoted_path",
+              "of": "ChildContext",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "promoted_created",
+              "description": "The created value the driver read directly after promoting the child, or None before promotion.",
+              "of": "ChildContext",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "base_paths",
+              "description": "Every path tracked at the base commit of the run.",
+              "of": "ChildContext",
+              "type": "frozenset[str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "other_child_paths",
+              "description": "Every path declared by another child of the run.",
+              "of": "ChildContext",
+              "type": "frozenset[str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "driver_outcome",
+              "description": "The outcome that the driver wrote, or None.",
+              "of": "ChildContext",
+              "type": "Mapping[str, Any] | None"
+            },
+            {
+              "kind": "class",
+              "name": "ContractChange",
+              "description": "Frozen dataclass: one difference from the approved contract, with the values before and after. None means absent."
+            },
+            {
+              "kind": "attribute",
+              "name": "location",
+              "description": "A top-level key, files.<section>, or files.create[<path>] and files.edit[<path>] for one entry.",
+              "of": "ContractChange",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "before",
+              "of": "ContractChange",
+              "type": "Any"
+            },
+            {
+              "kind": "attribute",
+              "name": "after",
+              "of": "ContractChange",
+              "type": "Any"
+            },
+            {
+              "kind": "attribute",
+              "name": "permitted",
+              "of": "ContractChange",
+              "type": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "read_contract",
+              "description": "Reads a manifest as plain JSON values, ready to store or compare. Raises ContractError if that is not possible.",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "compare_contracts",
+              "description": "Every difference from the approved copy, in order of location, and whether the approval already permits it. Changes that promotion itself makes are not differences. Raises ContractError without an approved copy.",
+              "args": [
+                {
+                  "name": "approved",
+                  "type": "Mapping[str, Any] | None"
+                },
+                {
+                  "name": "current",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "context",
+                  "type": "ChildContext"
+                }
+              ],
+              "returns": "tuple[ContractChange, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "unapproved_test_edits",
+              "description": "Changed test, helper and runner configuration files that need approval first, sorted. Paths are spelled as git reports them.",
+              "args": [
+                {
+                  "name": "approved",
+                  "type": "Mapping[str, Any] | None"
+                },
+                {
+                  "name": "changed_paths",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "context",
+                  "type": "ChildContext"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_contract_comparison.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_unchanged_contract_has_no_changes_in_any_key_order"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_reports_where_and_what_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_inside_a_section_shows_the_whole_entry_before_and_after"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_other_change_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_values_of_another_type_are_changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reading_more_files_and_naming_more_temptations_is_permitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reordered_reads_and_temptations_need_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_section_that_changes_without_a_changed_entry_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_added_test_file_does_not_hide_reordered_entries"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_copy_approved_again_after_promotion_is_compared_as_it_is"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_first_read_entry_and_temptation_are_permitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tests_may_be_added_to_new_and_declared_test_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_added_test_does_not_hide_another_change_to_the_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_first_created_file_may_be_a_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_artifacts_and_replacements_in_a_test_file_need_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_added_to_a_production_file_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_test_file_with_anything_else_declared_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_file_to_edit_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_declared_twice_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_file_that_is_not_an_own_new_test_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plain_command_for_declared_tests_is_permitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plain_javascript_test_commands_are_permitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_any_other_added_command_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_one_unknown_command_among_known_ones_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_javascript_test_commands_need_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_launcher_that_sets_a_variable_is_not_reused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changes_made_by_promotion_are_not_differences"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_promotion_changes_before_promotion_need_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_path_left_after_promotion_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_any_other_time_than_the_one_promotion_wrote_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_time_written_by_promotion_is_accepted_even_if_the_draft_named_a_later_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_command_is_compared_after_promotion_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_cannot_target_a_name_that_means_something_to_the_runner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_cannot_target_a_test_file_without_declared_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ordinary_unusual_names_are_permitted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_data_file_declared_as_new_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_added_after_promotion_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_added_command_and_other_changes_are_still_seen_after_promotion"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_real_promotion_of_an_unchanged_draft_stays_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_outcome_is_permitted_only_as_the_driver_wrote_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_or_unreadable_contract_is_never_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_read_contract_gives_values_that_json_keeps"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_own_new_and_unrelated_files_may_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_undeclared_test_helper_or_runner_file_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_test_declared_only_as_new_or_scope_needs_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_edit_is_not_asked_about_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_data_file_can_be_approved_through_scope"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_deletion_of_a_test_is_permitted"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/runner_recognition.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/cli/commands/manifest.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_contract_comparison.py",
+      "tests/orchestration/test_run_model_and_boundary.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_contract_comparison.py -v",
+      "uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v",
+      "uv run maid validate manifests/136-03-compare-contracts-with-approved-copy.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

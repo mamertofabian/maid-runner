@@ -1,0 +1,322 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Decide which changes to an approved contract need a new approval
+type: feature
+created: '2026-12-24T12:10:27Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - approval
+  - contract-comparison
+description: |
+  Child 136-03 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Tests are written after approval" in docs/plans/orchestrated-maid-runs.md.
+
+  The epic's step 136-03 is split in two. This child compares contracts and test edits.
+  136-03c adds the stored approval record: approved copies, digests, limits, granted
+  permissions, acknowledged sensitive paths and whether an approval is current. Nothing
+  outside the tests uses this module yet.
+
+  Design choices.
+  - The comparison works on parsed values, not on text or hashes, because the person must
+    see what changed. It covers every key, so an unknown field needs approval by default.
+  - Values are first made plain JSON, because the approved copy is stored as JSON. true, 1
+    and 1.0 are different values. A contract JSON cannot hold is an error, never a match.
+  - Promotion is recognised by applying its three changes to the approved copy: the draft
+    path in validation commands, a removed inactive status, and the created value. Only the
+    value that the driver read directly after its own promotion is accepted. Any other needs
+    approval, because MAID Runner relaxes some checks for old manifests.
+  - Additions keep the approved items unchanged and in their order.
+  - A new test file needs no approval only in files.create, with nothing but test functions,
+    spelled as git spells it, outside hidden and tool folders (node_modules, site-packages,
+    venv), and with a path that neither the run base nor another child has. The entry holds
+    only path and artifacts, and no artifact has replaces. Letter case is ignored there, because some file
+    systems ignore it.
+  - An added test command needs a known launcher, only options that change output, and only
+    test files declared with test functions in files.create or files.edit of the same manifest,
+    each spelled exactly as declared. A launcher that appears in an approved command is also
+    known, unless any of its words holds "=", because PYTEST_ADDOPTS can select tests.
+  - Known launchers. pytest, python -m pytest and python3 -m pytest, alone or after uv run,
+    poetry run or pdm run. vitest and jest after npx, pnpm exec or yarn. vitest must be
+    followed by run. Known options. pytest: -v, -vv, --verbose, -q, -qq, --quiet, -ra and
+    --tb= with short, long, line or no. vitest: --reporter= with verbose or dot. jest:
+    --verbose. Other runners have none.
+  - unapproved_test_edits looks at changed files, not at the manifest. It catches a file
+    that the contract calls new but that already existed. For an existing code file only
+    files.edit, files.delete and replaces_test_pins count as approval. For an existing data
+    file in a test folder files.scope counts too, because it has no artifacts to declare.
+    Runner configuration may be declared in any writable section. Once the approved copy holds
+    the declaration, the edit is not reported again.
+
+  Limits.
+  - Helpers are recognised by folder (test, tests, __tests__, spec, specs, e2e) and by the
+    name conftest.py. Runner configuration is recognised by name: pytest.ini, .pytest.ini,
+    pyproject.toml, tox.ini, setup.cfg, .coveragerc, noxfile.py, package.json, .mocharc.*,
+    deno.json, deno.jsonc, bunfig.toml, foundry.toml, Cargo.toml, and config, setup or
+    workspace files of vite, vitest, jest, playwright, cypress and babel. A plugin in a production
+    folder is a declared production path like any other.
+  - The statuses that promotion removes are copied from maid manifest promote. A status added
+    there later leads to one more question, never to a skipped approval.
+  - Paths without approval that are not test files are left to the write rules of 136-07.
+  - Commands for other runners need approval unless their launcher was approved, and then
+    only with declared test files as arguments.
+temptations:
+- risk: List the fields that need approval and let the rest pass.
+  instead: List the permitted changes and mark everything else as needing approval.
+- risk: Compare the manifest hash of the plan lock.
+  instead: Compare parsed values, so that the person sees what changed and permitted changes can pass.
+- risk: Accept a new test file because its name looks like a test.
+  instead: Also check its place, spelling, declared artifacts, the run base and the other children.
+- risk: Reject test commands by looking for known selecting options.
+  instead: Accept only known launchers, known output options and declared targets.
+files:
+  create:
+  - path: maid_runner/orchestration/contract_comparison.py
+    artifacts:
+    - kind: class
+      name: ContractError
+      bases:
+      - ValueError
+      description: A contract is missing or cannot be compared.
+    - kind: class
+      name: ChildContext
+      description: 'Frozen dataclass: what the comparison must know about the run and the current child.'
+    - kind: attribute
+      name: draft_path
+      of: ChildContext
+      type: str
+    - kind: attribute
+      name: promoted_path
+      of: ChildContext
+      type: str
+    - kind: attribute
+      name: promoted_created
+      of: ChildContext
+      type: str | None
+      description: The created value the driver read directly after promoting the child, or None before promotion.
+    - kind: attribute
+      name: base_paths
+      of: ChildContext
+      type: frozenset[str]
+      description: Every path tracked at the base commit of the run.
+    - kind: attribute
+      name: other_child_paths
+      of: ChildContext
+      type: frozenset[str]
+      description: Every path declared by another child of the run.
+    - kind: attribute
+      name: driver_outcome
+      of: ChildContext
+      type: Mapping[str, Any] | None
+      description: The outcome that the driver wrote, or None.
+    - kind: class
+      name: ContractChange
+      description: 'Frozen dataclass: one difference from the approved contract, with the values before and after. None means absent.'
+    - kind: attribute
+      name: location
+      of: ContractChange
+      type: str
+      description: A top-level key, files.<section>, or files.create[<path>] and files.edit[<path>] for one entry.
+    - kind: attribute
+      name: before
+      of: ContractChange
+      type: Any
+    - kind: attribute
+      name: after
+      of: ContractChange
+      type: Any
+    - kind: attribute
+      name: permitted
+      of: ContractChange
+      type: bool
+    - kind: function
+      name: read_contract
+      args:
+      - name: path
+        type: Path
+      returns: dict[str, Any]
+      description: Reads a manifest as plain JSON values, ready to store or compare. Raises ContractError if that is not possible.
+    - kind: function
+      name: compare_contracts
+      args:
+      - name: approved
+        type: Mapping[str, Any] | None
+      - name: current
+        type: Mapping[str, Any]
+      - name: context
+        type: ChildContext
+      returns: tuple[ContractChange, ...]
+      description: Every difference from the approved copy, in order of location, and whether the approval already permits it. Changes that promotion itself makes are not differences. Raises ContractError without an approved copy.
+    - kind: function
+      name: unapproved_test_edits
+      args:
+      - name: approved
+        type: Mapping[str, Any] | None
+      - name: changed_paths
+        type: Iterable[str]
+      - name: context
+        type: ChildContext
+      returns: tuple[str, ...]
+      description: Changed test, helper and runner configuration files that need approval first, sorted. Paths are spelled as git reports them.
+  - path: tests/orchestration/test_contract_comparison.py
+    artifacts:
+    - kind: test_function
+      name: test_unchanged_contract_has_no_changes_in_any_key_order
+    - kind: test_function
+      name: test_change_reports_where_and_what_changed
+    - kind: test_function
+      name: test_change_inside_a_section_shows_the_whole_entry_before_and_after
+    - kind: test_function
+      name: test_every_other_change_needs_approval
+    - kind: test_function
+      name: test_values_of_another_type_are_changes
+    - kind: test_function
+      name: test_reading_more_files_and_naming_more_temptations_is_permitted
+    - kind: test_function
+      name: test_reordered_reads_and_temptations_need_approval
+    - kind: test_function
+      name: test_section_that_changes_without_a_changed_entry_needs_approval
+    - kind: test_function
+      name: test_added_test_file_does_not_hide_reordered_entries
+    - kind: test_function
+      name: test_copy_approved_again_after_promotion_is_compared_as_it_is
+    - kind: test_function
+      name: test_first_read_entry_and_temptation_are_permitted
+    - kind: test_function
+      name: test_tests_may_be_added_to_new_and_declared_test_files
+    - kind: test_function
+      name: test_added_test_does_not_hide_another_change_to_the_file
+    - kind: test_function
+      name: test_first_created_file_may_be_a_test
+    - kind: test_function
+      name: test_other_artifacts_and_replacements_in_a_test_file_need_approval
+    - kind: test_function
+      name: test_test_added_to_a_production_file_needs_approval
+    - kind: test_function
+      name: test_new_test_file_with_anything_else_declared_needs_approval
+    - kind: test_function
+      name: test_new_file_to_edit_needs_approval
+    - kind: test_function
+      name: test_file_declared_twice_needs_approval
+    - kind: test_function
+      name: test_new_file_that_is_not_an_own_new_test_needs_approval
+    - kind: test_function
+      name: test_plain_command_for_declared_tests_is_permitted
+    - kind: test_function
+      name: test_plain_javascript_test_commands_are_permitted
+    - kind: test_function
+      name: test_any_other_added_command_needs_approval
+    - kind: test_function
+      name: test_one_unknown_command_among_known_ones_needs_approval
+    - kind: test_function
+      name: test_other_javascript_test_commands_need_approval
+    - kind: test_function
+      name: test_approved_launcher_that_sets_a_variable_is_not_reused
+    - kind: test_function
+      name: test_changes_made_by_promotion_are_not_differences
+    - kind: test_function
+      name: test_promotion_changes_before_promotion_need_approval
+    - kind: test_function
+      name: test_draft_path_left_after_promotion_needs_approval
+    - kind: test_function
+      name: test_any_other_time_than_the_one_promotion_wrote_needs_approval
+    - kind: test_function
+      name: test_time_written_by_promotion_is_accepted_even_if_the_draft_named_a_later_one
+    - kind: test_function
+      name: test_malformed_command_is_compared_after_promotion_too
+    - kind: test_function
+      name: test_command_cannot_target_a_name_that_means_something_to_the_runner
+    - kind: test_function
+      name: test_command_cannot_target_a_test_file_without_declared_tests
+    - kind: test_function
+      name: test_ordinary_unusual_names_are_permitted
+    - kind: test_function
+      name: test_existing_data_file_declared_as_new_needs_approval
+    - kind: test_function
+      name: test_status_added_after_promotion_needs_approval
+    - kind: test_function
+      name: test_added_command_and_other_changes_are_still_seen_after_promotion
+    - kind: test_function
+      name: test_real_promotion_of_an_unchanged_draft_stays_approved
+    - kind: test_function
+      name: test_outcome_is_permitted_only_as_the_driver_wrote_it
+    - kind: test_function
+      name: test_missing_or_unreadable_contract_is_never_approved
+    - kind: test_function
+      name: test_read_contract_gives_values_that_json_keeps
+    - kind: test_function
+      name: test_declared_own_new_and_unrelated_files_may_change
+    - kind: test_function
+      name: test_undeclared_test_helper_or_runner_file_needs_approval
+    - kind: test_function
+      name: test_existing_test_declared_only_as_new_or_scope_needs_approval
+    - kind: test_function
+      name: test_approved_edit_is_not_asked_about_again
+    - kind: test_function
+      name: test_existing_data_file_can_be_approved_through_scope
+    - kind: test_function
+      name: test_approved_deletion_of_a_test_is_permitted
+  read:
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/core/runner_recognition.py
+  - maid_runner/core/manifest.py
+  - maid_runner/cli/commands/manifest.py
+  - maid_runner/schemas/manifest.v2.schema.json
+validate:
+- uv run python -m pytest tests/orchestration/test_contract_comparison.py -v
+- uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v
+- uv run maid validate manifests/136-03-compare-contracts-with-approved-copy.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-24T13:10:48Z"
+  summary: "Added contract_comparison.py. It lists every difference between an approved contract and the current one, marks the few that need no new approval, and reports edits to existing test files that nobody approved."
+  rationale: "The module lists what is permitted instead of what is forbidden, so an unknown field, launcher, option or path needs approval by default."
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills: [maid-planner]
+  lessons:
+    - lesson_type: validation-hardening
+      summary: "A test path is also an argument of the test runner. pytest reads options from a file named with @, so a permitted path must match a plain spelling and not only look like a test file."
+      tags: [path-validation, test-commands]
+      paths: [maid_runner/orchestration/contract_comparison.py]
+    - lesson_type: test-design
+      summary: "Promoting real manifests and comparing the result with the approved copy found differences that hand-written examples missed, such as YAML values that change type."
+      tags: [behavioral-tests, promotion]
+      paths: [tests/orchestration/test_contract_comparison.py]
+  review_notes:
+    - source: plan_review
+      severity: needs_changes
+      summary: "Four findings: which created value counts, launchers that carry variables, fixed lists that were not stated, and no way to approve existing data files. All were fixed before the lock. The corrected plan had no second plan review."
+    - source: implementation_review
+      severity: needs_changes
+      summary: "Three reviews found: reordered or empty file sections were not reported; damaged JSON and malformed commands raised the wrong error or were hidden; a path starting with @ was accepted. Each was fixed, tested and locked as revisions 3 to 5, under the approval the user gave in advance for this epic. The revisions only add tests and wording."
+    - source: implementation_review
+      severity: ready
+      summary: "Fourth review: no blocking findings. 474 real manifests stayed approved through promotion, except the case below, and about 30800 random changes were all noticed. The code is unchanged since."
+    - source: implementation_review
+      severity: advisory
+      summary: "maid manifest promote rewrites the unquoted commit ID 39e58931 in manifests/bump-version-2.29.4.manifest.yaml as .inf. The fault is in promotion and is outside this child. The comparison refuses such a file instead of accepting it."
+    - source: implementation_review
+      severity: advisory
+      summary: "For 136-07: pytest.toml, snapshots, __mocks__, setupTests, tsconfig.json, .babelrc and karma.conf.js affect tests but are not recognised here, so the write rules must cover them."
+    - source: coordinator
+      severity: info
+      summary: "For later children: pass changed paths from git with -z, and block the run when read_contract raises ContractError. An approved launcher that passes variables without =, such as docker exec -e NAME or --env-file, is reused as the contract says."
+  validation:
+    - command: [uv, run, python, -m, pytest, tests/orchestration/test_contract_comparison.py, -v]
+      status: passed
+      summary: "249 passed. Red evidence at lock revision 5 is 249 failed. 71 deliberately wrong versions were all caught."
+    - command: [uv, run, maid, verify, --profile, deep, --require-plan-lock, --require-red-evidence, --since, 7dab5fba]
+      status: passed
+      summary: "All stages passed, including artifact coverage and knockout."
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: "7784 passed, 4 failed. The same four fail without this work; see the 136-01 Outcome."
