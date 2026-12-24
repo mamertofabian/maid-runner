@@ -116,6 +116,9 @@ outcome:
     - source: coordinator
       severity: info
       summary: "The path for kernels with children files could not run here, because this kernel has none. It needs a run in CI. One wrong version was not caught: waitid without WNOWAIT, which made no observable difference."
+    - source: coordinator
+      severity: correction
+      summary: "Found afterwards: when descendants cannot be listed, the supervisor kills the command but exits without waiting for it to die. On a loaded machine test_leftover_process_that_cannot_be_found_is_an_error then fails now and then (3 of 30 loaded runs). 136-04a makes the supervisor wait."
   validation:
     - command: [uv, run, python, -m, pytest, tests/core/validation/test_supervisor_without_procfs_children.py, tests/core/validation/test_test_command_execution.py]
       status: passed

@@ -487,5 +487,5 @@ outcome:
     - run
     - maid
     - test
-    status: passed
-    summary: All commands of the active manifests passed, with umask 022.
+    status: failed
+    summary: 7909 passed, 1 failed (tests/core/validation/test_supervisor_without_procfs_children.py, unreadable process list). The failure is an occasional race in the command supervisor and not in this work; 136-04a corrects it.
