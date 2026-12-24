@@ -377,7 +377,7 @@ A blocking finding reopens the child that owns the affected files:
 | `running` | contract gap, or a material change is detected | `drafting` |
 | | commit, critical change, weaker test or unproven criterion needs the person | `awaiting_person` |
 | | limit or fault | `blocked` |
-| | all delivery conditions hold | `ready` |
+| | all delivery conditions hold, with a current approval | `ready` |
 | `drafting` or `running` with no live driver | `resume` | the same state, after recovery |
 | `awaiting_person` | `accept` | the state that raised the stop: `approved` for the drafts commit, otherwise `running` |
 | | `reject --feedback` on the drafts commit | `drafting`, and the approval is withdrawn |
