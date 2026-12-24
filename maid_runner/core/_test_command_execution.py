@@ -36,6 +36,10 @@ if sys.flags.isolated and command[0] == '--bounded-output':
     budget = int(command[1])
     command = command[2:]
 child = None
+if hasattr(signal, 'SIGCHLD'):
+    # An ignored SIGCHLD survives exec. The kernel would then reap children by
+    # itself, and their exit codes would read as 0.
+    signal.signal(signal.SIGCHLD, signal.SIG_DFL)
 
 def direct_children(parent):
     task_root = '/proc/' + str(parent) + '/task'
