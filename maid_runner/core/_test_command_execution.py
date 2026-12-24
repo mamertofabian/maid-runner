@@ -72,12 +72,66 @@ def direct_children(parent):
             children.add(child)
     return children
 
+def has_children_files():
+    # Kernels built without CONFIG_PROC_CHILDREN have none. There a missing
+    # file does not mean that a task ended.
+    own = str(os.getpid())
+    try:
+        with open('/proc/' + own + '/task/' + own + '/children', encoding='utf-8'):
+            return True
+    except FileNotFoundError:
+        return False
+    except OSError as exc:
+        raise RuntimeError('could not prove descendant ownership') from exc
+
+def has_child():
+    # Every orphan of the tree is reparented to this subreaper, so having no
+    # child proves that there is no descendant.
+    try:
+        os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    except ChildProcessError:
+        return False
+    return True
+
+def children_by_parent():
+    children = {}
+    try:
+        entries = os.listdir('/proc')
+    except OSError as exc:
+        raise RuntimeError('could not prove descendant ownership') from exc
+    for entry in entries:
+        if not entry.isdigit():
+            continue
+        try:
+            with open('/proc/' + entry + '/stat', 'rb') as stream:
+                fields = stream.read().rpartition(b')')[2].split()
+            children.setdefault(int(fields[1]), set()).add(int(entry))
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        except (OSError, ValueError, IndexError) as exc:
+            raise RuntimeError('could not prove descendant ownership') from exc
+    return children
+
 def descendants(parent):
+    if has_children_files():
+        return tree(parent, direct_children)
+    # Reading every process is slow, so do it only while a child exists. A
+    # process can be missed while it is reparented; then look again.
+    for _attempt in range(3):
+        if not has_child():
+            return set()
+        children = children_by_parent()
+        found = tree(parent, lambda pid: children.get(pid, ()))
+        if found:
+            return found
+    raise RuntimeError('could not prove descendant ownership')
+
+def tree(parent, children_of):
     found = set()
     pending = [parent]
     while pending:
         current = pending.pop()
-        for child in direct_children(current):
+        for child in children_of(current):
             if child not in found:
                 found.add(child)
                 pending.append(child)
@@ -85,9 +139,12 @@ def descendants(parent):
 
 def signal_all(sig):
     pids = descendants(os.getpid())
-    groups = set()
     if child is not None:
         pids.add(child.pid)
+    signal_each(pids, sig)
+
+def signal_each(pids, sig):
+    groups = set()
     for pid in pids:
         try:
             groups.add(os.getpgid(pid))
@@ -116,6 +173,15 @@ def reap():
             return
 
 def cleanup():
+    try:
+        end_descendants()
+    except Exception:
+        # The command itself is known even when its descendants are not.
+        if child is not None and child.returncode is None:
+            signal_each({child.pid}, signal.SIGKILL)
+        raise
+
+def end_descendants():
     signal_all(signal.SIGTERM)
     deadline = time.monotonic() + 0.25
     while time.monotonic() < deadline and descendants(os.getpid()):
@@ -180,7 +246,12 @@ except Exception as exc:
     sys.exit(0)
 
 returncode = child.wait()
-cleanup()
+try:
+    cleanup()
+except Exception as exc:
+    with open(status_path, 'w', encoding='utf-8') as stream:
+        json.dump({'error': 'could not prove descendant cleanup: ' + str(exc)}, stream)
+    sys.exit(0)
 stdout_file.seek(0)
 stderr_file.seek(0)
 sys.stdout.buffer.write(stdout_file.read())

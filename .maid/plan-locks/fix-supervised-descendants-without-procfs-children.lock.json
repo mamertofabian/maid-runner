@@ -1,0 +1,159 @@
+{
+  "manifest_path": "manifests/fix-supervised-descendants-without-procfs-children.manifest.yaml",
+  "manifest_hash": "sha256-contract:756f1377cdd6e815f3c53ceb7df73a1dbae6c4cc48a387ee850543f5c7a59eb6",
+  "test_hashes": {
+    "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+    "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd"
+  },
+  "created_at": "2026-12-24T13:30:02.398479+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e4acf904ef257ccc2d874b3f7f59039b557067c133e6c62d6baa66de97cd59da",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:ac4acfd6c7e72928469c72e2b351e7ee8563c21ef6b0b1971f091e300369dab5"
+      },
+      "revised_at": "2026-12-24T13:30:12.801840+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-supervised-descendants-without-procfs-children.manifest.yaml -> manifests/fix-supervised-descendants-without-procfs-children.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/fix-supervised-descendants-without-procfs-children.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/fix-supervised-descendants-without-procfs-children.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:619e2e602831bc0138d6fac05dd54775978f4ae360ad942cd0198327e6447e4c",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:ac4acfd6c7e72928469c72e2b351e7ee8563c21ef6b0b1971f091e300369dab5"
+      },
+      "revised_at": "2026-12-24T13:36:33.207606+00:00",
+      "reason": "implementation review: a command whose descendants cannot be listed must still be killed, and a finished command must report the error",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/validation/test_supervisor_without_procfs_children.py:test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error",
+          "tests/core/validation/test_supervisor_without_procfs_children.py:test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T13:36:43.969811+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/core/validation/test_supervisor_without_procfs_children.py -v",
+        "exit_code": 1,
+        "output_tail": "\n    def test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error(\n        tmp_path, supervise\n    ):\n        process = supervise(WITHOUT_PROCESS_LIST, *_chain(tmp_path, \"leave\"))\n        process.wait(timeout=15)\n    \n>       assert \"could not prove descendant ownership\" in _status(tmp_path)[\"error\"]\n                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'error'\n\ntests/core/validation/test_supervisor_without_procfs_children.py:187: KeyError\n=========================== short test summary info ============================\nFAILED tests/core/validation/test_supervisor_without_procfs_children.py::test_descendants_of_a_finished_command_are_ended[complete]\nFAILED tests/core/validation/test_supervisor_without_procfs_children.py::test_descendants_of_a_finished_command_are_ended[vanishing]\nFAILED tests/core/validation/test_supervisor_without_procfs_children.py::test_descendants_of_a_terminated_command_are_ended\nFAILED tests/core/validation/test_supervisor_without_procfs_children.py::test_leftover_process_that_cannot_be_found_is_an_error[unreadable]\nFAILED tests/core/validation/test_supervisor_without_procfs_children.py::test_leftover_process_that_cannot_be_found_is_an_error[incomplete]\nFAILED tests/core/validation/test_supervisor_without_procfs_children.py::test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error\n========================= 6 failed, 1 passed in 1.02s ==========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/core/validation/test_test_command_execution.py -v",
+        "exit_code": 1,
+        "output_tail": "        deadline = time.monotonic() + 2\n        while time.monotonic() < deadline:\n            try:\n                os.kill(pid, 0)\n            except ProcessLookupError:\n                break\n            time.sleep(0.02)\n        else:\n            try:\n                os.kill(pid, 9)\n            except ProcessLookupError:\n                pass\n>           pytest.fail(f\"non-main-thread child process {pid} remained alive\")\nE           Failed: non-main-thread child process 1509876 remained alive\n\ntests/core/validation/test_test_command_execution.py:87: Failed\n=========================== short test summary info ============================\nFAILED tests/core/validation/test_test_command_execution.py::test_timeout_terminates_and_reaps_descendant_process_group\nFAILED tests/core/validation/test_test_command_execution.py::test_timeout_reaps_detached_child_created_by_non_main_thread\n========================= 2 failed, 11 passed in 6.28s =========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/fix-supervised-descendants-without-procfs-children.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_command_without_leftovers_does_not_list_all_processes",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_command_without_leftovers_does_not_list_all_processes:kind=test_function",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_descendants_of_a_finished_command_are_ended",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_descendants_of_a_finished_command_are_ended:kind=test_function",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_descendants_of_a_terminated_command_are_ended",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_descendants_of_a_terminated_command_are_ended:kind=test_function",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error:kind=test_function",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_leftover_process_that_cannot_be_found_is_an_error",
+      "tests/core/validation/test_supervisor_without_procfs_children.py:test_leftover_process_that_cannot_be_found_is_an_error:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/validation/test_supervisor_without_procfs_children.py"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml",
+        "tests/core/validation/test_test_command_execution.py"
+      ],
+      "scope": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/validation/test_supervisor_without_procfs_children.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_descendants_of_a_finished_command_are_ended"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_descendants_of_a_terminated_command_are_ended"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_leftover_process_that_cannot_be_found_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_without_leftovers_does_not_list_all_processes"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml",
+        "tests/core/validation/test_test_command_execution.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_test_command_execution.py",
+          "reason": "Find descendants without procfs children files in the private supervisor source."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/validation/test_supervisor_without_procfs_children.py",
+      "tests/core/validation/test_test_command_execution.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/core/validation/test_supervisor_without_procfs_children.py -v",
+      "uv run python -m pytest tests/core/validation/test_test_command_execution.py -v",
+      "uv run maid validate manifests/fix-supervised-descendants-without-procfs-children.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

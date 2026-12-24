@@ -1,0 +1,128 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: End detached descendants of supervised commands on kernels without procfs children files
+type: fix
+created: '2026-12-24T13:30:12Z'
+metadata:
+  priority: high
+  tags:
+  - process-ownership
+  - procfs
+  - fail-closed
+description: |
+  Linux provides /proc/<pid>/task/<tid>/children only when it is built with
+  CONFIG_PROC_CHILDREN. Without it the command supervisor reads the missing file as "this task
+  has ended", finds no descendants, and reports a clean end while detached processes keep
+  running. A timed-out or finished test command can then leave processes behind.
+  121-43 introduced the children files to avoid listing every process; 136-04 needs a timeout
+  that leaves no descendant.
+
+  Fix. The supervisor opens its own children file. If that raises FileNotFoundError, the kernel
+  has none, and it finds descendants by listing /proc with os.listdir and reading the parent of
+  every process from /proc/<pid>/stat.
+
+  - It does so only while it has a child, which it asks with os.waitid(P_ALL, 0, WEXITED | WNOHANG |
+    WNOWAIT); ChildProcessError means none. That call does not reap, so the exit status of the
+    command is kept. The supervisor is a subreaper, so every orphan of the tree becomes its
+    child, and having no child proves that there is no descendant. A command that leaves
+    nothing behind therefore still costs no listing, as 121-43 requires.
+  - A process that ended after the listing (FileNotFoundError or ProcessLookupError when its
+    stat file is opened or read) is skipped. Any other failure is the existing error "could not
+    prove descendant ownership".
+  - If it has a child but finds none, a process may have been reparented during the listing. It
+    looks again, three times in all, and then raises the same error. It never reports success.
+    The attempts take no fixed time, so they fit in the existing deadlines of the cleanup.
+  - A process name may hold any bytes, including ")". The parent is read after the last ")".
+  - Nothing changes on kernels that have the children files.
+
+  On kernels without the files, nothing about /proc is proven before the launch any more by the
+  supervisor itself, because it has no child then. _descendant_ownership_supported still checks
+  that /proc can be listed and read. A partly hidden /proc is found after the launch and
+  reported as an error, and the hidden processes stay alive, because they cannot be named. The
+  command itself is known and is always killed. The error also reaches the status file when the
+  command had already finished.
+
+  The supervisor source keeps its name and type, which 121-43 declares, so the file is listed
+  under files.scope.
+
+  Limit of the evidence. The machine this was written on has no children files, so the
+  unchanged branch for kernels that have them runs only in other environments, such as CI.
+temptations:
+- risk: Treat a missing children file as an ended task after all, because the existing tests of that branch pass.
+  instead: Check whether the kernel has these files by opening the one of the supervisor itself, which surely runs.
+- risk: Use waitpid to ask whether a child exists.
+  instead: Use waitid with WNOWAIT, because waitpid would take the exit status of the command.
+- risk: Return to listing every process for all kernels.
+  instead: List only without children files and only while a child exists.
+- risk: Skip the tests on kernels that have the files.
+  instead: Hide the files from the supervisor with an audit hook, so the tests check the same on every kernel.
+files:
+  create:
+  - path: tests/core/validation/test_supervisor_without_procfs_children.py
+    artifacts:
+    - kind: test_function
+      name: test_descendants_of_a_finished_command_are_ended
+    - kind: test_function
+      name: test_descendants_of_a_terminated_command_are_ended
+    - kind: test_function
+      name: test_leftover_process_that_cannot_be_found_is_an_error
+    - kind: test_function
+      name: test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error
+    - kind: test_function
+      name: test_command_without_leftovers_does_not_list_all_processes
+  scope:
+  - path: maid_runner/core/_test_command_execution.py
+    reason: Find descendants without procfs children files in the private supervisor source.
+  read:
+  - manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml
+  - tests/core/validation/test_test_command_execution.py
+validate:
+- uv run python -m pytest tests/core/validation/test_supervisor_without_procfs_children.py -v
+- uv run python -m pytest tests/core/validation/test_test_command_execution.py -v
+- uv run maid validate manifests/fix-supervised-descendants-without-procfs-children.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-24T13:59:40Z"
+  summary: "On Linux kernels without procfs children files, processes that a test command left behind are now found and ended. Before, the supervisor took the missing files as proof that there were none."
+  rationale: "The supervisor asks the kernel with waitid whether a child exists and only then lists /proc. A missing file is therefore never proof of anything, and a command that leaves nothing behind costs no listing."
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills: [maid-planner]
+  lessons:
+    - lesson_type: environment
+      summary: "Files under /proc can be absent because of a kernel option. Code that reads absent as empty fails open. Check that the feature exists before trusting an empty answer."
+      tags: [process-supervision, procfs, fail-closed]
+      paths: [maid_runner/core/_test_command_execution.py]
+    - lesson_type: test-design
+      summary: "A rescan loop that waits for a condition needs a limit. A deliberately wrong version ran forever and showed that the first draft had none."
+      tags: [process-supervision, behavioral-tests]
+      paths: [tests/core/validation/test_supervisor_without_procfs_children.py]
+  review_notes:
+    - source: implementation_review
+      severity: needs_changes
+      summary: "First review: the command itself survived when listing /proc failed during cleanup. It is now always killed. One test and one sentence were added as lock revision 3, under the approval the user gave in advance for this epic."
+    - source: implementation_review
+      severity: ready
+      summary: "Second review: no blocking findings. Killing the command and writing the error when cleanup fails also apply on kernels with children files, although the description says nothing changes there. Both are stricter than before."
+    - source: implementation_review
+      severity: advisory
+      summary: "The remark in the 121-43 Outcome that global /proc enumeration is eliminated now holds only with children files or without leftovers. On hosts with very many processes a listing can exceed the cleanup deadline, which is reported as an error and not as success."
+    - source: coordinator
+      severity: info
+      summary: "The path for kernels with children files could not run here, because this kernel has none. It needs a run in CI. One wrong version was not caught: waitid without WNOWAIT, which made no observable difference."
+  validation:
+    - command: [uv, run, python, -m, pytest, tests/core/validation/test_supervisor_without_procfs_children.py, tests/core/validation/test_test_command_execution.py]
+      status: passed
+      summary: "All passed. Red evidence at lock revision 3 is 6 failed and 1 passed in the new file, and 2 failed and 11 passed in the existing one."
+    - command: [uv, run, maid, verify, --profile, deep, --require-plan-lock, --require-red-evidence, --since, 995a1c93]
+      status: passed
+      summary: "All 11 stages passed."
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: "All 349 commands of the active manifests passed with umask 022. With umask 077, test_probe_rejects_file_mode_state_contamination fails, because it assumes that new files are readable by others."
