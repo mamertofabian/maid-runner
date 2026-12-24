@@ -64,6 +64,8 @@ description: |
   command with a selecting or collect-only option or another executable, another
   child's test file, and an undeclared edit to any test, conftest or shared helper
   present at the run base. Once approved, that edit is not asked about again.
+  Split in two: 136-03 compares contracts and test edits, and 136-03c stores the
+  approval record and decides whether an approval is current.
   136-04 Agent interface and supervision. Request, structured result, failure types,
   timeout, provenance, a scripted agent, and a contract suite for all adapters. Give
   the existing command supervision a public interface in core child 136-04a first,

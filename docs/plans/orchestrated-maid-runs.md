@@ -208,8 +208,8 @@ These changes do **not** need new approval:
   Options that select, skip or only collect tests are not on it.
 - adding `files.read` entries or `temptations`
 - the changes made by promotion itself: the draft path rewritten to the promoted
-  path in validation commands, a new `created` value, and removal of an inactive
-  `metadata.status`
+  path in validation commands, the `created` value that the driver read directly after
+  its own promotion, and removal of an inactive `metadata.status`
 - the `outcome` section, when the driver wrote it
 
 Every other change needs approval. That includes goal, description, acceptance
@@ -220,7 +220,8 @@ replacements.
 **Existing tests are protected.** A test file, `conftest.py` or shared test helper
 that existed at the run's base commit, or belongs to another child, may be edited only
 when the approved manifest declares that edit, through `files.edit` or
-`replaces_test_pins`. The test reviewer then checks the edit. If the edit is not
+`replaces_test_pins`. A data file in a test folder has no artifacts to declare, so for it
+an approved `files.scope` entry counts too. The test reviewer then checks the edit. If the edit is not
 declared, adding the declaration is a contract change that the person approves once;
 the updated approved copy covers it from then on. The file comparison enforces this
 even when the manifest difference looks harmless. Anything the comparison does not
