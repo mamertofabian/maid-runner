@@ -105,8 +105,7 @@ SKIP=maid-verify git commit
 `docs/rattle-verification-epics` and `feat/typescript-semantic-verification` use epic
 numbers 122 to 135 and also change `docs/ROADMAP.md`, `_main.py` and `plan_lock.py`.
 Expect conflicts there when the later branch merges.
-Neither branch had been pushed on 2026-12-24, so they exist only on the original
-machine. This epic does not need them.
+Both branches were pushed on 2026-12-24. This epic does not need them.
 
 ## Next steps
 
