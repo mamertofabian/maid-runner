@@ -161,7 +161,8 @@ An import alone does not prove that a call ran. An acceptance dependency
 can select a consumer, but verification runs its declared validation stream.
 Existing write scope and plan locks still apply.
 
-Precise selection currently requires the supported Linux x64 GNU toolchain,
+Precise selection currently requires the supported Linux x64 or arm64 GNU
+toolchain,
 a local TypeScript 5.9.3 and Vitest 4.1.7 installation matching the pinned
 npm v3 lock and runner dependencies, and compatible static ESM projects.
 Mixed histories, executable configuration, unresolved imports and unsupported

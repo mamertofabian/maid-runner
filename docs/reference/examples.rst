@@ -1338,8 +1338,8 @@ C imports A, B and E. D imports C, and E's test imports D. This gives
 two paths to C and a cycle. U has no path to P. Import edges identify
 possible consumers. They do not establish that a function was called.
 
-Use a trusted MAID Runner checkout on Linux x64 GNU with procfs, Git and
-Node 22.12+ on the 22 line, 24 or 26. Run the following from its root.
+Use a trusted MAID Runner checkout on Linux x64 or arm64 GNU with procfs,
+Git and Node 22.12+ on the 22 line, 24 or 26. Run the following from its root.
 The example uses this checkout's exact npm lock and installed packages.
 Install them in a disposable checkout because npm ci replaces node_modules.
 

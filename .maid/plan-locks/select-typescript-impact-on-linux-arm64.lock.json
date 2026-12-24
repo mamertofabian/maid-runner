@@ -1,0 +1,217 @@
+{
+  "manifest_path": "manifests/select-typescript-impact-on-linux-arm64.manifest.yaml",
+  "manifest_hash": "sha256-contract:96843a8380781c83cab914cdb5ff9bba85f47ee3232ebcea23e5188affa95d01",
+  "test_hashes": {
+    "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+    "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:c07135830dfeb55364aaa019e98b0a96d3c372b60f36cb9e8a91714aabbd7241",
+    "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+    "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+    "tests/core/test_select_native_impact_runner.py": "sha256-pyast:v2:ef845cd7776c267a4bf4ec76ce9814dba3ec5f21abe6b61d0917917253e5abef"
+  },
+  "created_at": "2026-12-24T14:05:51.675938+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:3867478ee9277c8d13094d1e8e05607ccb9d925a57157aac8fc0b4491bbb5432",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:c07135830dfeb55364aaa019e98b0a96d3c372b60f36cb9e8a91714aabbd7241",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+        "tests/core/test_select_native_impact_runner.py": "sha256-pyast:v2:ef845cd7776c267a4bf4ec76ce9814dba3ec5f21abe6b61d0917917253e5abef"
+      },
+      "revised_at": "2026-12-24T14:06:31.974157+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/select-typescript-impact-on-linux-arm64.manifest.yaml -> manifests/select-typescript-impact-on-linux-arm64.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:2df26a022fce8db1b175c59a45960d780c3f88bcc83092db50ee76ca1c3734ba",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:c07135830dfeb55364aaa019e98b0a96d3c372b60f36cb9e8a91714aabbd7241",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+        "tests/core/test_select_native_impact_runner.py": "sha256-pyast:v2:ef845cd7776c267a4bf4ec76ce9814dba3ec5f21abe6b61d0917917253e5abef"
+      },
+      "revised_at": "2026-12-24T14:12:20.753622+00:00",
+      "reason": "Also run the import resolution tests whose helpers the new tests use",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_select_native_impact_runner.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_trace_typescript_contract_impact.py tests/cli/test_verify_typescript_impact_reuse.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_select_native_impact_runner.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_trace_typescript_contract_impact.py tests/cli/test_verify_typescript_impact_reuse.py"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T14:12:44.488236+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_select_native_impact_runner.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_trace_typescript_contract_impact.py tests/cli/test_verify_typescript_impact_reuse.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/test_trace_typescript_contract_impact.py::test_stable_reasons_deduplicate_shared_owners_without_claiming_calls\nFAILED tests/core/test_trace_typescript_contract_impact.py::test_alias_retarget_and_new_resolution_candidates_change_graph_identity\nFAILED tests/core/test_trace_typescript_contract_impact.py::test_stale_index_equal_stat_edits_and_forged_comparisons_cannot_narrow\nFAILED tests/core/test_trace_typescript_contract_impact.py::test_empty_and_python_only_comparisons_never_start_typescript\nFAILED tests/core/test_trace_typescript_contract_impact.py::test_current_to_baseline_crossings_do_not_lose_unowned_hops\nFAILED tests/core/test_select_native_impact_runner.py::test_each_machine_has_its_own_pins_and_differs_only_in_native_packages\nFAILED tests/core/test_select_native_impact_runner.py::test_this_linux_host_resolves_a_vitest_consumer_precisely\nFAILED tests/core/test_select_native_impact_runner.py::test_packages_of_another_machine_never_authenticate\nFAILED tests/core/test_select_native_impact_runner.py::test_changed_native_packages_widen_in_the_install_and_in_history\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_published_requirement_edit_revalidates_unchanged_consumers_and_blocks_on_failure\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_removed_imports_still_reach_unchanged_owners_after_cache_warmup\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_unchanged_final_check_reuses_each_snapshot_without_waiving_freshness\nFAILED tests/core/test_resolve_typescript_impact_projects.py::test_pinned_vitest_is_a_narrow_test_only_terminal\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_byte_and_negative_lookup_changes_invalidate_warm_graphs\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_same_bytes_in_distinct_roots_or_histories_keep_independent_identity\nFAILED tests/core/test_resolve_typescript_impact_projects.py::test_project_and_runner_condition_mismatch_widens_without_union_loss\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_failed_and_concurrent_runs_cannot_exchange_partial_inputs\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_stale_aggregate_evidence_and_whole_project_drift_remain_blocking\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_installed_bridge_and_missing_tools_have_explicit_distinct_outcomes\n23 failed, 18 passed in 23.49s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/fix-lost-exit-codes-with-ignored-sigchld.lock.json",
+      "maid_runner/core/_test_command_execution.py",
+      "manifests/fix-lost-exit-codes-with-ignored-sigchld.manifest.yaml",
+      "tests/core/validation/test_ignored_child_signal.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_impact_resolution.py:function:_runner_closure",
+      "maid_runner/core/typescript_impact_resolution.py:function:_runner_closure:kind=function",
+      "maid_runner/core/typescript_impact_resolution.py:function:_runner_closure:returns=tuple[tuple[str, ...], str | None, str | None]",
+      "tests/core/test_select_native_impact_runner.py:test_changed_native_packages_widen_in_the_install_and_in_history",
+      "tests/core/test_select_native_impact_runner.py:test_changed_native_packages_widen_in_the_install_and_in_history:arg=tmp_path:type=None:default=None",
+      "tests/core/test_select_native_impact_runner.py:test_changed_native_packages_widen_in_the_install_and_in_history:kind=test_function",
+      "tests/core/test_select_native_impact_runner.py:test_each_machine_has_its_own_pins_and_differs_only_in_native_packages",
+      "tests/core/test_select_native_impact_runner.py:test_each_machine_has_its_own_pins_and_differs_only_in_native_packages:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_select_native_impact_runner.py:test_each_machine_has_its_own_pins_and_differs_only_in_native_packages:kind=test_function",
+      "tests/core/test_select_native_impact_runner.py:test_packages_of_another_machine_never_authenticate",
+      "tests/core/test_select_native_impact_runner.py:test_packages_of_another_machine_never_authenticate:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_select_native_impact_runner.py:test_packages_of_another_machine_never_authenticate:arg=tmp_path:type=None:default=None",
+      "tests/core/test_select_native_impact_runner.py:test_packages_of_another_machine_never_authenticate:kind=test_function",
+      "tests/core/test_select_native_impact_runner.py:test_this_linux_host_resolves_a_vitest_consumer_precisely",
+      "tests/core/test_select_native_impact_runner.py:test_this_linux_host_resolves_a_vitest_consumer_precisely:arg=tmp_path:type=None:default=None",
+      "tests/core/test_select_native_impact_runner.py:test_this_linux_host_resolves_a_vitest_consumer_precisely:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_select_native_impact_runner.py"
+      ],
+      "edit": [
+        "maid_runner/core/typescript_impact_resolution.py"
+      ],
+      "read": [
+        "manifests/133-02-resolve-typescript-impact-imports.manifest.yaml",
+        "manifests/133-03-resolve-typescript-impact-projects.manifest.yaml",
+        "manifests/133-08-verify-typescript-impact-reuse.manifest.yaml",
+        "package-lock.json",
+        "tests/cli/test_verify_typescript_impact_reuse.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_resolve_typescript_impact_projects.py",
+        "tests/core/test_trace_typescript_contract_impact.py"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_select_native_impact_runner.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_each_machine_has_its_own_pins_and_differs_only_in_native_packages",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_this_linux_host_resolves_a_vitest_consumer_precisely",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packages_of_another_machine_never_authenticate",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_native_packages_widen_in_the_install_and_in_history",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/typescript_impact_resolution.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "_runner_closure",
+              "description": "Package names, lock identity and install identity trusted on this machine.",
+              "returns": "tuple[tuple[str, ...], str | None, str | None]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/133-02-resolve-typescript-impact-imports.manifest.yaml",
+        "manifests/133-03-resolve-typescript-impact-projects.manifest.yaml",
+        "manifests/133-08-verify-typescript-impact-reuse.manifest.yaml",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_resolve_typescript_impact_projects.py",
+        "tests/core/test_trace_typescript_contract_impact.py",
+        "tests/cli/test_verify_typescript_impact_reuse.py",
+        "package-lock.json"
+      ],
+      "scope": [
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Name both supported Linux platforms for precise selection."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Name both supported Linux platforms in the contract impact example."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_verify_typescript_impact_reuse.py",
+      "tests/core/test_resolve_typescript_impact_imports.py",
+      "tests/core/test_resolve_typescript_impact_projects.py",
+      "tests/core/test_select_native_impact_runner.py",
+      "tests/core/test_trace_typescript_contract_impact.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_select_native_impact_runner.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_trace_typescript_contract_impact.py tests/cli/test_verify_typescript_impact_reuse.py"
+    ],
+    "acceptance_commands": []
+  }
+}

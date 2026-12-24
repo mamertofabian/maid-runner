@@ -7,6 +7,7 @@ from pathlib import Path
 import hashlib
 import os
 import json
+import platform
 import re
 
 from .contract_changes import _digest, _ERRORS
@@ -44,27 +45,54 @@ def _bytes(path, limit):
     return raw
 
 
-# Offline npm install of typescript@5.9.3 + vitest@4.1.7, Linux x64 GNU.
+# Offline npm install of typescript@5.9.3 + vitest@4.1.7, Linux GNU.
 # Only the following flat runner closure is trusted. Its two identities
 # cover the canonical npm v3 lock rows and relative installed file hashes.
 # Unknown toolchains widen, without running package code to inspect it.
-_RUNNER = tuple(
+_COMMON = tuple(
     """
-@jridgewell/sourcemap-codec @oxc-project/types @rolldown/binding-linux-x64-gnu
+@jridgewell/sourcemap-codec @oxc-project/types
 @rolldown/pluginutils @standard-schema/spec @types/chai @types/deep-eql
 @types/estree @vitest/expect @vitest/mocker @vitest/pretty-format @vitest/runner
 @vitest/snapshot @vitest/spy @vitest/utils assertion-error chai convert-source-map
 detect-libc es-module-lexer estree-walker expect-type fdir lightningcss
-lightningcss-linux-x64-gnu magic-string nanoid obug pathe picocolors picomatch
+magic-string nanoid obug pathe picocolors picomatch
 postcss rolldown siginfo source-map-js stackback std-env tinybench tinyexec
 tinyglobby tinyrainbow vite vitest why-is-node-running
 """.split()
 )
-_LOCK_HASH = "4b5b85e7fc6a989fc194a893059411106b4bb47eca6d2a57fdfbdd6a168a2d8a"
-_INSTALL_HASH = "89a43cad673f49ec4ea39186104f1724f5dcee3d6d6a2998745278801d2f83cd"
+# Each machine adds two native packages: name suffix, lock and install identity.
+_MACHINES = {
+    "x86_64": (
+        "x64",
+        "4b5b85e7fc6a989fc194a893059411106b4bb47eca6d2a57fdfbdd6a168a2d8a",
+        "89a43cad673f49ec4ea39186104f1724f5dcee3d6d6a2998745278801d2f83cd",
+    ),
+    "aarch64": (
+        "arm64",
+        "cfeedea9d30c6793eb50a6a7049a640219bb315f01fae814a9987cf8dd07e41c",
+        "a4f2182d8f727fed207f294f074aa21686581ce217f96e708c7f5200766006b1",
+    ),
+}
+
+
+def _runner_closure() -> tuple[tuple[str, ...], str | None, str | None]:
+    """Return the trusted package names, lock identity and install identity.
+
+    An unknown machine has no identity, so nothing authenticates there. Its
+    widened runs still watch the common packages.
+    """
+    arch, lock, install = _MACHINES.get(platform.machine(), (None, None, None))
+    native = (
+        (f"@rolldown/binding-linux-{arch}-gnu", f"lightningcss-linux-{arch}-gnu")
+        if arch
+        else ()
+    )
+    return _COMMON + native, lock, install
 
 
 def _harness(root):
+    names, _, identity = _runner_closure()
     modules = root / "node_modules"
     bin_dir = modules / ".bin"
     _check(bin_dir.resolve() == bin_dir and os.access(bin_dir / "vitest", os.X_OK))
@@ -77,7 +105,7 @@ def _harness(root):
         modules / "node",
     ):
         _check(not os.path.lexists(candidate))
-    for scope in {name.split("/")[0] for name in _RUNNER if name.startswith("@")}:
+    for scope in {name.split("/")[0] for name in names if name.startswith("@")}:
         _check(not os.path.lexists(modules / scope / "node_modules"))
     _check(
         (modules / ".bin/vitest").resolve(strict=True) == modules / "vitest/vitest.mjs"
@@ -85,9 +113,9 @@ def _harness(root):
     hashes = _runner_files(root, pinned=True)
     _check(
         hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
-        == _INSTALL_HASH
+        == identity
     )
-    return _INSTALL_HASH
+    return identity
 
 
 def _runner_files(root, *, pinned):
@@ -95,7 +123,7 @@ def _runner_files(root, *, pinned):
     modules = root / "node_modules"
     hashes = {}
     remaining = (80 if pinned else 192) << 20
-    for tool in _RUNNER:
+    for tool in _runner_closure()[0]:
         base = modules / tool
         if not pinned and not os.path.lexists(base):
             continue
@@ -202,6 +230,7 @@ def _tools(root, files):
 
 
 def _boundaries(root, snap, files, packages):
+    runner = _runner_closure()[0]
     names = {"typescript", "vitest"}
     for name, text in files.items():
         if name.endswith("/package.json") or (
@@ -212,7 +241,7 @@ def _boundaries(root, snap, files, packages):
                 isinstance(pkg.get("name"), str)
                 and re.fullmatch(r"(?:@[a-z0-9_-]+/)?[a-z0-9][a-z0-9_.-]*", pkg["name"])
             )
-            _check(pkg["name"] not in {"typescript", *_RUNNER})
+            _check(pkg["name"] not in {"typescript", *runner})
             names.add(pkg["name"])
     # Bare aliases can also resolve to installed packages. The historical
     # side uses only its lock. Check actual search locations for live inputs.
@@ -227,7 +256,7 @@ def _boundaries(root, snap, files, packages):
                 )
             )
             name = "/".join(spec.split("/")[: 2 if spec.startswith("@") else 1])
-            _check(name not in {"typescript", *_RUNNER})
+            _check(name not in {"typescript", *runner})
             names.add(name)
     for name, text in files.items():
         if (
@@ -378,16 +407,17 @@ def _inputs(root, snap):
     _check(harness == packages[""]["devDependencies"].get("vitest"))
     if harness is not None:
         _check(harness == "4.1.7")
+        runner, identity, _ = _runner_closure()
         pinned = {
-            "node_modules/" + name: packages["node_modules/" + name] for name in _RUNNER
+            "node_modules/" + name: packages["node_modules/" + name] for name in runner
         }
         _check(
             hashlib.sha256(json.dumps(pinned, sort_keys=True).encode()).hexdigest()
-            == _LOCK_HASH
+            == identity
         )
         for key in packages:
             if "/node_modules/" in key:
-                _check(key.rsplit("/node_modules/", 1)[1] not in _RUNNER)
+                _check(key.rsplit("/node_modules/", 1)[1] not in runner)
         for declaration in (package, packages[""]):
             for group in (
                 "devDependencies",
@@ -396,7 +426,7 @@ def _inputs(root, snap):
                 "optionalDependencies",
             ):
                 for name, version in declaration.get(group, {}).items():
-                    if name in _RUNNER:
+                    if name in runner:
                         _check(
                             group == "devDependencies"
                             and version == pinned["node_modules/" + name]["version"]
