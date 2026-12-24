@@ -76,7 +76,56 @@ def direct_children(parent):
             children.add(child)
     return children
 
+def has_children():
+    try:
+        os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    except ChildProcessError:
+        return False
+    return True
+
+def scanned_descendants():
+    # Kernels without CONFIG_PROC_CHILDREN have no per-task children files.
+    # Every orphan is adopted by this subreaper, so the kernel's own answer
+    # that it has no child proves that no descendant remains. Nothing else
+    # can reap a direct child while this single thread scans.
+    if not has_children():
+        return set()
+    children = {}
+    try:
+        entries = os.listdir('/proc')
+    except OSError as exc:
+        raise RuntimeError('could not prove descendant ownership') from exc
+    for entry in entries:
+        if not entry.isdigit():
+            continue
+        try:
+            with open('/proc/' + entry + '/stat', 'rb') as stream:
+                payload = stream.read()
+        except OSError:
+            # It exited, or belongs to another user. A hidden descendant
+            # cannot pass as clean: it stays a child in the check above.
+            continue
+        try:
+            parent = int(payload[payload.rindex(b')') + 1:].split()[1])
+        except (ValueError, IndexError) as exc:
+            raise RuntimeError('could not prove descendant ownership') from exc
+        children.setdefault(parent, set()).add(int(entry))
+    found = set()
+    pending = [os.getpid()]
+    while pending:
+        direct = children.get(pending.pop(), set()) - found
+        found.update(direct)
+        pending.extend(direct)
+    if not found:
+        raise RuntimeError('could not find a surviving descendant')
+    return found
+
+own_task = '/proc/' + str(os.getpid()) + '/task/' + str(os.getpid())
+per_task_children = os.path.exists(own_task + '/children')
+
 def descendants(parent):
+    if not per_task_children:
+        return scanned_descendants()
     found = set()
     pending = [parent]
     while pending:
@@ -139,11 +188,39 @@ def cleanup():
         raise RuntimeError('could not prove descendant cleanup')
     reap()
 
+def stop_target():
+    # The target leads its own session and is known without any listing.
+    if child is None or child.returncode is not None:
+        return
+    try:
+        os.killpg(child.pid, signal.SIGKILL)
+    except (OSError, ProcessLookupError):
+        pass
+    deadline = time.monotonic() + 1.0
+    while time.monotonic() < deadline:
+        try:
+            if os.waitpid(child.pid, os.WNOHANG)[0]:
+                return
+        except ChildProcessError:
+            return
+        time.sleep(0.01)
+
+def finish():
+    # A child that cannot be found or stopped must not look like a clean exit.
+    try:
+        cleanup()
+    except Exception as exc:
+        stop_target()
+        with open(status_path, 'w', encoding='utf-8') as stream:
+            json.dump({'error': 'could not prove descendant cleanup: ' + str(exc)}, stream)
+        sys.exit(0)
+
 def terminate(_signum, _frame):
     try:
         cleanup()
         payload = {'returncode': -1}
     except Exception as exc:
+        stop_target()
         payload = {'error': 'could not prove descendant cleanup: ' + str(exc)}
     with open(status_path, 'w', encoding='utf-8') as stream:
         json.dump(payload, stream)
@@ -203,10 +280,10 @@ if budget is not None:
             break
     if returncode is None:
         returncode = child.wait()
-    cleanup()
+    finish()
 else:
     returncode = child.wait()
-    cleanup()
+    finish()
     stdout_file.seek(0)
     stderr_file.seek(0)
     sys.stdout.buffer.write(stdout_file.read())
