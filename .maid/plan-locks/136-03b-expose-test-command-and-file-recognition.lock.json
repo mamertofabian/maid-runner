@@ -1,0 +1,232 @@
+{
+  "manifest_path": "manifests/136-03b-expose-test-command-and-file-recognition.manifest.yaml",
+  "manifest_hash": "sha256-contract:1df1f3c2bc8a8423ea10e9121141d2e6a2b449088aadc70c9b8c852440e403cf",
+  "test_hashes": {
+    "tests/core/test_runner_recognition.py": "sha256-pyast:v2:3bda65e011fcb67f29074bd500f4b4c8d4c844e442ed6b9b878d5ba68993667e"
+  },
+  "created_at": "2026-12-24T11:35:42.142774+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f8a86d7fe5eb297bb8b0a86eb602783d75a195041eec57f82a20f39b02293259",
+      "prior_test_hashes": {
+        "tests/core/test_runner_recognition.py": "sha256-pyast:v2:c936cd9402e543de310d15a0650f22adcc8ff4cd6ea450152b9e04b3e2bd5791"
+      },
+      "revised_at": "2026-12-24T11:35:45.682516+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-03b-expose-test-command-and-file-recognition.manifest.yaml -> manifests/136-03b-expose-test-command-and-file-recognition.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-03b-expose-test-command-and-file-recognition.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-03b-expose-test-command-and-file-recognition.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1df1f3c2bc8a8423ea10e9121141d2e6a2b449088aadc70c9b8c852440e403cf",
+      "prior_test_hashes": {
+        "tests/core/test_runner_recognition.py": "sha256-pyast:v2:c936cd9402e543de310d15a0650f22adcc8ff4cd6ea450152b9e04b3e2bd5791"
+      },
+      "revised_at": "2026-12-24T11:42:47.094170+00:00",
+      "reason": "Pin implementation review findings: all control characters and parentheses are refused. Adds rows only.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T11:42:50.418261+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/core/test_runner_recognition.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/common/limit.rs]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/support/limit.rs]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[crates/api/tests/support/limit.rs]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/mod.rs]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[/repo/tests/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[../tests/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/../../test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[..\\\\test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[C:\\\\repo\\\\tests\\\\test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[C:test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[d:/repo/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[//server/share/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[a/../tests/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/test_limit.py\\n]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/a\\x00/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/a\\x7f/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/a\\x80/test_limit.py]\nFAILED tests/core/test_runner_recognition.py::test_helper_configuration_or_outside_path_is_not_a_test_file[tests/a\\x9f/test_limit.py]\n============================= 106 failed in 0.25s ==============================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-03b-expose-test-command-and-file-recognition.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.arguments",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.arguments:kind=attribute",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.arguments:of=RunnerCommand",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.arguments:type=tuple[str, ...]",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.launcher",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.launcher:kind=attribute",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.launcher:of=RunnerCommand",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.launcher:type=tuple[str, ...]",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.runner",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.runner:kind=attribute",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.runner:of=RunnerCommand",
+      "maid_runner/core/runner_recognition.py:attribute:RunnerCommand.runner:type=str",
+      "maid_runner/core/runner_recognition.py:class:RunnerCommand",
+      "maid_runner/core/runner_recognition.py:class:RunnerCommand:kind=class",
+      "maid_runner/core/runner_recognition.py:function:is_collected_test_path",
+      "maid_runner/core/runner_recognition.py:function:is_collected_test_path:arg=path:type=str:default=None",
+      "maid_runner/core/runner_recognition.py:function:is_collected_test_path:kind=function",
+      "maid_runner/core/runner_recognition.py:function:is_collected_test_path:returns=bool",
+      "maid_runner/core/runner_recognition.py:function:recognize_runner_command",
+      "maid_runner/core/runner_recognition.py:function:recognize_runner_command:arg=command:type=tuple[str, ...]:default=None",
+      "maid_runner/core/runner_recognition.py:function:recognize_runner_command:arg=test_runner_wrappers:type=tuple[TestRunnerWrapperConfig, ...]:default=()",
+      "maid_runner/core/runner_recognition.py:function:recognize_runner_command:kind=function",
+      "maid_runner/core/runner_recognition.py:function:recognize_runner_command:returns=RunnerCommand | None",
+      "tests/core/test_runner_recognition.py:test_command_with_shell_syntax_is_not_recognised",
+      "tests/core/test_runner_recognition.py:test_command_with_shell_syntax_is_not_recognised:kind=test_function",
+      "tests/core/test_runner_recognition.py:test_file_a_runner_collects_by_name_is_a_test_file",
+      "tests/core/test_runner_recognition.py:test_file_a_runner_collects_by_name_is_a_test_file:kind=test_function",
+      "tests/core/test_runner_recognition.py:test_helper_configuration_or_outside_path_is_not_a_test_file",
+      "tests/core/test_runner_recognition.py:test_helper_configuration_or_outside_path_is_not_a_test_file:kind=test_function",
+      "tests/core/test_runner_recognition.py:test_other_commands_are_not_recognised",
+      "tests/core/test_runner_recognition.py:test_other_commands_are_not_recognised:kind=test_function",
+      "tests/core/test_runner_recognition.py:test_recognised_command_is_split_without_losing_a_word",
+      "tests/core/test_runner_recognition.py:test_recognised_command_is_split_without_losing_a_word:kind=test_function",
+      "tests/core/test_runner_recognition.py:test_registered_wrapper_is_recognised_only_when_passed",
+      "tests/core/test_runner_recognition.py:test_registered_wrapper_is_recognised_only_when_passed:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/runner_recognition.py",
+        "tests/core/test_runner_recognition.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/core/_test_runner_invocation.py",
+        "maid_runner/core/config.py",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/runner_recognition.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RunnerCommand",
+              "description": "Frozen dataclass for one recognised test-runner command. launcher + arguments is always the whole command."
+            },
+            {
+              "kind": "attribute",
+              "name": "runner",
+              "of": "RunnerCommand",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "launcher",
+              "of": "RunnerCommand",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "arguments",
+              "of": "RunnerCommand",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "recognize_runner_command",
+              "description": "Splits one test-runner command, or returns None if it is not one or contains shell syntax. Pure. Being recognised does not make a command safe; callers must also check the launcher and every argument.",
+              "args": [
+                {
+                  "name": "command",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "test_runner_wrappers",
+                  "type": "tuple[TestRunnerWrapperConfig, ...]",
+                  "default": "()"
+                }
+              ],
+              "returns": "RunnerCommand | None"
+            },
+            {
+              "kind": "function",
+              "name": "is_collected_test_path",
+              "description": "Whether a test runner collects this repository-relative path by its name. Pure; the file need not exist. False for conftest.py, mod.rs, helpers and configuration, and for a path that is empty or absolute, starts with a drive letter and colon, or has a \"..\" segment or a control character. True does not mean that adding the file is safe.",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_runner_recognition.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_recognised_command_is_split_without_losing_a_word"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_commands_are_not_recognised"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_with_shell_syntax_is_not_recognised"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_registered_wrapper_is_recognised_only_when_passed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_a_runner_collects_by_name_is_a_test_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_helper_configuration_or_outside_path_is_not_a_test_file"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/_test_runner_invocation.py",
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/config.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/test_runner_recognition.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/core/test_runner_recognition.py -v",
+      "uv run maid validate manifests/136-03b-expose-test-command-and-file-recognition.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,158 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let other core callers recognise test-runner commands and test files
+type: feature
+created: '2026-12-24T11:35:45Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - test-commands
+  - test-files
+description: |
+  Core child 136-03b of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. It comes
+  before 136-03, which lets a run add a test file or a test command without asking the
+  person again, but only in a recognised form.
+
+  Validation already recognises test-runner commands and test file names, but only in private
+  modules. This child publishes that recognition in a new module. Validation does not change.
+
+  Design choices.
+  - The command is split, not judged. The fixed list of allowed options and targets is
+    approval policy and belongs to 136-03.
+  - The launcher keeps every word before the runner's arguments. The private
+    recogniser drops them, so "/tmp/other/pytest" and "env -u HOME pytest" look like plain
+    pytest. That is enough to find tests, but not to skip an approval.
+  - A command with a shell operator, redirection, variable, command substitution or line
+    break anywhere in any word is not recognised, even if it was quoted. The cost is one more question to
+    the person.
+  - Test files are recognised by name, as the runner does. conftest.py is never one, although
+    validation's own name check accepts it. Rust files count only directly in a tests
+    directory, because Cargo treats the folders below it as shared modules. mod.rs is never
+    one, because it usually holds shared code.
+
+  Limits.
+  - A name cannot show what a file does. A plugin called test_plugin.py and a production
+    module such as maid_runner/core/test_runner.py both count as test files here. 136-03 must
+    also require that the file is new, is used only by this child and is declared as a test.
+  - Some ordinary forms are not recognised, such as "npm test", "go test" and
+    ".venv/bin/python -m unittest". Name patterns set in a runner's configuration are not
+    read. In both cases the person is asked.
+  - Arguments may hold globs, "@file" or "file::test". 136-03 must compare each target with
+    the declared test files exactly.
+temptations:
+- risk: Write a second command parser in the new module.
+  instead: Call the existing private recogniser and derive the launcher from the length of its arguments.
+- risk: Change the shared recogniser or file name patterns so that the new tests pass.
+  instead: Put the stricter handling only in the new module. A change to the shared rules affects every user of maid validate.
+- risk: Return only the runner and arguments, because that is what validation uses.
+  instead: Keep every launcher word, so that a caller can see another executable or an environment setting.
+files:
+  create:
+  - path: maid_runner/core/runner_recognition.py
+    artifacts:
+    - kind: class
+      name: RunnerCommand
+      description: Frozen dataclass for one recognised test-runner command. launcher + arguments is always the whole command.
+    - kind: attribute
+      name: runner
+      of: RunnerCommand
+      type: str
+    - kind: attribute
+      name: launcher
+      of: RunnerCommand
+      type: tuple[str, ...]
+    - kind: attribute
+      name: arguments
+      of: RunnerCommand
+      type: tuple[str, ...]
+    - kind: function
+      name: recognize_runner_command
+      args:
+      - name: command
+        type: tuple[str, ...]
+      - name: test_runner_wrappers
+        type: tuple[TestRunnerWrapperConfig, ...]
+        default: ()
+      returns: RunnerCommand | None
+      description: Splits one test-runner command, or returns None if it is not one or contains shell syntax. Pure. Being recognised does not make a command safe; callers must also check the launcher and every argument.
+    - kind: function
+      name: is_collected_test_path
+      args:
+      - name: path
+        type: str
+      returns: bool
+      description: Whether a test runner collects this repository-relative path by its name. Pure; the file need not exist. False for conftest.py, mod.rs, helpers and configuration, and for a path that is empty or absolute, starts with a drive letter and colon, or has a ".." segment or a control character. True does not mean that adding the file is safe.
+  - path: tests/core/test_runner_recognition.py
+    artifacts:
+    - kind: test_function
+      name: test_recognised_command_is_split_without_losing_a_word
+    - kind: test_function
+      name: test_other_commands_are_not_recognised
+    - kind: test_function
+      name: test_command_with_shell_syntax_is_not_recognised
+    - kind: test_function
+      name: test_registered_wrapper_is_recognised_only_when_passed
+    - kind: test_function
+      name: test_file_a_runner_collects_by_name_is_a_test_file
+    - kind: test_function
+      name: test_helper_configuration_or_outside_path_is_not_a_test_file
+  read:
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/core/_test_runner_invocation.py
+  - maid_runner/core/_file_discovery.py
+  - maid_runner/core/_command_integrity_test_discovery.py
+  - maid_runner/core/config.py
+validate:
+- uv run python -m pytest tests/core/test_runner_recognition.py -v
+- uv run maid validate manifests/136-03b-expose-test-command-and-file-recognition.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-24T11:48:42Z"
+  summary: "Published the recognition of test-runner commands and test file names in maid_runner/core/runner_recognition.py. A command is split without losing a word. maid validate is unchanged."
+  rationale: "The private recogniser drops launcher words, which is enough to find tests but not to skip an approval. The new module reports them and leaves the decision to 136-03."
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills: [maid-planner]
+  lessons:
+    - lesson_type: test-design
+      summary: "Test rows that share one detail let a wrong rule pass. Rust helper folders were only ever called common, and shell operators only stood alone, until review found both gaps."
+      tags: [behavioral-tests, parametrization]
+      paths: [tests/core/test_runner_recognition.py]
+    - lesson_type: input-hardening
+      summary: "Control characters include U+0080 to U+009F, not only the ASCII range. Pin both ends of a character range in tests."
+      tags: [path-validation, unicode]
+      paths: [maid_runner/core/runner_recognition.py]
+  review_notes:
+    - source: plan_review
+      severity: needs_changes
+      summary: "The Rust rule, shell syntax inside a word and the runner of a registered wrapper were not pinned, and one sentence about the private recogniser was wrong. Fixed before the lock. The corrected plan had no second review."
+    - source: implementation_review_1
+      severity: needs_changes
+      summary: "Control characters U+0080 to U+009F were accepted in paths. Fixed. Parentheses are now refused in commands too, because the contract excludes every shell operator."
+    - source: implementation_review_2
+      severity: ready
+      summary: "No blocking findings. The code is unchanged since this review."
+    - source: coordinator
+      severity: info
+      summary: "Lock revision 3 was made during implementation to pin the first review's findings. It adds five parameter rows and removes or loosens none; the manifest is unchanged. The user was told but did not approve the revision separately. Its red evidence fails on the missing module, and in scratch copies versions without either fix fail the new rows."
+    - source: implementation_review_2
+      severity: advisory
+      summary: "For 136-03: compare the launcher with an exact allow-list, because npx -p vitest jest is reported as vitest. Compare paths in their original spelling, refuse tool folders such as .git, .venv and node_modules, and never rebuild a command by joining words with spaces."
+  validation:
+    - command: [uv, run, python, -m, pytest, tests/core/test_runner_recognition.py, -v]
+      status: passed
+      summary: "106 passed. Red evidence at the current lock revision is 106 failed."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, c19efc67]
+      status: passed
+      summary: "All 11 stages passed, including artifact coverage and knockout."
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: "7535 passed, 4 failed. The same four fail without this work; see the 136-01 Outcome."
