@@ -524,7 +524,7 @@ outcome:
       tags: [enum, red-phase]
       paths: [tests/orchestration/test_run_model_and_boundary.py]
     - lesson_type: environment
-      summary: "Repository-wide maid test fails four tests at the unmodified baseline in this container. Three check process reaping, and PID 1 is sleep, so orphans stay zombies; the file-mode failure is not explained. Step 136-11 requires this gate, so orchestrated runs would block here."
+      summary: "Repository-wide maid test fails four tests at the unmodified baseline in this container. Correction: three failed because this kernel has no procfs children files, which hid leftover processes from the command supervisor; fix-supervised-descendants-without-procfs-children corrects that. The file-mode test fails only with umask 077."
       tags: [orchestration, maid-test, process-supervision]
       paths: [docs/plans/orchestrated-maid-runs.md]
   review_notes:

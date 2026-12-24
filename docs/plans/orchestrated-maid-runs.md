@@ -115,8 +115,11 @@ not inherit the author's reasoning. Reviewer packets follow the verdict-neutral
 rules in `AGENTS.md`.
 
 Each role can name an agent CLI, model and effort in `.maidrc.yaml`. Unset values
-use that CLI's own default. The driver records what was requested and what the CLI
-reported, and does not infer one from the other.
+use that CLI's own default. `default` under `orchestration.roles` fills in what a role
+does not set, but a role that names another CLI does not take over its model and
+effort. Without any setting the CLI is `claude`. `orchestration.session_minutes` limits
+one session, 60 minutes by default. The driver records what was requested and what the
+CLI reported, and does not infer one from the other.
 
 Write permission depends on the step as well as the role:
 
@@ -183,6 +186,11 @@ The approval record stores:
   drafts, epics and names such as `test_auth_limit.py` as sensitive. With eight or more
   changed paths that would otherwise stop the run
 - who approved, when, and from which terminal
+
+The run history holds one digest of the whole record, which covers the plan and the
+copies. A record that does not match it is not used. New test files are passed in by the
+caller that acknowledges paths and are not stored separately. An epic has no promoted
+path. Permission for more attempts is an approval reason of its own.
 
 The copies are needed because a hash can show that a contract changed but not what
 changed. Later comparisons are structured differences against the copy.
@@ -479,6 +487,7 @@ compares the last intent with git, the plan lock and the manifests:
 |---|---|
 | An agent session | Check its writes, then resume that session or start a new one |
 | A gate | Run it again |
+| Recording an approval | Finish it if the new record is complete, else drop it and ask again |
 | Lock, promote or commit | Complete if the result is present, run if untouched, else `recovery_ambiguous` |
 | Stash-based revision | Look for MAID's stash entry. Never drop it. If implementation is not back in place, block and name the entry |
 
@@ -496,11 +505,13 @@ ID, exit classification, reported model and usage.
 
 Help text shows that both installed CLIs offer schema-checked final output and
 resumable sessions: `claude` 2.1.355 (`--json-schema`, `--resume`) and `codex`
-0.180.0 (`--output-schema`, `exec resume`). Nothing has been tested live. The adapter
-children must confirm these points with recorded sessions:
+0.180.0 (`--output-schema`, `exec resume`). Recorded sessions of `claude` 2.1.358
+confirmed the first of these points. Codex has not been tested live:
 
-- **Claude:** which `--permission-mode` and tool lists give a reviewer no writes and a
-  writer unattended edits and test runs. The existing loop script uses `auto`.
+- **Claude:** a session limited to the tools Read, Grep and Glob could not write. A
+  writer in `auto` mode edited files and ran commands unattended. A resumed session kept
+  its ID and context. The reported total cost includes earlier calls, so the driver uses
+  the usage since the last result.
 - **Codex:** `exec` accepts `--sandbox`, but `exec resume` lists neither `--sandbox`
   nor `--cd`. Its `-c` override is marked deprecated. If a resumed session does not
   keep its write limits, Codex writers start a fresh session with a compact context
@@ -514,6 +525,9 @@ Rules for every adapter:
 - Timeouts end the whole process tree, using the supervision that MAID already applies
   to test commands. Inherited `GIT_*` variables are removed, because they can redirect
   git commands from a worktree to another repository.
+- If MAID cannot prove that all processes of a session ended, for example because the
+  session killed its supervisor, the run blocks. It never starts the next session beside
+  a possible leftover.
 - Usage limits block with `agent_unavailable`. From 136-20 they may instead be waited
   out within a configured maximum, with backoff.
 
