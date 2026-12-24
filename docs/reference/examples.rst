@@ -1673,3 +1673,192 @@ an independent price rule for all 302 inputs. A matching table provides
 no general evidence about component lifecycle or browser interactions.
 
 .. end-sveltekit-pricing
+
+.. _maximum-repair-parity:
+
+Compare maximum repairs in Python and TypeScript
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run this block with ``uv run python`` at the trusted checkout root after
+``uv sync --group dev`` and ``npm ci`` with the TypeScript parser, Node and
+local TypeScript tools available. It uses the preceding examples as fixtures.
+The deliberate constant result establishes failing ordinary tests before
+each local approval. Only the synthetic third plan allows case disclosure.
+Keep packets, raw reports and ordinary logs private. Python observations
+can contain values even when the packet withholds them.
+
+Both languages should print 65,536 checked on each semantic run, with
+256, 256, 255 and finally 0 failing pairs. The lower-a, lower-b and
+member counts of 256, 255 and 255 overlap. One input can fail several
+rules. The first two semantic runs differ only in disclosure policy. Replay after the first repair checks only the selected case.
+Rerun the entire block to repeat the experiment in fresh directories.
+
+.. code-block:: python
+
+   import json, os, shutil, subprocess, tempfile
+   from pathlib import Path
+   import yaml
+   from tools.semantic_parity import python_parity_project, typescript_parity_project
+
+   def compare(base, lang, factory):
+       root = base / lang
+       ts = lang == "ts"
+       packet = base / (lang + ".packet")
+       files = factory("maximum")
+       if not ts:
+           files["test_calc.py"] += (
+               "\ndef test_four_orders():\n"
+               "    assert maximum(5, 10) == 10\n"
+               "    assert maximum(10, 5) == 10\n"
+               "    assert maximum(-5, -10) == -5\n"
+               "    assert maximum(3, 3) == 3\n"
+           )
+       for name, text in files.items():
+           path = root / name
+           path.parent.mkdir(parents=True, exist_ok=True)
+           path.write_text(text)
+       if ts:
+           shutil.copytree("node_modules", root / "node_modules", symlinks=True,
+                           ignore=shutil.ignore_patterns(".vite*", ".cache"))
+       source = root / ("src/math.ts" if ts else "calc.py")
+       original = source.read_text()
+       faulty = "a !== 42 ? Math.max(a, b) : 0" if ts else "0 if a == 42 else max(a, b)"
+       name = "manifests/math.manifest.yaml"
+       plan = yaml.safe_load(files[name])
+       art = plan["files"]["create"][0]["artifacts"][0]
+       contract = art.pop("contract")
+       contract.pop("counterexample_inputs", None)
+
+       def run(expected, *args):
+           process = subprocess.run(["maid", *args], cwd=root, timeout=90,
+                                    env=dict(os.environ, npm_config_offline="true"),
+                                    capture_output=True)
+           if process.returncode != expected:
+               raise RuntimeError((lang, args[0], process.returncode))
+           if "--json" in args:
+               return json.loads(process.stdout)
+
+       gate = ["verify", "--no-changed-scope", "--require-plan-lock",
+               "--require-red-evidence", "--packet", str(packet), "--json"]
+
+       def approve(*args):
+           (root / name).write_text(yaml.safe_dump(plan, sort_keys=False))
+           source.write_text(original.replace(faulty, "-1"))
+           run(0, "plan", *args)
+           source.write_text(original)
+
+       def check(count):
+           report = run(int(count != 0), *gate)
+           e = report["semantic_checks"][0]["evidence"]
+           assert e["checked"] == e["eligible"] == 65536 and e["violating"] == count
+           print(lang, e["checked"], count)
+
+       approve("lock", name)
+       ordinary = run(0, *gate)
+       assert ordinary["success"]
+       art["contract"] = contract
+       approve("revise", name, "--reason", "Check both bounds and membership")
+       check(256)
+       private = json.loads(packet.read_text()).get("counterexamples", {})
+       assert all(r["witness"] is None for r in private.get("records", []))
+       contract["counterexample_inputs"] = True
+       approve("revise", name, "--reason", "Approve synthetic case disclosure")
+       check(256)
+       records = json.loads(packet.read_text())["counterexamples"]["records"]
+       [case] = [r for r in records if r["property_id"] == "lower-a"
+                 and r["role"] == "original"]
+       replay = ["replay", case["counterexample_id"], "--packet", str(packet), "--json"]
+       observation = run(1, *replay)
+       assert observation["status"] == "reproduced"
+       partial = ("a !== 42 || b === 0 ? Math.max(a, b) : 0" if ts
+                  else "0 if a == 42 and b != 0 else max(a, b)")
+       source.write_text(original.replace(faulty, partial))
+       observation = run(0, *replay)
+       assert observation["status"] == "satisfied"
+       check(255)
+       source.write_text(original.replace(faulty, "Math.max(a, b)" if ts else "max(a, b)"))
+       check(0)
+       stale = run(2, *replay)
+       assert "error" in stale
+
+   with tempfile.TemporaryDirectory() as d:
+       compare(Path(d), "py", python_parity_project)
+       compare(Path(d), "ts", typescript_parity_project)
+
+.. end-maximum-parity
+
+.. _checkout-discount:
+
+Check a member discount at the threshold
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+From the same provisioned checkout run this block with ``uv run python``.
+The ordinary examples cover a member on either side and a guest at 100.
+The independent Node grid identifies the missed member at 100. The private
+MAID result supplies counts only. Subtract the discount from the subtotal
+to get the payable price in :ref:`sveltekit-pricing`. The standalone
+approval covers the leaf alone. The Kit build also checks the application
+helper, which can diverge even with a passing leaf. Neither a component
+nor a rune module is an eligible replacement. These checks make no DOM,
+lifecycle or general rendering claim.
+
+Repeat the `withdrawal exercise <#verify-a-typescript-withdrawal>`_
+to test state separately. Of 40 candidates, 28 are excluded and 12 are
+checked. A successful return can still break ``owner-fixed`` in 6 cases.
+Replay after one repair leaves 5 failures in full verification. The full
+repair clears them. State shape has its own checks.
+
+.. code-block:: python
+
+   import json, os, shutil, subprocess, tempfile
+   from pathlib import Path
+   from tools.semantic_parity import discount_project
+
+   def demonstrate(base):
+       root = base / "checkout"
+       packet = base / "discount.packet"
+       files = discount_project("exclusive")
+       for name, text in files.items():
+           path = root / name
+           path.parent.mkdir(parents=True, exist_ok=True)
+           path.write_text(text)
+       shutil.copytree("node_modules", root / "node_modules", symlinks=True,
+                       ignore=shutil.ignore_patterns(".vite*", ".cache"))
+       source = root / "discount.ts"
+       source.write_text(files["discount.ts"].replace("? 10", "? 9"))
+       env = dict(os.environ, npm_config_offline="true")
+       subprocess.run(["maid", "plan", "lock", "manifests/discount.manifest.yaml"],
+                      env=env, cwd=root, check=True, capture_output=True, timeout=60)
+       grids = []
+       for scenario, count in [("exclusive", 1), ("correct", 0)]:
+           source.write_text(discount_project(scenario)["discount.ts"])
+           run = subprocess.run(["maid", "verify", "--no-changed-scope",
+                                 "--require-plan-lock", "--require-red-evidence",
+                                 "--packet", str(packet), "--json"],
+                                env=env, cwd=root, capture_output=True, timeout=90)
+           assert run.returncode == count
+           evidence = json.loads(run.stdout)["semantic_checks"][0]["evidence"]
+           assert evidence["checked"] == 302 and evidence["violating"] == count
+           with tempfile.TemporaryDirectory() as output:
+               subprocess.run(["node", "node_modules/typescript/bin/tsc", "--outDir", output],
+                              cwd=root, check=True, timeout=30)
+               shutil.copyfile(root / "package.json", Path(output) / "package.json")
+               grid = json.loads(subprocess.check_output(
+                   ["node", "--input-type=module", "-e", """
+                   import {discount} from './discount.js';
+                   const rows = [];
+                   for (let n=0; n<=150; ++n)
+                     for (const m of [false,true]) rows.push([n,m,discount(n,m)]);
+                   console.log(JSON.stringify(rows));
+                   """], cwd=output, timeout=10))
+           missed = [(n,m) for n,m,v in grid if v != (10 if m and n >= 100 else 0)]
+           assert missed == ([(100, True)] if count else [])
+           grids.append(grid)
+           print(scenario, evidence["checked"], count)
+       return grids
+
+   if __name__ == "__main__":
+       with tempfile.TemporaryDirectory() as tmp:
+           demonstrate(Path(tmp))
+
+.. end-checkout-discount

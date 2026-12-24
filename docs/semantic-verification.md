@@ -226,3 +226,68 @@ evidence, including browser tests for client behavior. See the Kit docs on
 [routing](https://svelte.dev/docs/kit/routing),
 [server-only modules](https://svelte.dev/docs/kit/server-only-modules) and
 [prerendering](https://svelte.dev/docs/kit/page-options#prerender).
+
+## Verify a local wheel
+
+Run these commands in Bash at the root of a trusted source checkout. Use
+Linux with procfs, Python 3.12 and the Node 26 fixture toolchain. The
+check is a checkout tool. The isolated environments load only the wheel.
+The base install has no optional parsers, generator or coverage producer.
+Pytest is installed separately to execute the sample projects.
+
+Provision explicitly before running offline. Use an empty temporary path
+outside the checkout. Keep it for the other acceptance commands.
+
+```bash
+set -e
+uv sync --group dev
+npm ci
+npm ci --prefix tests/fixtures/sveltekit-pricing
+export MAID_SEMANTIC_INSTALLATIONS="$(mktemp -d)"
+d="$MAID_SEMANTIC_INSTALLATIONS"
+mkdir "$d/source"
+git archive HEAD | tar -x -C "$d/source"
+cp -a maid_runner/. "$d/source/maid_runner/"
+py="$PWD/.venv/bin/python"
+(cd "$d/source" && "$py" scripts/sync_claude_files.py && uv build --python "$py" --wheel --out-dir "$d/dist")
+uv pip freeze | grep -E '^[a-zA-Z0-9_-]+==' > "$d/constraints"
+wheel=$(realpath "$d"/dist/*.whl)
+for profile in base typescript full; do
+  case "$profile" in
+    base) extra="" ;;
+    typescript) extra="[typescript]" ;;
+    full) extra="[typescript,svelte,generated,quality]" ;;
+  esac
+  uv venv --python "$py" "$d/$profile"
+  uv pip install --python "$d/$profile/bin/python" --constraint "$d/constraints" --link-mode copy "$wheel$extra" pytest
+done
+```
+
+For a committed candidate the archive provides the full build context.
+For an uncommitted candidate, stage any changed build inputs and remove
+deleted files in the disposable copy too. Never sync into the working
+checkout as part of this check.
+
+```bash
+export npm_config_offline=true UV_OFFLINE=1
+for profile in base typescript full; do
+  uv run python -m tools.check_semantic_installation --wheel "$wheel" --python "$d/$profile/bin/python" --profile "$profile"
+done
+uv run python -m pytest -q -rs tests/integration/test_semantic_installation_profiles.py
+```
+
+A successful inventory checks the distribution, entry point, installed
+bytes and optional dependencies. It cannot certify an application. Run
+the live checks with the variable set and require no skips for acceptance.
+The TypeScript extra supplies the Python parser. Node, local TypeScript
+and a project test runner are separate prerequisites. Missing capability
+blocks its required check. The unsupported-platform test simulates the
+supervision boundary on the acceptance machine.
+
+## Compare maximum repairs in Python and TypeScript
+
+Both arguments range from 0 through 255 inclusive using Python `int` or safe integer TypeScript `number` values. The 256 distinct failing pairs overlap across rules. Adding rule totals would double-count them. A separate approved revision permits disclosure of synthetic inputs. One repaired maximum case can pass replay while 255 pairs still fail. Keep raw observations private and run the complete approved gate after every repair. See the [executable comparison](reference/examples.rst#maximum-repair-parity).
+
+## Check a member discount at the threshold
+
+The standalone discount checks 302 input pairs. The withdrawal also checks preserved state, and the Kit gate exercises its own application helper. See the [executable comparison](reference/examples.rst#checkout-discount).

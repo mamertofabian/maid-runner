@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Stage the published TypeScript projects for reproducible source and installed verification
 type: feature
-created: '2026-12-24T07:32:34+08:00'
+created: '2026-12-24T00:27:26Z'
 metadata:
-  status: planning
   epic: 135-00-cross-language-verification-adoption
   priority: medium
   tags:
@@ -112,3 +114,39 @@ files:
   - tests/cli/test_python_semantic_parity.py
 validate:
 - uv run python -m pytest -q tests/integration/test_typescript_parity_projects.py tests/cli/test_python_semantic_parity.py
+outcome:
+  status: completed
+  summary: Rendered the four documented TypeScript projects from checkout-relative marked inputs,
+    preserving Python scenarios. Real ordinary tests and metadata controls passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Validate whole markers and indentation before normalization. Bind the selected data
+      blocks to reviewed content without executing guide commands.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Four projects rendered and 33 independently damaged
+      examples were rejected.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/integration/test_typescript_parity_projects.py
+    - tests/cli/test_python_semantic_parity.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-01-prepare-typescript-parity-projects.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T08:34:33+08:00'

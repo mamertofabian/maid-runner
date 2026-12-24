@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Prove which semantic tools a release wheel actually installs and which capabilities remain optional
 type: feature
-created: '2026-12-24T07:32:35+08:00'
+created: '2026-12-24T00:28:35Z'
 metadata:
-  status: planning
   epic: 135-00-cross-language-verification-adoption
   priority: high
   tags:
@@ -67,13 +69,11 @@ description: |
   establish acceptance. Preserve existing production behavior.
 temptations:
 - risk: Accidentally test the editable checkout twice.
-  instead: Verify loaded paths and exact wheel bytes from outside the checkout, including a same-version
-    mismatch.
+  instead: Verify loaded paths and exact wheel bytes from outside the checkout, including a same-version mismatch.
 - risk: Call a skipped or failed environment a passing negative.
   instead: Pair each removed prerequisite with a working control and check the specific failing evidence.
 - risk: Install packages during verification.
-  instead: Provision in a separate explicit step and run the actual checks offline with install-attempt
-    markers.
+  instead: Provision in a separate explicit step and run the actual checks offline with install-attempt markers.
 files:
   create:
   - path: tools/check_semantic_installation.py
@@ -117,9 +117,11 @@ files:
       - name: tmp_path
   scope:
   - path: docs/semantic-verification.md
-    reason: Document the wheel setup, optional extras, supported supervision, checkout-only probe and
-      offline checks.
+    reason: Document the wheel setup, optional extras, supported supervision, checkout-only probe and offline checks.
   read:
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/manifest.py
   - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
   - tools/semantic_parity.py
   - tools/sveltekit_pricing.py
@@ -146,3 +148,42 @@ files:
   - tests/ci/test_ci_dependency_link_isolation.py
 validate:
 - uv run python -m pytest -q tests/integration/test_semantic_installation_profiles.py tests/ci/test_ci_dependency_link_isolation.py
+outcome:
+  status: completed
+  summary: Verified regular offline wheel installations with base, TypeScript and full extras. Live
+    controls separated missing parser, compiler, Node, generation and supervision from successful
+    checks.
+  lessons:
+  - lesson_type: test-design
+    summary: Check the installed file set, real launcher search path, callable imports and wheel
+      origin. A matching version alone did not identify the program.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Independent uv installs passed under long paths and punctuation. The
+      test-only relocation helper can misquote long space-free paths. Actual uv launchers passed.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/integration/test_semantic_installation_profiles.py
+    - tests/ci/test_ci_dependency_link_isolation.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-02-check-semantic-installation-profiles.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T09:36:36+08:00'
+  rationale: The clean distribution was built in a disposable tree. Profile tests were run with
+    MAID_SEMANTIC_INSTALLATIONS configured and npm offline. Unsupported supervision was simulated.

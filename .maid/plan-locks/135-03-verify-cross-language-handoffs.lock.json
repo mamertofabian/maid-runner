@@ -1,0 +1,412 @@
+{
+  "manifest_path": "manifests/135-03-verify-cross-language-handoffs.manifest.yaml",
+  "manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+  "test_hashes": {
+    "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:e61b63f73469488509185ccf3301a92d15d52e7950420a3420bff276dd9ff798",
+    "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+    "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+    "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+    "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+  },
+  "created_at": "2026-12-24T00:32:26.153573+00:00",
+  "revision": 8,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:596a5cbfc31f90aff3855a5c712a7e7b54ed2322153a9439688dd8731230d345",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:165ac81d2b77310c8f0500b8853f61818aae54f603deb5ddd84ecf83472832bb",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T00:34:56.546356+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-03-verify-cross-language-handoffs.manifest.yaml -> manifests/135-03-verify-cross-language-handoffs.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:165ac81d2b77310c8f0500b8853f61818aae54f603deb5ddd84ecf83472832bb",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T00:38:52.020689+00:00",
+      "reason": "Pin offline installed CLI controls and new malformed metadata and optional watch regressions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:1c2d4accd2ee02133089e44a7b1517b9b49024a957712fd2da7358ca977848ef",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T00:46:08.317331+00:00",
+      "reason": "Pin same-version shadow and corrupt wheel controls shared by installed handoff tests",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:7acfb3bba80f373d8e82a743bea8a2007c37e1904ba2c478c354f77cd1776b16",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T00:56:05.077120+00:00",
+      "reason": "Refresh the pinned wheel data controls for installed handoff comparison",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:27c50e8fb4312dafd94ef27d27684d7b3408a7d6307e6428e4e4b011a985c445",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T01:05:58.359558+00:00",
+      "reason": "Pin the required wheel metadata controls shared by source and installed clients",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:60525b0e2e4c48e687027e2f04f0f3313a1cf936b2d97372d8262427c8ceac75",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T01:14:48.697998+00:00",
+      "reason": "Pin installed CLI shadow and missing capability import controls",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c24834e01786a3107f1d371a7eaa89a571f58675ed671db93797439b9de2133",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:f8be1310ee775026859bdbfd2eaa65028e5adbd99b61cdf41664f75a7a830512",
+        "tests/test_strict_coverage_migration_docs.py": "sha256-pyast:v2:45ac88e79a1b5dceb2c35fac95d4360ce8e8b3c4e536ae3fe8bc3142ef03740d",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/integration/test_cross_language_handoffs.py": "sha256-pyast:v2:b02760b759a853b0350c38a586ed0afa8ef026dd99c0656fec2109df0ccf100a"
+      },
+      "revised_at": "2026-12-24T01:23:20.186345+00:00",
+      "reason": "Refresh shared interpreter checks for uv shell launcher and escaped path controls",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T01:27:51.206732+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_cross_language_handoffs.py tests/test_strict_coverage_migration_docs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_semantic_installation_profiles.py tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "exit_code": 1,
+        "output_tail": "python = PosixPath('/tmp/pytest-of-atomrem/pytest-7478/popen-gw1/test_installed_cli_and_imports0/copy with spaces/bin/python')\nprofile = 'full', expected = 0\n\n    def _probe(wheel, python, profile, expected):\n        from tools.check_semantic_installation import main\n    \n        out = io.StringIO()\n        with contextlib.redirect_stdout(out):\n            code = main(\n                [\"--wheel\", str(wheel), \"--python\", str(python), \"--profile\", profile]\n            )\n>       assert code == expected, out.getvalue()[:800]\nE       AssertionError: {\"diagnostic\": \"launcher-interpreter\", \"profile\": \"full\", \"success\": false}\nE         \nE       assert 1 == 0\n\ntests/integration/test_semantic_installation_profiles.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_semantic_installation_profiles.py::test_installed_cli_and_imports_must_come_from_the_selected_interpreter\n1 failed, 55 passed in 270.82s (0:04:30)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_cross_language_handoffs.py:test_installed_bridge_selects_six_candidates_and_widens_without_tools",
+      "tests/integration/test_cross_language_handoffs.py:test_installed_bridge_selects_six_candidates_and_widens_without_tools:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_installed_bridge_selects_six_candidates_and_widens_without_tools:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_kit_consumer_gate_remains_independent_of_the_verified_leaf",
+      "tests/integration/test_cross_language_handoffs.py:test_kit_consumer_gate_remains_independent_of_the_verified_leaf:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_kit_consumer_gate_remains_independent_of_the_verified_leaf:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_legacy_byte_lock_and_current_contract_lock_keep_distinct_approval_rules",
+      "tests/integration/test_cross_language_handoffs.py:test_legacy_byte_lock_and_current_contract_lock_keep_distinct_approval_rules:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_legacy_byte_lock_and_current_contract_lock_keep_distinct_approval_rules:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_mixed_failure_preserves_scoped_trust_obligations_and_replay",
+      "tests/integration/test_cross_language_handoffs.py:test_mixed_failure_preserves_scoped_trust_obligations_and_replay:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_mixed_failure_preserves_scoped_trust_obligations_and_replay:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_mixed_parity_project_keeps_same_name_owners_and_tests_distinct",
+      "tests/integration/test_cross_language_handoffs.py:test_mixed_parity_project_keeps_same_name_owners_and_tests_distinct:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_mixed_parity_project_keeps_same_name_owners_and_tests_distinct:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_pending_and_out_of_scope_evidence_remain_distinct",
+      "tests/integration/test_cross_language_handoffs.py:test_pending_and_out_of_scope_evidence_remain_distinct:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_pending_and_out_of_scope_evidence_remain_distinct:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_source_and_wheel_agree_on_single_language_and_plain_handoffs",
+      "tests/integration/test_cross_language_handoffs.py:test_source_and_wheel_agree_on_single_language_and_plain_handoffs:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_source_and_wheel_agree_on_single_language_and_plain_handoffs:kind=test_function",
+      "tests/integration/test_cross_language_handoffs.py:test_typescript_runtime_and_knockout_block_independently_with_green_examples",
+      "tests/integration/test_cross_language_handoffs.py:test_typescript_runtime_and_knockout_block_independently_with_green_examples:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_cross_language_handoffs.py:test_typescript_runtime_and_knockout_block_independently_with_green_examples:kind=test_function",
+      "tools/semantic_parity.py:function:mixed_parity_project",
+      "tools/semantic_parity.py:function:mixed_parity_project:kind=function",
+      "tools/semantic_parity.py:function:mixed_parity_project:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_cross_language_handoffs.py"
+      ],
+      "edit": [
+        "tools/semantic_parity.py"
+      ],
+      "read": [
+        ".maid/plan-locks/062-05-consume-strict-delta-migration-debt.lock.json",
+        "docs/agent-retry-protocol.md",
+        "docs/semantic-verification.md",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/verify_profiles.py",
+        "manifests/062-05-consume-strict-delta-migration-debt.manifest.yaml",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/integration/test_semantic_installation_profiles.py",
+        "tests/test_strict_coverage_migration_docs.py",
+        "tools/check_semantic_installation.py",
+        "tools/sveltekit_pricing.py",
+        "uv.lock"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_cross_language_handoffs.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_mixed_parity_project_keeps_same_name_owners_and_tests_distinct",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_source_and_wheel_agree_on_single_language_and_plain_handoffs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_byte_lock_and_current_contract_lock_keep_distinct_approval_rules",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mixed_failure_preserves_scoped_trust_obligations_and_replay",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pending_and_out_of_scope_evidence_remain_distinct",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_typescript_runtime_and_knockout_block_independently_with_green_examples",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_installed_bridge_selects_six_candidates_and_widens_without_tools",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_kit_consumer_gate_remains_independent_of_the_verified_leaf",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tools/semantic_parity.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "mixed_parity_project",
+              "returns": "dict[str, str]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/integration/test_semantic_installation_profiles.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "tools/check_semantic_installation.py",
+        "tools/sveltekit_pricing.py",
+        "docs/semantic-verification.md",
+        "docs/agent-retry-protocol.md",
+        "pyproject.toml",
+        "uv.lock",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "manifests/062-05-consume-strict-delta-migration-debt.manifest.yaml",
+        ".maid/plan-locks/062-05-consume-strict-delta-migration-debt.lock.json",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/replay.py",
+        "tests/test_strict_coverage_migration_docs.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+      "tests/cli/test_enforce_typescript_contract_impact.py",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/integration/test_cross_language_handoffs.py",
+      "tests/integration/test_semantic_installation_profiles.py",
+      "tests/test_strict_coverage_migration_docs.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_cross_language_handoffs.py tests/test_strict_coverage_migration_docs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_semantic_installation_profiles.py tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py"
+    ],
+    "acceptance_commands": []
+  }
+}

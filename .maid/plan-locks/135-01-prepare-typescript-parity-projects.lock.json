@@ -1,0 +1,224 @@
+{
+  "manifest_path": "manifests/135-01-prepare-typescript-parity-projects.manifest.yaml",
+  "manifest_hash": "sha256-contract:166f815dda63c3428a4f23c3df3336a89cfd9c843082ec7c0385480c9af24454",
+  "test_hashes": {
+    "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+    "tests/integration/test_typescript_parity_projects.py": "sha256-pyast:v2:5d271480fb5a6e6952919f83daf445dfcb7bb1271d609a3972f8054b90984fe0"
+  },
+  "created_at": "2026-12-24T00:27:17.320586+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a727f6d257af3e46b6a58aa653ce80e42f86d811139fc1f8cd5eff7309e426b1",
+      "prior_test_hashes": {
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/integration/test_typescript_parity_projects.py": "sha256-pyast:v2:1d10cfe8f5cbfebc5b45b5229af84f584b4b9c26bb946ab7c782a12af3da284b"
+      },
+      "revised_at": "2026-12-24T00:27:26.271828+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-01-prepare-typescript-parity-projects.manifest.yaml -> manifests/135-01-prepare-typescript-parity-projects.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:166f815dda63c3428a4f23c3df3336a89cfd9c843082ec7c0385480c9af24454",
+      "prior_test_hashes": {
+        "tests/cli/test_python_semantic_parity.py": "sha256-pyast:v2:8ae89b89873b38a7d351c410179084fa63513a6f963fb0933b9636d4d211740a",
+        "tests/integration/test_typescript_parity_projects.py": "sha256-pyast:v2:1d10cfe8f5cbfebc5b45b5229af84f584b4b9c26bb946ab7c782a12af3da284b"
+      },
+      "revised_at": "2026-12-24T00:31:31.251118+00:00",
+      "reason": "Require exact non-indented reference markers and proper RST code block indentation",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T00:31:44.235241+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_typescript_parity_projects.py tests/cli/test_python_semantic_parity.py",
+        "exit_code": 1,
+        "output_tail": "                    ),\n                ],\n                cwd=tmp_path,\n                capture_output=True,\n                text=True,\n                timeout=15,\n            )\n>           assert (\n                result.returncode == 0 and result.stdout.strip() == \"rejected\"\n            ), result.stderr\nE           AssertionError: \nE           assert (0 == 0 and '' == 'rejected'\nE            +  where 0 = CompletedProcess(args=['/home/atomrem/projects/codefrost-dev/maid-runner-ts-semantic/.venv/bin/python3', '-I', '-c', '...arity_project\"]\\ntry: project(\"maximum\")\\nexcept ValueError: print(\"rejected\")\\n'], returncode=0, stdout='', stderr='').returncode\nE             \nE             - rejected)\n\ntests/integration/test_typescript_parity_projects.py:141: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_typescript_parity_projects.py::test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly\n1 failed, 11 passed in 12.34s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_typescript_parity_projects.py:test_checkout_projects_are_independent_of_cwd_and_prior_calls",
+      "tests/integration/test_typescript_parity_projects.py:test_checkout_projects_are_independent_of_cwd_and_prior_calls:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_checkout_projects_are_independent_of_cwd_and_prior_calls:kind=test_function",
+      "tests/integration/test_typescript_parity_projects.py:test_generated_and_withdrawal_bind_distinct_native_contracts",
+      "tests/integration/test_typescript_parity_projects.py:test_generated_and_withdrawal_bind_distinct_native_contracts:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_generated_and_withdrawal_bind_distinct_native_contracts:kind=test_function",
+      "tests/integration/test_typescript_parity_projects.py:test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly",
+      "tests/integration/test_typescript_parity_projects.py:test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly:kind=test_function",
+      "tests/integration/test_typescript_parity_projects.py:test_materialized_projects_pass_real_ordinary_validation_offline",
+      "tests/integration/test_typescript_parity_projects.py:test_materialized_projects_pass_real_ordinary_validation_offline:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_materialized_projects_pass_real_ordinary_validation_offline:kind=test_function",
+      "tests/integration/test_typescript_parity_projects.py:test_maximum_and_plain_preserve_the_four_ordinary_assertions",
+      "tests/integration/test_typescript_parity_projects.py:test_maximum_and_plain_preserve_the_four_ordinary_assertions:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_maximum_and_plain_preserve_the_four_ordinary_assertions:kind=test_function",
+      "tests/integration/test_typescript_parity_projects.py:test_metadata_needs_no_node_and_contains_no_prebuilt_evidence",
+      "tests/integration/test_typescript_parity_projects.py:test_metadata_needs_no_node_and_contains_no_prebuilt_evidence:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_metadata_needs_no_node_and_contains_no_prebuilt_evidence:kind=test_function",
+      "tools/semantic_parity.py:function:typescript_parity_project",
+      "tools/semantic_parity.py:function:typescript_parity_project:arg=scenario:type=str:default=None",
+      "tools/semantic_parity.py:function:typescript_parity_project:kind=function",
+      "tools/semantic_parity.py:function:typescript_parity_project:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_typescript_parity_projects.py"
+      ],
+      "edit": [
+        "tools/semantic_parity.py"
+      ],
+      "read": [
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "manifests/129-01-python-semantic-parity.manifest.yaml",
+        "manifests/131-04-document-typescript-repair-loop.manifest.yaml",
+        "manifests/132-06-replay-typescript-transitions.manifest.yaml",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_python_semantic_parity.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_typescript_parity_projects.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_checkout_projects_are_independent_of_cwd_and_prior_calls",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maximum_and_plain_preserve_the_four_ordinary_assertions",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generated_and_withdrawal_bind_distinct_native_contracts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_metadata_needs_no_node_and_contains_no_prebuilt_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_materialized_projects_pass_real_ordinary_validation_offline",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tools/semantic_parity.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "typescript_parity_project",
+              "args": [
+                {
+                  "name": "scenario",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, str]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "manifests/129-01-python-semantic-parity.manifest.yaml",
+        "manifests/131-04-document-typescript-repair-loop.manifest.yaml",
+        "manifests/132-06-replay-typescript-transitions.manifest.yaml",
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/cli/test_python_semantic_parity.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_python_semantic_parity.py",
+      "tests/integration/test_typescript_parity_projects.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_typescript_parity_projects.py tests/cli/test_python_semantic_parity.py"
+    ],
+    "acceptance_commands": []
+  }
+}

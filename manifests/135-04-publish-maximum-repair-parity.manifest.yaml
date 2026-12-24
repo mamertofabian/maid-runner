@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Publish and execute one maximum repair comparison across Python and TypeScript
 type: feature
-created: '2026-12-24T07:32:37+08:00'
+created: '2026-12-24T00:40:55Z'
 metadata:
-  status: planning
   epic: 135-00-cross-language-verification-adoption
   priority: medium
   tags:
@@ -67,8 +69,7 @@ temptations:
 - risk: Count failures per rule rather than per pair.
   instead: Check all three rule totals and the independent union over the full input grid.
 - risk: Treat a passing replay as final verification.
-  instead: Require the subsequent failed full run, its replacement packet and the later clean run in both
-    languages.
+  instead: Require the subsequent failed full run, its replacement packet and the later clean run in both languages.
 files:
   create:
   - path: tests/docs/test_publish_maximum_repair_parity.py
@@ -99,8 +100,7 @@ files:
       - name: tmp_path
   scope:
   - path: docs/reference/examples.rst
-    reason: Add the executable paired maximum exercise and bounded expected transcript beside the existing
-      repair examples.
+    reason: Add the executable paired maximum exercise and bounded expected transcript beside the existing repair examples.
   - path: docs/semantic-verification.md
     reason: Link the comparison and describe native bounds, approval and distinct-tuple counting.
   - path: docs/agent-retry-protocol.md
@@ -130,5 +130,58 @@ files:
   - tests/cli/test_document_counterexample_repair_loop.py
   - tests/cli/test_document_typescript_repair_loop.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_publish_maximum_repair_parity.py tests/cli/test_document_counterexample_repair_loop.py
-  tests/cli/test_document_typescript_repair_loop.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_publish_maximum_repair_parity.py tests/cli/test_document_counterexample_repair_loop.py tests/cli/test_document_typescript_repair_loop.py
+outcome:
+  status: completed
+  summary: Python and TypeScript ordinary examples passed. Both exhaustive runs checked 65,536 pairs
+    and found 256 violations. Single-case replay passed while 255 violations remained. Complete
+    repair cleared both packets.
+  lessons:
+  - lesson_type: test-design
+    summary: Mutate each ordinary case independently in both languages. Count distinct pairs separately
+      from overlapping rule failures.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Independent enumeration reproduced 256, 255 and zero failures with
+      initial per-rule counts of 256, 255 and 255.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/docs/test_publish_maximum_repair_parity.py
+    - tests/cli/test_document_counterexample_repair_loop.py
+    - tests/cli/test_document_typescript_repair_loop.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-04-publish-maximum-repair-parity.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - sphinx-build
+    - -E
+    - -W
+    - -b
+    - html
+    - /tmp/epic135/build/docs/reference
+    - /tmp/epic135/build/site
+    status: passed
+    summary: Reference built from a fresh copy without warnings.
+  completed_at: '2026-12-24T08:57:11+08:00'

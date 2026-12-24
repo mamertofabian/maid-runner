@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Make stale evidence and independent revalidation visible in a reproducible retry workflow
 type: feature
-created: '2026-12-24T07:32:39+08:00'
+created: '2026-12-24T00:50:15Z'
 metadata:
-  status: planning
   epic: 135-00-cross-language-verification-adoption
   priority: high
   tags:
@@ -93,9 +95,10 @@ files:
       - name: tmp_path
   scope:
   - path: docs/agent-retry-protocol.md
-    reason: Add a tested example of warm verification, passive inspection and the correct action for source,
-      pin or dependency drift.
+    reason: Add a tested example of warm verification, passive inspection and the correct action for source, pin or dependency drift.
   read:
+  - tests/cli/test_artifact_coverage_evidence_cache.py
+  - tests/cli/test_enforce_contract_impact.py
   - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
   - tools/semantic_parity.py
   - docs/semantic-verification.md
@@ -122,6 +125,49 @@ files:
   - tests/cli/test_verify_typescript_impact_reuse.py
   - tests/cli/test_enforce_typescript_contract_impact.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_semantic_evidence_freshness.py
-  tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_verify_typescript_impact_reuse.py
-  tests/cli/test_enforce_typescript_contract_impact.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_semantic_evidence_freshness.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_verify_typescript_impact_reuse.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_artifact_coverage_evidence_cache.py
+outcome:
+  status: completed
+  summary: Observed fresh CLI and Vitest invocations, invalidated source and compiler evidence,
+    test pin failures, conservative graph selection and scoped replay. Both cache regression suites
+    passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Compare changed observations with a new project. Keep persistent coverage reuse separate
+      from repeated live semantic checks.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. An independent change to compiler settings invalidated the report,
+      blocked the live check with zero observations and recovered after restoration.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/integration/test_semantic_evidence_freshness.py
+    - tests/core/test_semantic_imports_and_inventory_reuse.py
+    - tests/cli/test_verify_typescript_impact_reuse.py
+    - tests/cli/test_enforce_typescript_contract_impact.py
+    - tests/cli/test_enforce_contract_impact.py
+    - tests/cli/test_artifact_coverage_evidence_cache.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-06-demonstrate-semantic-evidence-freshness.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T09:12:13+08:00'

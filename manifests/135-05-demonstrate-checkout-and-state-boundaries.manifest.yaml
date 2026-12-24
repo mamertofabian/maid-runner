@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Show the difference between a discount amount, a payable price and a state transition
 type: feature
-created: '2026-12-24T07:32:38+08:00'
+created: '2026-12-24T00:45:52Z'
 metadata:
-  status: planning
   epic: 135-00-cross-language-verification-adoption
   priority: medium
   tags:
@@ -58,8 +60,7 @@ description: |
   the presence of sample text. Build the reference with warnings as errors.
 temptations:
 - risk: Reuse payable price as the discount amount.
-  instead: Evaluate the amount independently and compare payable plus discount to subtotal for all 302
-    cases.
+  instead: Evaluate the amount independently and compare payable plus discount to subtotal for all 302 cases.
 - risk: Hide a threshold miss with an example-test failure.
   instead: Keep the threshold outside the ordinary checks, prove they run and change only the operator.
 - risk: Substitute a return value or standalone utility for the required app check.
@@ -103,6 +104,8 @@ files:
   - path: docs/semantic-verification.md
     reason: Explain the evidence boundaries and link the executable examples.
   read:
+  - maid_runner/core/manifest.py
+  - tests/core/test_bound_svelte_semantic_targets.py
   - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
   - tools/sveltekit_pricing.py
   - manifests/132-06-replay-typescript-transitions.manifest.yaml
@@ -125,5 +128,59 @@ files:
   - tests/cli/test_replay_typescript_transitions.py
   - tests/docs/test_document_sveltekit_verification_boundaries.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_checkout_and_state_boundaries.py tests/cli/test_replay_typescript_transitions.py
-  tests/docs/test_document_sveltekit_verification_boundaries.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_checkout_and_state_boundaries.py tests/cli/test_replay_typescript_transitions.py tests/docs/test_document_sveltekit_verification_boundaries.py tests/core/test_bound_svelte_semantic_targets.py
+outcome:
+  status: completed
+  summary: Executed the two discount projects. A single threshold error escaped all three examples,
+    failed one of 302 cases and disappeared on source repair. The separate withdrawal and Kit exercises
+    also passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Compare all native amounts with the independent price grid. The redacted count alone
+      cannot locate the faulty pair.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Independent Node comparison identified only member 100. The state control
+      reproduced six, five and zero preservation failures.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/docs/test_checkout_and_state_boundaries.py
+    - tests/cli/test_replay_typescript_transitions.py
+    - tests/docs/test_document_sveltekit_verification_boundaries.py
+    - tests/core/test_bound_svelte_semantic_targets.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-05-demonstrate-checkout-and-state-boundaries.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - sphinx-build
+    - -E
+    - -W
+    - -b
+    - html
+    - /tmp/epic135/build/docs/reference
+    - /tmp/epic135/build/site
+    status: passed
+    summary: Reference built from a fresh copy without warnings.
+  completed_at: '2026-12-24T08:55:38+08:00'

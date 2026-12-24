@@ -152,3 +152,91 @@ Its failed IDs cover only that selection. A changed final state can yield
 requires a complete recheck. Rerun the original gate after every repair,
 use only the replacement packet and keep the existing five-attempt limit.
 Escalate loss of approval, unexpected dependency drift or a scope change.
+
+## Compare maximum repairs in Python and TypeScript
+
+One repaired maximum case can pass replay while 255 pairs still fail. Keep raw observations private and run the complete approved gate after every repair. See the [executable comparison](reference/examples.rst#maximum-repair-parity).
+
+## Retry a mixed verification after input drift
+
+Run the following with `uv run python` in a trusted, provisioned checkout
+after `npm ci`. This example changes a branch in a six-pair domain.
+It uses an external private report for passive inspection. Each live run starts Vitest and the semantic worker, including the
+unchanged second run. The per-run validation command cache does not
+persist between invocations. Exercise persistent Python coverage and
+knockout evidence separately with these checkout commands.
+
+~~~sh
+uv run python -m pytest -q tests/cli/test_artifact_coverage_evidence_cache.py
+uv run python -m pytest -q tests/cli/test_enforce_contract_impact.py::test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider
+~~~
+
+If a test pin changes, stop for renewed approval. On a package,
+compiler or dependency change, repeat assessment and follow its current
+recommendation, including wider checks for uncertain resolution.
+Use an approved packet for a narrow reproduction only. The full gate
+must still pass before handoff.
+
+<!-- retry-freshness -->
+~~~python
+import json, os, shutil, subprocess, tempfile
+from pathlib import Path
+from tools.semantic_parity import mixed_parity_project
+
+owner = "manifests/math.manifest.yaml"
+
+def cli(root, code, *args):
+    p = subprocess.run(["maid", *args], cwd=root, capture_output=True,
+                       env=dict(os.environ, npm_config_offline="true"), timeout=90)
+    if p.returncode != code:
+        raise RuntimeError((args[0], p.returncode, code))
+    if "--json" in args:
+        return json.loads(p.stdout)
+
+def prepare(root):
+    for name, text in mixed_parity_project().items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    shutil.copytree("node_modules", root / "node_modules", symlinks=True,
+                    ignore=shutil.ignore_patterns(".vite*", ".cache"))
+    for manifest, target, red in [
+        (owner, "src/math.ts", "export function maximum(a:number,b:number):number{return -1;}"),
+        ("manifests/z.manifest.yaml", "calc.py", "def maximum(a:int,b:int)->int:return -1\n")
+    ]:
+        source = root / target
+        good = source.read_text().replace("!== 42", "!== 41")
+        source.write_text(red)
+        cli(root, 0, "plan", "lock", manifest)
+        source.write_text(good)
+
+def verify(root, code, packet=None):
+    extra = ["--packet", str(packet)] if packet else []
+    return cli(root, code, "verify", "--no-changed-scope", "--keep-going",
+               "--summary", "--obligations", owner, "--json",
+               "--require-red-evidence", "--require-plan-lock", *extra)
+
+def inspect(root, report, code):
+    return cli(root, code, "obligations", owner, "--report", str(report), "--json")
+
+def show(report):
+    [check] = [c for c in report["obligations"]["semantic_checks"] if c["manifest_path"] == owner]
+    print(check["evidence"]["status"])
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d) / "demo"
+        prepare(root)
+        show(verify(root, 0))
+        warm = verify(root, 0)
+        show(warm)
+        report = Path(d) / "view.json"
+        report.write_text(json.dumps(warm))
+        print(inspect(root, report, 0)["obligations"]["inspection"])
+        target = root / "src/math.ts"
+        before = target.read_text()
+        target.write_text(before.replace("!== 41", "!== 42"))
+        show(verify(root, 1))
+        target.write_text(before)
+        show(verify(root, 0))
+~~~

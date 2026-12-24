@@ -1,11 +1,13 @@
 # manifest-kind: implementation
-# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Compare source and installed handoffs across Python, TypeScript, mixed and SvelteKit projects
 type: feature
-created: '2026-12-24T07:32:36+08:00'
+created: '2026-12-24T00:34:56Z'
 metadata:
-  status: planning
   epic: 135-00-cross-language-verification-adoption
   priority: high
   tags:
@@ -67,8 +69,7 @@ description: |
   Do not treat unavailable optional tooling as conformance.
 temptations:
 - risk: Compare two equally incorrect summaries.
-  instead: Assert the expected owners, independent trust and status of every mandatory gate before comparing
-    distributions.
+  instead: Assert the expected owners, independent trust and status of every mandatory gate before comparing distributions.
 - risk: Mask an unsupported TS requirement behind another failure.
   instead: Enable runtime and knockout separately after the ordinary and property controls pass.
 - risk: Pass fixture setup as evidence of installed behavior.
@@ -117,6 +118,9 @@ files:
       args: []
       returns: dict[str, str]
   read:
+  - tests/cli/test_verify_sveltekit_pricing_leaf.py
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/integration/test_semantic_installation_profiles.py
   - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
   - tools/check_semantic_installation.py
   - tools/sveltekit_pricing.py
@@ -149,5 +153,50 @@ files:
   - tests/cli/test_enforce_typescript_contract_impact.py
   - tests/cli/test_enforce_sveltekit_consumer_handoff.py
 validate:
-- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_cross_language_handoffs.py tests/test_strict_coverage_migration_docs.py
-  tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_sveltekit_consumer_handoff.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_cross_language_handoffs.py tests/test_strict_coverage_migration_docs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_semantic_installation_profiles.py tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py
+outcome:
+  status: completed
+  summary: Compared the checkout and full wheel in distinct projects. Both reproduced the scoped
+    TypeScript failure and repair, kept Python evidence separate, rejected unsupported runtime and
+    knockout claims, and enforced the Kit consumer gate.
+  lessons:
+  - lesson_type: test-design
+    summary: Use independent red locks, local packets and runner-specific reports in every project.
+      Compare normalized status only after checking owner and source identities.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Review confirmed separate installation origins, intact shared profile
+      pins and a reproducible checkpoint.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/integration/test_cross_language_handoffs.py
+    - tests/test_strict_coverage_migration_docs.py
+    - tests/cli/test_enforce_typescript_contract_impact.py
+    - tests/cli/test_enforce_sveltekit_consumer_handoff.py
+    - tests/integration/test_semantic_installation_profiles.py
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/cli/test_verify_sveltekit_pricing_leaf.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-03-verify-cross-language-handoffs.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T09:42:52+08:00'
