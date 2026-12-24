@@ -1,0 +1,192 @@
+{
+  "manifest_path": "manifests/macos-parallel-testing.manifest.yaml",
+  "manifest_hash": "sha256-contract:5356a3535f9fe9b378cf65679bf1ab3f173c470817399e97f8c8ddfd686df90e",
+  "test_hashes": {
+    "tests/core/test_macos_parallel_testing.py": "sha256-pyast:v2:d4a469411ce43ac9dace9bd29ef93cc87846ab7284a07090b1af77d0773b4668"
+  },
+  "created_at": "2026-12-24T07:41:13.606346+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:dc259f1c3585d24ef318d7547f6b59c8bd6e0907f0894130ea68cc1bbc863de9",
+      "prior_test_hashes": {
+        "tests/core/test_macos_parallel_testing.py": "sha256-pyast:v2:d4a469411ce43ac9dace9bd29ef93cc87846ab7284a07090b1af77d0773b4668",
+        "tests/core/test_artifact_coverage_fallback_workers.py": "sha256-pyast:v2:58209da5bac256e1da44871ab1a283a0fea3560f2403a95a490481e8eb89b6b8",
+        "tests/core/test_macos_single_process_evidence.py": "sha256-pyast:v2:a590f3983d0bcbd350cc7e285acb4614434e08016924c6ff5a399caeb761b3f4"
+      },
+      "revised_at": "2026-12-24T07:41:18.020504+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/macos-parallel-testing.manifest.yaml -> manifests/macos-parallel-testing.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6e441706058f17d62105772422f79fbed1719001c53d342cd2723a881019c995",
+      "prior_test_hashes": {
+        "tests/core/test_macos_parallel_testing.py": "sha256-pyast:v2:d4a469411ce43ac9dace9bd29ef93cc87846ab7284a07090b1af77d0773b4668",
+        "tests/core/test_artifact_coverage_fallback_workers.py": "sha256-pyast:v2:58209da5bac256e1da44871ab1a283a0fea3560f2403a95a490481e8eb89b6b8",
+        "tests/core/test_macos_single_process_evidence.py": "sha256-pyast:v2:a590f3983d0bcbd350cc7e285acb4614434e08016924c6ff5a399caeb761b3f4"
+      },
+      "revised_at": "2026-12-24T07:42:43.006620+00:00",
+      "reason": "List the executing suite only. Imported fixtures are owned and executed by their original manifests. E230 treats them as additional test commands.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [
+          "read:tests/core/test_artifact_coverage_fallback_workers.py",
+          "read:tests/core/test_macos_single_process_evidence.py"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T07:42:47.634304+00:00",
+    "commands": [
+      {
+        "command": "python -m pytest -q tests/core/test_macos_parallel_testing.py",
+        "exit_code": 1,
+        "output_tail": "            2,\n        )\n        assert not result.serial_fallback_identities, result.results\n>       assert [call[0] for call in executor.calls] == [(\"-q\", \"tests\")]\nE       AssertionError: assert [('-q', 'test... 'loadscope')] == [('-q', 'tests')]\nE         \nE         At index 0 diff: ('-q', 'tests', '-n', '2', '--dist', 'loadscope') != ('-q', 'tests')\nE         Use -v to get more diff\n\ntests/core/test_macos_parallel_testing.py:180: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_macos_parallel_testing.py::test_cpu_defaults_and_overrides[None-1]\nFAILED tests/core/test_macos_parallel_testing.py::test_cpu_defaults_and_overrides[3-3]\nFAILED tests/core/test_macos_parallel_testing.py::test_cpu_defaults_and_overrides[16-8]\nFAILED tests/core/test_macos_parallel_testing.py::test_other_platform_and_validation\nFAILED tests/core/test_macos_parallel_testing.py::test_independent_commands\nFAILED tests/core/test_macos_parallel_testing.py::test_darwin_lanes_and_history\nFAILED tests/core/test_macos_parallel_testing.py::test_material_change_replays_in_order\nFAILED tests/core/test_macos_parallel_testing.py::test_directory_stays_single_process\n8 failed, 1 passed, 1 skipped in 4.34s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=executor:type=RuntimeCommandExecutor:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=identities:type=Sequence[RuntimeCommandIdentity]:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=jobs:type=int:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=max_processes:type=int:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=project_root:type=Path:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=snapshot_backend:type=ProjectSnapshotBackend:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:arg=target_files:type=Mapping[RuntimeCommandIdentity, set[str]]:default=None",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:kind=function",
+      "maid_runner/core/_artifact_coverage_fallback_worker.py:function:run_isolated_artifact_coverage_fallbacks:returns=ArtifactCoverageFallbackRun",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.macos_parallel",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.macos_parallel:kind=attribute",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.macos_parallel:of=TestExecutionConfig",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.macos_parallel:type=bool",
+      "maid_runner/core/config.py:function:load_config",
+      "maid_runner/core/config.py:function:load_config:arg=project_root:type=Union[str, Path]:default=None",
+      "maid_runner/core/config.py:function:load_config:kind=function",
+      "maid_runner/core/config.py:function:load_config:returns=MaidConfig"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "maid_runner/core/_artifact_coverage_fallback_worker.py",
+        "maid_runner/core/config.py"
+      ],
+      "read": [
+        "maid_runner/core/_pytest_parallelism.py",
+        "tests/core/test_macos_parallel_testing.py"
+      ],
+      "scope": [
+        "docs/plans/macos-parallel-testing.md",
+        "maid_runner/core/test_runner.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "maid_runner/core/config.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "load_config",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Union[str, Path]"
+                }
+              ],
+              "returns": "MaidConfig"
+            },
+            {
+              "kind": "attribute",
+              "name": "macos_parallel",
+              "of": "TestExecutionConfig",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/_artifact_coverage_fallback_worker.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "run_isolated_artifact_coverage_fallbacks",
+              "args": [
+                {
+                  "name": "identities",
+                  "type": "Sequence[RuntimeCommandIdentity]"
+                },
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "target_files",
+                  "type": "Mapping[RuntimeCommandIdentity, set[str]]"
+                },
+                {
+                  "name": "snapshot_backend",
+                  "type": "ProjectSnapshotBackend"
+                },
+                {
+                  "name": "executor",
+                  "type": "RuntimeCommandExecutor"
+                },
+                {
+                  "name": "jobs",
+                  "type": "int"
+                },
+                {
+                  "name": "max_processes",
+                  "type": "int"
+                }
+              ],
+              "returns": "ArtifactCoverageFallbackRun"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_macos_parallel_testing.py",
+        "maid_runner/core/_pytest_parallelism.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/test_runner.py",
+          "reason": "Keep independent pytest commands available to the bounded scheduler."
+        },
+        {
+          "path": "docs/plans/macos-parallel-testing.md",
+          "reason": "Document configuration, measurements and limits."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_macos_parallel_testing.py"
+    ],
+    "validate_commands": [
+      "python -m pytest -q tests/core/test_macos_parallel_testing.py"
+    ],
+    "acceptance_commands": []
+  }
+}

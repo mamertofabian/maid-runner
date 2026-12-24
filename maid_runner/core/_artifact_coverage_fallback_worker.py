@@ -10,11 +10,14 @@ import re
 import threading
 import ctypes
 import struct
+import sys
+import stat
+import time
 from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 
 from maid_runner.core._knockout_snapshot import ProjectSnapshotBackend
 from maid_runner.core._knockout_worker import resolve_knockout_process_cost
@@ -29,7 +32,11 @@ from maid_runner.core._runtime_command_executor import (
 from maid_runner.core.knockout import _harness_error
 from maid_runner.core.config import load_config
 from maid_runner.core.result import ValidationError
-from maid_runner.core.runtime_evidence import RuntimeCommandIdentity
+from maid_runner.core.runtime_evidence import RuntimeCommandIdentity, _content_digest
+from maid_runner.core._pytest_parallelism import (
+    load_pytest_timing_history,
+    record_pytest_timing_history,
+)
 
 
 _NON_MATERIAL_PARTS = frozenset(
@@ -102,7 +109,7 @@ def run_isolated_artifact_coverage_fallbacks(
                 identity.command,
                 root,
                 max_processes,
-                optimize=jobs > 1,
+                optimize=jobs > 1 and sys.platform != "darwin",
                 capability_cache=capability_cache,
                 nested_work_cache=nested_work_cache,
             )
@@ -127,11 +134,20 @@ def run_isolated_artifact_coverage_fallbacks(
                 )
             unsafe = True
 
+    timings = {}
+    history = {}
+    timing_key = None
+    if sys.platform == "darwin" and jobs > 1 and len(prepared) > 1:
+        timing_key, history = _lane_history(root, prepared)
     file_work_cache: dict[Path, int] = {}
     work = sorted(
         prepared,
-        key=lambda item: _estimated_command_work(
-            item[2], root, file_work_cache, nested_work_cache
+        key=lambda item: (
+            history[item[0]]
+            if history
+            else _estimated_command_work(
+                item[2], root, file_work_cache, nested_work_cache
+            )
         )
         / item[-1],
         reverse=True,
@@ -148,6 +164,8 @@ def run_isolated_artifact_coverage_fallbacks(
         )
     )
     lane_count = min(jobs, len(prepared))
+    if sys.platform == "darwin":
+        lane_count = min(lane_count, max_processes)
     process_budget = _ProcessBudget(max_processes)
     with ThreadPoolExecutor(max_workers=lane_count or 1) as pool:
         futures = tuple(
@@ -161,6 +179,7 @@ def run_isolated_artifact_coverage_fallbacks(
                 executor,
                 lane_index,
                 process_budget,
+                timings,
             )
             for lane_index in range(lane_count)
         )
@@ -196,7 +215,29 @@ def run_isolated_artifact_coverage_fallbacks(
     final = tuple(result for result in results if result is not None)
     # Preserve deterministic chain/command order for serial replay.
     serial = ordered if unsafe else tuple(i for i in ordered if i in red_identities)
+    if timing_key and not serial and len(timings) == len(prepared):
+        try:
+            record_pytest_timing_history(root, *timing_key, timings)
+        except (OSError, ValueError):
+            pass  # Scheduling hints cannot invalidate execution evidence.
     return ArtifactCoverageFallbackRun(final, serial)
+
+
+def _command_key(command: tuple[str, ...]) -> str:
+    return hashlib.sha256(repr(command).encode()).hexdigest()
+
+
+def _lane_history(root, prepared):
+    keys = {item[0]: _command_key(item[2]) for item in prepared}
+    group = _command_key(("darwin-coverage-v1", *sorted(keys.values())))
+    try:
+        key = (group, _content_digest(root))
+        history = load_pytest_timing_history(root, *key).history
+    except (OSError, ValueError, RuntimeError, OverflowError):
+        return None, {}
+    if history and set(keys.values()) == set(history.durations_ms):
+        return key, {i: history.durations_ms[k] for i, k in keys.items()}
+    return key, {}
 
 
 def _execute_lane(
@@ -208,14 +249,22 @@ def _execute_lane(
     executor: RuntimeCommandExecutor,
     lane_index: int,
     process_budget,
+    timings,
 ):
     try:
         with snapshot_backend.create(
             root, required, f"artifact-coverage-lane-{lane_index:03d}"
         ) as snapshot:
             snapshot_root = Path(snapshot.root).resolve()
-            baseline = _material_state(snapshot_root)
-            with _MaterialChangeJournal(snapshot_root) as journal:
+            portable = sys.platform == "darwin"
+            baseline = (
+                _portable_state(snapshot_root)
+                if portable
+                else _material_state(snapshot_root)
+            )
+            with (
+                nullcontext() if portable else _MaterialChangeJournal(snapshot_root)
+            ) as journal:
                 completed = []
                 while True:
                     with work_lock:
@@ -223,6 +272,8 @@ def _execute_lane(
                     if item is None:
                         return tuple(completed)
                     index, identities, command, targets, cost = item
+                    if portable:
+                        started = time.monotonic()
                     completed.append(
                         (
                             index,
@@ -244,6 +295,10 @@ def _execute_lane(
                             ),
                         )
                     )
+                    if portable:
+                        elapsed = (time.monotonic() - started) * 1000
+                        with work_lock:
+                            timings[_command_key(command)] = elapsed
     except Exception as exc:
         failed = []
         while True:
@@ -274,7 +329,8 @@ def _execute_in_snapshot(
         str((snapshot_root / _relative_to_root(root, path)).resolve())
         for path in source_targets
     }
-    journal.clear()
+    if journal is not None:
+        journal.clear()
     command_run = _execute_with_snapshot_environment(
         executor,
         command,
@@ -283,7 +339,17 @@ def _execute_in_snapshot(
         environment_overrides,
         environment_removals,
     )
-    writes = _material_writes(snapshot_root, baseline, journal.changed_paths())
+    if journal is None:
+        current = _portable_state(snapshot_root)
+        writes = tuple(
+            sorted(
+                path
+                for path in baseline.keys() | current.keys()
+                if baseline.get(path) != current.get(path)
+            )
+        )
+    else:
+        writes = _material_writes(snapshot_root, baseline, journal.changed_paths())
     normalized_data = {}
     for path, data in command_run.execution_data.items():
         if _owned_coverage_helper_path(path):
@@ -350,6 +416,33 @@ def _execute_with_snapshot_environment(
             command, target_files, root, timeout, overrides, removals
         )
     return executor.execute(command, target_files, root, timeout)
+
+
+def _portable_state(root: Path) -> dict[str, str]:
+    """Compare complete Darwin lane inputs without following directory links."""
+    state = {".": str(root.lstat().st_mode)}
+    pending = [root]
+    while pending:
+        for path in pending.pop().iterdir():
+            relative = path.relative_to(root).as_posix()
+            if _is_non_material(relative):
+                continue
+            mode = path.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                value = os.readlink(path)
+            elif stat.S_ISDIR(mode):
+                pending.append(path)
+                value = ""
+            elif stat.S_ISREG(mode):
+                digest = hashlib.sha256()
+                with path.open("rb") as stream:
+                    for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                value = digest.hexdigest()
+            else:
+                raise ValueError(f"Unsupported snapshot entry: {relative}")
+            state[relative] = f"{mode}:{value}"
+    return state
 
 
 def _material_state(root: Path) -> dict[str, str]:

@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import importlib.metadata
 import math
+import os
+import sys
 from pathlib import Path
 from pathlib import PureWindowsPath
 import re
@@ -112,8 +114,11 @@ class TestExecutionConfig:
     parallel_without_history: bool = False
     command_jobs: int = 1
     max_processes: int = 1
+    macos_parallel: bool = False
 
     def __post_init__(self) -> None:
+        if not isinstance(self.macos_parallel, bool):
+            raise ValueError("test_execution.macos_parallel must be boolean")
         workers = self.pytest_workers
         if isinstance(workers, bool) or not isinstance(workers, (int, str)):
             raise ValueError("test_execution.pytest_workers must be positive or auto")
@@ -305,16 +310,19 @@ def load_config(project_root: Union[str, Path]) -> MaidConfig:
     distribution_approvals = _parse_distribution_fixture_lifecycle_approvals(
         artifact_coverage.get("distribution_fixture_lifecycle_approvals", ())
     )
+    test_execution_config = _parse_test_execution(data.get("test_execution", {}))
+    default_jobs = _macos_jobs(
+        test_execution_config.macos_parallel, test_execution_config.max_processes
+    )
     artifact_coverage_config = ArtifactCoverageConfig(
         timeout_seconds=raw_artifact_coverage_timeout,
-        fallback_jobs=artifact_coverage.get("fallback_jobs", 1),
+        fallback_jobs=artifact_coverage.get("fallback_jobs", default_jobs),
         evidence_mode=artifact_coverage.get("evidence_mode", "exact"),
         fixture_lifecycle_approvals=approvals,
         distribution_fixture_lifecycle_approvals=distribution_approvals,
     )
-    test_execution_config = _parse_test_execution(data.get("test_execution", {}))
     knockout_execution_config = _parse_knockout_execution(
-        data.get("knockout_execution", {})
+        data.get("knockout_execution", {}), default_jobs
     )
     if knockout_execution_config.jobs > test_execution_config.max_processes:
         raise ValueError(
@@ -364,9 +372,11 @@ def _parse_typescript_return_contracts(raw: object) -> TypeScriptReturnContracts
     )
 
 
-def _parse_knockout_execution(raw: object) -> KnockoutExecutionConfig:
+def _parse_knockout_execution(
+    raw: object, default_jobs: int
+) -> KnockoutExecutionConfig:
     if raw is None:
-        return KnockoutExecutionConfig()
+        return KnockoutExecutionConfig(jobs=default_jobs)
     if not isinstance(raw, dict):
         raise ValueError("knockout_execution must be a mapping")
     unknown = set(raw) - {"jobs"}
@@ -374,7 +384,7 @@ def _parse_knockout_execution(raw: object) -> KnockoutExecutionConfig:
         raise ValueError(
             f"knockout_execution contains unknown keys: {', '.join(sorted(unknown))}"
         )
-    return KnockoutExecutionConfig(jobs=raw.get("jobs", 1))
+    return KnockoutExecutionConfig(jobs=raw.get("jobs", default_jobs))
 
 
 def _parse_fixture_lifecycle_approvals(
@@ -536,6 +546,12 @@ def _parse_distribution_fixture_lifecycle_approvals(
     return tuple(approvals)
 
 
+def _macos_jobs(enabled: bool, budget: int) -> int:
+    if sys.platform != "darwin" or not enabled or not isinstance(budget, int):
+        return 1
+    return min(os.cpu_count() or 1, budget)
+
+
 def _parse_test_execution(raw: object) -> TestExecutionConfig:
     if raw is None:
         return TestExecutionConfig()
@@ -547,6 +563,7 @@ def _parse_test_execution(raw: object) -> TestExecutionConfig:
         "accepted_pytest_worker_counts",
         "parallel_threshold_seconds",
         "parallel_without_history",
+        "macos_parallel",
         "command_jobs",
         "max_processes",
     }
@@ -558,14 +575,18 @@ def _parse_test_execution(raw: object) -> TestExecutionConfig:
     raw_counts = raw.get("accepted_pytest_worker_counts", ())
     if not isinstance(raw_counts, (list, tuple)):
         raise ValueError("test_execution.accepted_pytest_worker_counts must be a list")
+    enabled = raw.get("macos_parallel", False)
+    budget = raw.get("max_processes", _macos_jobs(enabled, 8))
+    jobs = _macos_jobs(enabled, budget) if raw.get("pytest_workers", 1) == 1 else 1
     return TestExecutionConfig(
+        macos_parallel=enabled,
         pytest_workers=raw.get("pytest_workers", 1),
         pytest_dist_mode=raw.get("pytest_dist_mode", "loadscope"),
         accepted_pytest_worker_counts=tuple(raw_counts),
         parallel_threshold_seconds=raw.get("parallel_threshold_seconds", 30.0),
         parallel_without_history=raw.get("parallel_without_history", False),
-        command_jobs=raw.get("command_jobs", 1),
-        max_processes=raw.get("max_processes", 1),
+        command_jobs=raw.get("command_jobs", jobs),
+        max_processes=budget,
     )
 
 

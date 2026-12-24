@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from concurrent.futures import Future, ThreadPoolExecutor
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Union
 
+from maid_runner.core.config import load_config
 from maid_runner.core.chain import (
     _enter_manifest_chain_cache_scope,
     _exit_manifest_chain_cache_scope,
@@ -339,6 +341,12 @@ def _run_implementation_commands(
             list[tuple[tuple[str, ...], str]],
         ] = {}
         sequential_impl_commands: list[tuple[tuple[str, ...], str]] = []
+        keep_pytest_commands = (
+            sys.platform == "darwin"
+            and jobs > 1
+            and not fail_fast
+            and load_config(project_root).test_execution.macos_parallel
+        )
         for cmd, slug in impl_commands_with_slug:
             group_key = _batch_group_key(
                 cmd,
@@ -346,7 +354,7 @@ def _run_implementation_commands(
                 resolve_command=_resolve_command,
                 is_uv_project=_is_uv_project,
             )
-            if group_key is None:
+            if group_key is None or (keep_pytest_commands and group_key[0] == "pytest"):
                 sequential_impl_commands.append((cmd, slug))
                 continue
             _, prefix, options = group_key
