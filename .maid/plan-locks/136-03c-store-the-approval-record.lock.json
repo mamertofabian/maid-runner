@@ -1,0 +1,930 @@
+{
+  "manifest_path": "manifests/136-03c-store-the-approval-record.manifest.yaml",
+  "manifest_hash": "sha256-contract:2c36e4072dc9c3713a1b3bb2e591cff681c9581ca2125d2c0bcb025255c16430",
+  "test_hashes": {
+    "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b",
+    "tests/orchestration/test_approval.py": "sha256-pyast:v2:1bd70a6767098f99e8a067ca9f7715f9a8043880706e0b0832735c57d4b982b9",
+    "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+  },
+  "created_at": "2026-12-24T14:01:12.793724+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e8b8f200d5efa8a14831028a313edc2fef14190dd689fdaeca7d37ae436c7b24",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b",
+        "tests/orchestration/test_approval.py": "sha256-pyast:v2:bddae02b8f7ee3be3e8d86a67db10ae0904307d2249ade26ed430d6efe04ce0f",
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T14:01:21.168534+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-03c-store-the-approval-record.manifest.yaml -> manifests/136-03c-store-the-approval-record.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-03c-store-the-approval-record.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-03c-store-the-approval-record.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7dc9dbc0efd87f050419065688c3d02b71deda861986c95ad586efbefff85222",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b",
+        "tests/orchestration/test_approval.py": "sha256-pyast:v2:bddae02b8f7ee3be3e8d86a67db10ae0904307d2249ade26ed430d6efe04ce0f",
+        "tests/orchestration/test_run_model_and_boundary.py": "sha256-pyast:v2:4914166db9c7851a9cfdc3b293a53b166ed1b8a88af4d5140380df91ad319895"
+      },
+      "revised_at": "2026-12-24T14:10:21.235668+00:00",
+      "reason": "Implementation review found a race for readers and a lax comparison; add tests and wording",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_approval.py:test_amendment_cannot_swap_values_that_only_python_calls_equal",
+          "tests/orchestration/test_approval.py:test_amendment_cannot_swap_values_that_only_python_calls_equal:kind=test_function",
+          "tests/orchestration/test_approval.py:test_reader_never_gets_a_withdrawn_approval_while_a_driver_writes",
+          "tests/orchestration/test_approval.py:test_reader_never_gets_a_withdrawn_approval_while_a_driver_writes:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T14:10:29.855662+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_approval.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[/etc/passwd]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a/../run.json]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a//b]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a/]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[.hidden]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a/.hidden]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a\\\\b]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a b]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[a\\n]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[None]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[run.json]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[events.jsonl]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[driver.lock]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[RUN.JSON]\nFAILED tests/orchestration/test_approval.py::test_unsafe_or_reserved_file_name_is_refused[run.json/x]\nFAILED tests/orchestration/test_approval.py::test_run_file_needs_ownership_bytes_and_an_intact_run\nFAILED tests/orchestration/test_approval.py::test_run_file_cannot_be_written_after_ownership_ends\nFAILED tests/orchestration/test_approval.py::test_failed_write_keeps_the_old_file_and_leaves_nothing_behind\nFAILED tests/orchestration/test_approval.py::test_new_file_and_its_folders_are_synced_to_disk\n============================= 115 failed in 0.87s ==============================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_store.py -v",
+        "exit_code": 0,
+        "output_tail": "tests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-drafts_committed] PASSED [ 87%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-driver_live] PASSED [ 87%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[None-delivery_conditions_met] PASSED [ 88%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-approval_current] PASSED [ 89%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-drafts_committed] PASSED [ 90%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-driver_live] PASSED [ 90%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[0-delivery_conditions_met] PASSED [ 91%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-approval_current] PASSED [ 92%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-drafts_committed] PASSED [ 93%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-driver_live] PASSED [ 93%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_real_booleans[1-delivery_conditions_met] PASSED [ 94%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[None] PASSED [ 95%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[feedback_given] PASSED [ 96%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[conditions2] PASSED [ 96%]\ntests/orchestration/test_run_store.py::test_run_facts_accept_only_a_frozen_set_of_conditions[conditions3] PASSED [ 97%]\ntests/orchestration/test_run_store.py::test_run_position_refuses_text_in_place_of_enums PASSED [ 98%]\ntests/orchestration/test_run_store.py::test_advance_refuses_text_in_place_of_enums PASSED [ 99%]\ntests/orchestration/test_run_store.py::test_run_plan_refuses_values_that_are_not_tuples_of_text PASSED [100%]\n\n============================= 132 passed in 3.39s ==============================",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v",
+        "exit_code": 0,
+        "output_tail": "tests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[from .. import orchestration-daemon] PASSED [ 84%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-core] PASSED [ 85%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-validators] PASSED [ 86%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-graph] PASSED [ 87%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-coherence] PASSED [ 88%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[def lazy():\\n    from maid_runner.orchestration import run_model-daemon] PASSED [ 89%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-core] PASSED [ 90%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-validators] PASSED [ 91%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-graph] PASSED [ 91%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-coherence] PASSED [ 92%]\ntests/orchestration/test_run_model_and_boundary.py::test_injected_core_import_is_reported[import importlib\\nimportlib.import_module('maid_runner.orchestration')-daemon] PASSED [ 93%]\ntests/orchestration/test_run_model_and_boundary.py::test_run_model_performs_no_io_and_uses_only_pure_modules PASSED [ 94%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/ROADMAP.md-present0-absent0] PASSED [ 95%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/maid-philosophy-and-vision.md-present1-absent1] PASSED [ 96%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/agent-retry-protocol.md-present2-absent2] PASSED [ 97%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[AGENTS.md-present3-absent3] PASSED [ 98%]\ntests/orchestration/test_run_model_and_boundary.py::test_documents_state_the_new_boundary[docs/draft-manifest-workflow.md-present4-absent4] PASSED [ 99%]\ntests/orchestration/test_run_model_and_boundary.py::test_packaged_workflow_document_matches_the_source PASSED [100%]\n\n============================= 112 passed in 0.77s ==============================",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-03c-store-the-approval-record.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/approval.py:attribute:Approval.acknowledged_paths",
+      "maid_runner/orchestration/approval.py:attribute:Approval.acknowledged_paths:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.acknowledged_paths:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.acknowledged_paths:type=tuple[str, ...]",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_at",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_at:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_at:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_at:type=str",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_by",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_by:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_by:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.approved_by:type=str",
+      "maid_runner/orchestration/approval.py:attribute:Approval.base_commit",
+      "maid_runner/orchestration/approval.py:attribute:Approval.base_commit:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.base_commit:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.base_commit:type=str",
+      "maid_runner/orchestration/approval.py:attribute:Approval.check_commands",
+      "maid_runner/orchestration/approval.py:attribute:Approval.check_commands:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.check_commands:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.check_commands:type=tuple[tuple[str, ...], ...]",
+      "maid_runner/orchestration/approval.py:attribute:Approval.commits_granted",
+      "maid_runner/orchestration/approval.py:attribute:Approval.commits_granted:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.commits_granted:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.commits_granted:type=bool",
+      "maid_runner/orchestration/approval.py:attribute:Approval.contracts",
+      "maid_runner/orchestration/approval.py:attribute:Approval.contracts:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.contracts:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.contracts:type=tuple[ApprovedContract, ...]",
+      "maid_runner/orchestration/approval.py:attribute:Approval.epic",
+      "maid_runner/orchestration/approval.py:attribute:Approval.epic:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.epic:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.epic:type=ApprovedContract | None",
+      "maid_runner/orchestration/approval.py:attribute:Approval.limits",
+      "maid_runner/orchestration/approval.py:attribute:Approval.limits:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.limits:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.limits:type=RunLimits",
+      "maid_runner/orchestration/approval.py:attribute:Approval.plan",
+      "maid_runner/orchestration/approval.py:attribute:Approval.plan:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.plan:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.plan:type=RunPlan",
+      "maid_runner/orchestration/approval.py:attribute:Approval.reason",
+      "maid_runner/orchestration/approval.py:attribute:Approval.reason:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.reason:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.reason:type=ApprovalReason",
+      "maid_runner/orchestration/approval.py:attribute:Approval.role_settings",
+      "maid_runner/orchestration/approval.py:attribute:Approval.role_settings:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.role_settings:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.role_settings:type=dict[str, Any]",
+      "maid_runner/orchestration/approval.py:attribute:Approval.setup_commands",
+      "maid_runner/orchestration/approval.py:attribute:Approval.setup_commands:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.setup_commands:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.setup_commands:type=tuple[tuple[str, ...], ...]",
+      "maid_runner/orchestration/approval.py:attribute:Approval.terminal",
+      "maid_runner/orchestration/approval.py:attribute:Approval.terminal:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:Approval.terminal:of=Approval",
+      "maid_runner/orchestration/approval.py:attribute:Approval.terminal:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CONTRACT_CHANGE",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CONTRACT_CHANGE:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CONTRACT_CHANGE:of=ApprovalReason",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CONTRACT_CHANGE:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CRITICAL_PATHS",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CRITICAL_PATHS:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CRITICAL_PATHS:of=ApprovalReason",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.CRITICAL_PATHS:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.EXTRA_ATTEMPTS",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.EXTRA_ATTEMPTS:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.EXTRA_ATTEMPTS:of=ApprovalReason",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.EXTRA_ATTEMPTS:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.LIMITS",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.LIMITS:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.LIMITS:of=ApprovalReason",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.LIMITS:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.PLAN",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.PLAN:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.PLAN:of=ApprovalReason",
+      "maid_runner/orchestration/approval.py:attribute:ApprovalReason.PLAN:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.after_promotion",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.after_promotion:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.after_promotion:of=ApprovedContract",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.after_promotion:type=bool",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.contract",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.contract:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.contract:of=ApprovedContract",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.contract:type=dict[str, Any]",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.draft_path",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.draft_path:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.draft_path:of=ApprovedContract",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.draft_path:type=str",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.promoted_path",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.promoted_path:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.promoted_path:of=ApprovedContract",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.promoted_path:type=str | None",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.slug",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.slug:kind=attribute",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.slug:of=ApprovedContract",
+      "maid_runner/orchestration/approval.py:attribute:ApprovedContract.slug:type=str",
+      "maid_runner/orchestration/approval.py:class:Approval",
+      "maid_runner/orchestration/approval.py:class:Approval:kind=class",
+      "maid_runner/orchestration/approval.py:class:ApprovalError",
+      "maid_runner/orchestration/approval.py:class:ApprovalError:base=Exception",
+      "maid_runner/orchestration/approval.py:class:ApprovalError:kind=class",
+      "maid_runner/orchestration/approval.py:class:ApprovalInvalidError",
+      "maid_runner/orchestration/approval.py:class:ApprovalInvalidError:base=ApprovalError",
+      "maid_runner/orchestration/approval.py:class:ApprovalInvalidError:kind=class",
+      "maid_runner/orchestration/approval.py:class:ApprovalReason",
+      "maid_runner/orchestration/approval.py:class:ApprovalReason:base=Enum",
+      "maid_runner/orchestration/approval.py:class:ApprovalReason:base=str",
+      "maid_runner/orchestration/approval.py:class:ApprovalReason:kind=class",
+      "maid_runner/orchestration/approval.py:class:ApprovedContract",
+      "maid_runner/orchestration/approval.py:class:ApprovedContract:kind=class",
+      "maid_runner/orchestration/approval.py:function:current_approval",
+      "maid_runner/orchestration/approval.py:function:current_approval:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/approval.py:function:current_approval:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/approval.py:function:current_approval:kind=function",
+      "maid_runner/orchestration/approval.py:function:current_approval:returns=Approval | None",
+      "maid_runner/orchestration/approval.py:function:finish_interrupted_approval",
+      "maid_runner/orchestration/approval.py:function:finish_interrupted_approval:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/approval.py:function:finish_interrupted_approval:kind=function",
+      "maid_runner/orchestration/approval.py:function:finish_interrupted_approval:returns=None",
+      "maid_runner/orchestration/approval.py:function:load_approvals",
+      "maid_runner/orchestration/approval.py:function:load_approvals:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/approval.py:function:load_approvals:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/approval.py:function:load_approvals:kind=function",
+      "maid_runner/orchestration/approval.py:function:load_approvals:returns=tuple[Approval, ...]",
+      "maid_runner/orchestration/approval.py:function:paths_to_acknowledge",
+      "maid_runner/orchestration/approval.py:function:paths_to_acknowledge:arg=contracts:type=Iterable[ApprovedContract]:default=None",
+      "maid_runner/orchestration/approval.py:function:paths_to_acknowledge:arg=epic:type=ApprovedContract | None:default=None",
+      "maid_runner/orchestration/approval.py:function:paths_to_acknowledge:kind=function",
+      "maid_runner/orchestration/approval.py:function:paths_to_acknowledge:returns=tuple[str, ...]",
+      "maid_runner/orchestration/approval.py:function:plan_from_data",
+      "maid_runner/orchestration/approval.py:function:plan_from_data:arg=data:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/approval.py:function:plan_from_data:kind=function",
+      "maid_runner/orchestration/approval.py:function:plan_from_data:returns=RunPlan",
+      "maid_runner/orchestration/approval.py:function:plan_to_data",
+      "maid_runner/orchestration/approval.py:function:plan_to_data:arg=plan:type=RunPlan:default=None",
+      "maid_runner/orchestration/approval.py:function:plan_to_data:kind=function",
+      "maid_runner/orchestration/approval.py:function:plan_to_data:returns=dict[str, Any]",
+      "maid_runner/orchestration/approval.py:function:record_approval",
+      "maid_runner/orchestration/approval.py:function:record_approval:arg=approval:type=Approval:default=None",
+      "maid_runner/orchestration/approval.py:function:record_approval:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/approval.py:function:record_approval:kind=function",
+      "maid_runner/orchestration/approval.py:function:record_approval:returns=None",
+      "maid_runner/orchestration/approval.py:function:unacknowledged_paths",
+      "maid_runner/orchestration/approval.py:function:unacknowledged_paths:arg=approval:type=Approval:default=None",
+      "maid_runner/orchestration/approval.py:function:unacknowledged_paths:arg=changed_paths:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/approval.py:function:unacknowledged_paths:arg=own_new_tests:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/approval.py:function:unacknowledged_paths:kind=function",
+      "maid_runner/orchestration/approval.py:function:unacknowledged_paths:returns=tuple[str, ...]",
+      "maid_runner/orchestration/approval.py:function:withdraw_approval",
+      "maid_runner/orchestration/approval.py:function:withdraw_approval:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/approval.py:function:withdraw_approval:kind=function",
+      "maid_runner/orchestration/approval.py:function:withdraw_approval:returns=None",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.store",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.store:kind=attribute",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.store:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:attribute:RunOwner.store:type=RunStore",
+      "maid_runner/orchestration/run_store.py:class:RunFileMissingError",
+      "maid_runner/orchestration/run_store.py:class:RunFileMissingError:base=RunStoreError",
+      "maid_runner/orchestration/run_store.py:class:RunFileMissingError:kind=class",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_file",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_file:arg=content:type=bytes:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_file:arg=name:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_file:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_file:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.save_file:returns=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.read_file",
+      "maid_runner/orchestration/run_store.py:method:RunStore.read_file:arg=name:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.read_file:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.read_file:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.read_file:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.read_file:returns=bytes",
+      "tests/orchestration/test_approval.py:test_abandoned_attempt_does_not_bring_a_withdrawn_approval_back",
+      "tests/orchestration/test_approval.py:test_abandoned_attempt_does_not_bring_a_withdrawn_approval_back:kind=test_function",
+      "tests/orchestration/test_approval.py:test_amendment_can_change_only_what_its_reason_covers",
+      "tests/orchestration/test_approval.py:test_amendment_can_change_only_what_its_reason_covers:kind=test_function",
+      "tests/orchestration/test_approval.py:test_amendment_cannot_swap_values_that_only_python_calls_equal",
+      "tests/orchestration/test_approval.py:test_amendment_cannot_swap_values_that_only_python_calls_equal:kind=test_function",
+      "tests/orchestration/test_approval.py:test_amendment_replaces_the_current_approval_and_keeps_the_history",
+      "tests/orchestration/test_approval.py:test_amendment_replaces_the_current_approval_and_keeps_the_history:kind=test_function",
+      "tests/orchestration/test_approval.py:test_approval_acknowledges_the_runs_own_files_and_declared_sensitive_paths",
+      "tests/orchestration/test_approval.py:test_approval_acknowledges_the_runs_own_files_and_declared_sensitive_paths:kind=test_function",
+      "tests/orchestration/test_approval.py:test_approval_must_acknowledge_the_runs_own_files",
+      "tests/orchestration/test_approval.py:test_approval_must_acknowledge_the_runs_own_files:kind=test_function",
+      "tests/orchestration/test_approval.py:test_base_commit_must_be_a_full_commit_id",
+      "tests/orchestration/test_approval.py:test_base_commit_must_be_a_full_commit_id:kind=test_function",
+      "tests/orchestration/test_approval.py:test_changed_record_is_refused_after_a_withdrawal_too",
+      "tests/orchestration/test_approval.py:test_changed_record_is_refused_after_a_withdrawal_too:kind=test_function",
+      "tests/orchestration/test_approval.py:test_changed_record_is_refused_and_only_a_new_plan_approval_replaces_it",
+      "tests/orchestration/test_approval.py:test_changed_record_is_refused_and_only_a_new_plan_approval_replaces_it:kind=test_function",
+      "tests/orchestration/test_approval.py:test_child_contract_needs_a_promoted_path",
+      "tests/orchestration/test_approval.py:test_child_contract_needs_a_promoted_path:kind=test_function",
+      "tests/orchestration/test_approval.py:test_contract_copy_must_be_complete_and_plain",
+      "tests/orchestration/test_approval.py:test_contract_copy_must_be_complete_and_plain:kind=test_function",
+      "tests/orchestration/test_approval.py:test_declared_path_must_be_spelled_as_git_spells_it",
+      "tests/orchestration/test_approval.py:test_declared_path_must_be_spelled_as_git_spells_it:kind=test_function",
+      "tests/orchestration/test_approval.py:test_each_planned_child_needs_its_own_contract",
+      "tests/orchestration/test_approval.py:test_each_planned_child_needs_its_own_contract:kind=test_function",
+      "tests/orchestration/test_approval.py:test_failed_write_keeps_the_old_file_and_leaves_nothing_behind",
+      "tests/orchestration/test_approval.py:test_failed_write_keeps_the_old_file_and_leaves_nothing_behind:kind=test_function",
+      "tests/orchestration/test_approval.py:test_incomplete_approval_cannot_be_made",
+      "tests/orchestration/test_approval.py:test_incomplete_approval_cannot_be_made:kind=test_function",
+      "tests/orchestration/test_approval.py:test_interrupted_amendment_is_not_current_until_it_is_settled",
+      "tests/orchestration/test_approval.py:test_interrupted_amendment_is_not_current_until_it_is_settled:kind=test_function",
+      "tests/orchestration/test_approval.py:test_interrupted_first_approval_leaves_no_approval",
+      "tests/orchestration/test_approval.py:test_interrupted_first_approval_leaves_no_approval:kind=test_function",
+      "tests/orchestration/test_approval.py:test_interrupted_withdrawal_is_completed",
+      "tests/orchestration/test_approval.py:test_interrupted_withdrawal_is_completed:kind=test_function",
+      "tests/orchestration/test_approval.py:test_missing_run_file_is_told_apart_from_other_problems",
+      "tests/orchestration/test_approval.py:test_missing_run_file_is_told_apart_from_other_problems:kind=test_function",
+      "tests/orchestration/test_approval.py:test_new_file_and_its_folders_are_synced_to_disk",
+      "tests/orchestration/test_approval.py:test_new_file_and_its_folders_are_synced_to_disk:kind=test_function",
+      "tests/orchestration/test_approval.py:test_older_genuine_record_is_not_accepted_again",
+      "tests/orchestration/test_approval.py:test_older_genuine_record_is_not_accepted_again:kind=test_function",
+      "tests/orchestration/test_approval.py:test_only_unacknowledged_paths_that_expect_a_person_are_returned",
+      "tests/orchestration/test_approval.py:test_only_unacknowledged_paths_that_expect_a_person_are_returned:kind=test_function",
+      "tests/orchestration/test_approval.py:test_other_steps_do_not_affect_the_approval",
+      "tests/orchestration/test_approval.py:test_other_steps_do_not_affect_the_approval:kind=test_function",
+      "tests/orchestration/test_approval.py:test_reader_never_gets_a_withdrawn_approval_while_a_driver_writes",
+      "tests/orchestration/test_approval.py:test_reader_never_gets_a_withdrawn_approval_while_a_driver_writes:kind=test_function",
+      "tests/orchestration/test_approval.py:test_record_copied_from_another_run_is_refused",
+      "tests/orchestration/test_approval.py:test_record_copied_from_another_run_is_refused:kind=test_function",
+      "tests/orchestration/test_approval.py:test_recorded_approval_is_current_and_complete_for_another_reader",
+      "tests/orchestration/test_approval.py:test_recorded_approval_is_current_and_complete_for_another_reader:kind=test_function",
+      "tests/orchestration/test_approval.py:test_refused_request_leaves_no_trace",
+      "tests/orchestration/test_approval.py:test_refused_request_leaves_no_trace:kind=test_function",
+      "tests/orchestration/test_approval.py:test_run_file_cannot_be_written_after_ownership_ends",
+      "tests/orchestration/test_approval.py:test_run_file_cannot_be_written_after_ownership_ends:kind=test_function",
+      "tests/orchestration/test_approval.py:test_run_file_needs_ownership_bytes_and_an_intact_run",
+      "tests/orchestration/test_approval.py:test_run_file_needs_ownership_bytes_and_an_intact_run:kind=test_function",
+      "tests/orchestration/test_approval.py:test_run_files_are_private_replaced_and_readable_without_ownership",
+      "tests/orchestration/test_approval.py:test_run_files_are_private_replaced_and_readable_without_ownership:kind=test_function",
+      "tests/orchestration/test_approval.py:test_run_plan_survives_plain_data",
+      "tests/orchestration/test_approval.py:test_run_plan_survives_plain_data:kind=test_function",
+      "tests/orchestration/test_approval.py:test_run_without_an_epic_can_be_approved",
+      "tests/orchestration/test_approval.py:test_run_without_an_epic_can_be_approved:kind=test_function",
+      "tests/orchestration/test_approval.py:test_settling_does_not_accept_a_changed_record",
+      "tests/orchestration/test_approval.py:test_settling_does_not_accept_a_changed_record:kind=test_function",
+      "tests/orchestration/test_approval.py:test_stored_format_is_fixed",
+      "tests/orchestration/test_approval.py:test_stored_format_is_fixed:kind=test_function",
+      "tests/orchestration/test_approval.py:test_unfinished_other_step_is_not_settled_as_an_approval",
+      "tests/orchestration/test_approval.py:test_unfinished_other_step_is_not_settled_as_an_approval:kind=test_function",
+      "tests/orchestration/test_approval.py:test_unknown_action_is_never_a_current_approval",
+      "tests/orchestration/test_approval.py:test_unknown_action_is_never_a_current_approval:kind=test_function",
+      "tests/orchestration/test_approval.py:test_unsafe_or_reserved_file_name_is_refused",
+      "tests/orchestration/test_approval.py:test_unsafe_or_reserved_file_name_is_refused:kind=test_function",
+      "tests/orchestration/test_approval.py:test_withdrawn_approval_is_not_current_until_the_plan_is_approved_again",
+      "tests/orchestration/test_approval.py:test_withdrawn_approval_is_not_current_until_the_plan_is_approved_again:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/approval.py",
+        "tests/orchestration/test_approval.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/run_model.py",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "tests/orchestration/test_run_store.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/approval.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ApprovalError",
+              "description": "An approval is incomplete or cannot be recorded now.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "ApprovalInvalidError",
+              "description": "The stored approval is not the one that the person gave.",
+              "bases": [
+                "ApprovalError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "ApprovalReason",
+              "description": "What the person was asked to approve.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "PLAN",
+              "description": "plan: the whole plan. It may change everything.",
+              "of": "ApprovalReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CONTRACT_CHANGE",
+              "description": "contract_change: may change plan, contracts, epic and acknowledged_paths.",
+              "of": "ApprovalReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "LIMITS",
+              "description": "limits: may change limits.",
+              "of": "ApprovalReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CRITICAL_PATHS",
+              "description": "critical_paths: may change acknowledged_paths.",
+              "of": "ApprovalReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "EXTRA_ATTEMPTS",
+              "description": "extra_attempts: one more set of attempts for the gate that blocked the run. It changes nothing else.",
+              "of": "ApprovalReason",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "ApprovedContract",
+              "description": "Frozen dataclass: a copy of one manifest, as read_contract returned it. Raises ApprovalError for an empty text or a contract that is not a mapping of plain JSON values."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "description": "The file name of the promoted manifest without .manifest.yaml. MAID names the plan lock after it, .maid/plan-locks/<slug>.lock.json.",
+              "of": "ApprovedContract",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "draft_path",
+              "of": "ApprovedContract",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "promoted_path",
+              "description": "None only for an epic, which is never promoted.",
+              "of": "ApprovedContract",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract",
+              "of": "ApprovedContract",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "after_promotion",
+              "description": "True when the copy was taken from the promoted file. Defaults to False.",
+              "of": "ApprovedContract",
+              "type": "bool"
+            },
+            {
+              "kind": "class",
+              "name": "Approval",
+              "description": "Frozen dataclass: everything one approval covers. It replaces the one before it. Raises ApprovalError for a wrong type, an empty text, contracts that do not match the children of the plan, or an own file of the run that is not acknowledged."
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "Approval",
+              "type": "ApprovalReason"
+            },
+            {
+              "kind": "attribute",
+              "name": "plan",
+              "of": "Approval",
+              "type": "RunPlan"
+            },
+            {
+              "kind": "attribute",
+              "name": "contracts",
+              "description": "One for each child of the plan, in run order.",
+              "of": "Approval",
+              "type": "tuple[ApprovedContract, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "epic",
+              "of": "Approval",
+              "type": "ApprovedContract | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "base_commit",
+              "description": "A full commit ID: 40 or 64 lower-case hexadecimal digits.",
+              "of": "Approval",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "limits",
+              "of": "Approval",
+              "type": "RunLimits"
+            },
+            {
+              "kind": "attribute",
+              "name": "role_settings",
+              "description": "Plain JSON values. 136-04 defines their content.",
+              "of": "Approval",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "setup_commands",
+              "of": "Approval",
+              "type": "tuple[tuple[str, ...], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "check_commands",
+              "of": "Approval",
+              "type": "tuple[tuple[str, ...], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "commits_granted",
+              "of": "Approval",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "acknowledged_paths",
+              "description": "Holds at least the own files of the run: the draft of each child and of the epic, and each promoted manifest and plan lock. Matched by exact spelling.",
+              "of": "Approval",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "approved_by",
+              "of": "Approval",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "approved_at",
+              "description": "ISO 8601 with +00:00.",
+              "of": "Approval",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "terminal",
+              "of": "Approval",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "paths_to_acknowledge",
+              "description": "The own files of the run and each path that a child declares in files.create, edit, scope, delete or snapshot for which maid assess expects a person, sorted. Raises ApprovalError for any path declared there that git would spell differently, also if no person is expected.",
+              "args": [
+                {
+                  "name": "contracts",
+                  "type": "Iterable[ApprovedContract]"
+                },
+                {
+                  "name": "epic",
+                  "type": "ApprovedContract | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "unacknowledged_paths",
+              "description": "Changed paths that expect a person, or cannot be judged, and are neither acknowledged nor own new tests, sorted.",
+              "args": [
+                {
+                  "name": "approval",
+                  "type": "Approval"
+                },
+                {
+                  "name": "changed_paths",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "own_new_tests",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "record_approval",
+              "description": "Stores an approval that the person has just confirmed. Raises ApprovalError for another type, for a reason other than PLAN without a current approval, and for a change that the reason does not cover. Raises ApprovalInvalidError while an interrupted approval is not settled.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "approval",
+                  "type": "Approval"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "withdraw_approval",
+              "description": "Records that the person took the current approval back. Raises ApprovalError without one, and ApprovalInvalidError if the record was changed or is interrupted.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "finish_interrupted_approval",
+              "description": "Settles an approval or withdrawal that a dead driver left unfinished. Raises ApprovalError if there is none.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "current_approval",
+              "description": "The approval that applies now, or None without one. Raises ApprovalInvalidError if the record was changed, is interrupted or has an unknown action.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "Approval | None"
+            },
+            {
+              "kind": "function",
+              "name": "load_approvals",
+              "description": "Every approval in order. Raises ApprovalInvalidError if the record was changed, is interrupted or has an unknown action.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "tuple[Approval, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "plan_to_data",
+              "description": "A run plan as plain JSON values.",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "RunPlan"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "plan_from_data",
+              "description": "The run plan in data. Raises ValueError if it is not one.",
+              "args": [
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "returns": "RunPlan"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_approval.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_recorded_approval_is_current_and_complete_for_another_reader"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_without_an_epic_can_be_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stored_format_is_fixed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_amendment_replaces_the_current_approval_and_keeps_the_history"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_amendment_can_change_only_what_its_reason_covers"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_record_is_refused_and_only_a_new_plan_approval_replaces_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_older_genuine_record_is_not_accepted_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_record_copied_from_another_run_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_amendment_cannot_swap_values_that_only_python_calls_equal"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reader_never_gets_a_withdrawn_approval_while_a_driver_writes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_withdrawn_approval_is_not_current_until_the_plan_is_approved_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_record_is_refused_after_a_withdrawal_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_steps_do_not_affect_the_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_action_is_never_a_current_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_abandoned_attempt_does_not_bring_a_withdrawn_approval_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unfinished_other_step_is_not_settled_as_an_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_request_leaves_no_trace"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_amendment_is_not_current_until_it_is_settled"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_withdrawal_is_completed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_first_approval_leaves_no_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_settling_does_not_accept_a_changed_record"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_base_commit_must_be_a_full_commit_id"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_must_acknowledge_the_runs_own_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_contract_needs_a_promoted_path"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_incomplete_approval_cannot_be_made"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_each_planned_child_needs_its_own_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_contract_copy_must_be_complete_and_plain"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_acknowledges_the_runs_own_files_and_declared_sensitive_paths"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_path_must_be_spelled_as_git_spells_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_unacknowledged_paths_that_expect_a_person_are_returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_plan_survives_plain_data"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_files_are_private_replaced_and_readable_without_ownership"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_run_file_is_told_apart_from_other_problems"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsafe_or_reserved_file_name_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_file_needs_ownership_bytes_and_an_intact_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_file_cannot_be_written_after_ownership_ends"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_write_keeps_the_old_file_and_leaves_nothing_behind"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_file_and_its_folders_are_synced_to_disk"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/run_store.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "store",
+              "description": "Read-only property: the store that holds this run.",
+              "of": "RunOwner",
+              "type": "RunStore"
+            },
+            {
+              "kind": "class",
+              "name": "RunFileMissingError",
+              "description": "The run has no such file.",
+              "bases": [
+                "RunStoreError"
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "read_file",
+              "description": "Returns a file that save_file stored. Raises RunFileMissingError if there is none, CorruptRunError for a damaged run and RunStoreError otherwise.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "name",
+                  "type": "str"
+                }
+              ],
+              "returns": "bytes"
+            },
+            {
+              "kind": "method",
+              "name": "save_file",
+              "description": "Replaces one of the other files of the run atomically and creates its folders. Raises RunStoreError for an unsafe name, a file the store itself writes or a failed write, and CorruptRunError for a damaged run.",
+              "of": "RunOwner",
+              "args": [
+                {
+                  "name": "name",
+                  "type": "str"
+                },
+                {
+                  "name": "content",
+                  "type": "bytes"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/core/change_assessment.py",
+        "tests/orchestration/test_run_store.py"
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_approval.py",
+      "tests/orchestration/test_run_model_and_boundary.py",
+      "tests/orchestration/test_run_store.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_approval.py -v",
+      "uv run python -m pytest tests/orchestration/test_run_store.py -v",
+      "uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v",
+      "uv run maid validate manifests/136-03c-store-the-approval-record.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

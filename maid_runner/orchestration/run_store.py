@@ -42,6 +42,8 @@ _RUN_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _RUN_FILE = "run.json"
 _EVENTS_FILE = "events.jsonl"
 _LOCK_FILE = "driver.lock"
+_OWN_FILES = {_RUN_FILE, _EVENTS_FILE, _LOCK_FILE}
+_FILE_PART = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 _LOCK_PATIENCE_SECONDS = 0.5
 _RUN_KEYS = {"version", "run_id", "created_at", "position"}
 _POSITION_KEYS = {"state", "stop", "block", "blocked_from"}
@@ -58,6 +60,10 @@ class RunNotFoundError(RunStoreError):
 
 class RunOwnedError(RunStoreError):
     """Another driver owns the run."""
+
+
+class RunFileMissingError(RunStoreError):
+    """The run has no such file."""
 
 
 class CorruptRunError(RunStoreError):
@@ -186,6 +192,17 @@ class RunStore:
         """Return the intent that has no result yet."""
         return _pending(self.events(run_id))
 
+    def read_file(self, run_id: str, name: str) -> bytes:
+        """Return a file that :meth:`RunOwner.save_file` stored."""
+        self.load(run_id)
+        path = self._path(run_id).joinpath(*_file_parts(name))
+        try:
+            return path.read_bytes()
+        except (FileNotFoundError, NotADirectoryError) as error:
+            raise RunFileMissingError(f"run '{run_id}' has no {name}") from error
+        except OSError as error:
+            raise RunStoreError(f"cannot read {path}: {error}") from error
+
     def is_owned(self, run_id: str) -> bool:
         """Return whether a live driver owns the run."""
         descriptor = _try_lock(self._existing(run_id) / _LOCK_FILE, shared=True)
@@ -241,6 +258,11 @@ class RunOwner:
         self._directory = directory
         self._lock: int | None = lock
 
+    @property
+    def store(self) -> RunStore:
+        """The store that holds this run."""
+        return self._store
+
     def save_position(self, position: RunPosition) -> None:
         """Replace the current position atomically."""
         self._require_active()
@@ -248,15 +270,28 @@ class RunOwner:
             raise RunStoreError(f"{position!r} is not a RunPosition")
         current = self._store.load(self.run_id)
         record = RunRecord(current.run_id, current.created_at, position)
-        path = self._directory / _RUN_FILE
-        temporary = self._directory / f".{_RUN_FILE}-{secrets.token_hex(8)}"
-        try:
-            _write_new(temporary, _encode_record(record))
-            os.replace(temporary, path)
-            _sync_directory(self._directory)
-        except OSError as error:
-            temporary.unlink(missing_ok=True)
-            raise RunStoreError(f"cannot write {path}: {error}") from error
+        self._replace(self._directory / _RUN_FILE, _encode_record(record))
+
+    def save_file(self, name: str, content: bytes) -> None:
+        """Replace one of the run's other files atomically.
+
+        ``name`` is a relative path with ``/``. Its folders are created.
+        """
+        self._require_active()
+        if not isinstance(content, bytes):
+            raise RunStoreError("file content must be bytes")
+        self._store.load(self.run_id)
+        *folders, last = _file_parts(name)
+        directory = self._directory
+        for folder in folders:
+            directory = directory / folder
+            try:
+                with suppress(FileExistsError):
+                    os.mkdir(directory, 0o700)
+                    _sync_directory(directory.parent)
+            except OSError as error:
+                raise RunStoreError(f"cannot create {directory}: {error}") from error
+        self._replace(directory / last, content)
 
     def record_intent(
         self, step: str, data: Mapping[str, Any] | None = None
@@ -269,6 +304,17 @@ class RunOwner:
     ) -> StepEvent:
         """Record how the pending step ended."""
         return self._append(StepEventKind.RESULT, step, data)
+
+    def _replace(self, path: Path, content: bytes) -> None:
+        temporary = path.parent / f".{path.name}-{secrets.token_hex(8)}"
+        try:
+            _write_new(temporary, content)
+            os.replace(temporary, path)
+            _sync_directory(path.parent)
+        except OSError as error:
+            with suppress(OSError):
+                temporary.unlink()
+            raise RunStoreError(f"cannot write {path}: {error}") from error
 
     def _append(
         self, kind: StepEventKind, step: str, data: Mapping[str, Any] | None
@@ -320,6 +366,16 @@ def _drop_ownership_in_forked_child() -> None:
 
 if hasattr(os, "register_at_fork"):
     os.register_at_fork(after_in_child=_drop_ownership_in_forked_child)
+
+
+def _file_parts(name: str) -> tuple[str, ...]:
+    """Return the parts of a safe file name, refusing the store's own files."""
+    parts = tuple(name.split("/")) if isinstance(name, str) else ()
+    if not all(_FILE_PART.fullmatch(part) for part in parts) or not parts:
+        raise RunStoreError(f"invalid run file name {name!r}")
+    if parts[0].casefold() in _OWN_FILES:
+        raise RunStoreError(f"{name!r} is written by the store itself")
+    return parts
 
 
 def _now() -> datetime:
