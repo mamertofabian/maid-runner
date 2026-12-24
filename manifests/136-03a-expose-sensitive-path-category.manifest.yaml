@@ -1,0 +1,142 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let other core callers ask which category of sensitive path maid assess sees
+type: feature
+created: '2026-12-24T10:55:40Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - assess
+  - sensitive-paths
+description: |
+  Core child 136-03a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. It comes
+  before 136-03, whose approval acknowledges the paths that expect a human gate.
+
+  maid assess already sorts paths into "human-gate" and "build", but only in a private
+  function, and its report does not show the category. This child publishes that check. It
+  does not change the rules, the output of maid assess, or any recommendation.
+
+  Design choices.
+  - There is one set of rules. The public function and maid assess both use it, and the
+    tests compare them, so an approval cannot use a different idea of "sensitive".
+  - The category is returned, not a yes or no, because only human-gate paths can make a
+    change critical. Build paths raise the tier without expecting a person.
+  - maid assess passes canonical paths from git. Other callers may pass paths written by
+    hand in a manifest, so the public function treats "./", repeated and backward slashes as
+    the same path. Without this, "./.github/workflows/test.yml" would look ordinary.
+  - A path that is empty or absolute, starts with a drive letter and colon, or has a ".."
+    segment raises ValueError. Its real target is unknown, so answering "not sensitive" would
+    be unsafe. Names that only contain dots or a colon, like "src/auth..py", are classified.
+  - Only the public function refuses paths. maid assess keeps classifying whatever git
+    reports and must not start to fail on a legal file name such as "C:auth.py".
+
+  Limits. The answer for a handwritten path is early advice. Spellings that only some file
+  systems treat as equal, such as "Makefile." on Windows, still look ordinary. The check that
+  decides is the one on changed paths reported by git (136-14). The function does not return
+  the cleaned path, so 136-03 must store acknowledged paths as git spells them.
+temptations:
+- risk: Copy the token and file name lists into a second function.
+  instead: Share one private rule function. Do not send the paths of maid assess through the refusal in the public function.
+- risk: Improve the rules while moving them, for example by adding CODEOWNERS or uv.lock.
+  instead: Keep every recorded category. A rule change affects all users of maid assess and needs its own manifest.
+- risk: Return None for a path that cannot be judged.
+  instead: Raise ValueError, so that a caller cannot treat it as ordinary.
+files:
+  create:
+  - path: tests/core/test_sensitive_path_category.py
+    artifacts:
+    - kind: test_function
+      name: test_categories_are_named_and_complete
+    - kind: test_function
+      name: test_every_recorded_path_keeps_its_category
+    - kind: test_function
+      name: test_unusual_but_legal_names_are_classified_not_refused
+    - kind: test_function
+      name: test_other_spellings_of_a_path_keep_its_category
+    - kind: test_function
+      name: test_path_that_does_not_name_a_repository_file_is_refused
+    - kind: test_function
+      name: test_assessment_reports_exactly_the_paths_with_a_category
+    - kind: test_function
+      name: test_assessment_still_accepts_a_changed_file_the_public_check_refuses
+    - kind: test_function
+      name: test_only_the_human_gate_category_can_expect_a_person
+  edit:
+  - path: maid_runner/core/change_assessment.py
+    artifacts:
+    - kind: class
+      name: SensitivePathCategory
+      bases:
+      - str
+      - Enum
+      description: Why maid assess treats a path as sensitive.
+    - kind: attribute
+      name: HUMAN_GATE
+      of: SensitivePathCategory
+      type: str
+    - kind: attribute
+      name: BUILD
+      of: SensitivePathCategory
+      type: str
+    - kind: function
+      name: sensitive_path_category
+      args:
+      - name: path
+        type: str
+      returns: SensitivePathCategory | None
+      description: Category of a repository-relative path, or None for an ordinary one. Pure; the file need not exist. Raises ValueError for a path that is empty or absolute, starts with a drive letter and colon, or has a ".." segment. Callers must stop on that error, not treat the path as ordinary.
+  read:
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/cli/commands/assess.py
+  - tests/cli/test_assess_cmd.py
+validate:
+- uv run python -m pytest tests/core/test_sensitive_path_category.py tests/cli/test_assess_cmd.py -v
+- uv run maid validate manifests/136-03a-expose-sensitive-path-category.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: "2026-12-24T11:03:20Z"
+  summary: "Published the sensitive-path check of maid assess as sensitive_path_category, which also returns the category. The rules, output and recommendations of maid assess are unchanged."
+  rationale: "Handwritten paths need normalising and refusing, but paths reported by git do not. The refusal therefore sits only in the public function, and both callers share one private rule function."
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills: [maid-planner]
+  lessons:
+    - lesson_type: test-design
+      summary: "Publishing an existing private check needs two kinds of test: recorded results for every rule, and a check that the old caller does not inherit the stricter input handling of the new one."
+      tags: [behavioral-tests, compatibility]
+      paths: [tests/core/test_sensitive_path_category.py]
+    - lesson_type: contract-wording
+      summary: "'Contains ..' also covers legal names such as src/auth..py. Say 'has a .. path segment' and test names that only look similar."
+      tags: [path-validation, manifest-wording]
+      paths: [maid_runner/core/change_assessment.py]
+  review_notes:
+    - source: plan_review
+      severity: needs_changes
+      summary: "maid assess could have started refusing legal file names, and legal names containing two dots could have been refused. The wording and tests were fixed before the lock. The corrected plan had no second review."
+    - source: implementation_review
+      severity: ready
+      summary: "No blocking findings. The old and new versions agreed on 300000 generated paths and 40000 recommendations. The code is unchanged since this review."
+    - source: implementation_review
+      severity: advisory
+      summary: "For 136-03: C:auth.py is refused but ./C:auth.py is classified, and paths such as ~/widget.py count as ordinary. The approval-time answer is advice; the check on changed paths in 136-14 decides."
+    - source: coordinator
+      severity: info
+      summary: "For 136-14: maid assess does not list a changed file whose name contains a backslash. This was so before this child and is recorded in the epic."
+  validation:
+    - command: [uv, run, python, -m, pytest, tests/core/test_sensitive_path_category.py, tests/cli/test_assess_cmd.py, -v]
+      status: passed
+      summary: "40 passed. Red evidence at the lock is 25 failed and 15 passed; the 15 are existing maid assess tests."
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 5740cada]
+      status: passed
+      summary: "All 11 stages passed, including artifact coverage and knockout."
+    - command: [uv, run, maid, test]
+      status: failed
+      summary: "7429 passed, 4 failed. The same four fail without this work; see the 136-01 Outcome."

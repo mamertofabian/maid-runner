@@ -23,6 +23,13 @@ class AssessmentTier(str, Enum):
     CRITICAL = "critical"
 
 
+class SensitivePathCategory(str, Enum):
+    """Why a changed path counts as sensitive."""
+
+    HUMAN_GATE = "human-gate"
+    BUILD = "build"
+
+
 @dataclass(frozen=True)
 class ChangeSignalSummary:
     """Deterministic inputs to verify-profile recommendation policy."""
@@ -50,7 +57,8 @@ def recommend_verify_profile(
     changed_count = len(signals.changed_paths)
     risk_priority = _highest_risk_priority(signals.risk_priorities)
     has_human_gate_path = any(
-        _sensitive_category(path) == "human-gate" for path in signals.sensitive_paths
+        _sensitive_category(path) is SensitivePathCategory.HUMAN_GATE
+        for path in signals.sensitive_paths
     )
     has_high_risk_signal = bool(
         signals.sensitive_paths
@@ -87,6 +95,25 @@ def recommend_verify_profile(
         rationale=tuple(rationale),
         human_gate_expected=tier is AssessmentTier.CRITICAL,
     )
+
+
+def sensitive_path_category(path: str) -> SensitivePathCategory | None:
+    """Return the category of a repository-relative path, or None if ordinary.
+
+    Unlike paths reported by git, ``path`` may be written by hand, so different
+    spellings of one path get the same answer. A path whose target cannot be
+    known raises ValueError instead of looking ordinary.
+    """
+    candidate = path.replace("\\", "/")
+    parts = [part for part in candidate.split("/") if part not in ("", ".")]
+    if (
+        not parts
+        or ".." in parts
+        or candidate.startswith("/")
+        or re.match(r"[A-Za-z]:", candidate)
+    ):
+        raise ValueError(f"{path!r} is not a repository-relative file path")
+    return _sensitive_category("/".join(parts))
 
 
 def assess_change_signals(
@@ -263,14 +290,14 @@ def _declared_writable_paths(manifest_path: Path) -> set[str]:
     return declared
 
 
-def _sensitive_category(path: str) -> str | None:
+def _sensitive_category(path: str) -> SensitivePathCategory | None:
     normalized = path.replace("\\", "/")
     lowered = normalized.lower()
     parts = tuple(part for part in lowered.split("/") if part)
     name = parts[-1] if parts else ""
     tokens = _path_tokens(normalized)
     if _is_plan_lock_path(normalized):
-        return "human-gate"
+        return SensitivePathCategory.HUMAN_GATE
     human_gate_tokens = {
         "auth",
         "authz",
@@ -322,13 +349,13 @@ def _sensitive_category(path: str) -> str | None:
         or "build" in parts
         or name in build_names
     ):
-        return "build"
+        return SensitivePathCategory.BUILD
     if lowered.endswith((".md", ".mdx", ".rst", ".txt")):
         return None
     if human_gate_tokens.intersection(tokens) or lowered.endswith(
         (".manifest.yaml", ".manifest.yml")
     ):
-        return "human-gate"
+        return SensitivePathCategory.HUMAN_GATE
     return None
 
 

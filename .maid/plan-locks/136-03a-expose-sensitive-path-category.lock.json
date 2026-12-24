@@ -1,0 +1,203 @@
+{
+  "manifest_path": "manifests/136-03a-expose-sensitive-path-category.manifest.yaml",
+  "manifest_hash": "sha256-contract:75aa76140e65138ad6d7482fe40f0d64882a8a1b9808c32f550a862eeb5e1b82",
+  "test_hashes": {
+    "tests/cli/test_assess_cmd.py": "sha256-pyast:v2:d8a10f92569a6a0bf8a48ee4a9a7e6541d9451c104d7651b3d171613e4a8179b",
+    "tests/core/test_sensitive_path_category.py": "sha256-pyast:v2:65b5e06afff9b380c8536c8f5bbba09ee1f2c9f940a443ec17eddec83581c5be"
+  },
+  "created_at": "2026-12-24T10:55:36.768878+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:9ac2da1826deb5b6ebbae31e805b0274feda130ce01a43c96ce44db443dd983d",
+      "prior_test_hashes": {
+        "tests/cli/test_assess_cmd.py": "sha256-pyast:v2:d8a10f92569a6a0bf8a48ee4a9a7e6541d9451c104d7651b3d171613e4a8179b",
+        "tests/core/test_sensitive_path_category.py": "sha256-pyast:v2:65b5e06afff9b380c8536c8f5bbba09ee1f2c9f940a443ec17eddec83581c5be"
+      },
+      "revised_at": "2026-12-24T10:55:40.736480+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-03a-expose-sensitive-path-category.manifest.yaml -> manifests/136-03a-expose-sensitive-path-category.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-03a-expose-sensitive-path-category.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-03a-expose-sensitive-path-category.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T10:55:44.353487+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/core/test_sensitive_path_category.py tests/cli/test_assess_cmd.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/test_sensitive_path_category.py::test_other_spellings_of_a_path_keep_its_category[<lambda>3]\nFAILED tests/core/test_sensitive_path_category.py::test_other_spellings_of_a_path_keep_its_category[<lambda>4]\nFAILED tests/core/test_sensitive_path_category.py::test_other_spellings_of_a_path_keep_its_category[<lambda>5]\nFAILED tests/core/test_sensitive_path_category.py::test_other_spellings_of_a_path_keep_its_category[<lambda>6]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[.]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[./]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[..]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[../auth.py]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[src/../.github/workflows/test.yml]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[src\\\\..\\\\Makefile]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[/etc/auth.conf]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[\\\\\\\\server\\\\auth.py]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[C:\\\\repo\\\\auth.py]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[c:/repo/src/widget.py]\nFAILED tests/core/test_sensitive_path_category.py::test_path_that_does_not_name_a_repository_file_is_refused[C:auth.py]\nFAILED tests/core/test_sensitive_path_category.py::test_assessment_reports_exactly_the_paths_with_a_category\nFAILED tests/core/test_sensitive_path_category.py::test_assessment_still_accepts_a_changed_file_the_public_check_refuses\nFAILED tests/core/test_sensitive_path_category.py::test_only_the_human_gate_category_can_expect_a_person\n======================== 25 failed, 15 passed in 0.48s =========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-03a-expose-sensitive-path-category.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.BUILD",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.BUILD:kind=attribute",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.BUILD:of=SensitivePathCategory",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.BUILD:type=str",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.HUMAN_GATE",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.HUMAN_GATE:kind=attribute",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.HUMAN_GATE:of=SensitivePathCategory",
+      "maid_runner/core/change_assessment.py:attribute:SensitivePathCategory.HUMAN_GATE:type=str",
+      "maid_runner/core/change_assessment.py:class:SensitivePathCategory",
+      "maid_runner/core/change_assessment.py:class:SensitivePathCategory:base=Enum",
+      "maid_runner/core/change_assessment.py:class:SensitivePathCategory:base=str",
+      "maid_runner/core/change_assessment.py:class:SensitivePathCategory:kind=class",
+      "maid_runner/core/change_assessment.py:function:sensitive_path_category",
+      "maid_runner/core/change_assessment.py:function:sensitive_path_category:arg=path:type=str:default=None",
+      "maid_runner/core/change_assessment.py:function:sensitive_path_category:kind=function",
+      "maid_runner/core/change_assessment.py:function:sensitive_path_category:returns=SensitivePathCategory | None",
+      "tests/core/test_sensitive_path_category.py:test_assessment_reports_exactly_the_paths_with_a_category",
+      "tests/core/test_sensitive_path_category.py:test_assessment_reports_exactly_the_paths_with_a_category:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_assessment_still_accepts_a_changed_file_the_public_check_refuses",
+      "tests/core/test_sensitive_path_category.py:test_assessment_still_accepts_a_changed_file_the_public_check_refuses:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_categories_are_named_and_complete",
+      "tests/core/test_sensitive_path_category.py:test_categories_are_named_and_complete:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_every_recorded_path_keeps_its_category",
+      "tests/core/test_sensitive_path_category.py:test_every_recorded_path_keeps_its_category:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_only_the_human_gate_category_can_expect_a_person",
+      "tests/core/test_sensitive_path_category.py:test_only_the_human_gate_category_can_expect_a_person:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_other_spellings_of_a_path_keep_its_category",
+      "tests/core/test_sensitive_path_category.py:test_other_spellings_of_a_path_keep_its_category:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_path_that_does_not_name_a_repository_file_is_refused",
+      "tests/core/test_sensitive_path_category.py:test_path_that_does_not_name_a_repository_file_is_refused:kind=test_function",
+      "tests/core/test_sensitive_path_category.py:test_unusual_but_legal_names_are_classified_not_refused",
+      "tests/core/test_sensitive_path_category.py:test_unusual_but_legal_names_are_classified_not_refused:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_sensitive_path_category.py"
+      ],
+      "edit": [
+        "maid_runner/core/change_assessment.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/cli/commands/assess.py",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "tests/cli/test_assess_cmd.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_sensitive_path_category.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_categories_are_named_and_complete"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_recorded_path_keeps_its_category"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusual_but_legal_names_are_classified_not_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_spellings_of_a_path_keep_its_category"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_path_that_does_not_name_a_repository_file_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_assessment_reports_exactly_the_paths_with_a_category"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_assessment_still_accepts_a_changed_file_the_public_check_refuses"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_the_human_gate_category_can_expect_a_person"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/change_assessment.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "SensitivePathCategory",
+              "description": "Why maid assess treats a path as sensitive.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "HUMAN_GATE",
+              "of": "SensitivePathCategory",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "BUILD",
+              "of": "SensitivePathCategory",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "sensitive_path_category",
+              "description": "Category of a repository-relative path, or None for an ordinary one. Pure; the file need not exist. Raises ValueError for a path that is empty or absolute, starts with a drive letter and colon, or has a \"..\" segment. Callers must stop on that error, not treat the path as ordinary.",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "str"
+                }
+              ],
+              "returns": "SensitivePathCategory | None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/cli/commands/assess.py",
+        "tests/cli/test_assess_cmd.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_assess_cmd.py",
+      "tests/core/test_sensitive_path_category.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/core/test_sensitive_path_category.py tests/cli/test_assess_cmd.py -v",
+      "uv run maid validate manifests/136-03a-expose-sensitive-path-category.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
