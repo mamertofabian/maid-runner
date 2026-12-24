@@ -37,32 +37,36 @@ description: |
     is committed there. Parallel work is excluded.
 
   Milestone A: idea to approved plan.
-  136-01 Run model and boundary. The complete state table, block reasons, RunPlan
-  and limits, with no I/O. Amend ROADMAP, the vision document and the retry
-  protocol. Add the import-boundary test, and state in AGENTS.md that sessions
-  started by maid run leave locks, promotion and commits to the driver. If decision
-  2 is accepted, also amend the commit approval rule in AGENTS.md and
-  draft-manifest-workflow.md. Accept when every listed transition works, every other
-  one is rejected, each block reason resumes only on its listed condition, a run
-  whose driver died can resume, and an injected core import of orchestration fails
-  the boundary test.
+  136-01 Run model and boundary. The complete state table, block reasons, RunPlan and
+  limits, with no I/O. Amend ROADMAP, the vision document and the retry protocol. Add
+  the import-boundary test, and state in AGENTS.md that sessions started by maid run
+  leave locks, promotion and commits to the driver. Also amend the commit approval
+  rule in AGENTS.md, docs/draft-manifest-workflow.md and its packaged copy in
+  maid_runner/docs. In ROADMAP, cover the scope statement, the deferred orchestration
+  and daemon entries, and the exclusion list. Accept when every listed transition
+  works, every other one is rejected, a transition with a stated condition is rejected
+  without it (including drafting to running without a current approval), each block
+  reason resumes only on its listed condition, a run whose driver died can resume, and
+  an injected core import of orchestration fails the boundary test.
   136-02 Run store under the git common directory. Atomic state, intent and result
   events, single-driver ownership and private file permissions. Accept when a run is
   visible from every worktree, a process killed at each write point leaves a
   readable run, a second driver is refused, and corrupt state fails with its path.
-  136-03 Approval and material change. Approved copies, structured comparison and
-  the permitted-change list. Expose the sensitive-path check of maid assess as a
-  public core function so approval can acknowledge paths. Accept when real promotion
-  of an unchanged draft stays approved, a driver-written outcome stays approved,
-  each permitted change passes, and every other field needs approval, including
-  unknown fields. Also require approval for a new conftest, runner plugin, runner
-  configuration or shared helper, and for a validation command with a selecting or
-  collect-only option or another executable, another child's test file, and an
-  undeclared edit to any test, conftest or shared helper present at the run base.
-  Once approved, that edit is not asked about again.
+  136-03 Approval and material change. Approved copies, structured comparison and the
+  permitted-change list. Core child 136-03a comes first: it exposes the sensitive-path
+  check of maid assess as a public core function that also returns the category, so
+  approval can acknowledge paths that expect a human gate. If the recognition of
+  test-runner commands and test files is still private then, core child 136-03b
+  exposes it. Accept when real promotion of an unchanged draft stays approved, a
+  driver-written outcome stays approved, each permitted change passes, and every other
+  field needs approval, including unknown fields. Also require approval for a new
+  conftest, runner plugin, runner configuration or shared helper, and for a validation
+  command with a selecting or collect-only option or another executable, another
+  child's test file, and an undeclared edit to any test, conftest or shared helper
+  present at the run base. Once approved, that edit is not asked about again.
   136-04 Agent interface and supervision. Request, structured result, failure types,
   timeout, provenance, a scripted agent, and a contract suite for all adapters. Give
-  the existing command supervision a public interface in its own core child first,
+  the existing command supervision a public interface in core child 136-04a first,
   instead of copying it. Define role settings in .maidrc.yaml. Accept when a timeout
   leaves no descendant process, malformed output is an error, and inherited GIT
   variables never reach the child.
@@ -83,32 +87,34 @@ description: |
   plan review and bounded revision. Accept with scripted agents for a clear idea, an
   unclear idea, a multi-child module, invalid drafts and an unresolved review.
   136-09 Commands for people: start, answer, show, approve, reject, status, cancel,
-  and resume for the planning phase, with JSON for reading. In this milestone
-  approve only records approval and commits the approved drafts if permitted. Accept
-  when approval without a terminal or inside a driver session is refused, show lists
-  every permission being granted, and cancel leaves the worktree and branch in
-  place.
+  accept for the drafts commit only, and resume for the planning phase, with JSON for
+  reading. In this milestone approve only records approval and commits the approved
+  drafts if permitted. Accept when approve or accept without a terminal or inside a
+  driver session is refused, a declined commit permission stops at the drafts commit
+  and both accept and reject leave that stop as the state table says, show lists every
+  permission being granted, and cancel leaves the worktree and branch in place.
 
   Milestone B: approved plan to deliverables.
   136-10 Contract hardening for one child: tests with criterion links, comparison,
-  behavioral validation, red check, test review, lock and promote. Add red evidence
-  validity to maid plan status JSON in its own core child first, then the safe
-  revision procedure. Accept when tests that already pass, collection errors,
-  missing tools and timeouts are each rejected as red, a criterion without a test
-  stops for the person, a material change stops before review and lock, a failing
-  maid validate alone is not red, and a lock, promotion or revision that yields
-  invalid evidence is rejected with the previous lock restored. A revision that
-  changes only read context keeps its evidence.
-  136-11 Implement and gate one child, with packet retry. Includes project checks
-  and repository-wide maid test. Accept when an agent claiming readiness over a
-  failing gate gets another attempt or a block, an edited locked test is detected,
-  and a regression in a manifest the run did not touch fails the gate.
-  136-12 Review one child, including changes to locked tests. Accept when an
-  implementer that claims a wrong test and gets it weakened cannot reach ready
-  without the person, a blocking finding repeats all gates and gets a fresh
-  reviewer, an advisory finding does not, a review limit blocks, and a test gap gets
-  fresh red evidence with later drafts present. Adds the accept command, first used
-  here.
+  behavioral validation, red check, test review, lock and promote. Core child 136-10a
+  first adds red evidence validity to maid plan status JSON, then the safe revision
+  procedure is built on it. Extend accept to unproven criteria. Accept when tests that
+  already pass, collection errors, missing tools and timeouts are each rejected as
+  red, a criterion without a test stops for the person, a material change stops before
+  review and lock, a failing maid validate alone is not red, and a lock, promotion or
+  revision that yields invalid evidence is rejected with the previous lock, if any,
+  restored. A revision that changes only read context keeps its evidence.
+  136-11 Implement and gate one child, with packet retry. Includes project checks and
+  repository-wide maid test. Accept when an agent claiming readiness over a failing
+  gate gets another attempt or a block, an edited locked test is detected, a
+  regression in a manifest the run did not touch fails the gate, and a run on MAID
+  Runner itself also needs the handoff verify of the installed version to pass.
+  136-12 Review one child, including changes to locked tests. Accept when a locked
+  test change that is removed, unclassified or classified as weakened stops for the
+  person, every other change to a locked test is recorded for the report, a blocking
+  finding repeats all gates and gets a fresh reviewer, an advisory finding does not, a
+  review limit blocks, and a test gap gets fresh red evidence with later drafts
+  present. Extend accept to weaker tests.
   136-13 Contract change after lock. Planner edit including later drafts, plan
   review, comparison, person decision, safe revision, test review and return to the
   gates. Accept when an implementer that reports a wrong signature, before or after
@@ -116,19 +122,22 @@ description: |
   returns to work without the person, a change that also edits a later draft revises
   the lock, a rejected change never reaches the lock, and an implementer edit of the
   manifest is still a violation.
-  136-14 Finish one child: Outcome, final verify and commit, plus accept for commits
-  and critical changes. Accept when the commit holds exactly the changed paths, a
-  failing or file-changing hook leaves nothing staged and repeats the gates and
-  Outcome, nothing is committed without permission, an unacknowledged sensitive path
-  that expects a human gate stops and continues only after accept, and each
+  136-14 Finish one child: Outcome, final verify and commit, plus accept for child
+  commits and critical changes. Accept when the commit holds exactly the changed
+  paths, a failing or file-changing hook leaves nothing staged and repeats the gates
+  and Outcome, nothing is committed without permission, an unacknowledged sensitive
+  path that expects a human gate stops and continues only after accept, and each
   rejection follows the state table.
   136-15 Child queue and limits, with the driver started by approve. Accept when a
-  two-child run completes without the person, each limit blocks with its reason, and
+  two-child run completes without the person, each limit blocks with its reason,
+  extra attempts and higher limits are refused without the person's terminal, and
   the run's own manifests and locks do not cause a critical-change stop.
   136-16 Whole-run check and reopened children. Accept when a final finding reopens
-  the right child, a criterion whose proof was lost stops for the person, a missing
-  test for correct committed code is reported and leaves the lock unchanged, and
-  each unmet ready condition in the design prevents ready.
+  the right child, a contract change to a committed child also reopens its later
+  dependents in order, repeated reopening ends at the review limit, a criterion whose
+  proof was lost stops for the person, a missing test for correct committed code is
+  reported and leaves the lock unchanged, and each unmet ready condition in the design
+  prevents ready.
   136-17 Delivery report and the report command. Accept when every fact in the
   report comes from the run store, and accepted unproven criteria, unknown cost,
   optional checks that did not run and contract changes and every change to a locked
@@ -137,16 +146,17 @@ description: |
   before, during and after every step of a two-child run, including promotion, both
   revision forms, a reopened child, the whole-run check and the report, then
   resuming gives the same final tree with no repeated commit or approval, or blocks
-  and names what is ambiguous. No stash entry is ever dropped, and resume is refused
-  while changed locks, hooks or approval records remain.
+  and names what is ambiguous. The driver itself never drops a stash entry. Resume is
+  refused while changed locks or hooks remain, and a changed approval record leads
+  only to a new approval.
   136-19 Codex adapter. Accept when it passes the same contract suite and write
   rules, and resumed sessions are proven to keep their write limits or are not used.
 
   Milestone C: unattended use.
-  136-20 Background driver, configured completion notification and bounded waiting
-  for usage limits. Accept when the driver survives its terminal closing, holds no
-  inherited streams, stops waiting at its configured maximum, and passes the
-  recovery checks of 136-18.
+  136-20 Add the background driver to the design document first. Background driver,
+  configured completion notification and bounded waiting for usage limits. Accept when
+  the driver survives its terminal closing, holds no inherited streams, stops waiting
+  at its configured maximum, and passes the recovery checks of 136-18.
   136-21 Pilot, documentation and loop script decision. Run three real tasks in a
   disposable repository: one bug fix, one feature, one module with at least three
   children. Use both agent CLIs across them. Record interventions, time, sessions,
@@ -177,7 +187,9 @@ description: |
   process and git behaviour against real disposable repositories in a small separate
   suite.
 
-  Decisions for the person at epic approval.
+  Decisions for the person at epic approval. All five were accepted as recommended on
+  2026-12-24. Independent plan reviews on that date found blocking issues in the state
+  table, which were corrected. The review of 136-01 checks the table again.
   1. Build in this repository, reversing the ROADMAP exclusion. Recommended. The
      alternative is maid-agents or a new package. This also reverses the note in
      099-03 that MAID Runner does not own approval.

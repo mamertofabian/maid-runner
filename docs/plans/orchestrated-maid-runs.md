@@ -38,7 +38,8 @@ maid run report <run>                                  # deliverables and eviden
 
 `approve` starts the implementation in the same terminal; `--no-start` only records
 the approval. `resume` starts an approved run or continues a stopped one. `accept`
-answers a stop that waits for the person. `cancel` ends a run and leaves its branch
+answers a stop that waits for the person. `answer`, `accept` and `reject` continue the
+run in the same terminal, as `approve` does. `cancel` ends a run and leaves its branch
 and worktree in place. No command merges, pushes, opens a pull request, or deletes a
 branch or worktree.
 
@@ -102,7 +103,7 @@ The import boundary keeps a later move to its own package possible.
 
 | Role | May change | Session |
 |---|---|---|
-| Planner | This run's draft manifests and epic | Resumed for revisions |
+| Planner | This run's draft manifests and epic, and the current promoted manifest during a contract change | Resumed for revisions |
 | Plan reviewer | Nothing | Fresh each round |
 | Test author | See the step table below | One per child, resumed |
 | Test reviewer | Nothing | Fresh each round |
@@ -130,7 +131,7 @@ Write permission depends on the step as well as the role:
 
 After every session the driver compares the worktree before and after. It also
 compares HEAD, the index, plan locks, the approval record digest, the hook files that
-apply to this worktree, and the git settings that affect it: `core.hooksPath`,
+apply to this worktree (including a `core.hooksPath` outside the repository), and the git settings that affect it: `core.hooksPath`,
 `core.worktree`, filters, aliases and the run branch's own section. Other shared git
 settings are ignored, because normal work in another worktree changes them.
 
@@ -243,7 +244,7 @@ structured contract gap instead of working around it. The run moves to `drafting
    or immaterial change returns to `running` without the person, once the driver
    confirms that a withdrawn manifest matches its lock again. If the same gap is
    reported again after a withdrawal, the run is blocked with `no_progress`.
-3. The implementer reverts its edits to paths that are no longer declared.
+3. The run is `running` again from here. The implementer reverts its edits to paths that are no longer declared.
 4. The test author updates the tests, a fresh test review passes, and the driver
    revises the lock as described in the next section. Work then returns to the gates.
 
@@ -272,7 +273,8 @@ when the tests did not fail, so a careless revision replaces valid evidence with
 invalid evidence. Promotion can do the same. The driver therefore:
 
 - uses `--preserve-red-evidence` first of all when tests, commands and artifacts are
-  unchanged, for example after a change to `files.read` only
+  unchanged, for example after a change to `files.read` only. That option compares only
+  the commands, so the driver first checks the test file hashes itself
 - otherwise uses `--stash-implementation` when declared implementation files have
   uncommitted changes, and the plain form otherwise, because the stash form refuses a
   clean tree
@@ -281,16 +283,20 @@ invalid evidence. Promotion can do the same. The driver therefore:
 - in the plain form, when tests or their commands changed, runs them first and revises
   only if they fail.
 - applies the red rule of step 4 to the evidence after every lock, promote and revise.
-  `maid plan status --json` does not report validity today, so a core child before
-  136-10 adds it
-- restores the previous lock and manifest if the result is not valid, then blocks with
+  `maid plan status --json` does not report validity today, so core child 136-10a adds
+  it. That status counts exit 1 from any command as red, so the driver also checks that
+  a test-runner command failed on a test
+- restores the previous lock and manifest if the result is not valid, or leaves no lock
+  when it was the first one, then blocks with
   `evidence_unavailable`
 
 ## One child, step by step
 
 Children run in order, one at a time. After approval the driver first commits the
 approved drafts and epic, so later children are tracked files and the worktree is
-clean between children. With `--no-start` this commit happens at approval. Every file
+clean between children. This drafts commit happens once per run. After a later
+re-approval, changed drafts are committed with the current child. With `--no-start` the
+drafts commit happens at approval. Every file
 the run produces is committed. If approval did not grant commits, the driver asks
 before each one and cannot continue without it.
 
@@ -357,28 +363,44 @@ A blocking finding reopens the child that owns the affected files:
 
 | State | Leaves by | Goes to |
 |---|---|---|
+| none | `start` | `drafting` |
 | `drafting` | planner asks | `needs_input` |
 | | plan passes review and needs approval | `awaiting_approval` |
-| | contract change is withdrawn or immaterial | `running` |
+| | contract change is withdrawn or immaterial, only while the approval is current | `running` |
 | | limit or fault | `blocked` |
 | `needs_input` | `answer` | `drafting` |
 | `awaiting_approval` | `approve` | `approved` |
 | | `reject --feedback`, or the person edited a draft | `drafting` |
-| `approved` | driver starts, from `approve` or `resume` | `running` |
-| | the drafts commit needs the person | `awaiting_person`, then back to `approved` |
-| | the drafts commit or a hook fails | `blocked` |
+| `approved` | driver starts, from `approve` or `resume`, with a current approval and the drafts committed | `running` |
+| | the drafts commit is not done yet and needs the person | `awaiting_person` |
+| | the drafts commit or its hook fails, that commit was interrupted, or the approval record is found changed | `blocked` with `commit_failed`, `recovery_ambiguous` or `approval_invalid` |
 | `running` | contract gap, or a material change is detected | `drafting` |
 | | commit, critical change, weaker test or unproven criterion needs the person | `awaiting_person` |
 | | limit or fault | `blocked` |
 | | all delivery conditions hold | `ready` |
 | `drafting` or `running` with no live driver | `resume` | the same state, after recovery |
-| `awaiting_person` | `accept` | `running` |
-| | `reject --feedback` on a commit | `running`: the writer acts on it and the gates repeat |
+| `awaiting_person` | `accept` | the state that raised the stop: `approved` for the drafts commit, otherwise `running` |
+| | `reject --feedback` on the drafts commit | `drafting`, and the approval is withdrawn |
+| | `reject --feedback` on a child's commit | `running`: the writer acts on it and the gates repeat |
 | | `reject --feedback` on a weaker test | `running`: the locked test is restored and the implementer continues |
 | | `reject --feedback` on a critical change | `drafting`, as a contract change |
-| | `reject --feedback` on an unproven criterion | `running` if a failing test is possible, else `blocked` with `evidence_unavailable` |
+| | `reject --feedback` on an unproven criterion | `running`: the test author tries again. If no failing test is possible, `running` then blocks with `evidence_unavailable` |
 | `blocked` | `resume`, when the condition below is met | the state it was blocked in |
+| `blocked` with `approval_invalid` | `resume` | `drafting` if it was blocked there, otherwise `awaiting_approval` |
 | any of the above | `cancel` | `cancelled` |
+
+Only `drafting`, `approved` and `running` can become `blocked`. `running` can block for
+every reason, and `drafting` for every reason except `commit_failed`. The run model does no
+I/O: resume conditions and facts such as "the approval is current" are inputs that the driver establishes, and a
+transition whose input is missing or false is rejected.
+
+The approval is current from `approve` until the person rejects the drafts commit or the
+record is found changed. Rejecting a proposed contract change does not end it, because
+the earlier approved copy still applies. `awaiting_person` and `blocked` do not record a changed record themselves, so the driver
+checks it first after every `accept`, `reject` or `resume`, before any other step, and
+blocks with `approval_invalid`. Without a current approval, `drafting` leads to
+work only through `awaiting_approval`, and every comparison with a missing approved copy
+fails.
 
 `ready` and `cancelled` are final. A run that returns to `drafting` or
 `awaiting_approval` keeps its position, so approval continues from the same child.
@@ -389,7 +411,7 @@ A blocking finding reopens the child that owns the affected files:
 - every promoted manifest matches its approved copy, apart from permitted changes
 - every required gate ran and passed for the whole run on the current commit. A
   required gate that was skipped blocks the run, and the person cannot waive it
-- the final review has no blocking finding
+- the final review was made on the current commit and has no blocking finding
 - every acceptance criterion is linked to a passing test, or the person accepted it
   as unproven through `awaiting_person`; the report always lists the accepted ones
 
@@ -401,11 +423,17 @@ Otherwise the run is `blocked`, with a reason:
 | `no_progress` | Two attempts gave the same failure and the same tree | The person gives `--feedback` |
 | `review_unresolved` | The review limit was reached with blocking findings | The person gives `--feedback`, which grants one more set of rounds |
 | `budget_exhausted` | Time, session count or reported cost | The person confirms a higher limit |
-| `scope_violation` | A session wrote outside its allowance | The driver finds that the change is reverted. A changed approval record needs a new approval |
-| `evidence_unavailable` | Valid red evidence cannot be captured | The person gives `--feedback`, and new evidence is valid |
-| `environment` | Missing tool, failed setup, failing baseline, or a required gate that did not run | Preflight passes, and the gate runs |
+| `scope_violation` | A session wrote outside its allowance, or changed git state, locks or hooks | The driver finds that the change is reverted |
+| `approval_invalid` | The approval record was changed outside `approve`, `accept` and `resume` | Always, but the changed record is discarded. The person must approve the whole plan again, not a difference |
+| `commit_failed` | The drafts commit or its hook failed, or git refused a child's commit for a reason other than a hook | Nothing is staged and the manifests match their approved copies; the commit is then tried again |
+| `evidence_unavailable` | Valid red evidence cannot be captured | The person gives `--feedback`; the run blocks again if new evidence is still invalid |
+| `environment` | Missing tool, failed setup, failing baseline, or a required gate that did not run | Preflight passes, and the gate can run. A failing base is repaired by the person in the run worktree, or the run is cancelled and started again |
 | `agent_unavailable` | Sign-in, usage limit, or a crashed CLI | The CLI answers a test request |
 | `recovery_ambiguous` | An interrupted step cannot be classified | The person says whether the step completed, and the state agrees |
+
+Every run has these limits: attempts per gate (5, from `agent-retry-protocol.md`), review
+rounds (5), and optional maximums for sessions, minutes and reported cost. An unset
+maximum is shown as unlimited. Hook time and usage waiting are settings, not run limits.
 
 Extra attempts and higher limits need the person's own terminal and are added to the
 approval record. They never waive a gate, a review or a contract approval.
@@ -485,10 +513,13 @@ Rules for every adapter:
 - Timeouts end the whole process tree, using the supervision that MAID already applies
   to test commands. Inherited `GIT_*` variables are removed, because they can redirect
   git commands from a worktree to another repository.
-- Usage limits are waited out only within a configured maximum, with backoff.
+- Usage limits block with `agent_unavailable`. From 136-20 they may instead be waited
+  out within a configured maximum, with backoff.
 
 Limits of this protection, which the report repeats:
 
+- Red is proven per command, not per criterion. That each criterion has a meaningful
+  test depends on the test reviewer.
 - CLI sandboxes differ in strength. The comparison after each session covers the
   worktree and the git state listed above. It does not cover ignored files such as
   `.venv` and caches, or the rest of the machine.
@@ -539,9 +570,9 @@ report includes the attestation it needs.
 ## Rules that must change with this plan
 
 `AGENTS.md` requires explicit approval for commits, and
-`docs/draft-manifest-workflow.md` says one approval must not permit future commits. If
-the person accepts run-wide commit permission, child 136-01 amends both to allow it
-only for a recorded `maid run` approval, on that run's own branch. Sessions outside
+`docs/draft-manifest-workflow.md` says one approval must not permit future commits. The
+person accepted run-wide commit permission on 2026-12-24, so child 136-01 amends both,
+and the packaged copy in `maid_runner/docs/`, to allow it only for a recorded `maid run` approval, on that run's own branch. Sessions outside
 `maid run` keep the current rule.
 
 ## Not in this plan
