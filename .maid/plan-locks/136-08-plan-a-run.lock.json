@@ -1,0 +1,1289 @@
+{
+  "manifest_path": "manifests/136-08-plan-a-run.manifest.yaml",
+  "manifest_hash": "sha256-contract:f913459d20a0beab30f6664b739547dc47c310897db0aa348f32da47ef025e59",
+  "test_hashes": {
+    "tests/orchestration/test_run_session.py": "sha256-pyast:v2:28f55901a9156ff0fa71d13b0237aef556dd0f103393f09d92ab0217208aec39",
+    "tests/orchestration/test_planning.py": "sha256-pyast:v2:100cec64f70c72e3d2683cab52f11dd6ec94fb053895764968ad224f2f1caddc",
+    "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b"
+  },
+  "created_at": "2026-12-25T06:06:47.815424+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:c94e988227f7d8674ea1b7ea9b4baf09c601f7aa7452497b1d5cb2d3a615a4d5",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_session.py": "sha256-pyast:v2:eba1d0b3ee8be757be54c50be26ff09274033dee205cb448d756b7c0c8f65d8d",
+        "tests/orchestration/test_planning.py": "sha256-pyast:v2:362e4b1cd51a0ed4f96e1ac8f261ed121d5e2314fc67a643291078771ddd544e",
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b"
+      },
+      "revised_at": "2026-12-25T06:06:55.127032+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-08-plan-a-run.manifest.yaml -> manifests/136-08-plan-a-run.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-08-plan-a-run.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-08-plan-a-run.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6c91515091bf135c11ed1481ece07c78e685f77dd46555ad86342fb5b6952064",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_session.py": "sha256-pyast:v2:eba1d0b3ee8be757be54c50be26ff09274033dee205cb448d756b7c0c8f65d8d",
+        "tests/orchestration/test_planning.py": "sha256-pyast:v2:362e4b1cd51a0ed4f96e1ac8f261ed121d5e2314fc67a643291078771ddd544e",
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b"
+      },
+      "revised_at": "2026-12-25T06:31:47.443394+00:00",
+      "reason": "Review findings: unsolved violations block the next session, odd drafts go back to the planner, answers keep their questions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions",
+          "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions:kind=attribute",
+          "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions:of=PlanningInput",
+          "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions:type=tuple[str, ...]",
+          "tests/orchestration/test_planning.py:test_edit_by_the_person_does_not_use_up_the_reviews",
+          "tests/orchestration/test_planning.py:test_edit_by_the_person_does_not_use_up_the_reviews:kind=test_function",
+          "tests/orchestration/test_planning.py:test_ignored_file_that_a_planner_left_blocks_until_it_is_gone",
+          "tests/orchestration/test_planning.py:test_ignored_file_that_a_planner_left_blocks_until_it_is_gone:kind=test_function",
+          "tests/orchestration/test_planning.py:test_nothing_is_planned_while_a_step_is_open",
+          "tests/orchestration/test_planning.py:test_nothing_is_planned_while_a_step_is_open:kind=test_function",
+          "tests/orchestration/test_planning.py:test_planner_that_cannot_work_is_not_resumed_again",
+          "tests/orchestration/test_planning.py:test_planner_that_cannot_work_is_not_resumed_again:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_command_whose_end_is_not_proven_leaves_its_step_open",
+          "tests/orchestration/test_run_session.py:test_command_whose_end_is_not_proven_leaves_its_step_open:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_damaged_state_is_reported",
+          "tests/orchestration/test_run_session.py:test_damaged_state_is_reported:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_guarded_change_blocks_until_it_is_taken_back",
+          "tests/orchestration/test_run_session.py:test_guarded_change_blocks_until_it_is_taken_back:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_state_before_a_session_is_stored_before_its_agent_starts",
+          "tests/orchestration/test_run_session.py:test_state_before_a_session_is_stored_before_its_agent_starts:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_values_of_a_cli_that_cannot_be_used_are_dropped",
+          "tests/orchestration/test_run_session.py:test_values_of_a_cli_that_cannot_be_used_are_dropped:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_violation_is_known_if_the_correction_never_started",
+          "tests/orchestration/test_run_session.py:test_violation_is_known_if_the_correction_never_started:kind=test_function",
+          "tests/orchestration/test_run_session.py:test_violation_that_was_not_corrected_blocks_the_next_session",
+          "tests/orchestration/test_run_session.py:test_violation_that_was_not_corrected_blocks_the_next_session:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest tests/orchestration/test_run_session.py tests/orchestration/test_planning.py tests/orchestration/test_run_store.py -q"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest tests/orchestration/test_run_session.py tests/orchestration/test_planning.py -q",
+          "uv run python -m pytest tests/orchestration/test_run_store.py -q"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T06:31:54.325154+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_session.py tests/orchestration/test_planning.py tests/orchestration/test_run_store.py -q",
+        "exit_code": 1,
+        "output_tail": "ERROR tests/orchestration/test_planning.py::test_blocking_finding_is_revised_and_reviewed_afresh\nERROR tests/orchestration/test_planning.py::test_unresolved_review_blocks_and_feedback_grants_new_rounds\nERROR tests/orchestration/test_planning.py::test_reviewer_learns_which_locked_tests_depend_on_a_change[scope]\nERROR tests/orchestration/test_planning.py::test_reviewer_learns_which_locked_tests_depend_on_a_change[edit]\nERROR tests/orchestration/test_planning.py::test_planning_continues_where_it_was_blocked\nERROR tests/orchestration/test_planning.py::test_planner_that_cannot_work_is_not_resumed_again\nERROR tests/orchestration/test_planning.py::test_nothing_is_planned_while_a_step_is_open\nERROR tests/orchestration/test_planning.py::test_edit_by_the_person_does_not_use_up_the_reviews\nERROR tests/orchestration/test_planning.py::test_draft_that_the_person_edited_is_checked_and_reviewed_again[True]\nERROR tests/orchestration/test_planning.py::test_draft_that_the_person_edited_is_checked_and_reviewed_again[False]\nERROR tests/orchestration/test_planning.py::test_unchanged_reviewed_plan_is_not_reviewed_again\nERROR tests/orchestration/test_planning.py::test_planner_may_change_only_drafts_of_this_run\nERROR tests/orchestration/test_planning.py::test_ignored_file_that_a_planner_left_blocks_until_it_is_gone\nERROR tests/orchestration/test_planning.py::test_file_that_is_no_draft_stops_planning\nERROR tests/orchestration/test_planning.py::test_texts_and_state_are_checked\nERROR tests/orchestration/test_planning.py::test_damaged_record_is_reported[[]]\nERROR tests/orchestration/test_planning.py::test_damaged_record_is_reported[{}]\nERROR tests/orchestration/test_planning.py::test_damaged_record_is_reported[x]\nERROR tests/orchestration/test_planning.py::test_damaged_record_is_reported[{\"inputs\": 1}]\n49 failed, 132 passed, 48 errors in 3.79s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-08-plan-a-run.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/planning.py:attribute:InputKind.ANSWER",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.ANSWER:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.ANSWER:of=InputKind",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.ANSWER:type=str",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.FEEDBACK",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.FEEDBACK:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.FEEDBACK:of=InputKind",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.FEEDBACK:type=str",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.TASK",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.TASK:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.TASK:of=InputKind",
+      "maid_runner/orchestration/planning.py:attribute:InputKind.TASK:type=str",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.kind",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.kind:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.kind:of=PlanningInput",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.kind:type=InputKind",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions:of=PlanningInput",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.questions:type=tuple[str, ...]",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.text",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.text:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.text:of=PlanningInput",
+      "maid_runner/orchestration/planning.py:attribute:PlanningInput.text:type=str",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.attempts",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.attempts:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.attempts:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.attempts:type=int",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.delivered",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.delivered:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.delivered:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.delivered:type=int",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.drafts",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.drafts:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.drafts:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.drafts:type=tuple[tuple[str, str], ...]",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.epic",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.epic:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.epic:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.epic:type=str | None",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.failure",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.failure:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.failure:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.failure:type=str",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.given_up",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.given_up:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.inputs",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.inputs:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.inputs:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.inputs:type=tuple[PlanningInput, ...]",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.plan",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.plan:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.plan:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.plan:type=RunPlan | None",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.problems",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.problems:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.problems:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.problems:type=str",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.questions",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.questions:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.questions:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.questions:type=tuple[str, ...]",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.remarks",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.remarks:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.remarks:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.remarks:type=tuple[str, ...]",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.reviewed",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.reviewed:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.reviewed:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.reviewed:type=bool",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.rounds",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.rounds:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.rounds:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.rounds:type=int",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.session",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.session:kind=attribute",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.session:of=PlanningRecord",
+      "maid_runner/orchestration/planning.py:attribute:PlanningRecord.session:type=str | None",
+      "maid_runner/orchestration/planning.py:class:InputKind",
+      "maid_runner/orchestration/planning.py:class:InputKind:base=Enum",
+      "maid_runner/orchestration/planning.py:class:InputKind:base=str",
+      "maid_runner/orchestration/planning.py:class:InputKind:kind=class",
+      "maid_runner/orchestration/planning.py:class:PlanningInput",
+      "maid_runner/orchestration/planning.py:class:PlanningInput:kind=class",
+      "maid_runner/orchestration/planning.py:class:PlanningRecord",
+      "maid_runner/orchestration/planning.py:class:PlanningRecord:kind=class",
+      "maid_runner/orchestration/planning.py:function:load_planning",
+      "maid_runner/orchestration/planning.py:function:load_planning:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/planning.py:function:load_planning:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/planning.py:function:load_planning:kind=function",
+      "maid_runner/orchestration/planning.py:function:load_planning:returns=PlanningRecord",
+      "maid_runner/orchestration/planning.py:function:run_planning",
+      "maid_runner/orchestration/planning.py:function:run_planning:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/planning.py:function:run_planning:kind=function",
+      "maid_runner/orchestration/planning.py:function:run_planning:returns=RunPosition",
+      "maid_runner/orchestration/planning.py:function:start_planning",
+      "maid_runner/orchestration/planning.py:function:start_planning:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/planning.py:function:start_planning:arg=task:type=str:default=None",
+      "maid_runner/orchestration/planning.py:function:start_planning:kind=function",
+      "maid_runner/orchestration/planning.py:function:start_planning:returns=None",
+      "maid_runner/orchestration/planning.py:function:tell_planner",
+      "maid_runner/orchestration/planning.py:function:tell_planner:arg=kind:type=InputKind:default=None",
+      "maid_runner/orchestration/planning.py:function:tell_planner:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/planning.py:function:tell_planner:arg=text:type=str:default=None",
+      "maid_runner/orchestration/planning.py:function:tell_planner:kind=function",
+      "maid_runner/orchestration/planning.py:function:tell_planner:returns=None",
+      "maid_runner/orchestration/planning_prompts.py:attribute:PLANNER_SCHEMA",
+      "maid_runner/orchestration/planning_prompts.py:attribute:PLANNER_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/planning_prompts.py:attribute:PLANNER_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/planning_prompts.py:attribute:PLAN_REVIEW_SCHEMA",
+      "maid_runner/orchestration/planning_prompts.py:attribute:PLAN_REVIEW_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/planning_prompts.py:attribute:PLAN_REVIEW_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:arg=dependents:type=str:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:arg=drafts:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:arg=inputs:type=Iterable[Mapping[str, str]]:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:arg=plan:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:kind=function",
+      "maid_runner/orchestration/planning_prompts.py:function:plan_review_prompt:returns=str",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_message",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_message:arg=inputs:type=Iterable[Mapping[str, str]]:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_message:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_message:kind=function",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_message:returns=str",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_prompt",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_prompt:arg=inputs:type=Iterable[Mapping[str, str]]:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_prompt:kind=function",
+      "maid_runner/orchestration/planning_prompts.py:function:planner_prompt:returns=str",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.detail",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.detail:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.detail:of=RunBlockedError",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.detail:type=str",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.reason",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.reason:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.reason:of=RunBlockedError",
+      "maid_runner/orchestration/run_session.py:attribute:RunBlockedError.reason:type=BlockReason",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.adapters",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.adapters:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.adapters:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.adapters:type=Mapping[str, AgentAdapter]",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.agents",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.agents:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.agents:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.agents:type=AgentSettings",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.driver",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.driver:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.driver:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.driver:type=DriverSettings",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.limits",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.limits:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.limits:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.limits:type=RunLimits",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.owner",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.owner:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.owner:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.owner:type=RunOwner",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.should_stop",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.should_stop:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.should_stop:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.should_stop:type=Callable[[], bool] | None",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.workspace",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.workspace:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.workspace:of=RunContext",
+      "maid_runner/orchestration/run_session.py:attribute:RunContext.workspace:type=RunWorkspace",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.active_manifest",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.active_manifest:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.active_manifest:of=SessionTask",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.active_manifest:type=str | None",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.allowance",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.allowance:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.allowance:of=SessionTask",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.allowance:type=Allowance",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.prompt",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.prompt:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.prompt:of=SessionTask",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.prompt:type=str",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.result_schema",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.result_schema:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.result_schema:of=SessionTask",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.result_schema:type=dict[str, Any]",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.resume_session",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.resume_session:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.resume_session:of=SessionTask",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.resume_session:type=str | None",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.role",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.role:kind=attribute",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.role:of=SessionTask",
+      "maid_runner/orchestration/run_session.py:attribute:SessionTask.role:type=AgentRole",
+      "maid_runner/orchestration/run_session.py:class:RunBlockedError",
+      "maid_runner/orchestration/run_session.py:class:RunBlockedError:base=Exception",
+      "maid_runner/orchestration/run_session.py:class:RunBlockedError:kind=class",
+      "maid_runner/orchestration/run_session.py:class:RunContext",
+      "maid_runner/orchestration/run_session.py:class:RunContext:kind=class",
+      "maid_runner/orchestration/run_session.py:class:RunStoppedError",
+      "maid_runner/orchestration/run_session.py:class:RunStoppedError:base=Exception",
+      "maid_runner/orchestration/run_session.py:class:RunStoppedError:kind=class",
+      "maid_runner/orchestration/run_session.py:class:SessionTask",
+      "maid_runner/orchestration/run_session.py:class:SessionTask:kind=class",
+      "maid_runner/orchestration/run_session.py:function:last_session_changes",
+      "maid_runner/orchestration/run_session.py:function:last_session_changes:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/run_session.py:function:last_session_changes:kind=function",
+      "maid_runner/orchestration/run_session.py:function:last_session_changes:returns=SessionChanges | None",
+      "maid_runner/orchestration/run_session.py:function:run_command",
+      "maid_runner/orchestration/run_session.py:function:run_command:arg=command:type=tuple[str, ...]:default=None",
+      "maid_runner/orchestration/run_session.py:function:run_command:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/run_session.py:function:run_command:arg=purpose:type=str:default=None",
+      "maid_runner/orchestration/run_session.py:function:run_command:kind=function",
+      "maid_runner/orchestration/run_session.py:function:run_command:returns=tuple[CommandRecord, str]",
+      "maid_runner/orchestration/run_session.py:function:run_session",
+      "maid_runner/orchestration/run_session.py:function:run_session:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/run_session.py:function:run_session:arg=task:type=SessionTask:default=None",
+      "maid_runner/orchestration/run_session.py:function:run_session:kind=function",
+      "maid_runner/orchestration/run_session.py:function:run_session:returns=AgentSession",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.new_folder",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.new_folder:arg=name:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.new_folder:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.new_folder:of=RunOwner",
+      "maid_runner/orchestration/run_store.py:method:RunOwner.new_folder:returns=Path",
+      "tests/orchestration/test_planning.py:test_all_drafts_are_checked_before_they_go_back",
+      "tests/orchestration/test_planning.py:test_all_drafts_are_checked_before_they_go_back:kind=test_function",
+      "tests/orchestration/test_planning.py:test_attempts_count_only_failures_in_a_row",
+      "tests/orchestration/test_planning.py:test_attempts_count_only_failures_in_a_row:kind=test_function",
+      "tests/orchestration/test_planning.py:test_blocking_finding_is_revised_and_reviewed_afresh",
+      "tests/orchestration/test_planning.py:test_blocking_finding_is_revised_and_reviewed_afresh:kind=test_function",
+      "tests/orchestration/test_planning.py:test_clear_task_leads_to_a_reviewed_plan",
+      "tests/orchestration/test_planning.py:test_clear_task_leads_to_a_reviewed_plan:kind=test_function",
+      "tests/orchestration/test_planning.py:test_damaged_record_is_reported",
+      "tests/orchestration/test_planning.py:test_damaged_record_is_reported:kind=test_function",
+      "tests/orchestration/test_planning.py:test_draft_that_the_person_edited_is_checked_and_reviewed_again",
+      "tests/orchestration/test_planning.py:test_draft_that_the_person_edited_is_checked_and_reviewed_again:kind=test_function",
+      "tests/orchestration/test_planning.py:test_drafts_that_stay_wrong_block_after_the_attempts",
+      "tests/orchestration/test_planning.py:test_drafts_that_stay_wrong_block_after_the_attempts:kind=test_function",
+      "tests/orchestration/test_planning.py:test_edit_by_the_person_does_not_use_up_the_reviews",
+      "tests/orchestration/test_planning.py:test_edit_by_the_person_does_not_use_up_the_reviews:kind=test_function",
+      "tests/orchestration/test_planning.py:test_existing_manifest_is_never_planned_again",
+      "tests/orchestration/test_planning.py:test_existing_manifest_is_never_planned_again:kind=test_function",
+      "tests/orchestration/test_planning.py:test_file_that_is_no_draft_stops_planning",
+      "tests/orchestration/test_planning.py:test_file_that_is_no_draft_stops_planning:kind=test_function",
+      "tests/orchestration/test_planning.py:test_ignored_file_that_a_planner_left_blocks_until_it_is_gone",
+      "tests/orchestration/test_planning.py:test_ignored_file_that_a_planner_left_blocks_until_it_is_gone:kind=test_function",
+      "tests/orchestration/test_planning.py:test_mark_around_the_task_differs_in_every_prompt",
+      "tests/orchestration/test_planning.py:test_mark_around_the_task_differs_in_every_prompt:kind=test_function",
+      "tests/orchestration/test_planning.py:test_module_with_several_children_and_an_epic",
+      "tests/orchestration/test_planning.py:test_module_with_several_children_and_an_epic:kind=test_function",
+      "tests/orchestration/test_planning.py:test_nothing_is_planned_while_a_step_is_open",
+      "tests/orchestration/test_planning.py:test_nothing_is_planned_while_a_step_is_open:kind=test_function",
+      "tests/orchestration/test_planning.py:test_planner_may_change_only_drafts_of_this_run",
+      "tests/orchestration/test_planning.py:test_planner_may_change_only_drafts_of_this_run:kind=test_function",
+      "tests/orchestration/test_planning.py:test_planner_that_cannot_be_resumed_is_told_everything",
+      "tests/orchestration/test_planning.py:test_planner_that_cannot_be_resumed_is_told_everything:kind=test_function",
+      "tests/orchestration/test_planning.py:test_planner_that_cannot_work_is_not_resumed_again",
+      "tests/orchestration/test_planning.py:test_planner_that_cannot_work_is_not_resumed_again:kind=test_function",
+      "tests/orchestration/test_planning.py:test_planning_continues_where_it_was_blocked",
+      "tests/orchestration/test_planning.py:test_planning_continues_where_it_was_blocked:kind=test_function",
+      "tests/orchestration/test_planning.py:test_prompts_hold_the_task_as_marked_content",
+      "tests/orchestration/test_planning.py:test_prompts_hold_the_task_as_marked_content:kind=test_function",
+      "tests/orchestration/test_planning.py:test_reviewer_learns_which_locked_tests_depend_on_a_change",
+      "tests/orchestration/test_planning.py:test_reviewer_learns_which_locked_tests_depend_on_a_change:kind=test_function",
+      "tests/orchestration/test_planning.py:test_same_failure_with_the_same_drafts_is_no_progress",
+      "tests/orchestration/test_planning.py:test_same_failure_with_the_same_drafts_is_no_progress:kind=test_function",
+      "tests/orchestration/test_planning.py:test_schemas_use_only_what_agent_clis_support",
+      "tests/orchestration/test_planning.py:test_schemas_use_only_what_agent_clis_support:kind=test_function",
+      "tests/orchestration/test_planning.py:test_slug_of_another_open_run_is_refused",
+      "tests/orchestration/test_planning.py:test_slug_of_another_open_run_is_refused:kind=test_function",
+      "tests/orchestration/test_planning.py:test_texts_and_state_are_checked",
+      "tests/orchestration/test_planning.py:test_texts_and_state_are_checked:kind=test_function",
+      "tests/orchestration/test_planning.py:test_unchanged_reviewed_plan_is_not_reviewed_again",
+      "tests/orchestration/test_planning.py:test_unchanged_reviewed_plan_is_not_reviewed_again:kind=test_function",
+      "tests/orchestration/test_planning.py:test_unclear_task_asks_and_continues_with_the_answer",
+      "tests/orchestration/test_planning.py:test_unclear_task_asks_and_continues_with_the_answer:kind=test_function",
+      "tests/orchestration/test_planning.py:test_unresolved_review_blocks_and_feedback_grants_new_rounds",
+      "tests/orchestration/test_planning.py:test_unresolved_review_blocks_and_feedback_grants_new_rounds:kind=test_function",
+      "tests/orchestration/test_planning.py:test_unusable_drafts_go_back_before_any_review",
+      "tests/orchestration/test_planning.py:test_unusable_drafts_go_back_before_any_review:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_a_wrong_result_and_a_wrong_change_are_each_corrected",
+      "tests/orchestration/test_run_session.py:test_a_wrong_result_and_a_wrong_change_are_each_corrected:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_agent_that_cannot_work_blocks",
+      "tests/orchestration/test_run_session.py:test_agent_that_cannot_work_blocks:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_change_by_a_reviewer_blocks_at_once",
+      "tests/orchestration/test_run_session.py:test_change_by_a_reviewer_blocks_at_once:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_changed_approval_record_blocks",
+      "tests/orchestration/test_run_session.py:test_changed_approval_record_blocks:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_changes_of_the_last_session_can_be_found_later",
+      "tests/orchestration/test_run_session.py:test_changes_of_the_last_session_can_be_found_later:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_command_runs_in_the_worktree_and_is_recorded",
+      "tests/orchestration/test_run_session.py:test_command_runs_in_the_worktree_and_is_recorded:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_command_that_does_not_finish_is_not_a_failed_check",
+      "tests/orchestration/test_run_session.py:test_command_that_does_not_finish_is_not_a_failed_check:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_command_that_locks_its_output_blocks",
+      "tests/orchestration/test_run_session.py:test_command_that_locks_its_output_blocks:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_command_whose_end_is_not_proven_leaves_its_step_open",
+      "tests/orchestration/test_run_session.py:test_command_whose_end_is_not_proven_leaves_its_step_open:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_damaged_state_is_reported",
+      "tests/orchestration/test_run_session.py:test_damaged_state_is_reported:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_folder_needs_ownership",
+      "tests/orchestration/test_run_session.py:test_folder_needs_ownership:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_forbidden_change_goes_back_to_the_writer_once",
+      "tests/orchestration/test_run_session.py:test_forbidden_change_goes_back_to_the_writer_once:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_forbidden_change_of_a_failed_session_is_not_lost",
+      "tests/orchestration/test_run_session.py:test_forbidden_change_of_a_failed_session_is_not_lost:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_guarded_change_blocks_at_once",
+      "tests/orchestration/test_run_session.py:test_guarded_change_blocks_at_once:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_guarded_change_blocks_until_it_is_taken_back",
+      "tests/orchestration/test_run_session.py:test_guarded_change_blocks_until_it_is_taken_back:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_invalid_result_is_asked_for_again_once",
+      "tests/orchestration/test_run_session.py:test_invalid_result_is_asked_for_again_once:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_later_comparison_starts_from_the_last_session",
+      "tests/orchestration/test_run_session.py:test_later_comparison_starts_from_the_last_session:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_limit_blocks_a_command_too",
+      "tests/orchestration/test_run_session.py:test_limit_blocks_a_command_too:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_limit_blocks_before_the_next_session",
+      "tests/orchestration/test_run_session.py:test_limit_blocks_before_the_next_session:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_limits_count_corrections_and_unknown_cost_is_not_a_number",
+      "tests/orchestration/test_run_session.py:test_limits_count_corrections_and_unknown_cost_is_not_a_number:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_new_draft_stays_allowed_when_changes_are_found_later",
+      "tests/orchestration/test_run_session.py:test_new_draft_stays_allowed_when_changes_are_found_later:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_new_folder_is_private_and_used_once",
+      "tests/orchestration/test_run_session.py:test_new_folder_is_private_and_used_once:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_nothing_starts_while_a_step_is_open",
+      "tests/orchestration/test_run_session.py:test_nothing_starts_while_a_step_is_open:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_repeated_violation_blocks_and_nothing_is_repaired",
+      "tests/orchestration/test_run_session.py:test_repeated_violation_blocks_and_nothing_is_repaired:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_reviewer_is_asked_again_in_a_fresh_session",
+      "tests/orchestration/test_run_session.py:test_reviewer_is_asked_again_in_a_fresh_session:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_session_over_its_time_blocks",
+      "tests/orchestration/test_run_session.py:test_session_over_its_time_blocks:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_session_that_never_started_has_no_changes",
+      "tests/orchestration/test_run_session.py:test_session_that_never_started_has_no_changes:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_session_whose_end_is_not_proven_leaves_its_step_open",
+      "tests/orchestration/test_run_session.py:test_session_whose_end_is_not_proven_leaves_its_step_open:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_session_with_allowed_changes_is_returned_and_recorded",
+      "tests/orchestration/test_run_session.py:test_session_with_allowed_changes_is_returned_and_recorded:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_state_before_a_session_is_stored_before_its_agent_starts",
+      "tests/orchestration/test_run_session.py:test_state_before_a_session_is_stored_before_its_agent_starts:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_stop_request_is_not_a_block",
+      "tests/orchestration/test_run_session.py:test_stop_request_is_not_a_block:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_task_allows_nothing_and_starts_afresh_unless_told",
+      "tests/orchestration/test_run_session.py:test_task_allows_nothing_and_starts_afresh_unless_told:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_text_that_is_not_unicode_does_not_stop_the_driver",
+      "tests/orchestration/test_run_session.py:test_text_that_is_not_unicode_does_not_stop_the_driver:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_time_limit_counts_only_the_time_of_steps",
+      "tests/orchestration/test_run_session.py:test_time_limit_counts_only_the_time_of_steps:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_unknown_agent_blocks",
+      "tests/orchestration/test_run_session.py:test_unknown_agent_blocks:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_values_of_a_cli_that_cannot_be_used_are_dropped",
+      "tests/orchestration/test_run_session.py:test_values_of_a_cli_that_cannot_be_used_are_dropped:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_violation_is_known_if_the_correction_never_started",
+      "tests/orchestration/test_run_session.py:test_violation_is_known_if_the_correction_never_started:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_violation_that_was_not_corrected_blocks_the_next_session",
+      "tests/orchestration/test_run_session.py:test_violation_that_was_not_corrected_blocks_the_next_session:kind=test_function",
+      "tests/orchestration/test_run_session.py:test_worktree_that_cannot_be_read_blocks_before_a_session",
+      "tests/orchestration/test_run_session.py:test_worktree_that_cannot_be_read_blocks_before_a_session:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_session.py",
+        "tests/orchestration/test_planning.py",
+        "tests/orchestration/test_run_session.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/role_settings.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/agent_contract.py"
+      ],
+      "scope": [
+        "tests/orchestration/run_harness.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/run_session.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RunBlockedError",
+              "description": "The run cannot go on. detail tells the person why, in text that can be stored and printed.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "RunBlockedError",
+              "type": "BlockReason"
+            },
+            {
+              "kind": "attribute",
+              "name": "detail",
+              "of": "RunBlockedError",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "RunStoppedError",
+              "description": "The driver was asked to stop. The run keeps its state.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "RunContext",
+              "description": "Frozen. What every step of a run needs."
+            },
+            {
+              "kind": "attribute",
+              "name": "owner",
+              "of": "RunContext",
+              "type": "RunOwner"
+            },
+            {
+              "kind": "attribute",
+              "name": "workspace",
+              "of": "RunContext",
+              "type": "RunWorkspace"
+            },
+            {
+              "kind": "attribute",
+              "name": "agents",
+              "of": "RunContext",
+              "type": "AgentSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "adapters",
+              "of": "RunContext",
+              "type": "Mapping[str, AgentAdapter]"
+            },
+            {
+              "kind": "attribute",
+              "name": "driver",
+              "of": "RunContext",
+              "type": "DriverSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "limits",
+              "of": "RunContext",
+              "type": "RunLimits"
+            },
+            {
+              "kind": "attribute",
+              "name": "should_stop",
+              "of": "RunContext",
+              "type": "Callable[[], bool] | None"
+            },
+            {
+              "kind": "class",
+              "name": "SessionTask",
+              "description": "Frozen. One piece of work for an agent, and what it may change."
+            },
+            {
+              "kind": "attribute",
+              "name": "role",
+              "of": "SessionTask",
+              "type": "AgentRole"
+            },
+            {
+              "kind": "attribute",
+              "name": "prompt",
+              "of": "SessionTask",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "result_schema",
+              "of": "SessionTask",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "allowance",
+              "description": "Defaults to nothing.",
+              "of": "SessionTask",
+              "type": "Allowance"
+            },
+            {
+              "kind": "attribute",
+              "name": "resume_session",
+              "of": "SessionTask",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "active_manifest",
+              "of": "SessionTask",
+              "type": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "run_session",
+              "description": "Returns a completed session with only allowed changes, or raises RunBlockedError or RunStoppedError.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "task",
+                  "type": "SessionTask"
+                }
+              ],
+              "returns": "AgentSession"
+            },
+            {
+              "kind": "function",
+              "name": "run_command",
+              "description": "Runs a command in the worktree and returns its record and all output. RunBlockedError if it did not finish.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "purpose",
+                  "type": "str"
+                },
+                {
+                  "name": "command",
+                  "type": "tuple[str, ...]"
+                }
+              ],
+              "returns": "tuple[CommandRecord, str]"
+            },
+            {
+              "kind": "function",
+              "name": "last_session_changes",
+              "description": "Compares the worktree with its state before the last session. None without one, or if its agent never started and the session before it left nothing forbidden. RunStoreError if the stored state is damaged.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "SessionChanges | None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/planning_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "PLANNER_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "PLAN_REVIEW_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "planner_prompt",
+              "description": "The first prompt of a planner session.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "inputs",
+                  "type": "Iterable[Mapping[str, str]]"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "planner_message",
+              "description": "What a planner that knows the step is told next.",
+              "args": [
+                {
+                  "name": "inputs",
+                  "type": "Iterable[Mapping[str, str]]"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "plan_review_prompt",
+              "description": "The prompt of a plan review. It does not mention earlier reviews.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "inputs",
+                  "type": "Iterable[Mapping[str, str]]"
+                },
+                {
+                  "name": "plan",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "drafts",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "dependents",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/planning.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "InputKind",
+              "description": "What the person told the planner.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "TASK",
+              "of": "InputKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "ANSWER",
+              "of": "InputKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "FEEDBACK",
+              "of": "InputKind",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "PlanningInput",
+              "description": "Frozen. One text from the person."
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "PlanningInput",
+              "type": "InputKind"
+            },
+            {
+              "kind": "attribute",
+              "name": "text",
+              "of": "PlanningInput",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "questions",
+              "description": "Those that were open then. Defaults to none.",
+              "of": "PlanningInput",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "PlanningRecord",
+              "description": "Frozen. How far planning is."
+            },
+            {
+              "kind": "attribute",
+              "name": "inputs",
+              "of": "PlanningRecord",
+              "type": "tuple[PlanningInput, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "delivered",
+              "description": "How many inputs the planner has seen.",
+              "of": "PlanningRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "session",
+              "description": "The planner session to resume.",
+              "of": "PlanningRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "questions",
+              "of": "PlanningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "plan",
+              "of": "PlanningRecord",
+              "type": "RunPlan | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "epic",
+              "of": "PlanningRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "drafts",
+              "description": "Path and fingerprint of each draft of the run, including the epic.",
+              "of": "PlanningRecord",
+              "type": "tuple[tuple[str, str], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "What the planner must correct next.",
+              "of": "PlanningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failure",
+              "description": "Identifies the last failed check and its drafts.",
+              "of": "PlanningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "description": "Why planning goes on only after a text from the person.",
+              "of": "PlanningRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "remarks",
+              "description": "Findings of the last review that do not block.",
+              "of": "PlanningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "reviewed",
+              "of": "PlanningRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "attempts",
+              "description": "Failed checks in a row since the last text from the person.",
+              "of": "PlanningRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "rounds",
+              "description": "Reviews since the last text from the person.",
+              "of": "PlanningRecord",
+              "type": "int"
+            },
+            {
+              "kind": "function",
+              "name": "start_planning",
+              "description": "Records the task of a new run. ValueError without one.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "task",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "tell_planner",
+              "description": "Records an answer or feedback, which grants new attempts and rounds. ValueError for an empty text or a second task. The caller checks the state of the run.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "kind",
+                  "type": "InputKind"
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "load_planning",
+              "description": "RunStoreError if it cannot be read.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "PlanningRecord"
+            },
+            {
+              "kind": "function",
+              "name": "run_planning",
+              "description": "Plans until the person is needed, and stores and returns the position. For a block or a stop it raises, and the caller stores the position.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_run_session.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_task_allows_nothing_and_starts_afresh_unless_told"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_with_allowed_changes_is_returned_and_recorded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_forbidden_change_goes_back_to_the_writer_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeated_violation_blocks_and_nothing_is_repaired"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_by_a_reviewer_blocks_at_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_guarded_change_blocks_at_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_forbidden_change_of_a_failed_session_is_not_lost"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_approval_record_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_result_is_asked_for_again_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_is_asked_again_in_a_fresh_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_a_wrong_result_and_a_wrong_change_are_each_corrected"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_that_cannot_work_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_over_its_time_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_that_is_not_unicode_does_not_stop_the_driver"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_values_of_a_cli_that_cannot_be_used_are_dropped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_agent_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_whose_end_is_not_proven_leaves_its_step_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_starts_while_a_step_is_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worktree_that_cannot_be_read_blocks_before_a_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_request_is_not_a_block"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limit_blocks_before_the_next_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limits_count_corrections_and_unknown_cost_is_not_a_number"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_time_limit_counts_only_the_time_of_steps"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_runs_in_the_worktree_and_is_recorded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_does_not_finish_is_not_a_failed_check"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_whose_end_is_not_proven_leaves_its_step_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_locks_its_output_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limit_blocks_a_command_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changes_of_the_last_session_can_be_found_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_later_comparison_starts_from_the_last_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_violation_that_was_not_corrected_blocks_the_next_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_guarded_change_blocks_until_it_is_taken_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_violation_is_known_if_the_correction_never_started"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_state_before_a_session_is_stored_before_its_agent_starts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_state_is_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_that_never_started_has_no_changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_draft_stays_allowed_when_changes_are_found_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_folder_is_private_and_used_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_folder_needs_ownership"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_planning.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_clear_task_leads_to_a_reviewed_plan"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompts_hold_the_task_as_marked_content"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mark_around_the_task_differs_in_every_prompt"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_module_with_several_children_and_an_epic"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unclear_task_asks_and_continues_with_the_answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_that_cannot_be_resumed_is_told_everything"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusable_drafts_go_back_before_any_review"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_all_drafts_are_checked_before_they_go_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_manifest_is_never_planned_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_slug_of_another_open_run_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_drafts_that_stay_wrong_block_after_the_attempts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempts_count_only_failures_in_a_row"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_failure_with_the_same_drafts_is_no_progress"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_blocking_finding_is_revised_and_reviewed_afresh"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unresolved_review_blocks_and_feedback_grants_new_rounds"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_learns_which_locked_tests_depend_on_a_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planning_continues_where_it_was_blocked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_that_cannot_work_is_not_resumed_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_planned_while_a_step_is_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_edit_by_the_person_does_not_use_up_the_reviews"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_that_the_person_edited_is_checked_and_reviewed_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unchanged_reviewed_plan_is_not_reviewed_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_may_change_only_drafts_of_this_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ignored_file_that_a_planner_left_blocks_until_it_is_gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_is_no_draft_stops_planning"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_texts_and_state_are_checked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_is_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schemas_use_only_what_agent_clis_support"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/run_store.py",
+          "artifacts": [
+            {
+              "kind": "method",
+              "name": "new_folder",
+              "description": "Creates a private folder of the run that must not exist yet.",
+              "of": "RunOwner",
+              "args": [
+                {
+                  "name": "name",
+                  "type": "str"
+                }
+              ],
+              "returns": "Path"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/agent_contract.py",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/role_settings.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "tests/orchestration/run_harness.py",
+          "reason": "A project with a run and a scripted agent, for the tests of every phase."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_planning.py",
+      "tests/orchestration/test_run_session.py",
+      "tests/orchestration/test_run_store.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_run_session.py tests/orchestration/test_planning.py tests/orchestration/test_run_store.py -q",
+      "uv run maid validate manifests/136-08-plan-a-run.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

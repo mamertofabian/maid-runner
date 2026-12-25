@@ -1,0 +1,647 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Turn an idea into reviewed draft manifests without a person in between
+type: feature
+created: '2026-12-25T06:06:55Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - agents
+  - planning
+description: |
+  Child 136-08 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Roles and sessions", "Approval" and "States" in docs/plans/orchestrated-maid-runs.md.
+  Nothing outside the tests uses it yet. The commands for the person are 136-09.
+
+  Sessions, for every phase (run_session.py).
+  - Every session is recorded in the history of the run with what was requested, what the CLI reported,
+    its result and its changes. Prompt and output are kept in sessions/<number of the intent>.
+  - The worktree is compared before and after with 136-07. The state before is stored first, so that
+    last_session_changes can find changes after an interruption or a block.
+  - While a recorded forbidden or guarded change of the last session is still in the worktree, no session
+    starts and the run blocks with scope_violation, whatever it was blocked with before. Otherwise the change
+    would be part of the state that the next session is compared with. If the correction was interrupted
+    before its agent started, last_session_changes uses the session before it.
+  - A forbidden change by a writer and a result that does not fit the schema each go back to the agent
+    once, together with the reason. The comparison keeps the first state. A second violation blocks with
+    scope_violation, a second invalid result with agent_unavailable.
+  - A change by a reviewer, a guarded change, and a forbidden change by a session that then failed block at
+    once with scope_violation. Nothing is repaired or deleted.
+  - A session that cannot work, crashes or takes too long blocks with agent_unavailable. If its end is not
+    proven, the run blocks with environment and the step stays open in the history.
+  - The step also stays open if the driver dies, or if the worktree cannot be read after a session. While a
+    step is open, run_session, run_command and run_planning raise RunStoreError and start nothing. 136-09a
+    closes it with record_result, once last_session_changes shows nothing forbidden.
+  - A correction resumes the session if the CLI can. If not, a new session gets the whole step again. A
+    reviewer always gets a new session.
+  - A reviewer may change nothing, whatever allowance the caller gives.
+  - A file name that is not valid Unicode is shown escaped in a prompt. A result with such text counts as not
+    valid, because it could not be stored, shown or committed later.
+  - A session ID that could be read as an option, and a cost that is no finite number, count as not reported.
+  - Limits are checked before every session and command. Time is the sum of the recorded durations, so a
+    waiting person costs nothing. The time of an interrupted step and a cost that the CLI does not report
+    are unknown and not counted.
+  - RunBlockedError takes the reason and the detail. Later phases raise it too.
+  - run_command does the same for commands. A command that fails is a result. One that cannot run or
+    finish, or whose output cannot be read, blocks with environment. If its end is not proven, its step
+    stays open too.
+
+  Planning (planning.py).
+  - The planner gets the task as marked content, which cannot change its rules. It returns questions or a
+    plan. A task that does not fit the process is answered with a question. An answer is stored with the
+    questions that were open, because a fresh planner and every reviewer could not understand it alone.
+  - A planner session that could not work is not resumed again. The next one gets the whole step.
+  - While planning, only new files in manifests/drafts/ may be uncommitted. Any other change blocks with
+    scope_violation before a session starts, so it cannot become part of the run. A draft that existed at the
+    base is never a draft of the run. A draft must be a regular file, because a link hides later changes.
+  - Then checks without a model: the plan is valid, every child has its draft, no other new draft exists, no
+    manifest and no other unfinished run has the slug, maid validate accepts the schema of every draft and the
+    epic, and no draft declares a test function. All problems of one kind go back together.
+  - Then a fresh reviewer. It never learns of earlier reviews. It gets the output of maid plan dependents
+    for every existing test file that a draft edits. Only blocking findings go back to the planner. The
+    others are kept for the person.
+  - A finding has a flag for blocking and there is no separate verdict, so the two cannot disagree.
+  - Failed checks in a row are limited by attempts_per_gate, and a review with blocking findings blocks once
+    review_rounds is reached. The same failure with the same drafts blocks with no_progress. All three are
+    stored, so that calling run_planning again blocks again. An answer or feedback starts both counts again,
+    and an edit of a reviewed draft by the person starts the count of reviews again.
+  - run_planning can be called again after a block, a stop or an edited draft. A reviewed plan whose
+    drafts did not change is not reviewed again. If the worktree cannot be read outside a session, GitError
+    or OSError leaves run_planning. The caller blocks then.
+  - Numbering: slugs need no number. The planner uses one only if the project does.
+
+  RunOwner.new_folder is added for programs that write their own output files.
+
+  Limits.
+  - Every new file in manifests/drafts/ of the worktree counts as written by the planner.
+  - The prompt tells the planner to use maid recall and maid plan dependents. Nothing checks that it did.
+  - Two runs can choose the same number for different slugs. Two that plan at the same moment can choose the
+    same slug, because it is stored only after the session of the planner.
+  - Several children without an epic are accepted. The prompt asks for one.
+temptations:
+- risk: Trust a result that says the plan is ready.
+  instead: Count only the findings, and run the checks in the driver.
+- risk: Tell a new reviewer what the last one found.
+  instead: Give it only the task, the plan and the drafts.
+- risk: Take a new state of the worktree before a correction.
+  instead: Keep the first one, or the forbidden change becomes part of the base.
+- risk: Undo a forbidden change in the driver.
+  instead: Send it back or block; it could be work of the person.
+- risk: Parse the text that an agent writes beside its result.
+  instead: Use only the structured result.
+files:
+  create:
+  - path: maid_runner/orchestration/run_session.py
+    artifacts:
+    - kind: class
+      name: RunBlockedError
+      bases:
+      - Exception
+      description: The run cannot go on. detail tells the person why, in text that can be stored and printed.
+    - kind: attribute
+      name: reason
+      of: RunBlockedError
+      type: BlockReason
+    - kind: attribute
+      name: detail
+      of: RunBlockedError
+      type: str
+    - kind: class
+      name: RunStoppedError
+      bases:
+      - Exception
+      description: The driver was asked to stop. The run keeps its state.
+    - kind: class
+      name: RunContext
+      description: Frozen. What every step of a run needs.
+    - kind: attribute
+      name: owner
+      of: RunContext
+      type: RunOwner
+    - kind: attribute
+      name: workspace
+      of: RunContext
+      type: RunWorkspace
+    - kind: attribute
+      name: agents
+      of: RunContext
+      type: AgentSettings
+    - kind: attribute
+      name: adapters
+      of: RunContext
+      type: Mapping[str, AgentAdapter]
+    - kind: attribute
+      name: driver
+      of: RunContext
+      type: DriverSettings
+    - kind: attribute
+      name: limits
+      of: RunContext
+      type: RunLimits
+    - kind: attribute
+      name: should_stop
+      of: RunContext
+      type: Callable[[], bool] | None
+    - kind: class
+      name: SessionTask
+      description: Frozen. One piece of work for an agent, and what it may change.
+    - kind: attribute
+      name: role
+      of: SessionTask
+      type: AgentRole
+    - kind: attribute
+      name: prompt
+      of: SessionTask
+      type: str
+    - kind: attribute
+      name: result_schema
+      of: SessionTask
+      type: dict[str, Any]
+    - kind: attribute
+      name: allowance
+      of: SessionTask
+      type: Allowance
+      description: Defaults to nothing.
+    - kind: attribute
+      name: resume_session
+      of: SessionTask
+      type: str | None
+    - kind: attribute
+      name: active_manifest
+      of: SessionTask
+      type: str | None
+    - kind: function
+      name: run_session
+      args:
+      - name: context
+        type: RunContext
+      - name: task
+        type: SessionTask
+      returns: AgentSession
+      description: Returns a completed session with only allowed changes, or raises RunBlockedError or
+        RunStoppedError.
+    - kind: function
+      name: run_command
+      args:
+      - name: context
+        type: RunContext
+      - name: purpose
+        type: str
+      - name: command
+        type: tuple[str, ...]
+      returns: tuple[CommandRecord, str]
+      description: Runs a command in the worktree and returns its record and all output. RunBlockedError
+        if it did not finish.
+    - kind: function
+      name: last_session_changes
+      args:
+      - name: context
+        type: RunContext
+      returns: SessionChanges | None
+      description: Compares the worktree with its state before the last session. None without one, or
+        if its agent never started and the session before it left nothing forbidden. RunStoreError if
+        the stored state is damaged.
+  - path: maid_runner/orchestration/planning_prompts.py
+    artifacts:
+    - kind: attribute
+      name: PLANNER_SCHEMA
+      type: dict[str, Any]
+    - kind: attribute
+      name: PLAN_REVIEW_SCHEMA
+      type: dict[str, Any]
+    - kind: function
+      name: planner_prompt
+      args:
+      - name: skills
+        type: str
+      - name: inputs
+        type: Iterable[Mapping[str, str]]
+      returns: str
+      description: The first prompt of a planner session.
+    - kind: function
+      name: planner_message
+      args:
+      - name: inputs
+        type: Iterable[Mapping[str, str]]
+      - name: problems
+        type: str
+      returns: str
+      description: What a planner that knows the step is told next.
+    - kind: function
+      name: plan_review_prompt
+      args:
+      - name: skills
+        type: str
+      - name: inputs
+        type: Iterable[Mapping[str, str]]
+      - name: plan
+        type: Mapping[str, Any]
+      - name: drafts
+        type: Iterable[str]
+      - name: dependents
+        type: str
+      returns: str
+      description: The prompt of a plan review. It does not mention earlier reviews.
+  - path: maid_runner/orchestration/planning.py
+    artifacts:
+    - kind: class
+      name: InputKind
+      bases:
+      - str
+      - Enum
+      description: What the person told the planner.
+    - kind: attribute
+      name: TASK
+      of: InputKind
+      type: str
+    - kind: attribute
+      name: ANSWER
+      of: InputKind
+      type: str
+    - kind: attribute
+      name: FEEDBACK
+      of: InputKind
+      type: str
+    - kind: class
+      name: PlanningInput
+      description: Frozen. One text from the person.
+    - kind: attribute
+      name: kind
+      of: PlanningInput
+      type: InputKind
+    - kind: attribute
+      name: text
+      of: PlanningInput
+      type: str
+    - kind: attribute
+      name: questions
+      of: PlanningInput
+      type: tuple[str, ...]
+      description: Those that were open then. Defaults to none.
+    - kind: class
+      name: PlanningRecord
+      description: Frozen. How far planning is.
+    - kind: attribute
+      name: inputs
+      of: PlanningRecord
+      type: tuple[PlanningInput, ...]
+    - kind: attribute
+      name: delivered
+      of: PlanningRecord
+      type: int
+      description: How many inputs the planner has seen.
+    - kind: attribute
+      name: session
+      of: PlanningRecord
+      type: str | None
+      description: The planner session to resume.
+    - kind: attribute
+      name: questions
+      of: PlanningRecord
+      type: tuple[str, ...]
+    - kind: attribute
+      name: plan
+      of: PlanningRecord
+      type: RunPlan | None
+    - kind: attribute
+      name: epic
+      of: PlanningRecord
+      type: str | None
+    - kind: attribute
+      name: drafts
+      of: PlanningRecord
+      type: tuple[tuple[str, str], ...]
+      description: Path and fingerprint of each draft of the run, including the epic.
+    - kind: attribute
+      name: problems
+      of: PlanningRecord
+      type: str
+      description: What the planner must correct next.
+    - kind: attribute
+      name: failure
+      of: PlanningRecord
+      type: str
+      description: Identifies the last failed check and its drafts.
+    - kind: attribute
+      name: given_up
+      of: PlanningRecord
+      type: BlockReason | None
+      description: Why planning goes on only after a text from the person.
+    - kind: attribute
+      name: remarks
+      of: PlanningRecord
+      type: tuple[str, ...]
+      description: Findings of the last review that do not block.
+    - kind: attribute
+      name: reviewed
+      of: PlanningRecord
+      type: bool
+    - kind: attribute
+      name: attempts
+      of: PlanningRecord
+      type: int
+      description: Failed checks in a row since the last text from the person.
+    - kind: attribute
+      name: rounds
+      of: PlanningRecord
+      type: int
+      description: Reviews since the last text from the person.
+    - kind: function
+      name: start_planning
+      args:
+      - name: owner
+        type: RunOwner
+      - name: task
+        type: str
+      returns: None
+      description: Records the task of a new run. ValueError without one.
+    - kind: function
+      name: tell_planner
+      args:
+      - name: owner
+        type: RunOwner
+      - name: kind
+        type: InputKind
+      - name: text
+        type: str
+      returns: None
+      description: Records an answer or feedback, which grants new attempts and rounds. ValueError for
+        an empty text or a second task. The caller checks the state of the run.
+    - kind: function
+      name: load_planning
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: PlanningRecord
+      description: RunStoreError if it cannot be read.
+    - kind: function
+      name: run_planning
+      args:
+      - name: context
+        type: RunContext
+      returns: RunPosition
+      description: Plans until the person is needed, and stores and returns the position. For a block
+        or a stop it raises, and the caller stores the position.
+  - path: tests/orchestration/test_run_session.py
+    artifacts:
+    - kind: test_function
+      name: test_task_allows_nothing_and_starts_afresh_unless_told
+    - kind: test_function
+      name: test_session_with_allowed_changes_is_returned_and_recorded
+    - kind: test_function
+      name: test_forbidden_change_goes_back_to_the_writer_once
+    - kind: test_function
+      name: test_repeated_violation_blocks_and_nothing_is_repaired
+    - kind: test_function
+      name: test_change_by_a_reviewer_blocks_at_once
+    - kind: test_function
+      name: test_guarded_change_blocks_at_once
+    - kind: test_function
+      name: test_forbidden_change_of_a_failed_session_is_not_lost
+    - kind: test_function
+      name: test_changed_approval_record_blocks
+    - kind: test_function
+      name: test_invalid_result_is_asked_for_again_once
+    - kind: test_function
+      name: test_reviewer_is_asked_again_in_a_fresh_session
+    - kind: test_function
+      name: test_a_wrong_result_and_a_wrong_change_are_each_corrected
+    - kind: test_function
+      name: test_agent_that_cannot_work_blocks
+    - kind: test_function
+      name: test_session_over_its_time_blocks
+    - kind: test_function
+      name: test_text_that_is_not_unicode_does_not_stop_the_driver
+    - kind: test_function
+      name: test_values_of_a_cli_that_cannot_be_used_are_dropped
+    - kind: test_function
+      name: test_unknown_agent_blocks
+    - kind: test_function
+      name: test_session_whose_end_is_not_proven_leaves_its_step_open
+    - kind: test_function
+      name: test_nothing_starts_while_a_step_is_open
+    - kind: test_function
+      name: test_worktree_that_cannot_be_read_blocks_before_a_session
+    - kind: test_function
+      name: test_stop_request_is_not_a_block
+    - kind: test_function
+      name: test_limit_blocks_before_the_next_session
+    - kind: test_function
+      name: test_limits_count_corrections_and_unknown_cost_is_not_a_number
+    - kind: test_function
+      name: test_time_limit_counts_only_the_time_of_steps
+    - kind: test_function
+      name: test_command_runs_in_the_worktree_and_is_recorded
+    - kind: test_function
+      name: test_command_that_does_not_finish_is_not_a_failed_check
+    - kind: test_function
+      name: test_command_whose_end_is_not_proven_leaves_its_step_open
+    - kind: test_function
+      name: test_command_that_locks_its_output_blocks
+    - kind: test_function
+      name: test_limit_blocks_a_command_too
+    - kind: test_function
+      name: test_changes_of_the_last_session_can_be_found_later
+    - kind: test_function
+      name: test_later_comparison_starts_from_the_last_session
+    - kind: test_function
+      name: test_violation_that_was_not_corrected_blocks_the_next_session
+    - kind: test_function
+      name: test_guarded_change_blocks_until_it_is_taken_back
+    - kind: test_function
+      name: test_violation_is_known_if_the_correction_never_started
+    - kind: test_function
+      name: test_state_before_a_session_is_stored_before_its_agent_starts
+    - kind: test_function
+      name: test_damaged_state_is_reported
+    - kind: test_function
+      name: test_session_that_never_started_has_no_changes
+    - kind: test_function
+      name: test_new_draft_stays_allowed_when_changes_are_found_later
+    - kind: test_function
+      name: test_new_folder_is_private_and_used_once
+    - kind: test_function
+      name: test_folder_needs_ownership
+  - path: tests/orchestration/test_planning.py
+    artifacts:
+    - kind: test_function
+      name: test_clear_task_leads_to_a_reviewed_plan
+    - kind: test_function
+      name: test_prompts_hold_the_task_as_marked_content
+    - kind: test_function
+      name: test_mark_around_the_task_differs_in_every_prompt
+    - kind: test_function
+      name: test_module_with_several_children_and_an_epic
+    - kind: test_function
+      name: test_unclear_task_asks_and_continues_with_the_answer
+    - kind: test_function
+      name: test_planner_that_cannot_be_resumed_is_told_everything
+    - kind: test_function
+      name: test_unusable_drafts_go_back_before_any_review
+    - kind: test_function
+      name: test_all_drafts_are_checked_before_they_go_back
+    - kind: test_function
+      name: test_existing_manifest_is_never_planned_again
+    - kind: test_function
+      name: test_slug_of_another_open_run_is_refused
+    - kind: test_function
+      name: test_drafts_that_stay_wrong_block_after_the_attempts
+    - kind: test_function
+      name: test_attempts_count_only_failures_in_a_row
+    - kind: test_function
+      name: test_same_failure_with_the_same_drafts_is_no_progress
+    - kind: test_function
+      name: test_blocking_finding_is_revised_and_reviewed_afresh
+    - kind: test_function
+      name: test_unresolved_review_blocks_and_feedback_grants_new_rounds
+    - kind: test_function
+      name: test_reviewer_learns_which_locked_tests_depend_on_a_change
+    - kind: test_function
+      name: test_planning_continues_where_it_was_blocked
+    - kind: test_function
+      name: test_planner_that_cannot_work_is_not_resumed_again
+    - kind: test_function
+      name: test_nothing_is_planned_while_a_step_is_open
+    - kind: test_function
+      name: test_edit_by_the_person_does_not_use_up_the_reviews
+    - kind: test_function
+      name: test_draft_that_the_person_edited_is_checked_and_reviewed_again
+    - kind: test_function
+      name: test_unchanged_reviewed_plan_is_not_reviewed_again
+    - kind: test_function
+      name: test_planner_may_change_only_drafts_of_this_run
+    - kind: test_function
+      name: test_ignored_file_that_a_planner_left_blocks_until_it_is_gone
+    - kind: test_function
+      name: test_file_that_is_no_draft_stops_planning
+    - kind: test_function
+      name: test_texts_and_state_are_checked
+    - kind: test_function
+      name: test_damaged_record_is_reported
+    - kind: test_function
+      name: test_schemas_use_only_what_agent_clis_support
+  edit:
+  - path: maid_runner/orchestration/run_store.py
+    artifacts:
+    - kind: method
+      name: new_folder
+      of: RunOwner
+      args:
+      - name: name
+        type: str
+      returns: Path
+      description: Creates a private folder of the run that must not exist yet.
+  scope:
+  - path: tests/orchestration/run_harness.py
+    reason: A project with a run and a scripted agent, for the tests of every phase.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/agent_contract.py
+  - maid_runner/orchestration/agent_session.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/role_settings.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_run_session.py tests/orchestration/test_planning.py
+  tests/orchestration/test_run_store.py -q
+- uv run maid validate manifests/136-08-plan-a-run.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T07:02:13Z'
+  summary: Added run_session.py, planning.py and planning_prompts.py. A run turns a task into drafts that passed deterministic checks and a review by a fresh agent. Every session and command is recorded, compared and limited in one place.
+  rationale: The driver counts findings and runs its own checks, and never trusts a text that says the plan is ready. A forbidden change goes back to the writer once and is never repaired by the driver, because it could be work of the person.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: state-machine
+    summary: A violation can end with a different block, for example when the budget runs out before the correction. The next step must look for unsolved violations itself and must not rely on the reason of the last block.
+    tags:
+    - recovery
+    - agents
+    paths:
+    - maid_runner/orchestration/run_session.py
+  - lesson_type: failure-handling
+    summary: Checks written by hand must not read a draft of an agent before the schema check accepted it. A wrong shape raised an AttributeError on every retry instead of going back to the agent.
+    tags:
+    - agents
+    - validation
+    paths:
+    - maid_runner/orchestration/planning.py
+  - lesson_type: prompt-design
+    summary: An answer of the person is stored with its question, because a fresh session or a reviewer cannot understand it alone.
+    tags:
+    - agents
+    - prompts
+    paths:
+    - maid_runner/orchestration/planning.py
+  - lesson_type: performance
+    summary: A manifest with two pytest commands is not eligible for the shared and focused knockout run, so every function runs all its tests again. One command with all test files avoids this.
+    tags:
+    - verify
+    - knockout
+    paths:
+    - maid_runner/core/knockout.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The review of lock revision 2 found two crashes that would repeat on every call (a draft with a wrong shape and a draft name that is not Unicode), a forbidden change that the next session took over after a budget block, and answers shown without their questions. All were fixed in lock revision 3 with most of the smaller remarks.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of lock revision 3: no blocking findings.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Open: a correction of a resumed session without a session ID gets only a part of the step; a stop request between a violation and its correction ends as scope_violation; a fresh planner is not told which drafts are its own; the plan is not marked as content in the review prompt; NaN in a result leaves the step open; a deleted test file is not looked up with maid plan dependents.'
+  - source: implementation_review
+    severity: advisory
+    summary: After a violation by a reviewer, an edit of a draft by the person counts as unsolved too, until it is taken back.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_run_session.py
+    - tests/orchestration/test_planning.py
+    - tests/orchestration/test_run_store.py
+    - -q
+    status: passed
+    summary: 229 passed. Red evidence at lock revision 3 is 49 failed and 48 errors, because the modules and new_folder are missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 3.

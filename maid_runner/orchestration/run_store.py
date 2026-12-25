@@ -282,16 +282,24 @@ class RunOwner:
             raise RunStoreError("file content must be bytes")
         self._store.load(self.run_id)
         *folders, last = _file_parts(name)
-        directory = self._directory
-        for folder in folders:
-            directory = directory / folder
-            try:
-                with suppress(FileExistsError):
-                    os.mkdir(directory, 0o700)
-                    _sync_directory(directory.parent)
-            except OSError as error:
-                raise RunStoreError(f"cannot create {directory}: {error}") from error
+        directory = self._made_folder(folders)
         self._replace(directory / last, content)
+
+    def new_folder(self, name: str) -> Path:
+        """Create a folder of the run, for a program that writes its own files.
+
+        ``name`` is spelled as for :meth:`save_file`. It must not exist yet.
+        """
+        self._require_active()
+        self._store.load(self.run_id)
+        *folders, last = _file_parts(name)
+        directory = self._made_folder(folders) / last
+        try:
+            os.mkdir(directory, 0o700)
+            _sync_directory(directory.parent)
+        except OSError as error:
+            raise RunStoreError(f"cannot create {directory}: {error}") from error
+        return directory
 
     def record_intent(
         self, step: str, data: Mapping[str, Any] | None = None
@@ -304,6 +312,18 @@ class RunOwner:
     ) -> StepEvent:
         """Record how the pending step ended."""
         return self._append(StepEventKind.RESULT, step, data)
+
+    def _made_folder(self, folders: list[str]) -> Path:
+        directory = self._directory
+        for folder in folders:
+            directory = directory / folder
+            try:
+                with suppress(FileExistsError):
+                    os.mkdir(directory, 0o700)
+                    _sync_directory(directory.parent)
+            except OSError as error:
+                raise RunStoreError(f"cannot create {directory}: {error}") from error
+        return directory
 
     def _replace(self, path: Path, content: bytes) -> None:
         temporary = path.parent / f".{path.name}-{secrets.token_hex(8)}"
