@@ -30,46 +30,42 @@ the live installation lanes. A skipped lane cannot establish acceptance.
 
 ## Resume the performance work
 
-The branch retains drafts 07–09. On the original machine the local checkpoint
-directory contains `unfinished.patch`, an exact copy of the **uncommitted**
-promotions, locks, tests and checkout tools for those children. It also holds
-the measured JSON and a separate experimental TypeScript driver. These files
-are local only. From the clean checkpoint, inspect the patch before restoring
-the already promoted work once.
+Child 07 is complete in `fb490b52`. Its manifest holds the locks, Outcome and
+measured results. Draft 09 remains. Three fixes landed alongside it, each
+under its own manifest:
 
-```bash
-resume="$HOME/.maid/handoffs/maid-runner-135-6603ea1a"
-git status --short --branch
-git apply --stat "$resume/unfinished.patch"
-git apply --check "$resume/unfinished.patch"
-git apply "$resume/unfinished.patch"
-uv run maid task start manifests/135-07-*.manifest.yaml
-```
+* `08405d32` reaps supervised descendants on kernels without per-task
+  `children` files.
+* `912fd174` reports real exit codes when the caller ignores `SIGCHLD`. Other
+  subprocess calls made by such a caller still lose their statuses.
+* `52d4081a` selects TypeScript contract impact precisely on Linux arm64. The
+  x64 identities are unchanged. That change was not run on x64 hardware.
 
-If that local checkpoint is unavailable, start with draft 07 via
+With these fixes `uv run maid test` passes on a Linux arm64 host with
+`umask 022`. On a loaded machine the large pytest batch can reach its 600 s
+limit and the 65,536-case transition test its 30 s deadline.
+
+The partial 09 implementation and `measure_trial.py` described below exist only
+in `$HOME/.maid/handoffs/maid-runner-135-6603ea1a` on the original machine. Its
+`unfinished.patch` also contains older versions of 07 and 08, so do not apply it
+whole on top of this branch. Without that directory, start 09 from its draft via
 `maid-implement-draft` and follow the normal test-first promotion workflow.
 Never reconstruct red evidence from completed code.
 
-1. **07 — resource qualification.** The supervised and loaded runs in
-   `results7` finished inside the budgets. Review still requires a specific
-   observation that the disposable one-byte RSS guard fired. An unrelated
-   launch timeout currently satisfies the negative control. Add a test for
-   that failure, record the guard trip privately in the disposable worker,
-   and require no partial results. Keep the production worker unchanged.
-   Repeat the declared tests and the full acceptance run in isolation.
-2. **08 — Python comparison.** The saved `results8` covers three cold and
-   three warm trials for each of eight workloads and both runners, with zero
-   Node starts. On the matched Git corpus, both parsed one contract snapshot.
-   Candidate assessment made one additional freshness traversal, 803 more
-   manifest opens and 19 more process starts. Cold assessment medians were
-   17.50 s and 17.41 s. Investigate the extra work and repeat any material
-   slowdowns, especially generated verification (0.87 s to 1.00 s), before
-   concluding parity. The new stage and process-trace controls passed the
-   declared suite. Final independent implementation review is outstanding.
+1. **07 — resource qualification.** Complete. The memory guard control now
+   requires proof that the guard itself fired.
+2. **08 — Python comparison.** Implemented in
+   `tools/measure_semantic_adoption.py`. Results and measurements are in its
+   manifest's Outcome. Tracing needs `strace` on PATH. Without it the tool
+   exits 2 and most of its tests skip.
+   Assessment of a clean tree makes one more manifest scan and 19 more git
+   starts than `b5b309a9`. The non-Git handoff makes four more scans. The
+   maintainer accepted these on 2026-12-25 as an exception to the epic's rule
+   against repeated scans. The tool fails anything above them.
 3. **09 — TypeScript comparison.** The restored implementation still accepts
    only the Python suite. The TypeScript tests are intentionally red. Use the
    local `measure_trial.py` only as a reference for the TypeScript sections.
-   It predates final 08 changes and assumes the checkout root as cwd. Retain
+   It predates the final 08 tool and assumes the checkout root as cwd. Retain
    the newer stage, trace, module-origin and inventory checks when integrating.
    Pilot runs exercised the native oracle, transition replay, filtered generation,
    graph selection and independent Kit failure. Complete the operator guide,
@@ -79,8 +75,7 @@ Never reconstruct red evidence from completed code.
 For each revision check `maid plan dependents` first. Child 09 also pins the
 07 and 08 performance tests. Use in-place MAID revision with independent
 planning review and genuine red evidence for changed behavioral tests.
-After restoring the patch, avoid running the TypeScript acceptance command
-until 09 is implemented.
+Avoid running the TypeScript acceptance command until 09 is implemented.
 
 ```bash
 uv run python -m tools.check_typescript_budgets --full
