@@ -1,0 +1,268 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let the driver prove that the tests of a child fail, and lock and promote it
+type: feature
+created: '2026-12-25T11:32:42Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - plan-lock
+  - red-evidence
+description: |
+  Child 136-10b of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml, a part of step 136-10. Behaviour is
+  defined by steps 4 and 6 of "One child, step by step" and by "Revising a lock safely" in
+  docs/plans/orchestrated-maid-runs.md. Only the driver uses it. The writing and the review of the tests follow in
+  136-10, and revisions of a lock in a child of their own.
+
+  The red check.
+  - It runs maid test for the draft and reads its JSON. A result that cannot be read is a problem.
+  - maid test and the lock do not run the commands in exactly the same way. maid test adds uv run to Python commands
+    in a uv project, waits longer and refuses commands that run no test. Only the lock runs acceptance tests. So the
+    red check comes first, and lock_child still judges the stored evidence.
+  - The tests are red if every command ended with 0 or 1, at least one command of a test runner that MAID knows ended
+    with 1, and each of these says that only tests failed. A file that cannot be loaded is a problem in any command.
+  - Exit code 1 is not enough, because jest and vitest also use it for a test file that cannot be loaded, and pytest
+    does with several workers. For these, unittest and Django the last result line decides. Lines of their own that the
+    runner prints for an unloaded file refute it. A failing test can mention the same words.
+  - pytest counts files and classes that it could not load as errors, like errors in fixtures. So each error in its
+    result must also be listed with a test, whose name starts with test. If options hide the result line or that list,
+    such as -qq or --no-summary, the output shows too little and is a problem. A command without them can be added.
+  - maid test shows only the last part of a long output. Then the driver runs a command that ended with 1 once more and
+    reads all of it. This run does not add uv run. If the runner is missing then, that is a problem.
+  - For other runners the exit code decides.
+  - A failing maid validate or linter alone is not red. Problems and output are for the test author and the reviewer.
+
+  Lock and promotion.
+  - lock_child runs maid plan lock and maid manifest promote, and then lock_problem. It returns the created value
+    that promotion wrote, which the comparison with the approved copy needs.
+  - lock_problem reads maid plan status. The manifest and the tests must match the lock, verify must accept its
+    evidence (136-10a), and the same rule must hold for the evidence. Exit code 0 of the lock and of the promotion
+    proves none of this. MAID keeps 20 lines of the output there, so the result line or the list can be missing. That
+    is accepted only if all 20 lines are used and the caller says that check_red passed for the same files.
+  - For unittest, Django, jest and vitest a line about an unloaded file can be cut off there although the result line
+    shows failed tests. lock_problem cannot notice that. check_red reads the whole output, so it must come first.
+  - If anything fails or the driver is stopped, the draft is written back as it was, and the new lock and the
+    promoted manifest are removed. The draft is also stored in the run before the first command.
+  - A lock or promoted manifest that exists before, also as a link, is never touched. The run blocks with
+    recovery_ambiguous then, and also if the draft is missing or a link.
+  - If processes of a command may still run, nothing is put back, because they could write again. The step stays
+    open for the recovery of 136-18.
+  - A maid that does not report red_evidence_valid is too old and blocks with environment.
+
+  Limits.
+  - MAID counts only exit code 1 as red. A runner that ends with another code when a test fails, such as cargo test,
+    cannot be used.
+  - For playwright, bun, deno and others a test file that cannot be loaded looks like a failed test, and nothing
+    checks that the failing test belongs to this child. The test reviewer sees the output of the commands.
+  - A run that ends in the middle of lock_child without a chance to clean up is settled by 136-18.
+temptations:
+- risk: Trust the exit code of maid plan lock.
+  instead: Read the stored evidence with maid plan status, because promotion can capture it again without checking.
+- risk: Accept every exit code 1 as red.
+  instead: Look for a failed test in the summary, because a test file that cannot be loaded can end in the same way.
+- risk: Remove an existing lock to make room for a new one.
+  instead: Block, because it can belong to somebody else or to an interrupted step.
+files:
+  create:
+  - path: maid_runner/orchestration/child_lock.py
+    artifacts:
+    - kind: class
+      name: ChildFiles
+      description: Frozen. Paths of a child relative to the worktree.
+    - kind: attribute
+      name: draft
+      of: ChildFiles
+      type: str
+    - kind: attribute
+      name: promoted
+      of: ChildFiles
+      type: str
+    - kind: attribute
+      name: lock
+      of: ChildFiles
+      type: str
+    - kind: class
+      name: RedCheck
+      description: Frozen. The result of the red check.
+    - kind: attribute
+      name: problems
+      of: RedCheck
+      type: tuple[str, ...]
+      description: For the test author. Empty if the tests are red.
+    - kind: attribute
+      name: output
+      of: RedCheck
+      type: str
+      description: What the commands printed, with their exit codes.
+    - kind: function
+      name: child_files
+      args:
+      - name: slug
+        type: str
+      returns: ChildFiles
+    - kind: function
+      name: check_red
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RedCheck
+      description: Runs the declared commands of a draft. RunBlockedError if maid cannot run to its end.
+    - kind: function
+      name: lock_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: str
+      description: Locks and promotes a draft and returns the created value of the promoted manifest. RunBlockedError and RunStoppedError leave the files as they were.
+    - kind: function
+      name: lock_problem
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: checked
+        type: bool
+        default: 'False'
+      returns: str | None
+      description: 'What is wrong with the lock of a promoted child, or None. checked: check_red passed for these files.'
+  - path: tests/orchestration/test_child_lock.py
+    artifacts:
+    - kind: test_function
+      name: test_files_of_a_child_follow_its_slug
+    - kind: test_function
+      name: test_failing_test_is_red
+    - kind: test_function
+      name: test_error_in_a_fixture_is_red
+    - kind: test_function
+      name: test_long_output_is_read_as_a_whole
+    - kind: test_function
+      name: test_what_is_not_red_goes_back
+    - kind: test_function
+      name: test_options_that_only_change_the_output_keep_a_test_red
+    - kind: test_function
+      name: test_configured_wrapper_of_a_test_runner_counts
+    - kind: test_function
+      name: test_output_shows_whether_a_test_failed
+    - kind: test_function
+      name: test_one_failing_command_is_enough_in_any_order
+    - kind: test_function
+      name: test_file_that_cannot_be_loaded_is_not_hidden_by_another_command
+    - kind: test_function
+      name: test_red_check_reports_a_missing_maid_and_a_stop
+    - kind: test_function
+      name: test_answer_of_maid_that_is_no_test_result_is_a_problem
+    - kind: test_function
+      name: test_child_is_locked_and_promoted_with_valid_evidence
+    - kind: test_function
+      name: test_result_that_a_lock_cuts_off_needs_the_red_check
+    - kind: test_function
+      name: test_everything_is_put_back_without_valid_evidence
+    - kind: test_function
+      name: test_passing_tests_cannot_be_locked
+    - kind: test_function
+      name: test_earlier_lock_or_manifest_is_never_touched
+    - kind: test_function
+      name: test_link_that_leads_nowhere_is_not_touched
+    - kind: test_function
+      name: test_draft_that_is_no_file_is_not_locked
+    - kind: test_function
+      name: test_stop_puts_everything_back
+    - kind: test_function
+      name: test_interruption_puts_everything_back
+    - kind: test_function
+      name: test_open_step_keeps_the_files_for_recovery
+    - kind: test_function
+      name: test_later_change_of_the_lock_is_found
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - maid_runner/core/config.py
+  - maid_runner/core/runner_recognition.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+validate:
+- uv run python -m pytest tests/orchestration/test_child_lock.py -q
+- uv run maid validate manifests/136-10b-lock-a-child.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T11:47:06Z'
+  summary: The driver can check that the tests of a child fail for a good reason, lock and promote the child, and check the evidence that the lock stores. If anything fails, the draft is back as it was.
+  rationale: 'Exit code 1 also comes from a test file that cannot be loaded, and then nothing was proven. The first versions looked for signs of trouble in the output and missed several. The final rule asks for the opposite: a known runner must show by its own result line that only tests failed, and what does not show it is refused. MAID keeps only the end of a long output, so the driver runs such a command again and reads all of it.'
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: To judge the output of a tool, ask for positive proof of the good case. A list of bad signs grew with every review and still had holes.
+    tags:
+    - red-evidence
+    - orchestration
+    paths:
+    - maid_runner/orchestration/child_lock.py
+  - lesson_type: testing
+    summary: Options such as -rf, -qq, -n 2 and --continue-on-collection-errors change what pytest prints and which code it ends with. Test the check with the real runner and these options, not only with invented output.
+    tags:
+    - red-evidence
+    - pytest
+    paths:
+    - tests/orchestration/test_child_lock.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: Three reviews in a row found further ways in which tests that were never loaded counted as red. The patterns for bad signs were then replaced by the rule that a result line must show failed tests only.
+  - source: implementation_review
+    severity: ready
+    summary: The last review tried collection errors, unloadable classes and fixture errors through the real maid test and found none that is accepted, and no blocking problem.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Open: lock_child relies on a passed check_red for the same files, which its caller must ensure. If only the run inside the lock crashes or cannot load a file, a tail of 20 lines or more is still accepted, although it then does not show the failure itself. Fixture errors with -rf or -rN, and reporters that replace the result line, are refused. The message for a refused command form says that maid test could not run. A broken .maidrc.yaml raises an unwrapped error.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_child_lock.py
+    - -q
+    status: passed
+    summary: 123 passed. Red evidence at lock revision 2 is 123 failed, because the module is missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2.

@@ -1,0 +1,398 @@
+{
+  "manifest_path": "manifests/136-10b-lock-a-child.manifest.yaml",
+  "manifest_hash": "sha256-contract:0ed828c0141ac087bde7efc04834a48fdc1dea285159a39f97cc3a60b5425535",
+  "test_hashes": {
+    "tests/orchestration/test_child_lock.py": "sha256-pyast:v2:bdaa443ba185903152848db3cd47896909e8f90d1b97d24907cad00a801386ed"
+  },
+  "created_at": "2026-12-25T11:32:31.484831+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:6176cbdaccd995674c09b953a30eb2ab71769580e7f3024cfdeb003a9f4c8e69",
+      "prior_test_hashes": {
+        "tests/orchestration/test_child_lock.py": "sha256-pyast:v2:bdaa443ba185903152848db3cd47896909e8f90d1b97d24907cad00a801386ed"
+      },
+      "revised_at": "2026-12-25T11:32:42.338346+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-10b-lock-a-child.manifest.yaml -> manifests/136-10b-lock-a-child.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-10b-lock-a-child.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-10b-lock-a-child.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T11:32:50.706719+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_child_lock.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_child_lock.py::test_everything_is_put_back_without_valid_evidence[plan status-answer17-evidence-does not show]\nFAILED tests/orchestration/test_child_lock.py::test_everything_is_put_back_without_valid_evidence[plan status-answer18-evidence-plan status failed]\nFAILED tests/orchestration/test_child_lock.py::test_everything_is_put_back_without_valid_evidence[plan status-answer19-environment-too old]\nFAILED tests/orchestration/test_child_lock.py::test_everything_is_put_back_without_valid_evidence[manifest promote-answer20-evidence-add-limit]\nFAILED tests/orchestration/test_child_lock.py::test_everything_is_put_back_without_valid_evidence[plan status-answer21-evidence-no created value]\nFAILED tests/orchestration/test_child_lock.py::test_passing_tests_cannot_be_locked\nFAILED tests/orchestration/test_child_lock.py::test_earlier_lock_or_manifest_is_never_touched[.maid/plan-locks/add-limit.lock.json]\nFAILED tests/orchestration/test_child_lock.py::test_earlier_lock_or_manifest_is_never_touched[manifests/add-limit.manifest.yaml]\nFAILED tests/orchestration/test_child_lock.py::test_link_that_leads_nowhere_is_not_touched\nFAILED tests/orchestration/test_child_lock.py::test_draft_that_is_no_file_is_not_locked[False]\nFAILED tests/orchestration/test_child_lock.py::test_draft_that_is_no_file_is_not_locked[True]\nFAILED tests/orchestration/test_child_lock.py::test_stop_puts_everything_back\nFAILED tests/orchestration/test_child_lock.py::test_interruption_puts_everything_back\nFAILED tests/orchestration/test_child_lock.py::test_open_step_keeps_the_files_for_recovery\nFAILED tests/orchestration/test_child_lock.py::test_later_change_of_the_lock_is_found[<lambda>-does not match0]\nFAILED tests/orchestration/test_child_lock.py::test_later_change_of_the_lock_is_found[<lambda>-does not match1]\nFAILED tests/orchestration/test_child_lock.py::test_later_change_of_the_lock_is_found[<lambda>-is missing]\nFAILED tests/orchestration/test_child_lock.py::test_later_change_of_the_lock_is_found[<lambda>-is not locked]\nFAILED tests/orchestration/test_child_lock.py::test_later_change_of_the_lock_is_found[<lambda>-plan status failed]\n123 failed in 4.91s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-10b-lock-a-child.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.draft",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.draft:kind=attribute",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.draft:of=ChildFiles",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.draft:type=str",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.lock",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.lock:kind=attribute",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.lock:of=ChildFiles",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.lock:type=str",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.promoted",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.promoted:kind=attribute",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.promoted:of=ChildFiles",
+      "maid_runner/orchestration/child_lock.py:attribute:ChildFiles.promoted:type=str",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.output",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.output:kind=attribute",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.output:of=RedCheck",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.output:type=str",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.problems",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.problems:kind=attribute",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.problems:of=RedCheck",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.problems:type=tuple[str, ...]",
+      "maid_runner/orchestration/child_lock.py:class:ChildFiles",
+      "maid_runner/orchestration/child_lock.py:class:ChildFiles:kind=class",
+      "maid_runner/orchestration/child_lock.py:class:RedCheck",
+      "maid_runner/orchestration/child_lock.py:class:RedCheck:kind=class",
+      "maid_runner/orchestration/child_lock.py:function:check_red",
+      "maid_runner/orchestration/child_lock.py:function:check_red:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_lock.py:function:check_red:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_lock.py:function:check_red:kind=function",
+      "maid_runner/orchestration/child_lock.py:function:check_red:returns=RedCheck",
+      "maid_runner/orchestration/child_lock.py:function:child_files",
+      "maid_runner/orchestration/child_lock.py:function:child_files:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_lock.py:function:child_files:kind=function",
+      "maid_runner/orchestration/child_lock.py:function:child_files:returns=ChildFiles",
+      "maid_runner/orchestration/child_lock.py:function:lock_child",
+      "maid_runner/orchestration/child_lock.py:function:lock_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_lock.py:function:lock_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_lock.py:function:lock_child:kind=function",
+      "maid_runner/orchestration/child_lock.py:function:lock_child:returns=str",
+      "maid_runner/orchestration/child_lock.py:function:lock_problem",
+      "maid_runner/orchestration/child_lock.py:function:lock_problem:arg=checked:type=bool:default=False",
+      "maid_runner/orchestration/child_lock.py:function:lock_problem:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_lock.py:function:lock_problem:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_lock.py:function:lock_problem:kind=function",
+      "maid_runner/orchestration/child_lock.py:function:lock_problem:returns=str | None",
+      "tests/orchestration/test_child_lock.py:test_answer_of_maid_that_is_no_test_result_is_a_problem",
+      "tests/orchestration/test_child_lock.py:test_answer_of_maid_that_is_no_test_result_is_a_problem:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_child_is_locked_and_promoted_with_valid_evidence",
+      "tests/orchestration/test_child_lock.py:test_child_is_locked_and_promoted_with_valid_evidence:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_configured_wrapper_of_a_test_runner_counts",
+      "tests/orchestration/test_child_lock.py:test_configured_wrapper_of_a_test_runner_counts:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_draft_that_is_no_file_is_not_locked",
+      "tests/orchestration/test_child_lock.py:test_draft_that_is_no_file_is_not_locked:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_earlier_lock_or_manifest_is_never_touched",
+      "tests/orchestration/test_child_lock.py:test_earlier_lock_or_manifest_is_never_touched:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_error_in_a_fixture_is_red",
+      "tests/orchestration/test_child_lock.py:test_error_in_a_fixture_is_red:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_everything_is_put_back_without_valid_evidence",
+      "tests/orchestration/test_child_lock.py:test_everything_is_put_back_without_valid_evidence:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_failing_test_is_red",
+      "tests/orchestration/test_child_lock.py:test_failing_test_is_red:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_file_that_cannot_be_loaded_is_not_hidden_by_another_command",
+      "tests/orchestration/test_child_lock.py:test_file_that_cannot_be_loaded_is_not_hidden_by_another_command:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_files_of_a_child_follow_its_slug",
+      "tests/orchestration/test_child_lock.py:test_files_of_a_child_follow_its_slug:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_interruption_puts_everything_back",
+      "tests/orchestration/test_child_lock.py:test_interruption_puts_everything_back:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_later_change_of_the_lock_is_found",
+      "tests/orchestration/test_child_lock.py:test_later_change_of_the_lock_is_found:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_link_that_leads_nowhere_is_not_touched",
+      "tests/orchestration/test_child_lock.py:test_link_that_leads_nowhere_is_not_touched:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_long_output_is_read_as_a_whole",
+      "tests/orchestration/test_child_lock.py:test_long_output_is_read_as_a_whole:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_one_failing_command_is_enough_in_any_order",
+      "tests/orchestration/test_child_lock.py:test_one_failing_command_is_enough_in_any_order:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_open_step_keeps_the_files_for_recovery",
+      "tests/orchestration/test_child_lock.py:test_open_step_keeps_the_files_for_recovery:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_options_that_only_change_the_output_keep_a_test_red",
+      "tests/orchestration/test_child_lock.py:test_options_that_only_change_the_output_keep_a_test_red:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_output_shows_whether_a_test_failed",
+      "tests/orchestration/test_child_lock.py:test_output_shows_whether_a_test_failed:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_passing_tests_cannot_be_locked",
+      "tests/orchestration/test_child_lock.py:test_passing_tests_cannot_be_locked:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_red_check_reports_a_missing_maid_and_a_stop",
+      "tests/orchestration/test_child_lock.py:test_red_check_reports_a_missing_maid_and_a_stop:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_result_that_a_lock_cuts_off_needs_the_red_check",
+      "tests/orchestration/test_child_lock.py:test_result_that_a_lock_cuts_off_needs_the_red_check:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_stop_puts_everything_back",
+      "tests/orchestration/test_child_lock.py:test_stop_puts_everything_back:kind=test_function",
+      "tests/orchestration/test_child_lock.py:test_what_is_not_red_goes_back",
+      "tests/orchestration/test_child_lock.py:test_what_is_not_red_goes_back:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/child_lock.py",
+        "tests/orchestration/test_child_lock.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/config.py",
+        "maid_runner/core/runner_recognition.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/child_lock.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ChildFiles",
+              "description": "Frozen. Paths of a child relative to the worktree."
+            },
+            {
+              "kind": "attribute",
+              "name": "draft",
+              "of": "ChildFiles",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "promoted",
+              "of": "ChildFiles",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "lock",
+              "of": "ChildFiles",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "RedCheck",
+              "description": "Frozen. The result of the red check."
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "For the test author. Empty if the tests are red.",
+              "of": "RedCheck",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "output",
+              "description": "What the commands printed, with their exit codes.",
+              "of": "RedCheck",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "child_files",
+              "args": [
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "ChildFiles"
+            },
+            {
+              "kind": "function",
+              "name": "check_red",
+              "description": "Runs the declared commands of a draft. RunBlockedError if maid cannot run to its end.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RedCheck"
+            },
+            {
+              "kind": "function",
+              "name": "lock_child",
+              "description": "Locks and promotes a draft and returns the created value of the promoted manifest. RunBlockedError and RunStoppedError leave the files as they were.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "lock_problem",
+              "description": "What is wrong with the lock of a promoted child, or None. checked: check_red passed for these files.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "checked",
+                  "type": "bool",
+                  "default": "False"
+                }
+              ],
+              "returns": "str | None"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_child_lock.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_files_of_a_child_follow_its_slug"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_test_is_red"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_error_in_a_fixture_is_red"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_long_output_is_read_as_a_whole"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_what_is_not_red_goes_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_options_that_only_change_the_output_keep_a_test_red"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_configured_wrapper_of_a_test_runner_counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_output_shows_whether_a_test_failed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_one_failing_command_is_enough_in_any_order"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_cannot_be_loaded_is_not_hidden_by_another_command"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_red_check_reports_a_missing_maid_and_a_stop"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_of_maid_that_is_no_test_result_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_is_locked_and_promoted_with_valid_evidence"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_result_that_a_lock_cuts_off_needs_the_red_check"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_everything_is_put_back_without_valid_evidence"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passing_tests_cannot_be_locked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_earlier_lock_or_manifest_is_never_touched"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_link_that_leads_nowhere_is_not_touched"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_that_is_no_file_is_not_locked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_puts_everything_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interruption_puts_everything_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_open_step_keeps_the_files_for_recovery"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_later_change_of_the_lock_is_found"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/core/config.py",
+        "maid_runner/core/runner_recognition.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py"
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_child_lock.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_child_lock.py -q",
+      "uv run maid validate manifests/136-10b-lock-a-child.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
