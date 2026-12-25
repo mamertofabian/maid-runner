@@ -247,7 +247,11 @@ Intentional plan changes use
 `maid plan revise <manifest-path> --reason "<text>"`. The reason is required
 and the revision re-baselines the manifest and behavioral test hashes. Use
 `maid plan status <manifest-path>` to inspect lock state, hash matches and
-mismatches, and red evidence in text or JSON form.
+mismatches, and red evidence in text or JSON form. It also says whether
+`maid verify --require-red-evidence` accepts the recorded evidence: in JSON as
+`red_evidence_valid`, with the reason in `red_evidence_problem`. Plain
+`maid plan revise` saves what it captured even if no test failed, so check
+this after a revision. Invalid evidence does not change the exit code.
 
 When implementation review changes the behavioral contract after implementation
 is already present, use `maid plan revise <manifest-path> --reason "<text>"

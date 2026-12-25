@@ -1,0 +1,162 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let maid plan status say whether the recorded red evidence is valid
+type: feature
+created: '2026-12-25T10:04:02Z'
+metadata:
+  priority: high
+  tags:
+  - plan-lock
+  - red-evidence
+  - orchestration
+description: |
+  Child 136-10a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Needed by "Revising a lock safely" in
+  docs/plans/orchestrated-maid-runs.md, and useful to people. Plain maid plan revise saves what it captured and
+  exits 0 even if no test failed, and maid plan status only said that evidence is recorded.
+
+  - red_evidence_problem gives the reason why maid verify --require-red-evidence rejects the evidence of a lock, or
+    None. enforce_plan_locks decides with the same helper, so the two cannot disagree. Its results do not change.
+  - The status prints red_evidence_valid and red_evidence_problem as JSON, and one line as text. The reason names
+    the command that did not end like a failing test, or says that none failed.
+  - A legacy baseline and test-only evidence count as valid where verify accepts them. A caller that needs a
+    failing test must also read red_evidence itself.
+  - The evidence belongs to the locked state. Whether the manifest and tests still match the lock is reported
+    separately, as before.
+  - Evidence for replaced test pins has further rules. Their violation is reported as replacement_error, as before.
+  - The exit code of maid plan status stays as it is, because callers read it as "the plan was changed". A plan
+    without a lock is reported as before.
+
+  Not included: refusing to save invalid evidence. maid plan revise keeps its behaviour, because later
+  revisions of an implemented contract depend on it.
+temptations:
+- risk: Judge the evidence in plan.py by reading its red field.
+  instead: Use the same helper as enforce_plan_locks, so that status and verify agree.
+- risk: Return exit code 1 for invalid evidence.
+  instead: Keep the exit code, which callers already read as a changed plan.
+files:
+  edit:
+  - path: maid_runner/core/plan_lock.py
+    artifacts:
+    - kind: function
+      name: red_evidence_problem
+      args:
+      - name: lock
+        type: PlanLock
+      - name: lock_path
+        type: Path
+      - name: project_root
+        type: Path
+      returns: str | None
+      description: Why maid verify --require-red-evidence rejects the evidence of this lock, or None if it accepts it.
+  create:
+  - path: tests/cli/test_plan_status_red_evidence.py
+    artifacts:
+    - kind: test_function
+      name: test_status_judges_evidence_as_verify_does
+    - kind: test_function
+      name: test_one_unusable_command_spoils_a_red_one
+    - kind: test_function
+      name: test_evidence_of_a_stashed_revision_is_accepted
+    - kind: test_function
+      name: test_legacy_baseline_is_accepted
+    - kind: test_function
+      name: test_unusable_legacy_baseline_is_not_accepted
+    - kind: test_function
+      name: test_passing_tests_are_accepted_if_only_tests_may_change
+    - kind: test_function
+      name: test_evidence_of_a_plain_revision_after_the_implementation_is_reported
+    - kind: test_function
+      name: test_changed_plan_and_evidence_are_reported_separately
+    - kind: test_function
+      name: test_plan_without_a_lock_has_no_evidence_to_judge
+    - kind: test_function
+      name: test_problem_can_be_asked_for_a_loaded_lock
+  scope:
+  - path: maid_runner/cli/commands/plan.py
+    reason: Print the result in maid plan status.
+  - path: docs/maid_specs.md
+    reason: Describe the new fields.
+  - path: maid_runner/docs/maid_specs.md
+    reason: Packaged copy.
+  - path: .maid/docs/maid_specs.md
+    reason: Installed copy, which must be the same.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/core/chain.py
+validate:
+- uv run python -m pytest tests/cli/test_plan_status_red_evidence.py -q
+- uv run maid validate manifests/136-10a-report-red-evidence-validity.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T10:47:58Z'
+  summary: maid plan status now says whether maid verify would accept the red evidence of a lock, and why not. It shows this in one line of text and as red_evidence_valid and red_evidence_problem in the JSON.
+  rationale: A lock can be OK and still hold evidence that verify refuses, because the plain form of maid plan revise and maid manifest promote save what they capture. A driver needs that answer before it goes on. The rule is shared with enforce_plan_locks, so that both cannot answer differently. The exit code stays as it was, because scripts use it for a changed manifest or test.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: A status command that judges less than the gate gives false comfort. Let the status use the function of the gate instead of describing the rule again.
+    tags:
+    - plan-lock
+    - cli
+    paths:
+    - maid_runner/core/plan_lock.py
+    - maid_runner/cli/commands/plan.py
+  - lesson_type: documentation
+    summary: maid_specs.md has three identical tracked copies, in docs, maid_runner/docs and .maid/docs. Changing two of them passes the test that compares only these two.
+    tags:
+    - documentation
+    paths:
+    - docs/maid_specs.md
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation review also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review found that the third copy of maid_specs.md was not updated. It was, and tests for accepted stash evidence and a legacy baseline were added before the lock was made anew.
+  - source: implementation_review
+    severity: ready
+    summary: The second review compared enforce_plan_locks before and after the change over 9288 variants of a lock without a difference, and found no blocking problem.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Open: for two shapes of a lock that only a hand edit produces, such as a baseline_manifest_source that is a list, status now ends with exit code 2 where it printed the lock before. enforce_plan_locks fails in the same way since earlier. Rejected stash evidence is called malformed without naming the command.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_plan_status_red_evidence.py
+    - -q
+    status: passed
+    summary: 22 passed. Red evidence at lock revision 2 is 21 failed and 1 passed, because the fields are missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2.

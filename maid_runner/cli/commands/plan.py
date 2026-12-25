@@ -459,6 +459,7 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
         _pin_chain,
         _resolve_test_pins,
         manifest_hash_matches,
+        red_evidence_problem,
         test_hash_matches,
     )
 
@@ -511,6 +512,7 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
         successor = resolved.successors.get((ctx.slug, rel))
         if successor:
             test_files[rel]["replaced_by"] = successor
+    evidence_problem = red_evidence_problem(lock, ctx.lock_path, ctx.project_root)
     has_mismatch = (
         not manifest_match
         or replacement_error is not None
@@ -534,6 +536,8 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
             **({"replacement_error": replacement_error} if replacement_error else {}),
             "test_files": test_files,
             "red_evidence": lock.red_evidence,
+            "red_evidence_valid": evidence_problem is None,
+            "red_evidence_problem": evidence_problem,
             "legacy_baseline": lock.legacy_baseline,
             "agent": _agent_to_payload(lock.agent),
             "revisions": [
@@ -562,6 +566,10 @@ def cmd_plan_status(args: argparse.Namespace) -> int:
                 print(f"  {rel}: {'match' if entry['match'] else 'MISMATCH'}")
         print(f"  Red evidence: {'recorded' if lock.red_evidence else 'none'}")
         print(f"  Legacy baseline: {'recorded' if lock.legacy_baseline else 'none'}")
+        if evidence_problem is None:
+            print("  Accepted by --require-red-evidence: yes")
+        else:
+            print(f"  Accepted by --require-red-evidence: no, {evidence_problem}")
         if lock.agent is not None:
             print(f"  Agent: {_format_agent(lock.agent)}")
         for r in lock.revisions:

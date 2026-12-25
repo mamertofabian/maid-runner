@@ -1448,23 +1448,7 @@ def enforce_plan_locks(
                 errors.append(
                     _lock_error(ErrorCode.RED_PHASE_EVIDENCE_MISSING, manifest, root)
                 )
-            elif (
-                lock.red_evidence is not None
-                and _red_evidence_is_valid(lock.red_evidence, root, lock.test_hashes)
-                and lock.legacy_baseline is None
-            ):
-                pass
-            elif (
-                lock.red_evidence is not None
-                and _test_only_green_evidence_satisfies(lock.red_evidence, lock_path)
-                and lock.legacy_baseline is None
-            ):
-                pass
-            elif lock.red_evidence is None and _legacy_baseline_is_valid(
-                lock.legacy_baseline, lock_path
-            ):
-                pass
-            else:
+            elif not _red_requirement_is_met(lock, lock_path, root):
                 detail = (
                     _test_only_green_rejection_detail(lock.red_evidence, lock_path)
                     or "legacy baseline or red-phase evidence is invalid"
@@ -1498,6 +1482,62 @@ def enforce_plan_locks(
             )
 
     return tuple(errors)
+
+
+def red_evidence_problem(
+    lock: PlanLock, lock_path: Path, project_root: Path
+) -> str | None:
+    """Return why ``maid verify --require-red-evidence`` rejects the evidence of a lock.
+
+    None means that it accepts the red evidence, the test-only evidence or the legacy
+    baseline. Whether the manifest and the tests still match the lock is not checked.
+    """
+    mismatch = _red_evidence_command_mismatch_detail(lock_path, lock)
+    if mismatch is not None:
+        return mismatch
+    if lock.red_evidence is None and lock.legacy_baseline is None:
+        return "no red evidence is recorded"
+    if _red_requirement_is_met(lock, lock_path, project_root):
+        return None
+    if lock.legacy_baseline is not None:
+        if lock.red_evidence is not None:
+            return "red evidence and a legacy baseline are both recorded"
+        return "the legacy baseline is invalid"
+    return (
+        _test_only_green_rejection_detail(lock.red_evidence, lock_path)
+        or _unusable_red_commands(lock.red_evidence)
+        or "the recorded red evidence is malformed"
+    )
+
+
+def _red_requirement_is_met(lock: PlanLock, lock_path: Path, root: Path) -> bool:
+    if lock.red_evidence is None:
+        return _legacy_baseline_is_valid(lock.legacy_baseline, lock_path)
+    return lock.legacy_baseline is None and (
+        _red_evidence_is_valid(lock.red_evidence, root, lock.test_hashes)
+        or _test_only_green_evidence_satisfies(lock.red_evidence, lock_path)
+    )
+
+
+def _unusable_red_commands(evidence: object) -> str | None:
+    """Name the commands that keep plain evidence from being valid."""
+    if not isinstance(evidence, dict) or evidence.get("mode") is not None:
+        return None
+    commands = evidence.get("commands")
+    if not isinstance(commands, list) or not all(
+        _red_command_payload_is_consistent(command) for command in commands
+    ):
+        return None
+    broken = [
+        f"`{command['command']}` ended with exit code {command['exit_code']}"
+        for command in commands
+        if command["classification"] == "invalid"
+    ]
+    if broken:
+        return f"{'; '.join(broken)}, which is not a failing test"
+    if all(command["classification"] == "not_red" for command in commands):
+        return "no command failed before the implementation"
+    return None
 
 
 def _normalize_changed_paths(
