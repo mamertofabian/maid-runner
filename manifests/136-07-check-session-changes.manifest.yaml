@@ -1,0 +1,430 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Find every change that an agent session was not allowed to make
+type: feature
+created: '2026-12-25T05:26:32Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - agents
+  - git
+description: |
+  Child 136-07 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Roles and sessions" in docs/plans/orchestrated-maid-runs.md. Nothing outside the
+  tests uses it yet. It reports. Correcting, blocking and discarding a review are up to the driver.
+
+  What a step may change.
+  - PLANNING: the drafts of this run, and new *.manifest.yaml and *.epic.yaml files directly in
+    manifests/drafts. A draft that is already tracked or was already there belongs to somebody else
+    unless the caller names it in run_drafts.
+  - TESTS and TEST_GAP: the manifest of the child and the test files among its declared create, edit,
+    scope and delete paths.
+  - IMPLEMENTATION: the same declared paths without test files.
+  - CONTRACT_CHANGE: the manifest of the child and later drafts of this run, but no new draft.
+  - REVIEW: nothing.
+  - TESTS, TEST_GAP and IMPLEMENTATION need the manifest path and the contract, CONTRACT_CHANGE only
+    the path. The error names the value of the step, which is its name in lower case.
+  - The manifest of the child, drafts and .maid are never allowed because a contract declares them.
+  - A declared path that is spelled differently from git, such as ./src/a.py, allows nothing.
+  - Whether a declared existing test may be edited is decided by unapproved_test_edits of 136-03.
+    The caller uses both. A changed declaration is found by compare_contracts.
+
+  Test files, whatever the letter case, are
+  - what is_collected_test_path accepts,
+  - everything below a folder named test, tests, __tests__, spec, specs, e2e, __mocks__ or
+    __snapshots__,
+  - conftest.py, *.snap and setupTests.*,
+  - runner files that hold only test settings: pytest.ini, .pytest.ini, .coveragerc, .mocharc.*, and
+    vitest, jest, playwright or cypress followed by .config.*, .setup.* or .workspace.*.
+  Files that also hold other settings, such as pyproject.toml, tox.ini, setup.cfg, package.json and
+  vite.config.*, count as production. They are changed only if they are declared, and the gates must not
+  trust a changed one.
+
+  How changes are found.
+  - The state before the session is compared with the state after it, by content, kind, link target
+    and executable bit. So a file that was already changed is noticed when it changes again, and a
+    corrected file is no longer a change. The driver keeps the first state until the step is done.
+  - A new nested repository shows as its folder with a slash at the end, which no step allows.
+  - A declared path with a slash at the end allows nothing, so it cannot allow a whole repository.
+  - Every submodule is compared by its commit and by the files that differ from it, in the same way as the
+    worktree and also for submodules inside it. It shows as its folder. So a change is noticed even if the
+    project tells git to be silent about the submodule, and files that the submodule ignores do not
+    count. If it is not checked out, all content of its folder is compared, because git never looks
+    there. A step may change a submodule only if the contract declares its folder.
+  - Some ignored files are compared too, because a session can write a .gitignore that also hides itself:
+    .gitignore and .gitattributes files outside folders whose name starts with a dot, conftest.py,
+    collected test files, and .claude/settings.json and .claude/settings.local.json, which later
+    sessions would read. Folders that the project ignores as a whole, such as node_modules, are not
+    searched.
+  - Reading with git, such as git status, rewrites the index file but none of its entries.
+  - Guarded items are compared separately, because they block at once and are not corrected. Index
+    entries are read with their flags, because assume-unchanged and skip-worktree hide a file.
+  - Hooks are read where git would run them, and links in that folder are followed to files. If the
+    folder is in the worktree, a changed hook is reported as a changed file and as guarded, even if
+    the contract declares it. Such a task needs the person.
+  - Guarded git settings are alias, author, commit, committer, core, diff, extensions, filter, gpg,
+    hook, include, includeIf, status, submodule and user, and the section of the run's branch. The design names a
+    part of these. The others can also hide changes, run commands or change the author of the commit.
+    Remotes and other branches are not guarded, because normal work in another worktree changes them.
+  - If the state cannot be read, GitError or OSError is raised. The driver must block then. Git only
+    warns of an untracked folder that it cannot open, and leaves out what is in it. run_git of
+    git_commands.py treats this warning as a failure, for all its callers. A folder that is ignored
+    as a whole gives no warning.
+
+  Limits.
+  - Other ignored files, such as .venv, node_modules and hidden folders, other branches, tags, the stash,
+    the rest of the run store and the rest of the machine are not compared.
+  - A tool that writes a self-ignoring folder without a leading dot, such as htmlcov, is reported. So
+    is a compiled JavaScript test that the project ignores by a name pattern and not by its folder.
+  - Build output that a submodule does not ignore is reported if a session changes it.
+  - The index flags, the exclude file, the settings and the hooks of a submodule are not compared.
+  - Settings that act only when a person uses git later, such as pager, credential and url, are not guarded.
+  - A tool that installs hooks during a session, such as husky, blocks the run. It belongs in the setup.
+  - A file that a hook calls outside the folder of the hooks is only reported as a changed file.
+  - A change of line endings alone is not found if git is set to convert them.
+  - 136-08 stores the state before a session, so that an interrupted session can be checked.
+  - A person who changes a guarded setting or a shared hook during a session also blocks the run.
+temptations:
+- risk: Use git status before and after and compare the lists of names.
+  instead: Compare fingerprints of the content, because a file can already be changed before the session.
+- risk: Hash the index file.
+  instead: Read its entries and flags, because git status rewrites the file.
+- risk: Read hooks from .git/hooks.
+  instead: Ask git for the path, because worktrees and core.hooksPath move it.
+- risk: Restore a forbidden change to help the session.
+  instead: Only report it; a repair could destroy work of the person.
+- risk: Return an empty result if git fails.
+  instead: Let the error through, so that a damaged repository blocks.
+files:
+  create:
+  - path: maid_runner/orchestration/session_changes.py
+    artifacts:
+    - kind: class
+      name: WriteStep
+      bases:
+      - str
+      - Enum
+      description: The step that a session works on.
+    - kind: attribute
+      name: PLANNING
+      of: WriteStep
+      type: str
+    - kind: attribute
+      name: TESTS
+      of: WriteStep
+      type: str
+    - kind: attribute
+      name: IMPLEMENTATION
+      of: WriteStep
+      type: str
+    - kind: attribute
+      name: CONTRACT_CHANGE
+      of: WriteStep
+      type: str
+    - kind: attribute
+      name: TEST_GAP
+      of: WriteStep
+      type: str
+    - kind: attribute
+      name: REVIEW
+      of: WriteStep
+      type: str
+    - kind: class
+      name: Guarded
+      bases:
+      - str
+      - Enum
+      description: What no session may change. A change blocks the run at once.
+    - kind: attribute
+      name: REPOSITORY
+      of: Guarded
+      type: str
+      description: The git folder that the worktree points to, and the folder shared by all worktrees.
+    - kind: attribute
+      name: HEAD
+      of: Guarded
+      type: str
+      description: The commit and the branch.
+    - kind: attribute
+      name: INDEX
+      of: Guarded
+      type: str
+      description: Mode, object, stage and path of each entry, and the flags that hide a change. Never the bytes of the index file.
+    - kind: attribute
+      name: PLAN_LOCKS
+      of: Guarded
+      type: str
+    - kind: attribute
+      name: APPROVAL
+      of: Guarded
+      type: str
+    - kind: attribute
+      name: HOOKS
+      of: Guarded
+      type: str
+      description: The hook folder that applies here, wherever it is.
+    - kind: attribute
+      name: GIT_SETTINGS
+      of: Guarded
+      type: str
+      description: Settings that change what git shows, runs or commits.
+    - kind: attribute
+      name: IGNORE_RULES
+      of: Guarded
+      type: str
+      description: Ignore and attribute files outside the worktree.
+    - kind: class
+      name: Allowance
+      description: Frozen. The files one session may change.
+    - kind: attribute
+      name: paths
+      of: Allowance
+      type: frozenset[str]
+      description: Defaults to none.
+    - kind: attribute
+      name: new_drafts
+      of: Allowance
+      type: bool
+      description: Whether new files directly in manifests/drafts are allowed. Defaults to False.
+    - kind: class
+      name: WorktreeState
+      description: Frozen. Fingerprints of the worktree at one moment.
+    - kind: attribute
+      name: files
+      of: WorktreeState
+      type: dict[str, str]
+      description: Files that differ from HEAD, without plan locks, the ignored files listed in the description, and every submodule.
+    - kind: attribute
+      name: guarded
+      of: WorktreeState
+      type: dict[Guarded, str]
+      description: Holds every member.
+    - kind: attribute
+      name: tracked_drafts
+      of: WorktreeState
+      type: frozenset[str]
+      description: Tracked paths in manifests/drafts.
+    - kind: class
+      name: SessionChanges
+      description: Frozen. What differs between two states. Paths are sorted.
+    - kind: attribute
+      name: changed
+      of: SessionChanges
+      type: tuple[str, ...]
+    - kind: attribute
+      name: forbidden
+      of: SessionChanges
+      type: tuple[str, ...]
+      description: Changed but not allowed. Goes back to the session for correction.
+    - kind: attribute
+      name: guarded
+      of: SessionChanges
+      type: tuple[Guarded, ...]
+      description: In the order of the enum.
+    - kind: function
+      name: allowed_changes
+      args:
+      - name: step
+        type: WriteStep
+      - name: manifest_path
+        type: str | None
+        default: None
+      - name: contract
+        type: Mapping[str, Any] | None
+        default: None
+      - name: run_drafts
+        type: Iterable[str]
+        default: ()
+      returns: Allowance
+      description: The step table of the design. ValueError if the step needs a manifest or contract that is not given.
+    - kind: function
+      name: is_test_support_path
+      args:
+      - name: path
+        type: str
+      returns: bool
+      description: Whether a file is a test or something that only tests use.
+    - kind: function
+      name: capture_state
+      args:
+      - name: workspace
+        type: RunWorkspace
+      - name: approval
+        type: bytes | None
+      returns: WorktreeState
+      description: The state now. approval is the content of approval.json, None if there is none. Raises GitError or OSError if the state cannot be read.
+    - kind: function
+      name: session_changes
+      args:
+      - name: before
+        type: WorktreeState
+      - name: after
+        type: WorktreeState
+      - name: allowance
+        type: Allowance
+      returns: SessionChanges
+      description: Compares two states.
+  - path: tests/orchestration/test_session_changes.py
+    artifacts:
+    - kind: test_function
+      name: test_each_step_may_change_what_the_design_lists
+    - kind: test_function
+      name: test_step_without_its_child_is_refused
+    - kind: test_function
+      name: test_files_that_only_tests_use_are_recognised
+    - kind: test_function
+      name: test_declared_changes_pass_and_undeclared_ones_are_named
+    - kind: test_function
+      name: test_allowed_step_passes
+    - kind: test_function
+      name: test_change_outside_the_step_is_forbidden
+    - kind: test_function
+      name: test_every_kind_of_change_is_seen
+    - kind: test_function
+      name: test_file_that_was_changed_before_is_compared_with_its_earlier_content
+    - kind: test_function
+      name: test_correction_is_compared_with_the_state_before_the_session
+    - kind: test_function
+      name: test_path_that_is_spelled_differently_allows_nothing
+    - kind: test_function
+      name: test_declared_folder_does_not_allow_a_whole_repository
+    - kind: test_function
+      name: test_earlier_draft_of_this_run_needs_to_be_named
+    - kind: test_function
+      name: test_guarded_change_is_told_apart_from_a_file_change
+    - kind: test_function
+      name: test_git_setting_that_affects_the_run_is_guarded
+    - kind: test_function
+      name: test_normal_work_in_another_worktree_is_not_a_change
+    - kind: test_function
+      name: test_hooks_are_followed_to_a_configured_folder
+    - kind: test_function
+      name: test_content_of_a_configured_ignore_file_is_guarded
+    - kind: test_function
+      name: test_changed_approval_record_is_guarded
+    - kind: test_function
+      name: test_missing_and_empty_approval_record_are_different
+    - kind: test_function
+      name: test_worktree_that_points_elsewhere_is_guarded
+    - kind: test_function
+      name: test_changed_common_folder_is_guarded
+    - kind: test_function
+      name: test_reading_with_git_is_not_a_change
+    - kind: test_function
+      name: test_files_cannot_be_hidden_by_new_ignore_rules
+    - kind: test_function
+      name: test_hidden_test_settings_and_agent_settings_are_compared
+    - kind: test_function
+      name: test_files_that_tools_leave_behind_are_not_changes
+    - kind: test_function
+      name: test_repository_inside_the_drafts_is_not_a_draft
+    - kind: test_function
+      name: test_change_in_a_silent_submodule_is_seen
+    - kind: test_function
+      name: test_change_in_a_submodule_cannot_be_hidden_or_committed
+    - kind: test_function
+      name: test_files_in_a_submodule_that_is_not_checked_out_are_seen
+    - kind: test_function
+      name: test_folder_that_cannot_be_read_is_an_error
+    - kind: test_function
+      name: test_damaged_repository_is_an_error_and_not_an_unchanged_state
+  scope:
+  - path: maid_runner/orchestration/git_commands.py
+    reason: run_git also fails if git could not read a folder. No signature changes.
+  read:
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/workspace.py
+  - maid_runner/core/runner_recognition.py
+  - docs/plans/orchestrated-maid-runs.md
+validate:
+- uv run python -m pytest tests/orchestration/test_session_changes.py -v
+- uv run maid validate manifests/136-07-check-session-changes.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T06:04:48Z'
+  summary: Added session_changes.py. It fingerprints the worktree, commits, index entries, hooks, plan locks, approval and git settings before and after an agent session and names every change that the step did not allow.
+  rationale: Contents are compared and not lists of names, because a file can already be changed before a session. Repository items are guarded separately, because they block at once and are never corrected. Nothing is repaired, since a repair could destroy work of the person.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: security-boundary
+    summary: 'Git can be told to be silent: by index flags, ignore rules, status settings and submodule settings in .gitmodules. A check that trusts the output of git needs an explicit option or a comparison for each of them.'
+    tags:
+    - git
+    - agents
+    paths:
+    - maid_runner/orchestration/session_changes.py
+  - lesson_type: git
+    summary: Git never looks into the folder of a submodule that is not checked out, and a linked worktree starts with all submodules in this state. Files written there are not tracked, not untracked and not ignored.
+    tags:
+    - git
+    - submodules
+    - worktrees
+    paths:
+    - maid_runner/orchestration/session_changes.py
+  - lesson_type: failure-handling
+    summary: git ls-files exits with 0 and only warns when it cannot open a folder. A caller that needs a complete list must look at stderr too.
+    tags:
+    - git
+    - failure-handling
+    paths:
+    - maid_runner/orchestration/git_commands.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: needs_discussion
+    summary: The review of lock revision 2 found that changes in a submodule could be hidden by project settings, and that an unreadable new folder was left out without an error. Both were fixed in lock revision 3, together with letter case in test names and .claude/settings.json.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The review of lock revision 3 found that files in a submodule that is not checked out were never seen, and that the changed helper would refuse to start a run after a build in a silent submodule. Revision 4 compares every submodule by its own state in session_changes.py and leaves workspace.py as it was.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of lock revision 4: no blocking findings.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'To settle before the implementation phase uses this: a production file with a test-like name, such as maid_runner/core/test_runner.py, counts as a test and can then only be changed in the tests step. A session can also leave ignored instructions for later sessions, such as CLAUDE.local.md or files in .claude, without a report.'
+  - source: implementation_review
+    severity: advisory
+    summary: 'Left as they are: a link counts as a new draft here and is refused by the planning phase, commit_paths and preflight raise GitError for a folder that cannot be opened, a few settings such as i18n.commitEncoding are not guarded, and projects with incomplete ignore rules get reports of tool output.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_session_changes.py
+    - -q
+    status: passed
+    summary: 149 passed. Red evidence at lock revision 4 is 68 failed and 81 errors, because a fixture imports the missing module.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 4.

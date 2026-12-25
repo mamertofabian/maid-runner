@@ -1,0 +1,727 @@
+{
+  "manifest_path": "manifests/136-07-check-session-changes.manifest.yaml",
+  "manifest_hash": "sha256-contract:8e70c81d3f6802b2966d99e72b14f712f6da6fc10396fcb8f557e008a043637c",
+  "test_hashes": {
+    "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:25d6337c2a3ff59d950623df90615b4b6c1df763cfe89c1cc26ea4a9b584275d"
+  },
+  "created_at": "2026-12-25T05:26:28.263501+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:20ad104675952fec0d49c10ac06fdf7113712ace12e222866189f55d702e16f1",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:a17e44cb5fdf1b73af005cb5ec8dcf62cddcc64058e1f81a1527b2cab1b1a1f8"
+      },
+      "revised_at": "2026-12-25T05:26:32.894494+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-07-check-session-changes.manifest.yaml -> manifests/136-07-check-session-changes.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-07-check-session-changes.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-07-check-session-changes.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:468a8c216c2d43be2e02e8b07cda2d6cc2713d7bba9d9845f51620cd70ae5b64",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:a17e44cb5fdf1b73af005cb5ec8dcf62cddcc64058e1f81a1527b2cab1b1a1f8"
+      },
+      "revised_at": "2026-12-25T05:40:54.414738+00:00",
+      "reason": "Review findings: silent submodules, unreadable folders and agent settings are now checked",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_session_changes.py:test_change_in_a_silent_submodule_is_seen",
+          "tests/orchestration/test_session_changes.py:test_change_in_a_silent_submodule_is_seen:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_folder_that_cannot_be_read_is_an_error",
+          "tests/orchestration/test_session_changes.py:test_folder_that_cannot_be_read_is_an_error:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:maid_runner/orchestration/git_commands.py",
+          "scope:maid_runner/orchestration/workspace.py"
+        ],
+        "files_removed": [
+          "read:maid_runner/orchestration/git_commands.py",
+          "read:maid_runner/orchestration/workspace.py"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:31b1384144adde60d119cd9a0b27fdd4ae3524054fb2814743975fd4ae6e6a4d",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:18869d56f2542e481db9b77e11692fffe63c633c8adedb570d605cdadfdd7a62"
+      },
+      "revised_at": "2026-12-25T05:54:29.412894+00:00",
+      "reason": "Review findings: every submodule is compared by its own state, also one that is not checked out",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_session_changes.py:test_change_in_a_submodule_cannot_be_hidden_or_committed",
+          "tests/orchestration/test_session_changes.py:test_change_in_a_submodule_cannot_be_hidden_or_committed:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_declared_folder_does_not_allow_a_whole_repository",
+          "tests/orchestration/test_session_changes.py:test_declared_folder_does_not_allow_a_whole_repository:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_files_in_a_submodule_that_is_not_checked_out_are_seen",
+          "tests/orchestration/test_session_changes.py:test_files_in_a_submodule_that_is_not_checked_out_are_seen:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "read:maid_runner/orchestration/workspace.py"
+        ],
+        "files_removed": [
+          "scope:maid_runner/orchestration/workspace.py"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T05:54:34.223543+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_session_changes.py -v",
+        "exit_code": 1,
+        "output_tail": "ERROR tests/orchestration/test_session_changes.py::test_worktree_that_points_elsewhere_is_guarded\nERROR tests/orchestration/test_session_changes.py::test_changed_common_folder_is_guarded\nERROR tests/orchestration/test_session_changes.py::test_reading_with_git_is_not_a_change\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[test settings]\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[new test]\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[package]\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[nested]\nERROR tests/orchestration/test_session_changes.py::test_hidden_test_settings_and_agent_settings_are_compared[settings.json]\nERROR tests/orchestration/test_session_changes.py::test_hidden_test_settings_and_agent_settings_are_compared[settings.local.json]\nERROR tests/orchestration/test_session_changes.py::test_files_that_tools_leave_behind_are_not_changes\nERROR tests/orchestration/test_session_changes.py::test_repository_inside_the_drafts_is_not_a_draft\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[lib.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[new.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[tests/conftest.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[inner/lib.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[inner/new.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_submodule_cannot_be_hidden_or_committed\nERROR tests/orchestration/test_session_changes.py::test_files_in_a_submodule_that_is_not_checked_out_are_seen\nERROR tests/orchestration/test_session_changes.py::test_folder_that_cannot_be_read_is_an_error\n======================== 68 failed, 81 errors in 1.72s =========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-07-check-session-changes.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.new_drafts",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.new_drafts:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.new_drafts:of=Allowance",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.new_drafts:type=bool",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.paths",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.paths:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.paths:of=Allowance",
+      "maid_runner/orchestration/session_changes.py:attribute:Allowance.paths:type=frozenset[str]",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.APPROVAL",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.APPROVAL:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.APPROVAL:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.APPROVAL:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.GIT_SETTINGS",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.GIT_SETTINGS:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.GIT_SETTINGS:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.GIT_SETTINGS:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HEAD",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HEAD:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HEAD:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HEAD:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HOOKS",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HOOKS:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HOOKS:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.HOOKS:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.IGNORE_RULES",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.IGNORE_RULES:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.IGNORE_RULES:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.IGNORE_RULES:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.INDEX",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.INDEX:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.INDEX:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.INDEX:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.PLAN_LOCKS",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.PLAN_LOCKS:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.PLAN_LOCKS:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.PLAN_LOCKS:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.REPOSITORY",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.REPOSITORY:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.REPOSITORY:of=Guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:Guarded.REPOSITORY:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.changed",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.changed:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.changed:of=SessionChanges",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.changed:type=tuple[str, ...]",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.forbidden",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.forbidden:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.forbidden:of=SessionChanges",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.forbidden:type=tuple[str, ...]",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.guarded:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.guarded:of=SessionChanges",
+      "maid_runner/orchestration/session_changes.py:attribute:SessionChanges.guarded:type=tuple[Guarded, ...]",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.files",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.files:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.files:of=WorktreeState",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.files:type=dict[str, str]",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.guarded",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.guarded:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.guarded:of=WorktreeState",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.guarded:type=dict[Guarded, str]",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.tracked_drafts",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.tracked_drafts:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.tracked_drafts:of=WorktreeState",
+      "maid_runner/orchestration/session_changes.py:attribute:WorktreeState.tracked_drafts:type=frozenset[str]",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.CONTRACT_CHANGE",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.CONTRACT_CHANGE:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.CONTRACT_CHANGE:of=WriteStep",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.CONTRACT_CHANGE:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.IMPLEMENTATION",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.IMPLEMENTATION:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.IMPLEMENTATION:of=WriteStep",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.IMPLEMENTATION:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.PLANNING",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.PLANNING:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.PLANNING:of=WriteStep",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.PLANNING:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.REVIEW",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.REVIEW:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.REVIEW:of=WriteStep",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.REVIEW:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TESTS",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TESTS:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TESTS:of=WriteStep",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TESTS:type=str",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TEST_GAP",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TEST_GAP:kind=attribute",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TEST_GAP:of=WriteStep",
+      "maid_runner/orchestration/session_changes.py:attribute:WriteStep.TEST_GAP:type=str",
+      "maid_runner/orchestration/session_changes.py:class:Allowance",
+      "maid_runner/orchestration/session_changes.py:class:Allowance:kind=class",
+      "maid_runner/orchestration/session_changes.py:class:Guarded",
+      "maid_runner/orchestration/session_changes.py:class:Guarded:base=Enum",
+      "maid_runner/orchestration/session_changes.py:class:Guarded:base=str",
+      "maid_runner/orchestration/session_changes.py:class:Guarded:kind=class",
+      "maid_runner/orchestration/session_changes.py:class:SessionChanges",
+      "maid_runner/orchestration/session_changes.py:class:SessionChanges:kind=class",
+      "maid_runner/orchestration/session_changes.py:class:WorktreeState",
+      "maid_runner/orchestration/session_changes.py:class:WorktreeState:kind=class",
+      "maid_runner/orchestration/session_changes.py:class:WriteStep",
+      "maid_runner/orchestration/session_changes.py:class:WriteStep:base=Enum",
+      "maid_runner/orchestration/session_changes.py:class:WriteStep:base=str",
+      "maid_runner/orchestration/session_changes.py:class:WriteStep:kind=class",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes:arg=contract:type=Mapping[str, Any] | None:default=None",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes:arg=manifest_path:type=str | None:default=None",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes:arg=run_drafts:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes:arg=step:type=WriteStep:default=None",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes:kind=function",
+      "maid_runner/orchestration/session_changes.py:function:allowed_changes:returns=Allowance",
+      "maid_runner/orchestration/session_changes.py:function:capture_state",
+      "maid_runner/orchestration/session_changes.py:function:capture_state:arg=approval:type=bytes | None:default=None",
+      "maid_runner/orchestration/session_changes.py:function:capture_state:arg=workspace:type=RunWorkspace:default=None",
+      "maid_runner/orchestration/session_changes.py:function:capture_state:kind=function",
+      "maid_runner/orchestration/session_changes.py:function:capture_state:returns=WorktreeState",
+      "maid_runner/orchestration/session_changes.py:function:is_test_support_path",
+      "maid_runner/orchestration/session_changes.py:function:is_test_support_path:arg=path:type=str:default=None",
+      "maid_runner/orchestration/session_changes.py:function:is_test_support_path:kind=function",
+      "maid_runner/orchestration/session_changes.py:function:is_test_support_path:returns=bool",
+      "maid_runner/orchestration/session_changes.py:function:session_changes",
+      "maid_runner/orchestration/session_changes.py:function:session_changes:arg=after:type=WorktreeState:default=None",
+      "maid_runner/orchestration/session_changes.py:function:session_changes:arg=allowance:type=Allowance:default=None",
+      "maid_runner/orchestration/session_changes.py:function:session_changes:arg=before:type=WorktreeState:default=None",
+      "maid_runner/orchestration/session_changes.py:function:session_changes:kind=function",
+      "maid_runner/orchestration/session_changes.py:function:session_changes:returns=SessionChanges",
+      "tests/orchestration/test_session_changes.py:test_allowed_step_passes",
+      "tests/orchestration/test_session_changes.py:test_allowed_step_passes:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_change_in_a_silent_submodule_is_seen",
+      "tests/orchestration/test_session_changes.py:test_change_in_a_silent_submodule_is_seen:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_change_in_a_submodule_cannot_be_hidden_or_committed",
+      "tests/orchestration/test_session_changes.py:test_change_in_a_submodule_cannot_be_hidden_or_committed:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_change_outside_the_step_is_forbidden",
+      "tests/orchestration/test_session_changes.py:test_change_outside_the_step_is_forbidden:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_changed_approval_record_is_guarded",
+      "tests/orchestration/test_session_changes.py:test_changed_approval_record_is_guarded:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_changed_common_folder_is_guarded",
+      "tests/orchestration/test_session_changes.py:test_changed_common_folder_is_guarded:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_content_of_a_configured_ignore_file_is_guarded",
+      "tests/orchestration/test_session_changes.py:test_content_of_a_configured_ignore_file_is_guarded:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_correction_is_compared_with_the_state_before_the_session",
+      "tests/orchestration/test_session_changes.py:test_correction_is_compared_with_the_state_before_the_session:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_damaged_repository_is_an_error_and_not_an_unchanged_state",
+      "tests/orchestration/test_session_changes.py:test_damaged_repository_is_an_error_and_not_an_unchanged_state:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_declared_changes_pass_and_undeclared_ones_are_named",
+      "tests/orchestration/test_session_changes.py:test_declared_changes_pass_and_undeclared_ones_are_named:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_declared_folder_does_not_allow_a_whole_repository",
+      "tests/orchestration/test_session_changes.py:test_declared_folder_does_not_allow_a_whole_repository:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_each_step_may_change_what_the_design_lists",
+      "tests/orchestration/test_session_changes.py:test_each_step_may_change_what_the_design_lists:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_earlier_draft_of_this_run_needs_to_be_named",
+      "tests/orchestration/test_session_changes.py:test_earlier_draft_of_this_run_needs_to_be_named:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_every_kind_of_change_is_seen",
+      "tests/orchestration/test_session_changes.py:test_every_kind_of_change_is_seen:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_file_that_was_changed_before_is_compared_with_its_earlier_content",
+      "tests/orchestration/test_session_changes.py:test_file_that_was_changed_before_is_compared_with_its_earlier_content:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_files_cannot_be_hidden_by_new_ignore_rules",
+      "tests/orchestration/test_session_changes.py:test_files_cannot_be_hidden_by_new_ignore_rules:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_files_in_a_submodule_that_is_not_checked_out_are_seen",
+      "tests/orchestration/test_session_changes.py:test_files_in_a_submodule_that_is_not_checked_out_are_seen:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_files_that_only_tests_use_are_recognised",
+      "tests/orchestration/test_session_changes.py:test_files_that_only_tests_use_are_recognised:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_files_that_tools_leave_behind_are_not_changes",
+      "tests/orchestration/test_session_changes.py:test_files_that_tools_leave_behind_are_not_changes:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_folder_that_cannot_be_read_is_an_error",
+      "tests/orchestration/test_session_changes.py:test_folder_that_cannot_be_read_is_an_error:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_git_setting_that_affects_the_run_is_guarded",
+      "tests/orchestration/test_session_changes.py:test_git_setting_that_affects_the_run_is_guarded:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_guarded_change_is_told_apart_from_a_file_change",
+      "tests/orchestration/test_session_changes.py:test_guarded_change_is_told_apart_from_a_file_change:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_hidden_test_settings_and_agent_settings_are_compared",
+      "tests/orchestration/test_session_changes.py:test_hidden_test_settings_and_agent_settings_are_compared:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_hooks_are_followed_to_a_configured_folder",
+      "tests/orchestration/test_session_changes.py:test_hooks_are_followed_to_a_configured_folder:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_missing_and_empty_approval_record_are_different",
+      "tests/orchestration/test_session_changes.py:test_missing_and_empty_approval_record_are_different:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_normal_work_in_another_worktree_is_not_a_change",
+      "tests/orchestration/test_session_changes.py:test_normal_work_in_another_worktree_is_not_a_change:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_path_that_is_spelled_differently_allows_nothing",
+      "tests/orchestration/test_session_changes.py:test_path_that_is_spelled_differently_allows_nothing:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_reading_with_git_is_not_a_change",
+      "tests/orchestration/test_session_changes.py:test_reading_with_git_is_not_a_change:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_repository_inside_the_drafts_is_not_a_draft",
+      "tests/orchestration/test_session_changes.py:test_repository_inside_the_drafts_is_not_a_draft:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_step_without_its_child_is_refused",
+      "tests/orchestration/test_session_changes.py:test_step_without_its_child_is_refused:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_worktree_that_points_elsewhere_is_guarded",
+      "tests/orchestration/test_session_changes.py:test_worktree_that_points_elsewhere_is_guarded:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/session_changes.py",
+        "tests/orchestration/test_session_changes.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/runner_recognition.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/git_commands.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/session_changes.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "WriteStep",
+              "description": "The step that a session works on.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "PLANNING",
+              "of": "WriteStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "TESTS",
+              "of": "WriteStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "IMPLEMENTATION",
+              "of": "WriteStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "CONTRACT_CHANGE",
+              "of": "WriteStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "TEST_GAP",
+              "of": "WriteStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "REVIEW",
+              "of": "WriteStep",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "Guarded",
+              "description": "What no session may change. A change blocks the run at once.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "REPOSITORY",
+              "description": "The git folder that the worktree points to, and the folder shared by all worktrees.",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "HEAD",
+              "description": "The commit and the branch.",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "INDEX",
+              "description": "Mode, object, stage and path of each entry, and the flags that hide a change. Never the bytes of the index file.",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "PLAN_LOCKS",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "APPROVAL",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "HOOKS",
+              "description": "The hook folder that applies here, wherever it is.",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "GIT_SETTINGS",
+              "description": "Settings that change what git shows, runs or commits.",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "IGNORE_RULES",
+              "description": "Ignore and attribute files outside the worktree.",
+              "of": "Guarded",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "Allowance",
+              "description": "Frozen. The files one session may change."
+            },
+            {
+              "kind": "attribute",
+              "name": "paths",
+              "description": "Defaults to none.",
+              "of": "Allowance",
+              "type": "frozenset[str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "new_drafts",
+              "description": "Whether new files directly in manifests/drafts are allowed. Defaults to False.",
+              "of": "Allowance",
+              "type": "bool"
+            },
+            {
+              "kind": "class",
+              "name": "WorktreeState",
+              "description": "Frozen. Fingerprints of the worktree at one moment."
+            },
+            {
+              "kind": "attribute",
+              "name": "files",
+              "description": "Files that differ from HEAD, without plan locks, the ignored files listed in the description, and every submodule.",
+              "of": "WorktreeState",
+              "type": "dict[str, str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "guarded",
+              "description": "Holds every member.",
+              "of": "WorktreeState",
+              "type": "dict[Guarded, str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "tracked_drafts",
+              "description": "Tracked paths in manifests/drafts.",
+              "of": "WorktreeState",
+              "type": "frozenset[str]"
+            },
+            {
+              "kind": "class",
+              "name": "SessionChanges",
+              "description": "Frozen. What differs between two states. Paths are sorted."
+            },
+            {
+              "kind": "attribute",
+              "name": "changed",
+              "of": "SessionChanges",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "forbidden",
+              "description": "Changed but not allowed. Goes back to the session for correction.",
+              "of": "SessionChanges",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "guarded",
+              "description": "In the order of the enum.",
+              "of": "SessionChanges",
+              "type": "tuple[Guarded, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "allowed_changes",
+              "description": "The step table of the design. ValueError if the step needs a manifest or contract that is not given.",
+              "args": [
+                {
+                  "name": "step",
+                  "type": "WriteStep"
+                },
+                {
+                  "name": "manifest_path",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "contract",
+                  "type": "Mapping[str, Any] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "run_drafts",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "Allowance"
+            },
+            {
+              "kind": "function",
+              "name": "is_test_support_path",
+              "description": "Whether a file is a test or something that only tests use.",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "capture_state",
+              "description": "The state now. approval is the content of approval.json, None if there is none. Raises GitError or OSError if the state cannot be read.",
+              "args": [
+                {
+                  "name": "workspace",
+                  "type": "RunWorkspace"
+                },
+                {
+                  "name": "approval",
+                  "type": "bytes | None"
+                }
+              ],
+              "returns": "WorktreeState"
+            },
+            {
+              "kind": "function",
+              "name": "session_changes",
+              "description": "Compares two states.",
+              "args": [
+                {
+                  "name": "before",
+                  "type": "WorktreeState"
+                },
+                {
+                  "name": "after",
+                  "type": "WorktreeState"
+                },
+                {
+                  "name": "allowance",
+                  "type": "Allowance"
+                }
+              ],
+              "returns": "SessionChanges"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_session_changes.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_each_step_may_change_what_the_design_lists"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_step_without_its_child_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_that_only_tests_use_are_recognised"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_changes_pass_and_undeclared_ones_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_allowed_step_passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_outside_the_step_is_forbidden"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_kind_of_change_is_seen"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_was_changed_before_is_compared_with_its_earlier_content"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_correction_is_compared_with_the_state_before_the_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_path_that_is_spelled_differently_allows_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_folder_does_not_allow_a_whole_repository"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_earlier_draft_of_this_run_needs_to_be_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_guarded_change_is_told_apart_from_a_file_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_git_setting_that_affects_the_run_is_guarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_normal_work_in_another_worktree_is_not_a_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hooks_are_followed_to_a_configured_folder"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_content_of_a_configured_ignore_file_is_guarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_approval_record_is_guarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_and_empty_approval_record_are_different"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worktree_that_points_elsewhere_is_guarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_common_folder_is_guarded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reading_with_git_is_not_a_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_cannot_be_hidden_by_new_ignore_rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_test_settings_and_agent_settings_are_compared"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_that_tools_leave_behind_are_not_changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repository_inside_the_drafts_is_not_a_draft"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_in_a_silent_submodule_is_seen"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_in_a_submodule_cannot_be_hidden_or_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_in_a_submodule_that_is_not_checked_out_are_seen"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_folder_that_cannot_be_read_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_repository_is_an_error_and_not_an_unchanged_state"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/workspace.py",
+        "maid_runner/core/runner_recognition.py",
+        "docs/plans/orchestrated-maid-runs.md"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/git_commands.py",
+          "reason": "run_git also fails if git could not read a folder. No signature changes."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_session_changes.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_session_changes.py -v",
+      "uv run maid validate manifests/136-07-check-session-changes.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

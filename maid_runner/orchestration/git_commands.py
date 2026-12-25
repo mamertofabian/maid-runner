@@ -27,6 +27,7 @@ def git_environment() -> dict[str, str]:
 def run_git(directory: Path, *arguments: str, stdin: bytes = b"") -> bytes:
     """Return the output of a git command. Raises GitError if it fails.
 
+    Also if git left out a folder because it could not be read, which it only warns of.
     Paths in arguments are literal, never patterns. Replacement objects are not used,
     because they can make git show other content than it stores.
     """
@@ -42,7 +43,7 @@ def run_git(directory: Path, *arguments: str, stdin: bytes = b"") -> bytes:
         )
     except OSError as error:
         raise GitError(f"cannot run git in {directory}: {error}") from error
-    if done.returncode != 0:
+    if done.returncode != 0 or b"warning: could not open directory" in done.stderr:
         detail = done.stderr.decode(errors="replace").strip()
         shown = " ".join(arguments)[:200]
         raise GitError(f"git {shown} failed: {detail or done.returncode}")
