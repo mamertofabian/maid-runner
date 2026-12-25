@@ -1,0 +1,537 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Run one agent session under supervision and accept only a result that matches its schema
+type: feature
+created: '2026-12-25T03:46:08Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - agents
+  - settings
+description: |
+  Child 136-04 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Agent processes" and "Roles and sessions" in docs/plans/orchestrated-maid-runs.md.
+  Nothing outside the tests uses it yet. No real agent is called; 136-05 adds the first adapter.
+
+  Design choices.
+  - An adapter only builds a command and reads output. Starting, supervising, the environment, the
+    schema check and the records are shared, so no adapter can get them wrong.
+  - The result is checked against the schema here, although the CLIs promise to do it. Malformed or
+    missing output is INVALID_RESULT and never a result.
+  - The outcome is decided in this order. The adapter always reads the output, so that the session ID,
+    model and cost are kept.
+    1. Timed out or stopped: TIMED_OUT or STOPPED, whatever the output says.
+    2. The command did not start, also on a platform without supervision: UNAVAILABLE.
+    3. The end of its processes is not proven: UNPROVEN.
+    4. The adapter reports anything but COMPLETED: that outcome, for every exit code.
+    5. Exit code other than 0: FAILED.
+    6. The result does not match the schema: INVALID_RESULT. Otherwise COMPLETED.
+    An outcome without a reason still gets an error text.
+  - An adapter says whether its CLI can resume. The design lets Codex start fresh instead, and the
+    driver must know this to send a compact context.
+  - A session that timed out or was stopped has no result, but keeps the session ID if the CLI had
+    already printed it, so that it can be resumed.
+  - What was requested and what the CLI reported are separate values. Neither is inferred from the
+    other. A value that was not reported is None.
+  - Every inherited variable whose name starts with GIT_, in any letter case, is removed.
+    MAID_ACTIVE_MANIFEST is set only for writers that have one, and an inherited value is removed. The
+    marker is set last, so no adapter can hide it.
+  - Reviewers cannot be resumed, because the design wants a fresh one each round.
+  - A model or effort that starts with "-" is refused, because it would become an option of the CLI.
+  - Settings are read here and not in maid_runner/core/config.py, which must not know about
+    orchestration. Unknown keys are errors, because a misspelled model would otherwise be ignored.
+    roles.default fills what a role does not set. null counts as not set. A role with another agent
+    than roles.default does not take over model and effort, because names differ between CLIs. An
+    agent name is only checked for being text; the driver looks it up. 136-06 adds the keys for the
+    driver's own commands and lets them pass here. Without any setting the agent is claude, the first
+    adapter, and model and effort are left to the CLI.
+
+  Tests. tests/orchestration/agent_contract.py is a helper with the contract suite that every
+  adapter must pass, a fake CLI that plays planned steps, and the scripted agent. Later children use
+  the scripted agent to test the driver without a model. Error texts name the cause, and tests check
+  only one word of them, such as the key, the platform or the number of seconds.
+
+  Limits. Linux only, as 136-04a. On another platform the outcome is UNAVAILABLE.
+temptations:
+- risk: Trust the schema check of the CLI and skip the own one.
+  instead: Validate every result with jsonschema before returning it.
+- risk: Fill a missing reported model with the requested one.
+  instead: Leave it None; unknown is reported as unknown.
+- risk: Test against mocks of subprocess.
+  instead: Start the fake CLI as a real process, so that input, environment and process cleanup are tested.
+- risk: Add claude or codex details to the shared runner.
+  instead: Keep them in the adapter.
+files:
+  create:
+  - path: maid_runner/orchestration/agent_session.py
+    artifacts:
+    - kind: attribute
+      name: SESSION_MARKER
+      type: str
+      description: 'Name of the environment variable that holds the role of the session: MAID_RUN_SESSION. 136-09 refuses approval where it is set.'
+    - kind: class
+      name: AgentRole
+      bases:
+      - str
+      - Enum
+      description: What a session is for.
+    - kind: attribute
+      name: PLANNER
+      of: AgentRole
+      type: str
+    - kind: attribute
+      name: PLAN_REVIEWER
+      of: AgentRole
+      type: str
+    - kind: attribute
+      name: TEST_AUTHOR
+      of: AgentRole
+      type: str
+    - kind: attribute
+      name: TEST_REVIEWER
+      of: AgentRole
+      type: str
+    - kind: attribute
+      name: IMPLEMENTER
+      of: AgentRole
+      type: str
+    - kind: attribute
+      name: IMPLEMENTATION_REVIEWER
+      of: AgentRole
+      type: str
+    - kind: attribute
+      name: may_write
+      of: AgentRole
+      type: bool
+      description: Read-only property. True for PLANNER, TEST_AUTHOR and IMPLEMENTER.
+    - kind: class
+      name: AgentOutcome
+      bases:
+      - str
+      - Enum
+      description: How a session ended.
+    - kind: attribute
+      name: COMPLETED
+      of: AgentOutcome
+      type: str
+      description: With a result that matches the schema.
+    - kind: attribute
+      name: INVALID_RESULT
+      of: AgentOutcome
+      type: str
+      description: It answered, but not with such a result.
+    - kind: attribute
+      name: TIMED_OUT
+      of: AgentOutcome
+      type: str
+    - kind: attribute
+      name: STOPPED
+      of: AgentOutcome
+      type: str
+      description: should_stop asked for it.
+    - kind: attribute
+      name: USAGE_LIMIT
+      of: AgentOutcome
+      type: str
+    - kind: attribute
+      name: UNAVAILABLE
+      of: AgentOutcome
+      type: str
+      description: It did not start, is not signed in, or was refused by the service.
+    - kind: attribute
+      name: UNPROVEN
+      of: AgentOutcome
+      type: str
+      description: Processes of the session may still run. Nothing else may start in its worktree.
+    - kind: attribute
+      name: FAILED
+      of: AgentOutcome
+      type: str
+      description: Any other failure, such as a crash.
+    - kind: class
+      name: AgentRequest
+      description: 'Frozen dataclass: one session to run. Raises ValueError for an empty prompt, a role that is not an AgentRole, a timeout that is not positive and finite, an invalid schema, a model, effort or resume_session that is empty, starts with "-" or holds a null byte, and a resume_session for a reviewer.'
+    - kind: attribute
+      name: role
+      of: AgentRequest
+      type: AgentRole
+    - kind: attribute
+      name: prompt
+      of: AgentRequest
+      type: str
+    - kind: attribute
+      name: working_directory
+      of: AgentRequest
+      type: Path
+    - kind: attribute
+      name: result_schema
+      of: AgentRequest
+      type: dict[str, Any]
+      description: JSON Schema, draft 2020-12.
+    - kind: attribute
+      name: timeout_seconds
+      of: AgentRequest
+      type: float
+    - kind: attribute
+      name: model
+      of: AgentRequest
+      type: str | None
+      description: None, as the three below, is the default.
+    - kind: attribute
+      name: effort
+      of: AgentRequest
+      type: str | None
+    - kind: attribute
+      name: resume_session
+      of: AgentRequest
+      type: str | None
+    - kind: attribute
+      name: active_manifest
+      of: AgentRequest
+      type: str | None
+    - kind: class
+      name: AgentCommand
+      description: 'Frozen dataclass: how to start one CLI. The prompt is passed on standard input.'
+    - kind: attribute
+      name: arguments
+      of: AgentCommand
+      type: tuple[str, ...]
+    - kind: attribute
+      name: environment
+      of: AgentCommand
+      type: dict[str, str]
+      description: Variables to add. Defaults to none.
+    - kind: attribute
+      name: removed_environment
+      of: AgentCommand
+      type: tuple[str, ...]
+      description: Names to remove. Defaults to none.
+    - kind: class
+      name: AgentReply
+      description: 'Frozen dataclass: what an adapter found in the output of its CLI. None means not reported and is the default of every field but outcome.'
+    - kind: attribute
+      name: outcome
+      of: AgentReply
+      type: AgentOutcome
+    - kind: attribute
+      name: result
+      of: AgentReply
+      type: Any
+    - kind: attribute
+      name: session_id
+      of: AgentReply
+      type: str | None
+    - kind: attribute
+      name: reported_model
+      of: AgentReply
+      type: str | None
+    - kind: attribute
+      name: turns
+      of: AgentReply
+      type: int | None
+    - kind: attribute
+      name: reported_cost
+      of: AgentReply
+      type: float | None
+      description: Cost of this call only, in US dollars.
+    - kind: attribute
+      name: error
+      of: AgentReply
+      type: str | None
+    - kind: class
+      name: AgentSession
+      description: 'Frozen dataclass: a finished session. result is set only for COMPLETED, and error for every other outcome.'
+    - kind: attribute
+      name: agent
+      of: AgentSession
+      type: str
+    - kind: attribute
+      name: role
+      of: AgentSession
+      type: AgentRole
+    - kind: attribute
+      name: requested_model
+      of: AgentSession
+      type: str | None
+    - kind: attribute
+      name: requested_effort
+      of: AgentSession
+      type: str | None
+    - kind: attribute
+      name: outcome
+      of: AgentSession
+      type: AgentOutcome
+    - kind: attribute
+      name: result
+      of: AgentSession
+      type: Any
+    - kind: attribute
+      name: session_id
+      of: AgentSession
+      type: str | None
+    - kind: attribute
+      name: reported_model
+      of: AgentSession
+      type: str | None
+    - kind: attribute
+      name: turns
+      of: AgentSession
+      type: int | None
+    - kind: attribute
+      name: reported_cost
+      of: AgentSession
+      type: float | None
+    - kind: attribute
+      name: duration_seconds
+      of: AgentSession
+      type: float
+    - kind: attribute
+      name: error
+      of: AgentSession
+      type: str | None
+    - kind: class
+      name: AgentAdapter
+      bases:
+      - Protocol
+      description: Knowledge about one agent CLI. It starts no process itself. isinstance can check it.
+    - kind: attribute
+      name: name
+      of: AgentAdapter
+      type: str
+      description: Read-only property. The name used in settings and records.
+    - kind: attribute
+      name: can_resume
+      of: AgentAdapter
+      type: bool
+      description: Read-only property. False if a request may not name an earlier session.
+    - kind: method
+      name: command
+      of: AgentAdapter
+      args:
+      - name: request
+        type: AgentRequest
+      - name: schema_path
+        type: Path
+      returns: AgentCommand
+      description: The call for this request. The file at schema_path, an absolute path, holds its schema.
+    - kind: method
+      name: read_reply
+      of: AgentAdapter
+      args:
+      - name: exit_code
+        type: int | None
+      - name: stdout
+        type: str
+      - name: stderr
+        type: str
+      returns: AgentReply
+      description: Reads the output. exit_code is None when the session was ended early. Never raises for cut or damaged output.
+    - kind: function
+      name: run_agent
+      args:
+      - name: adapter
+        type: AgentAdapter
+      - name: request
+        type: AgentRequest
+      - name: record_directory
+        type: Path
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: AgentSession
+      description: Runs one session and ends all of its processes before returning, except after UNPROVEN. Writes prompt.md, schema.json, stdout.txt and stderr.txt with mode 0600 to record_directory, which must exist. A relative one is that of the caller, not of the session. Raises FileExistsError if one of them exists, and ValueError for resume_session with an adapter that cannot resume.
+  - path: maid_runner/orchestration/role_settings.py
+    artifacts:
+    - kind: class
+      name: RoleSettings
+      description: 'Frozen dataclass: how to run the sessions of one role. None means the CLI''s default.'
+    - kind: attribute
+      name: agent
+      of: RoleSettings
+      type: str
+    - kind: attribute
+      name: model
+      of: RoleSettings
+      type: str | None
+    - kind: attribute
+      name: effort
+      of: RoleSettings
+      type: str | None
+    - kind: class
+      name: AgentSettings
+      description: 'Frozen dataclass: settings of all roles.'
+    - kind: attribute
+      name: roles
+      of: AgentSettings
+      type: dict[AgentRole, RoleSettings]
+      description: Holds every role.
+    - kind: attribute
+      name: session_minutes
+      of: AgentSettings
+      type: float
+      description: The longest time one session may take. Defaults to 60.
+    - kind: function
+      name: load_agent_settings
+      args:
+      - name: project_root
+        type: Path
+      returns: AgentSettings
+      description: Reads orchestration from .maidrc.yaml. Raises ValueError that names the key for anything it does not understand.
+    - kind: function
+      name: agent_settings_from_data
+      args:
+      - name: data
+        type: Mapping[str, Any]
+      returns: AgentSettings
+      description: The settings in the orchestration mapping of the config, or in an approval record.
+    - kind: function
+      name: agent_settings_to_data
+      args:
+      - name: settings
+        type: AgentSettings
+      returns: dict[str, Any]
+      description: Plain JSON values for the approval record. agent_settings_from_data reads them back unchanged.
+  - path: tests/orchestration/test_agent_session.py
+    artifacts:
+    - kind: test_function
+      name: test_session_keeps_what_the_agent_reported
+    - kind: test_function
+      name: test_unreported_values_stay_unknown
+    - kind: test_function
+      name: test_relative_record_folder_is_that_of_the_caller
+    - kind: test_function
+      name: test_prompt_schema_and_output_are_kept_privately
+    - kind: test_function
+      name: test_record_of_an_earlier_session_is_never_overwritten
+    - kind: test_function
+      name: test_session_id_survives_a_timeout
+    - kind: test_function
+      name: test_session_is_marked_and_only_writers_get_the_manifest
+    - kind: test_function
+      name: test_adapter_can_change_the_environment_but_not_the_marker
+    - kind: test_function
+      name: test_unsupported_platform_makes_the_agent_unavailable
+    - kind: test_function
+      name: test_exit_code_only_overrules_a_completed_reply
+    - kind: test_function
+      name: test_timeout_overrules_what_the_agent_reported
+    - kind: test_function
+      name: test_adapter_that_cannot_resume_refuses_before_it_starts
+    - kind: test_function
+      name: test_failure_without_a_reason_still_has_an_error
+    - kind: test_function
+      name: test_only_writing_roles_may_write_and_resume
+    - kind: test_function
+      name: test_unusable_request_is_refused
+    - kind: test_function
+      name: test_adapter_interface_can_be_checked
+    - kind: test_function
+      name: test_outcomes_and_reply_defaults_are_fixed
+  - path: tests/orchestration/test_role_settings.py
+    artifacts:
+    - kind: test_function
+      name: test_without_settings_every_role_uses_claude_with_its_own_defaults
+    - kind: test_function
+      name: test_role_values_win_over_default_values
+    - kind: test_function
+      name: test_role_with_another_agent_does_not_take_over_a_foreign_model
+    - kind: test_function
+      name: test_settings_survive_the_approval_record
+    - kind: test_function
+      name: test_misunderstood_settings_are_refused
+  scope:
+  - path: tests/orchestration/agent_contract.py
+    reason: 'Shared test helper: contract suite for adapters, fake CLI and scripted agent.'
+  read:
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/core/command_supervision.py
+  - maid_runner/core/config.py
+  - maid_runner/orchestration/run_model.py
+validate:
+- uv run python -m pytest tests/orchestration/test_agent_session.py tests/orchestration/test_role_settings.py -v
+- uv run python -m pytest tests/orchestration/test_run_model_and_boundary.py -v
+- uv run maid validate manifests/136-04-run-agent-sessions.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T03:55:59Z'
+  summary: Added agent_session.py and role_settings.py. run_agent runs one agent CLI under supervision, keeps its records and returns only a result that matches its schema. Settings per role come from .maidrc.yaml.
+  rationale: An adapter only builds a call and reads output. Supervision, environment, schema check and records are shared, so that no adapter can get them wrong. Requested and reported values stay separate, and what was not reported is unknown.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: process-ownership
+    summary: A path that a program gets as an argument must be absolute if the program runs in another folder than its caller.
+    tags:
+    - agents
+    - paths
+    paths:
+    - maid_runner/orchestration/agent_session.py
+  - lesson_type: maid-workflow
+    summary: An attribute that is read from an object of a test double counts for the double and not for the declared protocol, so E200 is reported. Validate a prepared manifest again shortly before the lock.
+    tags:
+    - e200
+    - test-doubles
+    paths:
+    - tests/orchestration/test_agent_session.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: ready
+    summary: No blocking findings.
+  - source: implementation_review
+    severity: advisory
+    summary: 'Left as they are: an adapter can add a GIT_ variable that the runner removed, reply values of a faulty adapter are not checked, duplicate keys in .maidrc.yaml and a misspelled orchestration key are not noticed, a model name with a null byte is refused only when a session starts, and no test pins the JSON Schema draft.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_agent_session.py
+    - tests/orchestration/test_role_settings.py
+    - -v
+    status: passed
+    summary: 69 passed. Red evidence is 69 failed.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_run_model_and_boundary.py
+    - -v
+    status: passed
+    summary: 112 passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed.
