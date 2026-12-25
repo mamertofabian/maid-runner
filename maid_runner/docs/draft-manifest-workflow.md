@@ -305,8 +305,8 @@ test changes, validation evidence, and an implementation review verdict. The
 loop must not treat one previous approval as permission to commit future
 passes. The only exception is a recorded `maid run` approval that grants local
 commits: it covers the commits of that run, on that run's own branch, and never
-pushing or merging. `maid run` is planned and not available yet; see
-`docs/plans/orchestrated-maid-runs.md`.
+pushing or merging. `maid run` can plan a task and commit the approved
+drafts so far; see `docs/plans/orchestrated-maid-runs.md`.
 
 ### Handoff Scope Gate
 

@@ -1,6 +1,7 @@
 # Orchestrated MAID Runs
 
-**Status:** Proposed. Nothing described here is implemented.
+**Status:** Partly implemented. `maid run` plans a task, asks for approval and commits
+the approved drafts (children 136-01 to 136-09). Everything after that is planned.
 **Epic:** `manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml`
 **Written:** 2026-12-24 against `release/v2.next` at `c228241a`
 
@@ -36,6 +37,8 @@ maid run status <run>
 maid run report <run>                                  # deliverables and evidence
 ```
 
+`approve` prints the plan, asks for a typed confirmation, and records exactly what it
+printed. Commits are permitted only with `approve --allow-commits`. From Milestone B,
 `approve` starts the implementation in the same terminal; `--no-start` only records
 the approval. `resume` starts an approved run or continues a stopped one. `accept`
 answers a stop that waits for the person. `answer`, `accept` and `reject` continue the
@@ -43,8 +46,9 @@ run in the same terminal, as `approve` does. `cancel` ends a run and leaves its 
 and worktree in place. No command merges, pushes, opens a pull request, or deletes a
 branch or worktree.
 
-`approve` and `accept` need the person's own terminal. They refuse to run from an
-agent session's shell, because that shell has no interactive terminal.
+`approve` and `accept` need the person's own terminal. So does `resume` with feedback or a
+higher limit. Inside a driver-started session every command except `show` and `status`
+refuses, because an agent has no reason to start or steer a run.
 
 The person is needed at exactly these points:
 
@@ -135,8 +139,12 @@ Write permission depends on the step as well as the role:
 After every session the driver compares the worktree before and after. It also
 compares HEAD, the index, plan locks, the approval record digest, the hook files that
 apply to this worktree (including a `core.hooksPath` outside the repository), and the git settings that affect it: `core.hooksPath`,
-`core.worktree`, filters, aliases and the run branch's own section. Other shared git
-settings are ignored, because normal work in another worktree changes them.
+`core.worktree`, filters, aliases and the run branch's own section. The sections `author`,
+`commit`, `committer`, `diff`, `extensions`, `gpg`, `hook`, `include`, `includeIf`, `status`,
+`submodule` and `user` are compared too, because they can hide changes, run commands or change the
+author of a commit. Other shared git settings are ignored, because normal work in another
+worktree changes them. Some ignored files are compared as well: `.gitignore`,
+`.gitattributes`, `conftest.py`, collected test files and `.claude/settings.local.json`.
 
 - A change outside the step's allowance is a violation. The driver reports it to the
   same session for correction and does not delete anything itself.
@@ -436,8 +444,8 @@ Otherwise the run is `blocked`, with a reason:
 | `approval_invalid` | The approval record was changed outside `approve`, `accept` and `resume` | Always, but the changed record is discarded. The person must approve the whole plan again, not a difference |
 | `commit_failed` | The drafts commit or its hook failed, or git refused a child's commit for a reason other than a hook | Nothing is staged and the manifests match their approved copies; the commit is then tried again |
 | `evidence_unavailable` | Valid red evidence cannot be captured | The person gives `--feedback`; the run blocks again if new evidence is still invalid |
-| `environment` | Missing tool, failed setup, failing baseline, or a required gate that did not run | Preflight passes, and the gate can run. A failing base is repaired by the person in the run worktree, or the run is cancelled and started again |
-| `agent_unavailable` | Sign-in, usage limit, or a crashed CLI | The CLI answers a test request |
+| `environment` | Missing tool, failed setup, failing baseline, or a required gate that did not run | Preflight passes if it never did, and the gate can run. A failing base is repaired by the person in the run worktree, or the run is cancelled and started again |
+| `agent_unavailable` | Sign-in, usage limit, or a crashed CLI | Always; the next session is the test request |
 | `recovery_ambiguous` | An interrupted step cannot be classified | The person says whether the step completed, and the state agrees |
 
 Every run has these limits: attempts per gate (5, from `agent-retry-protocol.md`), review
@@ -462,8 +470,11 @@ passed, and the report says so.
 ```text
 run.json        current state, written atomically
 events.jsonl    append-only history: intent, then result, for each step
-plan.json       RunPlan
+setup.json      worktree, agents, commands and limits, fixed when the run starts
+planning.json   task, questions, answers, RunPlan, reviewed drafts and remarks
+block.json      why the run is blocked
 approval.json   approval records and approved copies
+cancel          present once the person asked for the end of the run
 sessions/       prompts, streamed output, structured results
 gates/          commands, exit codes, output, failure packets
 report.md / report.json
@@ -477,8 +488,9 @@ says so when there are any.
 
 Before any agent starts, preflight runs the configured setup commands, checks the
 installed skills, and runs `maid validate`, `maid test` and the project checks on the
-untouched base. A failing base blocks the run, because later failures could not be
-attributed. A repository that is already failing must be repaired first.
+untouched base. A project without any manifest passes the validation. A failing base
+blocks the run, because later failures could not be attributed. A repository that is
+already failing must be repaired first.
 
 The driver records its intent before each step and the result after it. On resume it
 compares the last intent with git, the plan lock and the manifests:
@@ -487,7 +499,7 @@ compares the last intent with git, the plan lock and the manifests:
 |---|---|
 | An agent session | Check its writes, then resume that session or start a new one |
 | A gate | Run it again |
-| Recording an approval | Finish it if the new record is complete, else drop it and ask again |
+| Recording an approval | Finish it if the new record is complete, else drop it. If the state did not change yet, ask again |
 | Lock, promote or commit | Complete if the result is present, run if untouched, else `recovery_ambiguous` |
 | Stash-based revision | Look for MAID's stash entry. Never drop it. If implementation is not back in place, block and name the entry |
 
@@ -600,6 +612,35 @@ and the packaged copy in `maid_runner/docs/`, to allow it only for a recorded `m
 - Fetching issues from GitHub, Azure DevOps or Linear; pass the text with `--from-file`
 - A language-independent verification format. That is a separate idea, discussed
   on 2026-12-20, and this plan does not depend on it.
+
+## Open points
+
+Found while Milestone A was built. The Outcomes of 136-07, 136-08, 136-09a and 136-09 hold
+the smaller ones.
+
+Settle before Milestone B:
+
+- A production file with a test-like name, such as `maid_runner/core/test_runner.py`,
+  counts as a test. The implementer may then not edit it.
+- A session can leave ignored instruction files for later sessions, such as
+  `CLAUDE.local.md` and files in `.claude/`.
+
+Settle in the child named:
+
+| Point | Child |
+|---|---|
+| Plain `maid plan revise` saves invalid red evidence and exits 0, and `maid manifest promote` can recapture evidence without checking it | 136-10a |
+| Notice an approval record that was changed after the drafts commit | 136-10 |
+| Include changed files with a backslash in the critical-change stop, and reuse the step 8 results in step 11 when only `outcome` changed | 136-14 |
+| Count additional attempts from the history | 136-15 |
+| Mark the epic of a run as consumed when the run is ready | 136-16 |
+| Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |
+
+One real task was planned with live Claude sessions on 2026-12-25: two sessions, about one
+minute. Approval has been tested only with a scripted agent. Codex has no adapter yet.
+
+A run on this repository needs `orchestration.maid: uv run maid` and a setup command that
+runs `scripts/sync_claude_files.py`, both in `.maidrc.yaml`.
 
 ## Relationship to existing work
 
