@@ -1,0 +1,1086 @@
+{
+  "manifest_path": "manifests/136-06-prepare-run-workspace.manifest.yaml",
+  "manifest_hash": "sha256-contract:b655b5cb1f0104894aa5b5aac6086d77752f151f3d44288ed46c7dddb88f54d7",
+  "test_hashes": {
+    "tests/orchestration/test_workspace.py": "sha256-pyast:v2:bb9e748ee4d5907357737d8dd5bcea7acbbe1633f494c1816385c496e414e4bd",
+    "tests/orchestration/test_preflight.py": "sha256-pyast:v2:6a743057d15e93ce7824bb6343e830ffaa6abe44ff5d7150cbcb60ca8d898288"
+  },
+  "created_at": "2026-12-25T04:09:20.625063+00:00",
+  "revision": 6,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7992d4c706c8e525b0043d9b5cb586cef3c25dfe60097812a8a1580ce7e45390",
+      "prior_test_hashes": {
+        "tests/orchestration/test_workspace.py": "sha256-pyast:v2:1c280dc76268fdeb455f6fe67c659199e05fc2ea1d318de83b6827cb11e1a8e9",
+        "tests/orchestration/test_preflight.py": "sha256-pyast:v2:68095bd1f6913eb6586157dc1f5c1f39b1d3f578c42bbf7c87c578476221b23f"
+      },
+      "revised_at": "2026-12-25T04:09:24.670983+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-06-prepare-run-workspace.manifest.yaml -> manifests/136-06-prepare-run-workspace.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-06-prepare-run-workspace.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-06-prepare-run-workspace.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:f8bf9f7a13a67c8e97db643ee6d168a9087d1ab32f58edc27cc9545ed556b073",
+      "prior_test_hashes": {
+        "tests/orchestration/test_workspace.py": "sha256-pyast:v2:1c280dc76268fdeb455f6fe67c659199e05fc2ea1d318de83b6827cb11e1a8e9",
+        "tests/orchestration/test_preflight.py": "sha256-pyast:v2:68095bd1f6913eb6586157dc1f5c1f39b1d3f578c42bbf7c87c578476221b23f"
+      },
+      "revised_at": "2026-12-25T04:10:47.957739+00:00",
+      "reason": "Give a test its own assertion and another one a git identity, before the review",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:f8bf9f7a13a67c8e97db643ee6d168a9087d1ab32f58edc27cc9545ed556b073",
+      "prior_test_hashes": {
+        "tests/orchestration/test_workspace.py": "sha256-pyast:v2:230dfc7827accad0383b545cc34a6085c49fb0c217f579b00a47a24e2c1e446f",
+        "tests/orchestration/test_preflight.py": "sha256-pyast:v2:68095bd1f6913eb6586157dc1f5c1f39b1d3f578c42bbf7c87c578476221b23f"
+      },
+      "revised_at": "2026-12-25T04:26:10.087451+00:00",
+      "reason": "Leave nothing staged after any error, and keep an unfinished merge",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_workspace.py:test_error_after_staging_leaves_nothing_staged",
+          "tests/orchestration/test_workspace.py:test_error_after_staging_leaves_nothing_staged:kind=test_function",
+          "tests/orchestration/test_workspace.py:test_unreadable_file_of_a_hook_takes_the_commit_back",
+          "tests/orchestration/test_workspace.py:test_unreadable_file_of_a_hook_takes_the_commit_back:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:93de31f2d2c11f6286d98af2a45e2d21e451724c8d2695c14b296f8bf3e6e4c4",
+      "prior_test_hashes": {
+        "tests/orchestration/test_workspace.py": "sha256-pyast:v2:ab9df8ead9cad73db25a507510ad8e032a8fe7b25962073344c63b1f9d85cc2d",
+        "tests/orchestration/test_preflight.py": "sha256-pyast:v2:68095bd1f6913eb6586157dc1f5c1f39b1d3f578c42bbf7c87c578476221b23f"
+      },
+      "revised_at": "2026-12-25T04:40:27.817190+00:00",
+      "reason": "Refuse a commit beside an unreadable file, and make a test independent of the load",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_preflight.py:test_unreadable_file_of_a_command_is_a_problem",
+          "tests/orchestration/test_preflight.py:test_unreadable_file_of_a_command_is_a_problem:kind=test_function",
+          "tests/orchestration/test_workspace.py:test_commit_beside_an_unreadable_file_is_refused",
+          "tests/orchestration/test_workspace.py:test_commit_beside_an_unreadable_file_is_refused:kind=test_function"
+        ],
+        "artifacts_removed": [
+          "tests/orchestration/test_workspace.py:test_unreadable_file_of_a_hook_takes_the_commit_back",
+          "tests/orchestration/test_workspace.py:test_unreadable_file_of_a_hook_takes_the_commit_back:kind=test_function"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:f90b1a81509567be3011592f120219ef089e5950d325cac4b69378968c51f108",
+      "prior_test_hashes": {
+        "tests/orchestration/test_workspace.py": "sha256-pyast:v2:d8002d6e0ed5613f5624dbab02ab4fbbd7937be3515160b2b931807046a074ca",
+        "tests/orchestration/test_preflight.py": "sha256-pyast:v2:2a77d3099499e0c73cab762e8add8aadd5395d4e5f16d6f9830d0b5208ca7e80"
+      },
+      "revised_at": "2026-12-25T05:02:51.167360+00:00",
+      "reason": "Refuse a folder with its own repository before the commit, and name files that a failed hook changed",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_workspace.py:test_files_that_a_failed_hook_changed_are_named",
+          "tests/orchestration/test_workspace.py:test_files_that_a_failed_hook_changed_are_named:kind=test_function",
+          "tests/orchestration/test_workspace.py:test_folder_with_its_own_repository_is_refused_before_any_hook",
+          "tests/orchestration/test_workspace.py:test_folder_with_its_own_repository_is_refused_before_any_hook:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T05:02:58.034287+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_workspace.py tests/orchestration/test_preflight.py -q",
+        "exit_code": 1,
+        "output_tail": "ERROR tests/orchestration/test_workspace.py::test_hook_framework_commits_only_on_the_run_branch\nERROR tests/orchestration/test_preflight.py::test_good_base_passes_in_order_and_keeps_all_output\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[setup-ran0]\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[validate-ran1]\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[check-ran2]\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[test-ran3]\nERROR tests/orchestration/test_preflight.py::test_command_that_changes_tracked_or_new_files_is_a_problem\nERROR tests/orchestration/test_preflight.py::test_gate_that_changes_files_or_commits_is_noticed[validate]\nERROR tests/orchestration/test_preflight.py::test_gate_that_changes_files_or_commits_is_noticed[test]\nERROR tests/orchestration/test_preflight.py::test_gate_that_commits_is_an_error[validate]\nERROR tests/orchestration/test_preflight.py::test_gate_that_commits_is_an_error[test]\nERROR tests/orchestration/test_preflight.py::test_setup_stops_at_its_first_failure_and_can_install_skills\nERROR tests/orchestration/test_preflight.py::test_skills_are_checked_after_setup\nERROR tests/orchestration/test_preflight.py::test_unreadable_file_of_a_command_is_a_problem\nERROR tests/orchestration/test_preflight.py::test_command_that_commits_is_an_error\nERROR tests/orchestration/test_preflight.py::test_missing_skills_are_named_before_any_gate\nERROR tests/orchestration/test_preflight.py::test_missing_tool_is_a_problem\nERROR tests/orchestration/test_preflight.py::test_slow_command_is_ended - Mod...\nERROR tests/orchestration/test_preflight.py::test_stop_request_ends_preflight\n40 failed, 54 errors in 1.53s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-06-prepare-run-workspace.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.command",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.command:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.command:of=CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.command:type=tuple[str, ...]",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.duration_seconds",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.duration_seconds:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.duration_seconds:of=CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.duration_seconds:type=float",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.error",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.error:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.error:of=CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.error:type=str | None",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.exit_code",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.exit_code:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.exit_code:of=CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.exit_code:type=int | None",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.outcome",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.outcome:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.outcome:of=CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.outcome:type=CommandOutcome",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.passed",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.passed:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.passed:of=CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:attribute:CommandRecord.passed:type=bool",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.branch_prefix",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.branch_prefix:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.branch_prefix:of=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.branch_prefix:type=str",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.checks",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.checks:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.checks:of=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.checks:type=tuple[tuple[str, ...], ...]",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.command_minutes",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.command_minutes:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.command_minutes:of=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.command_minutes:type=float",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.maid",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.maid:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.maid:of=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.maid:type=tuple[str, ...]",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.setup",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.setup:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.setup:of=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.setup:type=tuple[tuple[str, ...], ...]",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.worktree_directory",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.worktree_directory:kind=attribute",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.worktree_directory:of=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:attribute:DriverSettings.worktree_directory:type=str | None",
+      "maid_runner/orchestration/driver_commands.py:class:CommandRecord",
+      "maid_runner/orchestration/driver_commands.py:class:CommandRecord:kind=class",
+      "maid_runner/orchestration/driver_commands.py:class:DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:class:DriverSettings:kind=class",
+      "maid_runner/orchestration/driver_commands.py:function:load_driver_settings",
+      "maid_runner/orchestration/driver_commands.py:function:load_driver_settings:arg=project_root:type=Path:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:load_driver_settings:kind=function",
+      "maid_runner/orchestration/driver_commands.py:function:load_driver_settings:returns=DriverSettings",
+      "maid_runner/orchestration/driver_commands.py:function:maid_command",
+      "maid_runner/orchestration/driver_commands.py:function:maid_command:arg=*arguments:type=str:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:maid_command:arg=settings:type=DriverSettings:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:maid_command:kind=function",
+      "maid_runner/orchestration/driver_commands.py:function:maid_command:returns=tuple[str, ...]",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:arg=command:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:arg=directory:type=Path:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:arg=output:type=Path:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:arg=settings:type=DriverSettings:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:kind=function",
+      "maid_runner/orchestration/driver_commands.py:function:run_driver_command:returns=CommandRecord",
+      "maid_runner/orchestration/git_commands.py:class:GitError",
+      "maid_runner/orchestration/git_commands.py:class:GitError:base=Exception",
+      "maid_runner/orchestration/git_commands.py:class:GitError:kind=class",
+      "maid_runner/orchestration/git_commands.py:function:git_environment",
+      "maid_runner/orchestration/git_commands.py:function:git_environment:kind=function",
+      "maid_runner/orchestration/git_commands.py:function:git_environment:returns=dict[str, str]",
+      "maid_runner/orchestration/git_commands.py:function:git_paths",
+      "maid_runner/orchestration/git_commands.py:function:git_paths:arg=output:type=bytes:default=None",
+      "maid_runner/orchestration/git_commands.py:function:git_paths:kind=function",
+      "maid_runner/orchestration/git_commands.py:function:git_paths:returns=tuple[str, ...]",
+      "maid_runner/orchestration/git_commands.py:function:run_git",
+      "maid_runner/orchestration/git_commands.py:function:run_git:arg=*arguments:type=str:default=None",
+      "maid_runner/orchestration/git_commands.py:function:run_git:arg=directory:type=Path:default=None",
+      "maid_runner/orchestration/git_commands.py:function:run_git:arg=stdin:type=bytes:default=b\"\"",
+      "maid_runner/orchestration/git_commands.py:function:run_git:kind=function",
+      "maid_runner/orchestration/git_commands.py:function:run_git:returns=bytes",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commands",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commands:kind=attribute",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commands:of=PreflightReport",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commands:type=tuple[CommandRecord, ...]",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commit",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commit:kind=attribute",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commit:of=PreflightReport",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.commit:type=str",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.problem",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.problem:kind=attribute",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.problem:of=PreflightReport",
+      "maid_runner/orchestration/preflight.py:attribute:PreflightReport.problem:type=str | None",
+      "maid_runner/orchestration/preflight.py:class:PreflightReport",
+      "maid_runner/orchestration/preflight.py:class:PreflightReport:kind=class",
+      "maid_runner/orchestration/preflight.py:function:missing_skills",
+      "maid_runner/orchestration/preflight.py:function:missing_skills:arg=agents:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/preflight.py:function:missing_skills:arg=directory:type=Path:default=None",
+      "maid_runner/orchestration/preflight.py:function:missing_skills:kind=function",
+      "maid_runner/orchestration/preflight.py:function:missing_skills:returns=tuple[str, ...]",
+      "maid_runner/orchestration/preflight.py:function:run_preflight",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:arg=agents:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:arg=record_directory:type=Path:default=None",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:arg=settings:type=DriverSettings:default=None",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:arg=workspace:type=RunWorkspace:default=None",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:kind=function",
+      "maid_runner/orchestration/preflight.py:function:run_preflight:returns=PreflightReport",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.base_commit",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.base_commit:kind=attribute",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.base_commit:of=RunWorkspace",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.base_commit:type=str",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.branch",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.branch:kind=attribute",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.branch:of=RunWorkspace",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.branch:type=str",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.path",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.path:kind=attribute",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.path:of=RunWorkspace",
+      "maid_runner/orchestration/workspace.py:attribute:RunWorkspace.path:type=Path",
+      "maid_runner/orchestration/workspace.py:class:CommitRefusedError",
+      "maid_runner/orchestration/workspace.py:class:CommitRefusedError:base=WorkspaceError",
+      "maid_runner/orchestration/workspace.py:class:CommitRefusedError:kind=class",
+      "maid_runner/orchestration/workspace.py:class:RunWorkspace",
+      "maid_runner/orchestration/workspace.py:class:RunWorkspace:kind=class",
+      "maid_runner/orchestration/workspace.py:class:WorkspaceError",
+      "maid_runner/orchestration/workspace.py:class:WorkspaceError:base=Exception",
+      "maid_runner/orchestration/workspace.py:class:WorkspaceError:kind=class",
+      "maid_runner/orchestration/workspace.py:function:commit_paths",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:arg=message:type=str:default=None",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:arg=paths:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:arg=timeout:type=float:default=1800",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:arg=workspace:type=RunWorkspace:default=None",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:kind=function",
+      "maid_runner/orchestration/workspace.py:function:commit_paths:returns=str",
+      "maid_runner/orchestration/workspace.py:function:create_workspace",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:arg=base:type=str:default='HEAD'",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:arg=branch_prefix:type=str:default='maid-run/'",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:arg=parent:type=Path | None:default=None",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:arg=repository:type=Path:default=None",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:kind=function",
+      "maid_runner/orchestration/workspace.py:function:create_workspace:returns=RunWorkspace",
+      "maid_runner/orchestration/workspace.py:function:fingerprint",
+      "maid_runner/orchestration/workspace.py:function:fingerprint:arg=follow_links:type=bool:default=False",
+      "maid_runner/orchestration/workspace.py:function:fingerprint:arg=path:type=Path:default=None",
+      "maid_runner/orchestration/workspace.py:function:fingerprint:kind=function",
+      "maid_runner/orchestration/workspace.py:function:fingerprint:returns=str",
+      "maid_runner/orchestration/workspace.py:function:head_commit",
+      "maid_runner/orchestration/workspace.py:function:head_commit:arg=workspace:type=RunWorkspace:default=None",
+      "maid_runner/orchestration/workspace.py:function:head_commit:kind=function",
+      "maid_runner/orchestration/workspace.py:function:head_commit:returns=str",
+      "maid_runner/orchestration/workspace.py:function:main_worktree",
+      "maid_runner/orchestration/workspace.py:function:main_worktree:arg=directory:type=Path:default=None",
+      "maid_runner/orchestration/workspace.py:function:main_worktree:kind=function",
+      "maid_runner/orchestration/workspace.py:function:main_worktree:returns=Path",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_files",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_files:arg=directory:type=Path:default=None",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_files:kind=function",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_files:returns=dict[str, str]",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_paths",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_paths:arg=directory:type=Path:default=None",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_paths:kind=function",
+      "maid_runner/orchestration/workspace.py:function:uncommitted_paths:returns=tuple[str, ...]",
+      "tests/orchestration/test_preflight.py:test_agent_settings_accept_the_driver_settings_beside_them",
+      "tests/orchestration/test_preflight.py:test_agent_settings_accept_the_driver_settings_beside_them:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_changed_worktree_is_a_problem_before_any_command",
+      "tests/orchestration/test_preflight.py:test_changed_worktree_is_a_problem_before_any_command:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_command_that_changes_tracked_or_new_files_is_a_problem",
+      "tests/orchestration/test_preflight.py:test_command_that_changes_tracked_or_new_files_is_a_problem:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_command_that_commits_is_an_error",
+      "tests/orchestration/test_preflight.py:test_command_that_commits_is_an_error:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_defaults_are_fixed",
+      "tests/orchestration/test_preflight.py:test_defaults_are_fixed:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_driver_command_does_not_inherit_git_variables",
+      "tests/orchestration/test_preflight.py:test_driver_command_does_not_inherit_git_variables:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_driver_uses_its_own_maid_unless_the_project_names_one",
+      "tests/orchestration/test_preflight.py:test_driver_uses_its_own_maid_unless_the_project_names_one:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_first_failure_stops_preflight",
+      "tests/orchestration/test_preflight.py:test_first_failure_stops_preflight:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_gate_that_changes_files_or_commits_is_noticed",
+      "tests/orchestration/test_preflight.py:test_gate_that_changes_files_or_commits_is_noticed:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_gate_that_commits_is_an_error",
+      "tests/orchestration/test_preflight.py:test_gate_that_commits_is_an_error:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_good_base_passes_in_order_and_keeps_all_output",
+      "tests/orchestration/test_preflight.py:test_good_base_passes_in_order_and_keeps_all_output:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_missing_skills_are_named_before_any_gate",
+      "tests/orchestration/test_preflight.py:test_missing_skills_are_named_before_any_gate:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_missing_tool_is_a_problem",
+      "tests/orchestration/test_preflight.py:test_missing_tool_is_a_problem:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_misunderstood_settings_are_refused",
+      "tests/orchestration/test_preflight.py:test_misunderstood_settings_are_refused:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_settings_are_read_from_the_project_config",
+      "tests/orchestration/test_preflight.py:test_settings_are_read_from_the_project_config:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_setup_stops_at_its_first_failure_and_can_install_skills",
+      "tests/orchestration/test_preflight.py:test_setup_stops_at_its_first_failure_and_can_install_skills:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_skills_are_checked_after_setup",
+      "tests/orchestration/test_preflight.py:test_skills_are_checked_after_setup:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_skills_of_each_used_agent_are_needed",
+      "tests/orchestration/test_preflight.py:test_skills_of_each_used_agent_are_needed:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_slow_command_is_ended",
+      "tests/orchestration/test_preflight.py:test_slow_command_is_ended:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_stop_request_ends_preflight",
+      "tests/orchestration/test_preflight.py:test_stop_request_ends_preflight:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_unreadable_file_of_a_command_is_a_problem",
+      "tests/orchestration/test_preflight.py:test_unreadable_file_of_a_command_is_a_problem:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_changes_that_a_run_would_not_include_are_listed",
+      "tests/orchestration/test_workspace.py:test_changes_that_a_run_would_not_include_are_listed:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_commit_added_by_a_hook_is_taken_back",
+      "tests/orchestration/test_workspace.py:test_commit_added_by_a_hook_is_taken_back:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_commit_beside_an_unreadable_file_is_refused",
+      "tests/orchestration/test_workspace.py:test_commit_beside_an_unreadable_file_is_refused:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_commit_holds_exactly_the_given_paths",
+      "tests/orchestration/test_workspace.py:test_commit_holds_exactly_the_given_paths:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_error_after_staging_leaves_nothing_staged",
+      "tests/orchestration/test_workspace.py:test_error_after_staging_leaves_nothing_staged:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_existing_branch_or_folder_is_never_reused",
+      "tests/orchestration/test_workspace.py:test_existing_branch_or_folder_is_never_reused:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_failing_or_changing_hook_leaves_no_commit_and_nothing_staged",
+      "tests/orchestration/test_workspace.py:test_failing_or_changing_hook_leaves_no_commit_and_nothing_staged:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_files_that_a_failed_hook_changed_are_named",
+      "tests/orchestration/test_workspace.py:test_files_that_a_failed_hook_changed_are_named:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_fingerprint_changes_with_content_kind_link_and_mode",
+      "tests/orchestration/test_workspace.py:test_fingerprint_changes_with_content_kind_link_and_mode:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_folder_with_its_own_repository_is_refused_before_any_hook",
+      "tests/orchestration/test_workspace.py:test_folder_with_its_own_repository_is_refused_before_any_hook:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_foreign_staged_content_is_not_committed_and_not_touched",
+      "tests/orchestration/test_workspace.py:test_foreign_staged_content_is_not_committed_and_not_touched:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_git_shows_stored_content_and_not_a_replacement",
+      "tests/orchestration/test_workspace.py:test_git_shows_stored_content_and_not_a_replacement:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_git_uses_the_given_directory_whatever_the_environment_says",
+      "tests/orchestration/test_workspace.py:test_git_uses_the_given_directory_whatever_the_environment_says:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_hook_framework_commits_only_on_the_run_branch",
+      "tests/orchestration/test_workspace.py:test_hook_framework_commits_only_on_the_run_branch:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_hook_runs_in_the_run_worktree_without_a_terminal",
+      "tests/orchestration/test_workspace.py:test_hook_runs_in_the_run_worktree_without_a_terminal:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_hook_that_switches_the_branch_does_not_move_that_branch",
+      "tests/orchestration/test_workspace.py:test_hook_that_switches_the_branch_does_not_move_that_branch:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_message_hook_may_change_the_message",
+      "tests/orchestration/test_workspace.py:test_message_hook_may_change_the_message:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_nothing_is_undone_while_a_hook_may_still_run",
+      "tests/orchestration/test_workspace.py:test_nothing_is_undone_while_a_hook_may_still_run:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_only_changed_files_can_be_committed",
+      "tests/orchestration/test_workspace.py:test_only_changed_files_can_be_committed:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_run_never_commits_on_another_branch",
+      "tests/orchestration/test_workspace.py:test_run_never_commits_on_another_branch:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_slow_hook_can_time_out_or_be_stopped",
+      "tests/orchestration/test_workspace.py:test_slow_hook_can_time_out_or_be_stopped:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_unfinished_merge_is_not_committed",
+      "tests/orchestration/test_workspace.py:test_unfinished_merge_is_not_committed:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_unusable_workspace_is_refused_and_nothing_is_made",
+      "tests/orchestration/test_workspace.py:test_unusable_workspace_is_refused_and_nothing_is_made:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_workspace_can_start_elsewhere_and_from_another_commit",
+      "tests/orchestration/test_workspace.py:test_workspace_can_start_elsewhere_and_from_another_commit:kind=test_function",
+      "tests/orchestration/test_workspace.py:test_workspace_is_created_beside_the_main_worktree",
+      "tests/orchestration/test_workspace.py:test_workspace_is_created_beside_the_main_worktree:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/preflight.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/test_preflight.py",
+        "tests/orchestration/test_workspace.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/command_supervision.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/role_settings.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/git_commands.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "GitError",
+              "description": "A git command failed. The message names it.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "function",
+              "name": "git_environment",
+              "description": "The environment without variables that point git elsewhere, and without prompts.",
+              "returns": "dict[str, str]"
+            },
+            {
+              "kind": "function",
+              "name": "run_git",
+              "description": "Output of a git command. Paths are literal, and replacement objects are not used.",
+              "args": [
+                {
+                  "name": "directory",
+                  "type": "Path"
+                },
+                {
+                  "name": "*arguments",
+                  "type": "str"
+                },
+                {
+                  "name": "stdin",
+                  "type": "bytes",
+                  "default": "b\"\""
+                }
+              ],
+              "returns": "bytes"
+            },
+            {
+              "kind": "function",
+              "name": "git_paths",
+              "description": "Splits output of git -z.",
+              "args": [
+                {
+                  "name": "output",
+                  "type": "bytes"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/workspace.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "WorkspaceError",
+              "description": "The worktree cannot be created or used as asked.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "CommitRefusedError",
+              "description": "Git or a hook refused the commit. Nothing was committed or left staged.",
+              "bases": [
+                "WorkspaceError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "RunWorkspace",
+              "description": "Frozen. Where the run works."
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "RunWorkspace",
+              "type": "Path"
+            },
+            {
+              "kind": "attribute",
+              "name": "branch",
+              "of": "RunWorkspace",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "base_commit",
+              "of": "RunWorkspace",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "main_worktree",
+              "description": "The main worktree, also from a linked one.",
+              "args": [
+                {
+                  "name": "directory",
+                  "type": "Path"
+                }
+              ],
+              "returns": "Path"
+            },
+            {
+              "kind": "function",
+              "name": "uncommitted_paths",
+              "description": "Changed and untracked files, sorted, relative to the worktree.",
+              "args": [
+                {
+                  "name": "directory",
+                  "type": "Path"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "uncommitted_files",
+              "description": "The same paths, each with the fingerprint of its content.",
+              "args": [
+                {
+                  "name": "directory",
+                  "type": "Path"
+                }
+              ],
+              "returns": "dict[str, str]"
+            },
+            {
+              "kind": "function",
+              "name": "fingerprint",
+              "description": "Changes with content, kind, link target and executable bit. Also for folders and missing files.",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "Path"
+                },
+                {
+                  "name": "follow_links",
+                  "type": "bool",
+                  "default": "False"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "create_workspace",
+              "description": "Creates a new branch and worktree from one commit, outside every other worktree.",
+              "args": [
+                {
+                  "name": "repository",
+                  "type": "Path"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "base",
+                  "type": "str",
+                  "default": "'HEAD'"
+                },
+                {
+                  "name": "branch_prefix",
+                  "type": "str",
+                  "default": "'maid-run/'"
+                },
+                {
+                  "name": "parent",
+                  "type": "Path | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "RunWorkspace"
+            },
+            {
+              "kind": "function",
+              "name": "head_commit",
+              "description": "The current commit. WorkspaceError if the run's branch is not checked out.",
+              "args": [
+                {
+                  "name": "workspace",
+                  "type": "RunWorkspace"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "commit_paths",
+              "description": "Commits exactly these files, hooks included, or nothing.",
+              "args": [
+                {
+                  "name": "workspace",
+                  "type": "RunWorkspace"
+                },
+                {
+                  "name": "paths",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "message",
+                  "type": "str"
+                },
+                {
+                  "name": "timeout",
+                  "type": "float",
+                  "default": "1800"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/driver_commands.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "DriverSettings",
+              "description": "Frozen. Read from orchestration in .maidrc.yaml."
+            },
+            {
+              "kind": "attribute",
+              "name": "setup",
+              "of": "DriverSettings",
+              "type": "tuple[tuple[str, ...], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "checks",
+              "of": "DriverSettings",
+              "type": "tuple[tuple[str, ...], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "maid",
+              "of": "DriverSettings",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "branch_prefix",
+              "of": "DriverSettings",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "worktree_directory",
+              "of": "DriverSettings",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "command_minutes",
+              "of": "DriverSettings",
+              "type": "float"
+            },
+            {
+              "kind": "class",
+              "name": "CommandRecord",
+              "description": "Frozen. One command that the driver ran."
+            },
+            {
+              "kind": "attribute",
+              "name": "command",
+              "of": "CommandRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "outcome",
+              "of": "CommandRecord",
+              "type": "CommandOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "exit_code",
+              "of": "CommandRecord",
+              "type": "int | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "duration_seconds",
+              "of": "CommandRecord",
+              "type": "float"
+            },
+            {
+              "kind": "attribute",
+              "name": "error",
+              "of": "CommandRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "description": "Read-only property: finished with exit code 0.",
+              "of": "CommandRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "load_driver_settings",
+              "description": "ValueError names a setting that is not understood.",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                }
+              ],
+              "returns": "DriverSettings"
+            },
+            {
+              "kind": "function",
+              "name": "maid_command",
+              "description": "Uses the maid beside the running interpreter unless the project names one.",
+              "args": [
+                {
+                  "name": "settings",
+                  "type": "DriverSettings"
+                },
+                {
+                  "name": "*arguments",
+                  "type": "str"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "run_driver_command",
+              "description": "Runs under supervision. Output goes to output and output + .err.",
+              "args": [
+                {
+                  "name": "command",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "directory",
+                  "type": "Path"
+                },
+                {
+                  "name": "output",
+                  "type": "Path"
+                },
+                {
+                  "name": "settings",
+                  "type": "DriverSettings"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "CommandRecord"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/preflight.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "PreflightReport",
+              "description": "Frozen. What ran, and the first problem or None."
+            },
+            {
+              "kind": "attribute",
+              "name": "commit",
+              "of": "PreflightReport",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "commands",
+              "of": "PreflightReport",
+              "type": "tuple[CommandRecord, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "problem",
+              "of": "PreflightReport",
+              "type": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "missing_skills",
+              "description": "Skill files that the used agents lack.",
+              "args": [
+                {
+                  "name": "directory",
+                  "type": "Path"
+                },
+                {
+                  "name": "agents",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "run_preflight",
+              "description": "Setup, skill check, maid validate, project checks, maid test. Stops at the first problem.",
+              "args": [
+                {
+                  "name": "workspace",
+                  "type": "RunWorkspace"
+                },
+                {
+                  "name": "settings",
+                  "type": "DriverSettings"
+                },
+                {
+                  "name": "agents",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "record_directory",
+                  "type": "Path"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "PreflightReport"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_workspace.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_workspace_is_created_beside_the_main_worktree"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_workspace_can_start_elsewhere_and_from_another_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusable_workspace_is_refused_and_nothing_is_made"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_branch_or_folder_is_never_reused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changes_that_a_run_would_not_include_are_listed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_git_uses_the_given_directory_whatever_the_environment_says"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_git_shows_stored_content_and_not_a_replacement"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_holds_exactly_the_given_paths"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_changed_files_can_be_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_folder_with_its_own_repository_is_refused_before_any_hook"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_that_a_failed_hook_changed_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_foreign_staged_content_is_not_committed_and_not_touched"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_or_changing_hook_leaves_no_commit_and_nothing_staged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unfinished_merge_is_not_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_error_after_staging_leaves_nothing_staged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_beside_an_unreadable_file_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_message_hook_may_change_the_message"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_added_by_a_hook_is_taken_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_switches_the_branch_does_not_move_that_branch"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_undone_while_a_hook_may_still_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_runs_in_the_run_worktree_without_a_terminal"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_slow_hook_can_time_out_or_be_stopped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_never_commits_on_another_branch"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_framework_commits_only_on_the_run_branch"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fingerprint_changes_with_content_kind_link_and_mode"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_preflight.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_good_base_passes_in_order_and_keeps_all_output"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_first_failure_stops_preflight"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_changes_tracked_or_new_files_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_changes_files_or_commits_is_noticed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_commits_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_setup_stops_at_its_first_failure_and_can_install_skills"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_skills_are_checked_after_setup"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreadable_file_of_a_command_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_commits_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_worktree_is_a_problem_before_any_command"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_skills_are_named_before_any_gate"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_skills_of_each_used_agent_are_needed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_tool_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_slow_command_is_ended"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_request_ends_preflight"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_driver_command_does_not_inherit_git_variables"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_settings_are_read_from_the_project_config"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_defaults_are_fixed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_settings_accept_the_driver_settings_beside_them"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_misunderstood_settings_are_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_driver_uses_its_own_maid_unless_the_project_names_one"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/command_supervision.py",
+        "docs/plans/orchestrated-maid-runs.md"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/role_settings.py",
+          "reason": "Accept the new keys beside its own ones."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_preflight.py",
+      "tests/orchestration/test_workspace.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_workspace.py tests/orchestration/test_preflight.py -q",
+      "uv run maid validate manifests/136-06-prepare-run-workspace.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

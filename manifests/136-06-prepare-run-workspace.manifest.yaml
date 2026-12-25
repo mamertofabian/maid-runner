@@ -1,0 +1,544 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Prepare and check the worktree of an orchestrated run
+type: feature
+created: '2026-12-25T04:09:24Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - git
+  - preflight
+description: |
+  Child 136-06 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Storage and recovery" in docs/plans/orchestrated-maid-runs.md. Nothing outside the
+  tests uses it yet.
+
+  Worktree.
+  - The base is resolved to a commit first. The branch must be new, and it gets no upstream.
+  - The base is read in the worktree that the caller names, so a run from a linked worktree starts from
+    the commit there. A relative parent folder is taken from the main worktree.
+  - A run ID is 1 to 64 lowercase letters, digits and hyphens and does not start with a hyphen.
+  - If a hook makes git worktree add fail, WorkspaceError is raised. The new branch and folder may stay,
+    and the same run ID is refused after that. 136-18 cleans them up.
+  - The default folder is <main worktree>-maid-runs beside the main worktree. A worktree inside
+    another one is refused, because tools there would find its files.
+  - Nothing here deletes a branch, a worktree or a file. Cleaning up is 136-18.
+
+  Commits.
+  - The caller gives the exact files. Each must be a changed or new file that git does not ignore. A
+    folder, an unchanged file or an unknown one is refused before git commit runs. So is a folder with its
+    own repository, also a submodule. The person commits those.
+  - Hooks run. They are never skipped, because the person's rules apply to a run too.
+  - If a hook refuses, changes the commit, changes files or stages more, the commit is taken back and
+    nothing stays staged. If a hook that failed or was ended left other files changed, the error names them,
+    because hook frameworks put such changes away while they run. Changed files stay as the hook left them. The caller must judge them again, since
+    the reviewed content is no longer the content on disk.
+  - Files that are not part of the commit are compared by content, so a hook that rewrites one of them
+    is noticed too.
+  - If the end of git commit and its hooks cannot be proven, nothing is undone, because they may still
+    work in the worktree. This is a WorkspaceError and not a CommitRefusedError. The caller must stop.
+  - An unfinished merge, cherry-pick or revert is refused before anything is staged, and is kept. The
+    commit must have the commit before as its only parent.
+  - Any other error after staging, such as a message that is not UTF-8, is raised again once nothing is
+    staged or committed. A changed or new file that cannot be read is a CommitRefusedError, whether it was
+    there before or a hook left it.
+  - A time limit or stop request takes a commit back too, if a slow post-commit hook caused it.
+  - The message is passed unchanged, whatever commit.cleanup says. A commit-msg hook may change it.
+  - If a hook switched to another branch, nothing is undone, because a reset would move that branch.
+    WorkspaceError is raised, not CommitRefusedError, since the commit may exist.
+  - git commit runs under supervision with a time limit, so a hanging hook cannot block a run.
+  - Every variable whose name starts with GIT_, in any letter case, is removed, as for agent sessions in
+    136-04. They can make git work on another repository, or skip hooks through GIT_CONFIG_COUNT. An
+    identity or an SSH command that is set only this way is lost too; the person sets it in git's config.
+  - GitError means that git itself could not be used and nothing was changed.
+
+  Preflight.
+  - Order: setup commands, skills, maid validate, project checks, maid test. The cheap ones come
+    first. A skill can be installed by setup, but must not leave the worktree changed.
+  - The skills are maid-planner, maid-plan-review, maid-implementer and maid-implementation-review, as
+    .<agent>/skills/<name>/SKILL.md for each agent CLI in use. Sessions cannot call skills, but role
+    prompts tell them to read these files.
+  - Everything runs in the run worktree. Output is kept as 01.txt, 01.txt.err, 02.txt and so on.
+  - Each call needs its own existing record folder.
+  - The checked commit is reported, but need not be the first base: a person can repair a failing base
+    in the run worktree, and preflight runs again.
+  - A command that leaves changed or untracked files is a problem, because later comparisons would
+    count them as work of an agent. Ignored files are fine.
+  - A command that makes a commit raises WorkspaceError.
+  - Commands are word lists and never run in a shell.
+  - maid is the installation that runs the driver, unless orchestration.maid names another call.
+
+  role_settings.py is in scope only to accept the new keys beside its own. Unknown keys are still
+  refused there.
+
+  Limits.
+  - Commands need the supervision of 136-04a, so they fail with SupervisionUnavailableError where it
+    is missing. The tests that need it run on Linux only.
+  - git worktree add runs without a time limit, also the post-checkout hook of the project.
+  - git 2.36 or later is needed, for the listing of worktrees with -z.
+  - All commands and hooks of a run get LC_ALL=C.UTF-8, so that their output can be read.
+  - Setup commands can change anything the person can. They come from the project's own config.
+temptations:
+- risk: Commit with --no-verify because a hook is slow or fails.
+  instead: Report the refusal; the person decides.
+- risk: Stage with git add -A or git commit -a.
+  instead: Stage only the given paths and compare the index with them.
+- risk: Undo a refused commit with reset --hard or stash.
+  instead: Use a mixed reset; files must stay as they are and the stash is shared.
+- risk: Skip the check for changed files after setup, since setup is trusted.
+  instead: Report it; the person ignores or commits the files.
+files:
+  create:
+  - path: maid_runner/orchestration/git_commands.py
+    artifacts:
+    - kind: class
+      name: GitError
+      bases:
+      - Exception
+      description: A git command failed. The message names it.
+    - kind: function
+      name: git_environment
+      args: []
+      returns: dict[str, str]
+      description: The environment without variables that point git elsewhere, and without prompts.
+    - kind: function
+      name: run_git
+      args:
+      - name: directory
+        type: Path
+      - name: '*arguments'
+        type: str
+      - name: stdin
+        type: bytes
+        default: b""
+      returns: bytes
+      description: Output of a git command. Paths are literal, and replacement objects are not used.
+    - kind: function
+      name: git_paths
+      args:
+      - name: output
+        type: bytes
+      returns: tuple[str, ...]
+      description: Splits output of git -z.
+  - path: maid_runner/orchestration/workspace.py
+    artifacts:
+    - kind: class
+      name: WorkspaceError
+      bases:
+      - Exception
+      description: The worktree cannot be created or used as asked.
+    - kind: class
+      name: CommitRefusedError
+      bases:
+      - WorkspaceError
+      description: Git or a hook refused the commit. Nothing was committed or left staged.
+    - kind: class
+      name: RunWorkspace
+      description: Frozen. Where the run works.
+    - kind: attribute
+      name: path
+      of: RunWorkspace
+      type: Path
+    - kind: attribute
+      name: branch
+      of: RunWorkspace
+      type: str
+    - kind: attribute
+      name: base_commit
+      of: RunWorkspace
+      type: str
+    - kind: function
+      name: main_worktree
+      args:
+      - name: directory
+        type: Path
+      returns: Path
+      description: The main worktree, also from a linked one.
+    - kind: function
+      name: uncommitted_paths
+      args:
+      - name: directory
+        type: Path
+      returns: tuple[str, ...]
+      description: Changed and untracked files, sorted, relative to the worktree.
+    - kind: function
+      name: uncommitted_files
+      args:
+      - name: directory
+        type: Path
+      returns: dict[str, str]
+      description: The same paths, each with the fingerprint of its content.
+    - kind: function
+      name: fingerprint
+      args:
+      - name: path
+        type: Path
+      - name: follow_links
+        type: bool
+        default: 'False'
+      returns: str
+      description: Changes with content, kind, link target and executable bit. Also for folders and missing files.
+    - kind: function
+      name: create_workspace
+      args:
+      - name: repository
+        type: Path
+      - name: run_id
+        type: str
+      - name: base
+        type: str
+        default: '''HEAD'''
+      - name: branch_prefix
+        type: str
+        default: '''maid-run/'''
+      - name: parent
+        type: Path | None
+        default: None
+      returns: RunWorkspace
+      description: Creates a new branch and worktree from one commit, outside every other worktree.
+    - kind: function
+      name: head_commit
+      args:
+      - name: workspace
+        type: RunWorkspace
+      returns: str
+      description: The current commit. WorkspaceError if the run's branch is not checked out.
+    - kind: function
+      name: commit_paths
+      args:
+      - name: workspace
+        type: RunWorkspace
+      - name: paths
+        type: Iterable[str]
+      - name: message
+        type: str
+      - name: timeout
+        type: float
+        default: '1800'
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: str
+      description: Commits exactly these files, hooks included, or nothing.
+  - path: maid_runner/orchestration/driver_commands.py
+    artifacts:
+    - kind: class
+      name: DriverSettings
+      description: Frozen. Read from orchestration in .maidrc.yaml.
+    - kind: attribute
+      name: setup
+      of: DriverSettings
+      type: tuple[tuple[str, ...], ...]
+    - kind: attribute
+      name: checks
+      of: DriverSettings
+      type: tuple[tuple[str, ...], ...]
+    - kind: attribute
+      name: maid
+      of: DriverSettings
+      type: tuple[str, ...]
+    - kind: attribute
+      name: branch_prefix
+      of: DriverSettings
+      type: str
+    - kind: attribute
+      name: worktree_directory
+      of: DriverSettings
+      type: str | None
+    - kind: attribute
+      name: command_minutes
+      of: DriverSettings
+      type: float
+    - kind: class
+      name: CommandRecord
+      description: Frozen. One command that the driver ran.
+    - kind: attribute
+      name: command
+      of: CommandRecord
+      type: tuple[str, ...]
+    - kind: attribute
+      name: outcome
+      of: CommandRecord
+      type: CommandOutcome
+    - kind: attribute
+      name: exit_code
+      of: CommandRecord
+      type: int | None
+    - kind: attribute
+      name: duration_seconds
+      of: CommandRecord
+      type: float
+    - kind: attribute
+      name: error
+      of: CommandRecord
+      type: str | None
+    - kind: attribute
+      name: passed
+      of: CommandRecord
+      type: bool
+      description: 'Read-only property: finished with exit code 0.'
+    - kind: function
+      name: load_driver_settings
+      args:
+      - name: project_root
+        type: Path
+      returns: DriverSettings
+      description: ValueError names a setting that is not understood.
+    - kind: function
+      name: maid_command
+      args:
+      - name: settings
+        type: DriverSettings
+      - name: '*arguments'
+        type: str
+      returns: tuple[str, ...]
+      description: Uses the maid beside the running interpreter unless the project names one.
+    - kind: function
+      name: run_driver_command
+      args:
+      - name: command
+        type: Iterable[str]
+      - name: directory
+        type: Path
+      - name: output
+        type: Path
+      - name: settings
+        type: DriverSettings
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: CommandRecord
+      description: Runs under supervision. Output goes to output and output + .err.
+  - path: maid_runner/orchestration/preflight.py
+    artifacts:
+    - kind: class
+      name: PreflightReport
+      description: Frozen. What ran, and the first problem or None.
+    - kind: attribute
+      name: commit
+      of: PreflightReport
+      type: str
+    - kind: attribute
+      name: commands
+      of: PreflightReport
+      type: tuple[CommandRecord, ...]
+    - kind: attribute
+      name: problem
+      of: PreflightReport
+      type: str | None
+    - kind: function
+      name: missing_skills
+      args:
+      - name: directory
+        type: Path
+      - name: agents
+        type: Iterable[str]
+      returns: tuple[str, ...]
+      description: Skill files that the used agents lack.
+    - kind: function
+      name: run_preflight
+      args:
+      - name: workspace
+        type: RunWorkspace
+      - name: settings
+        type: DriverSettings
+      - name: agents
+        type: Iterable[str]
+      - name: record_directory
+        type: Path
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: PreflightReport
+      description: Setup, skill check, maid validate, project checks, maid test. Stops at the first problem.
+  - path: tests/orchestration/test_workspace.py
+    artifacts:
+    - kind: test_function
+      name: test_workspace_is_created_beside_the_main_worktree
+    - kind: test_function
+      name: test_workspace_can_start_elsewhere_and_from_another_commit
+    - kind: test_function
+      name: test_unusable_workspace_is_refused_and_nothing_is_made
+    - kind: test_function
+      name: test_existing_branch_or_folder_is_never_reused
+    - kind: test_function
+      name: test_changes_that_a_run_would_not_include_are_listed
+    - kind: test_function
+      name: test_git_uses_the_given_directory_whatever_the_environment_says
+    - kind: test_function
+      name: test_git_shows_stored_content_and_not_a_replacement
+    - kind: test_function
+      name: test_commit_holds_exactly_the_given_paths
+    - kind: test_function
+      name: test_only_changed_files_can_be_committed
+    - kind: test_function
+      name: test_folder_with_its_own_repository_is_refused_before_any_hook
+    - kind: test_function
+      name: test_files_that_a_failed_hook_changed_are_named
+    - kind: test_function
+      name: test_foreign_staged_content_is_not_committed_and_not_touched
+    - kind: test_function
+      name: test_failing_or_changing_hook_leaves_no_commit_and_nothing_staged
+    - kind: test_function
+      name: test_unfinished_merge_is_not_committed
+    - kind: test_function
+      name: test_error_after_staging_leaves_nothing_staged
+    - kind: test_function
+      name: test_commit_beside_an_unreadable_file_is_refused
+    - kind: test_function
+      name: test_message_hook_may_change_the_message
+    - kind: test_function
+      name: test_commit_added_by_a_hook_is_taken_back
+    - kind: test_function
+      name: test_hook_that_switches_the_branch_does_not_move_that_branch
+    - kind: test_function
+      name: test_nothing_is_undone_while_a_hook_may_still_run
+    - kind: test_function
+      name: test_hook_runs_in_the_run_worktree_without_a_terminal
+    - kind: test_function
+      name: test_slow_hook_can_time_out_or_be_stopped
+    - kind: test_function
+      name: test_run_never_commits_on_another_branch
+    - kind: test_function
+      name: test_hook_framework_commits_only_on_the_run_branch
+    - kind: test_function
+      name: test_fingerprint_changes_with_content_kind_link_and_mode
+  - path: tests/orchestration/test_preflight.py
+    artifacts:
+    - kind: test_function
+      name: test_good_base_passes_in_order_and_keeps_all_output
+    - kind: test_function
+      name: test_first_failure_stops_preflight
+    - kind: test_function
+      name: test_command_that_changes_tracked_or_new_files_is_a_problem
+    - kind: test_function
+      name: test_gate_that_changes_files_or_commits_is_noticed
+    - kind: test_function
+      name: test_gate_that_commits_is_an_error
+    - kind: test_function
+      name: test_setup_stops_at_its_first_failure_and_can_install_skills
+    - kind: test_function
+      name: test_skills_are_checked_after_setup
+    - kind: test_function
+      name: test_unreadable_file_of_a_command_is_a_problem
+    - kind: test_function
+      name: test_command_that_commits_is_an_error
+    - kind: test_function
+      name: test_changed_worktree_is_a_problem_before_any_command
+    - kind: test_function
+      name: test_missing_skills_are_named_before_any_gate
+    - kind: test_function
+      name: test_skills_of_each_used_agent_are_needed
+    - kind: test_function
+      name: test_missing_tool_is_a_problem
+    - kind: test_function
+      name: test_slow_command_is_ended
+    - kind: test_function
+      name: test_stop_request_ends_preflight
+    - kind: test_function
+      name: test_driver_command_does_not_inherit_git_variables
+    - kind: test_function
+      name: test_settings_are_read_from_the_project_config
+    - kind: test_function
+      name: test_defaults_are_fixed
+    - kind: test_function
+      name: test_agent_settings_accept_the_driver_settings_beside_them
+    - kind: test_function
+      name: test_misunderstood_settings_are_refused
+    - kind: test_function
+      name: test_driver_uses_its_own_maid_unless_the_project_names_one
+  scope:
+  - path: maid_runner/orchestration/role_settings.py
+    reason: Accept the new keys beside its own ones.
+  read:
+  - maid_runner/core/command_supervision.py
+  - docs/plans/orchestrated-maid-runs.md
+validate:
+- uv run python -m pytest tests/orchestration/test_workspace.py tests/orchestration/test_preflight.py -q
+- uv run maid validate manifests/136-06-prepare-run-workspace.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T05:20:30Z'
+  summary: Added git_commands.py, workspace.py, driver_commands.py and preflight.py. A run gets its own branch and worktree, commits hold exactly the given files, and preflight checks the untouched base.
+  rationale: Hooks always run, because the rules of the person apply to a run too. A commit that a hook refused or changed is taken back with a mixed reset, so that every file stays as it is and the shared stash is not used.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: failure-handling
+    summary: A function that promises all or nothing must undo after every exception and not only after its own error types. A wrong time limit or an odd character in a message is enough to leave files staged.
+    tags:
+    - git
+    - commits
+    paths:
+    - maid_runner/orchestration/workspace.py
+  - lesson_type: test-reliability
+    summary: A test must not rely on how far a killed hook came. Give the hook only one possible effect, and run the test file many times at once before the lock.
+    tags:
+    - test-reliability
+    - hooks
+    paths:
+    - tests/orchestration/test_workspace.py
+  - lesson_type: test-reliability
+    summary: In a fresh checkout, parallel pytest workers collide while tests/conftest.py generates the packaged Claude files, and most tests fail in their setup. Run scripts/sync_claude_files.py first.
+    tags:
+    - test-environment
+    - xdist
+    paths:
+    - tests/conftest.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: needs_changes
+    summary: Reviews of lock revisions 3, 4 and 5 found that some errors left files staged, that an unfinished merge was forgotten, that an unreadable file raised a raw error, that a folder with its own repository was refused only after hooks ran, and that one test depended on the load. All were fixed and recorded as lock revisions 4 to 6.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of revision 6: no blocking findings.'
+  - source: implementation_review
+    severity: advisory
+    summary: 'Left as they are: only git commit has a time limit, an interrupt of the driver itself leaves files staged for the recovery of 136-18, load_driver_settings returns defaults for a malformed section that load_agent_settings refuses, the key list of the driver settings exists twice, and a hook that changes an assume-unchanged file is not noticed.'
+  - source: coordinator
+    severity: info
+    summary: Commands use the maid of the driver unless orchestration.maid names another call. In this repository it must be uv run maid, so that the changed code checks itself.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_workspace.py
+    - tests/orchestration/test_preflight.py
+    - -q
+    status: passed
+    summary: 94 passed, also in 8 copies at the same time. Red evidence at lock revision 6 is 40 failed and 54 errors, because fixtures import the missing module.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 6.

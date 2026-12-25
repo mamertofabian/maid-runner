@@ -26,6 +26,15 @@ from maid_runner.orchestration.agent_session import AgentRole
 _DEFAULT_AGENT = "claude"
 _DEFAULT_MINUTES = 60.0
 _VALUES = ("agent", "model", "effort")
+# Read by driver_commands.
+_DRIVER_KEYS = {
+    "setup",
+    "checks",
+    "maid",
+    "branch_prefix",
+    "worktree_directory",
+    "command_minutes",
+}
 
 
 @dataclass(frozen=True)
@@ -55,7 +64,12 @@ def load_agent_settings(project_root: Path) -> AgentSettings:
     except (OSError, UnicodeError, yaml.YAMLError) as error:
         raise ValueError(f"cannot read {path}: {error}") from error
     section = _mapping("the file", document).get("orchestration")
-    return agent_settings_from_data(_mapping("orchestration", section))
+    own = {
+        key: value
+        for key, value in _mapping("orchestration", section).items()
+        if key not in _DRIVER_KEYS
+    }
+    return agent_settings_from_data(own)
 
 
 def agent_settings_from_data(data: Mapping[str, Any]) -> AgentSettings:
