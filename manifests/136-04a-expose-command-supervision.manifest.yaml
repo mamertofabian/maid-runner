@@ -1,0 +1,363 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let other parts of MAID Runner run a command under the supervision of maid test
+type: feature
+created: '2026-12-24T14:25:11Z'
+metadata:
+  priority: high
+  tags:
+  - process-ownership
+  - supervision
+  - orchestration
+description: |
+  Child 136-04a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Gives the
+  private supervision of test commands a public interface, so that the agent runner of 136-04
+  does not copy it. Nothing outside the tests uses it yet. maid test keeps its behaviour.
+
+  The new function shares the supervisor program and the tree termination. An agent session
+  differs from a test command in these ways.
+
+  - The environment is complete as given. Nothing is inherited, so a caller cannot forget a
+    GIT variable by accident. The command is found on the PATH of that environment. The supervisor reads
+    what it was given from /proc, because Python can change LC_CTYPE in its own environment.
+  - The command reads the given text and then end of file, never the terminal.
+  - Output goes straight to a file while the command runs, so a timeout or a stop keeps what was
+    written. Bytes that are not UTF-8 are replaced in the returned text. Given output paths must
+    not exist yet, get mode 0600, and keep the original bytes. If one exists, nothing starts, but the
+    other one may have been created empty.
+  - should_stop is asked about ten times a second. If it or a signal handler raises, the tree is
+    ended before the exception continues. That holds too if the handler raises while the tree is being
+    ended after a timeout or a stop.
+  - The tree also ends when the calling process dies, even by SIGKILL. Otherwise an agent could
+    keep editing files after its driver is gone. This uses PR_SET_PDEATHSIG, which follows the
+    calling thread, and that thread waits for the command anyway.
+  - The supervisor runs with python -I, so that files in the working directory, which an agent
+    can write, are not imported by it.
+  - The command can kill or stop its supervisor, because both have the same user. Its processes may
+    then survive. This cannot be prevented here, so it has its own outcome, UNPROVEN, and callers must
+    not start other work beside it. NOT_STARTED means the opposite: nothing ran.
+  - With --owner, the exit code of the supervisor tells what was proven: 123 the tree ended, 124 it
+    was told to end the tree and did, 125 nothing was started, 126 the end is not proven. Every other
+    code is not proven. The command can write to any file of its user, so a file could be forged. The
+    status with the exit code of the command has no name that the command could remove.
+  - 0 proves nothing, because Python reports it for a process that something else has waited for. So
+    the outcome is UNPROVEN if the calling process ignores SIGCHLD or waits for foreign processes.
+  - The supervisor ignores SIGINT, and leaves at once with 126 after an unexpected exception. Otherwise
+    Python would give up the SIGTERM handler while it exits, and a SIGTERM at that moment would leave the
+    tree running. No test can reach that moment, but one covers SIGINT.
+  - A stop or timeout before the start keeps its own outcome. The test covers the timeout, because
+    should_stop is first asked after a tenth of a second.
+  - The supervisor does not start the command if its parent is no longer the given owner. The caller
+    can die before the supervisor asks to follow it. No test can reach this moment.
+
+  - An exception can interrupt the caller while the supervisor starts, before the caller can end it.
+    So the supervisor waits for a byte on a pipe, which the caller writes once it can. If the caller is
+    interrupted earlier, the pipe closes and nothing runs.
+  - The supervisor inherits the signal mask of the calling thread. It clears the mask, because a blocked
+    SIGTERM would let the tree outlive the caller and a timeout. During the start the caller blocks
+    SIGTERM itself, so that an early one waits for the supervisor. It would be lost if the caller ignores
+    SIGTERM.
+  - Closed standard descriptors of the caller are filled with /dev/null during the call. Otherwise the pipe
+    or the status could get one of their numbers, and the input of the supervisor would replace it.
+  - The caller gives the supervisor 5 seconds to prove the end, because it can need more than the 1.5
+    seconds of maid test, which stay as they are.
+  - A command that ends just when the time is over or a stop is requested counts as TIMED_OUT or STOPPED.
+
+  The supervisor program gets an optional first argument, --owner with a process ID and the descriptor of
+  that pipe. It turns on direct output, the end with the caller and the exit codes. Without it the
+  program behaves as before, with one correction for both uses: when descendants cannot be listed, it now waits up to a second
+  for the killed command to end before it exits. Without the wait,
+  test_leftover_process_that_cannot_be_found_is_an_error failed in 3 of 30 runs on a loaded
+  machine. No new test covers this, because the race cannot be forced.
+  A status that is not a JSON object is now reported as invalid, for both uses. A command can write one.
+  The sweep that the caller makes when the supervisor does not react also had to change, for both
+  uses. It gave up when any process of the machine ended while it was listed, or had a name that is
+  not UTF-8, and then left the tree running.
+
+  Limits.
+  - The kernel does not promise that its children files are complete. With --owner the supervisor also
+    asks the kernel whether it has any child left before it reports a proven end. maid test does not.
+  - Output is read into memory. A command that writes or inflates more than fits there makes the function
+    raise MemoryError after the tree has ended.
+  - An OSError that a signal handler raises while the supervisor starts is reported as NOT_STARTED.
+  - Linux only. Elsewhere the function refuses before it starts anything, because the process tree
+    could not be ended reliably. maid test keeps its reduced mode there.
+  - The time the command gets to end after SIGTERM is that of maid test, a quarter of a second.
+  - A second exception from a signal handler, during the ending of the tree, can interrupt that ending.
+  - Work handed to a service that already runs, such as systemd-run, tmux or at, is not part of the tree.
+  - A command that changes the memory of its supervisor with a debugger can make it report anything.
+  - The returned output is complete, also when it is large.
+temptations:
+- risk: Copy the supervisor program into the new module.
+  instead: Import it and add one optional argument to it.
+- risk: Reuse the result type of maid test, which uses exit codes -1 and -2 for timeouts and errors.
+  instead: Return an outcome, because a command can really end with SIGHUP, which is also -1.
+- risk: Fall back to a plain subprocess on other platforms.
+  instead: Raise SupervisionUnavailableError before starting anything.
+- risk: Accept a process that is still in /proc as ended because it might be a zombie.
+  instead: Read its state; only Z and X count as ended.
+files:
+  create:
+  - path: maid_runner/core/command_supervision.py
+    artifacts:
+    - kind: class
+      name: SupervisionUnavailableError
+      bases:
+      - RuntimeError
+      description: This platform cannot prove that a process tree has ended.
+    - kind: class
+      name: CommandOutcome
+      bases:
+      - str
+      - Enum
+      description: How a supervised command ended.
+    - kind: attribute
+      name: COMPLETED
+      of: CommandOutcome
+      type: str
+      description: It exited or was killed by a signal that MAID did not send.
+    - kind: attribute
+      name: TIMED_OUT
+      of: CommandOutcome
+      type: str
+    - kind: attribute
+      name: STOPPED
+      of: CommandOutcome
+      type: str
+      description: should_stop asked for it.
+    - kind: attribute
+      name: NOT_STARTED
+      of: CommandOutcome
+      type: str
+      description: Nothing of the command ran, for example because it does not exist.
+    - kind: attribute
+      name: UNPROVEN
+      of: CommandOutcome
+      type: str
+      description: It started, and processes of it may still run.
+    - kind: class
+      name: SupervisedResult
+      description: 'Frozen dataclass: what a supervised command did.'
+    - kind: attribute
+      name: outcome
+      of: SupervisedResult
+      type: CommandOutcome
+    - kind: attribute
+      name: exit_code
+      of: SupervisedResult
+      type: int | None
+      description: Set only for COMPLETED. Negative after a signal.
+    - kind: attribute
+      name: stdout
+      of: SupervisedResult
+      type: str
+    - kind: attribute
+      name: stderr
+      of: SupervisedResult
+      type: str
+    - kind: attribute
+      name: duration_seconds
+      of: SupervisedResult
+      type: float
+    - kind: attribute
+      name: error
+      of: SupervisedResult
+      type: str | None
+      description: Set only for NOT_STARTED and UNPROVEN. Defaults to None.
+    - kind: function
+      name: run_supervised_command
+      args:
+      - name: command
+        type: Sequence[str]
+      - name: cwd
+        type: Path
+      - name: environment
+        type: Mapping[str, str]
+      - name: timeout
+        type: float
+      - name: stdin
+        type: str
+        default: '""'
+      - name: stdout_path
+        type: Path | None
+        default: None
+      - name: stderr_path
+        type: Path | None
+        default: None
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: SupervisedResult
+      description: Runs a command and returns after its whole process tree has ended, except for the outcome UNPROVEN. All arguments but command are keyword-only. Raises SupervisionUnavailableError without complete supervision, ValueError for an empty command, a text command, a word or a part of the environment that is not text, one path for both outputs, input that is not valid Unicode, or a timeout that is not positive and finite, FileExistsError for an existing output file, and OSError if one cannot be created.
+  - path: tests/core/test_command_supervision.py
+    artifacts:
+    - kind: test_function
+      name: test_completed_command_returns_exit_code_and_separate_output
+    - kind: test_function
+      name: test_command_killed_by_a_signal_is_completed_with_a_negative_code
+    - kind: test_function
+      name: test_large_input_and_output_pass_unchanged
+    - kind: test_function
+      name: test_caller_without_standard_streams_gets_the_same_result
+    - kind: test_function
+      name: test_command_without_input_reads_end_of_file
+    - kind: test_function
+      name: test_undecodable_output_is_replaced
+    - kind: test_function
+      name: test_only_the_given_environment_reaches_the_command
+    - kind: test_function
+      name: test_command_name_is_found_on_the_given_path
+    - kind: test_function
+      name: test_files_in_the_working_directory_cannot_affect_the_supervision
+    - kind: test_function
+      name: test_timeout_ends_detached_descendants_and_keeps_partial_output
+    - kind: test_function
+      name: test_descendants_left_behind_by_a_finished_command_are_ended
+    - kind: test_function
+      name: test_stop_request_ends_the_tree_early
+    - kind: test_function
+      name: test_stop_callback_that_never_asks_to_stop_changes_nothing
+    - kind: test_function
+      name: test_tree_ends_when_waiting_is_interrupted
+    - kind: test_function
+      name: test_tree_ends_when_a_signal_handler_raises
+    - kind: test_function
+      name: test_tree_ends_when_a_signal_handler_raises_during_its_end
+    - kind: test_function
+      name: test_command_can_be_ended_before_it_starts
+    - kind: test_function
+      name: test_interruption_during_the_start_leaves_nothing_running
+    - kind: test_function
+      name: test_blocked_signals_of_the_caller_do_not_protect_the_tree
+    - kind: test_function
+      name: test_tree_ends_when_the_calling_process_is_killed
+    - kind: test_function
+      name: test_output_files_are_private_and_filled_while_the_command_runs
+    - kind: test_function
+      name: test_output_that_the_command_made_unreadable_is_returned
+    - kind: test_function
+      name: test_existing_output_file_is_never_overwritten
+    - kind: test_function
+      name: test_both_outputs_cannot_share_a_file
+    - kind: test_function
+      name: test_command_that_cannot_start_is_not_started
+    - kind: test_function
+      name: test_end_is_unproven_when_the_supervisor_is_killed
+    - kind: test_function
+      name: test_command_cannot_forge_a_proven_end
+    - kind: test_function
+      name: test_command_cannot_interrupt_its_supervisor
+    - kind: test_function
+      name: test_end_is_unproven_when_the_supervisor_is_stopped
+    - kind: test_function
+      name: test_command_that_empties_the_temporary_folder_keeps_its_exit_code
+    - kind: test_function
+      name: test_unusable_request_is_refused
+    - kind: test_function
+      name: test_platform_without_complete_supervision_is_refused
+    - kind: test_function
+      name: test_result_and_outcomes_are_fixed
+  scope:
+  - path: maid_runner/core/_test_command_execution.py
+    reason: Add the optional --owner arguments to the private supervisor program and a grace period to the tree termination.
+  read:
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/core/validation/test_test_command_execution.py
+  - tests/core/validation/test_supervisor_without_procfs_children.py
+validate:
+- uv run python -m pytest tests/core/test_command_supervision.py -v
+- uv run python -m pytest tests/core/validation/test_test_command_execution.py tests/core/validation/test_supervisor_without_procfs_children.py -v
+- uv run maid validate manifests/136-04a-expose-command-supervision.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T03:43:19Z'
+  summary: Added command_supervision.py, a public way to run one command so that none of its processes is left behind. It shares the supervisor program of maid test.
+  rationale: The supervisor program got one optional argument instead of a copy. What was proven is told by its exit code, because the command can write to every file of its user. If the end cannot be proven the outcome says so, and nothing else may start.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: process-ownership
+    summary: A supervised command has the same user as its supervisor. It can kill, stop and interrupt it, write its status and change the mode of its output. Decide for each of these what the caller learns, and test it.
+    tags:
+    - supervision
+    - trust
+    paths:
+    - maid_runner/core/command_supervision.py
+  - lesson_type: python-semantics
+    summary: Popen reports exit code 0 for a child that something else waited for, and Python gives up signal handlers while it exits. Use a special exit code as proof and os._exit to leave.
+    tags:
+    - subprocess
+    - signals
+    paths:
+    - maid_runner/core/_test_command_execution.py
+  - lesson_type: test-reliability
+    summary: nohup makes every child ignore SIGHUP. A test that sends signals must set the action itself.
+    tags:
+    - signals
+    - test-environment
+    paths:
+    - tests/core/test_command_supervision.py
+  review_notes:
+  - source: implementation_review
+    severity: needs_changes
+    summary: Reviews of lock revisions 2 to 10 found ways in which a command could forge its result, survive its supervisor or make the call raise. Each was fixed with a test that fails without the fix, and recorded as a lock revision under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: ready
+    summary: 'Final review of revision 11: no blocking findings. In 42 trials that ended the caller at a random moment, no process of the command survived.'
+  - source: implementation_review
+    severity: advisory
+    summary: 'Left as they are: relative output paths resolve against the caller''s working directory and not cwd, an environment without PATH still searches /bin and /usr/bin, and a timeout or input of a wrong type raises TypeError or AttributeError. 136-04 should pass absolute paths.'
+  - source: coordinator
+    severity: info
+    summary: The branch for kernels with procfs children files was only read, because this kernel has none. It needs a CI run.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/core/test_command_supervision.py
+    - -v
+    status: passed
+    summary: 53 passed. Red evidence at lock revision 11 is 53 failed.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/core/validation/test_test_command_execution.py
+    - tests/core/validation/test_supervisor_without_procfs_children.py
+    - -v
+    status: passed
+    summary: 20 passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 11.

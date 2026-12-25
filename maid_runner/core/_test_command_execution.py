@@ -29,9 +29,36 @@ import sys
 import tempfile
 import time
 
+# With --owner, the tree ends when that process ends, and the command writes
+# straight to the given output, so partial output survives a timeout. The exit code
+# then says what happened, because the command cannot forge it.
+TREE_ENDED, NOT_STARTED, UNPROVEN = 123, 125, 126
+owner = None
+if sys.argv[1] == '--owner':
+    owner, gate = int(sys.argv[2]), int(sys.argv[3])
+    del sys.argv[1:4]
 status_path = sys.argv[1]
 command = sys.argv[2:]
 child = None
+
+def fail(error, code):
+    with open(status_path, 'w', encoding='utf-8') as stream:
+        json.dump({'error': error}, stream)
+    leave(code)
+
+def leave(code):
+    if owner is None:
+        sys.exit(0)
+    # At once, because Python gives up the signal handler before it exits.
+    os._exit(code)
+
+def given_environment():
+    # Python can add or change LC_CTYPE in its own environment when it starts.
+    if owner is None:
+        return None
+    with open('/proc/self/environ', 'rb') as stream:
+        entries = stream.read().split(b'\0')
+    return dict(entry.split(b'=', 1) for entry in entries if b'=' in entry)
 
 def direct_children(parent):
     task_root = '/proc/' + str(parent) + '/task'
@@ -179,7 +206,20 @@ def cleanup():
         # The command itself is known even when its descendants are not.
         if child is not None and child.returncode is None:
             signal_each({child.pid}, signal.SIGKILL)
+            wait_for_command()
         raise
+
+def wait_for_command():
+    # A killed process ends a moment later. Popen.wait() may hold its lock in
+    # the code that this handler interrupted, so it cannot be used here.
+    deadline = time.monotonic() + 1.0
+    while time.monotonic() < deadline:
+        try:
+            if os.waitpid(child.pid, os.WNOHANG)[0]:
+                return
+        except ChildProcessError:
+            return
+        time.sleep(0.01)
 
 def end_descendants():
     signal_all(signal.SIGTERM)
@@ -200,65 +240,83 @@ def end_descendants():
     else:
         raise RuntimeError('could not prove descendant cleanup')
     reap()
+    # The kernel does not promise that its children files are complete.
+    if owner is not None and has_child():
+        raise RuntimeError('could not prove descendant cleanup')
 
 def terminate(_signum, _frame):
+    code = 124
     try:
         cleanup()
         payload = {'returncode': -1}
     except Exception as exc:
         payload = {'error': 'could not prove descendant cleanup: ' + str(exc)}
+        if owner is not None:
+            code = UNPROVEN
     with open(status_path, 'w', encoding='utf-8') as stream:
         json.dump(payload, stream)
-    os._exit(124)
+    os._exit(code)
 
 if os.name == 'posix' and sys.platform.startswith('linux'):
     try:
         if ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0) != 0:
             raise OSError('could not enable per-command child subreaper')
     except Exception as exc:
-        with open(status_path, 'w', encoding='utf-8') as stream:
-            json.dump({'error': str(exc)}, stream)
-        sys.exit(0)
+        fail(str(exc), NOT_STARTED)
 
 try:
     descendants(os.getpid())
 except Exception as exc:
-    with open(status_path, 'w', encoding='utf-8') as stream:
-        json.dump({'error': 'could not prove descendant ownership: ' + str(exc)}, stream)
-    sys.exit(0)
+    fail('could not prove descendant ownership: ' + str(exc), NOT_STARTED)
 
+if owner is not None:
+    # The command can send signals to this program. An exception would make Python
+    # give up the handler of SIGTERM, and then exit while the command still runs.
+    signal.signal(signal.SIGINT, lambda *_: None)
+    sys.excepthook = lambda *_: os._exit(UNPROVEN)
 signal.signal(signal.SIGTERM, terminate)
+if owner is not None:
+    # The mask of the calling thread was inherited and could hold SIGTERM back.
+    signal.pthread_sigmask(signal.SIG_SETMASK, ())
+    # PR_SET_PDEATHSIG. The owner may already have died before this call.
+    if ctypes.CDLL(None, use_errno=True).prctl(1, signal.SIGTERM, 0, 0, 0) != 0:
+        fail('could not follow the owner process', NOT_STARTED)
+    if os.getppid() != owner:
+        leave(NOT_STARTED)
+    # Without this byte, the owner was interrupted before it could take care of
+    # the command. Then the other end is closed.
+    if os.read(gate, 1) != b'1':
+        leave(NOT_STARTED)
+    os.close(gate)
 try:
     creation = {'start_new_session': True} if os.name != 'nt' else {
         'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP
     }
-    stdout_file = tempfile.TemporaryFile()
-    stderr_file = tempfile.TemporaryFile()
+    stdout_file = tempfile.TemporaryFile() if owner is None else None
+    stderr_file = tempfile.TemporaryFile() if owner is None else None
     child = subprocess.Popen(
         command,
         stdout=stdout_file,
         stderr=stderr_file,
+        env=given_environment(),
         **creation,
     )
 except Exception as exc:
-    with open(status_path, 'w', encoding='utf-8') as stream:
-        json.dump({'error': str(exc)}, stream)
-    sys.exit(0)
+    fail(str(exc), NOT_STARTED)
 
 returncode = child.wait()
 try:
     cleanup()
 except Exception as exc:
-    with open(status_path, 'w', encoding='utf-8') as stream:
-        json.dump({'error': 'could not prove descendant cleanup: ' + str(exc)}, stream)
-    sys.exit(0)
-stdout_file.seek(0)
-stderr_file.seek(0)
-sys.stdout.buffer.write(stdout_file.read())
-sys.stderr.buffer.write(stderr_file.read())
+    fail('could not prove descendant cleanup: ' + str(exc), UNPROVEN)
+if owner is None:
+    stdout_file.seek(0)
+    stderr_file.seek(0)
+    sys.stdout.buffer.write(stdout_file.read())
+    sys.stderr.buffer.write(stderr_file.read())
 with open(status_path, 'w', encoding='utf-8') as stream:
     json.dump({'returncode': returncode}, stream)
-sys.exit(0)
+leave(TREE_ENDED)
 """
 
 
@@ -685,7 +743,7 @@ def _run_test_command(
                 pass
 
 
-def _terminate_process_tree(process: subprocess.Popen[str]) -> None:
+def _terminate_process_tree(process: subprocess.Popen[str], grace: float = 1.5) -> None:
     if os.name == "nt":
         subprocess.run(
             ("taskkill", "/PID", str(process.pid), "/T", "/F"),
@@ -699,7 +757,7 @@ def _terminate_process_tree(process: subprocess.Popen[str]) -> None:
         process.terminate()
     except (OSError, ProcessLookupError):
         return
-    deadline = time.monotonic() + 1.5
+    deadline = time.monotonic() + grace
     while time.monotonic() < deadline:
         if process.poll() is not None:
             return
@@ -736,13 +794,11 @@ def _descendant_pids(parent: int) -> tuple[int, ...]:
         if not entry.isdigit():
             continue
         try:
-            stat = Path(f"/proc/{entry}/stat").read_text()
-            closing = stat.rfind(")")
-            fields = stat[closing + 2 :].split()
-            if closing < 0 or len(fields) < 2:
-                raise ValueError("malformed proc stat")
+            # The name of a process can hold any bytes, also a parenthesis.
+            stat = Path(f"/proc/{entry}/stat").read_bytes()
+            fields = stat.rpartition(b")")[2].split()
             children.setdefault(int(fields[1]), []).append(int(entry))
-        except FileNotFoundError:
+        except (FileNotFoundError, ProcessLookupError):
             continue
         except (OSError, ValueError, IndexError) as exc:
             raise RuntimeError("could not prove descendant ownership") from exc
@@ -779,6 +835,8 @@ def _supervised_status(
         import json
 
         payload = json.loads(Path(status_path).read_text())
+        if not isinstance(payload, dict):
+            raise ValueError("the status is not an object")
     except Exception:
         return -2, "Command supervisor did not produce valid completion status"
     error = payload.get("error")

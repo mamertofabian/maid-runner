@@ -1,0 +1,719 @@
+{
+  "manifest_path": "manifests/136-04a-expose-command-supervision.manifest.yaml",
+  "manifest_hash": "sha256-contract:bafcb75d024ad1863aaa13cd948b20e017183824e78a16735cda8b018811cec7",
+  "test_hashes": {
+    "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+    "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+    "tests/core/test_command_supervision.py": "sha256-pyast:v2:d5dd2814838a959a24b3bc32a9d271a347afcce86fe8d3057a021bf309f5ab71"
+  },
+  "created_at": "2026-12-24T14:25:03.795017+00:00",
+  "revision": 11,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:2b5d676c725508483c68a3f200bfb96bdae96bdfad58ba4cf098eb9d77038936",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:1e91ae3a2916e5ae115d11ab0f038db0be515c33278b1cd6cdfd3050b28d1f94"
+      },
+      "revised_at": "2026-12-24T14:25:12.058236+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-04a-expose-command-supervision.manifest.yaml -> manifests/136-04a-expose-command-supervision.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-04a-expose-command-supervision.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-04a-expose-command-supervision.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:2a204d1c18b0428ec02e8421e06811b18ae8ae3645d9b24322f0006ad604f880",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:1e91ae3a2916e5ae115d11ab0f038db0be515c33278b1cd6cdfd3050b28d1f94"
+      },
+      "revised_at": "2026-12-24T14:25:28.589249+00:00",
+      "reason": "Describe the correction of the exit race",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:c582ecda29cafdc761dc9268e630858e965c1860132457ae2794ca819cbe72ed",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:1e91ae3a2916e5ae115d11ab0f038db0be515c33278b1cd6cdfd3050b28d1f94"
+      },
+      "revised_at": "2026-12-24T14:35:32.841426+00:00",
+      "reason": "Implementation review: the outcome trusted files that the command can write; add tests",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_command_cannot_forge_a_proven_end",
+          "tests/core/test_command_supervision.py:test_command_cannot_forge_a_proven_end:kind=test_function",
+          "tests/core/test_command_supervision.py:test_command_that_empties_the_temporary_folder_keeps_its_exit_code",
+          "tests/core/test_command_supervision.py:test_command_that_empties_the_temporary_folder_keeps_its_exit_code:kind=test_function",
+          "tests/core/test_command_supervision.py:test_end_is_unproven_when_the_supervisor_is_stopped",
+          "tests/core/test_command_supervision.py:test_end_is_unproven_when_the_supervisor_is_stopped:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8c2522783347aeddf02a8208fe344fe92a900ca0f53a42093c811dc6a69d304f",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:3286ccf72c56343d21dd87673323892bc28cda8a6a7e7941540acd2cca7b818f"
+      },
+      "revised_at": "2026-12-24T14:52:46.241156+00:00",
+      "reason": "Second implementation review: close the start-up window and clear the inherited signal mask",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_blocked_signals_of_the_caller_do_not_protect_the_tree",
+          "tests/core/test_command_supervision.py:test_blocked_signals_of_the_caller_do_not_protect_the_tree:kind=test_function",
+          "tests/core/test_command_supervision.py:test_interruption_during_the_start_leaves_nothing_running",
+          "tests/core/test_command_supervision.py:test_interruption_during_the_start_leaves_nothing_running:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3475e1c7cc63c3de022f0894345a22dc6e70ed7c6cf73b3425a52fe07b365bb5",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:b646b52d03763314b564b774e5c189d315340c2716c8045d1c71ec8b3b6fa19d"
+      },
+      "revised_at": "2026-12-24T15:04:41.011137+00:00",
+      "reason": "Implementation review: a command must not make its supervisor report that nothing was started",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_command_cannot_interrupt_its_supervisor",
+          "tests/core/test_command_supervision.py:test_command_cannot_interrupt_its_supervisor:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ef417cb6bb396076bd1f70ae3e4fd7cfb46ed6149fe362ca8b0853576a61fd1f",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:6b6ca440de8610cb420f7b1cfbd168d1e8ac26d3f830697a86c946e0d0816751"
+      },
+      "revised_at": "2026-12-24T15:19:52.115017+00:00",
+      "reason": "Implementation review: the command must get exactly the given environment",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:c5c2ec444e28369cdb72c51537d78d65ff56412b565d67d8b99ac6248a77457a",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:be1de58347aa9f2117f6d6d474f9086088a1d233a6a3658342d7fdeb2ecf4040"
+      },
+      "revised_at": "2026-12-24T15:38:14.909175+00:00",
+      "reason": "Implementation review: hold back SIGTERM until the supervisor handles it",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_both_outputs_cannot_share_a_file",
+          "tests/core/test_command_supervision.py:test_both_outputs_cannot_share_a_file:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:fa119d956b4d13c43732693f233959baedfe59107a0a9b40e8e36769a3ddf01f",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:765080f170c42c4f1efc4944e0b1a43b1414ae63f355fabdf917748c082bf460"
+      },
+      "revised_at": "2026-12-25T03:08:45.328440+00:00",
+      "reason": "Report a malformed supervisor status as unproven and finish ending the tree when a signal handler raises",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_tree_ends_when_a_signal_handler_raises_during_its_end",
+          "tests/core/test_command_supervision.py:test_tree_ends_when_a_signal_handler_raises_during_its_end:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5f717ac5fd635da4544d5050d92e9fe98cb48c0a33abd0ece1011945551c5ded",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:ab6754bdfa61b4fd3d850d59fbdad9d83dd928ede6827b9c54a12957c9b3180c"
+      },
+      "revised_at": "2026-12-25T03:20:36.967357+00:00",
+      "reason": "Return output that the command made unreadable",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_output_that_the_command_made_unreadable_is_returned",
+          "tests/core/test_command_supervision.py:test_output_that_the_command_made_unreadable_is_returned:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6356578114ea5b2ff4fe0ae35864b7275423aaa033a0c3a037670983ace316c2",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_supervisor_without_procfs_children.py": "sha256-pyast:v2:b368cf04719d249fd64ad05e23ab856f4f31fe4c3790bc01ffc9d83e0a5bcbfd",
+        "tests/core/test_command_supervision.py": "sha256-pyast:v2:36f4edec64ba08685eff2e508e75a35887d82a55fc887c58b962d99ab779f432"
+      },
+      "revised_at": "2026-12-25T03:32:44.643506+00:00",
+      "reason": "Keep the start gate and the input apart when the caller has closed standard descriptors",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_command_supervision.py:test_caller_without_standard_streams_gets_the_same_result",
+          "tests/core/test_command_supervision.py:test_caller_without_standard_streams_gets_the_same_result:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T03:32:53.106846+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/core/test_command_supervision.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/test_command_supervision.py::test_command_that_cannot_start_is_not_started[directory]\nFAILED tests/core/test_command_supervision.py::test_command_that_cannot_start_is_not_started[null byte]\nFAILED tests/core/test_command_supervision.py::test_end_is_unproven_when_the_supervisor_is_killed[TERM]\nFAILED tests/core/test_command_supervision.py::test_end_is_unproven_when_the_supervisor_is_killed[KILL]\nFAILED tests/core/test_command_supervision.py::test_command_cannot_forge_a_proven_end[{\"returncode\": 0}-0]\nFAILED tests/core/test_command_supervision.py::test_command_cannot_forge_a_proven_end[{\"returncode\": 0}-1]\nFAILED tests/core/test_command_supervision.py::test_command_cannot_forge_a_proven_end[[]-0]\nFAILED tests/core/test_command_supervision.py::test_command_cannot_forge_a_proven_end[null-0]\nFAILED tests/core/test_command_supervision.py::test_command_cannot_interrupt_its_supervisor\nFAILED tests/core/test_command_supervision.py::test_end_is_unproven_when_the_supervisor_is_stopped\nFAILED tests/core/test_command_supervision.py::test_command_that_empties_the_temporary_folder_keeps_its_exit_code\nFAILED tests/core/test_command_supervision.py::test_unusable_request_is_refused[command0-1]\nFAILED tests/core/test_command_supervision.py::test_unusable_request_is_refused[true-1]\nFAILED tests/core/test_command_supervision.py::test_unusable_request_is_refused[command2-1]\nFAILED tests/core/test_command_supervision.py::test_unusable_request_is_refused[command3-0]\nFAILED tests/core/test_command_supervision.py::test_unusable_request_is_refused[command4--1]\nFAILED tests/core/test_command_supervision.py::test_unusable_request_is_refused[command5-nan]\nFAILED tests/core/test_command_supervision.py::test_platform_without_complete_supervision_is_refused\nFAILED tests/core/test_command_supervision.py::test_result_and_outcomes_are_fixed\n============================== 53 failed in 0.74s ==============================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/core/validation/test_test_command_execution.py tests/core/validation/test_supervisor_without_procfs_children.py -v",
+        "exit_code": 0,
+        "output_tail": "tests/core/validation/test_test_command_execution.py::test_supervisor_owns_descendants_without_global_proc_enumeration PASSED [ 15%]\ntests/core/validation/test_test_command_execution.py::test_test_command_environment_removes_ambient_pytest_addopts PASSED [ 20%]\ntests/core/validation/test_test_command_execution.py::test_run_test_command_converts_completed_process PASSED [ 25%]\ntests/core/validation/test_test_command_execution.py::test_missing_supervisor_status_fails_closed PASSED [ 30%]\ntests/core/validation/test_test_command_execution.py::test_required_descendant_ownership_fails_closed_when_unsupported PASSED [ 35%]\ntests/core/validation/test_test_command_execution.py::test_unavailable_procfs_fails_descendant_ownership PASSED [ 40%]\ntests/core/validation/test_test_command_execution.py::test_timeout_cleanup_failure_fails_closed PASSED [ 45%]\ntests/core/validation/test_test_command_execution.py::test_run_test_command_strips_pytest_addopts_from_subprocess_env PASSED [ 50%]\ntests/core/validation/test_test_command_execution.py::test_run_test_command_maps_timeout_to_exit_code_minus_one PASSED [ 55%]\ntests/core/validation/test_test_command_execution.py::test_run_test_command_maps_unexpected_exception_to_exit_code_minus_two PASSED [ 60%]\ntests/core/validation/test_test_command_execution.py::test_run_test_command_scopes_environment_overrides_to_child PASSED [ 65%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_descendants_of_a_finished_command_are_ended[complete] PASSED [ 70%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_descendants_of_a_finished_command_are_ended[vanishing] PASSED [ 75%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_descendants_of_a_terminated_command_are_ended PASSED [ 80%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_leftover_process_that_cannot_be_found_is_an_error[unreadable] PASSED [ 85%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_leftover_process_that_cannot_be_found_is_an_error[incomplete] PASSED [ 90%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_finished_command_with_a_leftover_that_cannot_be_found_is_an_error PASSED [ 95%]\ntests/core/validation/test_supervisor_without_procfs_children.py::test_command_without_leftovers_does_not_list_all_processes PASSED [100%]\n\n============================== 20 passed in 4.35s ==============================",
+        "classification": "not_red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-04a-expose-command-supervision.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.COMPLETED",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.COMPLETED:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.COMPLETED:of=CommandOutcome",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.COMPLETED:type=str",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.NOT_STARTED",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.NOT_STARTED:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.NOT_STARTED:of=CommandOutcome",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.NOT_STARTED:type=str",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.STOPPED",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.STOPPED:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.STOPPED:of=CommandOutcome",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.STOPPED:type=str",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.TIMED_OUT",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.TIMED_OUT:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.TIMED_OUT:of=CommandOutcome",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.TIMED_OUT:type=str",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.UNPROVEN",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.UNPROVEN:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.UNPROVEN:of=CommandOutcome",
+      "maid_runner/core/command_supervision.py:attribute:CommandOutcome.UNPROVEN:type=str",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.duration_seconds",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.duration_seconds:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.duration_seconds:of=SupervisedResult",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.duration_seconds:type=float",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.error",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.error:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.error:of=SupervisedResult",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.error:type=str | None",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.exit_code",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.exit_code:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.exit_code:of=SupervisedResult",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.exit_code:type=int | None",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.outcome",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.outcome:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.outcome:of=SupervisedResult",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.outcome:type=CommandOutcome",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stderr",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stderr:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stderr:of=SupervisedResult",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stderr:type=str",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stdout",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stdout:kind=attribute",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stdout:of=SupervisedResult",
+      "maid_runner/core/command_supervision.py:attribute:SupervisedResult.stdout:type=str",
+      "maid_runner/core/command_supervision.py:class:CommandOutcome",
+      "maid_runner/core/command_supervision.py:class:CommandOutcome:base=Enum",
+      "maid_runner/core/command_supervision.py:class:CommandOutcome:base=str",
+      "maid_runner/core/command_supervision.py:class:CommandOutcome:kind=class",
+      "maid_runner/core/command_supervision.py:class:SupervisedResult",
+      "maid_runner/core/command_supervision.py:class:SupervisedResult:kind=class",
+      "maid_runner/core/command_supervision.py:class:SupervisionUnavailableError",
+      "maid_runner/core/command_supervision.py:class:SupervisionUnavailableError:base=RuntimeError",
+      "maid_runner/core/command_supervision.py:class:SupervisionUnavailableError:kind=class",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=command:type=Sequence[str]:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=cwd:type=Path:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=environment:type=Mapping[str, str]:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=stderr_path:type=Path | None:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=stdin:type=str:default=\"\"",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=stdout_path:type=Path | None:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:arg=timeout:type=float:default=None",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:kind=function",
+      "maid_runner/core/command_supervision.py:function:run_supervised_command:returns=SupervisedResult",
+      "tests/core/test_command_supervision.py:test_blocked_signals_of_the_caller_do_not_protect_the_tree",
+      "tests/core/test_command_supervision.py:test_blocked_signals_of_the_caller_do_not_protect_the_tree:kind=test_function",
+      "tests/core/test_command_supervision.py:test_both_outputs_cannot_share_a_file",
+      "tests/core/test_command_supervision.py:test_both_outputs_cannot_share_a_file:kind=test_function",
+      "tests/core/test_command_supervision.py:test_caller_without_standard_streams_gets_the_same_result",
+      "tests/core/test_command_supervision.py:test_caller_without_standard_streams_gets_the_same_result:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_can_be_ended_before_it_starts",
+      "tests/core/test_command_supervision.py:test_command_can_be_ended_before_it_starts:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_cannot_forge_a_proven_end",
+      "tests/core/test_command_supervision.py:test_command_cannot_forge_a_proven_end:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_cannot_interrupt_its_supervisor",
+      "tests/core/test_command_supervision.py:test_command_cannot_interrupt_its_supervisor:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_killed_by_a_signal_is_completed_with_a_negative_code",
+      "tests/core/test_command_supervision.py:test_command_killed_by_a_signal_is_completed_with_a_negative_code:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_name_is_found_on_the_given_path",
+      "tests/core/test_command_supervision.py:test_command_name_is_found_on_the_given_path:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_that_cannot_start_is_not_started",
+      "tests/core/test_command_supervision.py:test_command_that_cannot_start_is_not_started:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_that_empties_the_temporary_folder_keeps_its_exit_code",
+      "tests/core/test_command_supervision.py:test_command_that_empties_the_temporary_folder_keeps_its_exit_code:kind=test_function",
+      "tests/core/test_command_supervision.py:test_command_without_input_reads_end_of_file",
+      "tests/core/test_command_supervision.py:test_command_without_input_reads_end_of_file:kind=test_function",
+      "tests/core/test_command_supervision.py:test_completed_command_returns_exit_code_and_separate_output",
+      "tests/core/test_command_supervision.py:test_completed_command_returns_exit_code_and_separate_output:kind=test_function",
+      "tests/core/test_command_supervision.py:test_descendants_left_behind_by_a_finished_command_are_ended",
+      "tests/core/test_command_supervision.py:test_descendants_left_behind_by_a_finished_command_are_ended:kind=test_function",
+      "tests/core/test_command_supervision.py:test_end_is_unproven_when_the_supervisor_is_killed",
+      "tests/core/test_command_supervision.py:test_end_is_unproven_when_the_supervisor_is_killed:kind=test_function",
+      "tests/core/test_command_supervision.py:test_end_is_unproven_when_the_supervisor_is_stopped",
+      "tests/core/test_command_supervision.py:test_end_is_unproven_when_the_supervisor_is_stopped:kind=test_function",
+      "tests/core/test_command_supervision.py:test_existing_output_file_is_never_overwritten",
+      "tests/core/test_command_supervision.py:test_existing_output_file_is_never_overwritten:kind=test_function",
+      "tests/core/test_command_supervision.py:test_files_in_the_working_directory_cannot_affect_the_supervision",
+      "tests/core/test_command_supervision.py:test_files_in_the_working_directory_cannot_affect_the_supervision:kind=test_function",
+      "tests/core/test_command_supervision.py:test_interruption_during_the_start_leaves_nothing_running",
+      "tests/core/test_command_supervision.py:test_interruption_during_the_start_leaves_nothing_running:kind=test_function",
+      "tests/core/test_command_supervision.py:test_large_input_and_output_pass_unchanged",
+      "tests/core/test_command_supervision.py:test_large_input_and_output_pass_unchanged:kind=test_function",
+      "tests/core/test_command_supervision.py:test_only_the_given_environment_reaches_the_command",
+      "tests/core/test_command_supervision.py:test_only_the_given_environment_reaches_the_command:kind=test_function",
+      "tests/core/test_command_supervision.py:test_output_files_are_private_and_filled_while_the_command_runs",
+      "tests/core/test_command_supervision.py:test_output_files_are_private_and_filled_while_the_command_runs:kind=test_function",
+      "tests/core/test_command_supervision.py:test_output_that_the_command_made_unreadable_is_returned",
+      "tests/core/test_command_supervision.py:test_output_that_the_command_made_unreadable_is_returned:kind=test_function",
+      "tests/core/test_command_supervision.py:test_platform_without_complete_supervision_is_refused",
+      "tests/core/test_command_supervision.py:test_platform_without_complete_supervision_is_refused:kind=test_function",
+      "tests/core/test_command_supervision.py:test_result_and_outcomes_are_fixed",
+      "tests/core/test_command_supervision.py:test_result_and_outcomes_are_fixed:kind=test_function",
+      "tests/core/test_command_supervision.py:test_stop_callback_that_never_asks_to_stop_changes_nothing",
+      "tests/core/test_command_supervision.py:test_stop_callback_that_never_asks_to_stop_changes_nothing:kind=test_function",
+      "tests/core/test_command_supervision.py:test_stop_request_ends_the_tree_early",
+      "tests/core/test_command_supervision.py:test_stop_request_ends_the_tree_early:kind=test_function",
+      "tests/core/test_command_supervision.py:test_timeout_ends_detached_descendants_and_keeps_partial_output",
+      "tests/core/test_command_supervision.py:test_timeout_ends_detached_descendants_and_keeps_partial_output:kind=test_function",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_a_signal_handler_raises",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_a_signal_handler_raises:kind=test_function",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_a_signal_handler_raises_during_its_end",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_a_signal_handler_raises_during_its_end:kind=test_function",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_the_calling_process_is_killed",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_the_calling_process_is_killed:kind=test_function",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_waiting_is_interrupted",
+      "tests/core/test_command_supervision.py:test_tree_ends_when_waiting_is_interrupted:kind=test_function",
+      "tests/core/test_command_supervision.py:test_undecodable_output_is_replaced",
+      "tests/core/test_command_supervision.py:test_undecodable_output_is_replaced:kind=test_function",
+      "tests/core/test_command_supervision.py:test_unusable_request_is_refused",
+      "tests/core/test_command_supervision.py:test_unusable_request_is_refused:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/command_supervision.py",
+        "tests/core/test_command_supervision.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "tests/core/validation/test_supervisor_without_procfs_children.py",
+        "tests/core/validation/test_test_command_execution.py"
+      ],
+      "scope": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/command_supervision.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "SupervisionUnavailableError",
+              "description": "This platform cannot prove that a process tree has ended.",
+              "bases": [
+                "RuntimeError"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "CommandOutcome",
+              "description": "How a supervised command ended.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "COMPLETED",
+              "description": "It exited or was killed by a signal that MAID did not send.",
+              "of": "CommandOutcome",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "TIMED_OUT",
+              "of": "CommandOutcome",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "STOPPED",
+              "description": "should_stop asked for it.",
+              "of": "CommandOutcome",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "NOT_STARTED",
+              "description": "Nothing of the command ran, for example because it does not exist.",
+              "of": "CommandOutcome",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "UNPROVEN",
+              "description": "It started, and processes of it may still run.",
+              "of": "CommandOutcome",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "SupervisedResult",
+              "description": "Frozen dataclass: what a supervised command did."
+            },
+            {
+              "kind": "attribute",
+              "name": "outcome",
+              "of": "SupervisedResult",
+              "type": "CommandOutcome"
+            },
+            {
+              "kind": "attribute",
+              "name": "exit_code",
+              "description": "Set only for COMPLETED. Negative after a signal.",
+              "of": "SupervisedResult",
+              "type": "int | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "stdout",
+              "of": "SupervisedResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "stderr",
+              "of": "SupervisedResult",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "duration_seconds",
+              "of": "SupervisedResult",
+              "type": "float"
+            },
+            {
+              "kind": "attribute",
+              "name": "error",
+              "description": "Set only for NOT_STARTED and UNPROVEN. Defaults to None.",
+              "of": "SupervisedResult",
+              "type": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "run_supervised_command",
+              "description": "Runs a command and returns after its whole process tree has ended, except for the outcome UNPROVEN. All arguments but command are keyword-only. Raises SupervisionUnavailableError without complete supervision, ValueError for an empty command, a text command, a word or a part of the environment that is not text, one path for both outputs, input that is not valid Unicode, or a timeout that is not positive and finite, FileExistsError for an existing output file, and OSError if one cannot be created.",
+              "args": [
+                {
+                  "name": "command",
+                  "type": "Sequence[str]"
+                },
+                {
+                  "name": "cwd",
+                  "type": "Path"
+                },
+                {
+                  "name": "environment",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "timeout",
+                  "type": "float"
+                },
+                {
+                  "name": "stdin",
+                  "type": "str",
+                  "default": "\"\""
+                },
+                {
+                  "name": "stdout_path",
+                  "type": "Path | None",
+                  "default": "None"
+                },
+                {
+                  "name": "stderr_path",
+                  "type": "Path | None",
+                  "default": "None"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "SupervisedResult"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_command_supervision.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_completed_command_returns_exit_code_and_separate_output"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_killed_by_a_signal_is_completed_with_a_negative_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_large_input_and_output_pass_unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_caller_without_standard_streams_gets_the_same_result"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_without_input_reads_end_of_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_undecodable_output_is_replaced"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_the_given_environment_reaches_the_command"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_name_is_found_on_the_given_path"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_in_the_working_directory_cannot_affect_the_supervision"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeout_ends_detached_descendants_and_keeps_partial_output"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_descendants_left_behind_by_a_finished_command_are_ended"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_request_ends_the_tree_early"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_callback_that_never_asks_to_stop_changes_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tree_ends_when_waiting_is_interrupted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tree_ends_when_a_signal_handler_raises"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tree_ends_when_a_signal_handler_raises_during_its_end"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_can_be_ended_before_it_starts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interruption_during_the_start_leaves_nothing_running"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_blocked_signals_of_the_caller_do_not_protect_the_tree"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tree_ends_when_the_calling_process_is_killed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_output_files_are_private_and_filled_while_the_command_runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_output_that_the_command_made_unreadable_is_returned"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_output_file_is_never_overwritten"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_both_outputs_cannot_share_a_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_cannot_start_is_not_started"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_end_is_unproven_when_the_supervisor_is_killed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_cannot_forge_a_proven_end"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_cannot_interrupt_its_supervisor"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_end_is_unproven_when_the_supervisor_is_stopped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_empties_the_temporary_folder_keeps_its_exit_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusable_request_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_platform_without_complete_supervision_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_result_and_outcomes_are_fixed"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/core/validation/test_test_command_execution.py",
+        "tests/core/validation/test_supervisor_without_procfs_children.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_test_command_execution.py",
+          "reason": "Add the optional --owner arguments to the private supervisor program and a grace period to the tree termination."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_command_supervision.py",
+      "tests/core/validation/test_supervisor_without_procfs_children.py",
+      "tests/core/validation/test_test_command_execution.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/core/test_command_supervision.py -v",
+      "uv run python -m pytest tests/core/validation/test_test_command_execution.py tests/core/validation/test_supervisor_without_procfs_children.py -v",
+      "uv run maid validate manifests/136-04a-expose-command-supervision.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
