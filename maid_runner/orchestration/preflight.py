@@ -103,10 +103,13 @@ def run_preflight(
             f"skills are missing: {', '.join(missing)}. Install them with maid init, "
             "commit them, and start again."
         )
+    # A project that starts with MAID has no manifest yet, which maid refuses by default.
+    has_manifests = any((workspace.path / "manifests").glob("*.manifest.yaml"))
+    empty = () if has_manifests else ("--allow-empty",)
     return report(
         failure(
             (
-                maid_command(settings, "validate"),
+                maid_command(settings, "validate", *empty),
                 *settings.checks,
                 maid_command(settings, "test"),
             )

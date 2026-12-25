@@ -1,12 +1,12 @@
 {
   "manifest_path": "manifests/136-06-prepare-run-workspace.manifest.yaml",
-  "manifest_hash": "sha256-contract:b655b5cb1f0104894aa5b5aac6086d77752f151f3d44288ed46c7dddb88f54d7",
+  "manifest_hash": "sha256-contract:420695b82ad8cf49498b3c020669d59232f1b5588c00b74ec061b36c9b097f93",
   "test_hashes": {
     "tests/orchestration/test_workspace.py": "sha256-pyast:v2:bb9e748ee4d5907357737d8dd5bcea7acbbe1633f494c1816385c496e414e4bd",
-    "tests/orchestration/test_preflight.py": "sha256-pyast:v2:6a743057d15e93ce7824bb6343e830ffaa6abe44ff5d7150cbcb60ca8d898288"
+    "tests/orchestration/test_preflight.py": "sha256-pyast:v2:6c23c6d6f21c23ccec2e14410c01b1f356345ce9e16cbbfca21fcc625c55ac30"
   },
   "created_at": "2026-12-25T04:09:20.625063+00:00",
-  "revision": 6,
+  "revision": 7,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:7992d4c706c8e525b0043d9b5cb586cef3c25dfe60097812a8a1580ce7e45390",
@@ -119,16 +119,37 @@
         "validate_commands_added": [],
         "validate_commands_removed": []
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b655b5cb1f0104894aa5b5aac6086d77752f151f3d44288ed46c7dddb88f54d7",
+      "prior_test_hashes": {
+        "tests/orchestration/test_workspace.py": "sha256-pyast:v2:bb9e748ee4d5907357737d8dd5bcea7acbbe1633f494c1816385c496e414e4bd",
+        "tests/orchestration/test_preflight.py": "sha256-pyast:v2:6a743057d15e93ce7824bb6343e830ffaa6abe44ff5d7150cbcb60ca8d898288"
+      },
+      "revised_at": "2026-12-25T07:29:26.013039+00:00",
+      "reason": "A project without manifests could not start a run, found in a live trial",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_preflight.py:test_project_without_manifests_is_a_good_base",
+          "tests/orchestration/test_preflight.py:test_project_without_manifests_is_a_good_base:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
     }
   ],
   "red_evidence": {
     "red": true,
-    "captured_at": "2026-12-25T05:02:58.034287+00:00",
+    "captured_at": "2026-12-25T07:29:36.584932+00:00",
     "commands": [
       {
         "command": "uv run python -m pytest tests/orchestration/test_workspace.py tests/orchestration/test_preflight.py -q",
         "exit_code": 1,
-        "output_tail": "ERROR tests/orchestration/test_workspace.py::test_hook_framework_commits_only_on_the_run_branch\nERROR tests/orchestration/test_preflight.py::test_good_base_passes_in_order_and_keeps_all_output\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[setup-ran0]\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[validate-ran1]\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[check-ran2]\nERROR tests/orchestration/test_preflight.py::test_first_failure_stops_preflight[test-ran3]\nERROR tests/orchestration/test_preflight.py::test_command_that_changes_tracked_or_new_files_is_a_problem\nERROR tests/orchestration/test_preflight.py::test_gate_that_changes_files_or_commits_is_noticed[validate]\nERROR tests/orchestration/test_preflight.py::test_gate_that_changes_files_or_commits_is_noticed[test]\nERROR tests/orchestration/test_preflight.py::test_gate_that_commits_is_an_error[validate]\nERROR tests/orchestration/test_preflight.py::test_gate_that_commits_is_an_error[test]\nERROR tests/orchestration/test_preflight.py::test_setup_stops_at_its_first_failure_and_can_install_skills\nERROR tests/orchestration/test_preflight.py::test_skills_are_checked_after_setup\nERROR tests/orchestration/test_preflight.py::test_unreadable_file_of_a_command_is_a_problem\nERROR tests/orchestration/test_preflight.py::test_command_that_commits_is_an_error\nERROR tests/orchestration/test_preflight.py::test_missing_skills_are_named_before_any_gate\nERROR tests/orchestration/test_preflight.py::test_missing_tool_is_a_problem\nERROR tests/orchestration/test_preflight.py::test_slow_command_is_ended - Mod...\nERROR tests/orchestration/test_preflight.py::test_stop_request_ends_preflight\n40 failed, 54 errors in 1.53s",
+        "output_tail": "preflight = <function preflight.<locals>.run at 0xffffbbf3dee0>\n\n    @linux_only\n    def test_project_without_manifests_is_a_good_base(tmp_path, project, preflight):\n        (project / \"manifests/first.manifest.yaml\").unlink()\n        (project / \"manifests/drafts\").mkdir()\n        (project / \"manifests/drafts/idea.manifest.yaml\").write_text(\"goal: x\\n\")\n    \n        assert preflight().problem is None\n    \n>       assert _log(tmp_path) == [\"validate --allow-empty\", \"test\"]\nE       AssertionError: assert ['validate', 'test'] == ['validate --...mpty', 'test']\nE         \nE         At index 0 diff: 'validate' != 'validate --allow-empty'\nE         Use -v to get more diff\n\ntests/orchestration/test_preflight.py:122: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_preflight.py::test_project_without_manifests_is_a_good_base\n1 failed, 94 passed in 7.00s",
         "classification": "red"
       },
       {
@@ -340,6 +361,8 @@
       "tests/orchestration/test_preflight.py:test_missing_tool_is_a_problem:kind=test_function",
       "tests/orchestration/test_preflight.py:test_misunderstood_settings_are_refused",
       "tests/orchestration/test_preflight.py:test_misunderstood_settings_are_refused:kind=test_function",
+      "tests/orchestration/test_preflight.py:test_project_without_manifests_is_a_good_base",
+      "tests/orchestration/test_preflight.py:test_project_without_manifests_is_a_good_base:kind=test_function",
       "tests/orchestration/test_preflight.py:test_settings_are_read_from_the_project_config",
       "tests/orchestration/test_preflight.py:test_settings_are_read_from_the_project_config:kind=test_function",
       "tests/orchestration/test_preflight.py:test_setup_stops_at_its_first_failure_and_can_install_skills",
@@ -978,6 +1001,10 @@
             {
               "kind": "test_function",
               "name": "test_good_base_passes_in_order_and_keeps_all_output"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_project_without_manifests_is_a_good_base"
             },
             {
               "kind": "test_function",

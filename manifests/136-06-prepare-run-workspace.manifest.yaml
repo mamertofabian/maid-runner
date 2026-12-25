@@ -60,6 +60,8 @@ description: |
   Preflight.
   - Order: setup commands, skills, maid validate, project checks, maid test. The cheap ones come
     first. A skill can be installed by setup, but must not leave the worktree changed.
+  - A project that starts with MAID has no active manifest yet. maid validate then gets --allow-empty,
+    because it refuses an empty set by default. Drafts do not count.
   - The skills are maid-planner, maid-plan-review, maid-implementer and maid-implementation-review, as
     .<agent>/skills/<name>/SKILL.md for each agent CLI in use. Sessions cannot call skills, but role
     prompts tell them to read these files.
@@ -413,6 +415,8 @@ files:
     - kind: test_function
       name: test_good_base_passes_in_order_and_keeps_all_output
     - kind: test_function
+      name: test_project_without_manifests_is_a_good_base
+    - kind: test_function
       name: test_first_failure_stops_preflight
     - kind: test_function
       name: test_command_that_changes_tracked_or_new_files_is_a_problem
@@ -463,7 +467,7 @@ validate:
 - uv run maid validate manifests/136-06-prepare-run-workspace.manifest.yaml --mode behavioral --quiet
 outcome:
   status: completed
-  completed_at: '2026-12-25T05:20:30Z'
+  completed_at: '2026-12-25T07:43:53Z'
   summary: Added git_commands.py, workspace.py, driver_commands.py and preflight.py. A run gets its own branch and worktree, commits hold exactly the given files, and preflight checks the untouched base.
   rationale: Hooks always run, because the rules of the person apply to a run too. A commit that a hook refused or changed is taken back with a mixed reset, so that every file stays as it is and the shared stash is not used.
   agent:
@@ -494,6 +498,14 @@ outcome:
     - xdist
     paths:
     - tests/conftest.py
+  - lesson_type: test-realism
+    summary: A stand-in for a tool accepts what the real tool refuses. maid validate refuses a project without manifests, and only a trial with the real command in a new project showed it.
+    tags:
+    - test-doubles
+    - preflight
+    paths:
+    - maid_runner/orchestration/preflight.py
+    - tests/orchestration/test_preflight.py
   review_notes:
   - source: plan_review
     severity: needs_changes
@@ -510,6 +522,12 @@ outcome:
   - source: coordinator
     severity: info
     summary: Commands use the maid of the driver unless orchestration.maid names another call. In this repository it must be uv run maid, so that the changed code checks itself.
+  - source: live_trial
+    severity: needs_changes
+    summary: A trial of maid run in a newly set up project was blocked, because maid validate refuses an empty set of manifests. Lock revision 7 passes --allow-empty then. The failing test was recorded before the fix.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of revision 7: no blocking findings. Manifests that were never committed are missing in the worktree and are not noticed by preflight, only by the note of maid run start.'
   validation:
   - command:
     - uv
@@ -521,7 +539,7 @@ outcome:
     - tests/orchestration/test_preflight.py
     - -q
     status: passed
-    summary: 94 passed, also in 8 copies at the same time. Red evidence at lock revision 6 is 40 failed and 54 errors, because fixtures import the missing module.
+    summary: 95 passed. Red evidence at lock revision 7 is 1 failed and 94 passed, because the change was made after the first commit of this contract. At revision 6 it was 40 failed and 54 errors, because fixtures imported the missing module.
   - command:
     - uv
     - run
@@ -541,4 +559,4 @@ outcome:
     - maid
     - test
     status: passed
-    summary: All commands of the active manifests passed at lock revision 6.
+    summary: All commands of the active manifests passed at lock revision 7.

@@ -45,6 +45,8 @@ def project(tmp_path, monkeypatch):
     _git(main, "config", "user.name", "Test")
     _git(main, "config", "user.email", "test@example.com")
     (main / ".gitignore").write_text("*.tmp\n")
+    (main / "manifests").mkdir()
+    (main / "manifests/first.manifest.yaml").write_text("goal: x\n")
     for skill in SKILLS:
         path = main / ".claude" / "skills" / skill / "SKILL.md"
         path.parent.mkdir(parents=True)
@@ -107,6 +109,17 @@ def test_good_base_passes_in_order_and_keeps_all_output(tmp_path, preflight):
     assert (record.outcome.value, record.duration_seconds > 0) == ("completed", True)
     assert (tmp_path / "record" / "02.txt").read_text() == "maid validate output\n"
     assert len(list((tmp_path / "record").iterdir())) == 8
+
+
+@linux_only
+def test_project_without_manifests_is_a_good_base(tmp_path, project, preflight):
+    (project / "manifests/first.manifest.yaml").unlink()
+    (project / "manifests/drafts").mkdir()
+    (project / "manifests/drafts/idea.manifest.yaml").write_text("goal: x\n")
+
+    assert preflight().problem is None
+
+    assert _log(tmp_path) == ["validate --allow-empty", "test"]
 
 
 @linux_only
