@@ -139,6 +139,7 @@ def build_parser() -> argparse.ArgumentParser:
     _register_feedback_parser(sub)
     _register_enrich_parser(sub)
     _register_evaluate_parser(sub)
+    _register_run_parser(sub)
     _register_benchmark_parser(sub)
     _register_incident_parser(sub)
     _register_daemon_parser(sub)
@@ -1352,6 +1353,58 @@ def _register_evaluate_parser(sub: argparse._SubParsersAction) -> None:
     )
 
 
+def _register_run_parser(sub: argparse._SubParsersAction) -> None:
+    p = sub.add_parser(
+        "run",
+        help="Plan a task with agent CLIs until its contracts are approved",
+        description=(
+            "Turn an idea into reviewed draft manifests. A run works in its own git "
+            "worktree and stops whenever it needs you. Implementation of an approved "
+            "plan is not available yet."
+        ),
+    )
+    rsub = p.add_subparsers(dest="run_command", metavar="<action>")
+
+    def action(name: str, text: str, run_id: bool = True) -> argparse.ArgumentParser:
+        parser = rsub.add_parser(name, help=text, description=text)
+        if run_id:
+            parser.add_argument("run_id", help="ID of the run")
+        return parser
+
+    def limits(parser: argparse.ArgumentParser) -> None:
+        parser.add_argument("--max-sessions", type=int, help="Most agent sessions")
+        parser.add_argument("--max-minutes", type=int, help="Most minutes of work")
+        parser.add_argument(
+            "--max-cost", type=float, help="Most cost that the agents report"
+        )
+
+    start = action("start", "Create a run and plan it", run_id=False)
+    start.add_argument("task", nargs="?", help="What to build or fix")
+    start.add_argument("--from-file", help="Read the task from a file")
+    limits(start)
+    answer = action("answer", "Answer the questions of the planner")
+    answer.add_argument("answer", nargs="?", help="The answer")
+    answer.add_argument("--from-file", help="Read the answer from a file")
+    show = action("show", "Show the plan that waits for approval or was approved")
+    show.add_argument("--json", action="store_true", help="Print JSON")
+    approve = action("approve", "Read and approve the plan in your own terminal")
+    approve.add_argument(
+        "--allow-commits",
+        action="store_true",
+        help="Let the run commit on its own branch without asking again",
+    )
+    reject = action("reject", "Send the plan back to the planner")
+    reject.add_argument("--feedback", required=True, help="What must change")
+    status = action("status", "Show one run, or list all runs", run_id=False)
+    status.add_argument("run_id", nargs="?", help="ID of the run")
+    status.add_argument("--json", action="store_true", help="Print JSON")
+    action("accept", "Permit the commit that the run waits for, in your own terminal")
+    resume = action("resume", "Continue a stopped or blocked run")
+    resume.add_argument("--feedback", help="Tell the planner what to do differently")
+    limits(resume)
+    action("cancel", "End a run and keep its branch, worktree and records")
+
+
 def _add_enrich_common_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--index",
@@ -1910,6 +1963,7 @@ def main(argv: list[str] | None = None) -> int:
         "feedback": "_cmd_feedback",
         "enrich": "_cmd_enrich",
         "evaluate": "_cmd_evaluate",
+        "run": "_cmd_run",
         "benchmark": "_cmd_benchmark",
         "incident": "_cmd_incident",
         "daemon": "_cmd_daemon",
@@ -1951,6 +2005,7 @@ def main(argv: list[str] | None = None) -> int:
         feedback as feedback_mod,
         enrich as enrich_mod,
         evaluate as evaluate_mod,
+        run as run_mod,
         benchmark as benchmark_mod,
         incident as incident_mod,
         daemon as daemon_mod,
@@ -1986,6 +2041,7 @@ def main(argv: list[str] | None = None) -> int:
         "_cmd_feedback": feedback_mod.cmd_feedback,
         "_cmd_enrich": enrich_mod.cmd_enrich,
         "_cmd_evaluate": evaluate_mod.cmd_evaluate,
+        "_cmd_run": run_mod.cmd_run,
         "_cmd_benchmark": benchmark_mod.cmd_benchmark,
         "_cmd_incident": incident_mod.cmd_incident,
         "_cmd_daemon": daemon_mod.cmd_daemon,

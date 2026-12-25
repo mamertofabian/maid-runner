@@ -1,0 +1,298 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Give people the maid run commands up to the committed, approved drafts
+type: feature
+created: '2026-12-25T08:31:09Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - cli
+  - approval
+description: |
+  Child 136-09 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "What the
+  person does" and "Approval" in docs/plans/orchestrated-maid-runs.md. The actions are in 136-09a. This child
+  adds the commands, what they print, the typed confirmation and the terminal check.
+
+  Commands: start, answer, show, approve, reject, status, accept, resume and cancel, below maid run.
+
+  - start, answer, approve, reject, accept and resume do their action, then work until the person is needed and
+    print where the run is and what to do next. While working they print each step.
+  - approve prints the plan, asks for the typed word approve, and records exactly what it printed. If the plan
+    changes before the word is typed, nothing is approved. Commits are permitted with --allow-commits only, so
+    that the permission is visible in the call and in the text.
+  - approve and accept need a terminal for input and output, and refuse where MAID_RUN_SESSION is set before
+    they ask. So does resume with feedback or a limit, because both grant more work. What was typed before the
+    prompt does not count. Ctrl-C or the end of input at the prompt does nothing.
+  - accept says what it permits: one commit of the approved manifests on the branch of the run.
+  - accept asks for nothing if the run waits for nothing that could be accepted.
+  - show prints the plan that waits for approval, or the approved one with who approved it, when and where. If a draft was edited since the review it
+    refuses, because the text would not be what was reviewed.
+  - The text of a plan has a line for every value of every contract and of the epic. The fields without an own
+    place, such as supersedes and removed_artifacts, are listed as they are written. --json holds the contracts.
+  - Each item of validate is one command, as MAID runs it.
+  - status lists all runs or shows one. show and status take --json. Text and JSON come from the same data.
+  - Agents write most of the shown text. Control, format and line separator characters are printed as their
+    code. Every line after the first starts with a bar, which no line of MAID does. Errors, progress lines, file
+    names and questions pass the same function.
+  - The first Ctrl-C, SIGTERM or SIGHUP asks the driver to stop. It ends the agent and keeps the run. A second
+    Ctrl-C ends the program at once, without a traceback.
+  - Output that nobody reads any more, as with maid run start ... | head, does not stop the work of a run.
+    Characters that the terminal does not know are printed as their code.
+  - Exit code 0 means done or waiting for the person, 1 blocked, stopped, cancelled while working or refused,
+    also for an unusable value and for an approved run whose drafts are not committed. 2 means that no command was given or argparse refused the call.
+  - A cost that an agent does not report is shown as unknown and not as zero.
+  - The modules of maid_runner.orchestration are imported only when maid run is called.
+
+  Limits.
+  - An approved run with committed drafts ends there for now. The output says so and names the skill that
+    implements drafts.
+  - A terminal wraps long lines, and the rest of a line then starts without a bar.
+  - The typed confirmation stops accidental approval. A process of the same user could open a terminal itself.
+temptations:
+- risk: Build the text of the approval from other data than what is recorded.
+  instead: Render the Approval object and record that same object.
+- risk: Name the parts of a contract that the text leaves out from a fixed list.
+  instead: Count a part as shown only where the text is made. Everything else is listed.
+- risk: Offer --yes to skip the confirmation.
+  instead: Tests use a real pseudo-terminal.
+- risk: Print agent text as it is.
+  instead: Escape it in one place that every value passes.
+- risk: Import orchestration in _main.py.
+  instead: Import it inside the handler, so that other commands do not load it.
+files:
+  create:
+  - path: maid_runner/orchestration/run_view.py
+    artifacts:
+    - kind: function
+      name: describe_plan
+      args:
+      - name: approval
+        type: Approval
+      - name: driver
+        type: DriverSettings
+      - name: remarks
+        type: Iterable[str]
+        default: ()
+      returns: dict[str, Any]
+      description: Everything that an approval covers, as plain JSON values, with the whole contracts.
+    - kind: function
+      name: describe_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: dict[str, Any]
+      description: Where a run is and what it needs, as plain JSON values. RunStoreError if it cannot be read.
+    - kind: function
+      name: render_plan
+      args:
+      - name: plan
+        type: Mapping[str, Any]
+      returns: str
+      description: The text of describe_plan.
+    - kind: function
+      name: render_run
+      args:
+      - name: run
+        type: Mapping[str, Any]
+      returns: str
+      description: The text of describe_run.
+    - kind: function
+      name: plain_text
+      args:
+      - name: value
+        type: Any
+      - name: indent
+        type: str
+        default: '''  '''
+      returns: str
+      description: The text with control and format characters as codes. Later lines start with indent and a bar.
+  - path: maid_runner/cli/commands/run.py
+    artifacts:
+    - kind: function
+      name: cmd_run
+      args:
+      - name: args
+        type: argparse.Namespace
+      returns: int
+      description: Runs maid run and returns the exit code.
+  - path: tests/orchestration/test_run_cmd.py
+    artifacts:
+    - kind: test_function
+      name: test_start_plans_and_says_what_to_do_next
+    - kind: test_function
+      name: test_task_can_come_from_a_file
+    - kind: test_function
+      name: test_questions_are_shown_and_answered
+    - kind: test_function
+      name: test_rejected_plan_is_planned_again
+    - kind: test_function
+      name: test_show_holds_everything_that_is_approved
+    - kind: test_function
+      name: test_plan_text_cannot_disguise_itself
+    - kind: test_function
+      name: test_no_text_of_an_agent_looks_like_a_line_of_maid
+    - kind: test_function
+      name: test_names_of_files_and_questions_are_shown_safely
+    - kind: test_function
+      name: test_progress_is_shown_safely
+    - kind: test_function
+      name: test_plan_with_all_parts_is_described
+    - kind: test_function
+      name: test_unusual_artifacts_are_shown_completely
+    - kind: test_function
+      name: test_plain_text_keeps_one_line_as_it_is
+    - kind: test_function
+      name: test_status_lists_runs_and_shows_one
+    - kind: test_function
+      name: test_status_without_runs
+    - kind: test_function
+      name: test_unknown_cost_is_shown_as_unknown
+    - kind: test_function
+      name: test_interrupted_start_is_shown_with_what_is_known
+    - kind: test_function
+      name: test_status_tells_that_a_driver_is_working
+    - kind: test_function
+      name: test_decisions_need_the_terminal_of_a_person
+    - kind: test_function
+      name: test_plan_that_changes_after_it_was_printed_is_not_approved
+    - kind: test_function
+      name: test_only_the_word_after_the_prompt_confirms
+    - kind: test_function
+      name: test_nothing_is_asked_if_nothing_can_be_accepted
+    - kind: test_function
+      name: test_plan_must_be_printed_on_the_terminal
+    - kind: test_function
+      name: test_agent_session_can_only_look
+    - kind: test_function
+      name: test_approval_without_commits_stops_until_it_is_accepted
+    - kind: test_function
+      name: test_approval_that_is_stopped_before_the_commit_is_unfinished
+    - kind: test_function
+      name: test_approval_with_commits_commits_the_drafts
+    - kind: test_function
+      name: test_edited_draft_is_not_shown_as_the_reviewed_plan
+    - kind: test_function
+      name: test_blocked_run_says_why_and_how_to_go_on
+    - kind: test_function
+      name: test_higher_limit_keeps_the_other_limits
+    - kind: test_function
+      name: test_signal_stops_the_agent_and_keeps_the_run
+    - kind: test_function
+      name: test_reader_that_goes_away_does_not_stop_the_run
+    - kind: test_function
+      name: test_characters_that_a_terminal_does_not_know_are_escaped
+    - kind: test_function
+      name: test_resume_shows_that_the_base_is_checked
+    - kind: test_function
+      name: test_run_that_is_cancelled_meanwhile_is_not_a_success
+    - kind: test_function
+      name: test_interrupt_ends_without_a_traceback
+    - kind: test_function
+      name: test_cancelled_run_keeps_its_files
+    - kind: test_function
+      name: test_wrong_calls_are_explained
+    - kind: test_function
+      name: test_other_commands_do_not_load_the_orchestration
+    - kind: test_function
+      name: test_run_is_listed_in_the_help
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: Register the run command and its options.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/run_person.py
+  - maid_runner/orchestration/agent_session.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/planning.py
+  - maid_runner/orchestration/run_control.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_run_cmd.py -q
+- uv run maid validate manifests/136-09-maid-run-commands.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T09:15:31Z'
+  summary: Added the maid run commands start, answer, show, approve, reject, status, accept, resume and cancel. A person sees every value of the contracts, and approves them with a typed word in a terminal.
+  rationale: The text of an approval is made from the same object that is recorded, so what was read is what was approved. Agents write most of that text, so all of it passes one function that makes control characters visible and marks later lines.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: approval
+    summary: A text that must show everything needs to record which parts it really printed, and list all the others. A fixed list of handled keys hid the base classes of a class that also had arguments.
+    tags:
+    - approval
+    - cli
+    paths:
+    - maid_runner/orchestration/run_view.py
+  - lesson_type: failure-handling
+    summary: Progress output must not decide over the work. A closed pipe, as with head, raised inside the stop check of the driver and ended the session of the agent.
+    tags:
+    - cli
+    - signals
+    paths:
+    - maid_runner/cli/commands/run.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: needs_changes
+    summary: A review of a first version, before this lock was made, found that some valid shapes of an artifact were not shown completely, and that a closed pipe blocked the run. Both were fixed with tests, with most of the smaller remarks, and the contract was then locked anew.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of lock revision 2: no blocking findings.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Open: with a closed pipe the exit code of a fast run can be 1 although the run waits for the person; an unknown section below files would be missing in the text, which the schema check prevents today; resume accepts a changed limit that does not solve the block; status with a closed standard output exits 2; next steps always say maid, also where MAID is started with uv run maid, and do not name --allow-commits; a first Ctrl-C can be lost in the milliseconds between the two parts of resume.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Test gaps: a real second Ctrl-C and a terminal that is closed while a session runs were checked by the reviewer by hand and have no test.'
+  - source: implementation_review
+    severity: advisory
+    summary: 'The named limit about wrapped lines holds: text padded with spaces to the width of the terminal can add a line that looks like one of MAID. It cannot remove a real line.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_run_cmd.py
+    - -q
+    status: passed
+    summary: 45 passed. Red evidence at lock revision 2 is 27 failed and 18 errors, because the command and the module are missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2.

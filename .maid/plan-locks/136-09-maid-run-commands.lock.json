@@ -1,0 +1,480 @@
+{
+  "manifest_path": "manifests/136-09-maid-run-commands.manifest.yaml",
+  "manifest_hash": "sha256-contract:e61835882f7f7df60578c7e7fc1d4c5a467853fd8235280bda23cbbb69d77a76",
+  "test_hashes": {
+    "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:980e329a572058b3f29907521acbd14b623355cb0f6e8a6ce01e684a7d01dda9"
+  },
+  "created_at": "2026-12-25T08:31:02.091855+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:6c0d5af9877796b712116649c782ec53217099be332958e715bec6e2ac32ca8d",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:980e329a572058b3f29907521acbd14b623355cb0f6e8a6ce01e684a7d01dda9"
+      },
+      "revised_at": "2026-12-25T08:31:09.583804+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-09-maid-run-commands.manifest.yaml -> manifests/136-09-maid-run-commands.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-09-maid-run-commands.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-09-maid-run-commands.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T08:31:18.372187+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_cmd.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_run_cmd.py::test_run_is_listed_in_the_help - ...\nERROR tests/orchestration/test_run_cmd.py::test_rejected_plan_is_planned_again\nERROR tests/orchestration/test_run_cmd.py::test_status_lists_runs_and_shows_one\nERROR tests/orchestration/test_run_cmd.py::test_status_tells_that_a_driver_is_working\nERROR tests/orchestration/test_run_cmd.py::test_decisions_need_the_terminal_of_a_person[approve]\nERROR tests/orchestration/test_run_cmd.py::test_decisions_need_the_terminal_of_a_person[accept]\nERROR tests/orchestration/test_run_cmd.py::test_plan_that_changes_after_it_was_printed_is_not_approved\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys0]\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys1]\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys2]\nERROR tests/orchestration/test_run_cmd.py::test_nothing_is_asked_if_nothing_can_be_accepted\nERROR tests/orchestration/test_run_cmd.py::test_plan_must_be_printed_on_the_terminal\nERROR tests/orchestration/test_run_cmd.py::test_agent_session_can_only_look\nERROR tests/orchestration/test_run_cmd.py::test_approval_without_commits_stops_until_it_is_accepted\nERROR tests/orchestration/test_run_cmd.py::test_approval_that_is_stopped_before_the_commit_is_unfinished\nERROR tests/orchestration/test_run_cmd.py::test_approval_with_commits_commits_the_drafts\nERROR tests/orchestration/test_run_cmd.py::test_edited_draft_is_not_shown_as_the_reviewed_plan\nERROR tests/orchestration/test_run_cmd.py::test_characters_that_a_terminal_does_not_know_are_escaped\nERROR tests/orchestration/test_run_cmd.py::test_cancelled_run_keeps_its_files\n27 failed, 18 errors in 4.99s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-09-maid-run-commands.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/run.py:function:cmd_run",
+      "maid_runner/cli/commands/run.py:function:cmd_run:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/run.py:function:cmd_run:kind=function",
+      "maid_runner/cli/commands/run.py:function:cmd_run:returns=int",
+      "maid_runner/orchestration/run_view.py:function:describe_plan",
+      "maid_runner/orchestration/run_view.py:function:describe_plan:arg=approval:type=Approval:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_plan:arg=driver:type=DriverSettings:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_plan:arg=remarks:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/run_view.py:function:describe_plan:kind=function",
+      "maid_runner/orchestration/run_view.py:function:describe_plan:returns=dict[str, Any]",
+      "maid_runner/orchestration/run_view.py:function:describe_run",
+      "maid_runner/orchestration/run_view.py:function:describe_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_run:kind=function",
+      "maid_runner/orchestration/run_view.py:function:describe_run:returns=dict[str, Any]",
+      "maid_runner/orchestration/run_view.py:function:plain_text",
+      "maid_runner/orchestration/run_view.py:function:plain_text:arg=indent:type=str:default='  '",
+      "maid_runner/orchestration/run_view.py:function:plain_text:arg=value:type=Any:default=None",
+      "maid_runner/orchestration/run_view.py:function:plain_text:kind=function",
+      "maid_runner/orchestration/run_view.py:function:plain_text:returns=str",
+      "maid_runner/orchestration/run_view.py:function:render_plan",
+      "maid_runner/orchestration/run_view.py:function:render_plan:arg=plan:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/run_view.py:function:render_plan:kind=function",
+      "maid_runner/orchestration/run_view.py:function:render_plan:returns=str",
+      "maid_runner/orchestration/run_view.py:function:render_run",
+      "maid_runner/orchestration/run_view.py:function:render_run:arg=run:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/run_view.py:function:render_run:kind=function",
+      "maid_runner/orchestration/run_view.py:function:render_run:returns=str",
+      "tests/orchestration/test_run_cmd.py:test_agent_session_can_only_look",
+      "tests/orchestration/test_run_cmd.py:test_agent_session_can_only_look:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_approval_that_is_stopped_before_the_commit_is_unfinished",
+      "tests/orchestration/test_run_cmd.py:test_approval_that_is_stopped_before_the_commit_is_unfinished:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_approval_with_commits_commits_the_drafts",
+      "tests/orchestration/test_run_cmd.py:test_approval_with_commits_commits_the_drafts:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_approval_without_commits_stops_until_it_is_accepted",
+      "tests/orchestration/test_run_cmd.py:test_approval_without_commits_stops_until_it_is_accepted:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_blocked_run_says_why_and_how_to_go_on",
+      "tests/orchestration/test_run_cmd.py:test_blocked_run_says_why_and_how_to_go_on:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_cancelled_run_keeps_its_files",
+      "tests/orchestration/test_run_cmd.py:test_cancelled_run_keeps_its_files:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_characters_that_a_terminal_does_not_know_are_escaped",
+      "tests/orchestration/test_run_cmd.py:test_characters_that_a_terminal_does_not_know_are_escaped:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_decisions_need_the_terminal_of_a_person",
+      "tests/orchestration/test_run_cmd.py:test_decisions_need_the_terminal_of_a_person:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_edited_draft_is_not_shown_as_the_reviewed_plan",
+      "tests/orchestration/test_run_cmd.py:test_edited_draft_is_not_shown_as_the_reviewed_plan:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_higher_limit_keeps_the_other_limits",
+      "tests/orchestration/test_run_cmd.py:test_higher_limit_keeps_the_other_limits:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_interrupt_ends_without_a_traceback",
+      "tests/orchestration/test_run_cmd.py:test_interrupt_ends_without_a_traceback:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_interrupted_start_is_shown_with_what_is_known",
+      "tests/orchestration/test_run_cmd.py:test_interrupted_start_is_shown_with_what_is_known:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_names_of_files_and_questions_are_shown_safely",
+      "tests/orchestration/test_run_cmd.py:test_names_of_files_and_questions_are_shown_safely:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_no_text_of_an_agent_looks_like_a_line_of_maid",
+      "tests/orchestration/test_run_cmd.py:test_no_text_of_an_agent_looks_like_a_line_of_maid:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_nothing_is_asked_if_nothing_can_be_accepted",
+      "tests/orchestration/test_run_cmd.py:test_nothing_is_asked_if_nothing_can_be_accepted:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_only_the_word_after_the_prompt_confirms",
+      "tests/orchestration/test_run_cmd.py:test_only_the_word_after_the_prompt_confirms:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_other_commands_do_not_load_the_orchestration",
+      "tests/orchestration/test_run_cmd.py:test_other_commands_do_not_load_the_orchestration:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_plain_text_keeps_one_line_as_it_is",
+      "tests/orchestration/test_run_cmd.py:test_plain_text_keeps_one_line_as_it_is:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_plan_must_be_printed_on_the_terminal",
+      "tests/orchestration/test_run_cmd.py:test_plan_must_be_printed_on_the_terminal:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_plan_text_cannot_disguise_itself",
+      "tests/orchestration/test_run_cmd.py:test_plan_text_cannot_disguise_itself:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_plan_that_changes_after_it_was_printed_is_not_approved",
+      "tests/orchestration/test_run_cmd.py:test_plan_that_changes_after_it_was_printed_is_not_approved:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_plan_with_all_parts_is_described",
+      "tests/orchestration/test_run_cmd.py:test_plan_with_all_parts_is_described:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_progress_is_shown_safely",
+      "tests/orchestration/test_run_cmd.py:test_progress_is_shown_safely:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_questions_are_shown_and_answered",
+      "tests/orchestration/test_run_cmd.py:test_questions_are_shown_and_answered:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_reader_that_goes_away_does_not_stop_the_run",
+      "tests/orchestration/test_run_cmd.py:test_reader_that_goes_away_does_not_stop_the_run:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_rejected_plan_is_planned_again",
+      "tests/orchestration/test_run_cmd.py:test_rejected_plan_is_planned_again:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_resume_shows_that_the_base_is_checked",
+      "tests/orchestration/test_run_cmd.py:test_resume_shows_that_the_base_is_checked:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_run_is_listed_in_the_help",
+      "tests/orchestration/test_run_cmd.py:test_run_is_listed_in_the_help:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_run_that_is_cancelled_meanwhile_is_not_a_success",
+      "tests/orchestration/test_run_cmd.py:test_run_that_is_cancelled_meanwhile_is_not_a_success:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_show_holds_everything_that_is_approved",
+      "tests/orchestration/test_run_cmd.py:test_show_holds_everything_that_is_approved:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_signal_stops_the_agent_and_keeps_the_run",
+      "tests/orchestration/test_run_cmd.py:test_signal_stops_the_agent_and_keeps_the_run:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_start_plans_and_says_what_to_do_next",
+      "tests/orchestration/test_run_cmd.py:test_start_plans_and_says_what_to_do_next:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_status_lists_runs_and_shows_one",
+      "tests/orchestration/test_run_cmd.py:test_status_lists_runs_and_shows_one:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_status_tells_that_a_driver_is_working",
+      "tests/orchestration/test_run_cmd.py:test_status_tells_that_a_driver_is_working:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_status_without_runs",
+      "tests/orchestration/test_run_cmd.py:test_status_without_runs:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_task_can_come_from_a_file",
+      "tests/orchestration/test_run_cmd.py:test_task_can_come_from_a_file:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_unknown_cost_is_shown_as_unknown",
+      "tests/orchestration/test_run_cmd.py:test_unknown_cost_is_shown_as_unknown:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_unusual_artifacts_are_shown_completely",
+      "tests/orchestration/test_run_cmd.py:test_unusual_artifacts_are_shown_completely:kind=test_function",
+      "tests/orchestration/test_run_cmd.py:test_wrong_calls_are_explained",
+      "tests/orchestration/test_run_cmd.py:test_wrong_calls_are_explained:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/cli/commands/run.py",
+        "maid_runner/orchestration/run_view.py",
+        "tests/orchestration/test_run_cmd.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "describe_plan",
+              "description": "Everything that an approval covers, as plain JSON values, with the whole contracts.",
+              "args": [
+                {
+                  "name": "approval",
+                  "type": "Approval"
+                },
+                {
+                  "name": "driver",
+                  "type": "DriverSettings"
+                },
+                {
+                  "name": "remarks",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "describe_run",
+              "description": "Where a run is and what it needs, as plain JSON values. RunStoreError if it cannot be read.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "render_plan",
+              "description": "The text of describe_plan.",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "render_run",
+              "description": "The text of describe_run.",
+              "args": [
+                {
+                  "name": "run",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "plain_text",
+              "description": "The text with control and format characters as codes. Later lines start with indent and a bar.",
+              "args": [
+                {
+                  "name": "value",
+                  "type": "Any"
+                },
+                {
+                  "name": "indent",
+                  "type": "str",
+                  "default": "'  '"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_run",
+              "description": "Runs maid run and returns the exit code.",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_run_cmd.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_start_plans_and_says_what_to_do_next"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_task_can_come_from_a_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_questions_are_shown_and_answered"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_plan_is_planned_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_show_holds_everything_that_is_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_text_cannot_disguise_itself"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_no_text_of_an_agent_looks_like_a_line_of_maid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_names_of_files_and_questions_are_shown_safely"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_progress_is_shown_safely"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_with_all_parts_is_described"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusual_artifacts_are_shown_completely"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plain_text_keeps_one_line_as_it_is"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_lists_runs_and_shows_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_without_runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_cost_is_shown_as_unknown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_start_is_shown_with_what_is_known"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_tells_that_a_driver_is_working"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_decisions_need_the_terminal_of_a_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_that_changes_after_it_was_printed_is_not_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_the_word_after_the_prompt_confirms"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_asked_if_nothing_can_be_accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_must_be_printed_on_the_terminal"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_session_can_only_look"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_without_commits_stops_until_it_is_accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_that_is_stopped_before_the_commit_is_unfinished"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_with_commits_commits_the_drafts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_edited_draft_is_not_shown_as_the_reviewed_plan"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_blocked_run_says_why_and_how_to_go_on"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_higher_limit_keeps_the_other_limits"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_signal_stops_the_agent_and_keeps_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reader_that_goes_away_does_not_stop_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_characters_that_a_terminal_does_not_know_are_escaped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_resume_shows_that_the_base_is_checked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_that_is_cancelled_meanwhile_is_not_a_success"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupt_ends_without_a_traceback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cancelled_run_keeps_its_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_calls_are_explained"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_commands_do_not_load_the_orchestration"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_is_listed_in_the_help"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Register the run command and its options."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_run_cmd.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_run_cmd.py -q",
+      "uv run maid validate manifests/136-09-maid-run-commands.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

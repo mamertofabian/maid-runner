@@ -1,0 +1,437 @@
+"""What a person reads about a run, as data and as text.
+
+Implements ``maid run show`` and ``maid run status`` in "Approval" and "What the
+person does" of ``docs/plans/orchestrated-maid-runs.md``. The text is built from the
+data, so both always say the same.
+"""
+
+from __future__ import annotations
+
+import shlex
+import unicodedata
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import asdict
+from typing import Any
+
+from maid_runner.orchestration.approval import Approval, plan_to_data
+from maid_runner.orchestration.driver_commands import DriverSettings, maid_command
+from maid_runner.orchestration.planning import load_planning
+from maid_runner.orchestration.run_control import (
+    RunControlError,
+    block_detail,
+    drafts_commit,
+    load_setup,
+)
+from maid_runner.orchestration.run_model import (
+    BlockReason,
+    ResumeCondition,
+    RunState,
+    StopReason,
+    resume_condition,
+)
+from maid_runner.orchestration.run_store import (
+    RunStore,
+    RunStoreError,
+    StepEvent,
+    StepEventKind,
+)
+
+_CHANGES = {
+    "create": "new",
+    "edit": "changed",
+    "scope": "may be changed",
+    "delete": "deleted",
+    "snapshot": "described",
+    "read": "only read",
+}
+_HIDDEN = ("Cc", "Cf", "Cn", "Co", "Cs", "Zl", "Zp")
+_SHOWN = ("goal", "description", "files", "validate")
+
+
+def describe_plan(
+    approval: Approval, driver: DriverSettings, remarks: Iterable[str] = ()
+) -> dict[str, Any]:
+    """Return everything that an approval covers, as plain JSON values.
+
+    ``remarks`` are findings of the plan review that do not block.
+    """
+    plan = plan_to_data(approval.plan)
+    epic = [approval.epic] if approval.epic else []
+    own = set()
+    for item in (*approval.contracts, *epic):
+        own |= {item.draft_path, item.promoted_path}
+        own.add(f".maid/plan-locks/{item.slug}.lock.json")
+    children = []
+    for child, item in zip(plan["children"], approval.contracts):
+        contract = item.contract
+        children.append(
+            {
+                **child,
+                "goal": contract.get("goal"),
+                "description": contract.get("description"),
+                "manifest": item.draft_path,
+                "files": _files(contract),
+                "criteria": [
+                    {"id": criterion["id"], "text": criterion["text"]}
+                    for criterion in plan["criteria"]
+                    if criterion["child"] == child["slug"]
+                ],
+                "validate": [
+                    _command(value) for value in contract.get("validate") or []
+                ],
+                "contract": contract,
+            }
+        )
+    return {
+        "goal": plan["goal"],
+        "epic": approval.epic.draft_path if approval.epic else None,
+        "epic_contract": approval.epic.contract if approval.epic else None,
+        "children": children,
+        "assumptions": plan["assumptions"],
+        "out_of_scope": plan["out_of_scope"],
+        "remarks": list(remarks),
+        "sensitive_paths": [
+            path for path in approval.acknowledged_paths if path not in own
+        ],
+        "limits": asdict(approval.limits),
+        "agents": approval.role_settings,
+        "commands": [
+            *(_command(command) for command in approval.setup_commands),
+            _command(maid_command(driver, "validate")),
+            *(_command(command) for command in approval.check_commands),
+            _command(maid_command(driver, "test")),
+        ],
+        "base_commit": approval.base_commit,
+        "commits_granted": approval.commits_granted,
+        "permissions": _permissions(approval),
+    }
+
+
+def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
+    """Return where a run is and what it needs, as plain JSON values.
+
+    Raises RunStoreError if the run cannot be read.
+    """
+    record = store.load(run_id)
+    position = record.position
+    data: dict[str, Any] = {
+        "run_id": run_id,
+        "created_at": record.created_at,
+        "state": position.state.value,
+        "reason": next(
+            (item.value for item in (position.block, position.stop) if item), None
+        ),
+        "detail": block_detail(store, run_id),
+        "driver_running": store.is_owned(run_id),
+        "cancel_requested": store.cancel_requested(run_id),
+        "task": None,
+        "questions": [],
+        "worktree": None,
+        "branch": None,
+        "base_commit": None,
+        "drafts_commit": drafts_commit(store, run_id),
+        "limits": None,
+        **_usage(store.events(run_id)),
+    }
+    try:
+        planning = load_planning(store, run_id)
+        data["task"] = planning.inputs[0].text
+        data["questions"] = list(planning.questions)
+        setup = load_setup(store, run_id)
+        data["worktree"] = str(setup.workspace.path)
+        data["branch"] = setup.workspace.branch
+        data["base_commit"] = setup.workspace.base_commit
+        data["limits"] = asdict(setup.limits)
+    except (RunControlError, RunStoreError):
+        pass  # The start was interrupted. What is missing stays None.
+    if position.stop is StopReason.DRAFTS_COMMIT:
+        data["detail"] = (
+            "MAID may not commit without asking. Accepting permits one commit of the "
+            f"approved manifests on the branch {data['branch']}."
+        )
+    data["next"] = _next_steps(run_id, data, position.block)
+    return data
+
+
+def render_plan(plan: Mapping[str, Any]) -> str:
+    """Return the text of :func:`describe_plan`."""
+    lines = [f"Goal: {plain_text(plan['goal'])}"]
+    if plan["epic"]:
+        lines.append(f"Epic: {plain_text(plan['epic'])}")
+        lines += _listed("Content of the epic", _flat(plan["epic_contract"]))
+    for number, child in enumerate(plan["children"], start=1):
+        lines += [
+            "",
+            f"{number}. {plain_text(child['slug'])}: {plain_text(child['goal'])}",
+        ]
+        if child["description"]:
+            lines.append(f"   About: {plain_text(child['description'], '     ')}")
+        if child["depends_on"]:
+            lines.append(f"   After: {plain_text(', '.join(child['depends_on']))}")
+        lines.append(f"   Manifest: {plain_text(child['manifest'])}")
+        for file in child["files"]:
+            lines.append(f"   {file['change']}: {plain_text(file['path'])}")
+            lines += [
+                f"     {plain_text(text, '       ')}" for text in file["artifacts"]
+            ]
+        lines += _listed("Criteria", _criteria(child), "   ")
+        lines += _listed("Planned tests", child["planned_tests"], "   ")
+        lines += _listed("Checked with", child["validate"], "   ")
+        rest = {
+            key: value for key, value in child["contract"].items() if key not in _SHOWN
+        }
+        lines += _listed("Also in the manifest", _flat(rest), "   ")
+    lines.append("")
+    lines += _listed("Assumptions", plan["assumptions"])
+    lines += _listed("Not included", plan["out_of_scope"])
+    lines += _listed("Remarks of the plan review", plan["remarks"])
+    lines += _listed("Sensitive paths", plan["sensitive_paths"])
+    lines += _listed("Limits", _limits(plan["limits"]))
+    lines += _listed("Agents", _agents(plan["agents"]))
+    lines.append(f"Starts from commit: {plan['base_commit']}")
+    lines += _listed("Commands that MAID runs", plan["commands"])
+    lines += _listed("What an approval permits", plan["permissions"])
+    return "\n".join(lines) + "\n"
+
+
+def render_run(run: Mapping[str, Any]) -> str:
+    """Return the text of :func:`describe_run`."""
+    state = run["state"] + (f" ({run['reason']})" if run["reason"] else "")
+    if run["driver_running"]:
+        state += ", a driver is working on it"
+    lines = [f"Run {run['run_id']}: {state}"]
+    if run["task"]:
+        lines.append(f"Task: {plain_text(run['task'])}")
+    if run["detail"]:
+        lines.append(f"Why: {plain_text(run['detail'])}")
+    lines += _listed("Questions", run["questions"])
+    for name, key in (
+        ("Worktree", "worktree"),
+        ("Branch", "branch"),
+        ("Commit of the drafts", "drafts_commit"),
+    ):
+        if run[key]:
+            lines.append(f"{name}: {plain_text(run[key])}")
+    lines.append(f"Used: {_used(run)}")
+    if run["limits"]:
+        lines += _listed("Limits", _limits(run["limits"]))
+    lines += _listed("Next", run["next"])
+    return "\n".join(lines) + "\n"
+
+
+def _files(contract: Mapping[str, Any]) -> list[dict[str, Any]]:
+    files = contract.get("files") or {}
+    return [
+        {
+            "path": entry["path"] if isinstance(entry, dict) else entry,
+            "change": change,
+            "artifacts": [
+                *(_artifact(artifact) for artifact in _entries(entry)),
+                *(_flat(_without(entry, "path", "artifacts"))),
+            ],
+        }
+        for section, change in _CHANGES.items()
+        for entry in files.get(section) or []
+    ]
+
+
+def _entries(entry: Any) -> list[Any]:
+    return entry.get("artifacts") or [] if isinstance(entry, dict) else []
+
+
+def _without(value: Any, *names: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        return {}
+    return {key: item for key, item in value.items() if key not in names}
+
+
+def _flat(value: Any, name: str = "") -> Iterator[str]:
+    """Return a line for each value of a manifest, so that none stays unseen."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from _flat(item, f"{name}.{key}" if name else str(key))
+    elif isinstance(value, list):
+        for item in value:
+            nested = isinstance(item, (dict, list))
+            yield f"{name}: {'; '.join(_flat(item)) if nested else item}"
+    else:
+        yield f"{name}: {value}" if name else str(value)
+
+
+def _artifact(artifact: Mapping[str, Any]) -> str:
+    """Return one line. What has no place in the signature follows in brackets."""
+    placed = {"kind", "name"}
+    owner = ""
+    if artifact.get("of"):
+        owner = f"{artifact['of']}."
+        placed.add("of")
+    text = f"{artifact.get('kind')} {owner}{artifact.get('name')}"
+    if "args" in artifact:
+        placed.add("args")
+        arguments = []
+        for item in artifact["args"] or []:
+            shown = str(item.get("name"))
+            if "type" in item:
+                shown += f": {item['type']}"
+            if "default" in item:
+                shown += f" = {item['default']}"
+            if rest := "; ".join(_flat(_without(item, "name", "type", "default"))):
+                shown += f" [{rest}]"
+            arguments.append(shown)
+        text += f"({', '.join(arguments)})"
+    elif artifact.get("bases"):
+        placed.add("bases")
+        text += f"({', '.join(artifact['bases'])})"
+    for key, mark in (("returns", " -> "), ("type", ": ")):
+        if artifact.get(key):
+            placed.add(key)
+            text += f"{mark}{artifact[key]}"
+    if rest := "; ".join(_flat(_without(artifact, *placed))):
+        text += f" [{rest}]"
+    return text
+
+
+def _command(command: Any) -> str:
+    return command if isinstance(command, str) else shlex.join(map(str, command))
+
+
+def _permissions(approval: Approval) -> list[str]:
+    commits = (
+        "MAID commits on the branch of the run without asking again."
+        if approval.commits_granted
+        else "MAID asks before every commit."
+    )
+    return [
+        "Agents change files and run commands in the worktree of the run, with your "
+        "user rights.",
+        "MAID runs the commands above and the tests that agents write, with your user "
+        "rights.",
+        commits,
+        "Nothing is pushed or merged.",
+    ]
+
+
+def _usage(events: tuple[StepEvent, ...]) -> dict[str, Any]:
+    sessions = [
+        event.data
+        for event in events
+        if event.kind is StepEventKind.RESULT and event.step == "session"
+    ]
+    costs = [data.get("reported_cost") for data in sessions]
+    known = [cost for cost in costs if cost is not None]
+    seconds = sum(
+        event.data.get("duration_seconds") or 0.0
+        for event in events
+        if event.kind is StepEventKind.RESULT
+    )
+    return {
+        "sessions": sum(
+            event.kind is StepEventKind.INTENT and event.step == "session"
+            for event in events
+        ),
+        "minutes": round(seconds / 60, 1),
+        "reported_cost": round(sum(known), 4) if known else None,
+        "sessions_without_cost": len(costs) - len(known),
+    }
+
+
+def _next_steps(
+    run_id: str, data: Mapping[str, Any], block: BlockReason | None
+) -> list[str]:
+    state = RunState(data["state"])
+    if state in (RunState.READY, RunState.CANCELLED):
+        return []
+    cancel = f"maid run cancel {run_id}"
+    if data["worktree"] is None or data["cancel_requested"]:
+        return [cancel]
+    if data["driver_running"]:
+        return [f"wait, or {cancel}"]
+    resume = f"maid run resume {run_id}"
+    reject = f'maid run reject {run_id} --feedback "..."'
+    if state is RunState.APPROVED and data["drafts_commit"]:
+        return [
+            "Implementation by maid run is not available yet. The approved drafts are "
+            f"on {data['branch']}. Implement them there with the maid-implement-draft "
+            "skill."
+        ]
+    if block is not None:
+        needed = resume_condition(block)
+        if needed is ResumeCondition.FEEDBACK_GIVEN:
+            resume += ' --feedback "..."'
+        elif needed is ResumeCondition.HIGHER_LIMIT_CONFIRMED:
+            resume += " with a higher --max-sessions, --max-minutes or --max-cost"
+        return [resume, cancel]
+    return {
+        RunState.NEEDS_INPUT: [f'maid run answer {run_id} "..."', cancel],
+        RunState.AWAITING_APPROVAL: [
+            f"maid run show {run_id}",
+            f"maid run approve {run_id}",
+            reject,
+        ],
+        RunState.AWAITING_PERSON: [f"maid run accept {run_id}", reject],
+    }.get(state, [resume, cancel])
+
+
+def _criteria(child: Mapping[str, Any]) -> list[str]:
+    return [f"{item['id']}: {item['text']}" for item in child["criteria"]]
+
+
+def _limits(limits: Mapping[str, Any]) -> list[str]:
+    names = {
+        "attempts_per_gate": "failed attempts per check",
+        "review_rounds": "review rounds",
+        "max_sessions": "sessions",
+        "max_minutes": "minutes",
+        "max_reported_cost": "reported cost",
+    }
+    return [
+        f"{text}: {'unlimited' if limits[key] is None else limits[key]}"
+        for key, text in names.items()
+    ]
+
+
+def _agents(settings: Mapping[str, Any]) -> list[str]:
+    lines = []
+    for role, item in settings["roles"].items():
+        model = item["model"] or "its own default model"
+        effort = f", effort {item['effort']}" if item["effort"] else ""
+        lines.append(f"{role}: {item['agent']}, {model}{effort}")
+    return [*lines, f"at most {settings['session_minutes']:g} minutes per session"]
+
+
+def _used(run: Mapping[str, Any]) -> str:
+    cost = run["reported_cost"]
+    text = f"{run['sessions']} sessions, {run['minutes']} minutes, reported cost "
+    text += "unknown" if cost is None else str(cost)
+    if cost is not None and run["sessions_without_cost"]:
+        count = run["sessions_without_cost"]
+        text += (
+            f" without {count} session{'' if count == 1 else 's'} that reported none"
+        )
+    return text
+
+
+def _listed(title: str, items: Iterable[str], indent: str = "") -> list[str]:
+    found = [f"{indent}- {plain_text(item, f'{indent}  ')}" for item in items]
+    return [f"{indent}{title}:", *found] if found else []
+
+
+def plain_text(value: Any, indent: str = "  ") -> str:
+    """Return text that does not pretend to be another part of the output.
+
+    Agents write most of it. A control character could hide or replace lines on the
+    terminal, so it is shown as its code. Later lines start with ``indent`` and a bar,
+    which no line of MAID itself does.
+    """
+    lines = str(value if value is not None else "").strip().split("\n")
+    return f"\n{indent}| ".join(
+        "".join(
+            (
+                character
+                if character == "\t" or unicodedata.category(character) not in _HIDDEN
+                else f"\\u{ord(character):04x}"
+            )
+            for character in line
+        )
+        for line in lines
+    )
