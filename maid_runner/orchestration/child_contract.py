@@ -6,6 +6,7 @@ Implements the comparison of "Tests are written after approval" in
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -103,6 +104,15 @@ def contract_changes(
         for name in unapproved_test_edits(child.contract, changed, comparison)
     ]
     return (*changes, *tests)
+
+
+def files_digest(context: RunContext) -> str:
+    """Identify all changed files with their content.
+
+    A check or a review counts only as long as this stays the same.
+    """
+    changed = dict(uncommitted_files(context.workspace.path))
+    return hashlib.sha256(json.dumps(changed, sort_keys=True).encode()).hexdigest()
 
 
 def _approval(context: RunContext) -> Approval:

@@ -18,6 +18,7 @@ from maid_runner.orchestration.agent_session import AgentRole
 from maid_runner.orchestration.child_contract import (
     ChildContract,
     contract_changes,
+    files_digest,
     load_child,
 )
 from maid_runner.orchestration.child_lock import (
@@ -209,7 +210,7 @@ def harden_child(context: RunContext, slug: str) -> RunPosition:
             or record.delivered < len(record.feedback)
         ):
             record = _ask_author(context, child, record)
-        elif record.reviewed != _files(context):
+        elif record.reviewed != files_digest(context):
             record = _checked(context, child, record)
         elif left := _undecided(record):
             if set(left) & set(record.refused):
@@ -446,7 +447,7 @@ def _failing_checks(context: RunContext) -> str:
 def _reviewed(
     context: RunContext, child: ChildContract, record: HardeningRecord, red: str
 ) -> HardeningRecord:
-    files = _files(context)
+    files = files_digest(context)
     agent = context.agents.roles[AgentRole.TEST_REVIEWER].agent
     draft = child.comparison.draft_path
     contract = read_contract(context.workspace.path / draft)
@@ -500,7 +501,7 @@ def _rejected(
     """Return the record with problems for the author, unless that is useless."""
     text = _listed(problems)
     # Without the output, because it holds times and temporary folders.
-    failure = _digest([_files(context), _answer(record)])
+    failure = _digest([files_digest(context), _answer(record)])
     repeated = record.attempts > 0 and record.failure == failure
     record = replace(
         record, problems=text, failure=failure, attempts=record.attempts + 1
@@ -620,11 +621,6 @@ def _own_changes(context: RunContext, child: ChildContract) -> list[str]:
         for path in uncommitted_files(top)
         if path != draft and (top / path).exists()
     ]
-
-
-def _files(context: RunContext) -> str:
-    """Identify the content of the manifest and the tests."""
-    return _digest(dict(uncommitted_files(context.workspace.path)))
 
 
 def _answer(record: HardeningRecord) -> list[Any]:

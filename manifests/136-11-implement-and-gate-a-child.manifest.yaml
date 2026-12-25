@@ -1,0 +1,360 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let an implementer write the code of a locked child until every gate of the driver passes
+type: feature
+created: '2026-12-25T12:37:40Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+description: |
+  Child 136-11 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by steps 7 and 8 of
+  "One child, step by step" in docs/plans/orchestrated-maid-runs.md. Nothing calls it yet: 136-12 reviews the code and
+  settles claims about tests, 136-13 settles contract gaps, and 136-15 runs the children in order.
+
+  implement_child works on a child that is locked. Before every step it looks at the files: only the code that the
+  approved contract lets the implementer write, the tests, the lock and the manifests of this child may be changed, and
+  manifest and tests must still match the lock. Anything else blocks with scope_violation.
+
+  The implementer may write the code only. It answers with a summary, a contract gap, a claim that a locked test is wrong,
+  and notes for the reader of the change. That it calls the work finished does not count. The gates decide, cheapest first, and stop
+  at the first failure:
+  1. the project checks that the person approved
+  2. maid validate in implementation mode, then maid test for this manifest
+  3. maid assess since the last commit, then the verify command that it recommends, with a packet in the store of the run.
+     If the assessment fails or recommends no verify command, verify --profile handoff is used
+  4. maid test for the whole repository
+  5. only if the project is MAID Runner itself and runs its own version: the handoff verify of the installed version
+
+  A failed gate goes back to the implementer with its packet, or its output if there is none. A gate of maid that ends
+  with another code than 0 and 1 did not judge the code, so the run blocks with environment. A gate that changes files
+  did not judge what is there now, so all of them run again, and that counts as an attempt.
+
+  passed identifies all changed files. gates_passed compares it with what is there, so every later change needs all gates
+  again, and it is false as long as a gap or a claim is open. The run blocks with no_progress if the same files fail twice, and with attempts_exhausted after
+  attempts_per_gate. Only feedback of the person (tell_implementer) lets the work go on then, with new attempts.
+
+  A gap ends the call in drafting. A claim about a test ends it in running, with the claim in the record. Both stay until
+  return_to_implementer, which also takes the findings of a review. Without them the gates judge the code as it is first.
+
+  Limits.
+  - A format or lint failure in a test file also reaches the implementer first. It cannot change the file and claims it,
+    and 136-12 passes the claim on to the test author.
+  - Whether the code does what the manifest describes beyond its tests is up to the review.
+  - Every step runs maid plan status again, because a lock could be changed at any time.
+  - A gap and a claim in one answer end in drafting, and return_to_implementer ends both. Whoever settles one of them
+    passes the other one on. How often gaps and claims may come back is limited by 136-12 and 136-13.
+  - A resumed implementer learns of a changed contract only from the text of return_to_implementer.
+  - Nothing is staged or committed here, because a revision that puts the code aside refuses staged files.
+temptations:
+- risk: Let the implementer decide that it is finished, or skip gates that it says it ran.
+  instead: Run every gate in the driver after each session, and count only gates that passed for the files as they are.
+- risk: Treat every exit code other than 0 as a fault of the code.
+  instead: Send only exit code 1 of maid to the implementer, and block with environment for the others.
+- risk: Let the implementer adjust a locked test that it cannot satisfy.
+  instead: Keep tests out of its allowance and record its claim for a decision.
+files:
+  create:
+  - path: maid_runner/orchestration/implementation.py
+    artifacts:
+    - kind: class
+      name: ImplementationRecord
+      description: Frozen. How far the code of one child is.
+    - kind: attribute
+      name: slug
+      of: ImplementationRecord
+      type: str
+    - kind: attribute
+      name: session
+      of: ImplementationRecord
+      type: str | None
+    - kind: attribute
+      name: asked
+      of: ImplementationRecord
+      type: bool
+    - kind: attribute
+      name: feedback
+      of: ImplementationRecord
+      type: tuple[str, ...]
+    - kind: attribute
+      name: delivered
+      of: ImplementationRecord
+      type: int
+      description: How much feedback the implementer has read.
+    - kind: attribute
+      name: problems
+      of: ImplementationRecord
+      type: str
+      description: What the implementer has to correct.
+    - kind: attribute
+      name: failure
+      of: ImplementationRecord
+      type: str
+      description: Identifies the files that last failed a gate.
+    - kind: attribute
+      name: attempts
+      of: ImplementationRecord
+      type: int
+    - kind: attribute
+      name: given_up
+      of: ImplementationRecord
+      type: BlockReason | None
+    - kind: attribute
+      name: passed
+      of: ImplementationRecord
+      type: str
+      description: Identifies the files that passed every gate.
+    - kind: attribute
+      name: gaps
+      of: ImplementationRecord
+      type: tuple[str, ...]
+      description: Why the contract must change.
+    - kind: attribute
+      name: test_claim
+      of: ImplementationRecord
+      type: str
+      description: Why a locked test is wrong, or empty.
+    - kind: attribute
+      name: notes
+      of: ImplementationRecord
+      type: tuple[str, ...]
+    - kind: function
+      name: load_implementation
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: ImplementationRecord
+      description: The record of a child, also before its start. RunStoreError if it is corrupt.
+    - kind: function
+      name: implement_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RunPosition
+      description: Works until every gate passes, or until a gap or a claim about a test. RunBlockedError or RunStoppedError otherwise.
+    - kind: function
+      name: gates_passed
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Whether every gate passed for exactly the files that are there now, and no gap or claim is open.
+    - kind: function
+      name: tell_implementer
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: feedback
+        type: str
+      returns: None
+      description: Records feedback of the person, which grants new attempts.
+    - kind: function
+      name: return_to_implementer
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: problems
+        type: str
+        default: ''''''
+      returns: None
+      description: Ends a gap or a claim, and records what the code needs after it or after a review.
+  - path: maid_runner/orchestration/implementation_prompts.py
+    artifacts:
+    - kind: attribute
+      name: IMPLEMENTER_SCHEMA
+      type: dict[str, Any]
+    - kind: function
+      name: implementer_prompt
+      args:
+      - name: skills
+        type: str
+      - name: manifest
+        type: str
+      - name: files
+        type: Iterable[str]
+      - name: criteria
+        type: Mapping[str, str]
+      returns: str
+      description: The first prompt. files are all that the implementer may change.
+    - kind: function
+      name: implementer_message
+      args:
+      - name: feedback
+        type: Iterable[str]
+      - name: problems
+        type: str
+      returns: str
+      description: What an implementer that knows the step is told next. Foreign text is marked.
+  - path: tests/orchestration/test_implementation.py
+    artifacts:
+    - kind: test_function
+      name: test_code_passes_every_gate_of_the_installed_maid
+    - kind: test_function
+      name: test_gates_run_from_cheap_to_expensive
+    - kind: test_function
+      name: test_recommended_verify_is_used
+    - kind: test_function
+      name: test_failed_assessment_leads_to_the_safe_verify
+    - kind: test_function
+      name: test_claim_that_the_code_is_ready_does_not_count
+    - kind: test_function
+      name: test_failing_project_check_goes_to_the_implementer
+    - kind: test_function
+      name: test_failure_packet_goes_to_the_implementer
+    - kind: test_function
+      name: test_gate_that_cannot_judge_is_no_fault_of_the_code
+    - kind: test_function
+      name: test_regression_in_an_untouched_manifest_fails
+    - kind: test_function
+      name: test_maid_runner_is_also_judged_by_the_installed_version
+    - kind: test_function
+      name: test_implementer_may_only_write_the_declared_code
+    - kind: test_function
+      name: test_claim_after_the_gates_passed_opens_the_question_again
+    - kind: test_function
+      name: test_changed_locked_test_is_detected
+    - kind: test_function
+      name: test_foreign_file_blocks
+    - kind: test_function
+      name: test_changed_code_must_pass_again
+    - kind: test_function
+      name: test_gate_that_formats_the_code_is_followed_by_all_gates
+    - kind: test_function
+      name: test_gate_that_always_changes_files_is_stopped
+    - kind: test_function
+      name: test_same_files_that_fail_twice_block
+    - kind: test_function
+      name: test_attempts_are_limited_until_the_person_gives_feedback
+    - kind: test_function
+      name: test_wrong_contract_goes_back_to_planning
+    - kind: test_function
+      name: test_claim_about_a_test_waits_for_a_decision
+    - kind: test_function
+      name: test_settled_claim_can_leave_the_judgement_to_the_gates
+    - kind: test_function
+      name: test_digest_follows_every_changed_file
+    - kind: test_function
+      name: test_implementer_knows_the_task
+    - kind: test_function
+      name: test_new_session_gets_the_whole_task
+    - kind: test_function
+      name: test_work_needs_a_running_run_and_a_locked_child
+    - kind: test_function
+      name: test_damaged_record_is_an_error
+    - kind: test_function
+      name: test_prompts_and_schema_of_the_implementer
+  edit:
+  - path: maid_runner/orchestration/child_contract.py
+    artifacts:
+    - kind: function
+      name: files_digest
+      args:
+      - name: context
+        type: RunContext
+      returns: str
+      description: Identifies all changed files with their content.
+  scope:
+  - path: maid_runner/orchestration/hardening.py
+    reason: Uses files_digest instead of its own copy of it.
+  - path: tests/orchestration/run_child.py
+    reason: Test helper. A shell command can decide the exit code of the stand-in for maid and write a packet.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/agent_contract.py
+  - maid_runner/orchestration/child_lock.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/planning_prompts.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_implementation.py -q
+- uv run maid validate manifests/136-11-implement-and-gate-a-child.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T12:58:57Z'
+  summary: 'The driver lets an implementer write the code of a locked child and judges it with gates of its own: project checks, maid validate and the tests of the child, the verify that maid assess recommends, and the tests of the whole repository. What fails goes back to the implementer, within limits.'
+  rationale: An agent that says it is finished proves nothing, so its answer has no effect on the result. passed identifies the content of all changed files, and any later change makes it worthless. An exit code other than 0 and 1 means that maid did not judge the code, so it stops the run instead of sending the implementer after a fault that is not theirs. Gaps in the contract and claims about tests are kept apart from failures, because the implementer may change neither.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: The output that a run keeps is stdout followed by stderr. Read a JSON answer from its start and ignore what follows. A plain json.loads failed on a warning of uv, and the fallback hid that a weaker verify ran.
+    tags:
+    - orchestration
+    - gates
+    paths:
+    - maid_runner/orchestration/implementation.py
+  - lesson_type: testing
+    summary: Break the code on purpose before the review. The reviewers found three behaviours that no test held in place by moving or removing single lines.
+    tags:
+    - testing
+    paths:
+    - tests/orchestration/test_implementation.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review found that any warning on stderr of maid assess replaced the recommended verify by the handoff profile without a trace. The answer is now read from the start of the output, and a test holds it.
+  - source: implementation_review
+    severity: ready
+    summary: The second review ran the gates with the installed maid, found no way to pass them with changed or unjudged files, and no blocking problem.
+  - source: implementation_review
+    severity: follow_up
+    summary: '136-12 adds tests that every step looks at the files, that an open gap makes passed gates worthless and that a settled claim starts with new attempts. For 136-13: changed drafts of later children count as foreign files here. Also open: an answer is asked for again if the driver dies before it is stored, notes of an earlier session are replaced, and code that is no UTF-8 stops with environment.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_implementation.py
+    - -q
+    status: passed
+    summary: 41 passed. Red evidence at lock revision 2 is 41 failed, because modules and functions are missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed, in one run together with 136-10c.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with 136-10c.

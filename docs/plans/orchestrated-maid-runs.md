@@ -353,9 +353,10 @@ before each one and cannot continue without it.
       the changed manifests
 
    A failure returns its packet or output to the implementer, up to the limit in
-   `agent-retry-protocol.md`. A format or lint failure in a test file goes to the test
-   author. A failing assertion goes to the implementer, who may file a structured
-   claim that the test itself is wrong; only that claim leads to step 10. Nothing is
+   `agent-retry-protocol.md`. It goes to the implementer, who may file a structured
+   claim that a locked test itself is wrong, also for a format or lint failure in a
+   test file; only that claim leads to step 10. A gate of MAID that ends with another
+   code than 0 and 1 did not judge the code and blocks with `environment`. Nothing is
    staged before step 12, because a stash-based revision refuses staged draft
    deletions.
 9. **Implementation review** by a fresh reviewer. Blocking findings return to the

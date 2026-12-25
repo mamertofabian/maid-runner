@@ -31,7 +31,11 @@ if table.get("real") and not answer:
 slug = pathlib.Path(last).name.partition(".")[0]
 lock = pathlib.Path(f".maid/plan-locks/{{slug}}.lock.json")
 if "sh" in answer:
-    subprocess.run(answer["sh"], shell=True, check=True)
+    code = subprocess.run(answer["sh"], shell=True).returncode
+    if code and "packet" in answer:
+        pathlib.Path(sys.argv[sys.argv.index("--packet") + 1]).write_text(answer["packet"])
+    if code or "exit" not in answer:
+        sys.exit(code)
 if "exit" in answer:
     print(answer.get("print", ""))
 elif name == "test --manifest":

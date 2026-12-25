@@ -1,0 +1,650 @@
+{
+  "manifest_path": "manifests/136-11-implement-and-gate-a-child.manifest.yaml",
+  "manifest_hash": "sha256-contract:ca75b7670e3934bda630c0c56ad66651181a96f31fd05ad04d22e423af5b7e22",
+  "test_hashes": {
+    "tests/orchestration/test_implementation.py": "sha256-pyast:v2:6369b7ef2b88c3fdb7be4eeffd8889298731b932b4d10dcf339cefe46bf9f5b1"
+  },
+  "created_at": "2026-12-25T12:37:05.226646+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:62b65a0967eef406b313bad996b2023f571fe8d3ac9bde24b9b4fa420b9cda7c",
+      "prior_test_hashes": {
+        "tests/orchestration/test_implementation.py": "sha256-pyast:v2:6369b7ef2b88c3fdb7be4eeffd8889298731b932b4d10dcf339cefe46bf9f5b1"
+      },
+      "revised_at": "2026-12-25T12:37:40.158041+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-11-implement-and-gate-a-child.manifest.yaml -> manifests/136-11-implement-and-gate-a-child.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-11-implement-and-gate-a-child.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-11-implement-and-gate-a-child.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T12:38:08.854811+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_implementation.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_implementation.py::test_implementer_may_only_write_the_declared_code\nFAILED tests/orchestration/test_implementation.py::test_claim_after_the_gates_passed_opens_the_question_again\nFAILED tests/orchestration/test_implementation.py::test_changed_locked_test_is_detected\nFAILED tests/orchestration/test_implementation.py::test_foreign_file_blocks\nFAILED tests/orchestration/test_implementation.py::test_changed_code_must_pass_again\nFAILED tests/orchestration/test_implementation.py::test_gate_that_formats_the_code_is_followed_by_all_gates\nFAILED tests/orchestration/test_implementation.py::test_gate_that_always_changes_files_is_stopped\nFAILED tests/orchestration/test_implementation.py::test_same_files_that_fail_twice_block\nFAILED tests/orchestration/test_implementation.py::test_attempts_are_limited_until_the_person_gives_feedback\nFAILED tests/orchestration/test_implementation.py::test_wrong_contract_goes_back_to_planning\nFAILED tests/orchestration/test_implementation.py::test_claim_about_a_test_waits_for_a_decision\nFAILED tests/orchestration/test_implementation.py::test_settled_claim_can_leave_the_judgement_to_the_gates\nFAILED tests/orchestration/test_implementation.py::test_digest_follows_every_changed_file\nFAILED tests/orchestration/test_implementation.py::test_implementer_knows_the_task\nFAILED tests/orchestration/test_implementation.py::test_new_session_gets_the_whole_task[True]\nFAILED tests/orchestration/test_implementation.py::test_new_session_gets_the_whole_task[False]\nFAILED tests/orchestration/test_implementation.py::test_work_needs_a_running_run_and_a_locked_child\nFAILED tests/orchestration/test_implementation.py::test_damaged_record_is_an_error\nFAILED tests/orchestration/test_implementation.py::test_prompts_and_schema_of_the_implementer\n41 failed in 25.47s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-11-implement-and-gate-a-child.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_contract.py:function:files_digest",
+      "maid_runner/orchestration/child_contract.py:function:files_digest:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:files_digest:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:files_digest:returns=str",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.asked",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.asked:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.asked:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.asked:type=bool",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.attempts",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.attempts:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.attempts:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.attempts:type=int",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.delivered",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.delivered:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.delivered:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.delivered:type=int",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.failure",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.failure:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.failure:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.failure:type=str",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.feedback",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.feedback:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.feedback:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.feedback:type=tuple[str, ...]",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.gaps",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.gaps:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.gaps:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.gaps:type=tuple[str, ...]",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.given_up",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.given_up:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.notes",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.notes:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.notes:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.notes:type=tuple[str, ...]",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.passed",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.passed:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.passed:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.passed:type=str",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.problems",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.problems:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.problems:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.problems:type=str",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.session",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.session:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.session:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.session:type=str | None",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.slug",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.slug:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.slug:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.slug:type=str",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.test_claim",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.test_claim:kind=attribute",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.test_claim:of=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:attribute:ImplementationRecord.test_claim:type=str",
+      "maid_runner/orchestration/implementation.py:class:ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:class:ImplementationRecord:kind=class",
+      "maid_runner/orchestration/implementation.py:function:gates_passed",
+      "maid_runner/orchestration/implementation.py:function:gates_passed:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/implementation.py:function:gates_passed:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:gates_passed:kind=function",
+      "maid_runner/orchestration/implementation.py:function:gates_passed:returns=bool",
+      "maid_runner/orchestration/implementation.py:function:implement_child",
+      "maid_runner/orchestration/implementation.py:function:implement_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/implementation.py:function:implement_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:implement_child:kind=function",
+      "maid_runner/orchestration/implementation.py:function:implement_child:returns=RunPosition",
+      "maid_runner/orchestration/implementation.py:function:load_implementation",
+      "maid_runner/orchestration/implementation.py:function:load_implementation:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:load_implementation:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:load_implementation:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/implementation.py:function:load_implementation:kind=function",
+      "maid_runner/orchestration/implementation.py:function:load_implementation:returns=ImplementationRecord",
+      "maid_runner/orchestration/implementation.py:function:return_to_implementer",
+      "maid_runner/orchestration/implementation.py:function:return_to_implementer:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_to_implementer:arg=problems:type=str:default=''",
+      "maid_runner/orchestration/implementation.py:function:return_to_implementer:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_to_implementer:kind=function",
+      "maid_runner/orchestration/implementation.py:function:return_to_implementer:returns=None",
+      "maid_runner/orchestration/implementation.py:function:tell_implementer",
+      "maid_runner/orchestration/implementation.py:function:tell_implementer:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:tell_implementer:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/implementation.py:function:tell_implementer:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:tell_implementer:kind=function",
+      "maid_runner/orchestration/implementation.py:function:tell_implementer:returns=None",
+      "maid_runner/orchestration/implementation_prompts.py:attribute:IMPLEMENTER_SCHEMA",
+      "maid_runner/orchestration/implementation_prompts.py:attribute:IMPLEMENTER_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/implementation_prompts.py:attribute:IMPLEMENTER_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_message",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_message:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_message:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_message:kind=function",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_message:returns=str",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt:arg=criteria:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt:arg=files:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt:kind=function",
+      "maid_runner/orchestration/implementation_prompts.py:function:implementer_prompt:returns=str",
+      "tests/orchestration/test_implementation.py:test_attempts_are_limited_until_the_person_gives_feedback",
+      "tests/orchestration/test_implementation.py:test_attempts_are_limited_until_the_person_gives_feedback:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_changed_code_must_pass_again",
+      "tests/orchestration/test_implementation.py:test_changed_code_must_pass_again:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_changed_locked_test_is_detected",
+      "tests/orchestration/test_implementation.py:test_changed_locked_test_is_detected:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_claim_about_a_test_waits_for_a_decision",
+      "tests/orchestration/test_implementation.py:test_claim_about_a_test_waits_for_a_decision:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_claim_after_the_gates_passed_opens_the_question_again",
+      "tests/orchestration/test_implementation.py:test_claim_after_the_gates_passed_opens_the_question_again:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_claim_that_the_code_is_ready_does_not_count",
+      "tests/orchestration/test_implementation.py:test_claim_that_the_code_is_ready_does_not_count:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_code_passes_every_gate_of_the_installed_maid",
+      "tests/orchestration/test_implementation.py:test_code_passes_every_gate_of_the_installed_maid:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_damaged_record_is_an_error",
+      "tests/orchestration/test_implementation.py:test_damaged_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_digest_follows_every_changed_file",
+      "tests/orchestration/test_implementation.py:test_digest_follows_every_changed_file:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_failed_assessment_leads_to_the_safe_verify",
+      "tests/orchestration/test_implementation.py:test_failed_assessment_leads_to_the_safe_verify:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_failing_project_check_goes_to_the_implementer",
+      "tests/orchestration/test_implementation.py:test_failing_project_check_goes_to_the_implementer:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_failure_packet_goes_to_the_implementer",
+      "tests/orchestration/test_implementation.py:test_failure_packet_goes_to_the_implementer:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_foreign_file_blocks",
+      "tests/orchestration/test_implementation.py:test_foreign_file_blocks:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_gate_that_always_changes_files_is_stopped",
+      "tests/orchestration/test_implementation.py:test_gate_that_always_changes_files_is_stopped:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_gate_that_cannot_judge_is_no_fault_of_the_code",
+      "tests/orchestration/test_implementation.py:test_gate_that_cannot_judge_is_no_fault_of_the_code:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_gate_that_formats_the_code_is_followed_by_all_gates",
+      "tests/orchestration/test_implementation.py:test_gate_that_formats_the_code_is_followed_by_all_gates:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_gates_run_from_cheap_to_expensive",
+      "tests/orchestration/test_implementation.py:test_gates_run_from_cheap_to_expensive:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_implementer_knows_the_task",
+      "tests/orchestration/test_implementation.py:test_implementer_knows_the_task:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_implementer_may_only_write_the_declared_code",
+      "tests/orchestration/test_implementation.py:test_implementer_may_only_write_the_declared_code:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_maid_runner_is_also_judged_by_the_installed_version",
+      "tests/orchestration/test_implementation.py:test_maid_runner_is_also_judged_by_the_installed_version:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_new_session_gets_the_whole_task",
+      "tests/orchestration/test_implementation.py:test_new_session_gets_the_whole_task:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_prompts_and_schema_of_the_implementer",
+      "tests/orchestration/test_implementation.py:test_prompts_and_schema_of_the_implementer:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_recommended_verify_is_used",
+      "tests/orchestration/test_implementation.py:test_recommended_verify_is_used:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_regression_in_an_untouched_manifest_fails",
+      "tests/orchestration/test_implementation.py:test_regression_in_an_untouched_manifest_fails:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_same_files_that_fail_twice_block",
+      "tests/orchestration/test_implementation.py:test_same_files_that_fail_twice_block:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_settled_claim_can_leave_the_judgement_to_the_gates",
+      "tests/orchestration/test_implementation.py:test_settled_claim_can_leave_the_judgement_to_the_gates:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_work_needs_a_running_run_and_a_locked_child",
+      "tests/orchestration/test_implementation.py:test_work_needs_a_running_run_and_a_locked_child:kind=test_function",
+      "tests/orchestration/test_implementation.py:test_wrong_contract_goes_back_to_planning",
+      "tests/orchestration/test_implementation.py:test_wrong_contract_goes_back_to_planning:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/implementation_prompts.py",
+        "tests/orchestration/test_implementation.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_contract.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/hardening.py",
+        "tests/orchestration/run_child.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/implementation.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ImplementationRecord",
+              "description": "Frozen. How far the code of one child is."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "of": "ImplementationRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "session",
+              "of": "ImplementationRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "asked",
+              "of": "ImplementationRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "feedback",
+              "of": "ImplementationRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "delivered",
+              "description": "How much feedback the implementer has read.",
+              "of": "ImplementationRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "What the implementer has to correct.",
+              "of": "ImplementationRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failure",
+              "description": "Identifies the files that last failed a gate.",
+              "of": "ImplementationRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "attempts",
+              "of": "ImplementationRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "of": "ImplementationRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "description": "Identifies the files that passed every gate.",
+              "of": "ImplementationRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "gaps",
+              "description": "Why the contract must change.",
+              "of": "ImplementationRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "test_claim",
+              "description": "Why a locked test is wrong, or empty.",
+              "of": "ImplementationRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "notes",
+              "of": "ImplementationRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "load_implementation",
+              "description": "The record of a child, also before its start. RunStoreError if it is corrupt.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "ImplementationRecord"
+            },
+            {
+              "kind": "function",
+              "name": "implement_child",
+              "description": "Works until every gate passes, or until a gap or a claim about a test. RunBlockedError or RunStoppedError otherwise.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "gates_passed",
+              "description": "Whether every gate passed for exactly the files that are there now, and no gap or claim is open.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "tell_implementer",
+              "description": "Records feedback of the person, which grants new attempts.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "return_to_implementer",
+              "description": "Ends a gap or a claim, and records what the code needs after it or after a review.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "problems",
+                  "type": "str",
+                  "default": "''"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/implementation_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "IMPLEMENTER_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "implementer_prompt",
+              "description": "The first prompt. files are all that the implementer may change.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "files",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Mapping[str, str]"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "implementer_message",
+              "description": "What an implementer that knows the step is told next. Foreign text is marked.",
+              "args": [
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_implementation.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_code_passes_every_gate_of_the_installed_maid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_run_from_cheap_to_expensive"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recommended_verify_is_used"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_assessment_leads_to_the_safe_verify"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claim_that_the_code_is_ready_does_not_count"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_project_check_goes_to_the_implementer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failure_packet_goes_to_the_implementer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_cannot_judge_is_no_fault_of_the_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_regression_in_an_untouched_manifest_fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maid_runner_is_also_judged_by_the_installed_version"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_implementer_may_only_write_the_declared_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claim_after_the_gates_passed_opens_the_question_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_locked_test_is_detected"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_foreign_file_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_code_must_pass_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_formats_the_code_is_followed_by_all_gates"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_always_changes_files_is_stopped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_files_that_fail_twice_block"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempts_are_limited_until_the_person_gives_feedback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_contract_goes_back_to_planning"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claim_about_a_test_waits_for_a_decision"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_settled_claim_can_leave_the_judgement_to_the_gates"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_digest_follows_every_changed_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_implementer_knows_the_task"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_session_gets_the_whole_task"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_work_needs_a_running_run_and_a_locked_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompts_and_schema_of_the_implementer"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "files_digest",
+              "description": "Identifies all changed files with their content.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/agent_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "reason": "Uses files_digest instead of its own copy of it."
+        },
+        {
+          "path": "tests/orchestration/run_child.py",
+          "reason": "Test helper. A shell command can decide the exit code of the stand-in for maid and write a packet."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_implementation.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_implementation.py -q",
+      "uv run maid validate manifests/136-11-implement-and-gate-a-child.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
