@@ -1,0 +1,231 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Run Claude Code as the agent of an orchestrated run
+type: feature
+created: '2026-12-25T03:59:49Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - agents
+  - claude
+description: |
+  Child 136-05 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is
+  defined by "Agent processes" and "Roles and sessions" in docs/plans/orchestrated-maid-runs.md.
+  Nothing outside the tests uses it yet.
+
+  Facts from recorded sessions of Claude Code 2.1.358 with Claude Haiku 5.5. The recordings are in
+  tests/orchestration/recordings/claude, without IDs, paths and account data.
+  - --json-schema puts the checked answer in structured_output of the result event.
+  - With --tools Read,Grep,Glob a session that was asked to write a file could not.
+  - With --permission-mode auto a writer created files and ran commands unattended.
+  - --resume keeps the session ID and the context.
+  - subtype is "success" even when the API refused the request, so only is_error decides.
+  - total_cost_usd of a resumed session includes the earlier calls. model_usage_since_last_result
+    holds only this call.
+  - Not signed in: error authentication_failed on the assistant event. Unknown model:
+    api_error_status 404. Unknown session to resume: errors, and no API error.
+
+  Design choices.
+  - The options are exactly those of the recordings, which include --verbose. Any further option
+    could load tools, settings or permissions. Model, effort and session follow when requested.
+  - Reviewers get only Read, Grep and Glob, in dontAsk mode. Writers also get Edit, Write and Bash, in
+    auto mode, which is what the existing loop script uses. Permission checks are never bypassed.
+  - No session gets the Agent or Skill tool, so it cannot start its own reviewers or follow a skill
+    that locks and promotes. Role prompts name the skill files to read instead, so the files must be
+    installed. MCP servers of the person are not loaded.
+  - User and project instructions may tell an agent to stop for approval, commit, or start reviewers. An
+    appended system prompt says that the driver owns those steps and takes precedence. It is
+    guidance; the write rules of 136-07 are the control. It says that these rules take precedence, not
+    to ask, not to run maid plan lock, maid plan revise, maid manifest promote or maid run, not to
+    start reviewers and not to commit. Reviewers are told to change nothing. Line breaks are free.
+  - The twelve variables that a surrounding Claude Code session sets for its own processes are removed.
+    Every other variable stays, such as sign-in and configuration.
+  - error rate_limit or status 429 is USAGE_LIMIT. Any other error of the sign-in or the API is
+    UNAVAILABLE. Everything else, also output without a result event, is FAILED.
+  - The last result event decides. A missing is_error is a failure.
+  - The error text is the result, else errors, else subtype. A crash gives the last line of stderr.
+  - The cost is None if any part of it is missing or not a number.
+  - One test starts a real session. It is skipped unless MAID_LIVE_AGENT_TESTS=1.
+
+  Limits.
+  - A usage limit could not be recorded. Its test changes the recorded sign-in failure to rate_limit.
+  - User-level hooks of the person run in these sessions too.
+temptations:
+- risk: Read total_cost_usd, because it is the obvious field.
+  instead: Sum costUSD of model_usage_since_last_result; the total counts earlier calls again.
+- risk: Treat subtype success as success.
+  instead: Require is_error to be false.
+- risk: Use bypassPermissions because auto refuses a command.
+  instead: Report the failure; the person decides about permissions.
+- risk: Edit a recording so that a test passes.
+  instead: Leave it; the test file holds the digest of each recording. Record again if the CLI changed.
+- risk: Commit raw recordings.
+  instead: Keep only the fields an adapter could need, without IDs, paths and account data.
+files:
+  create:
+  - path: maid_runner/orchestration/claude_adapter.py
+    artifacts:
+    - kind: class
+      name: ClaudeAdapter
+      description: Calls claude --print and reads its event stream. Implements AgentAdapter.
+    - kind: attribute
+      name: name
+      of: ClaudeAdapter
+      type: str
+      description: 'Read-only property: claude.'
+    - kind: attribute
+      name: can_resume
+      of: ClaudeAdapter
+      type: bool
+      description: 'Read-only property: True.'
+    - kind: method
+      name: command
+      of: ClaudeAdapter
+      args:
+      - name: request
+        type: AgentRequest
+      - name: schema_path
+        type: Path
+      returns: AgentCommand
+      description: The call for this request.
+    - kind: method
+      name: read_reply
+      of: ClaudeAdapter
+      args:
+      - name: exit_code
+        type: int | None
+      - name: stdout
+        type: str
+      - name: stderr
+        type: str
+      returns: AgentReply
+      description: Reads the events. The last result event decides the outcome.
+  - path: tests/orchestration/test_claude_adapter.py
+    artifacts:
+    - kind: test_function
+      name: test_recordings_are_unchanged
+    - kind: test_function
+      name: test_each_role_gets_exactly_the_recorded_options
+    - kind: test_function
+      name: test_adapter_has_the_shared_interface
+    - kind: test_function
+      name: test_model_effort_and_session_are_added
+    - kind: test_function
+      name: test_every_session_is_told_what_the_driver_owns
+    - kind: test_function
+      name: test_session_does_not_look_like_a_part_of_another_session
+    - kind: test_function
+      name: test_recorded_reviewer_could_not_write
+    - kind: test_function
+      name: test_recorded_session_was_resumed_and_counts_only_its_own_cost
+    - kind: test_function
+      name: test_unclear_cost_is_unknown
+    - kind: test_function
+      name: test_recorded_failures
+    - kind: test_function
+      name: test_failures_without_a_recording
+    - kind: test_function
+      name: test_last_result_decides
+    - kind: test_function
+      name: test_lines_that_are_not_events_are_skipped
+    - kind: test_function
+      name: test_model_of_the_answer_is_reported_not_the_requested_one
+    - kind: test_function
+      name: test_session_id_is_known_before_the_result
+    - kind: test_function
+      name: test_crash_reports_the_last_line_of_the_error_output
+    - kind: test_function
+      name: test_line_separators_inside_an_answer_do_not_split_an_event
+    - kind: test_function
+      name: test_live_reviewer_session
+  scope:
+  - path: tests/orchestration/recordings/claude/resumed.jsonl
+    reason: Recorded session, reduced to the fields an adapter could need.
+  - path: tests/orchestration/recordings/claude/reviewer.jsonl
+    reason: Recorded session, reduced to the fields an adapter could need.
+  - path: tests/orchestration/recordings/claude/signed_out.jsonl
+    reason: Recorded session, reduced to the fields an adapter could need.
+  - path: tests/orchestration/recordings/claude/unknown_model.jsonl
+    reason: Recorded session, reduced to the fields an adapter could need.
+  - path: tests/orchestration/recordings/claude/unknown_session.jsonl
+    reason: Recorded session, reduced to the fields an adapter could need.
+  - path: tests/orchestration/recordings/claude/writer.jsonl
+    reason: Recorded session, reduced to the fields an adapter could need.
+  read:
+  - manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/orchestration/agent_session.py
+  - tests/orchestration/agent_contract.py
+  - tools/claude_maid_loop.py
+validate:
+- uv run python -m pytest tests/orchestration/test_claude_adapter.py -v
+- uv run maid validate manifests/136-05-run-claude-sessions.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T04:07:46Z'
+  summary: Added claude_adapter.py, which builds the call of Claude Code and reads its output. Six recorded sessions, reduced to the needed fields, are the test data.
+  rationale: The options are exactly those of the recorded sessions, because any other option could load tools, settings or permissions. Reviewers get only tools that read. The cost comes from the usage of the call itself, because the total of a resumed session counts earlier calls again.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: external-interface
+    summary: Claude Code reports subtype success also when the API refused the request, and total_cost_usd of a resumed session includes earlier calls. Record real sessions before reading an output format.
+    tags:
+    - agents
+    - claude
+    - recordings
+    paths:
+    - maid_runner/orchestration/claude_adapter.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: ready
+    summary: No blocking findings. The options were compared with the help text of version 2.1.358.
+  - source: implementation_review
+    severity: advisory
+    summary: 'Left as they are: a cost that is NaN, infinite or larger than a float in damaged output is returned or raises OverflowError, an earlier assistant error decides the class of a later unrelated failure, the error text of a failed result is not cut, and some tests check only a part of the appended rules.'
+  - source: coordinator
+    severity: info
+    summary: 'Later children: a prompt must not start with a slash, because the CLI could read it as a command. A Claude Code session that starts maid run passes six further variables of its own, whose effect is unknown. The live test was not run again for this commit.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_claude_adapter.py
+    - -v
+    status: passed
+    summary: 37 passed, 1 skipped. The skipped test starts a real session. Red evidence is 37 failed, 1 skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed.

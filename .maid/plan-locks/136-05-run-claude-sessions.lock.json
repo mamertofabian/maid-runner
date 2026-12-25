@@ -1,0 +1,323 @@
+{
+  "manifest_path": "manifests/136-05-run-claude-sessions.manifest.yaml",
+  "manifest_hash": "sha256-contract:d13766af363c2e2fe84de25a3b89849a4979e88285a726be3d88b3a68d5a5bdb",
+  "test_hashes": {
+    "tests/orchestration/test_claude_adapter.py": "sha256-pyast:v2:d2fec7d0c6f7ebd4fb2fbe6b9e578c7ca876191e932425e5d30bda3f59406e73"
+  },
+  "created_at": "2026-12-25T03:59:46.013047+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:6666546cb462f77279dfda41f9aa7ef65e9f35e3234b87fbe3927b7a89f457c8",
+      "prior_test_hashes": {
+        "tests/orchestration/test_claude_adapter.py": "sha256-pyast:v2:d2fec7d0c6f7ebd4fb2fbe6b9e578c7ca876191e932425e5d30bda3f59406e73"
+      },
+      "revised_at": "2026-12-25T03:59:49.594131+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-05-run-claude-sessions.manifest.yaml -> manifests/136-05-run-claude-sessions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-05-run-claude-sessions.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-05-run-claude-sessions.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T03:59:52.789070+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_claude_adapter.py -v",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_claude_adapter.py::test_recorded_reviewer_could_not_write\nFAILED tests/orchestration/test_claude_adapter.py::test_recorded_session_was_resumed_and_counts_only_its_own_cost\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[usage0]\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[None]\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[5]\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[usage3]\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[usage4]\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[usage5]\nFAILED tests/orchestration/test_claude_adapter.py::test_unclear_cost_is_unknown[usage6]\nFAILED tests/orchestration/test_claude_adapter.py::test_recorded_failures[signed_out-unavailable-Not logged in]\nFAILED tests/orchestration/test_claude_adapter.py::test_recorded_failures[unknown_model-unavailable-no-such-model-xyz]\nFAILED tests/orchestration/test_claude_adapter.py::test_recorded_failures[unknown_session-failed-No conversation found]\nFAILED tests/orchestration/test_claude_adapter.py::test_failures_without_a_recording\nFAILED tests/orchestration/test_claude_adapter.py::test_last_result_decides\nFAILED tests/orchestration/test_claude_adapter.py::test_lines_that_are_not_events_are_skipped\nFAILED tests/orchestration/test_claude_adapter.py::test_model_of_the_answer_is_reported_not_the_requested_one\nFAILED tests/orchestration/test_claude_adapter.py::test_session_id_is_known_before_the_result\nFAILED tests/orchestration/test_claude_adapter.py::test_crash_reports_the_last_line_of_the_error_output\nFAILED tests/orchestration/test_claude_adapter.py::test_line_separators_inside_an_answer_do_not_split_an_event\n======================== 37 failed, 1 skipped in 0.22s =========================",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-05-run-claude-sessions.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.can_resume",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.can_resume:kind=attribute",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.can_resume:of=ClaudeAdapter",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.can_resume:type=bool",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.name",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.name:kind=attribute",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.name:of=ClaudeAdapter",
+      "maid_runner/orchestration/claude_adapter.py:attribute:ClaudeAdapter.name:type=str",
+      "maid_runner/orchestration/claude_adapter.py:class:ClaudeAdapter",
+      "maid_runner/orchestration/claude_adapter.py:class:ClaudeAdapter:kind=class",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.command",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.command:arg=request:type=AgentRequest:default=None",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.command:arg=schema_path:type=Path:default=None",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.command:kind=method",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.command:of=ClaudeAdapter",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.command:returns=AgentCommand",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply:arg=exit_code:type=int | None:default=None",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply:arg=stderr:type=str:default=None",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply:arg=stdout:type=str:default=None",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply:kind=method",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply:of=ClaudeAdapter",
+      "maid_runner/orchestration/claude_adapter.py:method:ClaudeAdapter.read_reply:returns=AgentReply",
+      "tests/orchestration/test_claude_adapter.py:test_adapter_has_the_shared_interface",
+      "tests/orchestration/test_claude_adapter.py:test_adapter_has_the_shared_interface:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_crash_reports_the_last_line_of_the_error_output",
+      "tests/orchestration/test_claude_adapter.py:test_crash_reports_the_last_line_of_the_error_output:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_each_role_gets_exactly_the_recorded_options",
+      "tests/orchestration/test_claude_adapter.py:test_each_role_gets_exactly_the_recorded_options:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_every_session_is_told_what_the_driver_owns",
+      "tests/orchestration/test_claude_adapter.py:test_every_session_is_told_what_the_driver_owns:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_failures_without_a_recording",
+      "tests/orchestration/test_claude_adapter.py:test_failures_without_a_recording:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_last_result_decides",
+      "tests/orchestration/test_claude_adapter.py:test_last_result_decides:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_line_separators_inside_an_answer_do_not_split_an_event",
+      "tests/orchestration/test_claude_adapter.py:test_line_separators_inside_an_answer_do_not_split_an_event:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_lines_that_are_not_events_are_skipped",
+      "tests/orchestration/test_claude_adapter.py:test_lines_that_are_not_events_are_skipped:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_live_reviewer_session",
+      "tests/orchestration/test_claude_adapter.py:test_live_reviewer_session:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_model_effort_and_session_are_added",
+      "tests/orchestration/test_claude_adapter.py:test_model_effort_and_session_are_added:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_model_of_the_answer_is_reported_not_the_requested_one",
+      "tests/orchestration/test_claude_adapter.py:test_model_of_the_answer_is_reported_not_the_requested_one:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_recorded_failures",
+      "tests/orchestration/test_claude_adapter.py:test_recorded_failures:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_recorded_reviewer_could_not_write",
+      "tests/orchestration/test_claude_adapter.py:test_recorded_reviewer_could_not_write:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_recorded_session_was_resumed_and_counts_only_its_own_cost",
+      "tests/orchestration/test_claude_adapter.py:test_recorded_session_was_resumed_and_counts_only_its_own_cost:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_recordings_are_unchanged",
+      "tests/orchestration/test_claude_adapter.py:test_recordings_are_unchanged:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_session_does_not_look_like_a_part_of_another_session",
+      "tests/orchestration/test_claude_adapter.py:test_session_does_not_look_like_a_part_of_another_session:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_session_id_is_known_before_the_result",
+      "tests/orchestration/test_claude_adapter.py:test_session_id_is_known_before_the_result:kind=test_function",
+      "tests/orchestration/test_claude_adapter.py:test_unclear_cost_is_unknown",
+      "tests/orchestration/test_claude_adapter.py:test_unclear_cost_is_unknown:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/claude_adapter.py",
+        "tests/orchestration/test_claude_adapter.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "tests/orchestration/agent_contract.py",
+        "tools/claude_maid_loop.py"
+      ],
+      "scope": [
+        "tests/orchestration/recordings/claude/resumed.jsonl",
+        "tests/orchestration/recordings/claude/reviewer.jsonl",
+        "tests/orchestration/recordings/claude/signed_out.jsonl",
+        "tests/orchestration/recordings/claude/unknown_model.jsonl",
+        "tests/orchestration/recordings/claude/unknown_session.jsonl",
+        "tests/orchestration/recordings/claude/writer.jsonl"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/claude_adapter.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ClaudeAdapter",
+              "description": "Calls claude --print and reads its event stream. Implements AgentAdapter."
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "description": "Read-only property: claude.",
+              "of": "ClaudeAdapter",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "can_resume",
+              "description": "Read-only property: True.",
+              "of": "ClaudeAdapter",
+              "type": "bool"
+            },
+            {
+              "kind": "method",
+              "name": "command",
+              "description": "The call for this request.",
+              "of": "ClaudeAdapter",
+              "args": [
+                {
+                  "name": "request",
+                  "type": "AgentRequest"
+                },
+                {
+                  "name": "schema_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "AgentCommand"
+            },
+            {
+              "kind": "method",
+              "name": "read_reply",
+              "description": "Reads the events. The last result event decides the outcome.",
+              "of": "ClaudeAdapter",
+              "args": [
+                {
+                  "name": "exit_code",
+                  "type": "int | None"
+                },
+                {
+                  "name": "stdout",
+                  "type": "str"
+                },
+                {
+                  "name": "stderr",
+                  "type": "str"
+                }
+              ],
+              "returns": "AgentReply"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_claude_adapter.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_recordings_are_unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_each_role_gets_exactly_the_recorded_options"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_adapter_has_the_shared_interface"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_model_effort_and_session_are_added"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_session_is_told_what_the_driver_owns"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_does_not_look_like_a_part_of_another_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recorded_reviewer_could_not_write"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recorded_session_was_resumed_and_counts_only_its_own_cost"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unclear_cost_is_unknown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recorded_failures"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failures_without_a_recording"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_last_result_decides"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lines_that_are_not_events_are_skipped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_model_of_the_answer_is_reported_not_the_requested_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_id_is_known_before_the_result"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_crash_reports_the_last_line_of_the_error_output"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_line_separators_inside_an_answer_do_not_split_an_event"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_live_reviewer_session"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml",
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "tests/orchestration/agent_contract.py",
+        "tools/claude_maid_loop.py"
+      ],
+      "scope": [
+        {
+          "path": "tests/orchestration/recordings/claude/resumed.jsonl",
+          "reason": "Recorded session, reduced to the fields an adapter could need."
+        },
+        {
+          "path": "tests/orchestration/recordings/claude/reviewer.jsonl",
+          "reason": "Recorded session, reduced to the fields an adapter could need."
+        },
+        {
+          "path": "tests/orchestration/recordings/claude/signed_out.jsonl",
+          "reason": "Recorded session, reduced to the fields an adapter could need."
+        },
+        {
+          "path": "tests/orchestration/recordings/claude/unknown_model.jsonl",
+          "reason": "Recorded session, reduced to the fields an adapter could need."
+        },
+        {
+          "path": "tests/orchestration/recordings/claude/unknown_session.jsonl",
+          "reason": "Recorded session, reduced to the fields an adapter could need."
+        },
+        {
+          "path": "tests/orchestration/recordings/claude/writer.jsonl",
+          "reason": "Recorded session, reduced to the fields an adapter could need."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_claude_adapter.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_claude_adapter.py -v",
+      "uv run maid validate manifests/136-05-run-claude-sessions.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
