@@ -308,9 +308,12 @@ invalid evidence. Promotion can do the same. The driver therefore:
   `maid plan status --json` reports validity since 136-10a. That status counts exit 1
   from any command as red, so the driver also checks that a test-runner command failed on
   a test
-- restores the previous lock and manifest if the result is not valid, or leaves no lock
-  when it was the first one, then blocks with
+- restores the lock and the manifest as they were before the command if the result is
+  not valid, or leaves no lock when it was the first one, then blocks with
   `evidence_unavailable`
+- compares the changed files before and after a stash-based revision. If the
+  implementation is not back as it was, it blocks with `recovery_ambiguous` and names the
+  stash entry, but never applies or drops one
 
 ## One child, step by step
 
@@ -626,7 +629,6 @@ the smaller ones.
 
 | Point | Child |
 |---|---|
-| Plain `maid plan revise` saves invalid red evidence and exits 0, and `maid manifest promote` can recapture evidence without checking it. The driver checks it after the first lock | 136-10c for revisions |
 | Include changed files with a backslash in the critical-change stop, and reuse the step 8 results in step 11 when only `outcome` changed | 136-14 |
 | Count additional attempts from the history | 136-15 |
 | Mark the epic of a run as consumed when the run is ready | 136-16 |

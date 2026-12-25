@@ -34,6 +34,7 @@ from maid_runner.orchestration.hardening_prompts import (
     author_prompt,
     reviewer_prompt,
 )
+from maid_runner.orchestration.lock_revision import remember_lock
 from maid_runner.orchestration.run_model import (
     BlockReason,
     RunEvent,
@@ -561,6 +562,7 @@ def _finish(
             f"as it was is in the run under locks/{record.slug}.manifest.yaml:\n"
             f"{_listed(list(found))}",
         )
+    remember_lock(context, record.slug)
     _save(context.owner, replace(record, locking=False, created=created))
 
 

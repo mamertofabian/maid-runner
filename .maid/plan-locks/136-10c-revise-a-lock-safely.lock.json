@@ -1,0 +1,384 @@
+{
+  "manifest_path": "manifests/136-10c-revise-a-lock-safely.manifest.yaml",
+  "manifest_hash": "sha256-contract:0f1b881c8d5a08a4184b558449572552179f710cfc82cd012a38ce956f1d132d",
+  "test_hashes": {
+    "tests/orchestration/test_lock_revision.py": "sha256-pyast:v2:9da96f945b74e016ea3a772f3b23e923ad40290917876047f8c1c53a98c8841a"
+  },
+  "created_at": "2026-12-25T11:52:48.443037+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:c4fb2ea640b7348b92290bd46ecd1e3114dbe32e04eea103f3525b4895764dff",
+      "prior_test_hashes": {
+        "tests/orchestration/test_lock_revision.py": "sha256-pyast:v2:9da96f945b74e016ea3a772f3b23e923ad40290917876047f8c1c53a98c8841a"
+      },
+      "revised_at": "2026-12-25T11:53:51.811103+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-10c-revise-a-lock-safely.manifest.yaml -> manifests/136-10c-revise-a-lock-safely.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-10c-revise-a-lock-safely.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-10c-revise-a-lock-safely.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T11:54:55.014012+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_lock_revision.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_lock_revision.py::test_test_that_proves_nothing_does_not_replace_the_lock[False]\nFAILED tests/orchestration/test_lock_revision.py::test_tests_run_before_the_plain_form_saves_anything\nFAILED tests/orchestration/test_lock_revision.py::test_evidence_that_is_cut_off_counts_only_after_a_red_check[True]\nFAILED tests/orchestration/test_lock_revision.py::test_evidence_that_is_cut_off_counts_only_after_a_red_check[False]\nFAILED tests/orchestration/test_lock_revision.py::test_failed_command_changes_nothing\nFAILED tests/orchestration/test_lock_revision.py::test_command_that_only_seems_to_work_changes_nothing\nFAILED tests/orchestration/test_lock_revision.py::test_unreadable_manifest_changes_nothing\nFAILED tests/orchestration/test_lock_revision.py::test_foreign_change_is_not_put_aside[notes.txt]\nFAILED tests/orchestration/test_lock_revision.py::test_foreign_change_is_not_put_aside[manifests/drafts/show-limit.manifest.yaml]\nFAILED tests/orchestration/test_lock_revision.py::test_lock_that_somebody_else_changed_is_not_replaced[.maid/plan-locks/add-limit.lock.json]\nFAILED tests/orchestration/test_lock_revision.py::test_lock_that_somebody_else_changed_is_not_replaced[manifests/add-limit.manifest.yaml]\nFAILED tests/orchestration/test_lock_revision.py::test_code_that_does_not_come_back_is_reported\nFAILED tests/orchestration/test_lock_revision.py::test_stop_waits_until_the_code_is_back[True]\nFAILED tests/orchestration/test_lock_revision.py::test_stop_waits_until_the_code_is_back[False]\nFAILED tests/orchestration/test_lock_revision.py::test_interruption_changes_nothing\nFAILED tests/orchestration/test_lock_revision.py::test_open_step_keeps_the_files_for_recovery\nFAILED tests/orchestration/test_lock_revision.py::test_unusable_status_is_a_fault_of_the_environment\nFAILED tests/orchestration/test_lock_revision.py::test_revision_needs_a_reason\nFAILED tests/orchestration/test_lock_revision.py::test_only_a_lock_that_was_remembered_can_be_revised\n29 failed in 60.25s (0:01:00)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-10c-revise-a-lock-safely.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.form",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.form:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.form:of=LockRevision",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.form:type=RevisionForm",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.tolerated",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.tolerated:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.tolerated:of=LockRevision",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockRevision.tolerated:type=tuple[str, ...]",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PLAIN",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PLAIN:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PLAIN:of=RevisionForm",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PLAIN:type=str",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PRESERVE",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PRESERVE:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PRESERVE:of=RevisionForm",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.PRESERVE:type=str",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.STASH",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.STASH:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.STASH:of=RevisionForm",
+      "maid_runner/orchestration/lock_revision.py:attribute:RevisionForm.STASH:type=str",
+      "maid_runner/orchestration/lock_revision.py:class:LockRevision",
+      "maid_runner/orchestration/lock_revision.py:class:LockRevision:kind=class",
+      "maid_runner/orchestration/lock_revision.py:class:RevisionForm",
+      "maid_runner/orchestration/lock_revision.py:class:RevisionForm:base=Enum",
+      "maid_runner/orchestration/lock_revision.py:class:RevisionForm:base=str",
+      "maid_runner/orchestration/lock_revision.py:class:RevisionForm:kind=class",
+      "maid_runner/orchestration/lock_revision.py:function:remember_lock",
+      "maid_runner/orchestration/lock_revision.py:function:remember_lock:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:remember_lock:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:remember_lock:kind=function",
+      "maid_runner/orchestration/lock_revision.py:function:remember_lock:returns=None",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock:arg=reason:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock:arg=run_drafts:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock:kind=function",
+      "maid_runner/orchestration/lock_revision.py:function:revise_lock:returns=LockRevision | None",
+      "tests/orchestration/test_lock_revision.py:test_change_of_context_keeps_the_evidence",
+      "tests/orchestration/test_lock_revision.py:test_change_of_context_keeps_the_evidence:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_changed_later_draft_is_tolerated_and_recorded",
+      "tests/orchestration/test_lock_revision.py:test_changed_later_draft_is_tolerated_and_recorded:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_changed_promise_needs_new_evidence",
+      "tests/orchestration/test_lock_revision.py:test_changed_promise_needs_new_evidence:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_changed_test_without_code_gets_new_evidence",
+      "tests/orchestration/test_lock_revision.py:test_changed_test_without_code_gets_new_evidence:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_code_is_put_aside_and_comes_back",
+      "tests/orchestration/test_lock_revision.py:test_code_is_put_aside_and_comes_back:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_code_that_does_not_come_back_is_reported",
+      "tests/orchestration/test_lock_revision.py:test_code_that_does_not_come_back_is_reported:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_command_that_only_seems_to_work_changes_nothing",
+      "tests/orchestration/test_lock_revision.py:test_command_that_only_seems_to_work_changes_nothing:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_evidence_that_is_cut_off_counts_only_after_a_red_check",
+      "tests/orchestration/test_lock_revision.py:test_evidence_that_is_cut_off_counts_only_after_a_red_check:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_failed_command_changes_nothing",
+      "tests/orchestration/test_lock_revision.py:test_failed_command_changes_nothing:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_foreign_change_is_not_put_aside",
+      "tests/orchestration/test_lock_revision.py:test_foreign_change_is_not_put_aside:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_forms_have_readable_names",
+      "tests/orchestration/test_lock_revision.py:test_forms_have_readable_names:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_interruption_changes_nothing",
+      "tests/orchestration/test_lock_revision.py:test_interruption_changes_nothing:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_lock_that_somebody_else_changed_is_not_replaced",
+      "tests/orchestration/test_lock_revision.py:test_lock_that_somebody_else_changed_is_not_replaced:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_lock_that_still_matches_is_left_alone",
+      "tests/orchestration/test_lock_revision.py:test_lock_that_still_matches_is_left_alone:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_only_a_lock_that_was_remembered_can_be_revised",
+      "tests/orchestration/test_lock_revision.py:test_only_a_lock_that_was_remembered_can_be_revised:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_open_step_keeps_the_files_for_recovery",
+      "tests/orchestration/test_lock_revision.py:test_open_step_keeps_the_files_for_recovery:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_revision_needs_a_reason",
+      "tests/orchestration/test_lock_revision.py:test_revision_needs_a_reason:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_stop_waits_until_the_code_is_back",
+      "tests/orchestration/test_lock_revision.py:test_stop_waits_until_the_code_is_back:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_test_that_proves_nothing_does_not_replace_the_lock",
+      "tests/orchestration/test_lock_revision.py:test_test_that_proves_nothing_does_not_replace_the_lock:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_tests_run_before_the_plain_form_saves_anything",
+      "tests/orchestration/test_lock_revision.py:test_tests_run_before_the_plain_form_saves_anything:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_unreadable_manifest_changes_nothing",
+      "tests/orchestration/test_lock_revision.py:test_unreadable_manifest_changes_nothing:kind=test_function",
+      "tests/orchestration/test_lock_revision.py:test_unusable_status_is_a_fault_of_the_environment",
+      "tests/orchestration/test_lock_revision.py:test_unusable_status_is_a_fault_of_the_environment:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/lock_revision.py",
+        "tests/orchestration/test_lock_revision.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/hardening.py",
+        "tests/orchestration/run_child.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/lock_revision.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RevisionForm",
+              "description": "How the evidence of the new lock comes about.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "PRESERVE",
+              "of": "RevisionForm",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "STASH",
+              "of": "RevisionForm",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "PLAIN",
+              "of": "RevisionForm",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "LockRevision",
+              "description": "Frozen. A revision that was made."
+            },
+            {
+              "kind": "attribute",
+              "name": "form",
+              "of": "LockRevision",
+              "type": "RevisionForm"
+            },
+            {
+              "kind": "attribute",
+              "name": "tolerated",
+              "description": "Changed later drafts or epic of this run.",
+              "of": "LockRevision",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "remember_lock",
+              "description": "Keeps a lock without problems as the one that a revision replaces.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "revise_lock",
+              "description": "Locks changed tests or a changed manifest again. None if nothing changed. RunBlockedError without valid evidence.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "reason",
+                  "type": "str"
+                },
+                {
+                  "name": "run_drafts",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "LockRevision | None"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_lock_revision.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_lock_that_still_matches_is_left_alone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_of_context_keeps_the_evidence"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_test_without_code_gets_new_evidence"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_code_is_put_aside_and_comes_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_later_draft_is_tolerated_and_recorded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_promise_needs_new_evidence"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_forms_have_readable_names"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_that_proves_nothing_does_not_replace_the_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tests_run_before_the_plain_form_saves_anything"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_evidence_that_is_cut_off_counts_only_after_a_red_check"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_command_changes_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_only_seems_to_work_changes_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreadable_manifest_changes_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_foreign_change_is_not_put_aside"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_that_somebody_else_changed_is_not_replaced"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_code_that_does_not_come_back_is_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_waits_until_the_code_is_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interruption_changes_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_open_step_keeps_the_files_for_recovery"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusable_status_is_a_fault_of_the_environment"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_revision_needs_a_reason"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_a_lock_that_was_remembered_can_be_revised"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/child_lock.py",
+          "reason": "check_red also reads a promoted manifest. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "reason": "The first lock is remembered. No signature changes."
+        },
+        {
+          "path": "tests/orchestration/run_child.py",
+          "reason": "Test helper. The stand-in for maid can run a shell command, and can replace single commands of the installed maid."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_lock_revision.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_lock_revision.py -q",
+      "uv run maid validate manifests/136-10c-revise-a-lock-safely.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

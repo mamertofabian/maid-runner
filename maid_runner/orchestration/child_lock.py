@@ -102,14 +102,17 @@ def child_files(slug: str) -> ChildFiles:
 
 
 def check_red(context: RunContext, slug: str) -> RedCheck:
-    """Run the declared commands of a draft and look for a failing test.
+    """Run the declared commands of a child and look for a failing test.
+
+    Before its lock these are the commands of the draft, then of the promoted manifest.
 
     A lock keeps only the end of their output, so ``lock_child`` relies on this check
     of the same files.
     """
-    command = maid_command(
-        context.driver, "test", "--manifest", child_files(slug).draft, "--json"
-    )
+    files = child_files(slug)
+    drafted = (context.workspace.path / files.draft).exists()
+    manifest = files.draft if drafted else files.promoted
+    command = maid_command(context.driver, "test", "--manifest", manifest, "--json")
     record, text = run_command(context, f"red check of {slug}", command)
     results = _results(text) if record.exit_code in (0, 1) else None
     if results is None:

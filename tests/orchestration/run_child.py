@@ -17,7 +17,7 @@ RED = (
 PROMOTED = "manifests/{}.manifest.yaml"
 LOCK = ".maid/plan-locks/{}.lock.json"
 # Does what the commands of a run need, quickly. A table can change its answers, and
-# "real" passes a command on to the installed maid.
+# "real" passes every other command on to the installed maid.
 MAID = """\
 import json, pathlib, subprocess, sys
 table = json.loads(pathlib.Path({table!r}).read_text())
@@ -25,11 +25,13 @@ name, last = " ".join(sys.argv[1:3]), sys.argv[-1]
 with open({table!r} + ".log", "a") as log:
     log.write(" ".join(sys.argv[1:]) + "\\n")
 answer = table.get(name) or table.get(sys.argv[1], {{}})
-if table.get("real"):
+if table.get("real") and not answer:
     maid = pathlib.Path(sys.executable).parent / "maid"
     sys.exit(subprocess.run([str(maid), *sys.argv[1:]]).returncode)
 slug = pathlib.Path(last).name.partition(".")[0]
 lock = pathlib.Path(f".maid/plan-locks/{{slug}}.lock.json")
+if "sh" in answer:
+    subprocess.run(answer["sh"], shell=True, check=True)
 if "exit" in answer:
     print(answer.get("print", ""))
 elif name == "test --manifest":

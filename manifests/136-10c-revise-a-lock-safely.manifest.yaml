@@ -1,0 +1,245 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Revise the lock of a child without losing valid evidence or its implementation
+type: feature
+created: '2026-12-25T11:53:51Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - plan-lock
+description: |
+  Child 136-10c of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Revising a lock
+  safely" in docs/plans/orchestrated-maid-runs.md. The changes of locked tests (136-12) and of the contract (136-13)
+  will use it, so nothing calls revise_lock yet. The first lock (136-10) now calls remember_lock.
+
+  remember_lock keeps the lock and the contract that belongs to it in the store of the run. A lock that differs from the
+  one the driver made last, or a missing manifest, blocks with recovery_ambiguous. The comparison with the approved
+  contract stays the job of the caller, as for every other step.
+
+  revise_lock does nothing if maid plan status finds that manifest and tests still match. Otherwise it chooses:
+  - preserve, if the tests are the same and the contract differs only in files.read, goal, description, temptations or
+    outcome. MAID itself compares only the commands, so the driver compares the rest.
+  - stash, if production files of this child have uncommitted changes. MAID puts them aside, runs the tests and brings
+    them back. Every other changed file must belong to the child or be a later draft or the epic of this run. The
+    latter are tolerated with --allow-sibling-dirty and returned and recorded. Any other file blocks with
+    scope_violation before anything is put aside.
+  - plain, otherwise. MAID would also save the evidence of passing tests then, so check_red runs first. It now also reads
+    the promoted manifest if there is no draft.
+
+  Afterwards lock_problem judges the new lock. After a stash nobody else has seen the output of the tests, so evidence
+  that is cut off does not count then. Without valid evidence the lock and the manifest are written back as they
+  were before the call, and the run blocks with evidence_unavailable. The changed tests stay as they are.
+
+  While the code is put aside, a stop has to wait for the command. The driver compares all changed files before and after
+  it. If they are not the same, for example after a timeout, it blocks with recovery_ambiguous, names the new entries of
+  the stash and touches nothing more. It never applies or drops a stash entry, because other worktrees share the stash.
+
+  Every revision is recorded in the history of the run with its form, reason and tolerated paths, for the report.
+
+  Limits.
+  - A stash makes nearly every test fail. So new evidence does not show that a changed test is as strong as before.
+    136-12 deals with that.
+  - MAID puts declared test helpers without test functions aside too, when production files changed.
+  - An interruption without a chance to clean up is settled by 136-18.
+temptations:
+- risk: Use the plain form because it exits 0.
+  instead: Run the tests first and read the stored evidence afterwards, because that form also saves passing tests.
+- risk: Bring the implementation back from the stash in the driver.
+  instead: Report the entry and stop. MAID restores it itself, and a second attempt could overwrite newer files.
+- risk: Pass --allow-sibling-dirty whenever other files changed.
+  instead: Name each file first and allow only later drafts and the epic of this run.
+files:
+  create:
+  - path: maid_runner/orchestration/lock_revision.py
+    artifacts:
+    - kind: class
+      name: RevisionForm
+      bases:
+      - str
+      - Enum
+      description: How the evidence of the new lock comes about.
+    - kind: attribute
+      name: PRESERVE
+      of: RevisionForm
+      type: str
+    - kind: attribute
+      name: STASH
+      of: RevisionForm
+      type: str
+    - kind: attribute
+      name: PLAIN
+      of: RevisionForm
+      type: str
+    - kind: class
+      name: LockRevision
+      description: Frozen. A revision that was made.
+    - kind: attribute
+      name: form
+      of: LockRevision
+      type: RevisionForm
+    - kind: attribute
+      name: tolerated
+      of: LockRevision
+      type: tuple[str, ...]
+      description: Changed later drafts or epic of this run.
+    - kind: function
+      name: remember_lock
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: None
+      description: Keeps a lock without problems as the one that a revision replaces.
+    - kind: function
+      name: revise_lock
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: reason
+        type: str
+      - name: run_drafts
+        type: Iterable[str]
+        default: ()
+      returns: LockRevision | None
+      description: Locks changed tests or a changed manifest again. None if nothing changed. RunBlockedError without valid evidence.
+  - path: tests/orchestration/test_lock_revision.py
+    artifacts:
+    - kind: test_function
+      name: test_lock_that_still_matches_is_left_alone
+    - kind: test_function
+      name: test_change_of_context_keeps_the_evidence
+    - kind: test_function
+      name: test_changed_test_without_code_gets_new_evidence
+    - kind: test_function
+      name: test_code_is_put_aside_and_comes_back
+    - kind: test_function
+      name: test_changed_later_draft_is_tolerated_and_recorded
+    - kind: test_function
+      name: test_changed_promise_needs_new_evidence
+    - kind: test_function
+      name: test_forms_have_readable_names
+    - kind: test_function
+      name: test_test_that_proves_nothing_does_not_replace_the_lock
+    - kind: test_function
+      name: test_tests_run_before_the_plain_form_saves_anything
+    - kind: test_function
+      name: test_evidence_that_is_cut_off_counts_only_after_a_red_check
+    - kind: test_function
+      name: test_failed_command_changes_nothing
+    - kind: test_function
+      name: test_command_that_only_seems_to_work_changes_nothing
+    - kind: test_function
+      name: test_unreadable_manifest_changes_nothing
+    - kind: test_function
+      name: test_foreign_change_is_not_put_aside
+    - kind: test_function
+      name: test_lock_that_somebody_else_changed_is_not_replaced
+    - kind: test_function
+      name: test_code_that_does_not_come_back_is_reported
+    - kind: test_function
+      name: test_stop_waits_until_the_code_is_back
+    - kind: test_function
+      name: test_interruption_changes_nothing
+    - kind: test_function
+      name: test_open_step_keeps_the_files_for_recovery
+    - kind: test_function
+      name: test_unusable_status_is_a_fault_of_the_environment
+    - kind: test_function
+      name: test_revision_needs_a_reason
+    - kind: test_function
+      name: test_only_a_lock_that_was_remembered_can_be_revised
+  scope:
+  - path: maid_runner/orchestration/child_lock.py
+    reason: check_red also reads a promoted manifest. No signature changes.
+  - path: maid_runner/orchestration/hardening.py
+    reason: The first lock is remembered. No signature changes.
+  - path: tests/orchestration/run_child.py
+    reason: Test helper. The stand-in for maid can run a shell command, and can replace single commands of the installed maid.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/git_commands.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_lock_revision.py -q
+- uv run maid validate manifests/136-10c-revise-a-lock-safely.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T12:58:57Z'
+  summary: The driver can lock changed tests or a changed manifest of a child again. It chooses the form that fits the change, keeps the new lock only if it holds valid evidence, and otherwise puts the old lock and manifest back.
+  rationale: maid plan revise saves and exits 0 in more cases than a run may accept, and it moves the implementation to a stash that all worktrees share. So the driver decides the form from what changed, runs the tests itself before the plain form, judges the stored evidence afterwards, and compares all changed files before and after. It never touches a stash entry, because a second attempt to restore could overwrite newer files.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: --preserve-red-evidence compares only the validation commands. Whoever uses it has to compare the rest of the contract, or evidence stays that belongs to another promise.
+    tags:
+    - plan-lock
+    - red-evidence
+    paths:
+    - maid_runner/orchestration/lock_revision.py
+  - lesson_type: testing
+    summary: MAID counts the use of enum members only through an import at module level. Guard that import with try and except ModuleNotFoundError, so that the red phase still fails in the tests and not in the collection.
+    tags:
+    - testing
+    - validators
+    paths:
+    - tests/orchestration/test_lock_revision.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation review also judged the contract.
+  - source: implementation_review
+    severity: ready
+    summary: The review killed the command while the code was put aside, mixed committed and uncommitted code and staged files, and found no way to lose files or valid evidence, and no blocking problem.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'For 136-12, the first caller: block if the draft of a promoted child is there again, name every stash entry that is left even if the files are back, and report a lock that was never remembered as recovery_ambiguous. Also open: a later draft that the child reads is called tolerated although MAID put it aside, a change of only metadata needs new evidence, the message does not name the differing files, and the timeout itself has no test.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_lock_revision.py
+    - -q
+    status: passed
+    summary: 29 passed. Red evidence at lock revision 2 is 29 failed, because the module is missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed, in one run together with 136-11.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with 136-11.
