@@ -1,7 +1,8 @@
 """Durable, private storage for orchestrated MAID runs.
 
 Implements "Storage and recovery" of ``docs/plans/orchestrated-maid-runs.md``.
-Reading needs no ownership. Every write goes through :class:`RunOwner`.
+Reading needs no ownership. Every write goes through :class:`RunOwner`,
+except the request to cancel a run.
 
 All writes call ``os.<name>`` so that the interruption test can stop a driver at
 each of them.
@@ -42,7 +43,8 @@ _RUN_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _RUN_FILE = "run.json"
 _EVENTS_FILE = "events.jsonl"
 _LOCK_FILE = "driver.lock"
-_OWN_FILES = {_RUN_FILE, _EVENTS_FILE, _LOCK_FILE}
+_CANCEL_FILE = "cancel"
+_OWN_FILES = {_RUN_FILE, _EVENTS_FILE, _LOCK_FILE, _CANCEL_FILE}
 _FILE_PART = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 _LOCK_PATIENCE_SECONDS = 0.5
 _RUN_KEYS = {"version", "run_id", "created_at", "position"}
@@ -210,6 +212,19 @@ class RunStore:
             return True
         os.close(descriptor)
         return False
+
+    def request_cancel(self, run_id: str) -> None:
+        """Ask for the end of a run. This needs no ownership, so a driver can see it."""
+        path = self._existing(run_id) / _CANCEL_FILE
+        try:
+            os.close(os.open(path, os.O_WRONLY | os.O_CREAT, 0o600))
+            _sync_directory(path.parent)
+        except OSError as error:
+            raise RunStoreError(f"cannot write {path}: {error}") from error
+
+    def cancel_requested(self, run_id: str) -> bool:
+        """Return whether somebody asked for the end of the run."""
+        return (self._existing(run_id) / _CANCEL_FILE).exists()
 
     @contextmanager
     def own(self, run_id: str) -> Iterator[RunOwner]:

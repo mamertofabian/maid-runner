@@ -1,0 +1,492 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let a person start, steer, approve and end a run until its drafts are committed
+type: feature
+created: '2026-12-25T08:23:31Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - approval
+  - recovery
+description: |
+  Child 136-09a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "States",
+  "Approval" and "Storage and recovery" in docs/plans/orchestrated-maid-runs.md. This child holds the actions
+  without a terminal. The commands, the display and the typed confirmation are 136-09.
+
+  An action of the person changes the state and returns at once. continue_run then works until the person is
+  needed again. So an action is never lost in a long session, and a killed driver is continued in one way.
+
+  - The settings and limits are stored when the run begins. A later change of .maidrc.yaml does not affect it.
+  - Preflight runs once, before the first session. If the person repairs a failing base with a commit in the
+    worktree, that commit becomes the base of the run.
+  - A block is stored with its detail. resume_run checks the condition that the state table names and refuses
+    with what is missing:
+    - feedback after exhausted attempts, no progress or an unresolved review;
+    - other limits after an exhausted budget;
+    - for a scope violation, that nothing but drafts is uncommitted, and if the last session made a forbidden
+      or guarded change, that it is gone. What the person did after a clean session does not count;
+    - for the environment, that preflight passes if it never did. Otherwise the next step is the test;
+    - for the drafts commit, that nothing is staged and the drafts are as approved;
+    - after an interrupted commit, that the worktree is either as before or holds exactly that commit.
+    For an unavailable agent the next session is the test request that the design asks for, because a
+    separate one would only cost more.
+  - A step that a dead driver left open is settled first. A session is compared with the state before it. A
+    commit counts if its only parent is the base, it holds exactly the approved drafts and nothing else is
+    left. If the approval record was changed meanwhile, nothing says what the commit should hold, so the
+    person has to undo it.
+  - propose_approval returns what the person reads. approve_run records it only if a new proposal is equal,
+    so a draft that was edited meanwhile is never approved. resume_run sends such drafts to the checks and
+    the review again.
+  - If the driver is killed after an approval was recorded and before the state changed, the run still waits
+    for approval, and the person approves again. This is stricter than the design, which would finish a
+    completely written record. A rejection or an edited draft withdraws such an approval.
+  - accept_run refuses after a rejection that was interrupted. Only the rejection can be given again.
+  - Every action and continue_run refuse if MAID_RUN_SESSION is set, not only approval and acceptance as the
+    design asks. An agent has no reason to start, steer or drive a run. Reading is allowed.
+  - A worktree or draft that cannot be read blocks the run with environment instead of ending the driver.
+  - A refused action leaves the plan, the settings and the state as they were.
+  - Without permission for commits, the run waits before the commit of the drafts. The acceptance names the
+    approval, so it does not count for a later one.
+  - The commit holds exactly the approved drafts and the epic. MAID adds no AI attribution.
+    A commit-msg hook of the project may change the message.
+  - cancel_run asks a live driver to stop with a file in the run store, which needs no ownership. The branch,
+    the worktree and the records stay. A driver that is asked cancels the run itself, also while
+    resume_run checks the base.
+
+  Limits.
+  - An approved run stays in the state approved once its drafts are committed. Implementation is Milestone B.
+  - Feedback and new limits are for the planning phase only. Limits then become part of the approval.
+  - An untracked file of an editor below manifests/drafts counts as an edit of the drafts.
+  - After an unproven end of a session or command, resume_run cannot know whether a process still runs. The detail of
+    the block tells the person to end them first.
+  - After a forbidden change by a reviewer, an edit of a draft by the person counts as unsolved too. The
+    person takes it back, resumes, and edits when the plan waits for approval.
+  - Other limits are enough after an exhausted budget. If the reached one is not higher, the run blocks again.
+  - A driver that is killed while a commit hook runs leaves the drafts staged. The person then unstages them.
+  - If a rejection follows a change of the approval record, the record is not withdrawn. The next approval
+    replaces it.
+  - If the approval record is changed after the drafts were committed, nothing notices it until 136-10.
+  - If the start is killed before the worktree is recorded, the run can only be cancelled. A worktree or
+    branch that git created by then stays.
+temptations:
+- risk: Approve what is on disk when the person confirms.
+  instead: Record only the proposal that was shown, and compare it again under ownership.
+- risk: Reset or clean the worktree to make a resume possible.
+  instead: Refuse and say what is left. It could be work of the person.
+- risk: Treat an interrupted commit as not made.
+  instead: Look at HEAD, its parent and its paths.
+- risk: Let cancel write the state while a driver runs.
+  instead: Ask with a file, and change the state only as the owner.
+files:
+  create:
+  - path: maid_runner/orchestration/run_control.py
+    artifacts:
+    - kind: attribute
+      name: ADAPTERS
+      type: dict[str, AgentAdapter]
+      description: The agent CLIs that settings can name.
+    - kind: class
+      name: RunControlError
+      bases:
+      - Exception
+      description: The run does not allow this now. The text says what is needed.
+    - kind: class
+      name: RunSetup
+      description: Frozen. How a run works, from its start until it ends.
+    - kind: attribute
+      name: workspace
+      of: RunSetup
+      type: RunWorkspace
+    - kind: attribute
+      name: agents
+      of: RunSetup
+      type: AgentSettings
+    - kind: attribute
+      name: driver
+      of: RunSetup
+      type: DriverSettings
+    - kind: attribute
+      name: limits
+      of: RunSetup
+      type: RunLimits
+    - kind: attribute
+      name: base_checked
+      of: RunSetup
+      type: bool
+      description: Whether preflight passed. Defaults to False.
+    - kind: function
+      name: begin_run
+      args:
+      - name: project_root
+        type: Path
+      - name: task
+        type: str
+      - name: limits
+        type: RunLimits
+        default: RunLimits()
+      - name: adapters
+        type: Mapping[str, AgentAdapter]
+        default: ADAPTERS
+      returns: str
+      description: Creates a run with its worktree from the current commit and returns its ID. RunControlError for an empty task, wrong settings, an unknown agent or a worktree that cannot be created.
+    - kind: function
+      name: continue_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: adapters
+        type: Mapping[str, AgentAdapter]
+        default: ADAPTERS
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: RunPosition
+      description: Does what needs no person and returns where the run is then. RunControlError if the start was interrupted, RunOwnedError beside another driver.
+    - kind: function
+      name: answer_questions
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: text
+        type: str
+      returns: RunPosition
+    - kind: function
+      name: reject_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: feedback
+        type: str
+      returns: RunPosition
+      description: Also withdraws an approval whose commit was not permitted.
+    - kind: function
+      name: propose_approval
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: commits_granted
+        type: bool
+      - name: by
+        type: str
+      - name: terminal
+        type: str
+      returns: Approval
+      description: What an approval would cover now. The last three are keyword-only. RunControlError if drafts changed since the review.
+    - kind: function
+      name: approve_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: approval
+        type: Approval
+      returns: RunPosition
+      description: Records exactly this proposal, or raises RunControlError if it is not what an approval would cover now.
+    - kind: function
+      name: accept_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: RunPosition
+      description: Permits the commit of the drafts.
+    - kind: function
+      name: resume_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: feedback
+        type: str | None
+        default: None
+      - name: limits
+        type: RunLimits | None
+        default: None
+      - name: adapters
+        type: Mapping[str, AgentAdapter]
+        default: ADAPTERS
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      returns: RunPosition
+      description: Returns the run to work once the condition of its block is met.
+    - kind: function
+      name: cancel_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: patience
+        type: float
+        default: '30.0'
+      returns: bool
+      description: False if a live driver did not stop in time. It then cancels the run itself.
+    - kind: function
+      name: load_setup
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: RunSetup
+    - kind: function
+      name: block_detail
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: str | None
+      description: Why a blocked run cannot go on. None if it is not blocked.
+    - kind: function
+      name: drafts_commit
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: str | None
+      description: The commit of the approved drafts, if it was made.
+  - path: tests/orchestration/test_run_control.py
+    artifacts:
+    - kind: test_function
+      name: test_new_run_is_planned_in_its_own_worktree
+    - kind: test_function
+      name: test_run_keeps_the_settings_from_its_start
+    - kind: test_function
+      name: test_unusable_start_leaves_no_run
+    - kind: test_function
+      name: test_run_without_a_worktree_is_cancelled
+    - kind: test_function
+      name: test_claude_is_a_known_agent
+    - kind: test_function
+      name: test_interrupted_start_can_only_be_cancelled
+    - kind: test_function
+      name: test_failing_base_blocks_before_any_agent_and_can_be_repaired
+    - kind: test_function
+      name: test_stop_during_preflight_is_not_a_failure
+    - kind: test_function
+      name: test_base_is_checked_only_once
+    - kind: test_function
+      name: test_repair_before_the_first_check_gives_the_run_a_new_base
+    - kind: test_function
+      name: test_answer_continues_the_planning
+    - kind: test_function
+      name: test_rejected_plan_goes_back_with_the_feedback
+    - kind: test_function
+      name: test_approval_covers_what_was_planned
+    - kind: test_function
+      name: test_plan_that_changed_while_it_was_read_is_not_approved
+    - kind: test_function
+      name: test_interrupted_approval_can_be_given_again
+    - kind: test_function
+      name: test_interrupted_rejection_of_the_commit_can_be_given_again
+    - kind: test_function
+      name: test_approval_that_was_recorded_before_a_kill_does_not_outlive_the_plan
+    - kind: test_function
+      name: test_commit_is_not_accepted_after_an_interrupted_rejection
+    - kind: test_function
+      name: test_commit_is_not_accepted_after_a_rejection_that_was_killed
+    - kind: test_function
+      name: test_rejection_of_a_plan_that_was_killed_goes_on
+    - kind: test_function
+      name: test_another_permission_than_the_confirmed_one_is_not_recorded
+    - kind: test_function
+      name: test_agent_session_cannot_decide_anything
+    - kind: test_function
+      name: test_permitted_commit_holds_exactly_the_approved_drafts
+    - kind: test_function
+      name: test_commit_without_permission_waits_for_the_person
+    - kind: test_function
+      name: test_rejected_commit_withdraws_the_approval
+    - kind: test_function
+      name: test_changed_approval_needs_a_new_one_and_a_new_permission
+    - kind: test_function
+      name: test_commit_that_is_not_possible_blocks_until_it_is
+    - kind: test_function
+      name: test_interrupted_commit_is_finished_exactly_once
+    - kind: test_function
+      name: test_unclear_commit_waits_until_the_person_cleared_it
+    - kind: test_function
+      name: test_interrupted_commit_of_a_changed_approval_can_be_cleared
+    - kind: test_function
+      name: test_commit_that_could_not_be_undone_is_found_again
+    - kind: test_function
+      name: test_made_commit_is_not_lost_if_git_cannot_answer_at_first
+    - kind: test_function
+      name: test_commit_without_supervision_blocks
+    - kind: test_function
+      name: test_stop_during_the_commit_is_not_a_failure
+    - kind: test_function
+      name: test_guarded_change_blocks_until_it_is_reverted
+    - kind: test_function
+      name: test_forbidden_change_blocks_until_it_is_reverted
+    - kind: test_function
+      name: test_file_of_the_person_blocks_only_until_it_is_gone
+    - kind: test_function
+      name: test_unreadable_draft_blocks_instead_of_ending_the_driver
+    - kind: test_function
+      name: test_planning_without_progress_needs_feedback
+    - kind: test_function
+      name: test_reached_limit_needs_a_higher_one
+    - kind: test_function
+      name: test_resume_that_was_killed_can_be_given_again
+    - kind: test_function
+      name: test_failed_agent_is_tried_again
+    - kind: test_function
+      name: test_feedback_and_limits_are_refused_once_the_plan_is_approved
+    - kind: test_function
+      name: test_plan_that_cannot_be_read_is_a_refusal
+    - kind: test_function
+      name: test_run_that_waits_for_a_decision_is_not_resumed
+    - kind: test_function
+      name: test_stopped_run_goes_on_later
+    - kind: test_function
+      name: test_killed_driver_leaves_a_run_that_can_be_resumed
+    - kind: test_function
+      name: test_cancelled_run_keeps_its_worktree_and_branch
+    - kind: test_function
+      name: test_finished_run_allows_nothing
+    - kind: test_function
+      name: test_cancel_ends_a_live_driver_and_its_agent
+    - kind: test_function
+      name: test_second_driver_is_refused
+    - kind: test_function
+      name: test_driver_that_stops_late_cancels_the_run_itself
+    - kind: test_function
+      name: test_cancel_during_the_preflight_of_a_resume_ends_the_run
+    - kind: test_function
+      name: test_run_that_is_cancelled_while_it_plans_ends_cancelled
+    - kind: test_function
+      name: test_cancel_request_is_seen_without_ownership
+  edit:
+  - path: maid_runner/orchestration/run_store.py
+    artifacts:
+    - kind: method
+      name: request_cancel
+      of: RunStore
+      args:
+      - name: run_id
+        type: str
+      returns: None
+      description: Asks for the end of a run without owning it.
+    - kind: method
+      name: cancel_requested
+      of: RunStore
+      args:
+      - name: run_id
+        type: str
+      returns: bool
+  scope:
+  - path: tests/orchestration/run_person.py
+    reason: A person who uses the actions, for the tests of this child and of the commands.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/agent_contract.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/agent_session.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/claude_adapter.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/git_commands.py
+  - maid_runner/orchestration/planning.py
+  - maid_runner/orchestration/preflight.py
+  - maid_runner/orchestration/role_settings.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_run_control.py tests/orchestration/test_run_store.py -q
+- uv run maid validate manifests/136-09a-control-a-run.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T08:40:33Z'
+  summary: 'Added run_control.py: a person can begin, answer, approve, reject, accept, resume and cancel a run, and continue_run does the work between these actions until the approved drafts are committed.'
+  rationale: An action only changes the stored state, and one function works from any state. So a killed driver is continued in the same way as a normal one, and an action is never lost in a long session.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: recovery
+    summary: Settle an interrupted step before checking the condition of a resume. The settlement can turn out that the work was already done, and then the condition for doing it does not apply any more.
+    tags:
+    - recovery
+    - commits
+    paths:
+    - maid_runner/orchestration/run_control.py
+  - lesson_type: concurrency
+    summary: Every function that can own a run for long must see a cancel request and must cancel at its end, not only the main loop.
+    tags:
+    - cancellation
+    - state-machine
+    paths:
+    - maid_runner/orchestration/run_control.py
+  review_notes:
+  - source: plan_review
+    severity: needs_changes
+    summary: Findings of the plan review were applied before the lock. The corrected plan had no second plan review. It was locked under the approval the user gave in advance for this epic.
+  - source: implementation_review
+    severity: needs_changes
+    summary: A review of a first version, before this lock was made, found that a cancel was ignored while a resume ran preflight, and that an interrupted commit could end as recorded but missing. Both were fixed with tests, and the contract was then locked anew.
+  - source: implementation_review
+    severity: needs_changes
+    summary: A second review before this lock found further interrupted cases, such as a rejection that was cut off, limits saved for a refused resume and work of the person taken for work of a session. They were fixed with tests before the lock.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of lock revision 2: no blocking findings. The reviewer stopped the driver before every store write of two flows, and each case ended with one commit after an acceptance or with a run that could be cancelled.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Open: only the contract of an approved draft is compared, so an added comment is committed; approval does not check that the branch is still at the base, and the commit then refuses; an acceptance is tied to the time of the approval; a resume accepts a changed base draft that planning then refuses; a missing worktree is reported as not on a branch; an approved plan cannot go back to planning.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_run_control.py
+    - tests/orchestration/test_run_store.py
+    - -q
+    status: passed
+    summary: 206 passed. Red evidence at lock revision 2 is 29 failed and 45 errors, because the module and the cancel request are missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2.

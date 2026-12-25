@@ -1,0 +1,919 @@
+{
+  "manifest_path": "manifests/136-09a-control-a-run.manifest.yaml",
+  "manifest_hash": "sha256-contract:445341177009bfe534dc1b287861381b18b8ccee9687cb7d02597d8e1d0b45ee",
+  "test_hashes": {
+    "tests/orchestration/test_run_control.py": "sha256-pyast:v2:5e70fe229236d760073baecfbccb54d0e05502705a51ca62c91896c980fc27fe",
+    "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b"
+  },
+  "created_at": "2026-12-25T08:23:22.611147+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:da2ad9e73eaa442ae0957e5812064c9d5dcefdd86cddb8415c74e70c1e1761fe",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_control.py": "sha256-pyast:v2:5e70fe229236d760073baecfbccb54d0e05502705a51ca62c91896c980fc27fe",
+        "tests/orchestration/test_run_store.py": "sha256-pyast:v2:bf46fc7f52d6da768817ab3ab4977b2b6ed07018ca8dbecd41e91fe429466b3b"
+      },
+      "revised_at": "2026-12-25T08:23:31.618519+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-09a-control-a-run.manifest.yaml -> manifests/136-09a-control-a-run.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-09a-control-a-run.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-09a-control-a-run.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T08:23:39.158866+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_control.py tests/orchestration/test_run_store.py -q",
+        "exit_code": 1,
+        "output_tail": "ERROR tests/orchestration/test_run_control.py::test_unclear_commit_waits_until_the_person_cleared_it[staged]\nERROR tests/orchestration/test_run_control.py::test_unclear_commit_waits_until_the_person_cleared_it[more files]\nERROR tests/orchestration/test_run_control.py::test_unclear_commit_waits_until_the_person_cleared_it[edited draft]\nERROR tests/orchestration/test_run_control.py::test_unclear_commit_waits_until_the_person_cleared_it[foreign parent]\nERROR tests/orchestration/test_run_control.py::test_unclear_commit_waits_until_the_person_cleared_it[leftover]\nERROR tests/orchestration/test_run_control.py::test_interrupted_commit_of_a_changed_approval_can_be_cleared\nERROR tests/orchestration/test_run_control.py::test_commit_that_could_not_be_undone_is_found_again\nERROR tests/orchestration/test_run_control.py::test_made_commit_is_not_lost_if_git_cannot_answer_at_first\nERROR tests/orchestration/test_run_control.py::test_commit_without_supervision_blocks\nERROR tests/orchestration/test_run_control.py::test_stop_during_the_commit_is_not_a_failure\nERROR tests/orchestration/test_run_control.py::test_file_of_the_person_blocks_only_until_it_is_gone[False]\nERROR tests/orchestration/test_run_control.py::test_file_of_the_person_blocks_only_until_it_is_gone[True]\nERROR tests/orchestration/test_run_control.py::test_unreadable_draft_blocks_instead_of_ending_the_driver\nERROR tests/orchestration/test_run_control.py::test_feedback_and_limits_are_refused_once_the_plan_is_approved\nERROR tests/orchestration/test_run_control.py::test_plan_that_cannot_be_read_is_a_refusal[draft]\nERROR tests/orchestration/test_run_control.py::test_plan_that_cannot_be_read_is_a_refusal[worktree]\nERROR tests/orchestration/test_run_control.py::test_run_that_waits_for_a_decision_is_not_resumed\nERROR tests/orchestration/test_run_control.py::test_cancelled_run_keeps_its_worktree_and_branch\nERROR tests/orchestration/test_run_control.py::test_finished_run_allows_nothing\n29 failed, 132 passed, 45 errors in 4.39s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-09a-control-a-run.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/run_control.py:attribute:ADAPTERS",
+      "maid_runner/orchestration/run_control.py:attribute:ADAPTERS:kind=attribute",
+      "maid_runner/orchestration/run_control.py:attribute:ADAPTERS:type=dict[str, AgentAdapter]",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.agents",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.agents:kind=attribute",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.agents:of=RunSetup",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.agents:type=AgentSettings",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.base_checked",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.base_checked:kind=attribute",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.base_checked:of=RunSetup",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.base_checked:type=bool",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.driver",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.driver:kind=attribute",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.driver:of=RunSetup",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.driver:type=DriverSettings",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.limits",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.limits:kind=attribute",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.limits:of=RunSetup",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.limits:type=RunLimits",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.workspace",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.workspace:kind=attribute",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.workspace:of=RunSetup",
+      "maid_runner/orchestration/run_control.py:attribute:RunSetup.workspace:type=RunWorkspace",
+      "maid_runner/orchestration/run_control.py:class:RunControlError",
+      "maid_runner/orchestration/run_control.py:class:RunControlError:base=Exception",
+      "maid_runner/orchestration/run_control.py:class:RunControlError:kind=class",
+      "maid_runner/orchestration/run_control.py:class:RunSetup",
+      "maid_runner/orchestration/run_control.py:class:RunSetup:kind=class",
+      "maid_runner/orchestration/run_control.py:function:accept_run",
+      "maid_runner/orchestration/run_control.py:function:accept_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:accept_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:accept_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:accept_run:returns=RunPosition",
+      "maid_runner/orchestration/run_control.py:function:answer_questions",
+      "maid_runner/orchestration/run_control.py:function:answer_questions:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:answer_questions:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:answer_questions:arg=text:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:answer_questions:kind=function",
+      "maid_runner/orchestration/run_control.py:function:answer_questions:returns=RunPosition",
+      "maid_runner/orchestration/run_control.py:function:approve_run",
+      "maid_runner/orchestration/run_control.py:function:approve_run:arg=approval:type=Approval:default=None",
+      "maid_runner/orchestration/run_control.py:function:approve_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:approve_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:approve_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:approve_run:returns=RunPosition",
+      "maid_runner/orchestration/run_control.py:function:begin_run",
+      "maid_runner/orchestration/run_control.py:function:begin_run:arg=adapters:type=Mapping[str, AgentAdapter]:default=ADAPTERS",
+      "maid_runner/orchestration/run_control.py:function:begin_run:arg=limits:type=RunLimits:default=RunLimits()",
+      "maid_runner/orchestration/run_control.py:function:begin_run:arg=project_root:type=Path:default=None",
+      "maid_runner/orchestration/run_control.py:function:begin_run:arg=task:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:begin_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:begin_run:returns=str",
+      "maid_runner/orchestration/run_control.py:function:block_detail",
+      "maid_runner/orchestration/run_control.py:function:block_detail:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:block_detail:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:block_detail:kind=function",
+      "maid_runner/orchestration/run_control.py:function:block_detail:returns=str | None",
+      "maid_runner/orchestration/run_control.py:function:cancel_run",
+      "maid_runner/orchestration/run_control.py:function:cancel_run:arg=patience:type=float:default=30.0",
+      "maid_runner/orchestration/run_control.py:function:cancel_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:cancel_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:cancel_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:cancel_run:returns=bool",
+      "maid_runner/orchestration/run_control.py:function:continue_run",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=adapters:type=Mapping[str, AgentAdapter]:default=ADAPTERS",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:continue_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:continue_run:returns=RunPosition",
+      "maid_runner/orchestration/run_control.py:function:drafts_commit",
+      "maid_runner/orchestration/run_control.py:function:drafts_commit:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:drafts_commit:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:drafts_commit:kind=function",
+      "maid_runner/orchestration/run_control.py:function:drafts_commit:returns=str | None",
+      "maid_runner/orchestration/run_control.py:function:load_setup",
+      "maid_runner/orchestration/run_control.py:function:load_setup:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:load_setup:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:load_setup:kind=function",
+      "maid_runner/orchestration/run_control.py:function:load_setup:returns=RunSetup",
+      "maid_runner/orchestration/run_control.py:function:propose_approval",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:arg=by:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:arg=commits_granted:type=bool:default=None",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:arg=terminal:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:kind=function",
+      "maid_runner/orchestration/run_control.py:function:propose_approval:returns=Approval",
+      "maid_runner/orchestration/run_control.py:function:reject_run",
+      "maid_runner/orchestration/run_control.py:function:reject_run:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:reject_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:reject_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:reject_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:reject_run:returns=RunPosition",
+      "maid_runner/orchestration/run_control.py:function:resume_run",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=adapters:type=Mapping[str, AgentAdapter]:default=ADAPTERS",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=feedback:type=str | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=limits:type=RunLimits | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:resume_run:returns=RunPosition",
+      "maid_runner/orchestration/run_store.py:method:RunStore.cancel_requested",
+      "maid_runner/orchestration/run_store.py:method:RunStore.cancel_requested:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.cancel_requested:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.cancel_requested:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.cancel_requested:returns=bool",
+      "maid_runner/orchestration/run_store.py:method:RunStore.request_cancel",
+      "maid_runner/orchestration/run_store.py:method:RunStore.request_cancel:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.request_cancel:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.request_cancel:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.request_cancel:returns=None",
+      "tests/orchestration/test_run_control.py:test_agent_session_cannot_decide_anything",
+      "tests/orchestration/test_run_control.py:test_agent_session_cannot_decide_anything:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_another_permission_than_the_confirmed_one_is_not_recorded",
+      "tests/orchestration/test_run_control.py:test_another_permission_than_the_confirmed_one_is_not_recorded:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_answer_continues_the_planning",
+      "tests/orchestration/test_run_control.py:test_answer_continues_the_planning:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_approval_covers_what_was_planned",
+      "tests/orchestration/test_run_control.py:test_approval_covers_what_was_planned:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_approval_that_was_recorded_before_a_kill_does_not_outlive_the_plan",
+      "tests/orchestration/test_run_control.py:test_approval_that_was_recorded_before_a_kill_does_not_outlive_the_plan:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_base_is_checked_only_once",
+      "tests/orchestration/test_run_control.py:test_base_is_checked_only_once:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_cancel_during_the_preflight_of_a_resume_ends_the_run",
+      "tests/orchestration/test_run_control.py:test_cancel_during_the_preflight_of_a_resume_ends_the_run:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_cancel_ends_a_live_driver_and_its_agent",
+      "tests/orchestration/test_run_control.py:test_cancel_ends_a_live_driver_and_its_agent:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_cancel_request_is_seen_without_ownership",
+      "tests/orchestration/test_run_control.py:test_cancel_request_is_seen_without_ownership:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_cancelled_run_keeps_its_worktree_and_branch",
+      "tests/orchestration/test_run_control.py:test_cancelled_run_keeps_its_worktree_and_branch:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_changed_approval_needs_a_new_one_and_a_new_permission",
+      "tests/orchestration/test_run_control.py:test_changed_approval_needs_a_new_one_and_a_new_permission:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_claude_is_a_known_agent",
+      "tests/orchestration/test_run_control.py:test_claude_is_a_known_agent:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_commit_is_not_accepted_after_a_rejection_that_was_killed",
+      "tests/orchestration/test_run_control.py:test_commit_is_not_accepted_after_a_rejection_that_was_killed:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_commit_is_not_accepted_after_an_interrupted_rejection",
+      "tests/orchestration/test_run_control.py:test_commit_is_not_accepted_after_an_interrupted_rejection:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_commit_that_could_not_be_undone_is_found_again",
+      "tests/orchestration/test_run_control.py:test_commit_that_could_not_be_undone_is_found_again:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_commit_that_is_not_possible_blocks_until_it_is",
+      "tests/orchestration/test_run_control.py:test_commit_that_is_not_possible_blocks_until_it_is:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_commit_without_permission_waits_for_the_person",
+      "tests/orchestration/test_run_control.py:test_commit_without_permission_waits_for_the_person:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_commit_without_supervision_blocks",
+      "tests/orchestration/test_run_control.py:test_commit_without_supervision_blocks:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_driver_that_stops_late_cancels_the_run_itself",
+      "tests/orchestration/test_run_control.py:test_driver_that_stops_late_cancels_the_run_itself:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_failed_agent_is_tried_again",
+      "tests/orchestration/test_run_control.py:test_failed_agent_is_tried_again:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_failing_base_blocks_before_any_agent_and_can_be_repaired",
+      "tests/orchestration/test_run_control.py:test_failing_base_blocks_before_any_agent_and_can_be_repaired:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_feedback_and_limits_are_refused_once_the_plan_is_approved",
+      "tests/orchestration/test_run_control.py:test_feedback_and_limits_are_refused_once_the_plan_is_approved:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_file_of_the_person_blocks_only_until_it_is_gone",
+      "tests/orchestration/test_run_control.py:test_file_of_the_person_blocks_only_until_it_is_gone:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_finished_run_allows_nothing",
+      "tests/orchestration/test_run_control.py:test_finished_run_allows_nothing:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_forbidden_change_blocks_until_it_is_reverted",
+      "tests/orchestration/test_run_control.py:test_forbidden_change_blocks_until_it_is_reverted:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_guarded_change_blocks_until_it_is_reverted",
+      "tests/orchestration/test_run_control.py:test_guarded_change_blocks_until_it_is_reverted:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_interrupted_approval_can_be_given_again",
+      "tests/orchestration/test_run_control.py:test_interrupted_approval_can_be_given_again:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_interrupted_commit_is_finished_exactly_once",
+      "tests/orchestration/test_run_control.py:test_interrupted_commit_is_finished_exactly_once:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_interrupted_commit_of_a_changed_approval_can_be_cleared",
+      "tests/orchestration/test_run_control.py:test_interrupted_commit_of_a_changed_approval_can_be_cleared:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_interrupted_rejection_of_the_commit_can_be_given_again",
+      "tests/orchestration/test_run_control.py:test_interrupted_rejection_of_the_commit_can_be_given_again:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_interrupted_start_can_only_be_cancelled",
+      "tests/orchestration/test_run_control.py:test_interrupted_start_can_only_be_cancelled:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_killed_driver_leaves_a_run_that_can_be_resumed",
+      "tests/orchestration/test_run_control.py:test_killed_driver_leaves_a_run_that_can_be_resumed:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_made_commit_is_not_lost_if_git_cannot_answer_at_first",
+      "tests/orchestration/test_run_control.py:test_made_commit_is_not_lost_if_git_cannot_answer_at_first:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_new_run_is_planned_in_its_own_worktree",
+      "tests/orchestration/test_run_control.py:test_new_run_is_planned_in_its_own_worktree:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_permitted_commit_holds_exactly_the_approved_drafts",
+      "tests/orchestration/test_run_control.py:test_permitted_commit_holds_exactly_the_approved_drafts:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_plan_that_cannot_be_read_is_a_refusal",
+      "tests/orchestration/test_run_control.py:test_plan_that_cannot_be_read_is_a_refusal:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_plan_that_changed_while_it_was_read_is_not_approved",
+      "tests/orchestration/test_run_control.py:test_plan_that_changed_while_it_was_read_is_not_approved:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_planning_without_progress_needs_feedback",
+      "tests/orchestration/test_run_control.py:test_planning_without_progress_needs_feedback:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_reached_limit_needs_a_higher_one",
+      "tests/orchestration/test_run_control.py:test_reached_limit_needs_a_higher_one:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_rejected_commit_withdraws_the_approval",
+      "tests/orchestration/test_run_control.py:test_rejected_commit_withdraws_the_approval:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_rejected_plan_goes_back_with_the_feedback",
+      "tests/orchestration/test_run_control.py:test_rejected_plan_goes_back_with_the_feedback:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_rejection_of_a_plan_that_was_killed_goes_on",
+      "tests/orchestration/test_run_control.py:test_rejection_of_a_plan_that_was_killed_goes_on:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_repair_before_the_first_check_gives_the_run_a_new_base",
+      "tests/orchestration/test_run_control.py:test_repair_before_the_first_check_gives_the_run_a_new_base:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_resume_that_was_killed_can_be_given_again",
+      "tests/orchestration/test_run_control.py:test_resume_that_was_killed_can_be_given_again:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_run_keeps_the_settings_from_its_start",
+      "tests/orchestration/test_run_control.py:test_run_keeps_the_settings_from_its_start:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_run_that_is_cancelled_while_it_plans_ends_cancelled",
+      "tests/orchestration/test_run_control.py:test_run_that_is_cancelled_while_it_plans_ends_cancelled:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_run_that_waits_for_a_decision_is_not_resumed",
+      "tests/orchestration/test_run_control.py:test_run_that_waits_for_a_decision_is_not_resumed:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_run_without_a_worktree_is_cancelled",
+      "tests/orchestration/test_run_control.py:test_run_without_a_worktree_is_cancelled:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_second_driver_is_refused",
+      "tests/orchestration/test_run_control.py:test_second_driver_is_refused:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_stop_during_preflight_is_not_a_failure",
+      "tests/orchestration/test_run_control.py:test_stop_during_preflight_is_not_a_failure:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_stop_during_the_commit_is_not_a_failure",
+      "tests/orchestration/test_run_control.py:test_stop_during_the_commit_is_not_a_failure:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_stopped_run_goes_on_later",
+      "tests/orchestration/test_run_control.py:test_stopped_run_goes_on_later:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_unclear_commit_waits_until_the_person_cleared_it",
+      "tests/orchestration/test_run_control.py:test_unclear_commit_waits_until_the_person_cleared_it:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_unreadable_draft_blocks_instead_of_ending_the_driver",
+      "tests/orchestration/test_run_control.py:test_unreadable_draft_blocks_instead_of_ending_the_driver:kind=test_function",
+      "tests/orchestration/test_run_control.py:test_unusable_start_leaves_no_run",
+      "tests/orchestration/test_run_control.py:test_unusable_start_leaves_no_run:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/run_control.py",
+        "tests/orchestration/test_run_control.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/claude_adapter.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/preflight.py",
+        "maid_runner/orchestration/role_settings.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "tests/orchestration/run_person.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "ADAPTERS",
+              "description": "The agent CLIs that settings can name.",
+              "type": "dict[str, AgentAdapter]"
+            },
+            {
+              "kind": "class",
+              "name": "RunControlError",
+              "description": "The run does not allow this now. The text says what is needed.",
+              "bases": [
+                "Exception"
+              ]
+            },
+            {
+              "kind": "class",
+              "name": "RunSetup",
+              "description": "Frozen. How a run works, from its start until it ends."
+            },
+            {
+              "kind": "attribute",
+              "name": "workspace",
+              "of": "RunSetup",
+              "type": "RunWorkspace"
+            },
+            {
+              "kind": "attribute",
+              "name": "agents",
+              "of": "RunSetup",
+              "type": "AgentSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "driver",
+              "of": "RunSetup",
+              "type": "DriverSettings"
+            },
+            {
+              "kind": "attribute",
+              "name": "limits",
+              "of": "RunSetup",
+              "type": "RunLimits"
+            },
+            {
+              "kind": "attribute",
+              "name": "base_checked",
+              "description": "Whether preflight passed. Defaults to False.",
+              "of": "RunSetup",
+              "type": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "begin_run",
+              "description": "Creates a run with its worktree from the current commit and returns its ID. RunControlError for an empty task, wrong settings, an unknown agent or a worktree that cannot be created.",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "task",
+                  "type": "str"
+                },
+                {
+                  "name": "limits",
+                  "type": "RunLimits",
+                  "default": "RunLimits()"
+                },
+                {
+                  "name": "adapters",
+                  "type": "Mapping[str, AgentAdapter]",
+                  "default": "ADAPTERS"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "continue_run",
+              "description": "Does what needs no person and returns where the run is then. RunControlError if the start was interrupted, RunOwnedError beside another driver.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "adapters",
+                  "type": "Mapping[str, AgentAdapter]",
+                  "default": "ADAPTERS"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "answer_questions",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "text",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "reject_run",
+              "description": "Also withdraws an approval whose commit was not permitted.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "propose_approval",
+              "description": "What an approval would cover now. The last three are keyword-only. RunControlError if drafts changed since the review.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "commits_granted",
+                  "type": "bool"
+                },
+                {
+                  "name": "by",
+                  "type": "str"
+                },
+                {
+                  "name": "terminal",
+                  "type": "str"
+                }
+              ],
+              "returns": "Approval"
+            },
+            {
+              "kind": "function",
+              "name": "approve_run",
+              "description": "Records exactly this proposal, or raises RunControlError if it is not what an approval would cover now.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "approval",
+                  "type": "Approval"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "accept_run",
+              "description": "Permits the commit of the drafts.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "resume_run",
+              "description": "Returns the run to work once the condition of its block is met.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "limits",
+                  "type": "RunLimits | None",
+                  "default": "None"
+                },
+                {
+                  "name": "adapters",
+                  "type": "Mapping[str, AgentAdapter]",
+                  "default": "ADAPTERS"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "cancel_run",
+              "description": "False if a live driver did not stop in time. It then cancels the run itself.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "patience",
+                  "type": "float",
+                  "default": "30.0"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "load_setup",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunSetup"
+            },
+            {
+              "kind": "function",
+              "name": "block_detail",
+              "description": "Why a blocked run cannot go on. None if it is not blocked.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "drafts_commit",
+              "description": "The commit of the approved drafts, if it was made.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "str | None"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_run_control.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_new_run_is_planned_in_its_own_worktree"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_keeps_the_settings_from_its_start"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unusable_start_leaves_no_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_without_a_worktree_is_cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claude_is_a_known_agent"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_start_can_only_be_cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_base_blocks_before_any_agent_and_can_be_repaired"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_during_preflight_is_not_a_failure"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_base_is_checked_only_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repair_before_the_first_check_gives_the_run_a_new_base"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_continues_the_planning"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_plan_goes_back_with_the_feedback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_covers_what_was_planned"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_that_changed_while_it_was_read_is_not_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_approval_can_be_given_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_rejection_of_the_commit_can_be_given_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_that_was_recorded_before_a_kill_does_not_outlive_the_plan"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_is_not_accepted_after_an_interrupted_rejection"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_is_not_accepted_after_a_rejection_that_was_killed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejection_of_a_plan_that_was_killed_goes_on"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_another_permission_than_the_confirmed_one_is_not_recorded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_session_cannot_decide_anything"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permitted_commit_holds_exactly_the_approved_drafts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_without_permission_waits_for_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_commit_withdraws_the_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_approval_needs_a_new_one_and_a_new_permission"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_that_is_not_possible_blocks_until_it_is"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_commit_is_finished_exactly_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unclear_commit_waits_until_the_person_cleared_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_commit_of_a_changed_approval_can_be_cleared"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_that_could_not_be_undone_is_found_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_made_commit_is_not_lost_if_git_cannot_answer_at_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_without_supervision_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_during_the_commit_is_not_a_failure"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_guarded_change_blocks_until_it_is_reverted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_forbidden_change_blocks_until_it_is_reverted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_of_the_person_blocks_only_until_it_is_gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreadable_draft_blocks_instead_of_ending_the_driver"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planning_without_progress_needs_feedback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reached_limit_needs_a_higher_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_resume_that_was_killed_can_be_given_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_agent_is_tried_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_and_limits_are_refused_once_the_plan_is_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_that_cannot_be_read_is_a_refusal"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_that_waits_for_a_decision_is_not_resumed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stopped_run_goes_on_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_driver_leaves_a_run_that_can_be_resumed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cancelled_run_keeps_its_worktree_and_branch"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finished_run_allows_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cancel_ends_a_live_driver_and_its_agent"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_second_driver_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_driver_that_stops_late_cancels_the_run_itself"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cancel_during_the_preflight_of_a_resume_ends_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_that_is_cancelled_while_it_plans_ends_cancelled"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cancel_request_is_seen_without_ownership"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/run_store.py",
+          "artifacts": [
+            {
+              "kind": "method",
+              "name": "request_cancel",
+              "description": "Asks for the end of a run without owning it.",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "method",
+              "name": "cancel_requested",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/claude_adapter.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/preflight.py",
+        "maid_runner/orchestration/role_settings.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "tests/orchestration/run_person.py",
+          "reason": "A person who uses the actions, for the tests of this child and of the commands."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_run_control.py",
+      "tests/orchestration/test_run_store.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_run_control.py tests/orchestration/test_run_store.py -q",
+      "uv run maid validate manifests/136-09a-control-a-run.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
