@@ -1,0 +1,1285 @@
+{
+  "manifest_path": "manifests/136-10-write-and-lock-the-tests.manifest.yaml",
+  "manifest_hash": "sha256-contract:ada162376ae4e28ac91bc071ad4920c83832cee3c54f345f94ffd79db8d1dbe3",
+  "test_hashes": {
+    "tests/orchestration/test_hardening.py": "sha256-pyast:v2:4eb86411caa0051c0495606f5fb276a2511a0adbd860f437a5872e434be7acbd"
+  },
+  "created_at": "2026-12-25T11:50:50.640948+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:2c048fa1257317f294a8983ba5ddcc8d925e1a01cf279e6240066a9159ebc201",
+      "prior_test_hashes": {
+        "tests/orchestration/test_hardening.py": "sha256-pyast:v2:4eb86411caa0051c0495606f5fb276a2511a0adbd860f437a5872e434be7acbd"
+      },
+      "revised_at": "2026-12-25T11:50:56.588145+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-10-write-and-lock-the-tests.manifest.yaml -> manifests/136-10-write-and-lock-the-tests.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-10-write-and-lock-the-tests.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-10-write-and-lock-the-tests.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T11:51:02.405924+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_hardening.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[python -m pytest tests/test_add_limit.py -q-expected0]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[command1-expected1]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[uv run pytest tests/test_app.py tests/test_new.py-expected2]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[npx vitest run web/a.test.ts-expected3]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[pytest tests/test_other.py tests-expected4]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[pytest conftest.py helpers.py .hidden/test_a.py-expected5]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[ruff check tests/test_new.py-expected6]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[pytest 'x-expected7]\nFAILED tests/orchestration/test_hardening.py::test_commands_name_the_new_tests_of_a_child[3-expected8]\nFAILED tests/orchestration/test_hardening.py::test_interrupted_lock_is_settled_only_if_there_was_one\nFAILED tests/orchestration/test_hardening.py::test_invalid_lock_is_undone_after_an_interruption\nFAILED tests/orchestration/test_hardening.py::test_schemas_ask_for_every_part_of_an_answer\nFAILED tests/orchestration/test_hardening.py::test_prompts_keep_foreign_text_marked\nFAILED tests/orchestration/test_hardening.py::test_planner_and_plan_reviewer_know_that_the_test_file_must_be_named\nERROR tests/orchestration/test_hardening.py::test_person_reads_which_criterion_has_no_test_and_why\nERROR tests/orchestration/test_hardening.py::test_accept_lets_the_run_go_on_without_the_test\nERROR tests/orchestration/test_hardening.py::test_reject_sends_the_feedback_to_the_test_author\nERROR tests/orchestration/test_hardening.py::test_interrupted_decision_can_be_made_again[True]\nERROR tests/orchestration/test_hardening.py::test_interrupted_decision_can_be_made_again[False]\n78 failed, 5 errors in 2.18s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-10-write-and-lock-the-tests.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.comparison",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.comparison:kind=attribute",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.comparison:of=ChildContract",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.comparison:type=ChildContext",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.contract",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.contract:kind=attribute",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.contract:of=ChildContract",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.contract:type=dict[str, Any]",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.criteria",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.criteria:kind=attribute",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.criteria:of=ChildContract",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.criteria:type=dict[str, str]",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.plan",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.plan:kind=attribute",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.plan:of=ChildContract",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.plan:type=PlannedChild",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.test_files",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.test_files:kind=attribute",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.test_files:of=ChildContract",
+      "maid_runner/orchestration/child_contract.py:attribute:ChildContract.test_files:type=frozenset[str]",
+      "maid_runner/orchestration/child_contract.py:class:ChildContract",
+      "maid_runner/orchestration/child_contract.py:class:ChildContract:kind=class",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=child:type=ChildContract:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=created:type=str | None:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=path:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:returns=tuple[str, ...]",
+      "maid_runner/orchestration/child_contract.py:function:load_child",
+      "maid_runner/orchestration/child_contract.py:function:load_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:load_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:load_child:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:load_child:returns=ChildContract",
+      "maid_runner/orchestration/child_lock.py:function:settle_interrupted_lock",
+      "maid_runner/orchestration/child_lock.py:function:settle_interrupted_lock:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_lock.py:function:settle_interrupted_lock:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_lock.py:function:settle_interrupted_lock:kind=function",
+      "maid_runner/orchestration/child_lock.py:function:settle_interrupted_lock:returns=str | None",
+      "maid_runner/orchestration/contract_comparison.py:function:new_test_files",
+      "maid_runner/orchestration/contract_comparison.py:function:new_test_files:arg=context:type=ChildContext:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:new_test_files:arg=contract:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/contract_comparison.py:function:new_test_files:kind=function",
+      "maid_runner/orchestration/contract_comparison.py:function:new_test_files:returns=frozenset[str]",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.command",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.command:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.command:of=CriterionLink",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.command:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.criterion",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.criterion:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.criterion:of=CriterionLink",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.criterion:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.path",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.path:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.path:of=CriterionLink",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.path:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.test",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.test:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.test:of=CriterionLink",
+      "maid_runner/orchestration/hardening.py:attribute:CriterionLink.test:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.accepted",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.accepted:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.accepted:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.accepted:type=tuple[str, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.asked",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.asked:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.asked:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.asked:type=bool",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.attempts",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.attempts:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.attempts:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.attempts:type=int",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.basis",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.basis:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.basis:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.basis:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.checks_told",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.checks_told:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.checks_told:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.checks_told:type=bool",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.created",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.created:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.created:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.created:type=str | None",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.delivered",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.delivered:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.delivered:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.delivered:type=int",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failing_checks",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failing_checks:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failing_checks:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failing_checks:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failure",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failure:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failure:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.failure:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.feedback",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.feedback:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.feedback:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.feedback:type=tuple[str, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.gaps",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.gaps:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.gaps:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.gaps:type=tuple[str, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.given_up",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.given_up:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.links",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.links:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.links:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.links:type=tuple[CriterionLink, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.locking",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.locking:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.locking:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.locking:type=bool",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.problems",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.problems:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.problems:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.problems:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.refused",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.refused:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.refused:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.refused:type=tuple[str, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.remarks",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.remarks:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.remarks:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.remarks:type=tuple[str, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.reviewed",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.reviewed:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.reviewed:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.reviewed:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.rounds",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.rounds:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.rounds:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.rounds:type=int",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.session",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.session:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.session:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.session:type=str | None",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.slug",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.slug:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.slug:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.slug:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.unproven",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.unproven:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.unproven:of=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:attribute:HardeningRecord.unproven:type=tuple[UnprovenCriterion, ...]",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.criterion",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.criterion:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.criterion:of=UnprovenCriterion",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.criterion:type=str",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.reason",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.reason:kind=attribute",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.reason:of=UnprovenCriterion",
+      "maid_runner/orchestration/hardening.py:attribute:UnprovenCriterion.reason:type=str",
+      "maid_runner/orchestration/hardening.py:class:CriterionLink",
+      "maid_runner/orchestration/hardening.py:class:CriterionLink:kind=class",
+      "maid_runner/orchestration/hardening.py:class:HardeningRecord",
+      "maid_runner/orchestration/hardening.py:class:HardeningRecord:kind=class",
+      "maid_runner/orchestration/hardening.py:class:UnprovenCriterion",
+      "maid_runner/orchestration/hardening.py:class:UnprovenCriterion:kind=class",
+      "maid_runner/orchestration/hardening.py:function:decide_unproven",
+      "maid_runner/orchestration/hardening.py:function:decide_unproven:arg=feedback:type=str | None:default=None",
+      "maid_runner/orchestration/hardening.py:function:decide_unproven:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/hardening.py:function:decide_unproven:kind=function",
+      "maid_runner/orchestration/hardening.py:function:decide_unproven:returns=None",
+      "maid_runner/orchestration/hardening.py:function:harden_child",
+      "maid_runner/orchestration/hardening.py:function:harden_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/hardening.py:function:harden_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:harden_child:kind=function",
+      "maid_runner/orchestration/hardening.py:function:harden_child:returns=RunPosition",
+      "maid_runner/orchestration/hardening.py:function:load_hardening",
+      "maid_runner/orchestration/hardening.py:function:load_hardening:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:load_hardening:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:load_hardening:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/hardening.py:function:load_hardening:kind=function",
+      "maid_runner/orchestration/hardening.py:function:load_hardening:returns=HardeningRecord",
+      "maid_runner/orchestration/hardening.py:function:settle_gaps",
+      "maid_runner/orchestration/hardening.py:function:settle_gaps:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/hardening.py:function:settle_gaps:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:settle_gaps:kind=function",
+      "maid_runner/orchestration/hardening.py:function:settle_gaps:returns=None",
+      "maid_runner/orchestration/hardening.py:function:tell_test_author",
+      "maid_runner/orchestration/hardening.py:function:tell_test_author:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:tell_test_author:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/hardening.py:function:tell_test_author:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:tell_test_author:kind=function",
+      "maid_runner/orchestration/hardening.py:function:tell_test_author:returns=None",
+      "maid_runner/orchestration/hardening.py:function:waiting_child",
+      "maid_runner/orchestration/hardening.py:function:waiting_child:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:waiting_child:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/hardening.py:function:waiting_child:kind=function",
+      "maid_runner/orchestration/hardening.py:function:waiting_child:returns=HardeningRecord",
+      "maid_runner/orchestration/hardening_prompts.py:attribute:TEST_AUTHOR_SCHEMA",
+      "maid_runner/orchestration/hardening_prompts.py:attribute:TEST_AUTHOR_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/hardening_prompts.py:attribute:TEST_AUTHOR_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/hardening_prompts.py:attribute:TEST_REVIEW_SCHEMA",
+      "maid_runner/orchestration/hardening_prompts.py:attribute:TEST_REVIEW_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/hardening_prompts.py:attribute:TEST_REVIEW_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_message",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_message:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_message:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_message:kind=function",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_message:returns=str",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:arg=criteria:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:arg=draft:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:arg=files:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:arg=planned:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:kind=function",
+      "maid_runner/orchestration/hardening_prompts.py:function:author_prompt:returns=str",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=checks:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=criteria:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=draft:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=links:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=planned:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=red:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:arg=tests:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:kind=function",
+      "maid_runner/orchestration/hardening_prompts.py:function:reviewer_prompt:returns=str",
+      "maid_runner/orchestration/planning_prompts.py:function:answer_schema",
+      "maid_runner/orchestration/planning_prompts.py:function:answer_schema:arg=**properties:type=Any:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:answer_schema:kind=function",
+      "maid_runner/orchestration/planning_prompts.py:function:answer_schema:returns=dict[str, Any]",
+      "maid_runner/orchestration/planning_prompts.py:function:quoted",
+      "maid_runner/orchestration/planning_prompts.py:function:quoted:arg=inputs:type=Iterable[Mapping[str, str]]:default=None",
+      "maid_runner/orchestration/planning_prompts.py:function:quoted:kind=function",
+      "maid_runner/orchestration/planning_prompts.py:function:quoted:returns=str",
+      "tests/orchestration/test_hardening.py:test_accept_lets_the_run_go_on_without_the_test",
+      "tests/orchestration/test_hardening.py:test_accept_lets_the_run_go_on_without_the_test:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_acceptance_holds_only_for_the_contract_that_the_person_saw",
+      "tests/orchestration/test_hardening.py:test_acceptance_holds_only_for_the_contract_that_the_person_saw:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_accepted_criterion_stays_without_a_test",
+      "tests/orchestration/test_hardening.py:test_accepted_criterion_stays_without_a_test:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_agent_without_sessions_gets_the_whole_step",
+      "tests/orchestration/test_hardening.py:test_agent_without_sessions_gets_the_whole_step:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_answer_that_does_not_fit_goes_back",
+      "tests/orchestration/test_hardening.py:test_answer_that_does_not_fit_goes_back:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_approved_contract_of_a_child_is_compared_with_its_files",
+      "tests/orchestration/test_hardening.py:test_approved_contract_of_a_child_is_compared_with_its_files:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_attempts_are_limited",
+      "tests/orchestration/test_hardening.py:test_attempts_are_limited:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_author_is_not_told_again_after_a_review",
+      "tests/orchestration/test_hardening.py:test_author_is_not_told_again_after_a_review:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_author_may_only_write_the_approved_files",
+      "tests/orchestration/test_hardening.py:test_author_may_only_write_the_approved_files:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_author_reads_the_contract_again_after_a_gap",
+      "tests/orchestration/test_hardening.py:test_author_reads_the_contract_again_after_a_gap:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_blocking_finding_gets_a_fresh_reviewer",
+      "tests/orchestration/test_hardening.py:test_blocking_finding_gets_a_fresh_reviewer:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_changed_promotion_is_not_accepted",
+      "tests/orchestration/test_hardening.py:test_changed_promotion_is_not_accepted:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_checks_that_need_no_model_come_first",
+      "tests/orchestration/test_hardening.py:test_checks_that_need_no_model_come_first:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_commands_name_the_new_tests_of_a_child",
+      "tests/orchestration/test_hardening.py:test_commands_name_the_new_tests_of_a_child:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_damaged_record_is_an_error",
+      "tests/orchestration/test_hardening.py:test_damaged_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_decision_is_only_about_what_the_run_stopped_for",
+      "tests/orchestration/test_hardening.py:test_decision_is_only_about_what_the_run_stopped_for:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_decision_needs_a_question",
+      "tests/orchestration/test_hardening.py:test_decision_needs_a_question:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_declared_existing_test_may_be_changed",
+      "tests/orchestration/test_hardening.py:test_declared_existing_test_may_be_changed:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_draft_that_changed_before_the_tests_stops_too",
+      "tests/orchestration/test_hardening.py:test_draft_that_changed_before_the_tests_stops_too:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_existing_test_needs_an_approved_edit",
+      "tests/orchestration/test_hardening.py:test_existing_test_needs_an_approved_edit:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_failed_check_goes_back_until_nothing_changes",
+      "tests/orchestration/test_hardening.py:test_failed_check_goes_back_until_nothing_changes:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_failed_lock_needs_the_person",
+      "tests/orchestration/test_hardening.py:test_failed_lock_needs_the_person:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_failing_project_check_is_told_once_and_then_reviewed",
+      "tests/orchestration/test_hardening.py:test_failing_project_check_is_told_once_and_then_reviewed:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_feedback_grants_new_attempts",
+      "tests/orchestration/test_hardening.py:test_feedback_grants_new_attempts:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_feedback_needs_text_and_an_open_child",
+      "tests/orchestration/test_hardening.py:test_feedback_needs_text_and_an_open_child:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_file_of_somebody_else_blocks_the_lock",
+      "tests/orchestration/test_hardening.py:test_file_of_somebody_else_blocks_the_lock:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_file_that_appears_during_the_checks_blocks_too",
+      "tests/orchestration/test_hardening.py:test_file_that_appears_during_the_checks_blocks_too:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_gap_stays_until_it_is_settled",
+      "tests/orchestration/test_hardening.py:test_gap_stays_until_it_is_settled:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_interrupted_decision_can_be_made_again",
+      "tests/orchestration/test_hardening.py:test_interrupted_decision_can_be_made_again:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_interrupted_lock_is_done_again_or_finished",
+      "tests/orchestration/test_hardening.py:test_interrupted_lock_is_done_again_or_finished:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_interrupted_lock_is_settled_only_if_there_was_one",
+      "tests/orchestration/test_hardening.py:test_interrupted_lock_is_settled_only_if_there_was_one:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_invalid_lock_is_undone_after_an_interruption",
+      "tests/orchestration/test_hardening.py:test_invalid_lock_is_undone_after_an_interruption:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_lock_that_was_never_started_can_be_tried_again",
+      "tests/orchestration/test_hardening.py:test_lock_that_was_never_started_can_be_tried_again:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_locked_child_needs_no_more_work",
+      "tests/orchestration/test_hardening.py:test_locked_child_needs_no_more_work:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_lost_session_is_started_afresh",
+      "tests/orchestration/test_hardening.py:test_lost_session_is_started_afresh:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_material_change_stops_before_checks_and_lock",
+      "tests/orchestration/test_hardening.py:test_material_change_stops_before_checks_and_lock:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_new_test_file_of_two_children_belongs_to_the_first",
+      "tests/orchestration/test_hardening.py:test_new_test_file_of_two_children_belongs_to_the_first:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_passed_checks_grant_new_attempts",
+      "tests/orchestration/test_hardening.py:test_passed_checks_grant_new_attempts:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_permitted_additions_need_no_new_approval",
+      "tests/orchestration/test_hardening.py:test_permitted_additions_need_no_new_approval:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_person_reads_which_criterion_has_no_test_and_why",
+      "tests/orchestration/test_hardening.py:test_person_reads_which_criterion_has_no_test_and_why:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_planner_and_plan_reviewer_know_that_the_test_file_must_be_named",
+      "tests/orchestration/test_hardening.py:test_planner_and_plan_reviewer_know_that_the_test_file_must_be_named:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_prompts_keep_foreign_text_marked",
+      "tests/orchestration/test_hardening.py:test_prompts_keep_foreign_text_marked:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_prompts_name_what_counts",
+      "tests/orchestration/test_hardening.py:test_prompts_name_what_counts:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_record_says_how_far_the_child_is",
+      "tests/orchestration/test_hardening.py:test_record_says_how_far_the_child_is:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_refused_criterion_goes_to_the_author_and_then_blocks",
+      "tests/orchestration/test_hardening.py:test_refused_criterion_goes_to_the_author_and_then_blocks:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_reject_sends_the_feedback_to_the_test_author",
+      "tests/orchestration/test_hardening.py:test_reject_sends_the_feedback_to_the_test_author:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_reported_gap_goes_to_the_planner",
+      "tests/orchestration/test_hardening.py:test_reported_gap_goes_to_the_planner:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_resumed_author_reads_only_new_feedback",
+      "tests/orchestration/test_hardening.py:test_resumed_author_reads_only_new_feedback:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_reviewed_tests_are_locked_with_the_installed_maid",
+      "tests/orchestration/test_hardening.py:test_reviewed_tests_are_locked_with_the_installed_maid:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_reviews_are_limited",
+      "tests/orchestration/test_hardening.py:test_reviews_are_limited:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_schemas_ask_for_every_part_of_an_answer",
+      "tests/orchestration/test_hardening.py:test_schemas_ask_for_every_part_of_an_answer:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_test_of_another_child_is_not_writable",
+      "tests/orchestration/test_hardening.py:test_test_of_another_child_is_not_writable:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_tests_that_change_after_the_review_are_reviewed_again",
+      "tests/orchestration/test_hardening.py:test_tests_that_change_after_the_review_are_reviewed_again:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_undeclared_test_file_goes_back",
+      "tests/orchestration/test_hardening.py:test_undeclared_test_file_goes_back:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_unproven_criterion_needs_a_reason",
+      "tests/orchestration/test_hardening.py:test_unproven_criterion_needs_a_reason:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_unreadable_manifest_goes_back",
+      "tests/orchestration/test_hardening.py:test_unreadable_manifest_goes_back:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_without_a_current_approval_nothing_starts",
+      "tests/orchestration/test_hardening.py:test_without_a_current_approval_nothing_starts:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_work_needs_a_running_run_and_a_known_child",
+      "tests/orchestration/test_hardening.py:test_work_needs_a_running_run_and_a_known_child:kind=test_function",
+      "tests/orchestration/test_hardening.py:test_writers_know_their_manifest_and_reviewers_change_nothing",
+      "tests/orchestration/test_hardening.py:test_writers_know_their_manifest_and_reviewers_change_nothing:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/hardening_prompts.py",
+        "tests/orchestration/test_hardening.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/planning_prompts.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_view.py",
+        "tests/orchestration/run_child.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/child_contract.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ChildContract",
+              "description": "Frozen. The approved contract of a child."
+            },
+            {
+              "kind": "attribute",
+              "name": "plan",
+              "of": "ChildContract",
+              "type": "PlannedChild"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract",
+              "of": "ChildContract",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "criteria",
+              "description": "Text by ID.",
+              "of": "ChildContract",
+              "type": "dict[str, str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "comparison",
+              "of": "ChildContract",
+              "type": "ChildContext"
+            },
+            {
+              "kind": "attribute",
+              "name": "test_files",
+              "description": "The draft and the tests that may change before the lock.",
+              "of": "ChildContract",
+              "type": "frozenset[str]"
+            },
+            {
+              "kind": "function",
+              "name": "load_child",
+              "description": "RunBlockedError with approval_invalid without a current approval. ValueError if it has no such child.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "ChildContract"
+            },
+            {
+              "kind": "function",
+              "name": "contract_changes",
+              "description": "Changes of the manifest and of tests that need a new approval. ContractError if the manifest cannot be read.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "child",
+                  "type": "ChildContract"
+                },
+                {
+                  "name": "path",
+                  "type": "str"
+                },
+                {
+                  "name": "created",
+                  "type": "str | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "CriterionLink",
+              "description": "Frozen. A test that proves a criterion."
+            },
+            {
+              "kind": "attribute",
+              "name": "criterion",
+              "description": "The ID of the criterion.",
+              "of": "CriterionLink",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "CriterionLink",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "test",
+              "description": "The name of the test as it stands in its file.",
+              "of": "CriterionLink",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "command",
+              "description": "The declared command that runs it.",
+              "of": "CriterionLink",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "UnprovenCriterion",
+              "description": "Frozen. A criterion that no test can prove."
+            },
+            {
+              "kind": "attribute",
+              "name": "criterion",
+              "of": "UnprovenCriterion",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "UnprovenCriterion",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "HardeningRecord",
+              "description": "Frozen. How far the tests and the lock of one child are."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "of": "HardeningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "session",
+              "description": "The session of the test author.",
+              "of": "HardeningRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "asked",
+              "description": "Whether the author has answered yet.",
+              "of": "HardeningRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "links",
+              "of": "HardeningRecord",
+              "type": "tuple[CriterionLink, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "unproven",
+              "of": "HardeningRecord",
+              "type": "tuple[UnprovenCriterion, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "feedback",
+              "description": "Everything that the person said.",
+              "of": "HardeningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "delivered",
+              "description": "How many of these texts the author has read.",
+              "of": "HardeningRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "For the author. Empty if there are none.",
+              "of": "HardeningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failure",
+              "description": "Identifies the files and the answer that failed last.",
+              "of": "HardeningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failing_checks",
+              "description": "Output of failing project checks, for the review.",
+              "of": "HardeningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "checks_told",
+              "description": "Whether the author has seen such output already.",
+              "of": "HardeningRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "attempts",
+              "description": "Failed checks in a row.",
+              "of": "HardeningRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "rounds",
+              "description": "Reviews since the last text of the person.",
+              "of": "HardeningRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "remarks",
+              "description": "Findings that do not block.",
+              "of": "HardeningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "reviewed",
+              "description": "Identifies the files that passed the review.",
+              "of": "HardeningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "description": "Set after a limit until feedback comes.",
+              "of": "HardeningRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "gaps",
+              "description": "Why the contract must change.",
+              "of": "HardeningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "accepted",
+              "description": "Criteria accepted without a test.",
+              "of": "HardeningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "refused",
+              "description": "Criteria that must get a test.",
+              "of": "HardeningRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "basis",
+              "description": "Identifies the approved contract and criteria behind all this.",
+              "of": "HardeningRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "locking",
+              "description": "Whether the lock was started and not finished.",
+              "of": "HardeningRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "created",
+              "description": "What promotion wrote. None until the lock.",
+              "of": "HardeningRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "load_hardening",
+              "description": "How far a child is, also before its start. RunStoreError if it cannot be read.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "HardeningRecord"
+            },
+            {
+              "kind": "function",
+              "name": "harden_child",
+              "description": "Works until the child is locked or the person or planner is needed, and stores and returns the position.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "waiting_child",
+              "description": "The child whose criteria without a test the run last stopped for. ValueError if there is none.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "HardeningRecord"
+            },
+            {
+              "kind": "function",
+              "name": "tell_test_author",
+              "description": "Records feedback, which grants new attempts and rounds. ValueError without text or for a locked child.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "settle_gaps",
+              "description": "Records that the contract is settled again. Without it harden_child ends with drafting each time.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "decide_unproven",
+              "description": "Accepts the criteria without a test that the run stopped for, or refuses them with feedback. ValueError if none waits.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/hardening_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "TEST_AUTHOR_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "TEST_REVIEW_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "author_prompt",
+              "description": "The first prompt of a test author.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "draft",
+                  "type": "str"
+                },
+                {
+                  "name": "files",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "planned",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "author_message",
+              "description": "What a test author that knows the step is told next.",
+              "args": [
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "reviewer_prompt",
+              "description": "The prompt of a test review. It does not mention earlier reviews.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "draft",
+                  "type": "str"
+                },
+                {
+                  "name": "tests",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "planned",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "links",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "checks",
+                  "type": "str"
+                },
+                {
+                  "name": "red",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_hardening.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_reviewed_tests_are_locked_with_the_installed_maid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_checks_that_need_no_model_come_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_locked_child_needs_no_more_work"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompts_name_what_counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_writers_know_their_manifest_and_reviewers_change_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_material_change_stops_before_checks_and_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_test_needs_an_approved_edit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_that_changed_before_the_tests_stops_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permitted_additions_need_no_new_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reported_gap_goes_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_stays_until_it_is_settled"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_author_reads_the_contract_again_after_a_gap"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_promotion_is_not_accepted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_without_a_current_approval_nothing_starts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_author_may_only_write_the_approved_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_of_somebody_else_blocks_the_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_appears_during_the_checks_blocks_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_test_file_of_two_children_belongs_to_the_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_of_another_child_is_not_writable"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_existing_test_may_be_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_that_does_not_fit_goes_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unproven_criterion_needs_a_reason"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_undeclared_test_file_goes_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreadable_manifest_goes_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_check_goes_back_until_nothing_changes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_record_says_how_far_the_child_is"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempts_are_limited"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_project_check_is_told_once_and_then_reviewed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_author_is_not_told_again_after_a_review"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passed_checks_grant_new_attempts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_blocking_finding_gets_a_fresh_reviewer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviews_are_limited"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_grants_new_attempts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_resumed_author_reads_only_new_feedback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_needs_text_and_an_open_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tests_that_change_after_the_review_are_reviewed_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_accepted_criterion_stays_without_a_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_acceptance_holds_only_for_the_contract_that_the_person_saw"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_decision_is_only_about_what_the_run_stopped_for"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_criterion_goes_to_the_author_and_then_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_decision_needs_a_question"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_lock_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_that_was_never_started_can_be_tried_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_lock_is_done_again_or_finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lost_session_is_started_afresh"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_without_sessions_gets_the_whole_step"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_work_needs_a_running_run_and_a_known_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_reads_which_criterion_has_no_test_and_why"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_accept_lets_the_run_go_on_without_the_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reject_sends_the_feedback_to_the_test_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_decision_can_be_made_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_contract_of_a_child_is_compared_with_its_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commands_name_the_new_tests_of_a_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_lock_is_settled_only_if_there_was_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_lock_is_undone_after_an_interruption"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schemas_ask_for_every_part_of_an_answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompts_keep_foreign_text_marked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_and_plan_reviewer_know_that_the_test_file_must_be_named"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_lock.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "settle_interrupted_lock",
+              "description": "Finishes or undoes an interrupted lock_child. Returns created if the child is locked, else None.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "str | None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/contract_comparison.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "new_test_files",
+              "description": "New tests that its validation commands name and no other child declares.",
+              "args": [
+                {
+                  "name": "contract",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "context",
+                  "type": "ChildContext"
+                }
+              ],
+              "returns": "frozenset[str]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/planning_prompts.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "answer_schema",
+              "args": [
+                {
+                  "name": "**properties",
+                  "type": "Any"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "quoted",
+              "args": [
+                {
+                  "name": "inputs",
+                  "type": "Iterable[Mapping[str, str]]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/agent_contract.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "accept_run and reject_run also decide about criteria without a test. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "describe_run explains the criteria without a test. No signature changes."
+        },
+        {
+          "path": "tests/orchestration/run_child.py",
+          "reason": "Test helper. An approved run in the state running, with a stand-in for maid."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_hardening.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_hardening.py -q",
+      "uv run maid validate manifests/136-10-write-and-lock-the-tests.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

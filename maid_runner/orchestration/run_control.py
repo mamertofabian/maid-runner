@@ -44,6 +44,7 @@ from maid_runner.orchestration.driver_commands import (
     load_driver_settings,
 )
 from maid_runner.orchestration.git_commands import GitError, git_paths, run_git
+from maid_runner.orchestration.hardening import decide_unproven
 from maid_runner.orchestration.planning import (
     InputKind,
     PlanningRecord,
@@ -202,12 +203,22 @@ def answer_questions(store: RunStore, run_id: str, text: str) -> RunPosition:
 
 
 def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
-    """Send the plan back to the planner, also instead of committing its drafts."""
+    """Send the plan back to the planner, also instead of committing its drafts.
+
+    For a criterion without a test, the feedback goes to the test author instead, and
+    the approval stays.
+    """
     _refuse_inside_session()
     if not feedback.strip():
         raise RunControlError("the feedback is empty")
     with store.own(run_id) as owner:
-        _require_state(owner, RunState.AWAITING_APPROVAL, RunState.AWAITING_PERSON)
+        position = _require_state(
+            owner, RunState.AWAITING_APPROVAL, RunState.AWAITING_PERSON
+        )
+        if position.stop is StopReason.UNPROVEN_CRITERION:
+            _settle_decision(owner)
+            decide_unproven(owner, feedback)
+            return _move(owner, RunEvent.REJECT)
         # First, so that a kill in between leaves nothing that can be accepted.
         _end_approval(owner)
         _tell(owner, InputKind.FEEDBACK, feedback)
@@ -247,10 +258,17 @@ def approve_run(store: RunStore, run_id: str, approval: Approval) -> RunPosition
 
 
 def accept_run(store: RunStore, run_id: str) -> RunPosition:
-    """Permit what the run waits for. For now that is the commit of the drafts."""
+    """Permit what the run waits for.
+
+    That is the commit of the drafts, or a criterion that stays without a test.
+    """
     _refuse_inside_session()
     with store.own(run_id) as owner:
         position = _require_state(owner, RunState.AWAITING_PERSON)
+        if position.stop is StopReason.UNPROVEN_CRITERION:
+            _settle_decision(owner)
+            decide_unproven(owner)
+            return _move(owner, RunEvent.ACCEPT)
         if position.stop is not StopReason.DRAFTS_COMMIT:
             raise RunControlError(f"{position.stop} cannot be accepted yet")
         _settle_approval(owner)
@@ -496,6 +514,13 @@ def _settle_approval(owner: RunOwner) -> None:
     pending = owner.store.pending_intent(owner.run_id)
     if pending is not None and pending.step == "approval":
         finish_interrupted_approval(owner)
+
+
+def _settle_decision(owner: RunOwner) -> None:
+    """Close a decision that was interrupted. The person decides again now."""
+    pending = owner.store.pending_intent(owner.run_id)
+    if pending is not None and pending.step == "decision":
+        owner.record_result(pending.step, {"outcome": "interrupted"})
 
 
 def _end_approval(owner: RunOwner) -> None:

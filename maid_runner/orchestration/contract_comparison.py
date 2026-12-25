@@ -220,6 +220,25 @@ def unapproved_test_edits(
     return tuple(found)
 
 
+def new_test_files(
+    contract: Mapping[str, Any], context: ChildContext
+) -> frozenset[str]:
+    """Return the new tests that the validation commands name and no other child declares.
+
+    The person who approved these commands has seen the files, although nothing
+    declares them before they are written.
+    """
+    found = set()
+    for command in _list(_plain(contract).get("validate")):
+        words = _words(command)
+        recognised = recognize_runner_command(words) if words else None
+        for word in recognised.arguments if recognised else ():
+            path = word.partition("::")[0]
+            if _is_own_new_test(path, context):
+                found.add(path)
+    return frozenset(found)
+
+
 def _compare_files(
     before: dict[str, Any], after: dict[str, Any], context: ChildContext
 ) -> Iterable[ContractChange]:

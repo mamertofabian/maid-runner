@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shlex
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -176,7 +177,7 @@ def lock_child(context: RunContext, slug: str) -> str:
             BlockReason.RECOVERY_AMBIGUOUS, f"{', '.join(left)} exists already"
         )
     draft = (top / files.draft).read_bytes()
-    context.owner.save_file(f"locks/{slug}.manifest.yaml", draft)
+    context.owner.save_file(_copy(slug), draft)
     try:
         for name, arguments in (
             ("lock", ("plan", "lock", files.draft)),
@@ -196,6 +197,27 @@ def lock_child(context: RunContext, slug: str) -> str:
         if isinstance(error, ContractError):
             raise _no_evidence(slug, str(error)) from error
         raise
+
+
+def settle_interrupted_lock(context: RunContext, slug: str) -> str | None:
+    """Finish or undo a call of ``lock_child`` that a dead driver could not end.
+
+    Returns the ``created`` value if the child is promoted with a valid lock. Otherwise
+    the draft is as before the call, and the result is None. RunStoreError if its copy
+    is missing although a command of the lock ran.
+    """
+    files, top = child_files(slug), context.workspace.path
+    if not any((top / name).exists() for name in (files.lock, files.promoted)):
+        return None
+    if (
+        not (top / files.draft).exists()
+        and lock_problem(context, slug, checked=True) is None
+    ):
+        with suppress(ContractError):
+            return str(read_contract(top / files.promoted).get("created"))
+    owner = context.owner
+    _put_back(top, files, owner.store.read_file(owner.run_id, _copy(slug)))
+    return None
 
 
 def lock_problem(context: RunContext, slug: str, checked: bool = False) -> str | None:
@@ -319,7 +341,13 @@ def _no_evidence(slug: str, problem: str) -> RunBlockedError:
     )
 
 
+def _copy(slug: str) -> str:
+    """Return where the run keeps the draft during the lock."""
+    return f"locks/{slug}.manifest.yaml"
+
+
 def _put_back(top: Path, files: ChildFiles, draft: bytes) -> None:
+    # The draft first, so that an interruption never leaves the worktree without it.
+    (top / files.draft).write_bytes(draft)
     for name in (files.lock, files.promoted):
         (top / name).unlink(missing_ok=True)
-    (top / files.draft).write_bytes(draft)

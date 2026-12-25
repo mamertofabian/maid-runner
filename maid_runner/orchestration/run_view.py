@@ -15,6 +15,7 @@ from typing import Any
 
 from maid_runner.orchestration.approval import Approval, plan_to_data
 from maid_runner.orchestration.driver_commands import DriverSettings, maid_command
+from maid_runner.orchestration.hardening import waiting_child
 from maid_runner.orchestration.planning import load_planning
 from maid_runner.orchestration.run_control import (
     RunControlError,
@@ -149,6 +150,8 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
             "MAID may not commit without asking. Accepting permits one commit of the "
             f"approved manifests on the branch {data['branch']}."
         )
+    if position.stop is StopReason.UNPROVEN_CRITERION:
+        data["detail"] = _unproven(store, run_id)
     data["next"] = _next_steps(run_id, data, position.block)
     return data
 
@@ -370,6 +373,26 @@ def _next_steps(
         ],
         RunState.AWAITING_PERSON: [f"maid run accept {run_id}", reject],
     }.get(state, [resume, cancel])
+
+
+def _unproven(store: RunStore, run_id: str) -> str:
+    child = waiting_child(store, run_id)
+    plan = load_planning(store, run_id).plan
+    texts = {item.id: item.text for item in plan.criteria} if plan else {}
+    lines = [
+        f"- {item.criterion}: {texts.get(item.criterion)} Reason: "
+        # One line, so that it cannot look like another criterion.
+        + " ".join(item.reason.split())
+        for item in child.unproven
+        if item.criterion not in child.accepted
+    ]
+    return "\n".join(
+        [
+            f"These criteria of {child.slug} have no test. Accepting leaves them "
+            "unproven. Rejecting with feedback sends them back to the test author.",
+            *lines,
+        ]
+    )
 
 
 def _criteria(child: Mapping[str, Any]) -> list[str]:

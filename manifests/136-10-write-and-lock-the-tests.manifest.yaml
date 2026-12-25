@@ -1,0 +1,640 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let agents write and review the tests of a child, and lock it, before its code exists
+type: feature
+created: '2026-12-25T11:50:56Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - tests
+  - agents
+description: |
+  Child 136-10 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by steps 1 to 6 of
+  "One child, step by step", "Tests are written after approval", "States" and "Roles and sessions" in
+  docs/plans/orchestrated-maid-runs.md. The work is on a run in the state running. 136-15 will start it for each child,
+  so no command reaches it yet, except accept and reject.
+
+  One round.
+  - The current approval is read first. A changed, withdrawn or missing one blocks with approval_invalid.
+  - The draft and the changed files are compared with the approved copy before the first session, after each session,
+    before the lock, and after promotion. Paths of the other children and all files of the current commit are
+    protected. A change that was not approved ends the round with drafting, before any check, review or lock. So does
+    a contract gap that the author or the reviewer reports. gaps then says why. 136-13 continues from there and
+    calls settle_gaps once the contract is settled. Until then the child cannot go on, also after a driver died. The
+    author is then told to read the manifest again.
+  - If the person approved another contract or other criteria for the child since the last round, the author is told so,
+    and criteria that were accepted without a test are asked again.
+  - A change of any other file blocks with scope_violation.
+  - The test author may change the draft, the tests that the approved draft declares, and new test files that only
+    this child uses and that the approved validation commands name. The person saw these names. The prompts of the
+    planner and the plan reviewer now ask for them.
+  - The author links each criterion of the child to a test and a declared command, or says why it has none.
+  - Then come the checks, cheapest first: the answer fits the files, every changed test is declared, maid validate in
+    behavioral mode, the configured project checks, and the red check of 136-10b. A project check can fail only
+    because the code is missing, for example a type check. So its output goes to the author once, and what still
+    fails then, or later, goes to the reviewer, who judges it.
+  - A fresh reviewer gets the manifest, the tests, criteria, planned tests, links, failing checks and the output of
+    the red tests, and which criteria the person accepted, but nothing about earlier reviews. Blocking findings return to
+    the author, and all checks repeat.
+  - If a criterion is left without a test, the run stops as awaiting_person with unproven_criterion.
+  - Otherwise the child is locked and promoted by 136-10b, and the promoted manifest is compared once more.
+
+  Limits of a round are those of planning: the same files and the same answer that fail twice block with no_progress,
+  then attempts_per_gate and review_rounds. Only feedback of the person lets the work go on, and it grants new attempts.
+  A lock without valid evidence also needs feedback, because the same tests would fail again.
+
+  The person.
+  - maid run status, and maid run accept before it asks, name the criteria without a test, with their text and the
+    reason of the author.
+  - accept records the open criteria as accepted, reject with feedback sends them back to the author. The approval of
+    the plan is not touched. The decision is in the history of the run. If the author still finds no test after a
+    rejection, the run blocks with evidence_unavailable. After more feedback the person is asked again.
+  - A decision is about the criteria that the run stopped for, and all of them together. What was accepted earlier for
+    the same contract stays accepted. A rejection tells the author which criteria it is about.
+  - A decision that was interrupted can simply be made again, also differently, and maid run status still names the
+    criteria. Nothing of the first one stays, also not its feedback.
+
+  Interruptions. The record is stored after every step. A lock that was interrupted is finished if the promoted
+  manifest has a valid lock, and otherwise undone and made again.
+
+  Limits.
+  - The driver checks that a linked test is named in its file and that its command is declared. Whether the test
+    really proves the criterion is up to the reviewer.
+  - A new test file that the commands of two children name, and none declares, belongs to the child that comes first.
+    The other one finds it as an existing file, and needs another file or a declaration for its own tests.
+  - If the approved commands name no test file that the author may write, the author can only report a gap.
+  - A test that changes test files while maid plan lock runs it is found only by the next step.
+  - resume with feedback for a run that is blocked here comes with 136-15.
+temptations:
+- risk: Let the author declare another test file and then write it.
+  instead: Allow only files that the approved draft declares or names in its commands, and return others as a violation.
+- risk: Accept a draft because maid validate passes.
+  instead: Compare it with the approved copy first. A valid manifest can still promise something else.
+- risk: Tell a new reviewer what the last one found.
+  instead: Give each reviewer the same neutral packet, so that it judges the tests and not the correction.
+files:
+  create:
+  - path: maid_runner/orchestration/child_contract.py
+    artifacts:
+    - kind: class
+      name: ChildContract
+      description: Frozen. The approved contract of a child.
+    - kind: attribute
+      name: plan
+      of: ChildContract
+      type: PlannedChild
+    - kind: attribute
+      name: contract
+      of: ChildContract
+      type: dict[str, Any]
+    - kind: attribute
+      name: criteria
+      of: ChildContract
+      type: dict[str, str]
+      description: Text by ID.
+    - kind: attribute
+      name: comparison
+      of: ChildContract
+      type: ChildContext
+    - kind: attribute
+      name: test_files
+      of: ChildContract
+      type: frozenset[str]
+      description: The draft and the tests that may change before the lock.
+    - kind: function
+      name: load_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: ChildContract
+      description: RunBlockedError with approval_invalid without a current approval. ValueError if it has no such child.
+    - kind: function
+      name: contract_changes
+      args:
+      - name: context
+        type: RunContext
+      - name: child
+        type: ChildContract
+      - name: path
+        type: str
+      - name: created
+        type: str | None
+        default: None
+      returns: tuple[str, ...]
+      description: Changes of the manifest and of tests that need a new approval. ContractError if the manifest cannot be read.
+  - path: maid_runner/orchestration/hardening.py
+    artifacts:
+    - kind: class
+      name: CriterionLink
+      description: Frozen. A test that proves a criterion.
+    - kind: attribute
+      name: criterion
+      of: CriterionLink
+      type: str
+      description: The ID of the criterion.
+    - kind: attribute
+      name: path
+      of: CriterionLink
+      type: str
+    - kind: attribute
+      name: test
+      of: CriterionLink
+      type: str
+      description: The name of the test as it stands in its file.
+    - kind: attribute
+      name: command
+      of: CriterionLink
+      type: str
+      description: The declared command that runs it.
+    - kind: class
+      name: UnprovenCriterion
+      description: Frozen. A criterion that no test can prove.
+    - kind: attribute
+      name: criterion
+      of: UnprovenCriterion
+      type: str
+    - kind: attribute
+      name: reason
+      of: UnprovenCriterion
+      type: str
+    - kind: class
+      name: HardeningRecord
+      description: Frozen. How far the tests and the lock of one child are.
+    - kind: attribute
+      name: slug
+      of: HardeningRecord
+      type: str
+    - kind: attribute
+      name: session
+      of: HardeningRecord
+      type: str | None
+      description: The session of the test author.
+    - kind: attribute
+      name: asked
+      of: HardeningRecord
+      type: bool
+      description: Whether the author has answered yet.
+    - kind: attribute
+      name: links
+      of: HardeningRecord
+      type: tuple[CriterionLink, ...]
+    - kind: attribute
+      name: unproven
+      of: HardeningRecord
+      type: tuple[UnprovenCriterion, ...]
+    - kind: attribute
+      name: feedback
+      of: HardeningRecord
+      type: tuple[str, ...]
+      description: Everything that the person said.
+    - kind: attribute
+      name: delivered
+      of: HardeningRecord
+      type: int
+      description: How many of these texts the author has read.
+    - kind: attribute
+      name: problems
+      of: HardeningRecord
+      type: str
+      description: For the author. Empty if there are none.
+    - kind: attribute
+      name: failure
+      of: HardeningRecord
+      type: str
+      description: Identifies the files and the answer that failed last.
+    - kind: attribute
+      name: failing_checks
+      of: HardeningRecord
+      type: str
+      description: Output of failing project checks, for the review.
+    - kind: attribute
+      name: checks_told
+      of: HardeningRecord
+      type: bool
+      description: Whether the author has seen such output already.
+    - kind: attribute
+      name: attempts
+      of: HardeningRecord
+      type: int
+      description: Failed checks in a row.
+    - kind: attribute
+      name: rounds
+      of: HardeningRecord
+      type: int
+      description: Reviews since the last text of the person.
+    - kind: attribute
+      name: remarks
+      of: HardeningRecord
+      type: tuple[str, ...]
+      description: Findings that do not block.
+    - kind: attribute
+      name: reviewed
+      of: HardeningRecord
+      type: str
+      description: Identifies the files that passed the review.
+    - kind: attribute
+      name: given_up
+      of: HardeningRecord
+      type: BlockReason | None
+      description: Set after a limit until feedback comes.
+    - kind: attribute
+      name: gaps
+      of: HardeningRecord
+      type: tuple[str, ...]
+      description: Why the contract must change.
+    - kind: attribute
+      name: accepted
+      of: HardeningRecord
+      type: tuple[str, ...]
+      description: Criteria accepted without a test.
+    - kind: attribute
+      name: refused
+      of: HardeningRecord
+      type: tuple[str, ...]
+      description: Criteria that must get a test.
+    - kind: attribute
+      name: basis
+      of: HardeningRecord
+      type: str
+      description: Identifies the approved contract and criteria behind all this.
+    - kind: attribute
+      name: locking
+      of: HardeningRecord
+      type: bool
+      description: Whether the lock was started and not finished.
+    - kind: attribute
+      name: created
+      of: HardeningRecord
+      type: str | None
+      description: What promotion wrote. None until the lock.
+    - kind: function
+      name: load_hardening
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: HardeningRecord
+      description: How far a child is, also before its start. RunStoreError if it cannot be read.
+    - kind: function
+      name: harden_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RunPosition
+      description: Works until the child is locked or the person or planner is needed, and stores and returns the position.
+    - kind: function
+      name: waiting_child
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: HardeningRecord
+      description: The child whose criteria without a test the run last stopped for. ValueError if there is none.
+    - kind: function
+      name: tell_test_author
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: feedback
+        type: str
+      returns: None
+      description: Records feedback, which grants new attempts and rounds. ValueError without text or for a locked child.
+    - kind: function
+      name: settle_gaps
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      returns: None
+      description: Records that the contract is settled again. Without it harden_child ends with drafting each time.
+    - kind: function
+      name: decide_unproven
+      args:
+      - name: owner
+        type: RunOwner
+      - name: feedback
+        type: str | None
+        default: None
+      returns: None
+      description: Accepts the criteria without a test that the run stopped for, or refuses them with feedback. ValueError if none waits.
+  - path: maid_runner/orchestration/hardening_prompts.py
+    artifacts:
+    - kind: attribute
+      name: TEST_AUTHOR_SCHEMA
+      type: dict[str, Any]
+    - kind: attribute
+      name: TEST_REVIEW_SCHEMA
+      type: dict[str, Any]
+    - kind: function
+      name: author_prompt
+      args:
+      - name: skills
+        type: str
+      - name: draft
+        type: str
+      - name: files
+        type: Iterable[str]
+      - name: criteria
+        type: Mapping[str, str]
+      - name: planned
+        type: Iterable[str]
+      returns: str
+      description: The first prompt of a test author.
+    - kind: function
+      name: author_message
+      args:
+      - name: feedback
+        type: Iterable[str]
+      - name: problems
+        type: str
+      returns: str
+      description: What a test author that knows the step is told next.
+    - kind: function
+      name: reviewer_prompt
+      args:
+      - name: skills
+        type: str
+      - name: draft
+        type: str
+      - name: tests
+        type: Iterable[str]
+      - name: criteria
+        type: Mapping[str, str]
+      - name: planned
+        type: Iterable[str]
+      - name: links
+        type: Mapping[str, Any]
+      - name: checks
+        type: str
+      - name: red
+        type: str
+      returns: str
+      description: The prompt of a test review. It does not mention earlier reviews.
+  - path: tests/orchestration/test_hardening.py
+    artifacts:
+    - kind: test_function
+      name: test_reviewed_tests_are_locked_with_the_installed_maid
+    - kind: test_function
+      name: test_checks_that_need_no_model_come_first
+    - kind: test_function
+      name: test_locked_child_needs_no_more_work
+    - kind: test_function
+      name: test_prompts_name_what_counts
+    - kind: test_function
+      name: test_writers_know_their_manifest_and_reviewers_change_nothing
+    - kind: test_function
+      name: test_material_change_stops_before_checks_and_lock
+    - kind: test_function
+      name: test_existing_test_needs_an_approved_edit
+    - kind: test_function
+      name: test_draft_that_changed_before_the_tests_stops_too
+    - kind: test_function
+      name: test_permitted_additions_need_no_new_approval
+    - kind: test_function
+      name: test_reported_gap_goes_to_the_planner
+    - kind: test_function
+      name: test_gap_stays_until_it_is_settled
+    - kind: test_function
+      name: test_author_reads_the_contract_again_after_a_gap
+    - kind: test_function
+      name: test_changed_promotion_is_not_accepted
+    - kind: test_function
+      name: test_without_a_current_approval_nothing_starts
+    - kind: test_function
+      name: test_author_may_only_write_the_approved_files
+    - kind: test_function
+      name: test_file_of_somebody_else_blocks_the_lock
+    - kind: test_function
+      name: test_file_that_appears_during_the_checks_blocks_too
+    - kind: test_function
+      name: test_new_test_file_of_two_children_belongs_to_the_first
+    - kind: test_function
+      name: test_test_of_another_child_is_not_writable
+    - kind: test_function
+      name: test_declared_existing_test_may_be_changed
+    - kind: test_function
+      name: test_answer_that_does_not_fit_goes_back
+    - kind: test_function
+      name: test_unproven_criterion_needs_a_reason
+    - kind: test_function
+      name: test_undeclared_test_file_goes_back
+    - kind: test_function
+      name: test_unreadable_manifest_goes_back
+    - kind: test_function
+      name: test_failed_check_goes_back_until_nothing_changes
+    - kind: test_function
+      name: test_record_says_how_far_the_child_is
+    - kind: test_function
+      name: test_attempts_are_limited
+    - kind: test_function
+      name: test_failing_project_check_is_told_once_and_then_reviewed
+    - kind: test_function
+      name: test_author_is_not_told_again_after_a_review
+    - kind: test_function
+      name: test_passed_checks_grant_new_attempts
+    - kind: test_function
+      name: test_blocking_finding_gets_a_fresh_reviewer
+    - kind: test_function
+      name: test_reviews_are_limited
+    - kind: test_function
+      name: test_feedback_grants_new_attempts
+    - kind: test_function
+      name: test_resumed_author_reads_only_new_feedback
+    - kind: test_function
+      name: test_feedback_needs_text_and_an_open_child
+    - kind: test_function
+      name: test_tests_that_change_after_the_review_are_reviewed_again
+    - kind: test_function
+      name: test_accepted_criterion_stays_without_a_test
+    - kind: test_function
+      name: test_acceptance_holds_only_for_the_contract_that_the_person_saw
+    - kind: test_function
+      name: test_decision_is_only_about_what_the_run_stopped_for
+    - kind: test_function
+      name: test_refused_criterion_goes_to_the_author_and_then_blocks
+    - kind: test_function
+      name: test_decision_needs_a_question
+    - kind: test_function
+      name: test_failed_lock_needs_the_person
+    - kind: test_function
+      name: test_lock_that_was_never_started_can_be_tried_again
+    - kind: test_function
+      name: test_interrupted_lock_is_done_again_or_finished
+    - kind: test_function
+      name: test_lost_session_is_started_afresh
+    - kind: test_function
+      name: test_agent_without_sessions_gets_the_whole_step
+    - kind: test_function
+      name: test_work_needs_a_running_run_and_a_known_child
+    - kind: test_function
+      name: test_damaged_record_is_an_error
+    - kind: test_function
+      name: test_person_reads_which_criterion_has_no_test_and_why
+    - kind: test_function
+      name: test_accept_lets_the_run_go_on_without_the_test
+    - kind: test_function
+      name: test_reject_sends_the_feedback_to_the_test_author
+    - kind: test_function
+      name: test_interrupted_decision_can_be_made_again
+    - kind: test_function
+      name: test_approved_contract_of_a_child_is_compared_with_its_files
+    - kind: test_function
+      name: test_commands_name_the_new_tests_of_a_child
+    - kind: test_function
+      name: test_interrupted_lock_is_settled_only_if_there_was_one
+    - kind: test_function
+      name: test_invalid_lock_is_undone_after_an_interruption
+    - kind: test_function
+      name: test_schemas_ask_for_every_part_of_an_answer
+    - kind: test_function
+      name: test_prompts_keep_foreign_text_marked
+    - kind: test_function
+      name: test_planner_and_plan_reviewer_know_that_the_test_file_must_be_named
+  edit:
+  - path: maid_runner/orchestration/child_lock.py
+    artifacts:
+    - kind: function
+      name: settle_interrupted_lock
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: str | None
+      description: Finishes or undoes an interrupted lock_child. Returns created if the child is locked, else None.
+  - path: maid_runner/orchestration/contract_comparison.py
+    artifacts:
+    - kind: function
+      name: new_test_files
+      args:
+      - name: contract
+        type: Mapping[str, Any]
+      - name: context
+        type: ChildContext
+      returns: frozenset[str]
+      description: New tests that its validation commands name and no other child declares.
+  - path: maid_runner/orchestration/planning_prompts.py
+    artifacts:
+    - kind: function
+      name: answer_schema
+      args:
+      - name: '**properties'
+        type: Any
+      returns: dict[str, Any]
+    - kind: function
+      name: quoted
+      args:
+      - name: inputs
+        type: Iterable[Mapping[str, str]]
+      returns: str
+  scope:
+  - path: maid_runner/orchestration/run_control.py
+    reason: accept_run and reject_run also decide about criteria without a test. No signature changes.
+  - path: maid_runner/orchestration/run_view.py
+    reason: describe_run explains the criteria without a test. No signature changes.
+  - path: tests/orchestration/run_child.py
+    reason: Test helper. An approved run in the state running, with a stand-in for maid.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/agent_contract.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_hardening.py -q
+- uv run maid validate manifests/136-10-write-and-lock-the-tests.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T12:14:22Z'
+  summary: The driver lets a test author write the tests of an approved child, checks them, has them reviewed, and locks and promotes the child. A criterion that no test can prove goes to the person, who accepts it or sends it back with feedback.
+  rationale: Everything that decides is derived from the approved contract and from the files as they are, never from what an agent says it did. The allowance of the test author and the comparison before every step use the same approval, and a review counts only for exactly the files that the reviewer saw. The code that compares a child with its approval is a module of its own, because the later steps need it too. A decision of the person starts from a copy of the record as it was when the run stopped, so that an interrupted decision leaves nothing behind.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: architecture
+    summary: Store what a person is asked at the moment of asking. When the open question was derived again from a record that the decision itself changes, a rejection withdrew an earlier acceptance, and after an interruption the question was empty.
+    tags:
+    - orchestration
+    - recovery
+    paths:
+    - maid_runner/orchestration/hardening.py
+  - lesson_type: contract
+    summary: A decision of a person belongs to the contract they read. Tie it to a digest of that contract and ask again if it changes.
+    tags:
+    - approval
+    - orchestration
+    paths:
+    - maid_runner/orchestration/hardening.py
+    - maid_runner/orchestration/child_contract.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review found that a reported gap was lost if the driver died at the wrong moment, and that an accepted criterion outlived a change of the contract. Gaps now stay until they are settled, and decisions belong to one contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The second review found that a rejection withdrew an earlier acceptance, and that an interrupted acceptance left the person without the names of the criteria. Decisions now start from the record as it was when the run stopped.
+  - source: implementation_review
+    severity: ready
+    summary: The third review found no way to lock changed or unreviewed tests, no loop without an end within one call, and no blocking problem.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'For 136-13: settle_gaps grants new attempts, so gaps that come back need a count of their own. For 136-15: the test reviewer should see the feedback of the person, feedback must not be recorded while the run waits for a decision, and the files should be identified before the checks and not after them. Also open: texts of criteria come from the planning record, remarks of a reviewer are shown to nobody, and an interrupted lock is finished without a look at the other files.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_hardening.py
+    - -q
+    status: passed
+    summary: 83 passed. Red evidence at lock revision 2 is 78 failed and 5 errors, because modules and functions are missing.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All stages passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2.

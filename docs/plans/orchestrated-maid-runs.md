@@ -130,7 +130,7 @@ Write permission depends on the step as well as the role:
 | Step | Writer | Allowed paths |
 |---|---|---|
 | Planning | Planner | `manifests/drafts/` files belonging to this run |
-| Tests, before lock | Test author | The child's draft and its declared test files |
+| Tests, before lock | Test author | The child's draft, its declared test files, and new test files of only this child that its approved validation commands name |
 | Implementation and fixes | Implementer | Declared production paths |
 | Contract change, after lock | Planner | The current child's promoted manifest and this run's later drafts |
 | Test gap, after lock | Test author | The promoted manifest and its declared test files |
@@ -305,9 +305,9 @@ invalid evidence. Promotion can do the same. The driver therefore:
 - in the plain form, when tests or their commands changed, runs them first and revises
   only if they fail.
 - applies the red rule of step 4 to the evidence after every lock, promote and revise.
-  `maid plan status --json` does not report validity today, so core child 136-10a adds
-  it. That status counts exit 1 from any command as red, so the driver also checks that
-  a test-runner command failed on a test
+  `maid plan status --json` reports validity since 136-10a. That status counts exit 1
+  from any command as red, so the driver also checks that a test-runner command failed on
+  a test
 - restores the previous lock and manifest if the result is not valid, or leaves no lock
   when it was the first one, then blocks with
   `evidence_unavailable`
@@ -325,8 +325,9 @@ before each one and cannot continue without it.
 1. **Compare the draft** with the approved copy.
 2. **Write tests** in a test file used only by this child. The unit under test is
    imported inside each test, so that a missing module fails the test instead of
-   failing collection. The test author also links each test to an acceptance
-   criterion.
+   failing collection. The approved validation commands name this file, although no
+   draft declares it before it is written. The test author also links each test to an
+   acceptance criterion.
 3. **Compare again.** Ask for re-approval now if the change is material.
 4. **Behavioral validation** and project checks on the test files, then **confirm
    red** by running the declared commands. At least one test-runner command must fail
@@ -625,8 +626,7 @@ the smaller ones.
 
 | Point | Child |
 |---|---|
-| Plain `maid plan revise` saves invalid red evidence and exits 0, and `maid manifest promote` can recapture evidence without checking it | 136-10a |
-| Notice an approval record that was changed after the drafts commit | 136-10 |
+| Plain `maid plan revise` saves invalid red evidence and exits 0, and `maid manifest promote` can recapture evidence without checking it. The driver checks it after the first lock | 136-10c for revisions |
 | Include changed files with a backslash in the critical-change stop, and reuse the step 8 results in step 11 when only `outcome` changed | 136-14 |
 | Count additional attempts from the history | 136-15 |
 | Mark the epic of a run as consumed when the run is ready | 136-16 |
