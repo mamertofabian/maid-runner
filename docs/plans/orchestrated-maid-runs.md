@@ -144,7 +144,12 @@ apply to this worktree (including a `core.hooksPath` outside the repository), an
 `submodule` and `user` are compared too, because they can hide changes, run commands or change the
 author of a commit. Other shared git settings are ignored, because normal work in another
 worktree changes them. Some ignored files are compared as well: `.gitignore`,
-`.gitattributes`, `conftest.py`, collected test files and `.claude/settings.local.json`.
+`.gitattributes`, `conftest.py`, collected test files, and files that agent CLIs read by
+themselves, such as `CLAUDE.local.md` and skills in `.claude/`.
+
+A production file named like a test, such as `core/test_runner.py`, belongs to the
+implementer if the contract declares its public artifacts and no declared command can run
+it as a test.
 
 - A change outside the step's allowance is a violation. The driver reports it to the
   same session for correction and does not delete anything itself.
@@ -618,15 +623,6 @@ and the packaged copy in `maid_runner/docs/`, to allow it only for a recorded `m
 Found while Milestone A was built. The Outcomes of 136-07, 136-08, 136-09a and 136-09 hold
 the smaller ones.
 
-Settle before Milestone B:
-
-- A production file with a test-like name, such as `maid_runner/core/test_runner.py`,
-  counts as a test. The implementer may then not edit it.
-- A session can leave ignored instruction files for later sessions, such as
-  `CLAUDE.local.md` and files in `.claude/`.
-
-Settle in the child named:
-
 | Point | Child |
 |---|---|
 | Plain `maid plan revise` saves invalid red evidence and exits 0, and `maid manifest promote` can recapture evidence without checking it | 136-10a |
@@ -637,7 +633,9 @@ Settle in the child named:
 | Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |
 
 One real task was planned with live Claude sessions on 2026-12-25: two sessions, about one
-minute. Approval has been tested only with a scripted agent. Codex has no adapter yet.
+minute. Afterwards a script typed the decisions in a terminal: a rejection with feedback, an
+approval, an accepted commit, answers to questions of the planner, and an approval that
+permits commits. All worked. No person has approved a real plan yet. Codex has no adapter yet.
 
 A run on this repository needs `orchestration.maid: uv run maid` and a setup command that
 runs `scripts/sync_claude_files.py`, both in `.maidrc.yaml`.

@@ -34,6 +34,19 @@ description: |
   - Whether a declared existing test may be edited is decided by unapproved_test_edits of 136-03.
     The caller uses both. A changed declaration is found by compare_contracts.
 
+  - A production file can have the name of a test, such as core/test_runner.py. It counts as production
+    if the contract declares public artifacts in it under create or edit, none of which is a test, and
+    every validation and acceptance command surely does not run it. In doubt its name decides, and the
+    implementer may not edit it. This never applies to the folders and special files below.
+  - A command surely does not run the file only if it has one of these plain forms. maid validate without
+    other options than --mode and --quiet. A known checker such as ruff, mypy, eslint or tsc. Or pytest,
+    vitest run or jest, started in one of the ways and with only the output options that
+    contract_comparison.py lists, for pytest also -n, and with at least one target. Each target must then be
+    a plain path of another test file, or for pytest a test folder or a folder below one. No target may match a part of
+    the path of the file. The list is short on purpose, because runners have many ways to find more
+    tests. Everything else is doubt, also shell syntax, variables, npm test, an empty list and a contract
+    that is not well formed.
+
   Test files, whatever the letter case, are
   - what is_collected_test_path accepts,
   - everything below a folder named test, tests, __tests__, spec, specs, e2e, __mocks__ or
@@ -58,9 +71,16 @@ description: |
     there. A step may change a submodule only if the contract declares its folder.
   - Some ignored files are compared too, because a session can write a .gitignore that also hides itself:
     .gitignore and .gitattributes files outside folders whose name starts with a dot, conftest.py,
-    collected test files, and .claude/settings.json and .claude/settings.local.json, which later
-    sessions would read. Folders that the project ignores as a whole, such as node_modules, are not
-    searched.
+    collected test files, and files that an agent CLI reads by itself, because later sessions and
+    reviewers would follow them. Folders that the project ignores as a whole, such as node_modules, are
+    not searched, except the folders of the agent CLIs.
+  - Files that an agent CLI reads are CLAUDE, AGENTS and GEMINI with .md or one more part such as
+    .local.md, and .mcp.json, in any folder. In .claude, .codex, .agents, .agent and .gemini they are the
+    files directly inside, and everything in agent-memory, agent-memory-local, agents, bin, commands,
+    extensions, hooks, output-styles, plugins, policies, prompts, rules, scripts, skills and workflows.
+    A link or a repository in the place of such a folder counts too. Letter case does not matter. Other
+    folders there hold the state of hooks and tools and are not compared. Neither are __pycache__ and
+    files that end with .lock, .log, .pyc or .tmp.
   - Reading with git, such as git status, rewrites the index file but none of its entries.
   - Guarded items are compared separately, because they block at once and are not corrected. Index
     entries are read with their flags, because assume-unchanged and skip-worktree hide a file.
@@ -77,6 +97,14 @@ description: |
     as a whole gives no warning.
 
   Limits.
+  - A helper that tests import and that is named like a test, such as src/test_utils.py, belongs to the
+    implementer under the rule above.
+  - The options of a configuration file or a variable outside the command can make a runner find more tests
+    than it names.
+  - A command with another option, such as --cov or -k, keeps a file that is named like a test with the test
+    author. The planner has to write a plain command to give it to the implementer.
+  - Files of agent CLIs that have no adapter, such as .cursor, are compared only if git shows them. A
+    hook that keeps its state in the hooks folder under another name than those above is reported.
   - Other ignored files, such as .venv, node_modules and hidden folders, other branches, tags, the stash,
     the rest of the run store and the rest of the machine are not compared.
   - A tool that writes a self-ignoring folder without a leading dot, such as htmlcov, is reported. So
@@ -333,6 +361,16 @@ files:
       name: test_folder_that_cannot_be_read_is_an_error
     - kind: test_function
       name: test_damaged_repository_is_an_error_and_not_an_unchanged_state
+    - kind: test_function
+      name: test_contract_decides_about_code_that_is_only_named_like_a_test
+    - kind: test_function
+      name: test_acceptance_command_also_shows_what_is_a_test
+    - kind: test_function
+      name: test_hidden_instructions_for_later_sessions_are_compared
+    - kind: test_function
+      name: test_link_to_hidden_instructions_is_seen
+    - kind: test_function
+      name: test_hidden_repository_with_instructions_is_seen
   scope:
   - path: maid_runner/orchestration/git_commands.py
     reason: run_git also fails if git could not read a folder. No signature changes.
@@ -346,7 +384,7 @@ validate:
 - uv run maid validate manifests/136-07-check-session-changes.manifest.yaml --mode behavioral --quiet
 outcome:
   status: completed
-  completed_at: '2026-12-25T06:04:48Z'
+  completed_at: '2026-12-25T10:47:58Z'
   summary: Added session_changes.py. It fingerprints the worktree, commits, index entries, hooks, plan locks, approval and git settings before and after an agent session and names every change that the step did not allow.
   rationale: Contents are compared and not lists of names, because a file can already be changed before a session. Repository items are guarded separately, because they block at once and are never corrected. Nothing is repaired, since a repair could destroy work of the person.
   agent:
@@ -378,6 +416,13 @@ outcome:
     - failure-handling
     paths:
     - maid_runner/orchestration/git_commands.py
+  - lesson_type: design
+    summary: Whether a command runs a file cannot be found out from its words in general. Each review found another form that a growing analysis missed. A short list of forms that are understood completely, with doubt for the rest, ended this.
+    tags:
+    - validation
+    - agents
+    paths:
+    - maid_runner/orchestration/session_changes.py
   review_notes:
   - source: plan_review
     severity: needs_changes
@@ -393,10 +438,19 @@ outcome:
     summary: 'Review of lock revision 4: no blocking findings.'
   - source: implementation_review
     severity: follow_up
-    summary: 'To settle before the implementation phase uses this: a production file with a test-like name, such as maid_runner/core/test_runner.py, counts as a test and can then only be changed in the tests step. A session can also leave ignored instructions for later sessions, such as CLAUDE.local.md or files in .claude, without a report.'
+    summary: 'Settled in lock revisions 5 to 9: a production file with a test-like name, such as maid_runner/core/test_runner.py, counted as a test, and a session could leave ignored instructions for later sessions without a report.'
   - source: implementation_review
     severity: advisory
     summary: 'Left as they are: a link counts as a new draft here and is refused by the planning phase, commit_paths and preflight raise GitError for a folder that cannot be opened, a few settings such as i18n.commitEncoding are not guarded, and projects with incomplete ignore rules get reports of tool output.'
+  - source: implementation_review
+    severity: needs_changes
+    summary: The reviews of lock revisions 5, 7 and 8 each found commands that run a test but did not look like it, and that links and nested repositories could hide instructions. All cases are tests now. Revision 9 replaced the analysis of commands with a short list of plain forms.
+  - source: implementation_review
+    severity: ready
+    summary: 'Review of lock revision 9: no blocking findings.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Open: a jest target with a plus sign is a pattern for jest but compared literally here; a file such as CLAUDE.md below another folder of an agent folder, such as .claude/state, is not compared; neither is an ignored file that a tracked CLAUDE.md imports with @path. No test covers artifacts that a scope or delete entry declares.'
   validation:
   - command:
     - uv
@@ -407,7 +461,7 @@ outcome:
     - tests/orchestration/test_session_changes.py
     - -q
     status: passed
-    summary: 149 passed. Red evidence at lock revision 4 is 68 failed and 81 errors, because a fixture imports the missing module.
+    summary: 268 passed. Red evidence at lock revision 9 is 172 failed and 96 errors, because the module is missing.
   - command:
     - uv
     - run
@@ -427,4 +481,4 @@ outcome:
     - maid
     - test
     status: passed
-    summary: All commands of the active manifests passed at lock revision 4.
+    summary: All commands of the active manifests passed at lock revision 9.

@@ -70,6 +70,8 @@ class Shell(Person):
             try:
                 from maid_runner.cli.commands._main import main
 
+                # A test run that was started in the background ignores Ctrl-C.
+                signal.signal(signal.SIGINT, signal.default_int_handler)
                 sys.stdin = open(0)
                 sys.stdout = sys.stderr = open(1, "w")
                 if output_file is not None:
@@ -89,6 +91,8 @@ class Shell(Person):
             if typed and b"to go on: " in output:
                 if before_typing is not None:
                     before_typing()
+                # Ctrl-C before the read starts would be lost, as for a person.
+                _wait_until_asleep(child, deadline)
                 os.write(terminal, typed.encode())
                 typed = ""
             if not select.select([terminal], [], [], 0.05)[0]:
@@ -105,6 +109,14 @@ class Shell(Person):
     @property
     def state(self):
         return self.store.load(self.id).position.state.value
+
+
+def _wait_until_asleep(process, deadline):
+    while time.monotonic() < deadline:
+        with open(f"/proc/{process}/stat") as stat:
+            if stat.read().rpartition(")")[2].split()[0] in "SZ":
+                return
+        time.sleep(0.005)
 
 
 @pytest.fixture

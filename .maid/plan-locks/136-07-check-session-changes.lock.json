@@ -1,11 +1,11 @@
 {
   "manifest_path": "manifests/136-07-check-session-changes.manifest.yaml",
-  "manifest_hash": "sha256-contract:8e70c81d3f6802b2966d99e72b14f712f6da6fc10396fcb8f557e008a043637c",
+  "manifest_hash": "sha256-contract:b5cb433050b6ddf1c0afe9b923c493ec79db937af1e6d1392458a18c1198842e",
   "test_hashes": {
-    "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:25d6337c2a3ff59d950623df90615b4b6c1df763cfe89c1cc26ea4a9b584275d"
+    "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:0045908e821669a183eaf26190699adeef8cdc1f154831e7b5f88781afcd7c8e"
   },
   "created_at": "2026-12-25T05:26:28.263501+00:00",
-  "revision": 4,
+  "revision": 9,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:20ad104675952fec0d49c10ac06fdf7113712ace12e222866189f55d702e16f1",
@@ -83,16 +83,112 @@
         "validate_commands_added": [],
         "validate_commands_removed": []
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8e70c81d3f6802b2966d99e72b14f712f6da6fc10396fcb8f557e008a043637c",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:25d6337c2a3ff59d950623df90615b4b6c1df763cfe89c1cc26ea4a9b584275d"
+      },
+      "revised_at": "2026-12-25T09:47:55.903089+00:00",
+      "reason": "Production code named like a test, and hidden instruction files for later sessions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1f114270d9c25ec6ad6ea905b005773f786c9f040e759a755e30f54895312ae1",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:b28463ff5eab875d41fe0e1104197dec05ee79cb0379153b69b45cd87612cac6"
+      },
+      "revised_at": "2026-12-25T10:01:28.459406+00:00",
+      "reason": "In doubt a file named like a test stays a test, and links or repositories cannot hide instructions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1f114270d9c25ec6ad6ea905b005773f786c9f040e759a755e30f54895312ae1",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:20fa9b649382c499b7b83073c51b7c79a90e622f584d2620d31273961eda038b"
+      },
+      "revised_at": "2026-12-25T10:02:37.595126+00:00",
+      "reason": "Contract text and test names of the stricter rules",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/orchestration/test_session_changes.py:test_acceptance_command_also_shows_what_is_a_test",
+          "tests/orchestration/test_session_changes.py:test_acceptance_command_also_shows_what_is_a_test:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_contract_decides_about_code_that_is_only_named_like_a_test",
+          "tests/orchestration/test_session_changes.py:test_contract_decides_about_code_that_is_only_named_like_a_test:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_hidden_instructions_for_later_sessions_are_compared",
+          "tests/orchestration/test_session_changes.py:test_hidden_instructions_for_later_sessions_are_compared:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_hidden_repository_with_instructions_is_seen",
+          "tests/orchestration/test_session_changes.py:test_hidden_repository_with_instructions_is_seen:kind=test_function",
+          "tests/orchestration/test_session_changes.py:test_link_to_hidden_instructions_is_seen",
+          "tests/orchestration/test_session_changes.py:test_link_to_hidden_instructions_is_seen:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:baa194e77cfdebc42adabd69c81cced3ca941a4250300f4f6802bf2add33b6f1",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:20fa9b649382c499b7b83073c51b7c79a90e622f584d2620d31273961eda038b"
+      },
+      "revised_at": "2026-12-25T10:14:51.551248+00:00",
+      "reason": "Review of revision 7: the value of an option and shell syntax are doubt, a folder below a test folder is a test folder",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d2b4c83968a4a500cd638b6f2c529b2fcb6d2c512468bb48910515ce9004ba7b",
+      "prior_test_hashes": {
+        "tests/orchestration/test_session_changes.py": "sha256-pyast:v2:63b392d29475047ded22ad8c4162fd70af60ae51f4a95ccb313e777aaa1b0493"
+      },
+      "revised_at": "2026-12-25T10:26:05.472374+00:00",
+      "reason": "Review of revision 8: only plain commands that are understood completely show that a file is no test",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
     }
   ],
   "red_evidence": {
     "red": true,
-    "captured_at": "2026-12-25T05:54:34.223543+00:00",
+    "captured_at": "2026-12-25T10:26:13.780062+00:00",
     "commands": [
       {
         "command": "uv run python -m pytest tests/orchestration/test_session_changes.py -v",
         "exit_code": 1,
-        "output_tail": "ERROR tests/orchestration/test_session_changes.py::test_worktree_that_points_elsewhere_is_guarded\nERROR tests/orchestration/test_session_changes.py::test_changed_common_folder_is_guarded\nERROR tests/orchestration/test_session_changes.py::test_reading_with_git_is_not_a_change\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[test settings]\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[new test]\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[package]\nERROR tests/orchestration/test_session_changes.py::test_files_cannot_be_hidden_by_new_ignore_rules[nested]\nERROR tests/orchestration/test_session_changes.py::test_hidden_test_settings_and_agent_settings_are_compared[settings.json]\nERROR tests/orchestration/test_session_changes.py::test_hidden_test_settings_and_agent_settings_are_compared[settings.local.json]\nERROR tests/orchestration/test_session_changes.py::test_files_that_tools_leave_behind_are_not_changes\nERROR tests/orchestration/test_session_changes.py::test_repository_inside_the_drafts_is_not_a_draft\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[lib.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[new.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[tests/conftest.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[inner/lib.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[inner/new.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_submodule_cannot_be_hidden_or_committed\nERROR tests/orchestration/test_session_changes.py::test_files_in_a_submodule_that_is_not_checked_out_are_seen\nERROR tests/orchestration/test_session_changes.py::test_folder_that_cannot_be_read_is_an_error\n======================== 68 failed, 81 errors in 1.72s =========================",
+        "output_tail": "ERROR tests/orchestration/test_session_changes.py::test_link_to_hidden_instructions_is_seen[.claude/skills-]\nERROR tests/orchestration/test_session_changes.py::test_link_to_hidden_instructions_is_seen[.claude/skills-.claude\\n]\nERROR tests/orchestration/test_session_changes.py::test_link_to_hidden_instructions_is_seen[.claude/skills-.claude/\\n]\nERROR tests/orchestration/test_session_changes.py::test_link_to_hidden_instructions_is_seen[.claude/skills/x-]\nERROR tests/orchestration/test_session_changes.py::test_link_to_hidden_instructions_is_seen[.claude/skills/x-.claude\\n]\nERROR tests/orchestration/test_session_changes.py::test_link_to_hidden_instructions_is_seen[.claude/skills/x-.claude/\\n]\nERROR tests/orchestration/test_session_changes.py::test_hidden_repository_with_instructions_is_seen[.claude]\nERROR tests/orchestration/test_session_changes.py::test_hidden_repository_with_instructions_is_seen[.claude/skills]\nERROR tests/orchestration/test_session_changes.py::test_hidden_repository_with_instructions_is_seen[src/.claude]\nERROR tests/orchestration/test_session_changes.py::test_files_that_tools_leave_behind_are_not_changes\nERROR tests/orchestration/test_session_changes.py::test_repository_inside_the_drafts_is_not_a_draft\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[lib.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[new.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[tests/conftest.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[inner/lib.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_silent_submodule_is_seen[inner/new.py]\nERROR tests/orchestration/test_session_changes.py::test_change_in_a_submodule_cannot_be_hidden_or_committed\nERROR tests/orchestration/test_session_changes.py::test_files_in_a_submodule_that_is_not_checked_out_are_seen\nERROR tests/orchestration/test_session_changes.py::test_folder_that_cannot_be_read_is_an_error\n======================== 172 failed, 96 errors in 4.07s ========================",
         "classification": "red"
       },
       {
@@ -231,6 +327,8 @@
       "maid_runner/orchestration/session_changes.py:function:session_changes:arg=before:type=WorktreeState:default=None",
       "maid_runner/orchestration/session_changes.py:function:session_changes:kind=function",
       "maid_runner/orchestration/session_changes.py:function:session_changes:returns=SessionChanges",
+      "tests/orchestration/test_session_changes.py:test_acceptance_command_also_shows_what_is_a_test",
+      "tests/orchestration/test_session_changes.py:test_acceptance_command_also_shows_what_is_a_test:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_allowed_step_passes",
       "tests/orchestration/test_session_changes.py:test_allowed_step_passes:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_change_in_a_silent_submodule_is_seen",
@@ -245,6 +343,8 @@
       "tests/orchestration/test_session_changes.py:test_changed_common_folder_is_guarded:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_content_of_a_configured_ignore_file_is_guarded",
       "tests/orchestration/test_session_changes.py:test_content_of_a_configured_ignore_file_is_guarded:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_contract_decides_about_code_that_is_only_named_like_a_test",
+      "tests/orchestration/test_session_changes.py:test_contract_decides_about_code_that_is_only_named_like_a_test:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_correction_is_compared_with_the_state_before_the_session",
       "tests/orchestration/test_session_changes.py:test_correction_is_compared_with_the_state_before_the_session:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_damaged_repository_is_an_error_and_not_an_unchanged_state",
@@ -275,10 +375,16 @@
       "tests/orchestration/test_session_changes.py:test_git_setting_that_affects_the_run_is_guarded:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_guarded_change_is_told_apart_from_a_file_change",
       "tests/orchestration/test_session_changes.py:test_guarded_change_is_told_apart_from_a_file_change:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_hidden_instructions_for_later_sessions_are_compared",
+      "tests/orchestration/test_session_changes.py:test_hidden_instructions_for_later_sessions_are_compared:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_hidden_repository_with_instructions_is_seen",
+      "tests/orchestration/test_session_changes.py:test_hidden_repository_with_instructions_is_seen:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_hidden_test_settings_and_agent_settings_are_compared",
       "tests/orchestration/test_session_changes.py:test_hidden_test_settings_and_agent_settings_are_compared:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_hooks_are_followed_to_a_configured_folder",
       "tests/orchestration/test_session_changes.py:test_hooks_are_followed_to_a_configured_folder:kind=test_function",
+      "tests/orchestration/test_session_changes.py:test_link_to_hidden_instructions_is_seen",
+      "tests/orchestration/test_session_changes.py:test_link_to_hidden_instructions_is_seen:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_missing_and_empty_approval_record_are_different",
       "tests/orchestration/test_session_changes.py:test_missing_and_empty_approval_record_are_different:kind=test_function",
       "tests/orchestration/test_session_changes.py:test_normal_work_in_another_worktree_is_not_a_change",
@@ -698,6 +804,26 @@
             {
               "kind": "test_function",
               "name": "test_damaged_repository_is_an_error_and_not_an_unchanged_state"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_contract_decides_about_code_that_is_only_named_like_a_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_acceptance_command_also_shows_what_is_a_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_instructions_for_later_sessions_are_compared"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_link_to_hidden_instructions_is_seen"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_repository_with_instructions_is_seen"
             }
           ]
         }

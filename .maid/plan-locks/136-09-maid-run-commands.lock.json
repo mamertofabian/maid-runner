@@ -2,10 +2,10 @@
   "manifest_path": "manifests/136-09-maid-run-commands.manifest.yaml",
   "manifest_hash": "sha256-contract:e61835882f7f7df60578c7e7fc1d4c5a467853fd8235280bda23cbbb69d77a76",
   "test_hashes": {
-    "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:980e329a572058b3f29907521acbd14b623355cb0f6e8a6ce01e684a7d01dda9"
+    "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:a1d47896a69730050ea6861a49b0e0950be9ff4e6e9b76d9e419f60ed35d16a0"
   },
   "created_at": "2026-12-25T08:31:02.091855+00:00",
-  "revision": 2,
+  "revision": 4,
   "revisions": [
     {
       "prior_manifest_hash": "sha256-contract:6c0d5af9877796b712116649c782ec53217099be332958e715bec6e2ac32ca8d",
@@ -27,16 +27,50 @@
           "uv run maid validate manifests/drafts/136-09-maid-run-commands.manifest.yaml --mode behavioral --quiet"
         ]
       }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e61835882f7f7df60578c7e7fc1d4c5a467853fd8235280bda23cbbb69d77a76",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:980e329a572058b3f29907521acbd14b623355cb0f6e8a6ce01e684a7d01dda9"
+      },
+      "revised_at": "2026-12-25T10:26:47.852244+00:00",
+      "reason": "The terminal helper waits until the prompt reads, because Ctrl-C before that was lost under load",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e61835882f7f7df60578c7e7fc1d4c5a467853fd8235280bda23cbbb69d77a76",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:eb6e64e5e4b984b3cdf89ae94064fd9456795d529c9b9fc4750f51a3c9c179f4"
+      },
+      "revised_at": "2026-12-25T10:37:02.455473+00:00",
+      "reason": "The terminal tests accept Ctrl-C also when the test run was started in the background",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
     }
   ],
   "red_evidence": {
     "red": true,
-    "captured_at": "2026-12-25T08:31:18.372187+00:00",
+    "captured_at": "2026-12-25T10:37:09.885504+00:00",
     "commands": [
       {
         "command": "uv run python -m pytest tests/orchestration/test_run_cmd.py -q",
         "exit_code": 1,
-        "output_tail": "FAILED tests/orchestration/test_run_cmd.py::test_run_is_listed_in_the_help - ...\nERROR tests/orchestration/test_run_cmd.py::test_rejected_plan_is_planned_again\nERROR tests/orchestration/test_run_cmd.py::test_status_lists_runs_and_shows_one\nERROR tests/orchestration/test_run_cmd.py::test_status_tells_that_a_driver_is_working\nERROR tests/orchestration/test_run_cmd.py::test_decisions_need_the_terminal_of_a_person[approve]\nERROR tests/orchestration/test_run_cmd.py::test_decisions_need_the_terminal_of_a_person[accept]\nERROR tests/orchestration/test_run_cmd.py::test_plan_that_changes_after_it_was_printed_is_not_approved\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys0]\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys1]\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys2]\nERROR tests/orchestration/test_run_cmd.py::test_nothing_is_asked_if_nothing_can_be_accepted\nERROR tests/orchestration/test_run_cmd.py::test_plan_must_be_printed_on_the_terminal\nERROR tests/orchestration/test_run_cmd.py::test_agent_session_can_only_look\nERROR tests/orchestration/test_run_cmd.py::test_approval_without_commits_stops_until_it_is_accepted\nERROR tests/orchestration/test_run_cmd.py::test_approval_that_is_stopped_before_the_commit_is_unfinished\nERROR tests/orchestration/test_run_cmd.py::test_approval_with_commits_commits_the_drafts\nERROR tests/orchestration/test_run_cmd.py::test_edited_draft_is_not_shown_as_the_reviewed_plan\nERROR tests/orchestration/test_run_cmd.py::test_characters_that_a_terminal_does_not_know_are_escaped\nERROR tests/orchestration/test_run_cmd.py::test_cancelled_run_keeps_its_files\n27 failed, 18 errors in 4.99s",
+        "output_tail": "FAILED tests/orchestration/test_run_cmd.py::test_wrong_calls_are_explained - ...\nERROR tests/orchestration/test_run_cmd.py::test_rejected_plan_is_planned_again\nERROR tests/orchestration/test_run_cmd.py::test_status_lists_runs_and_shows_one\nERROR tests/orchestration/test_run_cmd.py::test_status_tells_that_a_driver_is_working\nERROR tests/orchestration/test_run_cmd.py::test_decisions_need_the_terminal_of_a_person[approve]\nERROR tests/orchestration/test_run_cmd.py::test_decisions_need_the_terminal_of_a_person[accept]\nERROR tests/orchestration/test_run_cmd.py::test_plan_that_changes_after_it_was_printed_is_not_approved\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys0]\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys1]\nERROR tests/orchestration/test_run_cmd.py::test_only_the_word_after_the_prompt_confirms[keys2]\nERROR tests/orchestration/test_run_cmd.py::test_nothing_is_asked_if_nothing_can_be_accepted\nERROR tests/orchestration/test_run_cmd.py::test_plan_must_be_printed_on_the_terminal\nERROR tests/orchestration/test_run_cmd.py::test_agent_session_can_only_look\nERROR tests/orchestration/test_run_cmd.py::test_approval_without_commits_stops_until_it_is_accepted\nERROR tests/orchestration/test_run_cmd.py::test_approval_that_is_stopped_before_the_commit_is_unfinished\nERROR tests/orchestration/test_run_cmd.py::test_approval_with_commits_commits_the_drafts\nERROR tests/orchestration/test_run_cmd.py::test_edited_draft_is_not_shown_as_the_reviewed_plan\nERROR tests/orchestration/test_run_cmd.py::test_characters_that_a_terminal_does_not_know_are_escaped\nERROR tests/orchestration/test_run_cmd.py::test_cancelled_run_keeps_its_files\n24 failed, 3 passed, 18 errors in 3.23s",
         "classification": "red"
       },
       {

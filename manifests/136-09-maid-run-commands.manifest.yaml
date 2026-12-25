@@ -246,6 +246,13 @@ outcome:
     - signals
     paths:
     - maid_runner/cli/commands/run.py
+  - lesson_type: testing
+    summary: Ctrl-C that is typed into a pseudo-terminal after the prompt but before the read starts is lost, in 8 of 60 runs under load. The test now waits until the process sleeps in its read. A test run that a shell starts in the background with & also ignores Ctrl-C, so the test sets the handler itself.
+    tags:
+    - testing
+    - terminal
+    paths:
+    - tests/orchestration/test_run_cmd.py
   review_notes:
   - source: plan_review
     severity: needs_changes
@@ -275,7 +282,7 @@ outcome:
     - tests/orchestration/test_run_cmd.py
     - -q
     status: passed
-    summary: 45 passed. Red evidence at lock revision 2 is 27 failed and 18 errors, because the command and the module are missing.
+    summary: 45 passed. Red evidence at lock revision 4 is 24 failed, 3 passed and 18 errors, because the module that shows runs is missing.
   - command:
     - uv
     - run
@@ -295,4 +302,4 @@ outcome:
     - maid
     - test
     status: passed
-    summary: All commands of the active manifests passed at lock revision 2.
+    summary: All commands of the active manifests passed at lock revision 4.

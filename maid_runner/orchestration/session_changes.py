@@ -16,10 +16,18 @@ from enum import Enum
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from maid_runner.core.runner_recognition import is_collected_test_path
+from maid_runner.core.runner_recognition import (
+    is_collected_test_path,
+    recognize_runner_command,
+)
 from maid_runner.orchestration.contract_comparison import (
+    _KNOWN_LAUNCHERS,
+    _KNOWN_OPTIONS,
+    _PLAIN_PATH,
     _TEST_DIRECTORIES,
     _declared_paths,
+    _list,
+    _words,
 )
 from maid_runner.orchestration.git_commands import GitError, git_paths, run_git
 from maid_runner.orchestration.workspace import (
@@ -38,8 +46,28 @@ _TEST_RUNNER_FILE = re.compile(
     r"|(vitest|jest|playwright|cypress)\.(config|setup|workspace)\..+",
     re.IGNORECASE,
 )
-# Read by later agent sessions in the same worktree, and usually ignored by git.
-_LOCAL_AGENT_SETTINGS = (".claude/settings.json", ".claude/settings.local.json")
+# Read by later agent sessions in the same worktree, and often ignored by git.
+_AGENT_FOLDERS = frozenset({".agent", ".agents", ".claude", ".codex", ".gemini"})
+_AGENT_PARTS = frozenset(
+    {"agent-memory", "agent-memory-local", "agents", "bin", "commands", "extensions"}
+    | {"hooks", "output-styles", "plugins", "policies", "prompts", "rules", "scripts"}
+    | {"skills", "workflows"}
+)
+_LEFTOVERS = (".lock", ".log", ".pyc", ".tmp")
+_AGENT_FILE = re.compile(
+    r"(claude|agents|gemini)(\.[^.]+)?\.md|\.mcp\.json", re.IGNORECASE
+)
+# Tools that never run a test, and what can stand before them.
+_LAUNCHERS = (
+    *(("uv", "run"), ("poetry", "run"), ("pdm", "run"), ("python", "-m")),
+    *(("python3", "-m"), ("npx",), ("pnpm", "exec")),
+)
+_CHECKERS = frozenset(
+    {"black", "eslint", "flake8", "isort", "mypy"}
+    | {"prettier", "pyright", "ruff", "tsc"}
+)
+_VALIDATE_OPTIONS = frozenset({"--mode", "--quiet", "-q"})
+_SHELL = re.compile(r"[;&|<>$`()\n]")
 # Settings that change what git shows, runs or commits. Others are shared with
 # worktrees where normal work goes on.
 _GUARDED_SETTINGS = (
@@ -149,7 +177,11 @@ def allowed_changes(
         and not path.startswith((f"{_DRAFTS}/", ".maid/"))
         and not path.endswith("/")
     }
-    tests = {path for path in declared if is_test_support_path(path)}
+    tests = {
+        path
+        for path in declared
+        if is_test_support_path(path) and not _is_production_code(path, contract)
+    }
     if step is WriteStep.IMPLEMENTATION:
         return Allowance(frozenset(declared - tests))
     return Allowance(frozenset(tests | {manifest_path}))
@@ -157,16 +189,114 @@ def allowed_changes(
 
 def is_test_support_path(path: str) -> bool:
     """Whether a file is a test or something that only tests use."""
+    return (
+        is_collected_test_path(path)
+        or is_collected_test_path(path.lower())
+        or _is_for_tests_only(path)
+    )
+
+
+def _is_for_tests_only(path: str) -> bool:
     pure = PurePosixPath(path)
     name = pure.name.lower()
     folders = {part.lower() for part in pure.parts[:-1]}
     return (
-        is_collected_test_path(path)
-        or is_collected_test_path(path.lower())
-        or name == "conftest.py"
+        name == "conftest.py"
         or name.endswith(".snap")
         or _TEST_RUNNER_FILE.fullmatch(name) is not None
         or bool(folders & {*_TEST_DIRECTORIES, "__mocks__", "__snapshots__"})
+    )
+
+
+def _is_production_code(path: str, contract: Mapping[str, Any]) -> bool:
+    """Whether the contract shows that only the name of a file is that of a test.
+
+    It declares public code there and no test, and every one of its commands surely
+    does not run the file. An example is ``core/test_runner.py``. In doubt the name
+    decides, because an implementer must not change the tests of its own work.
+    """
+    if _is_for_tests_only(path):
+        return False
+    files = contract.get("files")
+    artifacts = [
+        artifact
+        for section in ("create", "edit")
+        for entry in _list(files.get(section) if isinstance(files, dict) else None)
+        if isinstance(entry, dict) and entry.get("path") == path
+        for artifact in _list(entry.get("artifacts"))
+    ]
+    if not artifacts or any(_is_test_artifact(artifact) for artifact in artifacts):
+        return False
+    acceptance = contract.get("acceptance")
+    groups = [contract.get("validate")]
+    if acceptance is not None:
+        groups.append(acceptance.get("tests") if isinstance(acceptance, dict) else "")
+    return all(
+        isinstance(group, list) and group and all(_spares(item, path) for item in group)
+        for group in groups
+    )
+
+
+def _is_test_artifact(artifact: Any) -> bool:
+    if not isinstance(artifact, dict):
+        return True
+    name = artifact.get("name")
+    return (
+        not isinstance(name, str)
+        or str(artifact.get("kind")).lower() == "test_function"
+        or re.match(r"test(_|[A-Z0-9]|$)", name) is not None
+        or not name.isidentifier()
+    )
+
+
+def _spares(command: Any, path: str) -> bool:
+    """Whether a validation command surely does not run this file as a test.
+
+    Only plain forms that are understood completely count. Their list is short on
+    purpose, because runners have many ways to find more tests.
+    """
+    words = _words(command)
+    if any(_SHELL.search(word) for word in words):
+        return False
+    runner = recognize_runner_command(words)
+    if runner is None:
+        while launcher := next(
+            (item for item in _LAUNCHERS if words[: len(item)] == item), None
+        ):
+            words = words[len(launcher) :]
+        if words[:2] in (("maid", "validate"), ("maid_runner", "validate")):
+            options = {word for word in words if word.startswith("-")}
+            return options <= _VALIDATE_OPTIONS
+        return words[:1] != () and words[0] in _CHECKERS
+    if runner.launcher not in _KNOWN_LAUNCHERS.get(runner.runner, ()):
+        return False
+    arguments = " ".join(runner.arguments)
+    if runner.runner == "pytest":
+        arguments = re.sub(r"(^| )-n (\d+|auto)(?= |$)", "", arguments)
+    elif runner.runner == "vitest":
+        if not arguments.startswith("run "):
+            return False  # It would wait for file changes.
+        arguments = arguments.removeprefix("run ")
+    targets = [
+        word for word in arguments.split() if word not in _KNOWN_OPTIONS[runner.runner]
+    ]
+    return bool(targets) and all(
+        _names_other_tests(word, path, runner.runner) for word in targets
+    )
+
+
+def _names_other_tests(word: str, path: str, runner: str) -> bool:
+    """Whether a target of a test runner is a test, and cannot mean this file."""
+    target = word.partition("::")[0] if runner == "pytest" else word
+    parts = target.lower().split("/")
+    if not _PLAIN_PATH.fullmatch(target) or ".." in parts:
+        return False
+    # vitest and jest look for a part of a path, in which a dot is any character.
+    if re.search(re.escape(target).replace(r"\.", "."), path, re.IGNORECASE):
+        return False
+    # They also look in the folders above the project, so a folder is not enough.
+    return is_collected_test_path(target) or (
+        runner == "pytest" and not _TEST_DIRECTORIES.isdisjoint(parts)
     )
 
 
@@ -278,15 +408,43 @@ def _hidden(top: Path) -> dict[str, str]:
         *("ls-files", "--others", "--ignored", "--exclude-standard"),
         *("--directory", "-z"),
     )
-    paths = [
-        path
-        for path in git_paths(output)
+    paths = []
+    for path in git_paths(output):
         # A folder that is ignored as a whole ends with a slash.
-        if not path.endswith("/")
-        and (_hides_or_configures(path) or is_collected_test_path(path))
-    ]
-    paths += [path for path in _LOCAL_AGENT_SETTINGS if (top / path).exists()]
+        if not path.endswith("/"):
+            if (
+                _hides_or_configures(path)
+                or is_collected_test_path(path)
+                or _instructs_agents(path)
+            ):
+                paths.append(path)
+        elif not _AGENT_FOLDERS.isdisjoint(path.lower().split("/")):
+            inside = run_git(
+                top,
+                *("ls-files", "--others", "--ignored", "--exclude-standard", "-z"),
+                *("--", path),
+            )
+            paths += [name for name in git_paths(inside) if _instructs_agents(name)]
     return {path: fingerprint(top / path) for path in paths}
+
+
+def _instructs_agents(path: str) -> bool:
+    """Whether an agent CLI reads this file by itself, or runs it for a hook.
+
+    Hooks also keep their own state in the folders of the CLIs, which is not read. A
+    link or a repository can stand in the place of a folder.
+    """
+    parts = path.rstrip("/").lower().split("/")
+    if "__pycache__" in parts or parts[-1].endswith(_LEFTOVERS):
+        return False
+    for index, part in enumerate(parts):
+        if part in _AGENT_FOLDERS:
+            inside = parts[index + 1 :]
+            if len(inside) > 1:
+                return inside[0] in _AGENT_PARTS
+            # A folder ends with a slash. It is a repository of its own.
+            return not (inside and path.endswith("/")) or inside[0] in _AGENT_PARTS
+    return _AGENT_FILE.fullmatch(parts[-1]) is not None
 
 
 def _hides_or_configures(path: str) -> bool:
