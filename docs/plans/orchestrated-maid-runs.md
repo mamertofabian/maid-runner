@@ -378,7 +378,11 @@ before each one and cannot continue without it.
     review passes, the driver revises the lock safely, and step 8 repeats. The rules
     under "Changing locked tests" apply.
 11. **Record Outcome**, refresh the index with `maid learn` (a failure is reported and
-    does not block), then run the final verify with `--no-cache`.
+    does not block), then run the final verify with `--no-cache`. The driver writes the
+    Outcome from recorded facts, without a model. Only the `outcome` section changed since
+    step 8, so the repository-wide tests do not run again. If the verify fails, the driver
+    takes the Outcome out again and the child returns to step 7. Five failed ends block the
+    run, because each one passed the gates and a review before.
 12. **Commit** the exact changed paths on the run branch, with no AI attribution. The
     driver never uses `--no-verify`, and allows hooks a configurable time. If a hook
     fails or changes files, the driver unstages everything, and the child returns to

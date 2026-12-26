@@ -1,0 +1,641 @@
+{
+  "manifest_path": "manifests/136-14-record-the-outcome-of-a-child.manifest.yaml",
+  "manifest_hash": "sha256-contract:027257820a3fde60d6660602277fdbceb83c298afec112dda1e80e0f00b182ce",
+  "test_hashes": {
+    "tests/orchestration/test_child_outcome.py": "sha256-pyast:v2:cb06d3e25a60b30b9573c5af35b0b6803c055cacb97367ae9b986aa987e220d4"
+  },
+  "created_at": "2026-12-26T02:18:22.054717+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:cd25fd61065298df2374430bd75b7285b6c20fd90f4f0b060c9bc4d31ca45257",
+      "prior_test_hashes": {
+        "tests/orchestration/test_child_outcome.py": "sha256-pyast:v2:cb06d3e25a60b30b9573c5af35b0b6803c055cacb97367ae9b986aa987e220d4"
+      },
+      "revised_at": "2026-12-26T02:20:43.340865+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-14-record-the-outcome-of-a-child.manifest.yaml -> manifests/136-14-record-the-outcome-of-a-child.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-14-record-the-outcome-of-a-child.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-14-record-the-outcome-of-a-child.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T02:23:01.061562+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_child_outcome.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_child_outcome.py::test_other_format_of_the_manifest_is_verified_once_more\nFAILED tests/orchestration/test_child_outcome.py::test_format_does_not_excuse_what_nobody_judged[code]\nFAILED tests/orchestration/test_child_outcome.py::test_format_does_not_excuse_what_nobody_judged[new file]\nFAILED tests/orchestration/test_child_outcome.py::test_format_does_not_excuse_what_nobody_judged[feedback]\nFAILED tests/orchestration/test_child_outcome.py::test_verify_that_cannot_judge_is_repeated\nFAILED tests/orchestration/test_child_outcome.py::test_kill_leaves_an_outcome_that_can_be_taken_back[before]\nFAILED tests/orchestration/test_child_outcome.py::test_kill_leaves_an_outcome_that_can_be_taken_back[after]\nFAILED tests/orchestration/test_child_outcome.py::test_outcome_is_known_before_it_is_in_the_manifest\nFAILED tests/orchestration/test_child_outcome.py::test_change_of_the_manifest_below_an_outcome_is_not_lost\nFAILED tests/orchestration/test_child_outcome.py::test_index_that_git_would_see_is_not_refreshed\nFAILED tests/orchestration/test_child_outcome.py::test_index_that_git_would_see_is_gone_after_a_stop\nFAILED tests/orchestration/test_child_outcome.py::test_index_whose_processes_may_still_run_blocks\nFAILED tests/orchestration/test_child_outcome.py::test_index_that_cannot_be_refreshed_is_only_reported[fails]\nFAILED tests/orchestration/test_child_outcome.py::test_index_that_cannot_be_refreshed_is_only_reported[takes too long]\nFAILED tests/orchestration/test_child_outcome.py::test_stop_during_the_index_is_no_problem_of_the_index\nFAILED tests/orchestration/test_child_outcome.py::test_limit_of_the_run_counts_for_the_index_too\nFAILED tests/orchestration/test_child_outcome.py::test_only_reviewed_code_of_a_running_child_gets_an_outcome\nFAILED tests/orchestration/test_child_outcome.py::test_damaged_record_is_an_error\nFAILED tests/orchestration/test_child_outcome.py::test_final_verify_says_what_failed\n39 failed in 131.65s (0:02:11)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-14-record-the-outcome-of-a-child.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.contract",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.contract:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.contract:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.contract:type=dict[str, Any] | None",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.failures",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.failures:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.failures:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.failures:type=int",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.given_up",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.given_up:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.index_problem",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.index_problem:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.index_problem:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.index_problem:type=str",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.others",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.others:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.others:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.others:type=str",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.outcome",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.outcome:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.outcome:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.outcome:type=dict[str, Any] | None",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.plain",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.plain:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.plain:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.plain:type=str",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.problems",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.problems:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.problems:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.problems:type=str",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.slug",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.slug:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.slug:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.slug:type=str",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.verified",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.verified:kind=attribute",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.verified:of=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:attribute:OutcomeRecord.verified:type=str",
+      "maid_runner/orchestration/child_outcome.py:class:OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:class:OutcomeRecord:kind=class",
+      "maid_runner/orchestration/child_outcome.py:function:grant_ends",
+      "maid_runner/orchestration/child_outcome.py:function:grant_ends:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:grant_ends:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:grant_ends:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:grant_ends:returns=None",
+      "maid_runner/orchestration/child_outcome.py:function:load_outcome",
+      "maid_runner/orchestration/child_outcome.py:function:load_outcome:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:load_outcome:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:load_outcome:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:load_outcome:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:load_outcome:returns=OutcomeRecord",
+      "maid_runner/orchestration/child_outcome.py:function:outcome_verified",
+      "maid_runner/orchestration/child_outcome.py:function:outcome_verified:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:outcome_verified:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:outcome_verified:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:outcome_verified:returns=bool",
+      "maid_runner/orchestration/child_outcome.py:function:record_outcome",
+      "maid_runner/orchestration/child_outcome.py:function:record_outcome:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:record_outcome:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:record_outcome:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:record_outcome:returns=bool",
+      "maid_runner/orchestration/child_outcome.py:function:send_back",
+      "maid_runner/orchestration/child_outcome.py:function:send_back:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:send_back:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:send_back:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:send_back:arg=test_claim:type=str:default=''",
+      "maid_runner/orchestration/child_outcome.py:function:send_back:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:send_back:returns=None",
+      "maid_runner/orchestration/child_outcome.py:function:take_back_outcome",
+      "maid_runner/orchestration/child_outcome.py:function:take_back_outcome:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:take_back_outcome:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:take_back_outcome:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:take_back_outcome:returns=None",
+      "maid_runner/orchestration/child_outcome.py:function:verify_format",
+      "maid_runner/orchestration/child_outcome.py:function:verify_format:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:verify_format:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_outcome.py:function:verify_format:kind=function",
+      "maid_runner/orchestration/child_outcome.py:function:verify_format:returns=bool",
+      "maid_runner/orchestration/code_review.py:function:passed_gates",
+      "maid_runner/orchestration/code_review.py:function:passed_gates:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/code_review.py:function:passed_gates:kind=function",
+      "maid_runner/orchestration/code_review.py:function:passed_gates:returns=list[str]",
+      "maid_runner/orchestration/implementation.py:function:verify_afresh",
+      "maid_runner/orchestration/implementation.py:function:verify_afresh:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/implementation.py:function:verify_afresh:kind=function",
+      "maid_runner/orchestration/implementation.py:function:verify_afresh:returns=str | None",
+      "tests/orchestration/test_child_outcome.py:test_change_of_the_manifest_below_an_outcome_is_not_lost",
+      "tests/orchestration/test_child_outcome.py:test_change_of_the_manifest_below_an_outcome_is_not_lost:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_command_that_writes_files_makes_the_end_fail",
+      "tests/orchestration/test_child_outcome.py:test_command_that_writes_files_makes_the_end_fail:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_commands_of_the_outcome_are_the_gates",
+      "tests/orchestration/test_child_outcome.py:test_commands_of_the_outcome_are_the_gates:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_damaged_record_is_an_error",
+      "tests/orchestration/test_child_outcome.py:test_damaged_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_end_that_fails_again_and_again_needs_the_person",
+      "tests/orchestration/test_child_outcome.py:test_end_that_fails_again_and_again_needs_the_person:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_failed_end_can_be_about_a_test",
+      "tests/orchestration/test_child_outcome.py:test_failed_end_can_be_about_a_test:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_failed_end_without_words_lets_the_gates_judge_first",
+      "tests/orchestration/test_child_outcome.py:test_failed_end_without_words_lets_the_gates_judge_first:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_failed_verify_returns_to_the_implementer_without_the_outcome",
+      "tests/orchestration/test_child_outcome.py:test_failed_verify_returns_to_the_implementer_without_the_outcome:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_feedback_after_the_verify_must_be_read_first",
+      "tests/orchestration/test_child_outcome.py:test_feedback_after_the_verify_must_be_read_first:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_final_verify_says_what_failed",
+      "tests/orchestration/test_child_outcome.py:test_final_verify_says_what_failed:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_folder_of_the_installed_maid_is_not_recorded",
+      "tests/orchestration/test_child_outcome.py:test_folder_of_the_installed_maid_is_not_recorded:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_format_does_not_excuse_what_nobody_judged",
+      "tests/orchestration/test_child_outcome.py:test_format_does_not_excuse_what_nobody_judged:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_index_that_cannot_be_refreshed_is_only_reported",
+      "tests/orchestration/test_child_outcome.py:test_index_that_cannot_be_refreshed_is_only_reported:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_index_that_git_would_see_is_gone_after_a_stop",
+      "tests/orchestration/test_child_outcome.py:test_index_that_git_would_see_is_gone_after_a_stop:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_index_that_git_would_see_is_not_refreshed",
+      "tests/orchestration/test_child_outcome.py:test_index_that_git_would_see_is_not_refreshed:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_index_whose_processes_may_still_run_blocks",
+      "tests/orchestration/test_child_outcome.py:test_index_whose_processes_may_still_run_blocks:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_kill_leaves_an_outcome_that_can_be_taken_back",
+      "tests/orchestration/test_child_outcome.py:test_kill_leaves_an_outcome_that_can_be_taken_back:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_limit_of_the_run_counts_for_the_index_too",
+      "tests/orchestration/test_child_outcome.py:test_limit_of_the_run_counts_for_the_index_too:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_manifest_without_room_for_an_outcome_is_left_alone",
+      "tests/orchestration/test_child_outcome.py:test_manifest_without_room_for_an_outcome_is_left_alone:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_model_that_nobody_chose_is_not_named",
+      "tests/orchestration/test_child_outcome.py:test_model_that_nobody_chose_is_not_named:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_notes_and_the_model_of_the_implementer_are_named",
+      "tests/orchestration/test_child_outcome.py:test_notes_and_the_model_of_the_implementer_are_named:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_only_reviewed_code_of_a_running_child_gets_an_outcome",
+      "tests/orchestration/test_child_outcome.py:test_only_reviewed_code_of_a_running_child_gets_an_outcome:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_other_format_of_the_manifest_is_verified_once_more",
+      "tests/orchestration/test_child_outcome.py:test_other_format_of_the_manifest_is_verified_once_more:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_outcome_fits_behind_every_end_of_a_manifest",
+      "tests/orchestration/test_child_outcome.py:test_outcome_fits_behind_every_end_of_a_manifest:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_outcome_holds_with_the_installed_maid",
+      "tests/orchestration/test_child_outcome.py:test_outcome_holds_with_the_installed_maid:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_outcome_is_known_before_it_is_in_the_manifest",
+      "tests/orchestration/test_child_outcome.py:test_outcome_is_known_before_it_is_in_the_manifest:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_outcome_says_what_the_run_recorded",
+      "tests/orchestration/test_child_outcome.py:test_outcome_says_what_the_run_recorded:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_outcome_with_everything_in_it_is_valid",
+      "tests/orchestration/test_child_outcome.py:test_outcome_with_everything_in_it_is_valid:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_settled_changes_become_lessons_and_accepted_criteria_are_named",
+      "tests/orchestration/test_child_outcome.py:test_settled_changes_become_lessons_and_accepted_criteria_are_named:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_stop_during_the_index_is_no_problem_of_the_index",
+      "tests/orchestration/test_child_outcome.py:test_stop_during_the_index_is_no_problem_of_the_index:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_verified_files_are_not_checked_again",
+      "tests/orchestration/test_child_outcome.py:test_verified_files_are_not_checked_again:kind=test_function",
+      "tests/orchestration/test_child_outcome.py:test_verify_that_cannot_judge_is_repeated",
+      "tests/orchestration/test_child_outcome.py:test_verify_that_cannot_judge_is_repeated:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/child_outcome.py",
+        "tests/orchestration/test_child_outcome.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/implementation.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/dropped_files.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_child_outcome.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_outcome_holds_with_the_installed_maid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_verified_files_are_not_checked_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_after_the_verify_must_be_read_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_outcome_says_what_the_run_recorded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commands_of_the_outcome_are_the_gates"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_folder_of_the_installed_maid_is_not_recorded"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_settled_changes_become_lessons_and_accepted_criteria_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_outcome_with_everything_in_it_is_valid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_model_that_nobody_chose_is_not_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_notes_and_the_model_of_the_implementer_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_outcome_fits_behind_every_end_of_a_manifest"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_manifest_without_room_for_an_outcome_is_left_alone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_verify_returns_to_the_implementer_without_the_outcome"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_writes_files_makes_the_end_fail"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_end_that_fails_again_and_again_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_end_without_words_lets_the_gates_judge_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_end_can_be_about_a_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_format_of_the_manifest_is_verified_once_more"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_format_does_not_excuse_what_nobody_judged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_verify_that_cannot_judge_is_repeated"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_kill_leaves_an_outcome_that_can_be_taken_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_outcome_is_known_before_it_is_in_the_manifest"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_of_the_manifest_below_an_outcome_is_not_lost"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_index_that_git_would_see_is_not_refreshed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_index_that_git_would_see_is_gone_after_a_stop"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_index_whose_processes_may_still_run_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_index_that_cannot_be_refreshed_is_only_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_during_the_index_is_no_problem_of_the_index"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limit_of_the_run_counts_for_the_index_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_reviewed_code_of_a_running_child_gets_an_outcome"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_final_verify_says_what_failed"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/child_outcome.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "OutcomeRecord",
+              "description": "How far the end of one child is."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "description": "The child.",
+              "of": "OutcomeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "plain",
+              "description": "The text of the manifest without the Outcome.",
+              "of": "OutcomeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract",
+              "description": "What that text says.",
+              "of": "OutcomeRecord",
+              "type": "dict[str, Any] | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "outcome",
+              "description": "What the driver added to it.",
+              "of": "OutcomeRecord",
+              "type": "dict[str, Any] | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "verified",
+              "description": "Identifies the files that passed the final verify.",
+              "of": "OutcomeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "others",
+              "description": "Identifies the same files without the manifest and the lock.",
+              "of": "OutcomeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failures",
+              "description": "How often the end failed since the person allowed more.",
+              "of": "OutcomeRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "description": "Why only the person can help.",
+              "of": "OutcomeRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "What failed last.",
+              "of": "OutcomeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "index_problem",
+              "description": "Why the index was not refreshed.",
+              "of": "OutcomeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "load_outcome",
+              "description": "The stored record, or a new one. RunStoreError if it cannot be read.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "OutcomeRecord"
+            },
+            {
+              "kind": "function",
+              "name": "record_outcome",
+              "description": "Writes the Outcome and says whether the final verify passed.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "outcome_verified",
+              "description": "Whether it passed for exactly the files as they are now.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "take_back_outcome",
+              "description": "Restores the manifest without the Outcome.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "send_back",
+              "description": "Returns the child to its implementer, or blocks at the limit.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                },
+                {
+                  "name": "test_claim",
+                  "type": "str",
+                  "default": "''"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "verify_format",
+              "description": "Verifies again after the manifest got another format. False if it or the lock says something else, or if anything else changed.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "grant_ends",
+              "description": "Allows new attempts, because the person said so.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/code_review.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "passed_gates",
+              "description": "The commands that judged the files, from the history of the run.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "list[str]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/implementation.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "verify_afresh",
+              "description": "Runs the verify that fits the change without a cache, and returns what failed.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "str | None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/dropped_files.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py"
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_child_outcome.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_child_outcome.py -q",
+      "uv run maid validate manifests/136-14-record-the-outcome-of-a-child.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -168,6 +168,17 @@ def gates_passed(context: RunContext, slug: str) -> bool:
     return record.passed != "" and record.passed == files_digest(context)
 
 
+def verify_afresh(context: RunContext) -> str | None:
+    """Run the verify that fits the change again, without any cache.
+
+    Return what the implementer must know if it fails. Raises RunBlockedError if it
+    could not judge, and RunStoppedError.
+    """
+    base = run_git(context.workspace.path, "rev-parse", "HEAD").decode().strip()
+    command = (*_recommended(context, base), "--no-cache")
+    return _failed_verify(context, command, "final verify")
+
+
 def tell_implementer(owner: RunOwner, slug: str, feedback: str) -> None:
     """Record feedback of the person. It grants new attempts."""
     if not isinstance(feedback, str) or not feedback.strip():
@@ -309,10 +320,12 @@ def _handoff(base: str) -> tuple[str, ...]:
     return ("verify", "--profile", "handoff", "--since", base)
 
 
-def _failed_verify(context: RunContext, command: tuple[str, ...]) -> str | None:
+def _failed_verify(
+    context: RunContext, command: tuple[str, ...], kind: str = "gate"
+) -> str | None:
     folder = context.owner.new_folder(f"packets/{secrets.token_hex(8)}")
     packet = folder / "packet.json"
-    failed = _failed_maid(context, (*command, "--packet", str(packet)))
+    failed = _failed_maid(context, (*command, "--packet", str(packet)), kind)
     if failed is None or not packet.is_file():
         return failed
     text = packet.read_text(encoding="utf-8", errors="replace")
@@ -320,14 +333,16 @@ def _failed_verify(context: RunContext, command: tuple[str, ...]) -> str | None:
     return f"$ {shlex.join(command)}\n{text[:_PACKET]}"
 
 
-def _failed_maid(context: RunContext, command: tuple[str, ...]) -> str | None:
+def _failed_maid(
+    context: RunContext, command: tuple[str, ...], kind: str = "gate"
+) -> str | None:
     """Return the output of a gate that failed, or None.
 
     Raises RunBlockedError if it could not judge, because then no change of the code
     helps.
     """
     name = shlex.join(command)
-    result, output = run_command(context, f"gate {name}", command)
+    result, output = run_command(context, f"{kind} {name}", command)
     if result.passed:
         return None
     if result.exit_code != 1:

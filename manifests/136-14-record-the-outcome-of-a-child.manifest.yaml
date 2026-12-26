@@ -1,0 +1,340 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Write the Outcome of a finished child and verify it once more
+type: feature
+created: '2026-12-26T02:20:43Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - outcome
+description: |
+  Child 136-14 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by step 11 of "One child, step
+  by step" in docs/plans/orchestrated-maid-runs.md. The commit, the critical-change stop and the questions to the person are
+  136-14a.
+
+  record_outcome is for a child whose gates and review passed. It adds the outcome section at the end of the promoted
+  manifest, refreshes the index of Outcomes with maid learn, and runs the verify that fits the change with --no-cache. The
+  repository-wide tests do not run again, because only the outcome section changed since they passed.
+
+  The driver writes the Outcome from what it recorded: the criteria with their tests, the commands that passed, the findings
+  that did not block, the notes of the implementer, and the settled changes of tests and contract as lessons. No model writes
+  it. completed_at is the time of writing.
+
+  The text of the manifest without the Outcome is stored before the manifest is touched. take_back_outcome restores it, after
+  which gates and review count again. If the manifest says something else besides the Outcome, it blocks with scope_violation.
+
+  If the verify fails or changes files, send_back takes the Outcome back and returns the child to the implementer. 136-14a uses
+  it for a failing hook. The limit is that of attempts per gate, counted until grant_ends, because each time a review passed in
+  between. verify_format is for a hook that formats the manifest or the lock: if both say the same as before, and nothing else
+  changed since the verify passed, only the verify runs again. Any other change needs the gates and a review. A verify that could not judge blocks with environment, and the next call starts again.
+temptations:
+- risk: Let the reviewer or the implementer write the summary and the lessons.
+  instead: Use only recorded facts. A sentence of a model in the Outcome looks like evidence.
+- risk: Write the Outcome before the review, so that the review covers it.
+  instead: Write it afterwards. The reviewer must not read a verdict, and the Outcome names the review.
+- risk: Leave the Outcome in the manifest when a child goes back to work.
+  instead: Take it back first. It would be wrong, and the next reviewer would read a verdict in it.
+files:
+  create:
+  - path: tests/orchestration/test_child_outcome.py
+    artifacts:
+    - kind: test_function
+      name: test_outcome_holds_with_the_installed_maid
+    - kind: test_function
+      name: test_verified_files_are_not_checked_again
+    - kind: test_function
+      name: test_feedback_after_the_verify_must_be_read_first
+    - kind: test_function
+      name: test_outcome_says_what_the_run_recorded
+    - kind: test_function
+      name: test_commands_of_the_outcome_are_the_gates
+    - kind: test_function
+      name: test_folder_of_the_installed_maid_is_not_recorded
+    - kind: test_function
+      name: test_settled_changes_become_lessons_and_accepted_criteria_are_named
+    - kind: test_function
+      name: test_outcome_with_everything_in_it_is_valid
+    - kind: test_function
+      name: test_model_that_nobody_chose_is_not_named
+    - kind: test_function
+      name: test_notes_and_the_model_of_the_implementer_are_named
+    - kind: test_function
+      name: test_outcome_fits_behind_every_end_of_a_manifest
+    - kind: test_function
+      name: test_manifest_without_room_for_an_outcome_is_left_alone
+    - kind: test_function
+      name: test_failed_verify_returns_to_the_implementer_without_the_outcome
+    - kind: test_function
+      name: test_command_that_writes_files_makes_the_end_fail
+    - kind: test_function
+      name: test_end_that_fails_again_and_again_needs_the_person
+    - kind: test_function
+      name: test_failed_end_without_words_lets_the_gates_judge_first
+    - kind: test_function
+      name: test_failed_end_can_be_about_a_test
+    - kind: test_function
+      name: test_other_format_of_the_manifest_is_verified_once_more
+    - kind: test_function
+      name: test_format_does_not_excuse_what_nobody_judged
+    - kind: test_function
+      name: test_verify_that_cannot_judge_is_repeated
+    - kind: test_function
+      name: test_kill_leaves_an_outcome_that_can_be_taken_back
+    - kind: test_function
+      name: test_outcome_is_known_before_it_is_in_the_manifest
+    - kind: test_function
+      name: test_change_of_the_manifest_below_an_outcome_is_not_lost
+    - kind: test_function
+      name: test_index_that_git_would_see_is_not_refreshed
+    - kind: test_function
+      name: test_index_that_git_would_see_is_gone_after_a_stop
+    - kind: test_function
+      name: test_index_whose_processes_may_still_run_blocks
+    - kind: test_function
+      name: test_index_that_cannot_be_refreshed_is_only_reported
+    - kind: test_function
+      name: test_stop_during_the_index_is_no_problem_of_the_index
+    - kind: test_function
+      name: test_limit_of_the_run_counts_for_the_index_too
+    - kind: test_function
+      name: test_only_reviewed_code_of_a_running_child_gets_an_outcome
+    - kind: test_function
+      name: test_damaged_record_is_an_error
+    - kind: test_function
+      name: test_final_verify_says_what_failed
+  - path: maid_runner/orchestration/child_outcome.py
+    artifacts:
+    - kind: class
+      name: OutcomeRecord
+      description: How far the end of one child is.
+    - kind: attribute
+      name: slug
+      of: OutcomeRecord
+      type: str
+      description: The child.
+    - kind: attribute
+      name: plain
+      of: OutcomeRecord
+      type: str
+      description: The text of the manifest without the Outcome.
+    - kind: attribute
+      name: contract
+      of: OutcomeRecord
+      type: dict[str, Any] | None
+      description: What that text says.
+    - kind: attribute
+      name: outcome
+      of: OutcomeRecord
+      type: dict[str, Any] | None
+      description: What the driver added to it.
+    - kind: attribute
+      name: verified
+      of: OutcomeRecord
+      type: str
+      description: Identifies the files that passed the final verify.
+    - kind: attribute
+      name: others
+      of: OutcomeRecord
+      type: str
+      description: Identifies the same files without the manifest and the lock.
+    - kind: attribute
+      name: failures
+      of: OutcomeRecord
+      type: int
+      description: How often the end failed since the person allowed more.
+    - kind: attribute
+      name: given_up
+      of: OutcomeRecord
+      type: BlockReason | None
+      description: Why only the person can help.
+    - kind: attribute
+      name: problems
+      of: OutcomeRecord
+      type: str
+      description: What failed last.
+    - kind: attribute
+      name: index_problem
+      of: OutcomeRecord
+      type: str
+      description: Why the index was not refreshed.
+    - kind: function
+      name: load_outcome
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: OutcomeRecord
+      description: The stored record, or a new one. RunStoreError if it cannot be read.
+    - kind: function
+      name: record_outcome
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Writes the Outcome and says whether the final verify passed.
+    - kind: function
+      name: outcome_verified
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Whether it passed for exactly the files as they are now.
+    - kind: function
+      name: take_back_outcome
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: None
+      description: Restores the manifest without the Outcome.
+    - kind: function
+      name: send_back
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: problems
+        type: str
+      - name: test_claim
+        type: str
+        default: ''''''
+      returns: None
+      description: Returns the child to its implementer, or blocks at the limit.
+    - kind: function
+      name: verify_format
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Verifies again after the manifest got another format. False if it or the lock says something else, or if anything else changed.
+    - kind: function
+      name: grant_ends
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      returns: None
+      description: Allows new attempts, because the person said so.
+  edit:
+  - path: maid_runner/orchestration/code_review.py
+    artifacts:
+    - kind: function
+      name: passed_gates
+      args:
+      - name: context
+        type: RunContext
+      returns: list[str]
+      description: The commands that judged the files, from the history of the run.
+  - path: maid_runner/orchestration/implementation.py
+    artifacts:
+    - kind: function
+      name: verify_afresh
+      args:
+      - name: context
+        type: RunContext
+      returns: str | None
+      description: Runs the verify that fits the change without a cache, and returns what failed.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/child_contract.py
+  - maid_runner/orchestration/child_lock.py
+  - maid_runner/orchestration/contract_change.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/dropped_files.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/locked_tests.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_child_outcome.py -q
+- uv run maid validate manifests/136-14-record-the-outcome-of-a-child.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T03:47:23Z'
+  summary: The driver writes the Outcome of a finished child from what the run recorded, refreshes the index, and verifies the child once more without a cache. If that fails, the Outcome is taken back and the child returns to work.
+  rationale: No model writes the Outcome, because a sentence of a model in it would look like evidence. The manifest without the Outcome is stored before the manifest is touched, so taking it back restores exactly what the gates and the review judged.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: A shortcut that skips a review must compare every file, not only the ones it expects to change. A formatter that also touched the code would have passed otherwise.
+    tags:
+    - orchestration
+    - outcome
+    paths:
+    - maid_runner/orchestration/child_outcome.py
+  - lesson_type: privacy
+    summary: The path of an installed program can name the person. Commands that go into committed files name the program without its folder.
+    tags:
+    - orchestration
+    - outcome
+    paths:
+    - maid_runner/orchestration/code_review.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: An earlier review found that verify_format accepted changed code beside a formatted manifest. It now refuses any other change.
+  - source: implementation_review
+    severity: ready
+    summary: The last review, after the folder of the installed maid was removed from the Outcome, found nothing blocking.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: a gate that ended without judging and was then replaced by another command counts as passed in the Outcome, the index keeps an Outcome that was taken back until the next refresh, and a kill in the middle of a file write needs the person.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_child_outcome.py
+    - -q
+    status: passed
+    summary: 39 passed. Red evidence at lock revision 2 is 39 failed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.
