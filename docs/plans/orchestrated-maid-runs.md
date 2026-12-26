@@ -271,9 +271,13 @@ structured contract gap instead of working around it. The run moves to `drafting
    plan of finished children cannot change. `maid run show` and `maid run approve` show
    only the change then: the reported gap, the reason, the differences and new sensitive
    paths. The approval keeps everything else, and it cannot add the permission to commit.
-3. The run is `running` again from here. The implementer reverts its edits to paths that are no longer declared.
+3. The run is `running` again from here. The driver puts back files that an earlier
+   approval let this child write and the new one does not, and gives their text to the
+   test author and the implementer. The run keeps the complete files.
 4. The test author updates the tests, a fresh test review passes, and the driver
-   revises the lock as described in the next section. Work then returns to the gates.
+   revises the lock as described in the next section. Tests that stay as they are take
+   the same way. If the person rejects a weaker test here, it goes back to its author.
+   Work then returns to the gates.
 
 If the wrong contract belongs to a child that is already committed, that child is
 reopened first, then every later committed child that depends on it, in order. The
@@ -418,7 +422,7 @@ A blocking finding reopens the child that owns the affected files:
 | `awaiting_person` | `accept` | the state that raised the stop: `approved` for the drafts commit, otherwise `running` |
 | | `reject --feedback` on the drafts commit | `drafting`, and the approval is withdrawn |
 | | `reject --feedback` on a child's commit | `running`: the writer acts on it and the gates repeat |
-| | `reject --feedback` on a weaker test | `running`: the locked test is restored and the implementer continues |
+| | `reject --feedback` on a weaker test | `running`: the locked test is restored and the implementer continues. If the contract was changed since the lock, the test goes back to its author instead |
 | | `reject --feedback` on a critical change | `drafting`, as a contract change |
 | | `reject --feedback` on an unproven criterion | `running`: the test author tries again. If no failing test is possible, `running` then blocks with `evidence_unavailable` |
 | `blocked` | `resume`, when the condition below is met | the state it was blocked in |

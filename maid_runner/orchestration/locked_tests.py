@@ -26,6 +26,7 @@ from maid_runner.orchestration.child_contract import (
     load_child,
 )
 from maid_runner.orchestration.child_lock import child_files
+from maid_runner.orchestration.contract_change import lock_is_outdated
 from maid_runner.orchestration.contract_comparison import ContractError, read_contract
 from maid_runner.orchestration.driver_commands import maid_command
 from maid_runner.orchestration.hardening import (
@@ -34,6 +35,7 @@ from maid_runner.orchestration.hardening import (
     UnprovenCriterion,
     answer_problems,
     failing_checks,
+    for_contract,
     load_hardening,
     save_hardening,
 )
@@ -127,6 +129,8 @@ class LockedTestsRecord:
     do. ``rounds`` counts reviews and claims that were turned down since the last text
     from the person, ``attempts`` failed checks. ``settled`` are all changes of the lock
     so far, for the report, and ``remarks`` the findings that did not block.
+    ``started`` identifies the files as the claim found them, and ``relock`` says that
+    the contract was another one than that of the lock then.
     """
 
     slug: str
@@ -153,6 +157,8 @@ class LockedTestsRecord:
     given_up: BlockReason | None = None
     settled: tuple[ChangedTest, ...] = ()
     remarks: tuple[str, ...] = ()
+    started: str = ""
+    relock: bool = False
 
 
 def load_locked_tests(store: RunStore, run_id: str, slug: str) -> LockedTestsRecord:
@@ -195,7 +201,10 @@ def change_locked_tests(context: RunContext, slug: str) -> RunPosition:
     work = load_implementation(owner.store, owner.run_id, slug)
     if work.gaps:
         return _move(context, position, RunEvent.CONTRACT_CHANGE)
-    if record.refused:
+    if record.refused and record.relock:
+        record = _correct(record)
+        _save(owner, record)
+    elif record.refused:
         record = _take_back(context, record, work.problems)
     elif record.closing is not None:
         # An earlier call settled the claim, but could not finish.
@@ -204,12 +213,14 @@ def change_locked_tests(context: RunContext, slug: str) -> RunPosition:
     if not work.test_claim:
         return position
     child = load_child(context, slug)
-    if record.locking and not _differs(context, child):
+    reviewed = record.reviewed == _tests_digest(context, child)
+    if record.locking and reviewed and not _differs(context, child):
         # A driver died after the new lock was made. Nothing is left to decide.
         _lock_again(context, record, work.problems)
         return position
     if record.wanted != work.test_claim:
         record = _next_claim(context, record, work.test_claim)
+        _save(owner, record)
     if record.given_up is not None:
         raise _limit_reached(record, record.given_up)
     while True:
@@ -230,7 +241,9 @@ def change_locked_tests(context: RunContext, slug: str) -> RunPosition:
             or record.delivered < len(record.feedback)
         ):
             record, gap = _ask_author(context, child, record)
-        elif record.right and not _differs(context, child):
+        elif record.right and not (
+            _differs(context, child) or _is_other_contract(context, child)
+        ):
             _turn_down(context, record, work.problems)
             return position
         elif record.reviewed != _tests_digest(context, child):
@@ -265,8 +278,8 @@ def decide_weaker_tests(owner: RunOwner, feedback: str | None = None) -> None:
     """Record what the person says about the weaker tests that the run stopped for.
 
     Without feedback they are permitted, for exactly these files. With it the locked
-    tests come back, and the implementer reads why. Raises ValueError if no weaker test
-    waits.
+    tests come back, and the implementer reads why. After a changed contract the tests
+    go to their author instead. Raises ValueError if no weaker test waits.
     """
     record = waiting_tests(owner.store, owner.run_id)
     if feedback is None:
@@ -296,8 +309,16 @@ def _next_claim(
         listed = f"- {claim}"
         record = replace(record, problems=listed)
         raise _give_up(context, record, BlockReason.REVIEW_UNRESOLVED)
+    child = load_child(context, record.slug)
+    now = _tests_digest(context, child)
+    relock = _is_other_contract(context, child) or lock_is_outdated(
+        context, record.slug
+    )
     return replace(
         record,
+        # What the author did for a claim that this one replaces is not finished.
+        started=record.started if record.wanted and not relock else now,
+        relock=relock,
         wanted=claim,
         asked=False,
         right="",
@@ -356,7 +377,10 @@ def _ask_author(
     except RunBlockedError as error:
         if error.reason is BlockReason.AGENT_UNAVAILABLE and resumed is not None:
             # The CLI may not know the session any more. The next one starts afresh.
-            save_hardening(context.owner, replace(hardened, session=None))
+            stored = load_hardening(
+                context.owner.store, context.owner.run_id, record.slug
+            )
+            save_hardening(context.owner, replace(stored, session=None))
             _save(context.owner, replace(record, session=None))
         raise
     answer = done.result
@@ -387,17 +411,15 @@ def _checked(
     Returns the record, and the gap in the contract that the reviewer reports.
     """
     state, manifest = _tests_digest(context, child), child.comparison.promoted_path
-    present = [
-        path
-        for path in _changed_tests(context, child)
-        if (context.workspace.path / path).exists()
-    ]
+    # A test that the contract does not name any more is as in the last commit again.
+    now = _texts(context, child)
+    present = [path for path in _changed_tests(context, child) if path in now]
     problems = answer_problems(
         context, child, manifest, present, record.links, record.unproven
     )
-    if record.right:
+    if record.right and state != record.started:
         problems.append("You say that the tests are right, but you changed them")
-    elif not _differs(context, child):
+    elif not record.right and state == record.started:
         problems.append("Nothing was changed, and tests_are_right does not say why")
     if not problems:
         command = maid_command(
@@ -565,7 +587,8 @@ def _lock_again(context: RunContext, record: LockedTestsRecord, problems: str) -
     record = replace(record, locking=True)
     _save(owner, record)
     try:
-        reason = f"tests changed after the lock: {kinds}"
+        what = "contract and tests" if record.relock else "tests"
+        reason = f"{what} changed or judged after the lock: {kinds}"
         revise_lock(context, slug, reason, approved_drafts(context))
     except RunBlockedError as error:
         if error.reason is BlockReason.EVIDENCE_UNAVAILABLE:
@@ -608,6 +631,19 @@ def _take_back(
     feedback = (*record.feedback, record.refused)
     record = replace(record, refused="", feedback=feedback, rounds=0)
     return _close(context, record, f"{text}\n{problems}".strip())
+
+
+def _correct(record: LockedTestsRecord) -> LockedTestsRecord:
+    """Send weaker tests back to their author after a change of the contract.
+
+    The locked tests belong to the old contract, so they cannot come back.
+    """
+    return replace(
+        record,
+        refused="",
+        feedback=(*record.feedback, record.refused),
+        rounds=0,
+    )
 
 
 def _close(
@@ -714,12 +750,22 @@ def _changed_tests(context: RunContext, child: ChildContract) -> list[str]:
 
 def _differs(context: RunContext, child: ChildContract) -> bool:
     """Whether the tests or the manifest are not as they were locked."""
+    return _manifest_differs(context, child) or bool(_changed_tests(context, child))
+
+
+def _manifest_differs(context: RunContext, child: ChildContract) -> bool:
     manifest = context.workspace.path / child.comparison.promoted_path
     locked = locked_child(context, child.plan.slug).manifest
-    same = manifest.is_file() and manifest.read_bytes() == locked.encode(
+    return not manifest.is_file() or manifest.read_bytes() != locked.encode(
         errors="surrogateescape"
     )
-    return not same or bool(_changed_tests(context, child))
+
+
+def _is_other_contract(context: RunContext, child: ChildContract) -> bool:
+    """Whether the approved contract is not the one that the tests were locked for."""
+    store, run_id = context.owner.store, context.owner.run_id
+    stored = load_hardening(store, run_id, child.plan.slug)
+    return for_contract(child, stored).basis != stored.basis
 
 
 def _differences(context: RunContext, child: ChildContract) -> list[tuple[str, str]]:
@@ -766,7 +812,8 @@ def _weaker(record: LockedTestsRecord) -> tuple[ChangedTest, ...]:
 
 
 def _hardened(context: RunContext, slug: str) -> HardeningRecord:
-    return load_hardening(context.owner.store, context.owner.run_id, slug)
+    record = load_hardening(context.owner.store, context.owner.run_id, slug)
+    return for_contract(load_child(context, slug), record)
 
 
 def _move(

@@ -541,6 +541,13 @@ def _unproven(store: RunStore, run_id: str) -> str:
 
 def _weaker(store: RunStore, run_id: str) -> str:
     child = waiting_tests(store, run_id)
+    rejecting = (
+        "Its contract was changed. Rejecting with feedback sends the tests back to "
+        "their author."
+        if child.relock
+        else "Rejecting with feedback brings all of its locked tests back, and the "
+        "implementer goes on."
+    )
     lines = []
     for item in child.changes:
         if item.kind.is_weaker:
@@ -551,8 +558,7 @@ def _weaker(store: RunStore, run_id: str) -> str:
     return "\n".join(
         [
             f"These locked tests of {child.slug} became weaker or are gone. Accepting "
-            "permits that. Rejecting with feedback brings all of its locked tests back, "
-            "and the implementer goes on.",
+            f"permits that. {rejecting}",
             f"Their author says: {' '.join(child.summary.split())}",
             *lines,
         ]

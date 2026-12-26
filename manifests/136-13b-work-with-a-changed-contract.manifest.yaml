@@ -1,0 +1,370 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let tests and code of a child follow a contract that was changed
+type: feature
+created: '2026-12-26T01:51:39Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - plan-lock
+description: |
+  Child 136-13b of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Contract changes after
+  the lock" in docs/plans/orchestrated-maid-runs.md. 136-13 settles a gap and 136-13a lets the person decide. This child makes
+  the steps after that work with the new contract.
+
+  Files. When a gap is settled, the driver puts back every changed file that an earlier approval let this child write and the
+  current one does not. A file of the last commit is restored, a new one is deleted. The test author and the implementer get the
+  text of these files, and the report names them. Of a longer text they get the first 4000 characters and the name of a folder
+  of the run that keeps all of it. The text is stored before the first file is touched. Until the change is settled they are
+  no foreign files for the planner, because the contract can still name them again, and a test among them is no edit without
+  approval. A locked test that left the contract counts as removed for the review of the tests. Files that no approval allowed are never
+  touched. A link or a folder in the place of a file blocks with recovery_ambiguous.
+
+  Drafts. A changed contract can change later drafts and the epic. If they are as the person approved them, they are no foreign
+  change for the test author, the implementer and the gates, also with changes that need no approval. approved_drafts says
+  which ones they are. The reviewer of the code learns that they need no other approval.
+
+  Tests. After a change of the contract the tests are always reviewed and locked again, also if the author keeps them, and also
+  if only a criterion changed in the plan. started and relock of LockedTestsRecord say how the claim found the files. A
+  criterion that the person had accepted without a test counts as open again. If the person rejects a weaker test then, the
+  tests go back to their author, because the locked manifest would contradict the approval.
+
+  Review of the code. A review that was interrupted leaves no older one valid, and commands that ran after the gates are not
+  shown as proof. Both were found in the review of 136-12.
+
+  A new lock that was interrupted counts as made only if the reviewed files are still there. That was found in the review of
+  136-12b.
+
+  Limit. If the approved change itself removes a test or a command, the person is asked once more before the tests are locked,
+  because the driver cannot tell whose decision that was. An approval that changes only a later draft counts as another contract
+  for a locked child too, so its tests are reviewed once more and the person confirms criteria without a test again.
+temptations:
+- risk: Let the implementer revert the files that the contract does not cover any more.
+  instead: Put them back in the driver. Every later check refuses such files, and git knows what was there.
+- risk: Put back every changed file that the contract does not name.
+  instead: Touch only files that an earlier approval of this child allowed. Others can belong to the person.
+- risk: Skip the review of tests that the author kept.
+  instead: Review and lock them again. They were written for another contract.
+replaces_test_pins:
+- owner: 136-13-settle-a-gap-in-the-contract
+  path: tests/orchestration/test_contract_change.py
+files:
+  create:
+  - path: tests/orchestration/test_after_contract_change.py
+    artifacts:
+    - kind: test_function
+      name: test_new_file_is_deleted_and_its_text_goes_to_the_writers
+    - kind: test_function
+      name: test_long_text_of_a_dropped_file_stays_in_the_run
+    - kind: test_function
+      name: test_change_can_go_on_after_an_approval_that_drops_a_file
+    - kind: test_function
+      name: test_committed_file_is_as_in_the_last_commit
+    - kind: test_function
+      name: test_committed_test_can_leave_the_contract
+    - kind: test_function
+      name: test_other_test_that_the_new_contract_does_not_allow_is_a_problem
+    - kind: test_function
+      name: test_files_that_nobody_allowed_are_not_touched
+    - kind: test_function
+      name: test_deleted_file_comes_back
+    - kind: test_function
+      name: test_staged_changes_do_not_survive
+    - kind: test_function
+      name: test_bytes_that_are_no_text_stay_out_of_the_prompts
+    - kind: test_function
+      name: test_test_that_moved_leaves_no_old_copy
+    - kind: test_function
+      name: test_only_a_regular_place_is_read_or_written
+    - kind: test_function
+      name: test_link_in_the_place_of_a_file_is_not_followed
+    - kind: test_function
+      name: test_text_of_dropped_files_survives_a_kill
+    - kind: test_function
+      name: test_text_survives_a_kill_between_two_files
+    - kind: test_function
+      name: test_child_that_a_later_approval_added_has_no_earlier_ones
+    - kind: test_function
+      name: test_every_approval_of_a_child_is_known
+    - kind: test_function
+      name: test_approved_drafts_are_in_nobodys_way
+    - kind: test_function
+      name: test_draft_with_a_permitted_change_is_in_nobodys_way
+    - kind: test_function
+      name: test_approved_draft_does_not_stop_the_test_author
+    - kind: test_function
+      name: test_tests_that_stay_are_reviewed_and_locked_again
+    - kind: test_function
+      name: test_changed_criterion_is_looked_at_although_the_manifest_is_the_same
+    - kind: test_function
+      name: test_decisions_about_criteria_count_only_for_the_same_contract
+    - kind: test_function
+      name: test_wrong_words_about_unchanged_tests_go_back_to_the_author
+    - kind: test_function
+      name: test_files_of_a_killed_author_are_no_empty_answer
+    - kind: test_function
+      name: test_added_temptation_needs_new_evidence_but_no_person
+    - kind: test_function
+      name: test_refused_tests_go_back_although_only_a_criterion_changed
+    - kind: test_function
+      name: test_lost_session_does_not_hide_that_the_contract_changed
+    - kind: test_function
+      name: test_refused_weaker_tests_go_back_to_their_author
+    - kind: test_function
+      name: test_answer_that_the_contract_stays_makes_no_new_lock_necessary
+    - kind: test_function
+      name: test_new_lock_that_was_never_made_is_not_reported
+    - kind: test_function
+      name: test_older_review_does_not_count_after_a_killed_one
+    - kind: test_function
+      name: test_check_after_the_gates_is_no_proof_for_the_reviewer
+  - path: maid_runner/orchestration/dropped_files.py
+    artifacts:
+    - kind: function
+      name: dropped_files
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: changed
+        type: ChildContract | None
+        default: None
+      returns: dict[str, str]
+      description: The changed files that only an earlier approval let this child write, with their text.
+    - kind: function
+      name: put_back
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: paths
+        type: Iterable[str]
+      returns: None
+      description: Makes files as they are in the last commit, or deletes them if it has none.
+    - kind: function
+      name: keep_dropped
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: dropped
+        type: Mapping[str, str]
+      returns: str
+      description: Writes the whole text of dropped files to a new folder of the run, and names it.
+    - kind: function
+      name: describe_dropped
+      args:
+      - name: dropped
+        type: Mapping[str, str]
+      - name: shown
+        type: int
+        default: '4000'
+      - name: kept
+        type: str
+        default: ''''''
+      returns: str
+      description: What the writers of a child are told about files that were put back.
+    - kind: function
+      name: require_regular
+      args:
+      - name: top
+        type: Path
+      - name: paths
+        type: Iterable[str]
+      returns: None
+      description: RunBlockedError if a link or a folder is in the way of one of the files.
+  edit:
+  - path: maid_runner/orchestration/child_contract.py
+    artifacts:
+    - kind: function
+      name: earlier_children
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: tuple[ChildContract, ...]
+      description: What every approval of this run said about a child, the oldest first.
+    - kind: function
+      name: changed_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: contract
+        type: Mapping[str, Any]
+      returns: ChildContract
+      description: A child as a contract describes it that nobody has approved yet.
+    - kind: function
+      name: contract_changes
+      args:
+      - name: context
+        type: RunContext
+      - name: child
+        type: ChildContract
+      - name: path
+        type: str
+      - name: created
+        type: str | None
+        default: None
+      - name: dropped
+        type: Collection[str]
+        default: ()
+      returns: tuple[str, ...]
+      description: Every change since the approval that needs a new one, without dropped files.
+  - path: maid_runner/orchestration/contract_change.py
+    artifacts:
+    - kind: attribute
+      name: dropped
+      of: ContractChangeRecord
+      type: dict[str, str]
+      description: The files, with their text, that this change put back.
+    - kind: attribute
+      name: kept
+      of: ContractChangeRecord
+      type: str
+      description: The folder of the run that has the whole text of these files.
+    - kind: attribute
+      name: outdated
+      of: ContractChangeRecord
+      type: str
+      description: Identifies the locked manifest that the last change replaced.
+    - kind: function
+      name: lock_is_outdated
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Whether a settled change of the contract edited the manifest after its lock.
+  - path: maid_runner/orchestration/hardening.py
+    artifacts:
+    - kind: function
+      name: for_contract
+      args:
+      - name: child
+        type: ChildContract
+      - name: record
+        type: HardeningRecord
+      returns: HardeningRecord
+      description: The record as it counts for the approved contract, which may be a new one.
+  - path: maid_runner/orchestration/locked_tests.py
+    artifacts:
+    - kind: attribute
+      name: started
+      of: LockedTestsRecord
+      type: str
+      description: Identifies the files as the claim found them.
+    - kind: attribute
+      name: relock
+      of: LockedTestsRecord
+      type: bool
+      description: Whether the contract was another one than that of the lock then.
+  scope:
+  - path: maid_runner/orchestration/code_review.py
+    reason: Marks approved drafts, and forgets an older review first. No signature changes.
+  - path: maid_runner/orchestration/implementation.py
+    reason: Approved drafts are no foreign files. No signature changes.
+  - path: maid_runner/orchestration/lock_revision.py
+    reason: Uses require_regular. No signature changes.
+  - path: maid_runner/orchestration/locked_tests_prompts.py
+    reason: Tells the test author what a changed contract means. No signature changes.
+  - path: maid_runner/orchestration/run_control.py
+    reason: A docstring says what a rejection does after a changed contract.
+  - path: maid_runner/orchestration/run_view.py
+    reason: The status says what a rejection does after a changed contract. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/test_contract_change.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_lock.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/git_commands.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_after_contract_change.py tests/orchestration/test_contract_change.py -q
+- uv run maid validate manifests/136-13b-work-with-a-changed-contract.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T03:47:23Z'
+  summary: After the person approved a changed contract, the driver puts back files that the new contract does not cover any more, and has tests that were locked for the old contract judged and locked again before the code goes on.
+  rationale: Only files that an earlier approval allowed and the current one does not are touched, and their text is stored first, so nothing of a writer is lost. Kept tests are compared with the last lock, so an approved contract cannot make a test weaker without the person.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: A test that an active manifest declares cannot be renamed or deleted by a later one. Keep its name, change its body, and take over the pin of its file.
+    tags:
+    - orchestration
+    - tests
+    paths:
+    - tests/orchestration/test_contract_change.py
+  - lesson_type: contract
+    summary: What a claim found when it began must be stored when it begins. Read later, a change of the contract looks like a change of the author.
+    tags:
+    - orchestration
+    - locks
+    paths:
+    - maid_runner/orchestration/locked_tests.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: Earlier reviews found, among others, a test of 136-13 that this change broke, staged leftovers of dropped files, and a claim that called the contract changed when it was not. Each was corrected.
+  - source: implementation_review
+    severity: ready
+    summary: The last review found nothing blocking. Planted defects were caught except for two guards that repeat another check.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: no test pins that the planner is told about an edited test that the new contract does not allow, a text written between a killed step and its retry is not kept, the report can call a file put back that the final contract covers again, and the reviewer of changed tests is not told for certain that the contract changed.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_after_contract_change.py
+    - tests/orchestration/test_contract_change.py
+    - -q
+    status: passed
+    summary: 106 passed. Red evidence at lock revision 2 is 36 failed and 70 passed, which hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

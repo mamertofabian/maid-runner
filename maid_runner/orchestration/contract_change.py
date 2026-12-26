@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,7 @@ from maid_runner.orchestration.approval import (
 from maid_runner.orchestration.child_contract import (
     ChildContract,
     approved_child,
+    changed_child,
     contract_changes,
     contract_differences,
     load_child,
@@ -42,7 +43,14 @@ from maid_runner.orchestration.contract_change_prompts import (
 from maid_runner.orchestration.contract_comparison import ContractError, read_contract
 from maid_runner.orchestration.driver_commands import maid_command
 from maid_runner.orchestration.git_commands import run_git
+from maid_runner.orchestration.dropped_files import (
+    describe_dropped,
+    dropped_files,
+    keep_dropped,
+    put_back,
+)
 from maid_runner.orchestration.hardening import (
+    for_contract,
     load_hardening,
     save_hardening,
     settle_gaps,
@@ -102,6 +110,9 @@ class ContractChangeRecord:
     gaps, and ``attempts`` failed checks. ``withdrawn`` are the gaps since then after
     which the contract stayed the same.
     ``settled`` has a text for every gap that is settled, for the report.
+    ``dropped`` are the files, with their text, that this change put back, and ``kept``
+    is the folder of the run that has them. ``outdated`` identifies the locked manifest
+    that the last change replaced.
     """
 
     slug: str
@@ -129,6 +140,9 @@ class ContractChangeRecord:
     withdrawn: tuple[str, ...] = ()
     settled: tuple[str, ...] = ()
     remarks: tuple[str, ...] = ()
+    dropped: dict[str, str] = field(default_factory=dict)
+    kept: str = ""
+    outdated: str = ""
 
 
 def load_contract_change(
@@ -289,6 +303,16 @@ def tell_contract_planner(owner: RunOwner, slug: str, feedback: str) -> None:
         rounds=0,
     )
     _save(owner, told)
+
+
+def lock_is_outdated(context: RunContext, slug: str) -> bool:
+    """Whether a settled change of the contract edited the manifest after its lock."""
+    owner = context.owner
+    record = load_contract_change(owner.store, owner.run_id, slug)
+    if not record.outdated:
+        return False
+    locked = locked_child(context, slug).manifest.encode(errors="surrogateescape")
+    return record.outdated == _digest(locked.decode("latin-1"))
 
 
 def plan_changes(before: RunPlan, after: RunPlan) -> list[str]:
@@ -548,8 +572,10 @@ def _problems(
             problems.append(f"{path}: maid validate failed:\n{shown}")
         elif path == manifest:
             # Tests may be changed as far as the new contract declares it.
+            changed_to = changed_child(context, child.plan.slug, contract)
+            dropped = dropped_files(context, child.plan.slug, changed_to)
             problems += contract_changes(
-                context, replace(child, contract=contract), path
+                context, replace(child, contract=contract), path, dropped=dropped
             )
     return problems
 
@@ -674,8 +700,19 @@ def _settle(
     """Tell the writers how the gap was settled, and close it."""
     owner, slug = context.owner, child.plan.slug
     tests = load_hardening(owner.store, owner.run_id, slug)
+    if dropped := dropped_files(context, slug):
+        # Stored first, or a kill in between would lose the work.
+        # What an earlier try has stored is the work, and not what was left of it.
+        record = replace(record, dropped={**dropped, **record.dropped}, kept="")
+        _save(owner, record)
+        put_back(context, slug, dropped)
+    if record.dropped and not record.kept:
+        # The writers get only the beginning of a long text.
+        record = replace(record, kept=keep_dropped(owner, slug, record.dropped))
+        _save(owner, record)
     approved = _approved_since(context, record)
     text = _outcome(record, approved)
+    text = f"{text}\n{describe_dropped(record.dropped, kept=record.kept)}".strip()
     if tests.created is None:
         if text not in tests.problems:
             problems = f"{text}\n{tests.problems}".strip()
@@ -686,8 +723,16 @@ def _settle(
         path = context.workspace.path / child.comparison.promoted_path
         locked = locked_child(context, slug).manifest.encode(errors="surrogateescape")
         claim = work.test_claim
-        if path.read_bytes() != locked:
+        # Without a change, it is the test author who edited the manifest.
+        changed = path.read_bytes() != locked and bool(approved or record.edited)
+        if changed:
+            record = replace(record, outdated=_digest(locked.decode("latin-1")))
+            _save(owner, record)
+        # A criterion can change without the manifest.
+        same = for_contract(child, tests).basis == tests.basis
+        if claim or changed or not same:
             # The lock belongs to the old contract, so the tests are looked at again.
+            # The author of an open claim must read the answer in any case.
             claim = f"{claim}\n{text}".strip()
         problems = f"{text}\n{work.problems}".strip()
         return_findings(owner, slug, problems, claim, "")
@@ -709,6 +754,13 @@ def _outcome(record: ContractChangeRecord, approved: tuple[str, ...]) -> str:
     )
 
 
+def _names(record: ContractChangeRecord) -> str:
+    if not record.dropped:
+        return ""
+    names = ", ".join(record.dropped)
+    return f"\nThese files were put back: {names}\nWhat was in them is in {record.kept}"
+
+
 def _closed(
     record: ContractChangeRecord, approved: tuple[str, ...]
 ) -> ContractChangeRecord:
@@ -719,7 +771,9 @@ def _closed(
         gaps=(),
         rounds=0 if approved else record.rounds,
         withdrawn=withdrawn,
-        settled=(*record.settled, _outcome(record, approved)),
+        settled=(*record.settled, f"{_outcome(record, approved)}{_names(record)}"),
+        dropped={},
+        kept="",
     )
 
 
@@ -772,6 +826,8 @@ def _refuse_other_changes(context: RunContext, child: ChildContract) -> None:
         WriteStep.IMPLEMENTATION, files.promoted, child.contract
     ).paths
     own = {files.draft, files.promoted, files.lock, *child.test_files, *code}
+    # They are put back when the change is settled, and it may still name them again.
+    own |= dropped_files(context, child.plan.slug).keys()
     changed = set(uncommitted_files(context.workspace.path))
     if other := sorted(
         changed - own - _editable(owner.store, owner.run_id, child.plan.slug)

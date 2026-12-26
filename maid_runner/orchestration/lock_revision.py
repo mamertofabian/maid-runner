@@ -22,6 +22,7 @@ from maid_runner.orchestration.child_lock import (
     lock_problem,
 )
 from maid_runner.orchestration.contract_comparison import ContractError, read_contract
+from maid_runner.orchestration.dropped_files import require_regular
 from maid_runner.orchestration.driver_commands import maid_command
 from maid_runner.orchestration.git_commands import run_git
 from maid_runner.orchestration.run_model import BlockReason
@@ -123,15 +124,7 @@ def restore_locked(context: RunContext, slug: str) -> None:
     # The draft of a committed child is in no commit any more, but it is no test.
     known = child.comparison.base_paths | kept.tests.keys() | {files.draft}
     new = child.test_files - known
-    for path in sorted(texts.keys() | new):
-        place = top / path
-        folders = [top / name for name in Path(path).parents][:-1]
-        links = any(item.is_symlink() for item in (place, *folders))
-        if links or place.is_dir() or any(item.is_file() for item in folders):
-            # Writing there could change a file outside of the worktree.
-            problem = f"{path} cannot be written: a link, or a file and a folder in "
-            problem += "each other's place, is in the way. Remove it"
-            raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, problem)
+    require_regular(top, texts.keys() | new)
     for path, text in texts.items():
         (top / path).parent.mkdir(parents=True, exist_ok=True)
         (top / path).write_bytes(text.encode(errors="surrogateescape"))

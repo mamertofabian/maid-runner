@@ -15,6 +15,7 @@ from dataclasses import asdict, dataclass, replace
 from maid_runner.orchestration.agent_session import AgentRole
 from maid_runner.orchestration.child_contract import (
     ChildContract,
+    approved_drafts,
     files_digest,
     load_child,
 )
@@ -375,6 +376,7 @@ def _check_files(context: RunContext, child: ChildContract) -> None:
     slug = child.plan.slug
     files = child_files(slug)
     own = child.test_files | _code(child) | {files.promoted, files.lock}
+    own |= approved_drafts(context)
     changed = uncommitted_files(context.workspace.path)
     if other := sorted(set(changed) - own):
         raise RunBlockedError(

@@ -217,8 +217,9 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
     """Send the plan back to the planner, also instead of committing its drafts.
 
     For a criterion without a test, the feedback goes to the test author instead. For a
-    weaker test, the locked tests come back and the implementer reads the feedback. A
-    changed contract goes back to the planner. The approval stays in these cases.
+    weaker test, the locked tests come back and the implementer reads the feedback, or
+    the test author if the contract had changed. A changed contract goes back to the
+    planner. The approval stays in these cases.
     """
     _refuse_inside_session()
     if not feedback.strip():

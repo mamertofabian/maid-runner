@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass, replace
 from maid_runner.orchestration.agent_session import AgentRole
 from maid_runner.orchestration.child_contract import (
     ChildContract,
+    approved_drafts,
     files_digest,
     load_child,
 )
@@ -129,7 +130,7 @@ def review_code(context: RunContext, slug: str) -> bool:
     # Stored in this order, because a review that is not counted is better than a lost
     # finding.
     remarks = list(dict.fromkeys((*record.remarks, *remarks)))
-    record = replace(record, remarks=tuple(remarks))
+    record = replace(record, remarks=tuple(remarks), reviewed="")
     _save(owner, record)
     if not passed:
         return_findings(owner, slug, _listed(code), _listed(tests), gap)
@@ -216,11 +217,13 @@ def _proof(tests: list[str], accepted: bool) -> str:
 def _changes(context: RunContext, child: ChildContract) -> list[str]:
     """Return every changed file and what happened to it."""
     top = context.workspace.path
-    known = child.comparison.base_paths
+    known, drafts = child.comparison.base_paths, approved_drafts(context)
     changes = []
     for path in uncommitted_files(top):
         present = (top / path).exists() or (top / path).is_symlink()
         kind = "deleted" if not present else "changed" if path in known else "new"
+        if path in drafts:
+            kind = "changed with the contract; it needs no other approval"
         changes.append(f"{path} ({kind})")
     return changes
 
@@ -241,7 +244,7 @@ def _gates(context: RunContext) -> list[str]:
             latest.append(command.partition(" --packet ")[0])
         if kind == "gate":
             # Checks without gates after them judged the tests, not the code.
-            found = latest
+            found = list(latest)
     return list(dict.fromkeys(found))
 
 

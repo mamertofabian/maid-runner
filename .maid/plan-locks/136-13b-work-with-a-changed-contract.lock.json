@@ -1,0 +1,701 @@
+{
+  "manifest_path": "manifests/136-13b-work-with-a-changed-contract.manifest.yaml",
+  "manifest_hash": "sha256-contract:6bed3f6127bc87a6fabc8f8431d7d356cc11ca1beb6b5bc05939c943107fe634",
+  "test_hashes": {
+    "tests/orchestration/test_contract_change.py": "sha256-pyast:v2:4505a95608a3969b4ee5c71b7611e820e6dbf587071bc771ef920ac735152b74",
+    "tests/orchestration/test_after_contract_change.py": "sha256-pyast:v2:318ffe85c0e7c6d19d48e5b658982aacdc687558c61123166ba6cd10dbfa8125"
+  },
+  "created_at": "2026-12-26T01:49:35.611907+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:07e662eeda5a9737e1bc629cb2256b6374decb2f4390d9f5ed7475ef80324361",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_change.py": "sha256-pyast:v2:4505a95608a3969b4ee5c71b7611e820e6dbf587071bc771ef920ac735152b74",
+        "tests/orchestration/test_after_contract_change.py": "sha256-pyast:v2:318ffe85c0e7c6d19d48e5b658982aacdc687558c61123166ba6cd10dbfa8125"
+      },
+      "revised_at": "2026-12-26T01:51:39.364208+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-13b-work-with-a-changed-contract.manifest.yaml -> manifests/136-13b-work-with-a-changed-contract.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-13b-work-with-a-changed-contract.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-13b-work-with-a-changed-contract.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T01:53:39.360349+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_after_contract_change.py tests/orchestration/test_contract_change.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_after_contract_change.py::test_text_survives_a_kill_between_two_files\nFAILED tests/orchestration/test_after_contract_change.py::test_child_that_a_later_approval_added_has_no_earlier_ones\nFAILED tests/orchestration/test_after_contract_change.py::test_every_approval_of_a_child_is_known\nFAILED tests/orchestration/test_after_contract_change.py::test_approved_drafts_are_in_nobodys_way\nFAILED tests/orchestration/test_after_contract_change.py::test_draft_with_a_permitted_change_is_in_nobodys_way\nFAILED tests/orchestration/test_after_contract_change.py::test_approved_draft_does_not_stop_the_test_author\nFAILED tests/orchestration/test_after_contract_change.py::test_tests_that_stay_are_reviewed_and_locked_again\nFAILED tests/orchestration/test_after_contract_change.py::test_changed_criterion_is_looked_at_although_the_manifest_is_the_same\nFAILED tests/orchestration/test_after_contract_change.py::test_decisions_about_criteria_count_only_for_the_same_contract\nFAILED tests/orchestration/test_after_contract_change.py::test_wrong_words_about_unchanged_tests_go_back_to_the_author\nFAILED tests/orchestration/test_after_contract_change.py::test_added_temptation_needs_new_evidence_but_no_person\nFAILED tests/orchestration/test_after_contract_change.py::test_refused_tests_go_back_although_only_a_criterion_changed\nFAILED tests/orchestration/test_after_contract_change.py::test_lost_session_does_not_hide_that_the_contract_changed\nFAILED tests/orchestration/test_after_contract_change.py::test_refused_weaker_tests_go_back_to_their_author\nFAILED tests/orchestration/test_after_contract_change.py::test_answer_that_the_contract_stays_makes_no_new_lock_necessary\nFAILED tests/orchestration/test_after_contract_change.py::test_new_lock_that_was_never_made_is_not_reported\nFAILED tests/orchestration/test_after_contract_change.py::test_older_review_does_not_count_after_a_killed_one\nFAILED tests/orchestration/test_after_contract_change.py::test_check_after_the_gates_is_no_proof_for_the_reviewer\nFAILED tests/orchestration/test_contract_change.py::test_test_that_the_new_contract_does_not_declare_is_a_problem\n36 failed, 70 passed in 114.48s (0:01:54)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-13b-work-with-a-changed-contract.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "136-13-settle-a-gap-in-the-contract",
+      "path": "tests/orchestration/test_contract_change.py",
+      "predecessor_hash": "sha256-pyast:v2:04587b39f5c52fcf20d90da667d2fc7655a623e34407d7802a453977bdbdff59",
+      "replacement_hash": "sha256-pyast:v2:4505a95608a3969b4ee5c71b7611e820e6dbf587071bc771ef920ac735152b74"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_contract.py:function:changed_child",
+      "maid_runner/orchestration/child_contract.py:function:changed_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:changed_child:arg=contract:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/child_contract.py:function:changed_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:changed_child:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:changed_child:returns=ChildContract",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=child:type=ChildContract:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=created:type=str | None:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=dropped:type=Collection[str]:default=()",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:arg=path:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:contract_changes:returns=tuple[str, ...]",
+      "maid_runner/orchestration/child_contract.py:function:earlier_children",
+      "maid_runner/orchestration/child_contract.py:function:earlier_children:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:earlier_children:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:earlier_children:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:earlier_children:returns=tuple[ChildContract, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.dropped",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.dropped:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.dropped:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.dropped:type=dict[str, str]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.kept",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.kept:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.kept:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.kept:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.outdated",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.outdated:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.outdated:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.outdated:type=str",
+      "maid_runner/orchestration/contract_change.py:function:lock_is_outdated",
+      "maid_runner/orchestration/contract_change.py:function:lock_is_outdated:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/contract_change.py:function:lock_is_outdated:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:lock_is_outdated:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:lock_is_outdated:returns=bool",
+      "maid_runner/orchestration/dropped_files.py:function:describe_dropped",
+      "maid_runner/orchestration/dropped_files.py:function:describe_dropped:arg=dropped:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:describe_dropped:arg=kept:type=str:default=''",
+      "maid_runner/orchestration/dropped_files.py:function:describe_dropped:arg=shown:type=int:default=4000",
+      "maid_runner/orchestration/dropped_files.py:function:describe_dropped:kind=function",
+      "maid_runner/orchestration/dropped_files.py:function:describe_dropped:returns=str",
+      "maid_runner/orchestration/dropped_files.py:function:dropped_files",
+      "maid_runner/orchestration/dropped_files.py:function:dropped_files:arg=changed:type=ChildContract | None:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:dropped_files:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:dropped_files:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:dropped_files:kind=function",
+      "maid_runner/orchestration/dropped_files.py:function:dropped_files:returns=dict[str, str]",
+      "maid_runner/orchestration/dropped_files.py:function:keep_dropped",
+      "maid_runner/orchestration/dropped_files.py:function:keep_dropped:arg=dropped:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:keep_dropped:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:keep_dropped:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:keep_dropped:kind=function",
+      "maid_runner/orchestration/dropped_files.py:function:keep_dropped:returns=str",
+      "maid_runner/orchestration/dropped_files.py:function:put_back",
+      "maid_runner/orchestration/dropped_files.py:function:put_back:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:put_back:arg=paths:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:put_back:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:put_back:kind=function",
+      "maid_runner/orchestration/dropped_files.py:function:put_back:returns=None",
+      "maid_runner/orchestration/dropped_files.py:function:require_regular",
+      "maid_runner/orchestration/dropped_files.py:function:require_regular:arg=paths:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:require_regular:arg=top:type=Path:default=None",
+      "maid_runner/orchestration/dropped_files.py:function:require_regular:kind=function",
+      "maid_runner/orchestration/dropped_files.py:function:require_regular:returns=None",
+      "maid_runner/orchestration/hardening.py:function:for_contract",
+      "maid_runner/orchestration/hardening.py:function:for_contract:arg=child:type=ChildContract:default=None",
+      "maid_runner/orchestration/hardening.py:function:for_contract:arg=record:type=HardeningRecord:default=None",
+      "maid_runner/orchestration/hardening.py:function:for_contract:kind=function",
+      "maid_runner/orchestration/hardening.py:function:for_contract:returns=HardeningRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.relock",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.relock:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.relock:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.relock:type=bool",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.started",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.started:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.started:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.started:type=str",
+      "tests/orchestration/test_after_contract_change.py:test_added_temptation_needs_new_evidence_but_no_person",
+      "tests/orchestration/test_after_contract_change.py:test_added_temptation_needs_new_evidence_but_no_person:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_answer_that_the_contract_stays_makes_no_new_lock_necessary",
+      "tests/orchestration/test_after_contract_change.py:test_answer_that_the_contract_stays_makes_no_new_lock_necessary:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_approved_draft_does_not_stop_the_test_author",
+      "tests/orchestration/test_after_contract_change.py:test_approved_draft_does_not_stop_the_test_author:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_approved_drafts_are_in_nobodys_way",
+      "tests/orchestration/test_after_contract_change.py:test_approved_drafts_are_in_nobodys_way:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_bytes_that_are_no_text_stay_out_of_the_prompts",
+      "tests/orchestration/test_after_contract_change.py:test_bytes_that_are_no_text_stay_out_of_the_prompts:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_change_can_go_on_after_an_approval_that_drops_a_file",
+      "tests/orchestration/test_after_contract_change.py:test_change_can_go_on_after_an_approval_that_drops_a_file:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_changed_criterion_is_looked_at_although_the_manifest_is_the_same",
+      "tests/orchestration/test_after_contract_change.py:test_changed_criterion_is_looked_at_although_the_manifest_is_the_same:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_check_after_the_gates_is_no_proof_for_the_reviewer",
+      "tests/orchestration/test_after_contract_change.py:test_check_after_the_gates_is_no_proof_for_the_reviewer:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_child_that_a_later_approval_added_has_no_earlier_ones",
+      "tests/orchestration/test_after_contract_change.py:test_child_that_a_later_approval_added_has_no_earlier_ones:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_committed_file_is_as_in_the_last_commit",
+      "tests/orchestration/test_after_contract_change.py:test_committed_file_is_as_in_the_last_commit:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_committed_test_can_leave_the_contract",
+      "tests/orchestration/test_after_contract_change.py:test_committed_test_can_leave_the_contract:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_decisions_about_criteria_count_only_for_the_same_contract",
+      "tests/orchestration/test_after_contract_change.py:test_decisions_about_criteria_count_only_for_the_same_contract:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_deleted_file_comes_back",
+      "tests/orchestration/test_after_contract_change.py:test_deleted_file_comes_back:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_draft_with_a_permitted_change_is_in_nobodys_way",
+      "tests/orchestration/test_after_contract_change.py:test_draft_with_a_permitted_change_is_in_nobodys_way:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_every_approval_of_a_child_is_known",
+      "tests/orchestration/test_after_contract_change.py:test_every_approval_of_a_child_is_known:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_files_of_a_killed_author_are_no_empty_answer",
+      "tests/orchestration/test_after_contract_change.py:test_files_of_a_killed_author_are_no_empty_answer:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_files_that_nobody_allowed_are_not_touched",
+      "tests/orchestration/test_after_contract_change.py:test_files_that_nobody_allowed_are_not_touched:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_link_in_the_place_of_a_file_is_not_followed",
+      "tests/orchestration/test_after_contract_change.py:test_link_in_the_place_of_a_file_is_not_followed:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_long_text_of_a_dropped_file_stays_in_the_run",
+      "tests/orchestration/test_after_contract_change.py:test_long_text_of_a_dropped_file_stays_in_the_run:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_lost_session_does_not_hide_that_the_contract_changed",
+      "tests/orchestration/test_after_contract_change.py:test_lost_session_does_not_hide_that_the_contract_changed:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_new_file_is_deleted_and_its_text_goes_to_the_writers",
+      "tests/orchestration/test_after_contract_change.py:test_new_file_is_deleted_and_its_text_goes_to_the_writers:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_new_lock_that_was_never_made_is_not_reported",
+      "tests/orchestration/test_after_contract_change.py:test_new_lock_that_was_never_made_is_not_reported:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_older_review_does_not_count_after_a_killed_one",
+      "tests/orchestration/test_after_contract_change.py:test_older_review_does_not_count_after_a_killed_one:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_only_a_regular_place_is_read_or_written",
+      "tests/orchestration/test_after_contract_change.py:test_only_a_regular_place_is_read_or_written:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_other_test_that_the_new_contract_does_not_allow_is_a_problem",
+      "tests/orchestration/test_after_contract_change.py:test_other_test_that_the_new_contract_does_not_allow_is_a_problem:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_refused_tests_go_back_although_only_a_criterion_changed",
+      "tests/orchestration/test_after_contract_change.py:test_refused_tests_go_back_although_only_a_criterion_changed:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_refused_weaker_tests_go_back_to_their_author",
+      "tests/orchestration/test_after_contract_change.py:test_refused_weaker_tests_go_back_to_their_author:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_staged_changes_do_not_survive",
+      "tests/orchestration/test_after_contract_change.py:test_staged_changes_do_not_survive:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_test_that_moved_leaves_no_old_copy",
+      "tests/orchestration/test_after_contract_change.py:test_test_that_moved_leaves_no_old_copy:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_tests_that_stay_are_reviewed_and_locked_again",
+      "tests/orchestration/test_after_contract_change.py:test_tests_that_stay_are_reviewed_and_locked_again:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_text_of_dropped_files_survives_a_kill",
+      "tests/orchestration/test_after_contract_change.py:test_text_of_dropped_files_survives_a_kill:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_text_survives_a_kill_between_two_files",
+      "tests/orchestration/test_after_contract_change.py:test_text_survives_a_kill_between_two_files:kind=test_function",
+      "tests/orchestration/test_after_contract_change.py:test_wrong_words_about_unchanged_tests_go_back_to_the_author",
+      "tests/orchestration/test_after_contract_change.py:test_wrong_words_about_unchanged_tests_go_back_to_the_author:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/dropped_files.py",
+        "tests/orchestration/test_after_contract_change.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/locked_tests.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/test_contract_change.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/locked_tests_prompts.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_after_contract_change.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_new_file_is_deleted_and_its_text_goes_to_the_writers"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_long_text_of_a_dropped_file_stays_in_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_can_go_on_after_an_approval_that_drops_a_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_committed_file_is_as_in_the_last_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_committed_test_can_leave_the_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_test_that_the_new_contract_does_not_allow_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_that_nobody_allowed_are_not_touched"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_deleted_file_comes_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_staged_changes_do_not_survive"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_bytes_that_are_no_text_stay_out_of_the_prompts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_that_moved_leaves_no_old_copy"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_a_regular_place_is_read_or_written"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_link_in_the_place_of_a_file_is_not_followed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_of_dropped_files_survives_a_kill"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_survives_a_kill_between_two_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_that_a_later_approval_added_has_no_earlier_ones"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_approval_of_a_child_is_known"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_drafts_are_in_nobodys_way"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_with_a_permitted_change_is_in_nobodys_way"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_draft_does_not_stop_the_test_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tests_that_stay_are_reviewed_and_locked_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_criterion_is_looked_at_although_the_manifest_is_the_same"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_decisions_about_criteria_count_only_for_the_same_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_words_about_unchanged_tests_go_back_to_the_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_of_a_killed_author_are_no_empty_answer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_added_temptation_needs_new_evidence_but_no_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_tests_go_back_although_only_a_criterion_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lost_session_does_not_hide_that_the_contract_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_weaker_tests_go_back_to_their_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_that_the_contract_stays_makes_no_new_lock_necessary"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_lock_that_was_never_made_is_not_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_older_review_does_not_count_after_a_killed_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_check_after_the_gates_is_no_proof_for_the_reviewer"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/dropped_files.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "dropped_files",
+              "description": "The changed files that only an earlier approval let this child write, with their text.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "changed",
+                  "type": "ChildContract | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "dict[str, str]"
+            },
+            {
+              "kind": "function",
+              "name": "put_back",
+              "description": "Makes files as they are in the last commit, or deletes them if it has none.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "paths",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "keep_dropped",
+              "description": "Writes the whole text of dropped files to a new folder of the run, and names it.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "dropped",
+                  "type": "Mapping[str, str]"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "describe_dropped",
+              "description": "What the writers of a child are told about files that were put back.",
+              "args": [
+                {
+                  "name": "dropped",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "shown",
+                  "type": "int",
+                  "default": "4000"
+                },
+                {
+                  "name": "kept",
+                  "type": "str",
+                  "default": "''"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "require_regular",
+              "description": "RunBlockedError if a link or a folder is in the way of one of the files.",
+              "args": [
+                {
+                  "name": "top",
+                  "type": "Path"
+                },
+                {
+                  "name": "paths",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "earlier_children",
+              "description": "What every approval of this run said about a child, the oldest first.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "tuple[ChildContract, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "changed_child",
+              "description": "A child as a contract describes it that nobody has approved yet.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "contract",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "returns": "ChildContract"
+            },
+            {
+              "kind": "function",
+              "name": "contract_changes",
+              "description": "Every change since the approval that needs a new one, without dropped files.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "child",
+                  "type": "ChildContract"
+                },
+                {
+                  "name": "path",
+                  "type": "str"
+                },
+                {
+                  "name": "created",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "dropped",
+                  "type": "Collection[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/contract_change.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "dropped",
+              "description": "The files, with their text, that this change put back.",
+              "of": "ContractChangeRecord",
+              "type": "dict[str, str]"
+            },
+            {
+              "kind": "attribute",
+              "name": "kept",
+              "description": "The folder of the run that has the whole text of these files.",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "outdated",
+              "description": "Identifies the locked manifest that the last change replaced.",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "lock_is_outdated",
+              "description": "Whether a settled change of the contract edited the manifest after its lock.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "for_contract",
+              "description": "The record as it counts for the approved contract, which may be a new one.",
+              "args": [
+                {
+                  "name": "child",
+                  "type": "ChildContract"
+                },
+                {
+                  "name": "record",
+                  "type": "HardeningRecord"
+                }
+              ],
+              "returns": "HardeningRecord"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/locked_tests.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "started",
+              "description": "Identifies the files as the claim found them.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "relock",
+              "description": "Whether the contract was another one than that of the lock then.",
+              "of": "LockedTestsRecord",
+              "type": "bool"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/test_contract_change.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/code_review.py",
+          "reason": "Marks approved drafts, and forgets an older review first. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/implementation.py",
+          "reason": "Approved drafts are no foreign files. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/lock_revision.py",
+          "reason": "Uses require_regular. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/locked_tests_prompts.py",
+          "reason": "Tells the test author what a changed contract means. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "A docstring says what a rejection does after a changed contract."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "The status says what a rejection does after a changed contract. No signature changes."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "136-13-settle-a-gap-in-the-contract",
+        "path": "tests/orchestration/test_contract_change.py"
+      }
+    ],
+    "test_files": [
+      "tests/orchestration/test_after_contract_change.py",
+      "tests/orchestration/test_contract_change.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_after_contract_change.py tests/orchestration/test_contract_change.py -q",
+      "uv run maid validate manifests/136-13b-work-with-a-changed-contract.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

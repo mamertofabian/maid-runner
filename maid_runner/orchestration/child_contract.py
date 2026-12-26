@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from contextlib import suppress
 from dataclasses import dataclass, replace
 from os.path import commonprefix
@@ -18,6 +18,7 @@ from maid_runner.orchestration.approval import (
     Approval,
     ApprovalInvalidError,
     current_approval,
+    load_approvals,
 )
 from maid_runner.orchestration.child_lock import child_files
 from maid_runner.orchestration.contract_comparison import (
@@ -61,6 +62,17 @@ def load_child(context: RunContext, slug: str) -> ChildContract:
     return approved_child(context, _approval(context), slug)
 
 
+def earlier_children(context: RunContext, slug: str) -> tuple[ChildContract, ...]:
+    """Return what every approval of this run said about a child, the oldest first."""
+    _approval(context)
+    approvals = load_approvals(context.owner.store, context.owner.run_id)
+    return tuple(
+        approved_child(context, approval, slug)
+        for approval in approvals
+        if slug in {item.slug for item in approval.contracts}
+    )
+
+
 def approved_child(context: RunContext, approval: Approval, slug: str) -> ChildContract:
     """Return what one approval, also an earlier one, says about a child."""
     contracts = {item.slug: item.contract for item in approval.contracts}
@@ -90,6 +102,18 @@ def approved_child(context: RunContext, approval: Approval, slug: str) -> ChildC
         comparison=comparison,
         test_files=declared | new_test_files(contract, comparison),
     )
+
+
+def changed_child(
+    context: RunContext, slug: str, contract: Mapping[str, Any]
+) -> ChildContract:
+    """Return a child as a contract describes it that nobody has approved yet."""
+    approval = _approval(context)
+    contracts = tuple(
+        replace(item, contract=dict(contract)) if item.slug == slug else item
+        for item in approval.contracts
+    )
+    return approved_child(context, replace(approval, contracts=contracts), slug)
 
 
 def contract_differences(
@@ -127,15 +151,20 @@ def manifest_changes(
 
 
 def contract_changes(
-    context: RunContext, child: ChildContract, path: str, created: str | None = None
+    context: RunContext,
+    child: ChildContract,
+    path: str,
+    created: str | None = None,
+    dropped: Collection[str] = (),
 ) -> tuple[str, ...]:
     """Return every change since the approval that needs a new one, in plain words.
 
-    Like ``manifest_changes``, but changed tests count too.
+    Like ``manifest_changes``, but changed tests count too, except ``dropped`` ones that
+    are put back when the change is settled.
     """
     comparison = replace(child.comparison, promoted_created=created)
     changes = manifest_changes(context, child, path, created)
-    changed = uncommitted_files(context.workspace.path)
+    changed = uncommitted_files(context.workspace.path).keys() - {*dropped}
     tests = [
         f"{name} was changed without an approved declaration"
         for name in unapproved_test_edits(child.contract, changed, comparison)
@@ -144,21 +173,24 @@ def contract_changes(
 
 
 def approved_drafts(context: RunContext) -> frozenset[str]:
-    """Return the changed drafts of the run, with its epic, that are as approved.
+    """Return the changed drafts of the run, with its epic, that the approval covers.
 
-    A changed contract can change them too, and they are not committed at once.
+    A changed contract can change them too, and they are not committed at once. What the
+    approval permits in a draft, such as another read entry, is covered too.
     """
     approval, top = _approval(context), context.workspace.path
-    epic = (approval.epic,) if approval.epic else ()
-    contracts = {
-        item.draft_path: item.contract for item in (*approval.contracts, *epic)
-    }
-    found = set()
-    for path in contracts.keys() & uncommitted_files(top).keys():
-        place = top / path
+    changed, found = uncommitted_files(top), set()
+    for item in (*approval.contracts, *((approval.epic,) if approval.epic else ())):
+        path, place = item.draft_path, top / item.draft_path
+        if path not in changed or place.is_symlink():
+            continue
         with suppress(ContractError):
-            regular = place.is_file() and not place.is_symlink()
-            if regular and read_contract(place) == contracts[path]:
+            if item is approval.epic:
+                covered = read_contract(place) == item.contract
+            else:
+                child = approved_child(context, approval, item.slug)
+                covered = not manifest_changes(context, child, path)
+            if covered:
                 found.add(path)
     return frozenset(found)
 

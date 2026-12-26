@@ -650,10 +650,14 @@ def test_test_that_the_new_contract_does_not_declare_is_a_problem(run):
     run.write(path, run.read(path) + "\n# More\n")
     step = planner_step(run, {OWN: child_draft()})
 
-    reason, detail = _blocked(run, step, limits={"attempts_per_gate": 1})
+    # It is one only for a file that no approval of this child allowed. The driver puts
+    # this one back once the person has approved, and until then it stays.
+    assert _change(run, step, review_step()) == "awaiting_approval"
+    assert run.read(path).endswith("# More\n")
 
-    assert reason == "attempts_exhausted"
-    assert f"{path} was changed without an approved declaration" in detail
+    run.write("tests/test_other.py", "def test_other():\n    assert True\n")
+    _to(run, "drafting")
+    assert _blocked(run)[0] == "scope_violation"
 
 
 def test_finding_goes_back_to_the_planner_and_to_a_fresh_reviewer(locked):

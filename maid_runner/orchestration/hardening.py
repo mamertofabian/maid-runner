@@ -17,6 +17,7 @@ from typing import Any
 from maid_runner.orchestration.agent_session import AgentRole
 from maid_runner.orchestration.child_contract import (
     ChildContract,
+    approved_drafts,
     contract_changes,
     files_digest,
     load_child,
@@ -198,7 +199,7 @@ def harden_child(context: RunContext, slug: str) -> RunPosition:
             _finish(context, child, record, created)
             return position
         record = replace(record, locking=False)
-    record = _for_contract(child, record)
+    record = for_contract(child, record)
     while True:
         _refuse_other_changes(context, child)
         if gaps := record.gaps or _material_changes(context, child):
@@ -304,7 +305,7 @@ def _with_feedback(record: HardeningRecord, feedback: str) -> HardeningRecord:
     )
 
 
-def _for_contract(child: ChildContract, record: HardeningRecord) -> HardeningRecord:
+def for_contract(child: ChildContract, record: HardeningRecord) -> HardeningRecord:
     """Return the record for the approved contract, which may be a new one.
 
     Then the person decided on criteria that they may not have read in this form.
@@ -615,7 +616,7 @@ def _material_changes(context: RunContext, child: ChildContract) -> tuple[str, .
 
 def _refuse_other_changes(context: RunContext, child: ChildContract) -> None:
     changed = set(uncommitted_files(context.workspace.path))
-    if other := sorted(changed - child.test_files):
+    if other := sorted(changed - child.test_files - approved_drafts(context)):
         raise RunBlockedError(
             BlockReason.SCOPE_VIOLATION,
             f"these files may not change before the lock of {child.plan.slug}: "
@@ -653,11 +654,11 @@ def _reasons(record: HardeningRecord, names: tuple[str, ...]) -> str:
 def _own_changes(context: RunContext, child: ChildContract) -> list[str]:
     """Return the changed tests that still exist."""
     top = context.workspace.path
-    draft = child.comparison.draft_path
+    drafts = {child.comparison.draft_path, *approved_drafts(context)}
     return [
         path
         for path in uncommitted_files(top)
-        if path != draft and (top / path).exists()
+        if path not in drafts and (top / path).exists()
     ]
 
 
