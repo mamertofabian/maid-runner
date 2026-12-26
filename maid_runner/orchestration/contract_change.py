@@ -41,6 +41,7 @@ from maid_runner.orchestration.contract_change_prompts import (
 )
 from maid_runner.orchestration.contract_comparison import ContractError, read_contract
 from maid_runner.orchestration.driver_commands import maid_command
+from maid_runner.orchestration.git_commands import run_git
 from maid_runner.orchestration.hardening import (
     load_hardening,
     save_hardening,
@@ -163,6 +164,38 @@ def load_contract_change(
         raise RunStoreError(f"run '{run_id}': corrupt {name}: {error}") from error
 
 
+def open_change(store: RunStore, run_id: str) -> ContractChangeRecord | None:
+    """Return the change of a contract that the run works on or waits for.
+
+    Also right after the gap was reported. None if no contract of an approved plan has a
+    gap.
+    """
+    try:
+        approval = current_approval(store, run_id)
+    except ApprovalInvalidError:
+        return None
+    for child in approval.plan.children if approval else ():
+        if gaps := _open_gaps(store, run_id, child.slug):
+            record = load_contract_change(store, run_id, child.slug)
+            if record.gaps == gaps:
+                return record
+            return ContractChangeRecord(child.slug, gaps=gaps)
+    return None
+
+
+def is_reviewed(store: RunStore, run_id: str, top: Path, slug: str) -> bool:
+    """Whether the change of a child passed the review and is as it was then.
+
+    ``top`` is the worktree of the run. Not after a rejection, also an interrupted one.
+    """
+    record = load_contract_change(store, run_id, slug)
+    return (
+        record.gaps != ()
+        and record.delivered == len(record.feedback)
+        and record.reviewed == _state(store, run_id, top, slug, record.plan)
+    )
+
+
 def change_contract(context: RunContext, slug: str) -> RunPosition:
     """Let the planner settle the gap that a session reported for a child.
 
@@ -225,10 +258,9 @@ def settle_contract(context: RunContext, slug: str) -> bool:
         # An earlier call did it, but could not record that. There may be a new gap.
         _save(owner, _closed(record, _approved_since(context, record)))
         return not gaps
-    if (
-        record.delivered < len(record.feedback)
-        or record.reviewed != _state_now(context, child.plan.slug, record.plan)
-        or _material(context, child, record)
+    top = context.workspace.path
+    if not is_reviewed(owner.store, owner.run_id, top, slug) or _material(
+        context, child, record
     ):
         return False
     _settle(context, child, record)
@@ -244,7 +276,10 @@ def tell_contract_planner(owner: RunOwner, slug: str, feedback: str) -> None:
         raise ValueError("the feedback is empty")
     record = load_contract_change(owner.store, owner.run_id, slug)
     if not record.gaps:
-        raise ValueError(f"no change of the contract of {slug} is open")
+        raise ValueError(
+            f"no change of the contract of {slug} is open yet. If a gap was just "
+            "reported, resume the run without feedback first"
+        )
     told = replace(
         record,
         feedback=(*record.feedback, feedback),
@@ -788,11 +823,15 @@ def _editable(store: RunStore, run_id: str, slug: str) -> frozenset[str]:
 def _state(
     store: RunStore, run_id: str, top: Path, slug: str, plan: RunPlan | None
 ) -> str:
-    """Identify the manifests that the planner may change, and the plan."""
+    """Identify the manifests that the planner may change, and the plan.
+
+    With the last commit, or a change that somebody commits would not be noticed.
+    """
     mine = _editable(store, run_id, slug)
     changed = uncommitted_files(top).items()
     files = {path: value for path, value in changed if path in mine}
-    return _digest([files, plan_to_data(plan) if plan else None])
+    head = run_git(top, "rev-parse", "HEAD").decode()
+    return _digest([head, files, plan_to_data(plan) if plan else None])
 
 
 def _state_now(context: RunContext, slug: str, plan: RunPlan | None) -> str:

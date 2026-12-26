@@ -7,19 +7,29 @@ data, so both always say the same.
 
 from __future__ import annotations
 
+import difflib
+import json
 import shlex
 import unicodedata
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import asdict
 from typing import Any
 
+import yaml
+
 from maid_runner.orchestration.approval import Approval, plan_to_data
+from maid_runner.orchestration.contract_change import (
+    ContractChangeRecord,
+    open_change,
+    plan_changes,
+)
 from maid_runner.orchestration.driver_commands import DriverSettings, maid_command
 from maid_runner.orchestration.hardening import waiting_child
 from maid_runner.orchestration.locked_tests import waiting_tests
 from maid_runner.orchestration.planning import load_planning
 from maid_runner.orchestration.run_control import (
     RunControlError,
+    approval_problem,
     block_detail,
     drafts_commit,
     load_setup,
@@ -109,6 +119,111 @@ def describe_plan(
     }
 
 
+def describe_change(
+    change: ContractChangeRecord, before: Approval, now: Approval
+) -> dict[str, Any]:
+    """Return what the person must know to approve a changed contract.
+
+    ``before`` is the approval that applied when the gap was reported, and ``now`` the
+    one that would replace the current one. Nothing that differs is left out.
+    """
+    known = before.acknowledged_paths
+    return {
+        "child": change.slug,
+        "reported": list(change.gaps),
+        "reason": change.reason,
+        "plan": plan_changes(before.plan, now.plan),
+        "contracts": _contract_differences(before, now),
+        "sensitive_paths": [
+            path for path in now.acknowledged_paths if path not in known
+        ],
+        "remarks": list(change.remarks),
+    }
+
+
+def _contract_differences(before: Approval, now: Approval) -> dict[str, str]:
+    """Return the complete difference of every manifest that is not as before."""
+    olds = [item for item in (*before.contracts, before.epic) if item]
+    news = [item for item in (*now.contracts, now.epic) if item]
+    found = {}
+    for old, new in zip(olds, news):
+        first, second = _as_yaml(old.contract), _as_yaml(new.contract)
+        if difference := _marked_difference(first, second):
+            promoted = new.after_promotion and new.promoted_path
+            found[promoted or new.draft_path] = "\n".join(difference)
+    return found
+
+
+def _as_yaml(contract: Mapping[str, Any]) -> str:
+    """Return a manifest as text again. The approval holds only what it says.
+
+    A part that is used twice is written twice, and not as a reference to the first one.
+    """
+    own = json.loads(json.dumps(contract))
+    return yaml.dump(own, Dumper=_Readable, sort_keys=False, allow_unicode=True)
+
+
+class _Readable(yaml.SafeDumper):
+    """Shows characters that end a line for Python, but not on every terminal."""
+
+    def text(self, value: str) -> yaml.Node:
+        # Between double quotes YAML writes them as codes that nothing else looks like.
+        odd = any(character in value for character in "\x85\u2028\u2029")
+        style = '"' if odd else None
+        return self.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+_Readable.add_representer(str, _Readable.text)
+
+
+def _marked_difference(old: str, new: str) -> list[str]:
+    """Return how two YAML texts differ, with its place above every changed block."""
+    before, after = old.splitlines(), new.splitlines()
+    old_root, new_root = (yaml.compose(text, yaml.SafeLoader) for text in (old, new))
+    lines: list[str] = []
+    matcher = difflib.SequenceMatcher(None, before, after, autojunk=False)
+    for number, group in enumerate(matcher.get_grouped_opcodes(3)):
+        if number:
+            lines.append("...")
+        for tag, first, last, start, end in group:
+            if tag == "equal":
+                lines += [f" {line}" for line in before[first:last]]
+                continue
+            places = []
+            if first < last:
+                places.append(" > ".join(_place(old_root, first)))
+            if start < end:
+                places.append(" > ".join(_place(new_root, start)))
+            lines.append(f"@@ {', now '.join(dict.fromkeys(places))} @@")
+            lines += [f"-{line}" for line in before[first:last]]
+            lines += [f"+{line}" for line in after[start:end]]
+    return lines
+
+
+def _place(node: yaml.Node | None, line: int) -> list[str]:
+    """Return the keys and names that lead to a line, from the outside to the inside."""
+    if isinstance(node, yaml.MappingNode):
+        inside = [pair for pair in node.value if pair[0].start_mark.line <= line]
+        if inside:
+            key, value = inside[-1]
+            return [_one_line(key), *_place(value, line)]
+    if isinstance(node, yaml.SequenceNode):
+        items = [item for item in node.value if item.start_mark.line <= line]
+        if items and isinstance(items[-1], yaml.MappingNode):
+            named = {_one_line(key): value for key, value in items[-1].value}
+            texts = [
+                _one_line(named[key])
+                for key in ("path", "kind", "of", "name")
+                if isinstance(named.get(key), yaml.ScalarNode)
+            ]
+            return [" ".join(texts), *_place(items[-1], line)]
+    return []
+
+
+def _one_line(node: yaml.Node) -> str:
+    return " ".join(str(node.value).split())
+
+
 def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
     """Return where a run is and what it needs, as plain JSON values.
 
@@ -155,7 +270,15 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
         data["detail"] = _unproven(store, run_id)
     if position.stop is StopReason.WEAKER_TEST:
         data["detail"] = _weaker(store, run_id)
+    waits = position.state in (RunState.DRAFTING, RunState.AWAITING_APPROVAL)
+    if waits and (change := open_change(store, run_id)):
+        # One line for each, so that it cannot look like another part.
+        gaps = " ".join(" ".join(change.gaps).split())
+        data["detail"] = f"The contract of {change.slug} may be wrong: {gaps}"
     data["next"] = _next_steps(run_id, data, position.block)
+    if data["next"] and (problem := approval_problem(store, run_id)):
+        data["detail"] = problem
+        data["next"] = [f"maid run cancel {run_id}"]
     return data
 
 
@@ -197,6 +320,22 @@ def render_plan(plan: Mapping[str, Any]) -> str:
     lines.append(f"Starts from commit: {plan['base_commit']}")
     lines += _listed("Commands that MAID runs", plan["commands"])
     lines += _listed("What an approval permits", plan["permissions"])
+    return "\n".join(lines) + "\n"
+
+
+def render_change(change: Mapping[str, Any]) -> str:
+    """Return the text of :func:`describe_change`."""
+    lines = [f"A contract that you approved must change: {plain_text(change['child'])}"]
+    lines += _listed("What was reported", change["reported"])
+    lines.append(f"Why it must change: {plain_text(change['reason'])}")
+    lines += _listed("What changes in the plan", change["plan"])
+    for path, difference in change["contracts"].items():
+        lines.append(f"What changes in {plain_text(path)}:")
+        # Every line with its own mark, because the indentation says what it belongs to.
+        lines += [f"  | {_visible(line)}" for line in difference.split("\n")]
+    lines += _listed("New sensitive paths", change["sensitive_paths"])
+    lines += _listed("Remarks of all reviews so far", change["remarks"])
+    lines.append("Everything else stays as you approved it.")
     return "\n".join(lines) + "\n"
 
 
@@ -365,6 +504,8 @@ def _next_steps(
         if needed is ResumeCondition.FEEDBACK_GIVEN:
             resume += ' --feedback "..."'
         elif needed is ResumeCondition.HIGHER_LIMIT_CONFIRMED:
+            if data["drafts_commit"]:
+                return [cancel]  # The limits of an approved plan cannot be changed.
             resume += " with a higher --max-sessions, --max-minutes or --max-cost"
         return [resume, cancel]
     return {
@@ -470,14 +611,15 @@ def plain_text(value: Any, indent: str = "  ") -> str:
     which no line of MAID itself does.
     """
     lines = str(value if value is not None else "").strip().split("\n")
-    return f"\n{indent}| ".join(
-        "".join(
-            (
-                character
-                if character == "\t" or unicodedata.category(character) not in _HIDDEN
-                else f"\\u{ord(character):04x}"
-            )
-            for character in line
+    return f"\n{indent}| ".join(_visible(line) for line in lines)
+
+
+def _visible(line: str) -> str:
+    return "".join(
+        (
+            character
+            if character == "\t" or unicodedata.category(character) not in _HIDDEN
+            else f"\\u{ord(character):04x}"
         )
-        for line in lines
+        for character in line
     )

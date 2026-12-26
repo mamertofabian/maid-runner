@@ -1,0 +1,257 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let the person decide on a changed contract with the commands of a run
+type: feature
+created: '2026-12-26T01:16:16Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - cli
+  - approval
+description: |
+  Child 136-13a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Contract changes after
+  the lock" and "States" in docs/plans/orchestrated-maid-runs.md. 136-13 lets the planner change the contract of a child. This
+  child connects it with maid run continue, show, approve, reject, resume and status. What the changed contract means for the
+  tests and the code of the child is 136-13b.
+
+  open_change tells which change a run works on, from the report of the gap until it is settled. No command asks for the child.
+  - continue: a drafting run whose drafts are committed settles the gap instead of planning again. If nothing is open any more,
+    an earlier driver died after settling it, and the run is running again.
+  - show and approve: the person reads what was reported, why the contract must change, everything that differs from the
+    approval that applied then (in the plan, in each manifest and in the epic, as a complete text difference), sensitive paths
+    that approving acknowledges for the first time, and the remarks of the review. show --json prints the same data.
+  - approve: the new approval is the current one with the manifests and the plan as they are now. Finished children stay as
+    they were approved. A promoted manifest is recorded as promoted. Permission to commit stays as it was and cannot be added
+    here. It covers only what was reviewed: if a manifest was changed after the review, the approval is refused.
+  - reject: the feedback goes to the planner of the change. The approval stays.
+  - resume: feedback goes to the planner of the change. A change whose files the person edited is checked and reviewed again.
+    The limits of an approved plan cannot be changed here.
+  - status: one line names the child and the gap. At a limit of an approved plan it offers only
+    cancel until 136-15, because a higher limit is refused.
+
+  If the record of the approval was changed after the work had begun, the run blocks with approval_invalid and cannot go on.
+  Planning again would not know what is finished or locked. approval_problem says so, and status, show, approve, reject and
+  resume all give this answer. Before the drafts are committed, the whole plan is approved again as before.
+
+  If a driver dies while it records an approval, the person can decide again. A rejection then brings the approval from before
+  the change back, and never ends the approval of the plan. What the person decided about anything else in between stays.
+
+  After the approval the run is approved. The drafts are not committed again. 136-15 goes on with settle_contract.
+temptations:
+- risk: Show the whole plan again, and let the person find the difference.
+  instead: Show only the change, and say that everything else stays as it was approved.
+- risk: Build the new approval from the files of all children.
+  instead: Copy the current approval, and read only the manifests of children that are not finished.
+- risk: End the approval when a change is rejected or edited, as during planning.
+  instead: Keep it. The other children are worked on under it.
+files:
+  create:
+  - path: tests/orchestration/test_contract_approval.py
+    artifacts:
+    - kind: test_function
+      name: test_open_change_is_known_from_the_report_to_the_end
+    - kind: test_function
+      name: test_change_is_reviewed_only_as_it_was_reviewed
+    - kind: test_function
+      name: test_approved_change_replaces_only_what_was_changed
+    - kind: test_function
+      name: test_promoted_contract_is_approved_as_it_is_after_the_promotion
+    - kind: test_function
+      name: test_change_cannot_permit_commits
+    - kind: test_function
+      name: test_change_that_was_edited_after_the_review_is_checked_again
+    - kind: test_function
+      name: test_change_that_waits_is_not_resumed
+    - kind: test_function
+      name: test_rejected_change_goes_back_to_the_planner_and_keeps_the_approval
+    - kind: test_function
+      name: test_rejection_that_was_interrupted_can_be_given_again
+    - kind: test_function
+      name: test_person_can_decide_again_after_an_interrupted_approval
+    - kind: test_function
+      name: test_feedback_for_a_blocked_change_reaches_the_planner
+    - kind: test_function
+      name: test_feedback_before_the_planner_began_is_refused_with_a_reason
+    - kind: test_function
+      name: test_foreign_file_blocks_a_change_until_it_is_gone
+    - kind: test_function
+      name: test_change_that_was_settled_before_a_kill_goes_on
+    - kind: test_function
+      name: test_changed_approval_ends_the_work_on_a_contract
+    - kind: test_function
+      name: test_changed_approval_is_told_while_a_change_waits
+    - kind: test_function
+      name: test_changed_approval_before_the_first_commit_is_given_again
+    - kind: test_function
+      name: test_limit_of_an_approved_plan_offers_only_what_works
+    - kind: test_function
+      name: test_person_reads_and_approves_only_the_difference
+    - kind: test_function
+      name: test_new_sensitive_path_is_named_before_it_is_approved
+    - kind: test_function
+      name: test_approval_from_before_a_change_must_still_be_there
+    - kind: test_function
+      name: test_status_says_what_the_run_is_about
+    - kind: test_function
+      name: test_person_reads_everything_that_an_approval_would_cover
+    - kind: test_function
+      name: test_person_reads_the_change_again_after_an_interrupted_approval
+    - kind: test_function
+      name: test_rejection_brings_back_a_path_that_the_change_had_removed
+    - kind: test_function
+      name: test_rejected_change_leaves_an_earlier_one_approved
+    - kind: test_function
+      name: test_every_difference_names_its_place
+    - kind: test_function
+      name: test_text_of_a_change_cannot_disguise_itself
+    - kind: test_function
+      name: test_plan_before_the_first_commit_is_still_planned
+  edit:
+  - path: maid_runner/orchestration/contract_change.py
+    artifacts:
+    - kind: function
+      name: open_change
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: ContractChangeRecord | None
+      description: The change that the run works on or waits for. None if no contract of an approved plan has a gap.
+    - kind: function
+      name: is_reviewed
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: top
+        type: Path
+      - name: slug
+        type: str
+      returns: bool
+      description: Whether the change passed the review and is as it was then. Not after a rejection.
+  - path: maid_runner/orchestration/run_control.py
+    artifacts:
+    - kind: function
+      name: approval_problem
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: str
+      description: Why a run on which the work has begun cannot go on without its approval, or nothing.
+  - path: maid_runner/orchestration/run_view.py
+    artifacts:
+    - kind: function
+      name: describe_change
+      args:
+      - name: change
+        type: ContractChangeRecord
+      - name: before
+        type: Approval
+      - name: now
+        type: Approval
+      returns: dict[str, Any]
+      description: What the person must know to approve a changed contract. before is the approval from when the gap was reported, now the one that would replace the current one.
+    - kind: function
+      name: render_change
+      args:
+      - name: change
+        type: Mapping[str, Any]
+      returns: str
+      description: The text of describe_change.
+  scope:
+  - path: maid_runner/cli/commands/run.py
+    reason: show and approve print a changed contract. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_contract.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/lock_revision.py
+  - maid_runner/orchestration/planning.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+validate:
+- uv run python -m pytest tests/orchestration/test_contract_approval.py -q
+- uv run maid validate manifests/136-13a-decide-on-a-changed-contract.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T03:47:23Z'
+  summary: A person can read, approve or reject the change of a contract. The commands show only what differs from the approval that applied when the gap was reported, and everything else stays as it was approved.
+  rationale: The new approval is a copy of the current one in which only the unfinished children are read again. That way a change cannot widen another permission by accident, and an edit after the review is refused.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: What a person approves must be shown without ambiguity. An own replacement of rare line ends made two different texts look the same. Quoting by YAML itself does not.
+    tags:
+    - orchestration
+    - approval
+    paths:
+    - maid_runner/orchestration/run_view.py
+  - lesson_type: contract
+    summary: Undoing an interrupted decision must also restore what that decision had removed, not only take away what it had added.
+    tags:
+    - orchestration
+    - approval
+    paths:
+    - maid_runner/orchestration/run_control.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: Earlier reviews found, among others, a shown difference that lost its indentation, an acknowledged path that a rejection did not bring back, and two texts that looked the same in the shown difference. Each was corrected, and each correction got a test.
+  - source: implementation_review
+    severity: ready
+    summary: The last review found nothing blocking. Of 23 planted defects the tests caught 20, and the other three are guards that this test file does not pin.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: a rejection that is repeated after a kill records its feedback twice, the status does not name everything while a decision is interrupted, a restored approval carries the time of the one that was taken back, and show can finish an interrupted approval.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_contract_approval.py
+    - -q
+    status: passed
+    summary: 37 passed. Red evidence at lock revision 2 is 16 failed, 19 errors and 2 passed, which hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

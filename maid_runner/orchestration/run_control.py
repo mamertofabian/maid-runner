@@ -30,11 +30,20 @@ from maid_runner.orchestration.approval import (
     ApprovedContract,
     current_approval,
     finish_interrupted_approval,
+    load_approvals,
     paths_to_acknowledge,
     record_approval,
     withdraw_approval,
 )
 from maid_runner.orchestration.claude_adapter import ClaudeAdapter
+from maid_runner.orchestration.contract_change import (
+    ContractChangeRecord,
+    approval_before,
+    change_contract,
+    is_reviewed,
+    open_change,
+    tell_contract_planner,
+)
 from maid_runner.orchestration.contract_comparison import (
     ContractError,
     read_contract,
@@ -44,7 +53,7 @@ from maid_runner.orchestration.driver_commands import (
     load_driver_settings,
 )
 from maid_runner.orchestration.git_commands import GitError, git_paths, run_git
-from maid_runner.orchestration.hardening import decide_unproven
+from maid_runner.orchestration.hardening import decide_unproven, load_hardening
 from maid_runner.orchestration.locked_tests import decide_weaker_tests
 from maid_runner.orchestration.planning import (
     InputKind,
@@ -182,7 +191,8 @@ def continue_run(
 ) -> RunPosition:
     """Do what needs no person, and return where the run is then.
 
-    Plans a drafting run, and commits the drafts of an approved one. In other states
+    Plans a drafting run or settles a gap in its contracts, and commits the drafts of
+    an approved one. In other states
     there is nothing to do. A run that was asked to stop keeps its state, and one
     that was asked to cancel is cancelled.
     """
@@ -207,13 +217,14 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
     """Send the plan back to the planner, also instead of committing its drafts.
 
     For a criterion without a test, the feedback goes to the test author instead. For a
-    weaker test, the locked tests come back and the implementer reads the feedback. The
-    approval stays in both cases.
+    weaker test, the locked tests come back and the implementer reads the feedback. A
+    changed contract goes back to the planner. The approval stays in these cases.
     """
     _refuse_inside_session()
     if not feedback.strip():
         raise RunControlError("the feedback is empty")
     with store.own(run_id) as owner:
+        _require_record(store, run_id)
         position = _require_state(
             owner, RunState.AWAITING_APPROVAL, RunState.AWAITING_PERSON
         )
@@ -224,6 +235,13 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
         if position.stop is StopReason.WEAKER_TEST:
             _settle_decision(owner)
             decide_weaker_tests(owner, feedback)
+            return _move(owner, RunEvent.REJECT)
+        # A change is not known while an approval is still open.
+        _settle_approval(owner)
+        _require_record(store, run_id)
+        if change := open_change(store, run_id):
+            _restore_approval(owner, change)
+            tell_contract_planner(owner, change.slug, feedback)
             return _move(owner, RunEvent.REJECT)
         # First, so that a kill in between leaves nothing that can be accepted.
         _end_approval(owner)
@@ -236,9 +254,17 @@ def propose_approval(
 ) -> Approval:
     """Return what an approval would cover now, for the person to read first.
 
-    Raises RunControlError if the reviewed drafts were changed since.
+    It is the whole plan, or the current approval with a changed contract. Raises
+    RunControlError if the reviewed drafts were changed since, or if the change of a
+    contract should also permit commits.
     """
+    _require_record(store, run_id)
     _require(store.load(run_id).position, RunState.AWAITING_APPROVAL)
+    pending = store.pending_intent(run_id)
+    if pending is not None and pending.step == "approval":
+        # A driver died while it recorded an approval.
+        with store.own(run_id) as owner:
+            _settle_approval(owner)
     now = datetime.now(timezone.utc).isoformat()
     return _proposal(store, run_id, commits_granted, by, terminal, now)
 
@@ -247,6 +273,7 @@ def approve_run(store: RunStore, run_id: str, approval: Approval) -> RunPosition
     """Record exactly the approval that the person has read and confirmed."""
     _refuse_inside_session()
     with store.own(run_id) as owner:
+        _require_record(store, run_id)
         _require_state(owner, RunState.AWAITING_APPROVAL)
         _settle_approval(owner)
         current = _proposal(
@@ -271,6 +298,7 @@ def accept_run(store: RunStore, run_id: str) -> RunPosition:
     """
     _refuse_inside_session()
     with store.own(run_id) as owner:
+        _require_record(store, run_id)
         position = _require_state(owner, RunState.AWAITING_PERSON)
         if position.stop is StopReason.UNPROVEN_CRITERION:
             _settle_decision(owner)
@@ -428,16 +456,26 @@ def _resume(
             f"feedback and limits are for planning, not for a run that is "
             f"{origin.value}"
         )
+    _settle_approval(owner)
+    _require_record(store, run_id)
+    change = open_change(store, run_id)
+    if limits and drafts_commit(store, run_id):
+        raise RunControlError("the limits of an approved plan cannot be changed yet")
     if position.state is RunState.AWAITING_APPROVAL:
         try:
-            record = load_planning(store, run_id)
-            same = _drafts_unchanged(context.workspace, record)
+            if change:
+                top = context.workspace.path
+                same = is_reviewed(store, run_id, top, change.slug)
+            else:
+                record = load_planning(store, run_id)
+                # Not reviewed any more means that a rejection was interrupted.
+                same = record.reviewed and _drafts_unchanged(context.workspace, record)
         except (GitError, OSError) as error:
             raise RunControlError(f"the drafts cannot be read: {error}") from error
-        # Not reviewed any more means that a rejection was interrupted.
-        if same and record.reviewed:
+        if same:
             raise RunControlError(_needed(position))
-        _end_approval(owner)
+        if not change:
+            _end_approval(owner)
         return _move(owner, RunEvent.DRAFT_EDITED)
     if position.state is RunState.APPROVED:
         return position
@@ -448,7 +486,12 @@ def _resume(
         _establish(context, position.block, feedback, limits)
         if needed := resume_condition(position.block):
             conditions.add(needed)
-    if feedback:
+    if feedback and change:
+        try:
+            tell_contract_planner(owner, change.slug, feedback)
+        except ValueError as error:
+            raise RunControlError(str(error)) from error
+    elif feedback:
         _tell(owner, InputKind.FEEDBACK, feedback)
     facts = RunFacts(driver_live=False, resume_conditions=frozenset(conditions))
     position = _move(owner, RunEvent.RESUME, facts)
@@ -471,6 +514,8 @@ def _work(
         _settle(context)
         if state is RunState.APPROVED:
             _commit_drafts(context)
+        elif drafts_commit(owner.store, owner.run_id) is not None:
+            _change_contract(context)
         else:
             _check_base(context)
             # A repair of the base by the person gives the run another base commit.
@@ -485,6 +530,41 @@ def _work(
         drafting = state is RunState.DRAFTING
         reason = BlockReason.ENVIRONMENT if drafting else BlockReason.COMMIT_FAILED
         _block(owner, reason, str(error))
+
+
+def _change_contract(context: RunContext) -> None:
+    """Settle the gap that a session reported after the work on the plan had begun."""
+    owner = context.owner
+    if problem := approval_problem(owner.store, owner.run_id):
+        raise RunBlockedError(BlockReason.APPROVAL_INVALID, problem)
+    if change := open_change(owner.store, owner.run_id):
+        change_contract(context, change.slug)
+    else:
+        # An earlier driver settled it, but could not store the position.
+        _move(owner, RunEvent.CHANGE_SETTLED, RunFacts(approval_current=True))
+
+
+def approval_problem(store: RunStore, run_id: str) -> str:
+    """Return why a run on which the work has begun cannot go on, or nothing.
+
+    Without its approval nobody knows what may be changed, and planning again would not
+    know what is finished or locked already.
+    """
+    pending = store.pending_intent(run_id)
+    if not drafts_commit(store, run_id) or (pending and pending.step == "approval"):
+        return ""  # An interrupted approval is settled by the next command.
+    with suppress(ApprovalInvalidError):
+        if current_approval(store, run_id) is not None:
+            return ""
+    return (
+        "the record of the approval was changed after the work had begun. This run "
+        "cannot go on, but its branch and worktree are kept"
+    )
+
+
+def _require_record(store: RunStore, run_id: str) -> None:
+    if problem := approval_problem(store, run_id):
+        raise RunControlError(problem)
 
 
 def _context(
@@ -527,6 +607,33 @@ def _settle_approval(owner: RunOwner) -> None:
         finish_interrupted_approval(owner)
 
 
+def _restore_approval(owner: RunOwner, change: ContractChangeRecord) -> None:
+    """Let the contracts from before a change apply again.
+
+    A killed driver can have recorded an approval that the person now takes back.
+    """
+    now = load_approvals(owner.store, owner.run_id)[-1]
+    before = approval_before(owner.store, owner.run_id, change)
+    if (now.plan, now.contracts, now.epic) == (
+        before.plan,
+        before.contracts,
+        before.epic,
+    ):
+        return
+    # What the person decided about something else in between stays.
+    added = {*paths_to_acknowledge(now.contracts, now.epic)}
+    paths = ({*now.acknowledged_paths} - added) | {*before.acknowledged_paths}
+    restored = replace(
+        now,
+        reason=ApprovalReason.CONTRACT_CHANGE,
+        plan=before.plan,
+        contracts=before.contracts,
+        epic=before.epic,
+        acknowledged_paths=tuple(sorted(paths)),
+    )
+    record_approval(owner, restored)
+
+
 def _settle_decision(owner: RunOwner) -> None:
     """Close a decision that was interrupted. The person decides again now."""
     pending = owner.store.pending_intent(owner.run_id)
@@ -566,6 +673,8 @@ def _require_solved(context: RunContext) -> None:
     # After a clean session, a difference to its start is the work of the person.
     if sessions and (sessions[-1].get("forbidden") or sessions[-1].get("guarded")):
         _require_reverted(context)
+    if open_change(owner.store, owner.run_id):
+        return  # The next step knows which files belong to the child.
     changed = uncommitted_paths(context.workspace.path)
     if other := [path for path in changed if not path.startswith(_DRAFTS)]:
         raise RunBlockedError(
@@ -752,6 +861,9 @@ def _establish(
 def _proposal(
     store: RunStore, run_id: str, commits: bool, by: str, terminal: str, at: str
 ) -> Approval:
+    _require_record(store, run_id)
+    if change := open_change(store, run_id):
+        return _changed_approval(store, run_id, change, commits, by, terminal, at)
     setup, record = load_setup(store, run_id), load_planning(store, run_id)
     if record.plan is None or not record.reviewed:
         raise RunControlError("there is no reviewed plan")
@@ -795,6 +907,67 @@ def _proposal(
         )
     except (ApprovalError, ContractError, GitError, OSError) as error:
         raise RunControlError(str(error)) from error
+
+
+def _changed_approval(
+    store: RunStore,
+    run_id: str,
+    change: ContractChangeRecord,
+    commits: bool,
+    by: str,
+    terminal: str,
+    at: str,
+) -> Approval:
+    """Return the current approval with the manifests as they are after a change."""
+    current = current_approval(store, run_id)
+    assert current is not None  # Otherwise no change is open.
+    if commits and not current.commits_granted:
+        raise RunControlError(
+            "this approval only covers the changed contract, so it cannot permit commits"
+        )
+    top = load_setup(store, run_id).workspace.path
+    slugs = [item.slug for item in current.contracts]
+    # What is finished stays as it was approved.
+    done = set(slugs[: slugs.index(change.slug)])
+    try:
+        contracts = tuple(
+            item if item.slug in done else _contract_now(store, run_id, top, item)
+            for item in current.contracts
+        )
+        epic = current.epic and replace(
+            current.epic, contract=read_contract(top / current.epic.draft_path)
+        )
+        # After reading, so that an edit in between is noticed.
+        if not is_reviewed(store, run_id, top, change.slug):
+            raise RunControlError(
+                "the manifests were changed after the review, or a rejection was "
+                "interrupted; resume the run to check them"
+            )
+        needed = {*paths_to_acknowledge(contracts, epic)}
+        gone = {*paths_to_acknowledge(current.contracts, current.epic)} - needed
+        paths = ({*current.acknowledged_paths} - gone) | needed
+        return replace(
+            current,
+            reason=ApprovalReason.CONTRACT_CHANGE,
+            plan=change.plan or current.plan,
+            contracts=contracts,
+            epic=epic,
+            acknowledged_paths=tuple(sorted(paths)),
+            approved_by=by,
+            approved_at=at,
+            terminal=terminal,
+        )
+    except (ApprovalError, ContractError, GitError, OSError) as error:
+        raise RunControlError(str(error)) from error
+
+
+def _contract_now(
+    store: RunStore, run_id: str, top: Path, item: ApprovedContract
+) -> ApprovedContract:
+    promoted = load_hardening(store, run_id, item.slug).created is not None
+    path = item.promoted_path if promoted else item.draft_path
+    assert path is not None  # Only an epic has none.
+    return replace(item, contract=read_contract(top / path), after_promotion=promoted)
 
 
 def _drafts_unchanged(workspace: RunWorkspace, record: PlanningRecord) -> bool:

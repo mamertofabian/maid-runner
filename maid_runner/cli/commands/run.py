@@ -108,7 +108,11 @@ def _reject(args: argparse.Namespace) -> int:
 
 def _show(args: argparse.Namespace) -> int:
     from maid_runner.orchestration.approval import current_approval
-    from maid_runner.orchestration.run_control import propose_approval
+    from maid_runner.orchestration.run_control import (
+        RunControlError,
+        approval_problem,
+        propose_approval,
+    )
     from maid_runner.orchestration.run_model import RunState
     from maid_runner.orchestration.run_view import plain_text, render_plan
 
@@ -117,7 +121,11 @@ def _show(args: argparse.Namespace) -> int:
         approval = propose_approval(
             store, args.run_id, commits_granted=False, by=_NOBODY, terminal=_NOBODY
         )
+        if _show_change(store, args.run_id, approval, args.json):
+            return 0
     else:
+        if problem := approval_problem(store, args.run_id):
+            raise RunControlError(problem)
         found = current_approval(store, args.run_id)
         if found is None:
             if not args.json:
@@ -156,7 +164,8 @@ def _approve(args: argparse.Namespace) -> int:
         by=_user(),
         terminal=terminal,
     )
-    print(render_plan(_plan_data(store, args.run_id, approval)))
+    if not _show_change(store, args.run_id, approval, False):
+        print(render_plan(_plan_data(store, args.run_id, approval)))
     _confirm("approve")
     approve_run(store, args.run_id, approval)
     print("Approved.")
@@ -349,6 +358,19 @@ def _plan_data(store: RunStore, run_id: str, approval: Any) -> dict[str, Any]:
 
     remarks = load_planning(store, run_id).remarks
     return describe_plan(approval, load_setup(store, run_id).driver, remarks)
+
+
+def _show_change(store: RunStore, run_id: str, proposed: Any, as_json: bool) -> bool:
+    """Print the changed contract that waits for approval. False if none does."""
+    from maid_runner.orchestration.contract_change import approval_before, open_change
+    from maid_runner.orchestration.run_view import describe_change, render_change
+
+    if (change := open_change(store, run_id)) is None:
+        return False
+    before = approval_before(store, run_id, change)
+    data = describe_change(change, before, proposed)
+    print(json.dumps(data, indent=2) if as_json else render_change(data))
+    return True
 
 
 def _print_run(store: RunStore, run_id: str, as_json: bool) -> None:

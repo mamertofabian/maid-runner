@@ -268,7 +268,9 @@ structured contract gap instead of working around it. The run moves to `drafting
    same gap is reported again after a withdrawal, or the planner withdraws twice in a
    row, the run is blocked with `no_progress`. Reviews of contract changes are counted
    over all gaps until the person decides something. The children, their order and the
-   plan of finished children cannot change.
+   plan of finished children cannot change. `maid run show` and `maid run approve` show
+   only the change then: the reported gap, the reason, the differences and new sensitive
+   paths. The approval keeps everything else, and it cannot add the permission to commit.
 3. The run is `running` again from here. The implementer reverts its edits to paths that are no longer declared.
 4. The test author updates the tests, a fresh test review passes, and the driver
    revises the lock as described in the next section. Work then returns to the gates.
@@ -420,7 +422,7 @@ A blocking finding reopens the child that owns the affected files:
 | | `reject --feedback` on a critical change | `drafting`, as a contract change |
 | | `reject --feedback` on an unproven criterion | `running`: the test author tries again. If no failing test is possible, `running` then blocks with `evidence_unavailable` |
 | `blocked` | `resume`, when the condition below is met | the state it was blocked in |
-| `blocked` with `approval_invalid` | `resume` | `drafting` if it was blocked there, otherwise `awaiting_approval` |
+| `blocked` with `approval_invalid` | `resume` | `drafting` if it was blocked there, otherwise `awaiting_approval`. Refused once the drafts are committed: only `cancel` is left |
 | any of the above | `cancel` | `cancelled` |
 
 Only `drafting`, `approved` and `running` can become `blocked`. `running` can block for
@@ -458,7 +460,7 @@ Otherwise the run is `blocked`, with a reason:
 | `review_unresolved` | The review limit was reached with blocking findings | The person gives `--feedback`, which grants one more set of rounds |
 | `budget_exhausted` | Time, session count or reported cost | The person confirms a higher limit |
 | `scope_violation` | A session wrote outside its allowance, or changed git state, locks or hooks | The driver finds that the change is reverted |
-| `approval_invalid` | The approval record was changed outside `approve`, `accept` and `resume` | Always, but the changed record is discarded. The person must approve the whole plan again, not a difference |
+| `approval_invalid` | The approval record was changed outside `approve`, `accept` and `resume` | Before the drafts are committed: always, but the changed record is discarded, and the person must approve the whole plan again, not a difference. After that never, because nobody knows then what is finished or locked. Branch and worktree stay |
 | `commit_failed` | The drafts commit or its hook failed, or git refused a child's commit for a reason other than a hook | Nothing is staged and the manifests match their approved copies; the commit is then tried again |
 | `evidence_unavailable` | Valid red evidence cannot be captured | The person gives `--feedback`; the run blocks again if new evidence is still invalid |
 | `environment` | Missing tool, failed setup, failing baseline, or a required gate that did not run | Preflight passes if it never did, and the gate can run. A failing base is repaired by the person in the run worktree, or the run is cancelled and started again |

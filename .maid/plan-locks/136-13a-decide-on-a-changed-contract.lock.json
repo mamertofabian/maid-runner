@@ -1,0 +1,430 @@
+{
+  "manifest_path": "manifests/136-13a-decide-on-a-changed-contract.manifest.yaml",
+  "manifest_hash": "sha256-contract:08907c0d496b9c97212a76961ad2bf3150f8a06ee869ce520a6db3c81468e817",
+  "test_hashes": {
+    "tests/orchestration/test_contract_approval.py": "sha256-pyast:v2:0b4b046570b61f7520fa85ff7fad71998a49716a30c7da6c7ea4956227309dca"
+  },
+  "created_at": "2026-12-26T01:15:42.469386+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7dd4840a641d14e26424226bb4ea2e7cf1693a20029a3b1f8bfe8ee720aa9b11",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_approval.py": "sha256-pyast:v2:0b4b046570b61f7520fa85ff7fad71998a49716a30c7da6c7ea4956227309dca"
+      },
+      "revised_at": "2026-12-26T01:16:16.134510+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-13a-decide-on-a-changed-contract.manifest.yaml -> manifests/136-13a-decide-on-a-changed-contract.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-13a-decide-on-a-changed-contract.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-13a-decide-on-a-changed-contract.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T01:16:48.951396+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_contract_approval.py -q",
+        "exit_code": 1,
+        "output_tail": "ERROR tests/orchestration/test_contract_approval.py::test_change_is_reviewed_only_as_it_was_reviewed\nERROR tests/orchestration/test_contract_approval.py::test_approved_change_replaces_only_what_was_changed\nERROR tests/orchestration/test_contract_approval.py::test_change_that_was_edited_after_the_review_is_checked_again\nERROR tests/orchestration/test_contract_approval.py::test_change_that_waits_is_not_resumed\nERROR tests/orchestration/test_contract_approval.py::test_rejected_change_goes_back_to_the_planner_and_keeps_the_approval\nERROR tests/orchestration/test_contract_approval.py::test_rejection_that_was_interrupted_can_be_given_again\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[reject-save_file]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[reject-record_result]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[reject-save_position]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[approve-save_file]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[approve-record_result]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[approve-save_position]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[resume-save_file]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[resume-record_result]\nERROR tests/orchestration/test_contract_approval.py::test_person_can_decide_again_after_an_interrupted_approval[resume-save_position]\nERROR tests/orchestration/test_contract_approval.py::test_changed_approval_is_told_while_a_change_waits\nERROR tests/orchestration/test_contract_approval.py::test_person_reads_and_approves_only_the_difference\nERROR tests/orchestration/test_contract_approval.py::test_approval_from_before_a_change_must_still_be_there\nERROR tests/orchestration/test_contract_approval.py::test_rejected_change_leaves_an_earlier_one_approved\n16 failed, 2 passed, 19 errors in 28.96s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-13a-decide-on-a-changed-contract.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed",
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed:arg=top:type=Path:default=None",
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:is_reviewed:returns=bool",
+      "maid_runner/orchestration/contract_change.py:function:open_change",
+      "maid_runner/orchestration/contract_change.py:function:open_change:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:open_change:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/contract_change.py:function:open_change:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:open_change:returns=ContractChangeRecord | None",
+      "maid_runner/orchestration/run_control.py:function:approval_problem",
+      "maid_runner/orchestration/run_control.py:function:approval_problem:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:approval_problem:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:approval_problem:kind=function",
+      "maid_runner/orchestration/run_control.py:function:approval_problem:returns=str",
+      "maid_runner/orchestration/run_view.py:function:describe_change",
+      "maid_runner/orchestration/run_view.py:function:describe_change:arg=before:type=Approval:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_change:arg=change:type=ContractChangeRecord:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_change:arg=now:type=Approval:default=None",
+      "maid_runner/orchestration/run_view.py:function:describe_change:kind=function",
+      "maid_runner/orchestration/run_view.py:function:describe_change:returns=dict[str, Any]",
+      "maid_runner/orchestration/run_view.py:function:render_change",
+      "maid_runner/orchestration/run_view.py:function:render_change:arg=change:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/run_view.py:function:render_change:kind=function",
+      "maid_runner/orchestration/run_view.py:function:render_change:returns=str",
+      "tests/orchestration/test_contract_approval.py:test_approval_from_before_a_change_must_still_be_there",
+      "tests/orchestration/test_contract_approval.py:test_approval_from_before_a_change_must_still_be_there:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_approved_change_replaces_only_what_was_changed",
+      "tests/orchestration/test_contract_approval.py:test_approved_change_replaces_only_what_was_changed:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_change_cannot_permit_commits",
+      "tests/orchestration/test_contract_approval.py:test_change_cannot_permit_commits:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_change_is_reviewed_only_as_it_was_reviewed",
+      "tests/orchestration/test_contract_approval.py:test_change_is_reviewed_only_as_it_was_reviewed:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_change_that_waits_is_not_resumed",
+      "tests/orchestration/test_contract_approval.py:test_change_that_waits_is_not_resumed:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_change_that_was_edited_after_the_review_is_checked_again",
+      "tests/orchestration/test_contract_approval.py:test_change_that_was_edited_after_the_review_is_checked_again:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_change_that_was_settled_before_a_kill_goes_on",
+      "tests/orchestration/test_contract_approval.py:test_change_that_was_settled_before_a_kill_goes_on:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_changed_approval_before_the_first_commit_is_given_again",
+      "tests/orchestration/test_contract_approval.py:test_changed_approval_before_the_first_commit_is_given_again:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_changed_approval_ends_the_work_on_a_contract",
+      "tests/orchestration/test_contract_approval.py:test_changed_approval_ends_the_work_on_a_contract:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_changed_approval_is_told_while_a_change_waits",
+      "tests/orchestration/test_contract_approval.py:test_changed_approval_is_told_while_a_change_waits:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_every_difference_names_its_place",
+      "tests/orchestration/test_contract_approval.py:test_every_difference_names_its_place:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_feedback_before_the_planner_began_is_refused_with_a_reason",
+      "tests/orchestration/test_contract_approval.py:test_feedback_before_the_planner_began_is_refused_with_a_reason:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_feedback_for_a_blocked_change_reaches_the_planner",
+      "tests/orchestration/test_contract_approval.py:test_feedback_for_a_blocked_change_reaches_the_planner:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_foreign_file_blocks_a_change_until_it_is_gone",
+      "tests/orchestration/test_contract_approval.py:test_foreign_file_blocks_a_change_until_it_is_gone:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_limit_of_an_approved_plan_offers_only_what_works",
+      "tests/orchestration/test_contract_approval.py:test_limit_of_an_approved_plan_offers_only_what_works:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_new_sensitive_path_is_named_before_it_is_approved",
+      "tests/orchestration/test_contract_approval.py:test_new_sensitive_path_is_named_before_it_is_approved:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_open_change_is_known_from_the_report_to_the_end",
+      "tests/orchestration/test_contract_approval.py:test_open_change_is_known_from_the_report_to_the_end:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_person_can_decide_again_after_an_interrupted_approval",
+      "tests/orchestration/test_contract_approval.py:test_person_can_decide_again_after_an_interrupted_approval:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_person_reads_and_approves_only_the_difference",
+      "tests/orchestration/test_contract_approval.py:test_person_reads_and_approves_only_the_difference:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_person_reads_everything_that_an_approval_would_cover",
+      "tests/orchestration/test_contract_approval.py:test_person_reads_everything_that_an_approval_would_cover:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_person_reads_the_change_again_after_an_interrupted_approval",
+      "tests/orchestration/test_contract_approval.py:test_person_reads_the_change_again_after_an_interrupted_approval:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_plan_before_the_first_commit_is_still_planned",
+      "tests/orchestration/test_contract_approval.py:test_plan_before_the_first_commit_is_still_planned:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_promoted_contract_is_approved_as_it_is_after_the_promotion",
+      "tests/orchestration/test_contract_approval.py:test_promoted_contract_is_approved_as_it_is_after_the_promotion:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_rejected_change_goes_back_to_the_planner_and_keeps_the_approval",
+      "tests/orchestration/test_contract_approval.py:test_rejected_change_goes_back_to_the_planner_and_keeps_the_approval:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_rejected_change_leaves_an_earlier_one_approved",
+      "tests/orchestration/test_contract_approval.py:test_rejected_change_leaves_an_earlier_one_approved:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_rejection_brings_back_a_path_that_the_change_had_removed",
+      "tests/orchestration/test_contract_approval.py:test_rejection_brings_back_a_path_that_the_change_had_removed:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_rejection_that_was_interrupted_can_be_given_again",
+      "tests/orchestration/test_contract_approval.py:test_rejection_that_was_interrupted_can_be_given_again:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_status_says_what_the_run_is_about",
+      "tests/orchestration/test_contract_approval.py:test_status_says_what_the_run_is_about:kind=test_function",
+      "tests/orchestration/test_contract_approval.py:test_text_of_a_change_cannot_disguise_itself",
+      "tests/orchestration/test_contract_approval.py:test_text_of_a_change_cannot_disguise_itself:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_contract_approval.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/run.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_contract_approval.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_open_change_is_known_from_the_report_to_the_end"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_is_reviewed_only_as_it_was_reviewed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_change_replaces_only_what_was_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_promoted_contract_is_approved_as_it_is_after_the_promotion"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_cannot_permit_commits"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_was_edited_after_the_review_is_checked_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_waits_is_not_resumed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_change_goes_back_to_the_planner_and_keeps_the_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejection_that_was_interrupted_can_be_given_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_can_decide_again_after_an_interrupted_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_for_a_blocked_change_reaches_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_before_the_planner_began_is_refused_with_a_reason"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_foreign_file_blocks_a_change_until_it_is_gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_was_settled_before_a_kill_goes_on"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_approval_ends_the_work_on_a_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_approval_is_told_while_a_change_waits"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_approval_before_the_first_commit_is_given_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limit_of_an_approved_plan_offers_only_what_works"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_reads_and_approves_only_the_difference"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_sensitive_path_is_named_before_it_is_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_from_before_a_change_must_still_be_there"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_says_what_the_run_is_about"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_reads_everything_that_an_approval_would_cover"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_reads_the_change_again_after_an_interrupted_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejection_brings_back_a_path_that_the_change_had_removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_change_leaves_an_earlier_one_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_difference_names_its_place"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_of_a_change_cannot_disguise_itself"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_before_the_first_commit_is_still_planned"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/contract_change.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "open_change",
+              "description": "The change that the run works on or waits for. None if no contract of an approved plan has a gap.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "ContractChangeRecord | None"
+            },
+            {
+              "kind": "function",
+              "name": "is_reviewed",
+              "description": "Whether the change passed the review and is as it was then. Not after a rejection.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "top",
+                  "type": "Path"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "approval_problem",
+              "description": "Why a run on which the work has begun cannot go on without its approval, or nothing.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "describe_change",
+              "description": "What the person must know to approve a changed contract. before is the approval from when the gap was reported, now the one that would replace the current one.",
+              "args": [
+                {
+                  "name": "change",
+                  "type": "ContractChangeRecord"
+                },
+                {
+                  "name": "before",
+                  "type": "Approval"
+                },
+                {
+                  "name": "now",
+                  "type": "Approval"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "render_change",
+              "description": "The text of describe_change.",
+              "args": [
+                {
+                  "name": "change",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "reason": "show and approve print a changed contract. No signature changes."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_contract_approval.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_contract_approval.py -q",
+      "uv run maid validate manifests/136-13a-decide-on-a-changed-contract.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
