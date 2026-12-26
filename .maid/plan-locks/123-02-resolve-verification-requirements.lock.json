@@ -1,0 +1,405 @@
+{
+  "manifest_path": "manifests/123-02-resolve-verification-requirements.manifest.yaml",
+  "manifest_hash": "sha256-contract:31633cfdb9643b45f2ee6df95322c68b33aa3a72e6e38eda412d63678d93dcef",
+  "test_hashes": {
+    "tests/cli/test_verify_profiles.py": "sha256-pyast:v2:9cd12c3fdb0e262c51d9234994240aacf0abb7eb6378560c61f95bc5a1dadf52",
+    "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:3bf12918e0f651624a2b696351c699c9e85907f994efbba2a2abec7e34f1630c"
+  },
+  "created_at": "2026-12-19T21:18:33.807870+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:23cbe37218eda76b20b995d2f0fb578b2f361fc48b5576429093df0790f05b49",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_profiles.py": "sha256-pyast:v2:9cd12c3fdb0e262c51d9234994240aacf0abb7eb6378560c61f95bc5a1dadf52",
+        "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:29cd777d557ac10563e8bf21f9532c78df14a24027b724868bd4bbe9a437dcd5"
+      },
+      "revised_at": "2026-12-19T21:18:39.269206+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/123-02-resolve-verification-requirements.manifest.yaml -> manifests/123-02-resolve-verification-requirements.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7cd8132c6535b05ef7a5d5c95c78177d3361c9fb24e5be2e72a3da613cdacb50",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_profiles.py": "sha256-pyast:v2:9cd12c3fdb0e262c51d9234994240aacf0abb7eb6378560c61f95bc5a1dadf52",
+        "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:29cd777d557ac10563e8bf21f9532c78df14a24027b724868bd4bbe9a437dcd5"
+      },
+      "revised_at": "2026-12-19T21:29:27.265900+00:00",
+      "reason": "Run all declared tests, clarify shared result ownership and cover canonical paths, selection and report inputs",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py tests/cli/test_verify_profiles.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:31633cfdb9643b45f2ee6df95322c68b33aa3a72e6e38eda412d63678d93dcef",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_profiles.py": "sha256-pyast:v2:9cd12c3fdb0e262c51d9234994240aacf0abb7eb6378560c61f95bc5a1dadf52",
+        "tests/cli/test_resolve_verification_requirements.py": "sha256-pyast:v2:e0fd2ab66f74a41c790b696cc4df684f75fc6390ff3f8378b01cad20ab0364f3"
+      },
+      "revised_at": "2026-12-19T21:34:26.968015+00:00",
+      "reason": "Require fresh evidence across explicit policy revisions, canonical full coverage and repeated command attribution",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T21:34:27.650556+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py tests/cli/test_verify_profiles.py",
+        "exit_code": 1,
+        "output_tail": "        _project(tmp_path, monkeypatch)\n        Path(\"lib.py\").write_text(\"def missing(): return 1\\n\")\n        result = run_verify(\"manifests\", tmp_path)\n>       assert result.expected_requirements\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'VerificationResult' object has no attribute 'expected_requirements'\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/cli/test_resolve_verification_requirements.py:294: AttributeError\n=========================== short test summary info ============================\nFAILED tests/cli/test_resolve_verification_requirements.py::test_resolver_unions_profiles_explicit_flags_and_both_scopes\nFAILED tests/cli/test_resolve_verification_requirements.py::test_artifact_structural_and_behavioral_requests_keep_stage_scope\nFAILED tests/cli/test_resolve_verification_requirements.py::test_handoff_runs_only_requested_runtime_and_knockout_targets\nFAILED tests/cli/test_resolve_verification_requirements.py::test_shared_profiles_and_declarations_schedule_compatible_producers_once\nFAILED tests/cli/test_resolve_verification_requirements.py::test_incompatible_contexts_and_overloads_keep_separate_attribution\nFAILED tests/cli/test_resolve_verification_requirements.py::test_task_exclusions_and_widening_match_existing_selection\nFAILED tests/cli/test_resolve_verification_requirements.py::test_empty_unsupported_and_property_requests_survive_planning\nFAILED tests/cli/test_resolve_verification_requirements.py::test_limits_stale_cache_and_fail_fast_preserve_unmet_rows\nFAILED tests/cli/test_resolve_verification_requirements.py::test_legacy_profiles_retain_existing_stage_selection\nFAILED tests/cli/test_resolve_verification_requirements.py::test_expected_ids_survive_missing_observations_and_early_returns\n10 failed, 19 passed in 0.50s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/123-01-declare-verification-requirements.lock.json",
+      ".maid/plan-locks/123-03-enforce-verification-requirements.lock.json",
+      "docs/reference/examples.rst",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/requirement_verdict.py",
+      "maid_runner/core/types.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/123-01-declare-verification-requirements.manifest.yaml",
+      "manifests/123-03-enforce-verification-requirements.manifest.yaml",
+      "manifests/drafts/123-01-declare-verification-requirements.manifest.yaml",
+      "manifests/drafts/123-03-enforce-verification-requirements.manifest.yaml",
+      "tests/cli/test_enforce_verification_requirements.py",
+      "tests/core/test_declare_verification_requirements.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/result.py:attribute:VerificationResult.expected_requirements",
+      "maid_runner/core/result.py:attribute:VerificationResult.expected_requirements:kind=attribute",
+      "maid_runner/core/result.py:attribute:VerificationResult.expected_requirements:of=VerificationResult",
+      "maid_runner/core/result.py:attribute:VerificationResult.expected_requirements:type=tuple[VerificationRequirement, ...]",
+      "maid_runner/core/result.py:attribute:VerificationResult.requirements",
+      "maid_runner/core/result.py:attribute:VerificationResult.requirements:kind=attribute",
+      "maid_runner/core/result.py:attribute:VerificationResult.requirements:of=VerificationResult",
+      "maid_runner/core/result.py:attribute:VerificationResult.requirements:type=tuple[VerificationRequirement, ...]",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.obligation",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.obligation:kind=attribute",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.obligation:of=VerificationRequirement",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.obligation:type=VerificationObligation",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.origins",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.origins:kind=attribute",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.origins:of=VerificationRequirement",
+      "maid_runner/core/verification_requirements.py:attribute:VerificationRequirement.origins:type=tuple[str, ...]",
+      "maid_runner/core/verification_requirements.py:class:VerificationRequirement",
+      "maid_runner/core/verification_requirements.py:class:VerificationRequirement:kind=class",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:arg=explicit_stages:type=tuple[str, ...]:default=None",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:arg=in_test_scope:type=bool:default=None",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:arg=manifest:type=Manifest:default=None",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:arg=profile:type=str | None:default=None",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:arg=stages:type=tuple[str, ...]:default=None",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:kind=function",
+      "maid_runner/core/verification_requirements.py:function:resolve_verification_requirements:returns=tuple[VerificationRequirement, ...]",
+      "tests/cli/test_resolve_verification_requirements.py:test_artifact_structural_and_behavioral_requests_keep_stage_scope",
+      "tests/cli/test_resolve_verification_requirements.py:test_artifact_structural_and_behavioral_requests_keep_stage_scope:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_empty_unsupported_and_property_requests_survive_planning",
+      "tests/cli/test_resolve_verification_requirements.py:test_empty_unsupported_and_property_requests_survive_planning:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_expected_ids_survive_missing_observations_and_early_returns",
+      "tests/cli/test_resolve_verification_requirements.py:test_expected_ids_survive_missing_observations_and_early_returns:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_expected_ids_survive_missing_observations_and_early_returns:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_expected_ids_survive_missing_observations_and_early_returns:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_handoff_runs_only_requested_runtime_and_knockout_targets",
+      "tests/cli/test_resolve_verification_requirements.py:test_handoff_runs_only_requested_runtime_and_knockout_targets:arg=capsys:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_handoff_runs_only_requested_runtime_and_knockout_targets:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_handoff_runs_only_requested_runtime_and_knockout_targets:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_handoff_runs_only_requested_runtime_and_knockout_targets:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_incompatible_contexts_and_overloads_keep_separate_attribution",
+      "tests/cli/test_resolve_verification_requirements.py:test_incompatible_contexts_and_overloads_keep_separate_attribution:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_legacy_profiles_retain_existing_stage_selection",
+      "tests/cli/test_resolve_verification_requirements.py:test_legacy_profiles_retain_existing_stage_selection:arg=capsys:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_legacy_profiles_retain_existing_stage_selection:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_legacy_profiles_retain_existing_stage_selection:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_legacy_profiles_retain_existing_stage_selection:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_limits_stale_cache_and_fail_fast_preserve_unmet_rows",
+      "tests/cli/test_resolve_verification_requirements.py:test_limits_stale_cache_and_fail_fast_preserve_unmet_rows:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_limits_stale_cache_and_fail_fast_preserve_unmet_rows:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_limits_stale_cache_and_fail_fast_preserve_unmet_rows:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_resolver_unions_profiles_explicit_flags_and_both_scopes",
+      "tests/cli/test_resolve_verification_requirements.py:test_resolver_unions_profiles_explicit_flags_and_both_scopes:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_shared_profiles_and_declarations_schedule_compatible_producers_once",
+      "tests/cli/test_resolve_verification_requirements.py:test_shared_profiles_and_declarations_schedule_compatible_producers_once:arg=capsys:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_shared_profiles_and_declarations_schedule_compatible_producers_once:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_shared_profiles_and_declarations_schedule_compatible_producers_once:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_resolve_verification_requirements.py:test_shared_profiles_and_declarations_schedule_compatible_producers_once:kind=test_function",
+      "tests/cli/test_resolve_verification_requirements.py:test_task_exclusions_and_widening_match_existing_selection",
+      "tests/cli/test_resolve_verification_requirements.py:test_task_exclusions_and_widening_match_existing_selection:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/verification_requirements.py",
+        "tests/cli/test_resolve_verification_requirements.py"
+      ],
+      "edit": [
+        "maid_runner/core/result.py"
+      ],
+      "read": [
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verify_profiles.py",
+        "manifests/drafts/123-00-verification-strength.epic.yaml",
+        "tests/cli/test_verify_profiles.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/validate.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/verification_obligation.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "VerificationRequirement"
+            },
+            {
+              "kind": "attribute",
+              "name": "obligation",
+              "of": "VerificationRequirement",
+              "type": "VerificationObligation"
+            },
+            {
+              "kind": "attribute",
+              "name": "origins",
+              "of": "VerificationRequirement",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "resolve_verification_requirements",
+              "args": [
+                {
+                  "name": "manifest",
+                  "type": "Manifest"
+                },
+                {
+                  "name": "stages",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "profile",
+                  "type": "str | None"
+                },
+                {
+                  "name": "explicit_stages",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "in_test_scope",
+                  "type": "bool"
+                }
+              ],
+              "returns": "tuple[VerificationRequirement, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_resolve_verification_requirements.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_resolver_unions_profiles_explicit_flags_and_both_scopes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_artifact_structural_and_behavioral_requests_keep_stage_scope"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_handoff_runs_only_requested_runtime_and_knockout_targets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shared_profiles_and_declarations_schedule_compatible_producers_once",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_incompatible_contexts_and_overloads_keep_separate_attribution"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_task_exclusions_and_widening_match_existing_selection"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_unsupported_and_property_requests_survive_planning"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limits_stale_cache_and_fail_fast_preserve_unmet_rows",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_profiles_retain_existing_stage_selection",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_expected_ids_survive_missing_observations_and_early_returns",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/result.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "expected_requirements",
+              "of": "VerificationResult",
+              "type": "tuple[VerificationRequirement, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "requirements",
+              "of": "VerificationResult",
+              "type": "tuple[VerificationRequirement, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/123-00-verification-strength.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "tests/cli/test_verify_profiles.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/verification_obligation.py",
+          "reason": "Extend allowed evidence kinds and stable scope checks for unsupported target sets and property requests."
+        },
+        {
+          "path": "maid_runner/core/obligation_evidence.py",
+          "reason": "Project required rows and associate results without changing existing helper signatures."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Resolve active plans before execution and retain per-manifest evidence in normal and opt-in runs."
+        },
+        {
+          "path": "maid_runner/cli/commands/validate.py",
+          "reason": "Pass selected coverage targets through the existing per-manifest adapter."
+        },
+        {
+          "path": "maid_runner/core/artifact_coverage.py",
+          "reason": "Filter requested coverage targets before execution without changing public call contracts."
+        },
+        {
+          "path": "maid_runner/core/knockout.py",
+          "reason": "Select exact mutation declarations while retaining original commands and snapshot protections."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_resolve_verification_requirements.py",
+      "tests/cli/test_verify_profiles.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_resolve_verification_requirements.py tests/cli/test_verify_profiles.py"
+    ],
+    "acceptance_commands": []
+  }
+}

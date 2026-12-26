@@ -1,0 +1,183 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Verify the exact Kit pricing source in a dedicated NodeNext package with a failing boundary mutation
+type: feature
+created: '2026-12-23T15:15:54Z'
+metadata:
+  priority: high
+  epic: 134-00-svelte-semantic-boundaries
+  tags:
+  - verification
+  - typescript
+  - svelte
+  - sveltekit
+description: |
+  First part of parent 134-02 after 134-01 and 134-02. Follow the
+  tools/semantic_parity.py fixture pattern. Add a checkout-only project
+  factory, outside the shipped runner. pricing_leaf_project(scenario: str)
+  returns a fresh mapping of package-relative POSIX paths to text. Accept
+  only "correct" and "exclusive". Reject unknown scenarios with ValueError.
+  No I/O, dependency installation, network, clock or process effects from
+  the factory. Do not add a new verification API, schema or CLI flag.
+
+  Materialize the returned tree at src/lib in a disposable standalone
+  project. This directory is the independent MAID and NodeNext root.
+  Keep Kit wiring outside this view so file tracking covers the whole
+  package. Require a passing file_tracking stage and run the real gates. Provide
+  pricing.ts, package.json, tsconfig.json, tests/pricing.test.ts and
+  manifests/pricing.manifest.yaml. Render that manifest with the existing
+  maid_runner.core.manifest.prepend_manifest_header so plan lock backfill
+  cannot change the five approved inputs. Check byte equality after lock
+  and source restoration. The target is exactly pricing.ts. Its package is
+  ESM without imports, exports or workspaces metadata. Use a
+  single files entry, target ES2022, strict true, types [], module and
+  moduleResolution NodeNext, and real local TypeScript 5.9.3 and Vitest
+  4.1.7 from the locked development installation. Keep installed tools
+  private to the disposable tree and outside the returned text. Never
+  substitute the Kit tsconfig, a global compiler or stale dist. Run offline.
+
+  Export one synchronous function price(subtotal: number, member: boolean):
+  number. Charge the subtotal less 10 for members at 100 or more, otherwise
+  the full subtotal. Use schema 2, native args in order, subtotal min 0 and
+  max 150, implicit boolean domain, exhaustive semantics, no precondition
+  or witness disclosure, and one ensures property with id payable and
+  expression "(member and subtotal >= 100 and result == subtotal - 10) or
+  ((not member or subtotal < 100) and result == subtotal)". Pin real Vitest
+  examples for (99,true), (101,true) and (100,false). Keep (100,true) out of
+  the ordinary examples to isolate the property failure.
+
+  Create a genuine red lock in the disposable package using an implementation
+  that fails a pinned ordinary assertion. Use normal MAID schema, behavioral,
+  implementation and verification paths. Both scenarios must pass ordinary
+  checks. Only the threshold operator changes between them. With > instead of
+  >=, require 302 eligible and checked, exactly one violating tuple, a failed
+  required payable property and blocked verification. Confirm independently
+  that the missed input is (100,true). Repair only pricing.ts and require 302
+  checked, zero violations and a satisfied property with identical approved
+  manifest, tests and lock. Check fresh source and emit attribution and the
+  v8 obligations view via maid verify --no-changed-scope --require-plan-lock
+  --require-red-evidence --summary --obligations manifests/pricing.manifest.yaml
+  --json without a profile or baseline in this isolated non-Git fixture. Keep
+  approval and old-report freshness checks intact. Compare from the package
+  root, not a fictitious Kit backend. A utility pass covers no app behavior.
+
+  The child red is the absent factory. Import it inside test bodies so
+  collection succeeds. Run the actual live cases on Linux with procfs, Node
+  26 and installed extras. An unavailable tool or skipped integration is
+  not positive acceptance evidence. Application tooling begins in 134-04.
+temptations:
+- risk: Allow an incorrect result to define the expected price.
+  instead: Use an independent integer oracle and check the single missed threshold against the approved predicate.
+- risk: Relock after fixing the mutation.
+  instead: Capture genuine red first, hold the approval and test bytes fixed and rerun the entire domain.
+- risk: Pass a convenient extracted copy to the compiler.
+  instead: Bind the whole leaf package and retain its exact input and emit identities for the Kit comparison.
+files:
+  create:
+  - path: tools/sveltekit_pricing.py
+    artifacts:
+    - kind: function
+      name: pricing_leaf_project
+      args:
+      - name: scenario
+        type: str
+      returns: dict[str, str]
+  - path: tests/cli/test_verify_sveltekit_pricing_leaf.py
+    artifacts:
+    - kind: test_function
+      name: test_pricing_leaf_project_is_fresh_deterministic_and_rejects_unknown_cases
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pricing_package_binds_the_declared_leaf_and_native_signature
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_locked_ordinary_examples_pass_for_both_thresholds
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_exclusive_threshold_fails_exactly_one_of_302_eligible_prices
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_repaired_prices_clear_the_same_property_without_rewriting_approval
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pricing_reports_stay_leaf_scoped_and_reject_stale_inputs
+      args:
+      - name: tmp_path
+  read:
+  - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+  - tools/semantic_parity.py
+  - manifests/130-02-resolve-typescript-programs.manifest.yaml
+  - manifests/130-05-enforce-typescript-verification.manifest.yaml
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/ts_semantic_compiler.cjs
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/_file_tracking.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/cli/commands/plan.py
+  - maid_runner/cli/commands/_main.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/obligations.py
+  - maid_runner/schemas/manifest.v2.schema.json
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/core/test_evaluate_typescript_properties.py
+  - tests/cli/test_enforce_typescript_verification.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_verify_sveltekit_pricing_leaf.py tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py
+outcome:
+  status: completed
+  summary: Added the five-file NodeNext pricing package and verified all 302 cases. Three ordinary
+    Vitest checks pass for both thresholds while the exclusive threshold violates payable once.
+    Restoring the approved rule gives zero violations.
+  lessons:
+  - lesson_type: test-design
+    summary: Check exact domains and perturb each ordinary example separately to prove the assertions
+      execute.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Fresh emit and source identities changed on repair
+      with byte-identical locks and passing file tracking.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/cli/test_verify_sveltekit_pricing_leaf.py
+    - tests/core/test_evaluate_typescript_properties.py
+    - tests/cli/test_enforce_typescript_verification.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T23:20:26+08:00'

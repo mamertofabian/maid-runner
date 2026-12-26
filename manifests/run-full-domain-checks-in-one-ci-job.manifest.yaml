@@ -1,0 +1,148 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Run the full-size TypeScript checks one at a time in their own CI job
+type: fix
+created: '2026-12-26T06:40:39Z'
+metadata:
+  priority: high
+  tags: [ci, typescript, pytest, reliability]
+description: |
+  Seventeen tests execute all 65,536 cases of a TypeScript contract, some of them
+  several times. One such check takes about 18 seconds on four cores and must
+  finish within its limit of 30 seconds. Hosted runners have four cores and run
+  four pytest workers, so these checks time out there although the code is
+  correct. The pull request jobs repeat them on five machines, which also made
+  the MAID test step take more than an hour.
+
+  List these tests in tests/support/full_domain_tests.txt. The reusable workflow
+  maid-test.yml gets a job for this repository that runs the listed tests on
+  Python 3.12, one at a time, without the switch. It also fails when a listed
+  test is skipped, because most of them skip themselves when Node or Hypothesis
+  is missing and no other job would notice. Its result reaches the CI gate
+  and the release gate through the existing maid-tests job. In this repository
+  the other three jobs set MAID_FULL_DOMAIN_CHECKS to separate, and
+  tests/conftest.py then marks the listed tests as skipped with a reason.
+  Without that value, or without the list, every test runs. Local runs, forks
+  and callers in other repositories therefore keep all checks. No domain, limit
+  or assertion of a listed test changes.
+
+  The accepted cost is that CI no longer runs these seventeen tests on Python 3.10
+  and 3.11. The work happens in Node, and the smaller contracts still run on all
+  three versions.
+
+  The list leaves out the wheel comparison in test_cross_language_handoffs.py. It
+  is of the same size, but it needs prepared wheel profiles and has always been
+  skipped on hosted runners. This change does not alter that.
+
+  .maidrc.yaml approves the fixtures of tests/conftest.py by hash. Those hashes
+  have been out of date since commit 30168393. This change does not touch the
+  fixtures and leaves the approval to its owner.
+
+  Two pinned tests also fail on hosted runners for reasons of their own. The
+  budget test names the Hypothesis version that uv.lock resolves for Python 3.11
+  and later, but Python 3.10 resolves an older one. Name both. The transition
+  test gives all three broken bodies one second, so on a busy machine the body
+  that floods its output can time out first. Keep one second for the endless loop
+  and give the other two the usual six. Both still pass here before and after.
+  Red comes from the new file.
+replaces_test_pins:
+- {owner: 127-02-execute-isolated-state-transitions, path: tests/core/test_execute_isolated_state_transitions.py}
+- {owner: 129-03-separate-semantic-invocation, path: tests/core/test_execute_isolated_state_transitions.py}
+- {owner: 132-03-execute-typescript-transitions, path: tests/core/test_execute_isolated_state_transitions.py}
+- {owner: 135-07-check-typescript-verification-budgets, path: tests/performance/test_typescript_verification_budgets.py}
+temptations:
+- risk: Shrink the domains or raise the 30 second limit until the tests pass.
+  instead: Keep both. They are the approved contract and only the place of execution changes.
+- risk: Skip the checks on hosted runners and call them covered by local runs.
+  instead: Require a CI job that runs every listed test, and fail when a listed test no longer exists.
+- risk: Skip by default and let CI opt in.
+  instead: Run by default. Only the three jobs with a separate job beside them may skip.
+- risk: Retry timed out checks or mark them as expected failures.
+  instead: Give each check the four cores it needs.
+files:
+  scope:
+  - path: tests/support/full_domain_tests.txt
+    reason: The list of tests that the separate job runs and the other jobs skip.
+  - path: .github/workflows/publish.yml
+    reason: Skip the listed tests in the Python version matrix.
+  - path: .github/workflows/maid-validation.yml
+    reason: Skip the listed tests in the validation job of this repository.
+  - path: .github/workflows/maid-test.yml
+    reason: Skip the listed tests in the MAID test job and add the job that runs them.
+  - path: docs/github-actions.md
+    reason: Describe the separate job and how to add a test to it.
+  create:
+  - path: tests/ci/test_full_domain_checks.py
+    artifacts:
+    - {kind: test_function, name: test_listed_checks_are_skipped_only_where_another_job_runs_them, args: [name: tmp_path]}
+    - {kind: test_function, name: test_the_hook_marks_exactly_the_listed_checks, args: [name: monkeypatch]}
+    - {kind: test_function, name: test_missing_list_hides_nothing, args: [name: tmp_path]}
+    - {kind: test_function, name: test_every_listed_check_exists_once}
+    - {kind: test_function, name: test_the_separate_job_fails_when_a_check_fails_or_does_not_run, args: [name: tmp_path]}
+    - {kind: test_function, name: test_one_required_job_runs_the_checks_that_the_other_jobs_skip}
+  edit:
+  - path: tests/conftest.py
+    artifacts:
+    - kind: function
+      name: pytest_collection_modifyitems
+      args: [{name: items, type: 'list[pytest.Item]'}]
+      returns: None
+      description: Skips the listed full-size checks when MAID_FULL_DOMAIN_CHECKS is separate.
+  - path: tests/core/test_execute_isolated_state_transitions.py
+    artifacts:
+    - {kind: test_function, name: test_timeout_output_and_protocol_failures_leave_no_green_evidence, args: [name: tmp_path]}
+  - path: tests/performance/test_typescript_verification_budgets.py
+    artifacts:
+    - {kind: test_function, name: test_seeded_shrink_requires_approved_packet_collection_and_both_roles, args: [name: tmp_path]}
+  read:
+  - .github/workflows/publish.yml
+  - tests/ci/test_website_ci_routing.py
+  - uv.lock
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/ci/test_full_domain_checks.py tests/ci/test_website_ci_routing.py tests/ci/test_github_actions_templates.py tests/ci/test_github_pytest_worker_wiring.py tests/test_conftest_no_sync.py tests/core/test_execute_isolated_state_transitions.py tests/performance/test_typescript_verification_budgets.py
+outcome:
+  status: completed
+  summary: Seventeen full-size TypeScript tests run one at a time in a CI job of their own, which fails
+    when one of them is skipped. The Python matrix, MAID validation and MAID test jobs skip them. Local
+    runs, forks and other repositories run every test as before.
+  lessons:
+  - lesson_type: validation-gap
+    summary: A job that is the only place where a test runs must fail when that test skips itself. Pytest
+      exits 0 when every selected test is skipped.
+    paths: [.github/workflows/maid-test.yml]
+  - lesson_type: validation-gap
+    summary: A passing manifest command does not show that each of its tests ran. The wheel comparison looked
+      like a passing full-size test in the CI report, but had always been skipped there.
+    paths: [tests/support/full_domain_tests.txt]
+  review_notes:
+  - source: maid-plan-review
+    severity: resolved
+    summary: Two rounds. They found that a copied conftest.py without the list would have failed existing
+      tests in CI, and that the new job could pass with every check skipped. Both were fixed before the lock.
+      The hash approvals in .maidrc.yaml were then left out of scope.
+  - source: maid-implementation-review
+    severity: ready
+    summary: The first round found that the listed wheel comparison always skips on hosted runners, which
+      would have failed the new job. Plan revision 3 removed it. A fresh second round found no blockers.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: The red evidence of revision 3 was captured with the hook in tests/conftest.py still present,
+      because it is a test support file. The list and the workflow changes were absent, and four tests failed.
+      The evidence of revision 1 predates the whole implementation. No job pins the Node version.
+  - source: implementation
+    severity: limitation
+    summary: Hosted CI had not run when this was written. The deep profile was not run, at the request of
+      the maintainer.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD]
+    status: passed
+    summary: All 9 stages passed without blocking findings, including the validation command of this manifest.
+  - command: [uv, run, python, -m, pytest, -v, '--durations=0', '@tests/support/full_domain_tests.txt']
+    status: passed
+    summary: On four cores with Python 3.11, before the list was shortened, all 17 remaining tests passed in
+      436 seconds. The step then failed on the skipped wheel comparison, as designed.
+  completed_at: '2026-12-26T07:10:11+00:00'

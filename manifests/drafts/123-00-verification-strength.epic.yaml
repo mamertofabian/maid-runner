@@ -1,0 +1,60 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Enforce independent evidence requirements across profiles and artifacts"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: completed
+  priority: high
+  tags: [verification, rattle, verification-strength]
+description: |
+  Rattle verification roadmap, phase 1. Prerequisite epics: 122.
+  Split each numbered step into a child draft before implementation.
+
+  A strength score could obscure an unmet independent requirement.
+
+  123-01 Add optional verification.require lists at manifest and artifact
+  scope. Accept structural, behavioral, runtime, knockout and property.
+  Reject empty lists, duplicates and unknown kinds. Test strict schema,
+  load/save, generated references, minimum runner support and lock integrity.
+  123-02 Resolve applicable VerifyProfile gates plus manifest and artifact
+  requirements by union. Preserve scope and origin. Schedule each producer
+  once per compatible context even under lighter profiles or report why it
+  cannot run. Property remains unsupported until 125 supplies a backend.
+  123-03 Use one required verdict in verify exit, summary, JSON and failure
+  packets. Only satisfied discharges a requirement. Preserve existing failures
+  and leave optional omissions advisory.
+
+  Acceptance: require runtime globally and add knockout on one function.
+  Handoff must enforce both there. Skip flags, zero eligible targets, stale
+  results, unsupported languages and exhausted limits cannot turn required
+  checks green. Passing properties never clear failed tests. Compare legacy
+  fixtures across profiles for unchanged behavior.
+temptations:
+  - risk: "Replace inherited gates with local overrides."
+    instead: "Union requirements with their origins."
+  - risk: "Treat an absent producer as passing."
+    instead: "Emit unsupported and fail required verification."
+  - risk: "Accept misspelled kinds."
+    instead: "Use a closed enum and negative schema fixtures."
+files:
+  create:
+    - path: manifests/drafts/123-00-verification-strength.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: verification_strength_roadmap
+          of: manifest
+          type: draft epic
+          description: "Enforce independent evidence requirements across profiles and artifacts"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/122-00-verification-obligations.epic.yaml
+    - maid_runner/core/manifest.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/verify_profiles.py
+    - maid_runner/core/result.py
+    - maid_runner/cli/commands/verify.py
+    - maid_runner/schemas/manifest.v2.schema.json
+validate:
+  - uv run maid validate manifests/drafts/123-00-verification-strength.epic.yaml --mode schema --quiet

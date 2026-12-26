@@ -1,0 +1,137 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Report the real exit code when the caller of a supervised command ignores SIGCHLD
+type: fix
+created: '2026-12-24T14:05:51Z'
+metadata:
+  priority: high
+  tags: [process-ownership, test-execution, exit-codes]
+description: |
+  An ignored SIGCHLD survives exec. The command supervisor inherits it, the
+  kernel then reaps the target by itself, and Popen.wait reports 0 for a
+  status it can no longer read. A failing validation command counts as
+  passed. On kernels without per-task children files, an exit with background
+  children or a timeout can turn into exit -2, because cleanup sees a child
+  vanish that it did not reap.
+
+  Restore the default SIGCHLD disposition in the supervisor before it starts
+  or looks for any child. The target inherits the default as well and can
+  read the exit codes of its own children. Do not change the disposition of
+  the calling process, which owns that choice. Preserve deadlines, output
+  limits, escalation, signatures and every other exit code. The supervisor
+  already hands its status over through a file, so the caller does not need
+  a readable exit status of the supervisor itself.
+
+  Commands that run without this supervisor, and other subprocess calls of
+  such a caller, still lose their statuses and are out of scope.
+
+  Red runs each check in a separate caller that ignores SIGCHLD, and runs the
+  supervisor directly with an inherited disposition. The timeout and output
+  limit test may already pass on other kernels. The other tests must be red.
+temptations:
+- risk: Change SIGCHLD in the calling process around each command.
+  instead: Restore it only in the supervisor. The caller may have other children.
+- risk: Treat an unreadable status as a failure and leave the cause in place.
+  instead: Keep the status readable and report the real exit code.
+files:
+  create:
+  - path: tests/core/validation/test_ignored_child_signal.py
+    artifacts:
+    - {kind: test_function, name: test_failed_commands_keep_their_exit_code, args: [name: tmp_path, name: limit]}
+    - {kind: test_function, name: test_commands_killed_by_a_signal_report_the_same_code, args: [name: tmp_path]}
+    - {kind: test_function, name: test_the_supervisor_itself_restores_an_inherited_disposition, args: [name: tmp_path]}
+    - {kind: test_function, name: test_the_caller_ignores_the_signal_while_the_command_runs, args: [name: tmp_path]}
+    - {kind: test_function, name: test_timeouts_and_output_limits_keep_their_own_codes, args: [name: tmp_path]}
+    - {kind: test_function, name: test_commands_can_read_the_exit_codes_of_their_own_children, args: [name: tmp_path]}
+    - {kind: test_function, name: test_background_children_are_still_stopped, args: [name: tmp_path]}
+  edit:
+  - path: maid_runner/core/_test_command_execution.py
+    artifacts:
+    - kind: attribute
+      name: _COMMAND_SUPERVISOR_SOURCE
+      type: str
+      description: Self-contained Linux subreaper supervisor that reads child statuses whatever SIGCHLD disposition it inherits.
+  read:
+  - manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml
+  - manifests/fix-descendant-cleanup-without-proc-children.manifest.yaml
+  - tests/core/validation/test_cleanup_without_proc_children.py
+  - tests/core/validation/test_test_command_execution.py
+validate:
+- uv run python -m pytest -q -n 4 tests/core/validation/test_ignored_child_signal.py tests/core/validation/test_cleanup_without_proc_children.py tests/core/validation/test_test_command_execution.py
+outcome:
+  status: completed
+  summary: Supervised commands report their real exit code when the caller ignores SIGCHLD. The supervisor
+    restores the default disposition before it starts any child, and the caller's own disposition is unchanged.
+  lessons:
+  - lesson_type: implementation-pattern
+    summary: Ignored signals survive exec. A process that must read child statuses has to restore SIGCHLD
+      itself.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready with no blockers.
+  - source: maid-plan-review
+    severity: ready
+    summary: Ready after two rounds of requested changes to the tests and manifest.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: Commands that run outside this supervisor, and other subprocess calls of a caller that ignores
+      SIGCHLD, still lose their statuses. A timeout with bounded output is not covered directly.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - tests/core/validation/test_ignored_child_signal.py
+    - tests/core/validation/test_cleanup_without_proc_children.py
+    - tests/core/validation/test_test_command_execution.py
+    status: passed
+    summary: 37 passed. Red evidence was 8 failed and 29 passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/fix-lost-exit-codes-with-ignored-sigchld.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - fb490b52
+    status: passed
+    summary: Deep verification passed for both follow-up fixes together.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 365 commands passed on this Linux arm64 host with both follow-up fixes.
+  completed_at: '2026-12-24T15:06:38+00:00'

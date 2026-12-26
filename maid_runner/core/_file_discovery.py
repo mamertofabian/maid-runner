@@ -93,9 +93,10 @@ def discover_source_files(
 def _get_git_ignored_files(root: Path) -> set[str] | None:
     """Get files ignored by git. Returns None if git is unavailable."""
     import subprocess
+    from .worktree import _git_run
 
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z"],
             capture_output=True,
             text=True,

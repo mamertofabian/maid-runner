@@ -1,0 +1,304 @@
+{
+  "manifest_path": "manifests/132-02-resolve-typescript-transition-programs.manifest.yaml",
+  "manifest_hash": "sha256-contract:e0f26a6258e5cffc7846ddc960bedb8977f18788144c6e00efa8e7660b6ecf96",
+  "test_hashes": {
+    "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+    "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+    "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+    "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032"
+  },
+  "created_at": "2026-12-23T00:46:48.366487+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:2580595c2211700be770ce706368f4992b596d50c06b30f24a861b561bf3a7aa",
+      "prior_test_hashes": {
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:00a90ec6bf82e857c4bcb20a194172ffcfe1d0a57536a4b8523c7e2f6f31913b"
+      },
+      "revised_at": "2026-12-23T00:47:30.232827+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/132-02-resolve-typescript-transition-programs.manifest.yaml -> manifests/132-02-resolve-typescript-transition-programs.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e0f26a6258e5cffc7846ddc960bedb8977f18788144c6e00efa8e7660b6ecf96",
+      "prior_test_hashes": {
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:00a90ec6bf82e857c4bcb20a194172ffcfe1d0a57536a4b8523c7e2f6f31913b"
+      },
+      "revised_at": "2026-12-23T00:49:12.747491+00:00",
+      "reason": "Exercise withdraw with an asserted Vitest invocation in the structural alias fixture",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e0f26a6258e5cffc7846ddc960bedb8977f18788144c6e00efa8e7660b6ecf96",
+      "prior_test_hashes": {
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:09b58d3fe11b0446769351374d66de99e57bdf0ee457b4e5fd1ae7c7377b0003"
+      },
+      "revised_at": "2026-12-23T00:52:42.676634+00:00",
+      "reason": "Reject getter annotations and captured object references in the TypeScript transition compiler",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T00:53:57.102225+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_typescript_transition_programs.py tests/core/test_resolve_typescript_programs.py tests/core/test_supervise_typescript_cases.py",
+        "exit_code": 1,
+        "output_tail": "            \"Object.defineProperty(account,'extra',{value:account});\",\n        ):\n>           _reject(tmp_path, p, _source(body + \" return true;\"))\n\ntests/core/test_resolve_typescript_transition_programs.py:186: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nroot = PosixPath('/tmp/pytest-of-atomrem/pytest-6064/test_invalid_shapes_and_escape0')\np = PreparedTransition(artifact=ArtifactSpec(kind=<ArtifactKind.FUNCTION: 'function'>, name='withdraw', description=None, ...owner-fixed', path='account.owner'),))), slot_names=('account.balance', 'account.owner', 'amount'), candidate_count=40)\nsource = \"type Account = { balance: number; owner: number };\\nexport function withdraw(account: Account, amount: number): boolean { Object.defineProperty(account,'balance',{get(): any {throw new Error('TRAP')}}); return true; }\\n\"\n\n    def _reject(root, p, source):\n>       with pytest.raises((RuntimeError, OSError, ValueError)):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE any of (<class 'RuntimeError'>, <class 'OSError'>, <class 'ValueError'>)\n\ntests/core/test_resolve_typescript_transition_programs.py:73: Failed\n=========================== short test summary info ============================\nFAILED tests/core/test_resolve_typescript_transition_programs.py::test_invalid_shapes_and_escaped_state_are_unsupported\n1 failed, 27 passed in 74.11s (0:01:14)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:kind=function",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_transition_program:returns=TypeScriptProgram",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_divergent_emit_or_resolution_drift_prevents_binding",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_divergent_emit_or_resolution_drift_prevents_binding:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_divergent_emit_or_resolution_drift_prevents_binding:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_exact_field_order_and_symbol_identity_are_required",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_exact_field_order_and_symbol_identity_are_required:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_exact_field_order_and_symbol_identity_are_required:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_hidden_and_symbol_key_fixtures_require_exact_intrinsic_bindings",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_hidden_and_symbol_key_fixtures_require_exact_intrinsic_bindings:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_hidden_and_symbol_key_fixtures_require_exact_intrinsic_bindings:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_invalid_shapes_and_escaped_state_are_unsupported",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_invalid_shapes_and_escaped_state_are_unsupported:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_invalid_shapes_and_escaped_state_are_unsupported:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_mutation_rebinding_and_descriptor_fixtures_compile_without_execution",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_mutation_rebinding_and_descriptor_fixtures_compile_without_execution:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_mutation_rebinding_and_descriptor_fixtures_compile_without_execution:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_numeric_return_variants_bind_without_loosening_declared_types",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_numeric_return_variants_bind_without_loosening_declared_types:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_numeric_return_variants_bind_without_loosening_declared_types:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_scalar_profile_and_wrong_program_reuse_remain_closed",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_scalar_profile_and_wrong_program_reuse_remain_closed:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_scalar_profile_and_wrong_program_reuse_remain_closed:kind=test_function",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_withdrawal_alias_resolves_to_the_single_named_export",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_withdrawal_alias_resolves_to_the_single_named_export:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_transition_programs.py:test_withdrawal_alias_resolves_to_the_single_named_export:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_resolve_typescript_transition_programs.py"
+      ],
+      "edit": [
+        "maid_runner/core/typescript_program.py"
+      ],
+      "read": [
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/validators/_typescript_implementation.py",
+        "maid_runner/validators/typescript.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tests/core/test_resolve_typescript_programs.py",
+        "tests/core/test_supervise_typescript_cases.py"
+      ],
+      "scope": [
+        "maid_runner/core/ts_semantic_compiler.cjs"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_resolve_typescript_transition_programs.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_withdrawal_alias_resolves_to_the_single_named_export",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_exact_field_order_and_symbol_identity_are_required",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mutation_rebinding_and_descriptor_fixtures_compile_without_execution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_shapes_and_escaped_state_are_unsupported",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scalar_profile_and_wrong_program_reuse_remain_closed",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_divergent_emit_or_resolution_drift_prevents_binding",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_numeric_return_variants_bind_without_loosening_declared_types",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_and_symbol_key_fixtures_require_exact_intrinsic_bindings",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/typescript_program.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "resolve_typescript_transition_program",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TypeScriptProgram"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_declare_typescript_transitions.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/validators/typescript.py",
+        "maid_runner/validators/_typescript_implementation.py",
+        "package.json",
+        "package-lock.json",
+        "tests/core/test_resolve_typescript_programs.py",
+        "tests/core/test_supervise_typescript_cases.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/ts_semantic_compiler.cjs",
+          "reason": "Check the local alias, supported mutation syntax, resolved symbols and corresponding emitted leaf under a separate request profile."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_typescript_transitions.py",
+      "tests/core/test_resolve_typescript_programs.py",
+      "tests/core/test_resolve_typescript_transition_programs.py",
+      "tests/core/test_supervise_typescript_cases.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_typescript_transition_programs.py tests/core/test_resolve_typescript_programs.py tests/core/test_supervise_typescript_cases.py"
+    ],
+    "acceptance_commands": []
+  }
+}

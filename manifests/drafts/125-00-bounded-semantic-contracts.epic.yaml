@@ -1,0 +1,73 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Check Python postconditions exhaustively over explicit finite domains"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: completed
+  priority: medium
+  tags: [verification, rattle, bounded-semantic-contracts]
+description: |
+  Rattle verification roadmap, phase 2. Prerequisite epics: 123, 124.
+  Split each numbered step into a child draft before implementation.
+
+  Enumeration can cover a small finite domain completely and deterministically
+  without a theorem prover. Limit initial support to trusted project code,
+  pure synchronous Python functions and exact integer or boolean values.
+
+  125-01 Add strict artifact contract.requires and nonempty contract.ensures.
+  Require explicit finite bounds for each integer and both boolean values by
+  default. Define stable property IDs, parameter binding and canonical digest.
+  Cover load/save, generated schema docs, lock and freshness invalidation.
+  125-02 Parse a restricted grammar of bound names, result in postconditions,
+  integer and boolean literals, comparisons, boolean logic and bounded integer
+  arithmetic. Reject calls, attribute access, imports and unknown names before
+  execution. Cap expression depth, integer size and Cartesian product.
+  125-03 Enumerate ascending values in declared parameter order, filter by requires, then run
+  in a supervised worker with time and output limits. Record eligible, excluded,
+  checked and violating tuples separately from per-property failures. Exceptions
+  on eligible inputs fail. Empty eligible sets, limits or interrupted execution
+  cannot satisfy exhaustive checks. Workers contain failures but offer no
+  security sandbox. Never import targets during schema validation.
+  125-04 Wire each declared postcondition as required property evidence in
+  verify. Report method, bounds, counts and first failing tuple per rule with
+  assumption links. Missing contracts cannot discharge required property checks.
+
+  Acceptance: for a,b in 0..255 require result >= a, result >= b and
+  (result == a or result == b). Returning zero whenever a == 42 and max(a,b)
+  otherwise yields 256 violating tuples and 65,280 passes, including failure
+  at (42,10). In an end-to-end verify fixture, use behavioral examples that
+  exercise both argument orderings but omit 42. Confirm structural, behavioral,
+  runtime and knockout gates all pass on the faulty implementation. Adding
+  required semantic verification alone changes overall PASS to FAIL. Repair
+  only the function and require all gates and all 65,536 tuples to pass.
+  Exercise vacuous filters, malicious expressions, exceptions and budget exhaustion separately.
+temptations:
+  - risk: "Evaluate manifest text as Python."
+    instead: "Interpret only allowlisted typed operations under limits."
+  - risk: "Claim universal correctness."
+    instead: "Show the exact checked domain and method."
+  - risk: "Stop at the first failure and report full totals."
+    instead: "Finish enumeration or label counts partial."
+files:
+  create:
+    - path: manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: bounded_semantic_contracts_roadmap
+          of: manifest
+          type: draft epic
+          description: "Check Python postconditions exhaustively over explicit finite domains"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/123-00-verification-strength.epic.yaml
+    - manifests/drafts/124-00-trust-boundaries.epic.yaml
+    - maid_runner/core/manifest.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/core/verify_profiles.py
+    - maid_runner/cli/commands/verify.py
+    - maid_runner/schemas/manifest.v2.schema.json
+validate:
+  - uv run maid validate manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml --mode schema --quiet

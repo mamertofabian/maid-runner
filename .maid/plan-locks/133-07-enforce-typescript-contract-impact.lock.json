@@ -1,0 +1,421 @@
+{
+  "manifest_path": "manifests/133-07-enforce-typescript-contract-impact.manifest.yaml",
+  "manifest_hash": "sha256-contract:0a98ddcabab6b94a8339e75ae6a3b7676a38c0fa53965a51ba95e74a03d4f06b",
+  "test_hashes": {
+    "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+    "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+    "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+    "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+    "tests/cli/test_obligations_report_freshness.py": "sha256-pyast:v2:48ca75240d35be5af8170432dfae94118c782f8a4df41e31b34b785b2ef03643",
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0",
+    "tests/cli/test_verify_task_scoped_tests_stage.py": "sha256-pyast:v2:e71c53de033945ffd77faaaf9573c3da1f812907e4800bfc0a5aceee75e50a54",
+    "tests/cli/test_verify_plan_lock_scope_cmd.py": "sha256-pyast:v2:236f28116c03bde9a9f78f62c8a3e2c8580529729126d0496a1b05e799c261fc",
+    "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23"
+  },
+  "created_at": "2026-12-23T08:03:55.600314+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:84f511b4ff4a982aa53b75e61c6eab70298e04c8182393ad241177afc0ddafd5",
+      "prior_test_hashes": {
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:0a31620a9ac93b5a3231f7326bf8f010f9d1b5aaf09c1cb11cdfb444dabdd811",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/cli/test_obligations_report_freshness.py": "sha256-pyast:v2:48ca75240d35be5af8170432dfae94118c782f8a4df41e31b34b785b2ef03643",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0",
+        "tests/cli/test_verify_task_scoped_tests_stage.py": "sha256-pyast:v2:e71c53de033945ffd77faaaf9573c3da1f812907e4800bfc0a5aceee75e50a54",
+        "tests/cli/test_verify_plan_lock_scope_cmd.py": "sha256-pyast:v2:236f28116c03bde9a9f78f62c8a3e2c8580529729126d0496a1b05e799c261fc",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:0fdd2ee6479887d8f94b7339bd9b6261a1a2f7c520c5d365e5d2d5955d4ae454"
+      },
+      "revised_at": "2026-12-23T08:08:29.587958+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/133-07-enforce-typescript-contract-impact.manifest.yaml -> manifests/133-07-enforce-typescript-contract-impact.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:0a98ddcabab6b94a8339e75ae6a3b7676a38c0fa53965a51ba95e74a03d4f06b",
+      "prior_test_hashes": {
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/cli/test_obligations_report_freshness.py": "sha256-pyast:v2:48ca75240d35be5af8170432dfae94118c782f8a4df41e31b34b785b2ef03643",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0",
+        "tests/cli/test_verify_task_scoped_tests_stage.py": "sha256-pyast:v2:e71c53de033945ffd77faaaf9573c3da1f812907e4800bfc0a5aceee75e50a54",
+        "tests/cli/test_verify_plan_lock_scope_cmd.py": "sha256-pyast:v2:236f28116c03bde9a9f78f62c8a3e2c8580529729126d0496a1b05e799c261fc",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:0fdd2ee6479887d8f94b7339bd9b6261a1a2f7c520c5d365e5d2d5955d4ae454"
+      },
+      "revised_at": "2026-12-23T08:22:05.714418+00:00",
+      "reason": "Guard whole-project verification freshness across both precise and formatting-only TypeScript runs including plan locks and non-graph worktree files",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:0a98ddcabab6b94a8339e75ae6a3b7676a38c0fa53965a51ba95e74a03d4f06b",
+      "prior_test_hashes": {
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/cli/test_obligations_report_freshness.py": "sha256-pyast:v2:48ca75240d35be5af8170432dfae94118c782f8a4df41e31b34b785b2ef03643",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0",
+        "tests/cli/test_verify_task_scoped_tests_stage.py": "sha256-pyast:v2:e71c53de033945ffd77faaaf9573c3da1f812907e4800bfc0a5aceee75e50a54",
+        "tests/cli/test_verify_plan_lock_scope_cmd.py": "sha256-pyast:v2:236f28116c03bde9a9f78f62c8a3e2c8580529729126d0496a1b05e799c261fc",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:151be02ac7ed6dc53a1949b3c80f7e9f57f1d95cac212d33a03aafbf4014567c"
+      },
+      "revised_at": "2026-12-23T08:31:52.606736+00:00",
+      "reason": "Require two decoded TypeScript graph sides for version 11 and support the default local MAID Unix socket during handoff and inspection",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T08:34:47.411937+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_generate_typescript_property_evidence.py tests/core/test_compare_semantic_contracts.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_obligations_report_freshness.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py tests/cli/test_verify_task_scoped_tests_stage.py tests/cli/test_verify_plan_lock_scope_cmd.py",
+        "exit_code": 1,
+        "output_tail": "E                 \"requirement\": \"Run-wide coherence\",\nE                 \"required\": true,\nE                 \"evidence_kind\": \"stage\",\nE                 \"status\": \"satisfied\",\nE                 \"source\": \"coherence\",\nE                 \"diagnostic\": null,\nE                 \"origins\": []\nE               },\nE               {\nE                 \"obligation_id\": \"v1:6b4d244384fbd3543e958dcffcffeb82c65b2ee48c0b86c9784015e8622ad54b\",\nE                 \"scope\": \"artifact\",\nE                 \"rule\": \"coverage\",\nE            \nE       assert 0 == 2\n\ntests/cli/test_enforce_typescript_contract_impact.py:35: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_enforce_typescript_contract_impact.py::test_v11_saved_graph_reconstructs_selection_without_starting_node\nFAILED tests/cli/test_enforce_typescript_contract_impact.py::test_historical_v7_to_v10_and_python_only_paths_keep_their_behavior\n2 failed, 132 passed in 168.68s (0:02:48)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_acceptance_dependencies_never_replace_required_validate_results",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_acceptance_dependencies_never_replace_required_validate_results:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_acceptance_dependencies_never_replace_required_validate_results:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_assess_preserves_command_and_reports_exact_candidates_without_running_project_code",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_assess_preserves_command_and_reports_exact_candidates_without_running_project_code:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_assess_preserves_command_and_reports_exact_candidates_without_running_project_code:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_behavioral_only_provider_without_semantic_checks_binds_the_precise_report",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_behavioral_only_provider_without_semantic_checks_binds_the_precise_report:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_behavioral_only_provider_without_semantic_checks_binds_the_precise_report:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_full_and_changed_scope_checks_remain_independent_of_impact",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_full_and_changed_scope_checks_remain_independent_of_impact:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_full_and_changed_scope_checks_remain_independent_of_impact:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_historical_v7_to_v10_and_python_only_paths_keep_their_behavior",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_historical_v7_to_v10_and_python_only_paths_keep_their_behavior:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_historical_v7_to_v10_and_python_only_paths_keep_their_behavior:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_missing_baselines_incomplete_graphs_and_midrun_drift_block_or_widen",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_missing_baselines_incomplete_graphs_and_midrun_drift_block_or_widen:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_missing_baselines_incomplete_graphs_and_midrun_drift_block_or_widen:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_printed_verify_and_handoff_block_an_unchanged_failing_transitive_owner",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_printed_verify_and_handoff_block_an_unchanged_failing_transitive_owner:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_printed_verify_and_handoff_block_an_unchanged_failing_transitive_owner:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_prior_full_scope_without_pinned_tools_never_requires_node_on_inspection",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_prior_full_scope_without_pinned_tools_never_requires_node_on_inspection:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_prior_full_scope_without_pinned_tools_never_requires_node_on_inspection:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_resealed_reports_cannot_drop_changed_owners_outside_impact_or_switch_scope",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_resealed_reports_cannot_drop_changed_owners_outside_impact_or_switch_scope:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_resealed_reports_cannot_drop_changed_owners_outside_impact_or_switch_scope:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_shared_commands_and_multiple_policies_retain_owner_attribution",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_shared_commands_and_multiple_policies_retain_owner_attribution:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_shared_commands_and_multiple_policies_retain_owner_attribution:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_stale_or_inconsistent_reports_cannot_authorize_live_verification",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_stale_or_inconsistent_reports_cannot_authorize_live_verification:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_stale_or_inconsistent_reports_cannot_authorize_live_verification:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_unsupported_required_producers_and_missing_evidence_cannot_pass",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_unsupported_required_producers_and_missing_evidence_cannot_pass:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_unsupported_required_producers_and_missing_evidence_cannot_pass:kind=test_function",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_v11_saved_graph_reconstructs_selection_without_starting_node",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_v11_saved_graph_reconstructs_selection_without_starting_node:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_contract_impact.py:test_v11_saved_graph_reconstructs_selection_without_starting_node:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_enforce_typescript_contract_impact.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/_vitest_command_normalization.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/verify_summary.py",
+        "maid_runner/core/worktree.py",
+        "manifests/128-03-enforce-contract-impact.manifest.yaml",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "tests/cli/test_enforce_contract_impact.py",
+        "tests/cli/test_enforce_typescript_transitions.py",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/cli/test_obligations_report_freshness.py",
+        "tests/cli/test_verify_plan_lock_scope_cmd.py",
+        "tests/cli/test_verify_task_scoped_tests_stage.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_generate_typescript_property_evidence.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_trace_typescript_contract_impact.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/verification_requirements.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_enforce_typescript_contract_impact.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_assess_preserves_command_and_reports_exact_candidates_without_running_project_code",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_printed_verify_and_handoff_block_an_unchanged_failing_transitive_owner",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shared_commands_and_multiple_policies_retain_owner_attribution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_full_and_changed_scope_checks_remain_independent_of_impact",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_baselines_incomplete_graphs_and_midrun_drift_block_or_widen",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_v11_saved_graph_reconstructs_selection_without_starting_node",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_or_inconsistent_reports_cannot_authorize_live_verification",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_historical_v7_to_v10_and_python_only_paths_keep_their_behavior",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsupported_required_producers_and_missing_evidence_cannot_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_behavioral_only_provider_without_semantic_checks_binds_the_precise_report",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prior_full_scope_without_pinned_tools_never_requires_node_on_inspection",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_resealed_reports_cannot_drop_changed_owners_outside_impact_or_switch_scope",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_acceptance_dependencies_never_replace_required_validate_results",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/cli/commands/_main.py",
+        "tests/core/test_generate_typescript_property_evidence.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_trace_typescript_contract_impact.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/_vitest_command_normalization.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/verify_summary.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/cli/commands/assess.py",
+        "manifests/128-03-enforce-contract-impact.manifest.yaml",
+        "tests/cli/test_enforce_contract_impact.py",
+        "tests/cli/test_obligations_report_freshness.py",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/cli/test_enforce_typescript_transitions.py",
+        "tests/cli/test_verify_task_scoped_tests_stage.py",
+        "tests/cli/test_verify_plan_lock_scope_cmd.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/change_assessment.py",
+          "reason": "Activate the authoritative TS graph path and carry the same pinned comparison through live calls."
+        },
+        {
+          "path": "maid_runner/core/contract_impact.py",
+          "reason": "Expose private per-invocation resolution facts to verification capture and validate historical inputs separately from live authority."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Carry expanded selection, source identities, command execution and drift checks through the existing verify path."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Bind v11 graph facts to the existing report, rederive historical scope passively and preserve legacy decoding."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Identify candidate paths and fallback reasons without leaking source, compiler or fixture data."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Ensure active TS owners enter effective policy and trust selection before execution and reconciliation."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_contract_impact.py",
+      "tests/cli/test_enforce_typescript_contract_impact.py",
+      "tests/cli/test_enforce_typescript_transitions.py",
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/cli/test_obligations_report_freshness.py",
+      "tests/cli/test_verify_plan_lock_scope_cmd.py",
+      "tests/cli/test_verify_task_scoped_tests_stage.py",
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_generate_typescript_property_evidence.py",
+      "tests/core/test_inventory_typescript_impact_inputs.py",
+      "tests/core/test_resolve_typescript_impact_imports.py",
+      "tests/core/test_trace_typescript_contract_impact.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_generate_typescript_property_evidence.py tests/core/test_compare_semantic_contracts.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_obligations_report_freshness.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py tests/cli/test_verify_task_scoped_tests_stage.py tests/cli/test_verify_plan_lock_scope_cmd.py"
+    ],
+    "acceptance_commands": []
+  }
+}

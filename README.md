@@ -176,13 +176,17 @@ section in `AGENTS.md`.
 
 ## CLI Reference
 
+See [semantic verification](docs/semantic-verification.md) for examples of requirements, trust assumptions, exhaustive and generated checks, state transitions, replay and dependent verification.
+
 | Command | Purpose | Key Options |
 |---------|---------|-------------|
 | `maid validate [manifest]` | Validate manifest against code | `--mode schema\|behavioral\|implementation`, `--artifact-coverage`, `--no-chain`, `--coherence`, `--file-tracking`, `--worktree-scope`, `--changed-scope`, `--json`, `--packet [path]`, `--watch`, `--watch-all` |
 | `maid validators` | List discovered validator records for auditability | `--json` |
-| `maid test` | Run validation commands from manifests | `--manifest <path>`, `--jobs N`, `--watch`, `--watch-all`, `--fail-fast`, `--json` |
+| `maid test` | Run validation commands from manifests | `--manifest <path>`, `--jobs N`, `--command-timeout SECONDS`, `--watch`, `--watch-all`, `--fail-fast`, `--json` |
 | `maid pgtap -- <psql arguments>` | Run a file-backed pgTAP script with MAID-safe red-phase exit semantics | Requires `-f`/`--file`; forces `ON_ERROR_STOP=1`; explicit pgTAP assertion failures exit 1 and infrastructure/setup failures exit 2 |
-| `maid verify` | Run the combined done gate | `--profile handoff\|pre-commit\|agent-retry\|deep`, `--summary`, `--strict`, `--advisory`, `--file-tracking-scope repository\|task`, `--plan-lock-scope repository\|task`, `--artifact-coverage`, `--knockout`, `--knockout-limit N`, `--knockout-allow-dirty`, `--require-plan-lock`, `--require-red-evidence`, `--worktree-scope`, `--changed-scope`, `--no-changed-scope`, `--since`, `--base-ref`, `--test-jobs N`, `--json`, `--packet [path]` |
+| `maid verify` | Run the combined done gate | `--profile handoff\|pre-commit\|agent-retry\|deep`, `--summary`, `--obligations <manifest>`, `--strict`, `--advisory`, `--file-tracking-scope repository\|task`, `--plan-lock-scope repository\|task`, `--artifact-coverage`, `--knockout`, `--knockout-limit N`, `--knockout-allow-dirty`, `--require-plan-lock`, `--require-red-evidence`, `--worktree-scope`, `--changed-scope`, `--no-changed-scope`, `--since`, `--base-ref`, `--test-jobs N`, `--test-command-timeout SECONDS`, `--json`, `--packet [path]` |
+| `maid obligations <manifest>` | Inspect obligations or a saved verification summary | `--manifest-dir`, `--report <path>`, `--json` |
+| `maid replay <counterexample_id>` | Recheck a recorded failure against trusted local code | `--packet <path>`, `--json` |
 | `maid assess` | Recommend an advisory verify profile from deterministic change signals | `--since`, `--base-ref`, `--json` |
 | `maid plan lock\|revise\|status <manifest>` | Tamper-evident plan locks over a manifest and its behavioral tests | `--legacy-baseline --reason` (tracked legacy lock), `--reason` (revise), `--stash-implementation`, `--preserve-red-evidence`, `--json` (status), `--project-root` |
 | `maid task start\|stop\|status` | Manage the active task manifest pointer in `.maid/active-manifest` | `start <manifest-path>`, `status --json` |

@@ -441,3 +441,75 @@ def _module_entry_file(
             return path, importer_module
 
     return None
+
+
+def _colliding_module(path, root, declared):
+    """Check only the declared stem. Preserve ordinary module IDs and precedence."""
+    if not path.endswith(_TS_PATH_SUFFIXES):
+        return False
+    stem = ts_file_to_module_path(path, root)
+
+    def present(ext):
+        other = stem + ext
+        return other in declared or (root / other).is_file()
+
+    if not any(present(ext) for ext in (".svelte", *_SVELTE_STATE_EXTENSIONS)):
+        return False
+    return sum(present(ext) for ext in _TS_PATH_SUFFIXES) > 1
+
+
+def _physical_import(spec, importer, root, declared):
+    from ._tsconfig_paths import (
+        load_tsconfig,
+        _physical_candidates,
+        _best_paths_alias_match,
+        _compiler_base_url,
+    )
+
+    if spec.startswith(("./", "../")):
+        candidates = [root / Path(importer).parent / spec]
+    else:
+        options = (load_tsconfig(root) or {}).get("compilerOptions", {})
+        if not isinstance(options, dict):
+            return None
+        paths = options.get("paths")
+        match = (
+            _best_paths_alias_match(spec, paths) if isinstance(paths, dict) else None
+        )
+        base = _compiler_base_url(root, options)
+        candidates = []
+        if match:
+            _, capture, targets = match
+            candidates = [base / value.replace("*", capture) for value in targets]
+        # Match the ordinary resolver's order. An ambiguous candidate
+        # below still stops lookup before this fallback can get credit.
+        if isinstance(options.get("baseUrl"), str):
+            candidates.append(base / spec)
+    directory = root.resolve()
+    for index, candidate in enumerate(candidates):
+        try:
+            absolute = candidate.resolve()
+            external = not absolute.is_relative_to(directory)
+            if external and index + 1 == len(candidates):
+                return None
+            rel = (absolute if external else absolute.relative_to(directory)).as_posix()
+            for group in _physical_candidates(rel):
+                matches = []
+                for path in group:
+                    if not external and path in declared:
+                        matches.append(path)
+                        continue
+                    try:
+                        (directory / path).lstat()
+                    except FileNotFoundError:
+                        continue
+                    # Never read external contents. Only a proven absence
+                    # permits lookup to proceed to the next local mapping.
+                    if external or not (directory / path).is_file():
+                        return None
+                    matches.append(path)
+                if matches:
+                    return matches[0] if len(matches) == 1 else None
+        except (OSError, ValueError, RuntimeError):
+            return None
+    return None

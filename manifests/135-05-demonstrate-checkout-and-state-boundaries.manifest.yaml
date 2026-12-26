@@ -1,0 +1,186 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Show the difference between a discount amount, a payable price and a state transition
+type: feature
+created: '2026-12-24T00:45:52Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - integration
+description: |
+  Covers parent 135-03 after 135-01 and 135-03. Add a checkout-only
+  discount_project(scenario: str) -> dict[str, str] to the same fixture
+  tool. Return independent maps for correct and exclusive. Reject unknown
+  names with ValueError. Use a standalone NodeNext TS leaf with an ordinary
+  local Vitest command and a schema v2 contract. Keep package setup outside
+  the factory. No public additions to the shipped runner.
+
+  Use a synchronous named discount(subtotal: number, member: boolean)
+  returning number. The amount is 10 for members with subtotal >= 100,
+  otherwise 0. Use 0 through 150 inclusive and both booleans, no filter,
+  one named exhaustive rule and no witness disclosure. The exclusive
+  mutation changes >= to >. Exercise (99,true), (101,true) and (100,false)
+  in real ordinary tests while reserving (100,true) for semantic detection.
+  Capture a genuine ordinary assertion failure for the plan lock first.
+  Require 302 checked, one distinct violation and a blocked verdict despite
+  passing examples. Identify (100,true) independently via the ordered
+  native Node grid and integer oracle. Do not infer an input identity
+  from redacted MAID counts. Repair only source and require 302
+  passes with the same lock and test hashes.
+
+  Publish an executable reference section. Verify actual outputs for all
+  pairs against an independent oracle and relate them to the 134 payable
+  price by subtotal minus discount. Preserve the separate price project,
+  its approved five inputs and its real application gate. Show how a
+  correct standalone price can coexist with a Kit-only failure. Reuse
+  the original Kit build comparison and withdrawal recipes. Do not copy
+  their implemented runners, tests or outputs as new evidence.
+
+  For the TS withdrawal verify 40 candidates, 28 excluded and 12 checked,
+  including six owner-fixed failures on the original faulty source even
+  though the return succeeds. Replay a single repaired case, show five
+  remaining failures and then a fully repaired run with zero. Keep the
+  automatic shape rules independent. Confirm that a component or rune
+  declaration cannot substitute for a TS leaf, and that the actual Kit
+  consumer blocks on app-only divergence. Never infer DOM, lifecycle or
+  general SSR behavior from these checks.
+
+  Red begins with the missing discount factory and reference section.
+  Invoke the new factory inside collected tests. Run the existing pinned
+  withdrawal and Kit controls as well as the new examples with provisioned
+  tools. Check the actual counters, stage failures and recovery, not just
+  the presence of sample text. Build the reference with warnings as errors.
+temptations:
+- risk: Reuse payable price as the discount amount.
+  instead: Evaluate the amount independently and compare payable plus discount to subtotal for all 302 cases.
+- risk: Hide a threshold miss with an example-test failure.
+  instead: Keep the threshold outside the ordinary checks, prove they run and change only the operator.
+- risk: Substitute a return value or standalone utility for the required app check.
+  instead: Observe owner preservation separately and require the real failing and repaired Kit builds.
+files:
+  create:
+  - path: tests/docs/test_checkout_and_state_boundaries.py
+    artifacts:
+    - kind: test_function
+      name: test_discount_project_returns_fresh_bounded_inputs_and_rejects_unknown_scenarios
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_ordinary_examples_pass_but_exclusive_threshold_fails_only_for_member_100
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_all_302_repaired_amounts_match_the_oracle_and_complement_the_price
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_published_checkout_runs_without_repinning_the_ordinary_tests
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_withdrawal_preservation_and_kit_consumer_have_independent_negative_controls
+      args:
+      - name: tmp_path
+  edit:
+  - path: tools/semantic_parity.py
+    artifacts:
+    - kind: function
+      name: discount_project
+      args:
+      - name: scenario
+        type: str
+      returns: dict[str, str]
+  scope:
+  - path: docs/reference/examples.rst
+    reason: Publish the runnable discount and links to the distinct withdrawal and Kit verification steps.
+  - path: docs/semantic-verification.md
+    reason: Explain the evidence boundaries and link the executable examples.
+  read:
+  - maid_runner/core/manifest.py
+  - tests/core/test_bound_svelte_semantic_targets.py
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/sveltekit_pricing.py
+  - manifests/132-06-replay-typescript-transitions.manifest.yaml
+  - manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml
+  - manifests/134-06-document-sveltekit-verification-boundaries.manifest.yaml
+  - docs/reference/index.rst
+  - docs/reference/conf.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_transition_evidence.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/replay.py
+  - tests/fixtures/sveltekit-pricing/package.json
+  - tests/fixtures/sveltekit-pricing/package-lock.json
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/cli/test_replay_typescript_transitions.py
+  - tests/docs/test_document_sveltekit_verification_boundaries.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_checkout_and_state_boundaries.py tests/cli/test_replay_typescript_transitions.py tests/docs/test_document_sveltekit_verification_boundaries.py tests/core/test_bound_svelte_semantic_targets.py
+outcome:
+  status: completed
+  summary: Executed the two discount projects. A single threshold error escaped all three examples,
+    failed one of 302 cases and disappeared on source repair. The separate withdrawal and Kit exercises
+    also passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Compare all native amounts with the independent price grid. The redacted count alone
+      cannot locate the faulty pair.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Independent Node comparison identified only member 100. The state control
+      reproduced six, five and zero preservation failures.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/docs/test_checkout_and_state_boundaries.py
+    - tests/cli/test_replay_typescript_transitions.py
+    - tests/docs/test_document_sveltekit_verification_boundaries.py
+    - tests/core/test_bound_svelte_semantic_targets.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-05-demonstrate-checkout-and-state-boundaries.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - sphinx-build
+    - -E
+    - -W
+    - -b
+    - html
+    - /tmp/epic135/build/docs/reference
+    - /tmp/epic135/build/site
+    status: passed
+    summary: Reference built from a fresh copy without warnings.
+  completed_at: '2026-12-24T08:55:38+08:00'

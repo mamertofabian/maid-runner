@@ -1,0 +1,202 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Compare source and installed handoffs across Python, TypeScript, mixed and SvelteKit projects
+type: feature
+created: '2026-12-24T00:34:56Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: high
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - integration
+description: |
+  Completes parent deliverable 135-01 after child drafts 135-01 and 135-02.
+  Use the proven source and installed entry points in separate disposable
+  roots. Share identical fixture inputs, flags and local dependencies.
+  Record versions, exit codes and redacted normalized observations. Require
+  an expected result per lane before comparing the two runners. Never
+  transfer packets, plan locks or report provenance between environments.
+
+  Add mixed_parity_project() -> dict[str, str] to the checkout fixture tool.
+  Compose a small exact-domain Python and TS pair with a common function
+  name, distinct source, manifest and test paths, native argument types
+  and a scoped assumption on one owner. Keep the TS target import-free
+  under its NodeNext profile. No overlap, cached observations or approved
+  locks in the returned text. Use independent real red tests for approval.
+  Retain the existing single-language projects and pins.
+
+  For each runner cover a Node-free Python fixture, TS-only leaf, mixed
+  owners and the installed 134 Kit fixture with its separate standalone
+  approval. Include a no-contract control and a legacy raw-hash lock from a
+  disposable copy of the existing 062-05 manifest, lock and exact test bytes.
+  Check plan status before and after a formatting edit there. Contrast with
+  a newly locked canonical plan, where a substantive property or pin edit
+  must still invalidate approval. Do not convert legacy acceptance into red
+  evidence. Use a separate real Git baseline for assessment and handoff.
+
+  Run assess --since HEAD, its exact recommendation and an explicit handoff
+  with lock and red enforcement on applicable Git fixtures. Check text,
+  JSON, obligations, required IDs, per-owner provenance, trust scope and
+  stage status with one failing owner and both passing. Distinguish pending
+  fail-fast work from a legitimate out-of-scope skip. A shared name,
+  passing test stream or successful independent owner cannot cover a
+  missing row. Check failure packet and approved single-case replay from
+  the producing runner, passive historical inspection and stale rejection.
+  Do not compare machine-local digests across isolated installations as if
+  they were portable. Validate their local binding before normalization.
+
+  Exercise runtime and knockout as separate TS requirements using a
+  passing property and green ordinary tests. Require the unsupported
+  coverage or knockout row and a nonzero exit for each. Keep a working
+  Python producer control. No TS producer development in this child.
+  The Kit app must widen to both owners, fail independently of a green
+  leaf on the divergent helper and pass after its authorized repair.
+  Exercise the packaged compiler bridge on the supported 133 TS-only
+  graph with six selected owners and a disconnected seventh, then remove
+  a prerequisite and require widening or blocking. Check v11 only for
+  the precise graph. No component semantic claim.
+
+  Red starts with the absent mixed factory in a collected test. Reuse
+  checkout-only fixture setup outside installed runner processes. Keep
+  fast controls in ordinary validation. Live source and wheel runs are
+  mandatory for the Outcome, including the installed Kit comparison.
+  Do not treat unavailable optional tooling as conformance.
+temptations:
+- risk: Compare two equally incorrect summaries.
+  instead: Assert the expected owners, independent trust and status of every mandatory gate before comparing distributions.
+- risk: Mask an unsupported TS requirement behind another failure.
+  instead: Enable runtime and knockout separately after the ordinary and property controls pass.
+- risk: Pass fixture setup as evidence of installed behavior.
+  instead: Record the actual isolated runner origin and observe the Kit consumer and graph bridge executing.
+files:
+  create:
+  - path: tests/integration/test_cross_language_handoffs.py
+    artifacts:
+    - kind: test_function
+      name: test_mixed_parity_project_keeps_same_name_owners_and_tests_distinct
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_source_and_wheel_agree_on_single_language_and_plain_handoffs
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_legacy_byte_lock_and_current_contract_lock_keep_distinct_approval_rules
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_failure_preserves_scoped_trust_obligations_and_replay
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pending_and_out_of_scope_evidence_remain_distinct
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_typescript_runtime_and_knockout_block_independently_with_green_examples
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_installed_bridge_selects_six_candidates_and_widens_without_tools
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_kit_consumer_gate_remains_independent_of_the_verified_leaf
+      args:
+      - name: tmp_path
+  edit:
+  - path: tools/semantic_parity.py
+    artifacts:
+    - kind: function
+      name: mixed_parity_project
+      args: []
+      returns: dict[str, str]
+  read:
+  - tests/cli/test_verify_sveltekit_pricing_leaf.py
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/integration/test_semantic_installation_profiles.py
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/check_semantic_installation.py
+  - tools/sveltekit_pricing.py
+  - docs/semantic-verification.md
+  - docs/agent-retry-protocol.md
+  - pyproject.toml
+  - uv.lock
+  - package.json
+  - package-lock.json
+  - tests/fixtures/sveltekit-pricing/package.json
+  - tests/fixtures/sveltekit-pricing/package-lock.json
+  - manifests/062-05-consume-strict-delta-migration-debt.manifest.yaml
+  - .maid/plan-locks/062-05-consume-strict-delta-migration-debt.lock.json
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/requirement_verdict.py
+  - maid_runner/core/trust_boundaries.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/artifact_coverage.py
+  - maid_runner/core/knockout.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/obligations.py
+  - maid_runner/cli/commands/replay.py
+  - tests/test_strict_coverage_migration_docs.py
+  - tests/cli/test_enforce_typescript_contract_impact.py
+  - tests/cli/test_enforce_sveltekit_consumer_handoff.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_cross_language_handoffs.py tests/test_strict_coverage_migration_docs.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/integration/test_semantic_installation_profiles.py tests/core/test_compare_semantic_contracts.py tests/cli/test_verify_sveltekit_pricing_leaf.py
+outcome:
+  status: completed
+  summary: Compared the checkout and full wheel in distinct projects. Both reproduced the scoped
+    TypeScript failure and repair, kept Python evidence separate, rejected unsupported runtime and
+    knockout claims, and enforced the Kit consumer gate.
+  lessons:
+  - lesson_type: test-design
+    summary: Use independent red locks, local packets and runner-specific reports in every project.
+      Compare normalized status only after checking owner and source identities.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Review confirmed separate installation origins, intact shared profile
+      pins and a reproducible checkpoint.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/integration/test_cross_language_handoffs.py
+    - tests/test_strict_coverage_migration_docs.py
+    - tests/cli/test_enforce_typescript_contract_impact.py
+    - tests/cli/test_enforce_sveltekit_consumer_handoff.py
+    - tests/integration/test_semantic_installation_profiles.py
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/cli/test_verify_sveltekit_pricing_leaf.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-03-verify-cross-language-handoffs.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T09:42:52+08:00'

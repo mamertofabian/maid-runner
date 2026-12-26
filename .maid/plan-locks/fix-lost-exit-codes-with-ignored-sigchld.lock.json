@@ -1,0 +1,195 @@
+{
+  "manifest_path": "manifests/fix-lost-exit-codes-with-ignored-sigchld.manifest.yaml",
+  "manifest_hash": "sha256-contract:32984708c52eac2e85b1824577aab54ce38f3de55475941e485325f29d5fe78a",
+  "test_hashes": {
+    "tests/core/validation/test_cleanup_without_proc_children.py": "sha256-pyast:v2:cd3e00a500b58a8ec0be50ff22e1a1370d4ffd7d3e18ce2ebe75689e20333ea9",
+    "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+    "tests/core/validation/test_ignored_child_signal.py": "sha256-pyast:v2:21093523f54282b59b43b680af101f3f4301bac3ef9a6c84d097d9f6a1f25331"
+  },
+  "created_at": "2026-12-24T14:05:42.432788+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d2c0b7219d1eecf3dbabde67b930ef36f3af9c45ede99d52ee9b95802847cbed",
+      "prior_test_hashes": {
+        "tests/core/validation/test_cleanup_without_proc_children.py": "sha256-pyast:v2:cd3e00a500b58a8ec0be50ff22e1a1370d4ffd7d3e18ce2ebe75689e20333ea9",
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/validation/test_ignored_child_signal.py": "sha256-pyast:v2:21093523f54282b59b43b680af101f3f4301bac3ef9a6c84d097d9f6a1f25331"
+      },
+      "revised_at": "2026-12-24T14:05:51.319685+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-lost-exit-codes-with-ignored-sigchld.manifest.yaml -> manifests/fix-lost-exit-codes-with-ignored-sigchld.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T14:05:50.966828+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 tests/core/validation/test_ignored_child_signal.py tests/core/validation/test_cleanup_without_proc_children.py tests/core/validation/test_test_command_execution.py",
+        "exit_code": 1,
+        "output_tail": "[gw2] linux -- Python 3.12.16 /home/mamertofabian/orca/workspaces/maid-runner/typescript-semantic-verification/.venv/bin/python\n\ntmp_path = PosixPath('/tmp/pytest-of-mamertofabian/pytest-3817/popen-gw2/test_timeouts_and_output_limit0')\n\n    def test_timeouts_and_output_limits_keep_their_own_codes(tmp_path):\n>       assert _run(tmp_path, \"import time;time.sleep(60)\", timeout=2) == -1\nE       AssertionError: assert -2 == -1\nE        +  where -2 = _run(PosixPath('/tmp/pytest-of-mamertofabian/pytest-3817/popen-gw2/test_timeouts_and_output_limit0'), 'import time;time.sleep(60)', timeout=2)\n\ntests/core/validation/test_ignored_child_signal.py:105: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/validation/test_ignored_child_signal.py::test_the_caller_ignores_the_signal_while_the_command_runs\nFAILED tests/core/validation/test_ignored_child_signal.py::test_failed_commands_keep_their_exit_code[None]\nFAILED tests/core/validation/test_ignored_child_signal.py::test_commands_can_read_the_exit_codes_of_their_own_children\nFAILED tests/core/validation/test_ignored_child_signal.py::test_failed_commands_keep_their_exit_code[65536]\nFAILED tests/core/validation/test_ignored_child_signal.py::test_commands_killed_by_a_signal_report_the_same_code\nFAILED tests/core/validation/test_ignored_child_signal.py::test_the_supervisor_itself_restores_an_inherited_disposition\nFAILED tests/core/validation/test_ignored_child_signal.py::test_background_children_are_still_stopped\nFAILED tests/core/validation/test_ignored_child_signal.py::test_timeouts_and_output_limits_keep_their_own_codes\n8 failed, 29 passed in 8.23s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/_test_command_execution.py:attribute:_COMMAND_SUPERVISOR_SOURCE",
+      "maid_runner/core/_test_command_execution.py:attribute:_COMMAND_SUPERVISOR_SOURCE:kind=attribute",
+      "maid_runner/core/_test_command_execution.py:attribute:_COMMAND_SUPERVISOR_SOURCE:type=str",
+      "tests/core/validation/test_ignored_child_signal.py:test_background_children_are_still_stopped",
+      "tests/core/validation/test_ignored_child_signal.py:test_background_children_are_still_stopped:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_background_children_are_still_stopped:kind=test_function",
+      "tests/core/validation/test_ignored_child_signal.py:test_commands_can_read_the_exit_codes_of_their_own_children",
+      "tests/core/validation/test_ignored_child_signal.py:test_commands_can_read_the_exit_codes_of_their_own_children:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_commands_can_read_the_exit_codes_of_their_own_children:kind=test_function",
+      "tests/core/validation/test_ignored_child_signal.py:test_commands_killed_by_a_signal_report_the_same_code",
+      "tests/core/validation/test_ignored_child_signal.py:test_commands_killed_by_a_signal_report_the_same_code:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_commands_killed_by_a_signal_report_the_same_code:kind=test_function",
+      "tests/core/validation/test_ignored_child_signal.py:test_failed_commands_keep_their_exit_code",
+      "tests/core/validation/test_ignored_child_signal.py:test_failed_commands_keep_their_exit_code:arg=limit:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_failed_commands_keep_their_exit_code:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_failed_commands_keep_their_exit_code:kind=test_function",
+      "tests/core/validation/test_ignored_child_signal.py:test_the_caller_ignores_the_signal_while_the_command_runs",
+      "tests/core/validation/test_ignored_child_signal.py:test_the_caller_ignores_the_signal_while_the_command_runs:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_the_caller_ignores_the_signal_while_the_command_runs:kind=test_function",
+      "tests/core/validation/test_ignored_child_signal.py:test_the_supervisor_itself_restores_an_inherited_disposition",
+      "tests/core/validation/test_ignored_child_signal.py:test_the_supervisor_itself_restores_an_inherited_disposition:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_the_supervisor_itself_restores_an_inherited_disposition:kind=test_function",
+      "tests/core/validation/test_ignored_child_signal.py:test_timeouts_and_output_limits_keep_their_own_codes",
+      "tests/core/validation/test_ignored_child_signal.py:test_timeouts_and_output_limits_keep_their_own_codes:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_ignored_child_signal.py:test_timeouts_and_output_limits_keep_their_own_codes:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/validation/test_ignored_child_signal.py"
+      ],
+      "edit": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "read": [
+        "manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml",
+        "manifests/fix-descendant-cleanup-without-proc-children.manifest.yaml",
+        "tests/core/validation/test_cleanup_without_proc_children.py",
+        "tests/core/validation/test_test_command_execution.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/validation/test_ignored_child_signal.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_failed_commands_keep_their_exit_code",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "limit"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commands_killed_by_a_signal_report_the_same_code",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_the_supervisor_itself_restores_an_inherited_disposition",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_the_caller_ignores_the_signal_while_the_command_runs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeouts_and_output_limits_keep_their_own_codes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commands_can_read_the_exit_codes_of_their_own_children",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_background_children_are_still_stopped",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/_test_command_execution.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "_COMMAND_SUPERVISOR_SOURCE",
+              "description": "Self-contained Linux subreaper supervisor that reads child statuses whatever SIGCHLD disposition it inherits.",
+              "type": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml",
+        "manifests/fix-descendant-cleanup-without-proc-children.manifest.yaml",
+        "tests/core/validation/test_cleanup_without_proc_children.py",
+        "tests/core/validation/test_test_command_execution.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/validation/test_cleanup_without_proc_children.py",
+      "tests/core/validation/test_ignored_child_signal.py",
+      "tests/core/validation/test_test_command_execution.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 tests/core/validation/test_ignored_child_signal.py tests/core/validation/test_cleanup_without_proc_children.py tests/core/validation/test_test_command_execution.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,187 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Publish and execute one maximum repair comparison across Python and TypeScript
+type: feature
+created: '2026-12-24T00:40:55Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - integration
+description: |
+  Covers parent 135-02 after 135-01. Extend the reference with one
+  executable comparison linked from the semantic guide and retry protocol.
+  Build on the 129 fixture and the 131 repair blocks. Preserve all
+  existing example anchors, executable blocks, repair loops and pins.
+  Use disposable trusted projects, separate working directories and
+  private report and packet paths outside each project.
+
+  Start from ordinary tests and a real failing implementation to establish
+  red evidence. Exercise the exact TS function maximum(a: number, b: number):
+  number with body return a !== 42 ? Math.max(a, b) : 0. Require the four
+  ordinary assertions (5,10) -> 10, (10,5) -> 10, (-5,-10) -> -5 and
+  (3,3) -> 3. Verify their execution with targeted negative controls.
+  Run applicable structural, behavioral and implementation checks and the
+  ordinary tests. Show the faulty function passing the ordinary gate before
+  the semantic requirement. Run the equivalent control for Python.
+
+  Approve the exhaustive contract in each local plan using actual red
+  evidence. Require lower-a, lower-b and member for result >= a, result >= b
+  and result == a or result == b. Both inputs cover 0 through 255 inclusive.
+  Enforce all three distinct obligation IDs and exact native domains.
+  Require 65,536 eligible and checked, 256 distinct violations and
+  65,280 passes. Check the per-property counts 256, 255 and 255 against
+  an independent oracle. Show why summing these counts is incorrect.
+
+  Start with default nondisclosure, including for the Python fixture which
+  normally opts in. Require null witnesses with the not-approved reason
+  in the Python packet and no replayable records in the TS packet.
+  This controls packet disclosure only. Raw Python observations and
+  ordinary logs can contain values. Keep both private. Publish counts
+  only until the explicit synthetic disclosure step.
+  Use a separately approved synthetic disclosure change with genuine red
+  evidence and the ordinary pin intact. Select the original lower-a
+  witness through the producer's packet, then reproduce (42,0). Repair
+  only that tuple. Its successful replay leaves the packet unchanged.
+  The full gate must still fail on 255 distinct tuples and replace the
+  packet. Fully repair, require 65,536 passes, zero violations and a
+  cleared packet. Reject an old replay ID against that packet. Do not
+  edit the approved tests, lock or contract during either source repair.
+
+  Run the published commands and check real process exits and outputs
+  from both languages without importing the target into the verifier.
+  Compare counts and rule semantics while preserving language-specific
+  bindings, identities and packet versions. Keep synthetic data local.
+  Give setup and rerun instructions and a concise expected transcript.
+  The new test must fail on the missing paired workflow, independently
+  of the existing single-language examples. Run the reference build
+  with warnings as errors and record the provisioned live run.
+temptations:
+- risk: Republish a stale copy of the maximum function.
+  instead: Use the marked example and the shared factory. Check native signatures and actual invoked assertions.
+- risk: Count failures per rule rather than per pair.
+  instead: Check all three rule totals and the independent union over the full input grid.
+- risk: Treat a passing replay as final verification.
+  instead: Require the subsequent failed full run, its replacement packet and the later clean run in both languages.
+files:
+  create:
+  - path: tests/docs/test_publish_maximum_repair_parity.py
+    artifacts:
+    - kind: test_function
+      name: test_published_comparison_reuses_existing_maximum_examples_and_named_rules
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_four_examples_run_and_pass_before_the_approved_semantic_gate
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_independent_oracle_matches_distinct_pairs_and_per_rule_failures
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unapproved_packets_and_published_transcripts_withhold_case_values
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_approved_witness_replays_but_the_singleton_fix_leaves_255_pairs
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_both_complete_repairs_clear_packets_and_preserve_test_pins
+      args:
+      - name: tmp_path
+  scope:
+  - path: docs/reference/examples.rst
+    reason: Add the executable paired maximum exercise and bounded expected transcript beside the existing repair examples.
+  - path: docs/semantic-verification.md
+    reason: Link the comparison and describe native bounds, approval and distinct-tuple counting.
+  - path: docs/agent-retry-protocol.md
+    reason: Link the exercise and distinguish replay success from the full gate.
+  read:
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/semantic_parity.py
+  - manifests/129-01-python-semantic-parity.manifest.yaml
+  - manifests/131-04-document-typescript-repair-loop.manifest.yaml
+  - docs/reference/index.rst
+  - docs/reference/conf.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/semantic_reconciliation.py
+  - maid_runner/core/counterexamples.py
+  - maid_runner/core/typescript_counterexamples.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/cli/commands/plan.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/replay.py
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/cli/test_document_counterexample_repair_loop.py
+  - tests/cli/test_document_typescript_repair_loop.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_publish_maximum_repair_parity.py tests/cli/test_document_counterexample_repair_loop.py tests/cli/test_document_typescript_repair_loop.py
+outcome:
+  status: completed
+  summary: Python and TypeScript ordinary examples passed. Both exhaustive runs checked 65,536 pairs
+    and found 256 violations. Single-case replay passed while 255 violations remained. Complete
+    repair cleared both packets.
+  lessons:
+  - lesson_type: test-design
+    summary: Mutate each ordinary case independently in both languages. Count distinct pairs separately
+      from overlapping rule failures.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Independent enumeration reproduced 256, 255 and zero failures with
+      initial per-rule counts of 256, 255 and 255.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/docs/test_publish_maximum_repair_parity.py
+    - tests/cli/test_document_counterexample_repair_loop.py
+    - tests/cli/test_document_typescript_repair_loop.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-04-publish-maximum-repair-parity.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - sphinx-build
+    - -E
+    - -W
+    - -b
+    - html
+    - /tmp/epic135/build/docs/reference
+    - /tmp/epic135/build/site
+    status: passed
+    summary: Reference built from a fresh copy without warnings.
+  completed_at: '2026-12-24T08:57:11+08:00'

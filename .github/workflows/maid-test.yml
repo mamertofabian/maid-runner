@@ -40,6 +40,8 @@ jobs:
     env:
       UV_LINK_MODE: copy
       UV_PYTHON: ${{ inputs['python-version'] || '3.12' }}
+      # The full-domain-checks job of maid-test.yml runs the checks skipped here.
+      MAID_FULL_DOMAIN_CHECKS: ${{ github.repository == 'mamertofabian/maid-runner' && 'separate' || '' }}
     permissions:
       contents: read
 
@@ -88,6 +90,8 @@ jobs:
           MANIFEST_DIR: ${{ inputs['manifest-dir'] || 'manifests/' }}
           TEST_JOBS: ${{ inputs['test-jobs'] || 1 }}
           PYTEST_WORKERS: ${{ inputs['pytest-workers'] || (github.repository == 'mamertofabian/maid-runner' && 4) || '' }}
+          # Callers may install a MAID Runner that does not know this option.
+          COMMAND_TIMEOUT: ${{ github.repository == 'mamertofabian/maid-runner' && 2400 || '' }}
         run: |
           # _maid_test_pytest_worker_wiring
           set +e
@@ -96,7 +100,11 @@ jobs:
           if [[ -n "$PYTEST_WORKERS" ]]; then
             PYTEST_WORKER_ARGS=(--pytest-workers "$PYTEST_WORKERS")
           fi
-          uv run maid test --json --manifest-dir "$MANIFEST_DIR" --jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" > .maid/maid-test.json
+          COMMAND_TIMEOUT_ARGS=()
+          if [[ -n "$COMMAND_TIMEOUT" ]]; then
+            COMMAND_TIMEOUT_ARGS=(--command-timeout "$COMMAND_TIMEOUT")
+          fi
+          uv run maid test --json --manifest-dir "$MANIFEST_DIR" --jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" "${COMMAND_TIMEOUT_ARGS[@]}" > .maid/maid-test.json
           TEST_EXIT=$?
           {
             echo "## MAID tests"
@@ -127,6 +135,58 @@ jobs:
           name: coverage-report
           path: coverage.xml
           if-no-files-found: warn
+
+  full-domain-checks:
+    name: Full-size TypeScript checks
+    if: github.repository == 'mamertofabian/maid-runner'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      UV_LINK_MODE: copy
+      UV_PYTHON: '3.12'
+    permissions:
+      contents: read
+
+    steps:
+      - name: Configure Python bytecode cache
+        run: |
+          echo "PYTHONPYCACHEPREFIX=$RUNNER_TEMP/maid-python-cache" >> "$GITHUB_ENV"
+      - name: Checkout repository
+        uses: actions/checkout@v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Sync maid-runner packaged agent payloads
+        run: uv run python scripts/sync_claude_files.py
+
+      # One at a time. A full-size check needs all four cores to meet its 30 second
+      # limit, and the resource budget tests need a quiet machine.
+      - name: Run the listed checks
+        run: |
+          set -o pipefail
+          uv run python -m pytest -v --durations=0 @tests/support/full_domain_tests.txt | tee "$RUNNER_TEMP/full-domain-checks.txt"
+          # These tests skip themselves without Node or Hypothesis. No other job runs them.
+          if grep -E '::.* (SKIPPED|XFAIL)' "$RUNNER_TEMP/full-domain-checks.txt"; then
+            echo "::error::Every listed check must run and pass."
+            exit 1
+          fi
 
   windows-init-portability:
     name: Windows init portability

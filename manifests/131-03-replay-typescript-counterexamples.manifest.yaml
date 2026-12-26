@@ -1,0 +1,200 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Replay one approved TypeScript property against the current local implementation
+type: feature
+created: '2026-12-22T18:02:04Z'
+metadata:
+  priority: high
+  epic: 131-00-typescript-counterexample-repair
+  tags:
+  - verification
+  - typescript
+  - counterexamples
+description: |
+  Requires 131-02. Extend the existing maid replay command and replay_counterexample
+  dispatcher with a typed TS path under the same trusted-project model. The new
+  function must independently enforce the same checks for direct callers. Preserve
+  the existing ReplayResult signature, CLI arguments, Python scalar and transition
+  behavior, and maid chain replay. No generation search, minimization, new
+  approvals, writes to tracked files, locks, packet, report or verification caches.
+  No command or code is selected by the packet.
+
+  Resolve the caller's project and the trusted packet under the existing bounded,
+  regular-file and path-ownership rules. Require one well-formed original or
+  minimized TS record and exact case identity, deterministic ordering, matching
+  project, active non-superseded owner, function, required property obligation,
+  method, role, locked disclosure, native contract digest, pinned test inventory and
+  command-matched red. Check canonical tagged safe integers and exact booleans,
+  tuple arity, bounds, preconditions, stored result and historical violation of that
+  rule independently. Reject unknown, duplicate, cleared, malformed, cross-backend,
+  transplanted, stale and redacted cases. Reject missing originals and mismatched
+  role or property metadata before calling the target.
+
+  Rebuild the effective plan and dependency context locally. Compare the 131-02
+  stable context digest against current trusted inputs, including compiler and Node
+  identities, effective package and config, worker, numeric policy, generator
+  version for sampled records, and negative resolution lookups. Validate original
+  execution metadata against its recorded source and emit identities. Recompute the
+  stable context from local paths, excluding only the approved source and the
+  corresponding output from the original program identity. A target-only source
+  repair and corresponding fresh compiler output are permitted. Reject changed
+  execution dependencies, unrelated ownership changes affecting the binding,
+  unsupported replacements or missing optional requirements. Never execute old
+  emitted bytes. Require the unchanged target to reproduce its original compilation
+  identity before treating a different result as changed behavior. Treat a local
+  packet as trusted history with consistency checks, never an authority for granting
+  new privileges. A recomputable case hash cannot authenticate arbitrary history.
+
+  Use the 130 resolver and worker for exactly one eligible tuple with fresh state
+  under one remaining deadline. Run the shared predicate evaluator for the requested
+  property. Revalidate the active approval, current source, all relevant inputs and
+  packet identity and bytes after execution. Discard observations on drift or budget
+  failure. Return satisfied and exit 0 for that rule only, reproduced or
+  changed-failure and exit 1 for a continuing violation, exit 2 for invalid or
+  unavailable replay. Preserve prior and current source digests, strategy, selected
+  ID and source_changed. Only display approved scalar observations. Never echo raw
+  commands, stderr, exception text or unapproved values. Preserve older JSON
+  versions and use a distinct TS replay representation.
+
+  Red starts with the current Python-only dispatcher rejecting a real approved TS
+  record. Exercise both direct API and text and JSON CLI from relative and absolute
+  safe paths. Replay a known failure, fix just (42,0), show success on that case
+  while 255 failures remain in a full rerun. Verify unchanged approval, test and
+  packet bytes during replay and prove that recapture or success clearing supersedes
+  the previous case.
+temptations:
+- risk: Reject every changed source or silently allow changed dependencies.
+  instead: Compare stable context separately from the approved target and its newly compiled output.
+- risk: Treat a passing single case as a new verification verdict.
+  instead: Return only the selected rule observation and require the original gate to be rerun.
+files:
+  create:
+  - path: maid_runner/core/typescript_replay.py
+    artifacts:
+    - kind: function
+      name: replay_typescript_case
+      args:
+      - name: project_root
+        type: Path
+      - name: packet_path
+        type: Path
+      - name: counterexample_id
+        type: str
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: ReplayResult
+  - path: tests/cli/test_replay_typescript_counterexamples.py
+    artifacts:
+    - kind: test_function
+      name: test_approved_original_and_minimized_ids_replay_without_search
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_single_repair_passes_one_rule_but_leaves_255_pairs
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_changed_failure_is_distinct_from_exact_reproduction
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_foreign_ambiguous_and_redacted_cases_never_execute
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_stale_pins_missing_red_supersession_and_context_drift_block_replay
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_timeout_or_midrun_drift_discards_the_observation
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_text_json_and_direct_api_preserve_packet_and_verification_state
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/counterexample_replay.py
+    reason: Dispatch strictly typed TS cases through the existing replay API while preserving Python and transition gates.
+  - path: maid_runner/core/counterexamples.py
+    reason: Share local record authorization and data-only reading across capture and replay.
+  - path: maid_runner/core/typescript_counterexamples.py
+    reason: Reuse the exact stable context and original execution identity derivation at replay.
+  - path: maid_runner/cli/commands/replay.py
+    reason: Render bounded TS replay results with existing exit conventions and legacy formats.
+  - path: maid_runner/cli/commands/_main.py
+    reason: Update trusted target help and argument error handling without changing chain replay.
+  read:
+  - tests/core/test_capture_typescript_counterexamples.py
+  - tests/cli/test_enforce_typescript_verification.py
+  - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+  - maid_runner/core/typescript_generation.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_invocation.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/core/result.py
+  - maid_runner/core/verification_requirements.py
+  - docs/agent-retry-protocol.md
+  - tests/cli/test_replay_locked_counterexamples.py
+  - tests/cli/test_report_and_replay_state_transitions.py
+  - tests/core/test_locked_contract_drift_and_replay_paths.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_capture_typescript_counterexamples.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_replay_typescript_counterexamples.py tests/cli/test_replay_locked_counterexamples.py tests/cli/test_report_and_replay_state_transitions.py tests/core/test_locked_contract_drift_and_replay_paths.py
+outcome:
+  status: completed
+  summary: Replay authorizes one typed case against its active owner and current project, recompiles
+    the approved target and checks only the requested property. JSON version 3 preserves source
+    changes without updating verification state.
+  lessons:
+  - lesson_type: test-design
+    summary: A passing selected property can coexist with sibling arithmetic overflow. Keep all
+      predicates for approval and isolate the final judgement.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review verified invalid original pairs, toolchain and packet changes, repaired
+      minimized cases and private errors. Resolved sibling overflow and configuration error disclosure.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_capture_typescript_counterexamples.py
+    - tests/cli/test_enforce_typescript_verification.py
+    - tests/cli/test_replay_typescript_counterexamples.py
+    - tests/cli/test_replay_locked_counterexamples.py
+    - tests/cli/test_report_and_replay_state_transitions.py
+    - tests/core/test_locked_contract_drift_and_replay_paths.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/131-03-replay-typescript-counterexamples.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T02:14:06+08:00'

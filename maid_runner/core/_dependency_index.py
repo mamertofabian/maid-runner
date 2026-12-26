@@ -169,6 +169,32 @@ def _imports_for_path(
     if not registry.has_validator(source_path):
         return set(), 0, False
     try:
+        from .worktree import _passive
+
+        signals = _passive.get()
+        if signals is not None and source_path.suffix in _TS_MODULE_EXTENSIONS:
+            from ._js_ts_imports import collect_import_modules
+            from .ts_module_paths import (
+                resolve_relative_ts_import,
+                ts_file_to_module_path,
+            )
+
+            # Keep syntax evidence. Never dispatch bare specifiers to
+            # a compiler chosen by the inspected project.
+            if source_path.suffix == ".svelte":
+                signals.add("Svelte dependencies")
+                return set(), 1, False
+            imports = collect_import_modules(source, path)
+            relative = {spec for spec in imports if spec.startswith(("./", "../"))}
+            unresolved = len(imports) - len(relative)
+            if unresolved:
+                signals.add("module imports")
+            module = ts_file_to_module_path(path, project_root)
+            return (
+                {resolve_relative_ts_import(spec, module) for spec in relative},
+                unresolved,
+                False,
+            )
         result = registry.get(source_path).collect_dependencies(
             source,
             path,

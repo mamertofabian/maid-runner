@@ -25,6 +25,25 @@ and Windows portability. Changes to the bootstrap installers or their workflow a
 Linux, macOS, and Windows installer smoke checks. Release tags run full CI before publishing. The **CI** check fails if
 any job selected for the change fails, is cancelled, or is unexpectedly skipped.
 
+### Full-size TypeScript checks
+
+Some tests execute all 65,536 cases of a TypeScript contract. Each such check needs about four cores
+to finish within its 30 second limit, so with four pytest workers on a hosted runner they time out.
+These tests are listed in `tests/support/full_domain_tests.txt`. The `full-domain-checks` job of
+`maid-test.yml` runs them one at a time on Python 3.12. The Python matrix, MAID validation, and MAID
+test jobs of this repository set `MAID_FULL_DOMAIN_CHECKS=separate` and skip them. Local runs leave
+the variable unset and run every test, and so do forks and callers in other repositories. When you
+add a test of this size, add it to the list and update the count in
+`tests/ci/test_full_domain_checks.py`.
+
+The list also holds the resource budget tests in
+`tests/performance/test_typescript_verification_budgets.py`. They are smaller, but they watch the
+memory of every worker process, and parallel tests can keep them from seeing a short-lived worker.
+
+This job installs Node 26, the version that [semantic verification](semantic-verification.md) is
+measured with. The older Node of the hosted runner needs much more processor time for each case. The
+other jobs keep the runner's Node.
+
 ## Validation Gate
 
 Use the validation template when a pull request or push should prove that the
@@ -168,6 +187,12 @@ GitHub-hosted runner capacity. Reusable-workflow callers that omit
 `pytest-workers` retain their own repository worker policy; callers can provide
 an explicit supported override. This does not change maid-runner's
 eight-worker local default.
+
+`maid test` joins compatible pytest commands of all manifests into one command. In this repository
+that command can need more than the default 600 seconds on a hosted runner, so these jobs pass
+`--command-timeout 2400` to `maid test` and `--test-command-timeout 2400` to `maid verify`. Callers
+in other repositories keep the default. They can pass `--test-command-timeout` to `maid verify`
+through `extra-verify-args`. `maid-test.yml` has no input for the limit.
 
 `maid-validation.yml` also accepts:
 

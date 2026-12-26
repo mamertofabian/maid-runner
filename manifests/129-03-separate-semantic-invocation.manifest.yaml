@@ -1,0 +1,220 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+# Planning inventory only. Write behavioral tests and capture red evidence before promotion.
+schema: '2'
+goal: Separate supervised Python invocation from shared case evaluation
+type: feature
+created: '2026-12-21T11:12:15Z'
+metadata:
+  priority: high
+  epic: 129-00-semantic-backend-boundary
+  tags:
+  - verification
+  - rattle
+  - python
+description: |
+  After 129-02, extract the existing finite loop into an internal evaluation
+  function with an injected observation callable. Accept the worker's initial empty
+  evidence of the matching exhaustive or transition kind. Preserve identifiers and
+  digests. Reject a generated plan or mismatched base. Use deferred annotations and
+  local imports to prevent cycles. Only the supervised worker can publish evidence.
+  A direct evaluation is an in-memory calculation and cannot authorize a gate.
+
+  Bind a private Python adapter to the loaded function and optional fixture class.
+  Its only input is the eligible ordered scalar tuple (flattened slots for
+  transitions). Return exactly (result, final_fields, error_code). Allow exact
+  signed 64-bit int or bool values of declared type. Scalar success has empty
+  final_fields and no error. Scalar failure has None result, empty fields and
+  exception, wrong-result-type or result-out-of-range. Transition success carries
+  final fields in declaration order with None for invalid or missing fields or
+  result as in the current shape rules. Transition exception carries None result
+  and all None fields with exception. Reject unsupported fixture shapes via the
+  existing unsupported path. Catch only ordinary target exceptions. Never expose
+  raw objects, project exceptions, getters, predicates or failure IDs from the
+  adapter.
+
+  Validate observation type, arity, error vocabulary and consistency before
+  judgement. Reject malformed observations with ValueError and block success. Keep
+  eligibility, deterministic order, prior state, rule evaluation, witness
+  attribution, per-rule counts, affected fields, interrupted saves and final
+  evidence in shared code. Derive failures independently. Preserve distinction
+  between target errors and predicate overflow. Keep Python dict and dataclass
+  construction, identity checks and safe snapshot extraction inside the adapter.
+
+  Bind once per loaded target for enumeration, generated sampling, shrink attempts
+  and replay. Use the same normalized scalar judgement in every path. Preserve
+  sample order, budgets and first witnesses. Retain timeout, output, import
+  identity, source freshness and descendant cleanup. No new interpreter, per-case
+  process or report format.
+
+  Prevent stale project dependency bytecode from satisfying semantic checks.
+  Reproduce an unchanged-size edit with the original timestamp and a populated
+  pyc. Require fresh source in the supervised worker without deleting user caches.
+
+  Red starts with the missing evaluator. Supply an in-memory observer without
+  loading project code. For x in 0..2 and y in False,True exclude x == 1. Require
+  visits (0,False), (0,True), (2,False), (2,True) in order. Return x except return
+  0 at x == 2. Check result == x and result >= x, six candidates, two excluded,
+  four checked, two violating, two failures per rule and first witness (2,False).
+  Repeat with synthetic transition snapshots and verify preservation independently.
+  Reject arbitrary objects and boolean/integer substitution. Compare real
+  supervised runs against 129-01.
+temptations:
+- risk: Catch every failure as a target exception.
+  instead: Keep invocation exceptions separate from predicate overflow and supervision errors.
+files:
+  create:
+  - path: maid_runner/core/semantic_invocation.py
+    artifacts:
+    - kind: function
+      name: evaluate_semantic_cases
+      args:
+      - name: plan
+        type: PreparedSemanticContract | PreparedTransition
+      - name: base
+        type: ExhaustiveEvidence | TransitionEvidence
+      - name: observe
+        type: Callable[[tuple[int | bool, ...]], tuple[int | bool | None, tuple[int | bool | None, ...], str | None]]
+      - name: save
+        type: Callable[[ExhaustiveEvidence | TransitionEvidence], None]
+      returns: ExhaustiveEvidence | TransitionEvidence
+  - path: tests/core/test_separate_semantic_invocation.py
+    artifacts:
+    - kind: test_function
+      name: test_injected_observations_preserve_eligible_order_counts_and_first_witness
+      args: []
+    - kind: test_function
+      name: test_transition_observations_attribute_shape_and_preservation_independently
+      args: []
+    - kind: test_function
+      name: test_malformed_and_untyped_observations_cannot_pass
+      args: []
+    - kind: test_function
+      name: test_python_errors_remain_distinct_from_invalid_returns
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_ineligible_and_overflow_cases_preserve_partial_counts
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_generated_reduction_and_replay_keep_first_witnesses
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_fresh_state_and_return_errors_keep_independent_rules
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_worker_imports_limits_and_cleanup_remain_isolated
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_worker_reloads_same_size_dependency_with_matching_timestamp
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/semantic_execution.py
+    reason: Bind the worker callable and separate eligibility, invocation and postcondition evaluation across enumeration and replay.
+  - path: maid_runner/core/transition_execution.py
+    reason: Keep fixture observation local and route the call through the same worker adapter before transition judgement.
+  - path: maid_runner/core/generated_evidence.py
+    reason: Bind the scalar observer after loading the target and reuse it during generation and reduction.
+  read:
+  - manifests/drafts/129-00-semantic-backend-boundary.epic.yaml
+  - maid_runner/core/semantic_backend.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/counterexample_replay.py
+  - tests/core/test_run_exhaustive_semantic_checks.py
+  - tests/core/test_generate_bounded_property_evidence.py
+  - tests/core/test_execute_isolated_state_transitions.py
+  - tools/semantic_parity.py
+validate:
+- uv run python -m pytest -q tests/core/test_separate_semantic_invocation.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_generate_bounded_property_evidence.py tests/core/test_execute_isolated_state_transitions.py
+outcome:
+  status: completed
+  summary: Separated finite evaluation from worker-local invocation and preserved generated, transition
+    and replay semantics. Used a private worker bytecode cache to prevent stale dependency reads.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise same-size edits with matching timestamps and shadowed modules in generated
+      and transition workers.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review found invalid adapter diagnostics, overflow misclassification and
+      module collisions. Fresh review accepted fixes. All nine focused tests and 32 parity and replay
+      regressions passed.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_separate_semantic_invocation.py
+    - tests/core/test_run_exhaustive_semantic_checks.py
+    - tests/core/test_generate_bounded_property_evidence.py
+    - tests/core/test_execute_isolated_state_transitions.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/129-03-separate-semantic-invocation.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 424 active manifests passed, 383 superseded.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - b5b309a9
+    status: passed
+    summary: Deep profile recommended, human gate expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - b5b309a9
+    status: passed
+    summary: All 11 stages passed with one nonblocking E307 warning for the CJS bridge.
+  completed_at: '2026-12-21T19:24:07+08:00'

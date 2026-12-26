@@ -1,0 +1,318 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Persist bounded, reproducible counterexamples from both verification methods
+type: feature
+created: '2026-12-20T02:59:27Z'
+metadata:
+  status: implementation-ready
+  priority: medium
+  epic: 126-00-counterexample-repair
+  tags:
+  - verification
+  - evidence
+  - counterexample-repair
+description: |
+  Requires 126-01. Extend the existing owned failure packet with an optional
+  versioned counterexamples section. Keep legacy packet keys and the independent
+  requirements and trust sections compatible. A counterexample is evidence for
+  one failed property. It never grants permission to execute a command.
+
+  Use the evaluated unmet obligation IDs and captured semantic checks. Match
+  by project-relative owner, normalized source path, exact artifact and property
+  ID. Only failed rules with a concrete witness qualify. Skip generic unmet,
+  unsupported and stale observations. Capture the first exhaustive witness
+  or the generated original and any distinct minimized witness. Before export
+  repeat each candidate on the same source under the existing supervised
+  limits, checking exact types, domain, eligibility, violated rule, failure
+  reason and actual value. Perform this work only on explicit failed verify
+  packet requests, before pure packet assembly. Never rerun on passive reads,
+  inspection, ordinary formatting or packet clearing. Apply a total replay
+  budget. Unstable or interrupted reproduction cannot erase the gate failure.
+
+  Require explicit disclosure approval on the locked contract through a closed
+  counterexample_inputs flag defaulting to false. Include it in the contract
+  digest when enabled. Before any reproduction or replayable export, enforce
+  the same approval checks as replay: active effective owner, current plan
+  lock, matching behavioral pins and valid red evidence for the declared
+  commands. A missing, invalid or stale red record permits no replayable
+  export. Test this with a matching lock and otherwise valid behavioral pins.
+  Limit cleartext to approved int/bool
+  fixtures, scalar outputs and fixed failure codes. Otherwise emit a redacted
+  non-replayable entry with a safe reason and no inputs or actual result.
+  Do not infer permission from the presence of a witness in a local report.
+  Do not copy raw expressions, exception messages, commands, environment values
+  or absolute paths into this section. Refer to the expected postcondition by
+  local ID and digest. Preserve existing packet handling outside this section.
+
+  Use one deterministic versioned ID per property and witness role. Bind the
+  project identity, manifest path and locked digest, relative target, function,
+  obligation and property IDs, contract and original source digests, method,
+  backend version, role, typed inputs, reason and actual result. Canonical JSON
+  must distinguish booleans from integers. Never hash private fixtures into a
+  redacted ID. Validate ownership, strict shape, duplicate keys, witness bounds
+  and ID consistency before writing or replacing a packet. Cap the section at
+  32 KiB of additional persisted UTF-8, including escaping and omission counts.
+  Order by owner, obligation and role. Keep complete records, prioritize the
+  original, disclose omissions and never orphan a minimized witness.
+
+  Preserve symlink, hard-link and replacement defenses. Clear stale entries in
+  the existing success marker. Packet output errors remain visible. Red:
+  verify currently emits unmet property IDs without reusable witnesses. Test
+  the actual first lower-a failure (42,0) and a separate locked singleton
+  (42,10) with actual zero. No CLI replay dispatch in this child.
+temptations:
+- risk: Serialize every scalar seen by a worker.
+  instead: Check the locked disclosure flag and current approval before exporting any candidate.
+- risk: Accept a minimized case that fails a different predicate.
+  instead: Reproduce the exact property and failure reason before retaining it.
+- risk: Allow a packet to select its own executable.
+  instead: Persist data-only identities and reconstruct authorized scope from local declarations.
+- risk: Loosen ownership checks to add another section.
+  instead: Validate the closed extension on build, read, write and clear, including mixed sections.
+files:
+  create:
+  - path: maid_runner/core/counterexamples.py
+    artifacts:
+    - kind: class
+      name: Counterexample
+    - kind: attribute
+      name: counterexample_id
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: project_id
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: manifest_path
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: lock_digest
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: file_path
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: function_name
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: obligation_id
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: property_id
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: contract_digest
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: source_digest
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: method
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: backend_version
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: role
+      of: Counterexample
+      type: str
+    - kind: attribute
+      name: witness
+      of: Counterexample
+      type: SemanticWitness | None
+    - kind: attribute
+      name: redaction_reason
+      of: Counterexample
+      type: str | None
+    - kind: function
+      name: collect_counterexamples
+      args:
+      - name: project_root
+        type: Path
+      - name: result
+        type: VerificationResult
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: tuple[Counterexample, ...]
+    - kind: function
+      name: read_counterexamples
+      args:
+      - name: packet_path
+        type: Path
+      returns: tuple[Counterexample, ...]
+  - path: tests/core/test_capture_semantic_counterexamples.py
+    artifacts:
+    - kind: test_function
+      name: test_exhaustive_first_failure_and_singleton_have_distinct_scoped_ids
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_generated_original_and_minimized_cases_reproduce_before_export
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_changed_source_or_flaky_results_never_become_replayable
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_packet_capture_runs_only_on_explicit_failed_verification
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_missing_approval_or_lock_redacts_inputs_and_results
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_typed_ids_distinguish_boolean_integer_roles_and_owners
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_malformed_duplicate_and_mismatched_records_are_rejected
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_serialized_budget_discloses_omissions_without_orphaning_minimized_cases
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_legacy_policy_and_trust_sections_round_trip_and_clear_safely
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_protected_packet_paths_preserve_original_bytes_on_refusal
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_missing_or_invalid_red_blocks_reproduction_and_replayable_export
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_approval_requires_all_declared_pins_and_current_red_commands
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_malformed_lock_replaces_stale_cleartext_with_a_redacted_record
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_budget_expiry_blocks_cached_reproduction_and_further_approval
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+  edit:
+  - path: maid_runner/core/types.py
+    artifacts:
+    - kind: attribute
+      name: counterexample_inputs
+      of: SemanticContract
+      type: bool
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Add the explicit scalar disclosure field to the closed contract.
+  - path: maid_runner/core/manifest.py
+    reason: Round-trip the disclosure flag and reject implicit or malformed consent.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Bind disclosure changes into semantic locks without renaming legacy checks.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Support a supervised single eligible input without rerunning enumeration.
+  - path: maid_runner/core/failure_packet.py
+    reason: Build and validate the bounded extension, maintain packet ownership and tombstones.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Collect confirmation results before writing a requested failure packet.
+  - path: docs/agent-retry-protocol.md
+    reason: Specify the optional section, retention rules and confidentiality limits.
+  read:
+  - manifests/drafts/126-00-counterexample-repair.epic.yaml
+  - maid_runner/core/result.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/generated_evidence.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/requirement_verdict.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/chain.py
+  - maid_runner/cli/commands/plan.py
+validate:
+- uv run python -m pytest -q tests/core/test_capture_semantic_counterexamples.py
+outcome:
+  status: completed
+  summary: Added supervised witness reproduction and bounded data-only exports under explicit disclosure,
+    pin and red evidence checks.
+  lessons:
+  - lesson_type: test-design
+    summary: Verify all declared pins and current red command groups before capture. Expired authorization
+      or reproduction budgets must also block cached exports.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Packet integrity, disclosure control, redaction and cleanup passed independent implementation
+      review.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_capture_semantic_counterexamples.py
+    status: passed
+    summary: 14 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 411 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 47d7bd83
+    status: passed
+    summary: The assessed deep gate passed all 11 stages, including coverage, knockout and lock integrity.
+  completed_at: '2026-12-20T11:19:51+08:00'

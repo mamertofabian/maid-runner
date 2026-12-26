@@ -910,6 +910,12 @@ def revision_preserves_red_evidence(
         ):
             return False
     new_contract = _manifest_contract(manifest, root)
+    if prior_contract.get("semantic", []) != new_contract.get("semantic", []):
+        return False
+    if prior_contract.get("trust", []) != new_contract.get("trust", []):
+        return False
+    if prior_contract.get("verification", []) != new_contract.get("verification", []):
+        return False
     if prior_contract.get("replaces_test_pins") != new_contract.get(
         "replaces_test_pins"
     ):
@@ -1629,9 +1635,90 @@ def _project_root_from_lock_path(lock_path: Path) -> Path:
         return Path(".")
 
 
+def _verification_contract(manifest: Manifest) -> list:
+    # File and command deltas do not distinguish policy-only revisions.
+    policy = (
+        [["manifest", list(manifest.verification_require)]]
+        if manifest.verification_require
+        else []
+    )
+    for spec in manifest.all_file_specs:
+        for artifact in spec.artifacts:
+            if artifact.verification_require:
+                policy.append(
+                    [
+                        "artifact",
+                        spec.path,
+                        artifact.kind.value,
+                        artifact.qualified_name,
+                        artifact.signature,
+                        list(artifact.verification_require),
+                    ]
+                )
+    return policy
+
+
+def _semantic_contracts(manifest: Manifest) -> list:
+    from .semantic_contract import semantic_contract_digest
+
+    return [
+        [
+            section,
+            Path(f.path).as_posix(),
+            a.contract_key(),
+            semantic_contract_digest(a),
+        ]
+        for section, specs in (
+            ("create", manifest.files_create),
+            ("edit", manifest.files_edit),
+            ("snapshot", manifest.files_snapshot),
+        )
+        for f in specs
+        for a in f.artifacts
+        if a.contract is not None
+    ]
+
+
+def _trust_contract(manifest: Manifest) -> list:
+    # Keep the lock snapshot sensitive to changes without persisting free-form labels.
+    if not manifest.assumptions:
+        return []
+    declarations = [
+        [a.id, a.dependency, a.guarantee, a.evidence] for a in manifest.assumptions
+    ]
+    digest = hashlib.sha256(
+        json.dumps(declarations, separators=(",", ":")).encode()
+    ).hexdigest()
+    links = [
+        [
+            section,
+            Path(f.path).as_posix(),
+            a.kind.value,
+            a.qualified_name,
+            a.signature,
+            list(a.assumption_ids),
+        ]
+        for section, specs in (
+            ("create", manifest.files_create),
+            ("edit", manifest.files_edit),
+            ("snapshot", manifest.files_snapshot),
+        )
+        for f in specs
+        for a in f.artifacts
+        if a.assumption_ids
+    ]
+    return [digest, links]
+
+
 def _manifest_contract(manifest: Manifest, project_root: Path) -> dict:
     serialized_manifest = _manifest_to_dict(manifest)
+    policy = _verification_contract(manifest)
+    trust = _trust_contract(manifest)
+    semantic = _semantic_contracts(manifest)
     return {
+        **({"semantic": semantic} if semantic else {}),
+        **({"trust": trust} if trust else {}),
+        **({"verification": policy} if policy else {}),
         "artifacts": sorted(_artifact_declarations(manifest)),
         "files": {
             "create": sorted(file_spec.path for file_spec in manifest.files_create),
@@ -2074,7 +2161,7 @@ def _contract_weakening_detail(
         return "behavioral test entries shrank"
 
     locked_contract = _load_locked_contract(lock_path)
-    if not locked_contract:
+    if locked_contract is None:
         if manifest_hash_matches(lock.manifest_hash, Path(manifest.source_path)):
             return None
         return (
@@ -2085,7 +2172,21 @@ def _contract_weakening_detail(
     current_artifacts = set(current_contract["artifacts"])
     if locked_artifacts - current_artifacts:
         return "declared artifacts shrank"
+    # A section absent from an older snapshot reads as empty, so declarations
+    # added since then fail closed instead of trusting the older lock.
+    for key, label in _LOCKED_CONTRACT_SECTIONS:
+        # Round-trip only this section: tuples become lists as in the lock file.
+        current_section = json.loads(json.dumps(current_contract.get(key, [])))
+        if locked_contract.get(key, []) != current_section:
+            return f"{label} changed after lock; run maid plan revise to approve it"
     return None
+
+
+_LOCKED_CONTRACT_SECTIONS = (
+    ("semantic", "semantic contract"),
+    ("trust", "trust assumptions"),
+    ("verification", "verification requirements"),
+)
 
 
 def _load_locked_contract(lock_path: Path) -> dict | None:
@@ -2472,7 +2573,7 @@ def _lock_error(
             "BEHAVIORAL_TEST_MODIFIED_AFTER_LOCK: behavioral test hash changed"
         ),
         ErrorCode.MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK: (
-            "MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK: manifest contract shrank"
+            "MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK: manifest contract changed after lock"
         ),
         ErrorCode.PLAN_LOCK_STALE: "PLAN_LOCK_STALE: lock references a missing manifest",
         ErrorCode.RED_PHASE_EVIDENCE_MISSING: (

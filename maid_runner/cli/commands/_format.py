@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 import json
 import sys
 from typing import TYPE_CHECKING, Optional
@@ -297,6 +298,162 @@ def _append_test_command_output(
             lines.append(f"    {line}")
 
 
+def _trust_lines(report):
+    if not report:
+        return ["Declared assumptions: none declared"]
+    counts = report["counts"]
+    lines = ["Declared assumptions: " + " ".join(f"{k}={v}" for k, v in counts.items())]
+    if not any(counts.values()):
+        lines.append("  none declared in selection")
+    for item in report["declarations"]:
+        scope = (
+            "manifest-wide" if item["manifest_wide"] else ascii(item["artifact_keys"])
+        )
+        label = "" if item["in_test_scope"] else "excluded "
+        lines.append(
+            f"  {label}{ascii(item['manifest_path'])} {item['id']} ({item['evidence']}) {ascii(item['dependency'])}: {ascii(item['guarantee'])} [{scope}]"
+        )
+    return lines
+
+
+def _semantic_data(check):
+    """Derive labeled deltas only from already authorized scalar observations."""
+    data = asdict(check)
+    if check.method == "transition" and not check.evidence.file_path.endswith(".ts"):
+        evidence = data["evidence"]
+        evidence["backend_version"] = "transition-v1"
+        fields = [name for name, *_ in check.domains if "." in name]
+        for rule in evidence["properties"]:
+            witness = rule["first_failure"]
+            if witness:
+                rule["deltas"] = {
+                    name: {"before": before, "after": after}
+                    for name, before, after in zip(
+                        fields, witness["initial"], witness["final"], strict=True
+                    )
+                    if after is not None and before != after
+                }
+    return data
+
+
+def _semantic_lines(checks):
+    lines = []
+    for check in checks:
+        evidence = check["evidence"]
+        lines.append(
+            f"{check['method']} {ascii(check['manifest_path'])} {ascii(evidence['file_path'])} {check['qualified_name']} domains={check['domains']} {evidence['status']}"
+        )
+        if evidence.get("backend_version") == "typescript-v1":
+            lines.append("typescript-v1, exhaustive bounded scalars, inputs withheld")
+        elif evidence.get("backend_version") == "typescript-transition-v1":
+            lines.append(
+                "typescript-transition-v1, exhaustive bounded state, inputs withheld"
+            )
+        if check["method"] == "generated":
+            if "protocol_version" in evidence:
+                lines.append(
+                    f"{evidence['protocol_version']} examples={evidence['policy']['examples']} max_attempts={evidence['policy']['max_attempts']} inputs withheld"
+                )
+            lines.append(
+                "sampled "
+                + " ".join(
+                    f"{key}={evidence[key]}"
+                    for key in (
+                        "backend_version",
+                        "attempts",
+                        "rejected",
+                        "eligible",
+                        "distinct",
+                        "shrink_attempts",
+                        "diagnostic",
+                    )
+                )
+            )
+            for oid, rule in zip(
+                check["obligation_ids"], evidence["properties"], strict=True
+            ):
+                lines.append(
+                    f"{oid} {rule['property_id']} {rule['status']} original={rule['original']} minimized={rule['minimized']}"
+                )
+            continue
+        lines.append(
+            ("complete " if evidence["complete"] else "partial ")
+            + " ".join(
+                f"{k}={evidence[k]}"
+                for k in (
+                    "candidates",
+                    "eligible",
+                    "excluded",
+                    "checked",
+                    "passed",
+                    "violating",
+                )
+            )
+            + " "
+            + (evidence["diagnostic"] or "")
+        )
+        for oid, rule in zip(
+            check["obligation_ids"], evidence["properties"], strict=True
+        ):
+            witness = rule["first_failure"]
+            if check["method"] == "transition":
+                detail = (
+                    f" initial={witness['initial']} arguments={witness['arguments']} result={witness['result']} deltas={rule['deltas']} reason={witness['reason']}"
+                    if witness
+                    else ""
+                )
+                lines.append(
+                    f"  {oid} {rule['property_id']} fields={rule['affected_fields']} violations={rule['violations']}"
+                    + detail
+                )
+                continue
+            detail = (
+                f" inputs={witness['inputs']} actual={witness['actual']} reason={witness['reason']}"
+                if witness
+                else ""
+            )
+            lines.append(
+                f"  {oid} {rule['property_id']} violations={rule['violations']}"
+                + detail
+            )
+    return lines
+
+
+def _requirement_lines(rows):
+    return [
+        f"{r.obligation.obligation_id} {r.obligation.rule} {r.obligation.status} "
+        f"{ascii(r.obligation.diagnostic or '')} origins={ascii(r.origins)}"
+        for r in rows
+    ]
+
+
+def _impact_lines(impact):
+    if impact is None or (not impact.full_scope and not impact.comparison.changes):
+        return []
+    lines = [
+        f"Contract impact candidates ({len(impact.owners)}) against {impact.comparison.baseline_commit or 'unavailable'}"
+    ]
+    if impact.full_scope:
+        lines.append(
+            "  Full verification required: " + ", ".join(impact.widening_reasons)
+        )
+    for change in impact.comparison.changes:
+        endpoint = change.after or change.before
+        lines.append(
+            f"  {change.kind} {ascii(endpoint.owner)} {ascii(endpoint.file_path)} {endpoint.kind} {ascii(endpoint.qualified_name)} signature={ascii(endpoint.signature)}"
+        )
+    for owner in impact.owners:
+        lines.append(f"  {ascii(owner)}")
+    for reason in impact.reasons:
+        parts = [ascii(reason.nodes[0])]
+        for snapshot, kind, node in zip(
+            reason.snapshots, reason.edge_kinds, reason.nodes[1:], strict=True
+        ):
+            parts.append(f"-[{snapshot} {kind}]-> {ascii(node)}")
+        lines.append("  " + " ".join(parts))
+    return lines
+
+
 def format_verify_result(
     result: VerificationResult,
     *,
@@ -307,12 +464,26 @@ def format_verify_result(
             "success": _verification_success(result),
             "stages": [_verify_stage_to_dict(stage) for stage in result.stages],
         }
+        if result.contract_impact is not None:
+            payload["contract_impact"] = asdict(result.contract_impact)
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if result.semantic_checks:
+            payload["semantic_checks"] = [
+                _semantic_data(c) for c in result.semantic_checks
+            ]
+        if result.trust_boundaries:
+            from maid_runner.core.trust_boundaries import _trust_report
+
+            payload["trust_boundaries"] = _trust_report(result.trust_boundaries)
+        if result.requirements:
+            from maid_runner.core.verification_requirements import _records
+
+            payload["requirements"] = _records(result.requirements)
         return json.dumps(payload, indent=2)
 
     status = "PASS" if _verification_success(result) else "FAIL"
-    lines = [f"Verify: {status}"]
+    lines = [f"Verify: {status}", *_impact_lines(result.contract_impact)]
     if result.duration_ms is not None:
         lines.append(f"  Duration: {result.duration_ms:.0f}ms")
 
@@ -329,7 +500,14 @@ def format_verify_result(
         if details:
             lines.extend(f"    {line}" for line in details.splitlines())
 
-    return "\n".join(lines)
+    if result.trust_boundaries:
+        from maid_runner.core.trust_boundaries import _trust_report
+
+        lines.extend(_trust_lines(_trust_report(result.trust_boundaries)))
+    else:
+        lines.extend(_trust_lines(None))
+    lines.extend(_semantic_lines(_semantic_data(c) for c in result.semantic_checks))
+    return "\n".join(lines + _requirement_lines(result.requirements))
 
 
 def format_verify_summary(
@@ -381,6 +559,20 @@ def format_verify_summary(
         }
         if result.duration_ms is not None:
             payload["duration_ms"] = result.duration_ms
+        if summary.contract_impact is not None:
+            payload["contract_impact"] = asdict(summary.contract_impact)
+        if result.semantic_checks:
+            payload["semantic_checks"] = [
+                _semantic_data(c) for c in result.semantic_checks
+            ]
+        if result.trust_boundaries:
+            from maid_runner.core.trust_boundaries import _trust_report
+
+            payload["trust_boundaries"] = _trust_report(result.trust_boundaries)
+        if result.requirements:
+            from maid_runner.core.verification_requirements import _records
+
+            payload["requirements"] = _records(result.requirements)
         return json.dumps(payload, indent=2)
 
     status = "PASS" if summary.success else "FAIL"
@@ -405,6 +597,7 @@ def format_verify_summary(
     if result.duration_ms is not None:
         lines.append(f"  Duration: {result.duration_ms:.0f}ms")
 
+    lines.extend(_impact_lines(summary.contract_impact))
     if blocking_stages:
         lines.append("")
         lines.append(f"BLOCKING ({len(blocking_stages)}):")
@@ -489,7 +682,16 @@ def format_verify_summary(
             if group.location:
                 lines.append(f"    {group.location}")
 
-    return "\n".join(lines)
+    if result.trust_boundaries:
+        from maid_runner.core.trust_boundaries import _trust_report
+
+        lines.extend(_trust_lines(_trust_report(result.trust_boundaries)))
+    else:
+        # Use the first section separator to keep terse summaries compact.
+        offset = lines.index("") if "" in lines else len(lines)
+        lines[offset : offset + 1] = _trust_lines(None)
+    lines.extend(_semantic_lines(_semantic_data(c) for c in result.semantic_checks))
+    return "\n".join(lines + _requirement_lines(result.requirements))
 
 
 def _append_test_result(
@@ -1490,4 +1692,32 @@ def format_coherence_result(
         loc = f" [{issue.file}]" if issue.file else ""
         lines.append(f"  {sev}{loc} {issue.message}")
 
+    return "\n".join(lines)
+
+
+def _format_obligations(
+    data: dict, json_mode: bool, success: bool, requirements=()
+) -> str:
+    """Only render explicitly selected fields, including on blocking runs."""
+    if json_mode:
+        output = {"success": success, "obligations": data}
+        if requirements:
+            from maid_runner.core.verification_requirements import _records
+
+            output["requirements"] = _records(requirements)
+        return json.dumps(output, indent=2)
+    lines = ["VERIFICATION OBLIGATIONS: " + ascii(data["manifest"])]
+    if data.get("inspection") == "historical-unverified":
+        lines.append("historical-unverified: rerun verification for current evidence")
+    for r in data["records"]:
+        lines.append(
+            f"{r['obligation_id']} {r['scope']} {ascii(r['requirement'])} {r['evidence_kind']} {r['status']} {r['source'] or '-'} {r['diagnostic'] or ''}".rstrip()
+        )
+        if r.get("origins"):
+            lines[-1] += " origins=" + ascii(r["origins"])
+    lines.append(" ".join(f"{k}={v}" for k, v in data["counts"].items()))
+    lines.extend(_semantic_lines(data.get("semantic_checks", ())))
+    lines.extend(_trust_lines(data.get("trust_boundaries")))
+    if not success and data["version"] >= 2:
+        lines.append("Verification requirements or run gates unmet")
     return "\n".join(lines)

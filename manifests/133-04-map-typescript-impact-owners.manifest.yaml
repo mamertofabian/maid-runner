@@ -1,0 +1,194 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Connect declared TypeScript owners, reads and executable Vitest targets on one snapshot
+type: feature
+created: '2026-12-23T06:16:26Z'
+metadata:
+  priority: high
+  epic: 133-00-typescript-contract-impact
+  tags:
+  - verification
+  - typescript
+  - contract-impact
+description: |
+  Requires 133-01 and 133-03. First part of parent 133-03. Add one pure edge
+  builder for a validated TypeScriptImpactSnapshot and its matching effective
+  active manifest tuple. Return deterministic unique triples (from_path, to_path,
+  kind) for the existing reverse graph. The caller supplies the effective tuple
+  from the same side, never a live chain for a historical graph. Use exactly the
+  paths produced by the normal chain, including custom manifest directories.
+  Source to owning manifest is owner, owning manifest to present source is
+  provides, declared inputs to reader are read and executable pins to their
+  declaring owner are test. Keep these links distinct from compiler import edges
+  and observed calls. Represent no permissions. No changes to the runner,
+  batching, coverage or gate execution.
+
+  Cover present create, edit and snapshot entries, effective artifact
+  replacements, shared files, multiple outputs, unowned intermediates and removed
+  entries. Do not make absent artifacts, retired declarations, assumption prose
+  or a writable scope grant into dependencies or evidence. Include explicit read
+  files and expand directory reads on the correct side. Missing required sources,
+  missing tests, unresolved input kinds, unsafe paths, stale inventory and
+  owner/file identity collisions must raise a bounded ValueError for conservative
+  widening. No silently partial edge sets. Use logical POSIX paths and reject
+  input outside this snapshot. No dependency on cwd or on files left in the
+  current checkout.
+
+  Reuse the existing test invocation, Vitest normalization and discovery rules
+  where they fit. Examine both validate and acceptance.tests for possible
+  dependencies. Acceptance-only pins can widen selection, but verify runs the
+  implementation stream. Never turn acceptance into an additional execution, a
+  substitute for validate evidence or proof of a required check. Preserve the
+  existing separate plan-lock and red-evidence rules. Start with a supported
+  direct Vitest run or npx vitest run using explicit project-local test filters.
+  Prove the intended test set on offline disposable projects. Account for Vitest
+  substring filtering and overlapping names. Include all possible matching files
+  or widen when a path, directory or pattern cannot be expanded soundly. Do not
+  infer execution from argv containing a filename. Reject implicit discovery,
+  wrappers, alternative roots, option values mistaken for paths, nonexecuting
+  modes, passWithNoTests, unknown config/setup hooks and unsupported runners. No
+  command execution during graph construction. Tests must include a test
+  importing the provider without a files.read edge and a declared read with no
+  import, then remove or redirect each edge in the working tree.
+
+  Red starts with the absent builder. Compare complete edge sets across
+  historical and current projects and prove command grouping and ordering do not
+  change per-owner attribution. Retain Python pytest package and collection-hook
+  behavior on the existing path.
+
+  Acceptance requires the applicable live cases on a supported Linux installation
+  with procfs and pinned local tools. Record tool versions and skips. A skipped
+  integration test does not establish support.
+temptations:
+- risk: Derive historical test ownership from current files.
+  instead: Use different historical and current members under the same directory filter.
+- risk: Treat a runner filter as an exact filename.
+  instead: Exercise two matching test names, a flag value and a selector with no matches against Vitest itself.
+- risk: Use every permitted write path as a dependency.
+  instead: Distinguish explicitly declared reads, outputs and actual test targets from scope-only paths.
+files:
+  create:
+  - path: maid_runner/core/typescript_impact_owners.py
+    artifacts:
+    - kind: function
+      name: typescript_impact_owner_edges
+      args:
+      - name: snapshot
+        type: TypeScriptImpactSnapshot
+      - name: manifests
+        type: tuple[Manifest, ...]
+      returns: tuple[tuple[str, str, str], ...]
+  - path: tests/core/test_map_typescript_impact_owners.py
+    artifacts:
+    - kind: test_function
+      name: test_present_sources_shared_owners_and_multiple_outputs_are_bidirectional
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_declared_reads_and_test_imports_compose_without_inventing_call_evidence
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_historical_directory_members_do_not_come_from_the_checkout
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_validate_and_acceptance_targets_preserve_distinct_owners
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_overlapping_vitest_filters_cover_all_matches_or_widen
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_implicit_discovery_wrappers_and_nonexecuting_modes_cannot_certify_edges
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_retired_absent_and_scope_only_paths_do_not_create_owners
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_linked_or_ambiguous_inputs_prevent_partial_edges
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_acceptance_only_edge_selects_the_owner_without_authorizing_execution
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/typescript_impact_snapshot.py
+    reason: Expose private root-independent integrity checks for offline edge construction while retaining distinct snapshot identities.
+  read:
+  - tests/core/test_compare_semantic_contracts.py
+  - tests/core/test_resolve_typescript_impact_imports.py
+  - tests/core/test_inventory_typescript_impact_inputs.py
+  - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/chain.py
+  - maid_runner/core/types.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/_file_discovery.py
+  - maid_runner/core/_test_command_targets.py
+  - maid_runner/core/_test_runner_invocation.py
+  - maid_runner/core/_vitest_command_normalization.py
+  - maid_runner/core/_test_command_batching.py
+  - maid_runner/core/test_runner.py
+  - maid_runner/core/plan_lock.py
+  - package.json
+  - package-lock.json
+  - tests/core/test_trace_contract_dependents.py
+  - tests/core/test_acceptance_command_integrity.py
+  - tests/core/test_grouped_command_failure_projection.py
+  - tests/core/test_test_runner.py
+validate:
+- uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_map_typescript_impact_owners.py tests/core/test_trace_contract_dependents.py tests/core/test_acceptance_command_integrity.py tests/core/test_grouped_command_failure_projection.py tests/core/test_test_runner.py
+outcome:
+  status: completed
+  summary: Mapped present effective outputs, reads, validation filters and acceptance dependencies
+    to deterministic snapshot-local edges without executing commands.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise distinct owner sets, disappearing directory members and the runner's actual
+      hidden and substring selection.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent probes confirmed full and partial replacement, custom directories and actual
+      Vitest selection. Resolved trailing-slash, retired declaration and hidden-source gaps.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_compare_semantic_contracts.py
+    - tests/core/test_resolve_typescript_impact_imports.py
+    - tests/core/test_inventory_typescript_impact_inputs.py
+    - tests/core/test_map_typescript_impact_owners.py
+    - tests/core/test_trace_contract_dependents.py
+    - tests/core/test_acceptance_command_integrity.py
+    - tests/core/test_grouped_command_failure_projection.py
+    - tests/core/test_test_runner.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/133-04-map-typescript-impact-owners.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T14:27:08+08:00'

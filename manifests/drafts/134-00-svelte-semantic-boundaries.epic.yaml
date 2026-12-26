@@ -1,0 +1,64 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Verify ordinary SvelteKit utilities and distinguish compiler-dependent behavior"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: completed
+  priority: medium
+  tags: [verification, rattle, svelte-semantic-boundaries]
+description: |
+  Prerequisite epics: 130, 133.
+  Split each numbered step into a child draft after parent approval.
+
+  Svelte structural extraction delegates scripts to TypeScript but loses the
+  runtime context. Use 130 only for untransformed leaf modules under a proven
+  equivalent profile. No dedicated component backend in this release.
+
+  134-01 Classify ordinary .ts, shared and server utilities, .svelte.ts rune
+  modules, component module scripts, instance scripts and reactive DOM behavior.
+  Check compound suffixes first. Reject unsupported semantic targets explicitly,
+  including extracted scripts, virtual modules, framework globals, SSR context and
+  unresolved $lib or generated aliases. Keep existing structural and behavioral
+  collection and identity for .svelte imports.
+  134-02 Exercise a SvelteKit fixture with src/lib/pricing.ts,
+  src/lib/server/discount.ts, src/routes/+page.server.ts and
+  src/routes/+page.svelte. Use a dedicated NodeNext leaf package consumed by Kit.
+  Build and compare the same standalone leaf under an explicit compatible
+  package/config and the actual application pipeline. Block on divergence. Track
+  consumers through aliases or widen under 133. Never infer route or component
+  correctness.
+  134-03 Document the compatibility table with negative examples. Future runes
+  require TypeScript preprocessing and official Svelte 5 compileModule plus
+  appropriate runtime. Components require preprocess where needed, compile, client
+  or server context and lifecycle tests. Rendering and interaction need
+  independent browser evidence.
+
+  Acceptance evidence includes a verified leaf and a failing price mutation,
+  unsupported runes, module and instance scripts, same-stem .svelte and .ts
+  collisions, Kit-only imports and unchanged existing Svelte tests. Missing
+  framework tools cannot produce a semantic pass for framework-dependent code.
+temptations:
+  - risk: "Treat extracted script checks as component execution."
+    instead: "Report only selected utility obligations and label framework boundaries."
+files:
+  create:
+    - path: manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: svelte_semantic_boundaries_roadmap
+          of: manifest
+          type: draft epic
+          description: "Verify ordinary SvelteKit utilities and distinguish compiler-dependent behavior"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+    - manifests/drafts/133-00-typescript-contract-impact.epic.yaml
+    - maid_runner/validators/svelte.py
+    - maid_runner/validators/typescript.py
+    - maid_runner/core/ts_module_paths.py
+    - maid_runner/core/_js_ts_imports.py
+    - tests/validators/test_svelte.py
+validate:
+  - uv run maid validate manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml --mode schema --quiet

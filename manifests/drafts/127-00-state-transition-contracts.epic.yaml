@@ -1,0 +1,62 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Verify before and after values for bounded in-memory state transitions"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: completed
+  priority: low
+  tags: [verification, rattle, state-transition-contracts]
+description: |
+  Rattle verification roadmap, phase 4. Prerequisite epics: 125, 126.
+  Split each numbered step into a child draft before implementation.
+
+  Mutation requires a stable pre-state. Extend the pure backend only through
+  an explicit transition mode for plain dictionaries and simple dataclasses.
+  Exclude databases, asynchronous work, distributed state and external effects.
+
+  127-01 Define strict locked state fixtures, selected scalar fields, finite
+  domains, preserves paths and old(field) in postconditions only. Extend the
+  restricted grammar for declared paths without general attribute traversal.
+  Reject descriptors, custom accessors, aliasing and unsupported shapes.
+  127-02 Construct fresh state per eligible tuple and capture immutable values
+  before and after one invocation. Check return, transition and preservation
+  independently. Missing post-state fields and exceptions fail. Unobservable
+  pre-state or empty coverage cannot pass.
+  127-03 Extend reporting and replay with bounded approved initial fixtures,
+  arguments and observed deltas. Rebuild from the trusted fixture definition.
+  Keep pure mode unchanged. Defer multi-step histories and generated state.
+
+  Acceptance: given amount > 0 and amount <= account.balance, require
+  account.balance == old(account.balance) - amount and preserve owner and
+  currency. Test exact withdrawal, incorrect debit, owner-only mutation,
+  deleted currency, excluded overdraft and repeat replay in reverse case
+  order for both shapes. Failures identify the specific field and rule.
+temptations:
+  - risk: "Retain a live reference as the old value."
+    instead: "Snapshot selected scalar values before invocation."
+  - risk: "Invoke arbitrary getters."
+    instead: "Restrict reads to validated plain stored fields."
+  - risk: "Leak mutation across examples."
+    instead: "Rebuild independent fixtures for every tuple and replay."
+files:
+  create:
+    - path: manifests/drafts/127-00-state-transition-contracts.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: state_transition_contracts_roadmap
+          of: manifest
+          type: draft epic
+          description: "Verify before and after values for bounded in-memory state transitions"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml
+    - manifests/drafts/126-00-counterexample-repair.epic.yaml
+    - maid_runner/core/manifest.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/core/failure_packet.py
+    - maid_runner/schemas/manifest.v2.schema.json
+validate:
+  - uv run maid validate manifests/drafts/127-00-state-transition-contracts.epic.yaml --mode schema --quiet

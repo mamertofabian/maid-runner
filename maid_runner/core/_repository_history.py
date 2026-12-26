@@ -9,6 +9,8 @@ import re
 import subprocess
 from typing import Collection
 
+from .worktree import _git_run
+
 
 @dataclass(frozen=True)
 class _HistoryMetrics:
@@ -39,7 +41,7 @@ def _build_repository_history(
     shallow = shallow_text == "true"
 
     try:
-        result = subprocess.run(
+        result = _git_run(
             [
                 "git",
                 "log",
@@ -172,7 +174,7 @@ def _build_repository_history(
 
 def _git_text(project_root: Path, argv: tuple[str, ...]) -> str:
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", *argv],
             cwd=project_root,
             capture_output=True,

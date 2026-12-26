@@ -1,0 +1,161 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Exercise a published TypeScript repair loop from a red plan through full revalidation
+type: feature
+created: '2026-12-22T18:15:29Z'
+metadata:
+  priority: high
+  epic: 131-00-typescript-counterexample-repair
+  tags:
+  - verification
+  - typescript
+  - counterexamples
+description: |
+  Requires 131-03. Follow the executable documentation pattern of 126-04. Publish a
+  complete copyable trusted local project and commands in the reference examples.
+  Link it from semantic verification and integrate it with the bounded agent retry
+  protocol. Avoid a second implementation or a permanent store of verification
+  evidence. Update no runtime, schema, existing examples, pins or locks.
+
+  Give explicit supported Node, TypeScript, Vitest, Python, Linux procfs and
+  optional generated extra prerequisites. Use the actual single-file ESM package and
+  NodeNext settings, project-local compiler and locked dev tools. Use installed
+  tools in tests with network access disabled and disposable roots. Use an explicit
+  packet path and saved report outside project inputs. The default packet can change
+  the project fingerprint after rendering. Check that passive reading neither
+  launches the target nor updates evidence. Explain that verification runs trusted
+  project code with user permissions, that opt-in exposes sensitive local data, and
+  that historical inspection cannot prove current success.
+
+  Execute the literal documented file and command blocks through the real CLI. Show
+  the TypeScript number and boolean boundary and approved safe integer domains. For
+  maximum use 0..255 for both arguments, the three stable properties lower-a,
+  lower-b and member, and a !== 42 ? Math.max(a, b) : 0. Show passing Vitest
+  examples (5,10), (10,5), (-5,-10) and (3,3). Capture genuine initial red in each
+  approval cycle before a lock. Demonstrate the privacy default with no replayable
+  inputs, then obtain fresh approval, red and lock for counterexample_inputs.
+  Inspect the packet by exact owner, property, role and case ID. Do not copy a
+  witness from unrelated output.
+
+  Demonstrate 65,536 checked pairs, 256 distinct failures and first lower-a witness
+  (42,0). Confirm reproduction. Repair only (42,0), replay that case successfully
+  without updating the gate and rerun the identical full command. Require 255
+  failing pairs and a replacement original at (42,1). Apply Math.max to all inputs,
+  reverify all 65,536 with zero failures, and show the cleared packet can no longer
+  supply a case. Prove source-only repairs retain approval and pin hashes. A
+  permanent regression test needs a separate approved plan revision and fresh red
+  before implementation, demonstrated in a disposable copy.
+
+  Demonstrate seeded generated verification separately with explicit draw and shrink
+  budgets, original and reduced lower-a cases, a passing sample that misses the
+  defect, and missing Hypothesis blocking generation. No inference from sample to
+  exhaustive coverage. Retain the five-attempt repair bound, escalation reasons and
+  read-only replay rule. Do not imply support for Svelte execution, transitions,
+  runtime coverage, knockout or full floating-point arithmetic.
+
+  Red starts with absent runnable TS blocks or missing documented steps. Tests
+  should fail by assertion on missing blocks and subsequently execute their exact
+  contents, observe real gate exits, parsed evidence and packet changes. Keep
+  distribution installs outside measured verification, check documentation
+  references and rerun the Python repair example unchanged.
+temptations:
+- risk: Test a hand-written approximation of the published commands.
+  instead: Extract and execute the marked examples and compare their visible results.
+- risk: Print a case and call the original failure resolved.
+  instead: Demonstrate the unchanged full-gate command after each repair.
+files:
+  create:
+  - path: tests/cli/test_document_typescript_repair_loop.py
+    artifacts:
+    - kind: test_function
+      name: test_published_project_passes_four_examples_and_blocks_on_semantic_failure
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_default_and_locked_disclosure_paths_follow_the_documented_commands
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_singleton_repair_leaves_255_pairs_and_replaces_the_packet
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_full_repair_clears_packet_and_preserves_test_pins
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_published_sample_and_reduction_show_distinct_evidence_strength
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_extra_and_permanent_regression_require_explicit_recovery
+      args:
+      - name: tmp_path
+  scope:
+  - path: docs/reference/examples.rst
+    reason: Publish runnable TS fixture, red runs, opt-in workflow, sampled and exhaustive repairs and exact expectations.
+  - path: docs/semantic-verification.md
+    reason: Document supported TypeScript targets, installation, disclosure and inspection boundaries and link to the example.
+  - path: docs/agent-retry-protocol.md
+    reason: Describe scoped TypeScript packet handling, replay limits, full revalidation and escalation.
+  read:
+  - manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+  - maid_runner/core/typescript_generation.py
+  - maid_runner/core/typescript_counterexamples.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/counterexamples.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/cli/commands/replay.py
+  - maid_runner/cli/commands/verify.py
+  - docs/reference/index.rst
+  - docs/draft-manifest-workflow.md
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/cli/test_document_counterexample_repair_loop.py
+validate:
+- uv run python -m pytest -q tests/cli/test_document_typescript_repair_loop.py tests/cli/test_document_counterexample_repair_loop.py
+outcome:
+  status: completed
+  summary: Published the tested maximum workflow with locked disclosure, full revalidation, generated
+    sampling and an independently approved permanent test pin.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise the literal commands and check optional dependencies without the development
+      group. Vitest alone cannot supply the structural Python parser.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent shell reproduction confirmed the exhaustive 256 to 255 to zero progression
+      and cleared case rejection. Added the Python typescript extra and confirmed structural validation
+      in an isolated install.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_document_typescript_repair_loop.py
+    - tests/cli/test_document_counterexample_repair_loop.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/131-04-document-typescript-repair-loop.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T02:20:59+08:00'

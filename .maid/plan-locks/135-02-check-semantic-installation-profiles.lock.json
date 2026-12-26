@@ -1,0 +1,372 @@
+{
+  "manifest_path": "manifests/135-02-check-semantic-installation-profiles.manifest.yaml",
+  "manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+  "test_hashes": {
+    "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+    "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:e61b63f73469488509185ccf3301a92d15d52e7950420a3420bff276dd9ff798"
+  },
+  "created_at": "2026-12-24T00:28:34.501270+00:00",
+  "revision": 9,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a8690519aab3efa9cd8dd893e4bbe9a686a377560fc4ce37fad64e7d2640f1a8",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:0da794708fb16efea97a257cd5bf3f19d025ed6fd3a8caf427dede8390f82190"
+      },
+      "revised_at": "2026-12-24T00:28:35.891965+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-02-check-semantic-installation-profiles.manifest.yaml -> manifests/135-02-check-semantic-installation-profiles.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:0da794708fb16efea97a257cd5bf3f19d025ed6fd3a8caf427dede8390f82190"
+      },
+      "revised_at": "2026-12-24T00:31:31.911856+00:00",
+      "reason": "Check mismatched installed bytes before origin and assert the exact missing Svelte validator error status",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:165ac81d2b77310c8f0500b8853f61818aae54f603deb5ddd84ecf83472832bb"
+      },
+      "revised_at": "2026-12-24T00:38:51.432400+00:00",
+      "reason": "Isolate invalid installation metadata and optional watch, check removed source, parser controls and offline CLI paths",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:1c2d4accd2ee02133089e44a7b1517b9b49024a957712fd2da7358ca977848ef"
+      },
+      "revised_at": "2026-12-24T00:46:07.114453+00:00",
+      "reason": "Check nonisolated launcher origins and malformed compressed wheel data",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:7acfb3bba80f373d8e82a743bea8a2007c37e1904ba2c478c354f77cd1776b16"
+      },
+      "revised_at": "2026-12-24T00:56:04.286970+00:00",
+      "reason": "Cover all candidate package data and reject a replaced wheel missing the typing marker",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:27c50e8fb4312dafd94ef27d27684d7b3408a7d6307e6428e4e4b011a985c445"
+      },
+      "revised_at": "2026-12-24T01:05:57.494646+00:00",
+      "reason": "Reject missing wheel metadata and malformed RECORD fields in relocated controls",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:60525b0e2e4c48e687027e2f04f0f3313a1cf936b2d97372d8262427c8ceac75"
+      },
+      "revised_at": "2026-12-24T01:14:47.915671+00:00",
+      "reason": "Check actual launcher search order and verify extras expose importable capability entry points",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cf8b196fa555e5289441d1cabdb57ccaeeb15f5307a6c23825a8879aac11f73c",
+      "prior_test_hashes": {
+        "tests/ci/test_ci_dependency_link_isolation.py": "sha256-pyast:v2:d737cac8f5e0427c3e54ef0f22dde9f30cd26e1eb37965c949dd898e913a9a3d",
+        "tests/integration/test_semantic_installation_profiles.py": "sha256-pyast:v2:f8be1310ee775026859bdbfd2eaa65028e5adbd99b61cdf41664f75a7a830512"
+      },
+      "revised_at": "2026-12-24T01:23:19.352735+00:00",
+      "reason": "Exercise uv launchers for installations with spaces and equivalent local wheel URL encodings",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T01:23:58.248045+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_semantic_installation_profiles.py tests/ci/test_ci_dependency_link_isolation.py",
+        "exit_code": 1,
+        "output_tail": "python = PosixPath('/tmp/pytest-of-atomrem/pytest-7477/test_installed_cli_and_imports0/copy with spaces/bin/python')\nprofile = 'full', expected = 0\n\n    def _probe(wheel, python, profile, expected):\n        from tools.check_semantic_installation import main\n    \n        out = io.StringIO()\n        with contextlib.redirect_stdout(out):\n            code = main(\n                [\"--wheel\", str(wheel), \"--python\", str(python), \"--profile\", profile]\n            )\n>       assert code == expected, out.getvalue()[:800]\nE       AssertionError: {\"diagnostic\": \"launcher-interpreter\", \"profile\": \"full\", \"success\": false}\nE         \nE       assert 1 == 0\n\ntests/integration/test_semantic_installation_profiles.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_semantic_installation_profiles.py::test_installed_cli_and_imports_must_come_from_the_selected_interpreter\n1 failed, 9 passed in 38.04s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_semantic_installation_profiles.py:test_base_python_check_succeeds_without_node_or_parser_extras",
+      "tests/integration/test_semantic_installation_profiles.py:test_base_python_check_succeeds_without_node_or_parser_extras:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_base_python_check_succeeds_without_node_or_parser_extras:kind=test_function",
+      "tests/integration/test_semantic_installation_profiles.py:test_installation_checks_do_not_download_or_modify_the_checkout",
+      "tests/integration/test_semantic_installation_profiles.py:test_installation_checks_do_not_download_or_modify_the_checkout:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_installation_checks_do_not_download_or_modify_the_checkout:kind=test_function",
+      "tests/integration/test_semantic_installation_profiles.py:test_installed_cli_and_imports_must_come_from_the_selected_interpreter",
+      "tests/integration/test_semantic_installation_profiles.py:test_installed_cli_and_imports_must_come_from_the_selected_interpreter:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_installed_cli_and_imports_must_come_from_the_selected_interpreter:kind=test_function",
+      "tests/integration/test_semantic_installation_profiles.py:test_installed_typescript_uses_local_compiler_and_packaged_worker",
+      "tests/integration/test_semantic_installation_profiles.py:test_installed_typescript_uses_local_compiler_and_packaged_worker:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_installed_typescript_uses_local_compiler_and_packaged_worker:kind=test_function",
+      "tests/integration/test_semantic_installation_profiles.py:test_missing_parser_runtime_and_generator_block_their_own_requirements",
+      "tests/integration/test_semantic_installation_profiles.py:test_missing_parser_runtime_and_generator_block_their_own_requirements:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_missing_parser_runtime_and_generator_block_their_own_requirements:kind=test_function",
+      "tests/integration/test_semantic_installation_profiles.py:test_unsupported_supervision_cannot_produce_a_semantic_pass",
+      "tests/integration/test_semantic_installation_profiles.py:test_unsupported_supervision_cannot_produce_a_semantic_pass:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_unsupported_supervision_cannot_produce_a_semantic_pass:kind=test_function",
+      "tests/integration/test_semantic_installation_profiles.py:test_wheel_probe_rejects_missing_and_mismatched_resources",
+      "tests/integration/test_semantic_installation_profiles.py:test_wheel_probe_rejects_missing_and_mismatched_resources:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_installation_profiles.py:test_wheel_probe_rejects_missing_and_mismatched_resources:kind=test_function",
+      "tools/check_semantic_installation.py:function:main",
+      "tools/check_semantic_installation.py:function:main:arg=argv:type=Sequence[str] | None:default=None",
+      "tools/check_semantic_installation.py:function:main:kind=function",
+      "tools/check_semantic_installation.py:function:main:returns=int"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_semantic_installation_profiles.py",
+        "tools/check_semantic_installation.py"
+      ],
+      "edit": [],
+      "read": [
+        ".github/workflows/publish.yml",
+        "maid_runner/__version__.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "maid_runner/validators/registry.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "scripts/sync_claude_files.py",
+        "tests/ci/test_ci_dependency_link_isolation.py",
+        "tools/semantic_parity.py",
+        "tools/sveltekit_pricing.py",
+        "uv.lock"
+      ],
+      "scope": [
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tools/check_semantic_installation.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "main",
+              "args": [
+                {
+                  "name": "argv",
+                  "type": "Sequence[str] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "tests/integration/test_semantic_installation_profiles.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_wheel_probe_rejects_missing_and_mismatched_resources",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_installed_cli_and_imports_must_come_from_the_selected_interpreter",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_base_python_check_succeeds_without_node_or_parser_extras",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_installed_typescript_uses_local_compiler_and_packaged_worker",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_parser_runtime_and_generator_block_their_own_requirements",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsupported_supervision_cannot_produce_a_semantic_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_installation_checks_do_not_download_or_modify_the_checkout",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/manifest.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "tools/semantic_parity.py",
+        "tools/sveltekit_pricing.py",
+        "pyproject.toml",
+        "uv.lock",
+        "package.json",
+        "package-lock.json",
+        ".github/workflows/publish.yml",
+        "scripts/sync_claude_files.py",
+        "maid_runner/__version__.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/validators/registry.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "tests/ci/test_ci_dependency_link_isolation.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Document the wheel setup, optional extras, supported supervision, checkout-only probe and offline checks."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/ci/test_ci_dependency_link_isolation.py",
+      "tests/integration/test_semantic_installation_profiles.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_semantic_installation_profiles.py tests/ci/test_ci_dependency_link_isolation.py"
+    ],
+    "acceptance_commands": []
+  }
+}

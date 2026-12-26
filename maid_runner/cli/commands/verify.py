@@ -20,6 +20,7 @@ from maid_runner.cli.commands._format import (
     format_verify_summary,
     print_error,
 )
+from maid_runner.core.requirement_verdict import apply_verification_requirements
 from maid_runner.core.result import (
     ErrorCode,
     Location,
@@ -28,6 +29,7 @@ from maid_runner.core.result import (
     VerificationResult,
     VerificationStageResult,
 )
+from maid_runner.core.test_runner import _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS
 
 if TYPE_CHECKING:
     from maid_runner.core.knockout import KnockoutReport
@@ -50,7 +52,20 @@ _ADVISORY_CHAIN_WARNING_CODES = frozenset(
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
+    from maid_runner.core.typescript_counterexamples import _packet_session
+
+    with _packet_session(getattr(args, "packet_explicit", False)) as pending:
+        return _verify_with_packet(args, pending)
+
+
+def _verify_with_packet(args: argparse.Namespace, pending) -> int:
     json_mode = getattr(args, "json", False)
+    view = getattr(args, "obligations", None) is not None
+    if view:
+        from .obligations import _Capture, _invalid
+
+        if not args.summary:
+            return _invalid(args)
     profile_report: str | None = None
     try:
         from maid_runner.core.verify_profiles import apply_verify_profile
@@ -93,6 +108,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
         pytest_workers = (
             None if workers_explicit is False else getattr(args, "pytest_workers", None)
         )
+        from maid_runner.core.verification_requirements import _explicit_stages
+
+        capture = _Capture(args) if view else None
         result = _run_verify(
             manifest_dir=args.manifest_dir,
             project_root=".",
@@ -111,6 +129,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
             include_tests=getattr(args, "include_tests", False),
             test_jobs=test_jobs,
             pytest_workers=pytest_workers,
+            test_command_timeout=getattr(
+                args, "test_command_timeout", _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS
+            ),
             test_scope=getattr(args, "test_scope", "repository"),
             require_plan_lock=getattr(args, "require_plan_lock", False),
             require_red_evidence=getattr(args, "require_red_evidence", False),
@@ -121,6 +142,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
             knockout_limit=getattr(args, "knockout_limit", None),
             knockout_allow_dirty=getattr(args, "knockout_allow_dirty", False),
             no_cache=getattr(args, "no_cache", False),
+            **({"capture": capture} if view else {}),
+            profile=getattr(args, "profile", None),
+            explicit_stages=_explicit_stages(args),
+            delivery_attestation=getattr(args, "attestation", None) is not None
+            or getattr(args, "delivered", None) is not None,
         )
         delivery_provenance = None
         delivered_ref = getattr(args, "delivered", None)
@@ -131,34 +157,64 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 attestation_path=attestation_path,
                 project_root=Path("."),
             )
-            result = VerificationResult(
-                stages=(*result.stages, delivery_stage),
-                duration_ms=result.duration_ms,
-            )
-        formatter = (
-            format_verify_summary
-            if getattr(args, "summary", False)
-            else format_verify_result
-        )
-        output = _mark_profile_output(
-            _mark_strict_preview_output(
-                formatter(result, json_mode=json_mode),
-                enabled=strict_preview,
-                json_mode=json_mode,
-            ),
-            report=profile_report,
-            json_mode=json_mode,
-        )
-        if json_mode and delivery_provenance is not None:
-            payload = json.loads(output) if output else {}
-            payload["delivery_provenance"] = delivery_provenance
-            output = json.dumps(payload, indent=2)
-        print(output)
+            result = replace(result, stages=(*result.stages, delivery_stage))
+        result = apply_verification_requirements(result)
         exit_code = 0 if _result_success(result) else 1
-        if not _write_sarif_report_if_requested(args, result):
-            return 2
-        return _finalize_packet(args, exit_code, result)
+        # Reduction is private packet work, performed after reconciliation.
+        # Project its counts onto a display copy only.
+        if pending:
+            if not _write_sarif_report_if_requested(args, result):
+                return _invalid(args) if view else 2
+            exit_code = _finalize_packet(args, exit_code, result)
+            counts = {id(c.evidence): c.probes for c in pending if c.probes}
+            result = replace(
+                result,
+                semantic_checks=tuple(
+                    (
+                        replace(
+                            check,
+                            evidence=replace(
+                                check.evidence,
+                                shrink_attempts=counts[id(check.evidence)],
+                            ),
+                        )
+                        if id(check.evidence) in counts
+                        else check
+                    )
+                    for check in result.semantic_checks
+                ),
+            )
+        if capture is not None:
+            output = capture.render(result, json_mode)
+        else:
+            formatter = (
+                format_verify_summary
+                if getattr(args, "summary", False)
+                else format_verify_result
+            )
+            output = _mark_profile_output(
+                _mark_strict_preview_output(
+                    formatter(result, json_mode=json_mode),
+                    enabled=strict_preview,
+                    json_mode=json_mode,
+                ),
+                report=profile_report,
+                json_mode=json_mode,
+            )
+            if json_mode and delivery_provenance is not None:
+                payload = json.loads(output) if output else {}
+                payload["delivery_provenance"] = delivery_provenance
+                output = json.dumps(payload, indent=2)
+        if not view:
+            print(output)
+        if not pending and not _write_sarif_report_if_requested(args, result):
+            return _invalid(args) if view else 2
+        if view:
+            print(output)
+        return exit_code if pending else _finalize_packet(args, exit_code, result)
     except Exception as exc:
+        if view:
+            return _invalid(args)
         print_error(
             _attribute_to_profile(str(exc), report=profile_report, json_mode=json_mode),
             json_mode=json_mode,
@@ -336,6 +392,8 @@ def _write_sarif_report_if_requested(args, result: VerificationResult) -> bool:
         write_sarif_report(build_sarif_report(result), output_path)
         return True
     except Exception as exc:
+        if getattr(args, "obligations", None) is not None:
+            return False
         print_error(
             f"Failed to write SARIF report at {output_path}: {exc}",
             json_mode=getattr(args, "json", False),
@@ -359,7 +417,11 @@ def _finalize_packet(args, exit_code: int, result: VerificationResult) -> int:
             clear_failure_packet(packet_path)
         except Exception as exc:
             print_error(
-                f"Failed to clear failure packet at {packet_path}: {exc}",
+                (
+                    "Invalid output destination"
+                    if getattr(args, "obligations", None) is not None
+                    else f"Failed to clear failure packet at {packet_path}: {exc}"
+                ),
                 json_mode=False,
             )
             return 2
@@ -372,10 +434,23 @@ def _finalize_packet(args, exit_code: int, result: VerificationResult) -> int:
             project_root=".",
             validation=result,
         )
+        if getattr(args, "packet_explicit", False) and result.semantic_checks:
+            from maid_runner.core.counterexamples import (
+                collect_counterexamples,
+                _section,
+            )
+
+            records = collect_counterexamples(Path.cwd(), result, 30.0, 65536)
+            if records:
+                packet["counterexamples"] = _section(records)
         write_failure_packet(packet, packet_path)
     except Exception as exc:
         print_error(
-            f"Failed to prepare failure packet at {packet_path}: {exc}",
+            (
+                "Invalid output destination"
+                if getattr(args, "obligations", None) is not None
+                else f"Failed to prepare failure packet at {packet_path}: {exc}"
+            ),
             json_mode=False,
         )
     return exit_code
@@ -386,13 +461,15 @@ def run_verify(
     project_root: Union[str, Path],
     fail_on_scope_only: bool = False,
 ) -> VerificationResult:
-    return _run_verify(
-        manifest_dir=manifest_dir,
-        project_root=project_root,
-        check_assertions=True,
-        check_stubs=True,
-        fail_on_warnings=True,
-        fail_on_scope_only=fail_on_scope_only,
+    return apply_verification_requirements(
+        _run_verify(
+            manifest_dir=manifest_dir,
+            project_root=project_root,
+            check_assertions=True,
+            check_stubs=True,
+            fail_on_warnings=True,
+            fail_on_scope_only=fail_on_scope_only,
+        )
     )
 
 
@@ -415,6 +492,7 @@ def _run_verify(
     include_tests: bool = False,
     test_jobs: int = 1,
     pytest_workers: Union[int, str, None] = None,
+    test_command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
     test_scope: str = "repository",
     require_plan_lock: bool = False,
     require_red_evidence: bool = False,
@@ -424,15 +502,121 @@ def _run_verify(
     knockout_limit: int | None = None,
     knockout_allow_dirty: bool = False,
     no_cache: bool = False,
+    capture=None,
+    profile=None,
+    explicit_stages=(),
+    delivery_attestation: bool = False,
 ) -> VerificationResult:
     from maid_runner.core.chain import (
         _enter_manifest_chain_cache_scope,
         _exit_manifest_chain_cache_scope,
     )
 
+    from maid_runner.core.contract_impact import _ImpactRun
+
+    reuse = _ImpactRun()
     chain_outermost = _enter_manifest_chain_cache_scope()
     try:
-        return _run_verify_cached(
+        from maid_runner.core.chain import get_cached_manifest_chain
+        from maid_runner.core.verification_requirements import (
+            _RequirementRun,
+            _effective,
+            _has_policy,
+        )
+
+        root = Path(project_root)
+        directory = _manifest_dir_path(root, manifest_dir)
+        active = (
+            get_cached_manifest_chain(directory, root).active_manifests()
+            if directory.is_dir()
+            else []
+        )
+        from maid_runner.core.trust_boundaries import _owners, _project_owners
+
+        owners = _owners(active, root)
+        selection = set(owners)
+        if owners:
+            from .obligations import _stage_names
+
+            # Determine the complete inventory before fail-fast can stop
+            # execution. Delivery is evaluated by cmd_verify after this run.
+            trust_stages = _stage_names(
+                capture.options
+                if capture
+                else dict(
+                    artifact_coverage=artifact_coverage,
+                    knockout=knockout,
+                    plan_lock=require_plan_lock or require_red_evidence,
+                    worktree_scope=require_worktree_scope
+                    or _git_metadata_available(root),
+                    changed_scope=require_changed_scope,
+                    delivery_attestation=delivery_attestation,
+                    in_test_scope=True,
+                )
+            )
+        policy = None
+        if any(_has_policy(m) for m in active):
+            manifests = [m for m in _effective(active) if _has_policy(m)]
+            stages = ["schema", "behavioral", "implementation", "tests"]
+            if artifact_coverage:
+                stages.append("artifact_coverage")
+            if knockout:
+                stages.append("knockout")
+            if require_plan_lock or require_red_evidence:
+                stages.append("plan_lock")
+            policy = _RequirementRun(
+                root, manifests, profile, explicit_stages, tuple(stages)
+            )
+        from maid_runner.core.change_assessment import (
+            _contract_impact,
+            _baseline_identity,
+        )
+        from maid_runner.core.contract_impact import _fallback_identity
+        from maid_runner.core.diff_scope import DiffScopeBaseline
+
+        baseline = None
+        if since or base_ref:
+            baseline = DiffScopeBaseline(
+                "since" if since else "base-ref", since or base_ref
+            )
+        scoped = _should_scope_tests_to_task(
+            test_scope=test_scope,
+            file_tracking_scope=file_tracking_scope,
+            plan_lock_scope=plan_lock_scope,
+        )
+        # Source graph equality alone says nothing about plan locks or
+        # other project files excluded from compiler input discovery.
+        guard_project = bool(baseline or scoped) and any(
+            spec.path.lower().endswith((".ts", ".mts", ".cts", ".tsx"))
+            for manifest in active
+            for spec in manifest.all_file_specs
+        )
+        before_project = _fallback_identity(root) if guard_project else None
+        ref_state = _baseline_identity(root, baseline) if guard_project else None
+        impact = (
+            _contract_impact(
+                root,
+                manifest_dir,
+                baseline,
+                resolve=capture.resolve_graph if capture else None,
+                reuse=reuse,
+            )
+            if baseline or scoped
+            else None
+        )
+        if guard_project and impact:
+            from maid_runner.core.typescript_impact_resolution import (
+                _verification_tools,
+            )
+
+            tool_state = _verification_tools(root, impact.full_scope)
+        if impact and (impact.owners or impact.full_scope):
+            # Aggregated caches cannot certify per-owner invalidation.
+            no_cache = True
+        result = _run_verify_cached(
+            impact=impact,
+            **({"trust_selection": selection} if owners else {}),
+            **({"policy": policy} if policy else {}),
             manifest_dir=manifest_dir,
             project_root=project_root,
             allow_empty=allow_empty,
@@ -450,6 +634,7 @@ def _run_verify(
             include_tests=include_tests,
             test_jobs=test_jobs,
             pytest_workers=pytest_workers,
+            test_command_timeout=test_command_timeout,
             test_scope=test_scope,
             require_plan_lock=require_plan_lock,
             require_red_evidence=require_red_evidence,
@@ -459,8 +644,62 @@ def _run_verify(
             knockout_limit=knockout_limit,
             knockout_allow_dirty=knockout_allow_dirty,
             no_cache=no_cache,
+            **({"capture": capture} if capture else {}),
         )
+        if policy:
+            result = policy.finish(result, fail_fast)
+        if owners:
+            result = replace(
+                result,
+                trust_boundaries=_project_owners(
+                    owners, selection, trust_stages, result.requirements
+                ),
+            )
+        if impact is not None:
+            result = replace(result, contract_impact=impact)
+            empty_init = allow_empty and not active and not impact.comparison.changes
+            if _result_success(result) and not empty_init:
+                expected = {
+                    _project_relative_path(m.source_path, root): m for m in active
+                }
+                missing = any(
+                    owner not in expected or not expected[owner].validate_commands
+                    for owner in impact.owners
+                )
+                if missing or (
+                    impact.full_scope and (not impact.owners or not impact.graph_digest)
+                ):
+                    message = "Dependent verification unavailable"
+                elif impact != _contract_impact(
+                    root, manifest_dir, baseline, reuse=reuse
+                ) or (
+                    guard_project
+                    and (
+                        not before_project
+                        or before_project != _fallback_identity(root)
+                        or not tool_state
+                        or tool_state != _verification_tools(root, impact.full_scope)
+                        or ref_state != _baseline_identity(root, baseline)
+                        or (
+                            impact.comparison.baseline_commit is not None
+                            and (
+                                ref_state is None
+                                or ref_state[1] != impact.comparison.baseline_commit
+                            )
+                        )
+                    )
+                ):
+                    message = "Contract impact changed during verification"
+                else:
+                    message = None
+                if message:
+                    failure = VerificationStageResult(
+                        name="contract_impact", success=False, _errors=(message,)
+                    )
+                    result = replace(result, stages=(*result.stages, failure))
+        return result
     finally:
+        reuse.clear()
         _exit_manifest_chain_cache_scope(chain_outermost)
 
 
@@ -483,6 +722,7 @@ def _run_verify_cached(
     include_tests: bool = False,
     test_jobs: int = 1,
     pytest_workers: int | str | None = None,
+    test_command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
     test_scope: str = "repository",
     require_plan_lock: bool = False,
     require_red_evidence: bool = False,
@@ -492,6 +732,10 @@ def _run_verify_cached(
     knockout_limit: int | None = None,
     knockout_allow_dirty: bool = False,
     no_cache: bool = False,
+    capture=None,
+    policy=None,
+    trust_selection=None,
+    impact=None,
 ) -> VerificationResult:
     from maid_runner.core.types import ValidationMode
     from maid_runner.core.validate import ValidationEngine
@@ -503,7 +747,62 @@ def _run_verify_cached(
     evidence: RuntimeEvidenceBundle | None = None
     evidence_run: RuntimeEvidenceRun | None = None
 
+    def select_tests():
+        test_manifest_paths = None
+        test_scope_widening: list[ValidationError] = []
+        if _should_scope_tests_to_task(
+            test_scope=test_scope,
+            file_tracking_scope=file_tracking_scope,
+            plan_lock_scope=plan_lock_scope,
+        ):
+            test_manifest_paths = _task_scoped_test_manifest_paths(
+                root,
+                manifest_dir,
+                since,
+                base_ref,
+                widening=test_scope_widening,
+            )
+
+        if capture is not None and impact and not impact.full_scope and capture.graph:
+            capture.record_scope(
+                root,
+                test_manifest_paths,
+                impact,
+                test_scope,
+                file_tracking_scope,
+                plan_lock_scope,
+            )
+        if impact and test_manifest_paths is not None:
+            if impact.full_scope:
+                test_manifest_paths = None
+            else:
+                test_manifest_paths = tuple(
+                    sorted(
+                        set(test_manifest_paths).union(
+                            str(root.resolve() / name) for name in impact.owners
+                        )
+                    )
+                )
+        if trust_selection is not None and test_manifest_paths is not None:
+            trust_selection.intersection_update(
+                _project_relative_path(path, root) for path in test_manifest_paths
+            )
+        if capture is not None:
+            capture.select(test_manifest_paths)
+        return test_manifest_paths, test_scope_widening
+
     with engine.validation_cache_scope():
+        if capture is not None or policy or trust_selection is not None:
+            test_manifest_paths, test_scope_widening = select_tests()
+        if policy:
+            policy.prepare(test_manifest_paths)
+            artifact_coverage = artifact_coverage or bool(
+                policy.targets.get("artifact_coverage")
+            )
+            knockout = knockout or bool(policy.targets.get("knockout"))
+            # Aggregate cache hits cannot demonstrate per-owner attribution.
+            if policy.plans:
+                no_cache = True
         stages.append(
             _validation_stage(
                 "schema",
@@ -548,21 +847,8 @@ def _run_verify_cached(
         if not _should_continue(stages[-1], fail_fast):
             return _verification_result(stages, started)
 
-        test_manifest_paths = None
-        test_scope_widening: list[ValidationError] = []
-        if _should_scope_tests_to_task(
-            test_scope=test_scope,
-            file_tracking_scope=file_tracking_scope,
-            plan_lock_scope=plan_lock_scope,
-        ):
-            test_manifest_paths = _task_scoped_test_manifest_paths(
-                root,
-                manifest_dir,
-                since,
-                base_ref,
-                widening=test_scope_widening,
-            )
-
+        if capture is None and policy is None and trust_selection is None:
+            test_manifest_paths, test_scope_widening = select_tests()
         if artifact_coverage:
             coverage_started = time.monotonic()
             try:
@@ -582,12 +868,16 @@ def _run_verify_cached(
                         _errors=(cached_report,),
                     )
                 else:
-                    evidence_run = _collect_artifact_coverage_evidence_run(
-                        root,
-                        manifest_dir,
-                        test_jobs=test_jobs,
-                        pytest_workers=pytest_workers,
-                        manifest_paths=test_manifest_paths,
+                    evidence_run = (
+                        None
+                        if policy and policy.targets.get("artifact_coverage")
+                        else _collect_artifact_coverage_evidence_run(
+                            root,
+                            manifest_dir,
+                            test_jobs=test_jobs,
+                            pytest_workers=pytest_workers,
+                            manifest_paths=test_manifest_paths,
+                        )
                     )
                     evidence = None if evidence_run is None else evidence_run.evidence
                     coverage_stage = _artifact_coverage_stage(
@@ -595,6 +885,8 @@ def _run_verify_cached(
                         manifest_dir,
                         evidence=evidence,
                         manifest_paths=test_manifest_paths,
+                        **({"policy": policy} if policy else {}),
+                        **({"capture": capture} if capture else {}),
                     )
                     coverage_stage = replace(
                         coverage_stage,
@@ -627,6 +919,8 @@ def _run_verify_cached(
                     evidence=evidence,
                     manifest_paths=test_manifest_paths,
                     no_cache=no_cache,
+                    **({"policy": policy} if policy else {}),
+                    **({"capture": capture} if capture else {}),
                 )
             )
             if not _should_continue(stages[-1], fail_fast):
@@ -720,6 +1014,7 @@ def _run_verify_cached(
             manifest_paths=test_manifest_paths,
             evidence_run=evidence_run,
             reuse_ordinary_tests=reuse_ordinary_tests,
+            command_timeout=test_command_timeout,
         )
         if test_scope_widening:
             if tests_stage._tests is not None:
@@ -970,6 +1265,8 @@ def _artifact_coverage_stage(
     manifest_dir: str,
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
+    policy=None,
+    capture=None,
 ) -> VerificationStageResult:
     started = time.monotonic()
     try:
@@ -978,14 +1275,18 @@ def _artifact_coverage_stage(
             _run_artifact_coverage_by_manifest,
         )
 
-        report = _merge_artifact_coverage_reports(
-            _run_artifact_coverage_by_manifest(
-                manifest_dir,
-                root,
-                evidence=evidence,
-                manifest_paths=manifest_paths,
-            ).values()
+        reports = _run_artifact_coverage_by_manifest(
+            manifest_dir,
+            root,
+            evidence=evidence,
+            manifest_paths=manifest_paths,
+            **({"targets": policy.targets.get("artifact_coverage")} if policy else {}),
         )
+        if policy:
+            policy.coverage = reports
+        if capture is not None:
+            capture.coverage = capture.selected(reports)
+        report = _merge_artifact_coverage_reports(reports.values())
         return VerificationStageResult(
             name="artifact_coverage",
             success=report.success,
@@ -1005,6 +1306,8 @@ def _knockout_stage(
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
     no_cache: bool = False,
+    policy=None,
+    capture=None,
 ) -> VerificationStageResult:
     started = time.monotonic()
     try:
@@ -1028,6 +1331,8 @@ def _knockout_stage(
             )
         results = []
         errors = []
+        if policy and policy.targets.get("knockout"):
+            selected = tuple(policy.targets["knockout"].values())
         reports = run_knockout_batch(
             selected,
             root,
@@ -1038,6 +1343,10 @@ def _knockout_stage(
             max_processes=config.test_execution.max_processes,
             no_cache=no_cache,
         )
+        if policy:
+            policy.knockout = reports
+        if capture is not None:
+            capture.knockout = capture.selected(reports)
         for report in reports.values():
             results.extend(report.results)
             errors.extend(report.errors)
@@ -1385,6 +1694,7 @@ def _tests_result_from_reused_evidence(
     test_jobs: int,
     pytest_workers: int | str | None,
     chain_errors,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ):
     from maid_runner.core.result import BatchTestResult
     from maid_runner.core.test_runner import _run_implementation_commands
@@ -1407,6 +1717,7 @@ def _tests_result_from_reused_evidence(
             jobs=test_jobs,
             pytest_workers=pytest_workers,
             scheduling_notices=scheduling_notices,
+            command_timeout=command_timeout,
         )
         if early is not None:
             return early
@@ -1430,6 +1741,7 @@ def _tests_stage(
     pytest_workers: int | str | None = None,
     evidence_run: RuntimeEvidenceRun | None = None,
     reuse_ordinary_tests: bool = False,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> VerificationStageResult:
     started = time.monotonic()
     try:
@@ -1470,6 +1782,7 @@ def _tests_stage(
                     test_jobs,
                     pytest_workers,
                     chain.diagnostics(),
+                    command_timeout,
                 )
             else:
                 result = run_tests(
@@ -1478,6 +1791,7 @@ def _tests_stage(
                     fail_fast=fail_fast,
                     jobs=test_jobs,
                     pytest_workers=pytest_workers,
+                    command_timeout=command_timeout,
                 )
         else:
             from maid_runner.core.chain import get_cached_manifest_chain
@@ -1524,6 +1838,7 @@ def _tests_stage(
                     test_jobs,
                     pytest_workers,
                     chain_errors,
+                    command_timeout,
                 )
             else:
                 _, implementation_commands = _collect_test_command_streams(active)
@@ -1540,6 +1855,7 @@ def _tests_stage(
                     jobs=test_jobs,
                     pytest_workers=pytest_workers,
                     scheduling_notices=scheduling_notices,
+                    command_timeout=command_timeout,
                 )
                 result = early_result
                 if result is None:

@@ -1,0 +1,283 @@
+{
+  "manifest_path": "manifests/130-03-supervise-typescript-cases.manifest.yaml",
+  "manifest_hash": "sha256-contract:48097c4679d9962c5bf1b81a52f7c88a737d9c652704dd8d962b7678174d633b",
+  "test_hashes": {
+    "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+    "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7"
+  },
+  "created_at": "2026-12-21T12:41:48.612069+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:89f6937e0291059b3128c0aca334d6146b02fa95650d76dfc40bd5fc7f544713",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:344c2c5dea78153176f48dee23d20ca0f00c32599cb74a86bedfb007d8673abc"
+      },
+      "revised_at": "2026-12-21T12:42:10.061357+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/130-03-supervise-typescript-cases.manifest.yaml -> manifests/130-03-supervise-typescript-cases.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:48097c4679d9962c5bf1b81a52f7c88a737d9c652704dd8d962b7678174d633b",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:344c2c5dea78153176f48dee23d20ca0f00c32599cb74a86bedfb007d8673abc"
+      },
+      "revised_at": "2026-12-21T12:47:11.392480+00:00",
+      "reason": "Require primitive protocol identifiers and canonical integer tags before coercion",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:48097c4679d9962c5bf1b81a52f7c88a737d9c652704dd8d962b7678174d633b",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:b81cf5328f3cb05e04dc696e9a4face42bdd7dd5cda2d02a363cbdf5340f8281"
+      },
+      "revised_at": "2026-12-21T12:49:58.100686+00:00",
+      "reason": "Reject malformed UTF-8 before worker identity comparison",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T12:50:19.444077+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_supervise_typescript_cases.py tests/core/test_resolve_typescript_programs.py",
+        "exit_code": 1,
+        "output_tail": "tests/core/test_supervise_typescript_cases.py:253: ModuleNotFoundError\n____________ test_full_maximum_batch_preserves_all_ordered_results _____________\n\ntmp_path = PosixPath('/tmp/pytest-of-atomrem/pytest-5096/test_full_maximum_batch_preser0')\n\n    @LIVE\n    def test_full_maximum_batch_preserves_all_ordered_results(tmp_path):\n>       from maid_runner.core.typescript_worker import run_typescript_cases\nE       ModuleNotFoundError: No module named 'maid_runner.core.typescript_worker'\n\ntests/core/test_supervise_typescript_cases.py:291: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_supervise_typescript_cases.py::test_named_exports_match_native_esm_without_namespace_receiver\nFAILED tests/core/test_supervise_typescript_cases.py::test_case_isolation_survives_worker_recycling_and_mutation\nFAILED tests/core/test_supervise_typescript_cases.py::test_tagged_values_reject_coercion_and_unsafe_numbers_before_serialization\nFAILED tests/core/test_supervise_typescript_cases.py::test_protocol_rejects_wrong_identity_order_lengths_and_invalid_termination\nFAILED tests/core/test_supervise_typescript_cases.py::test_deadline_memory_flood_and_descendant_cleanup_block_partial_success\nFAILED tests/core/test_supervise_typescript_cases.py::test_missing_runtime_flags_preloads_and_context_dependence_are_unsupported\nFAILED tests/core/test_supervise_typescript_cases.py::test_full_maximum_batch_preserves_all_ordered_results\n7 failed, 6 passed in 21.09s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/130-01-declare-typescript-contracts.lock.json",
+      ".maid/plan-locks/130-02-resolve-typescript-programs.lock.json",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/semantic_contract.py",
+      "maid_runner/core/semantic_execution.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/ts_semantic_compiler.cjs",
+      "maid_runner/core/typescript_contract.py",
+      "maid_runner/core/typescript_program.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+      "manifests/130-02-resolve-typescript-programs.manifest.yaml",
+      "manifests/drafts/130-01-declare-typescript-contracts.manifest.yaml",
+      "manifests/drafts/130-02-resolve-typescript-programs.manifest.yaml",
+      "tests/core/test_declare_typescript_contracts.py",
+      "tests/core/test_resolve_typescript_programs.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:arg=cases:type=tuple[tuple[int | bool, ...], ...]:default=None",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:arg=program:type=TypeScriptProgram:default=None",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:kind=function",
+      "maid_runner/core/typescript_worker.py:function:run_typescript_cases:returns=tuple[int | bool, ...]",
+      "tests/core/test_supervise_typescript_cases.py:test_case_isolation_survives_worker_recycling_and_mutation",
+      "tests/core/test_supervise_typescript_cases.py:test_case_isolation_survives_worker_recycling_and_mutation:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_case_isolation_survives_worker_recycling_and_mutation:kind=test_function",
+      "tests/core/test_supervise_typescript_cases.py:test_deadline_memory_flood_and_descendant_cleanup_block_partial_success",
+      "tests/core/test_supervise_typescript_cases.py:test_deadline_memory_flood_and_descendant_cleanup_block_partial_success:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_deadline_memory_flood_and_descendant_cleanup_block_partial_success:kind=test_function",
+      "tests/core/test_supervise_typescript_cases.py:test_full_maximum_batch_preserves_all_ordered_results",
+      "tests/core/test_supervise_typescript_cases.py:test_full_maximum_batch_preserves_all_ordered_results:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_full_maximum_batch_preserves_all_ordered_results:kind=test_function",
+      "tests/core/test_supervise_typescript_cases.py:test_missing_runtime_flags_preloads_and_context_dependence_are_unsupported",
+      "tests/core/test_supervise_typescript_cases.py:test_missing_runtime_flags_preloads_and_context_dependence_are_unsupported:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_missing_runtime_flags_preloads_and_context_dependence_are_unsupported:kind=test_function",
+      "tests/core/test_supervise_typescript_cases.py:test_named_exports_match_native_esm_without_namespace_receiver",
+      "tests/core/test_supervise_typescript_cases.py:test_named_exports_match_native_esm_without_namespace_receiver:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_named_exports_match_native_esm_without_namespace_receiver:kind=test_function",
+      "tests/core/test_supervise_typescript_cases.py:test_protocol_rejects_wrong_identity_order_lengths_and_invalid_termination",
+      "tests/core/test_supervise_typescript_cases.py:test_protocol_rejects_wrong_identity_order_lengths_and_invalid_termination:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_protocol_rejects_wrong_identity_order_lengths_and_invalid_termination:kind=test_function",
+      "tests/core/test_supervise_typescript_cases.py:test_tagged_values_reject_coercion_and_unsafe_numbers_before_serialization",
+      "tests/core/test_supervise_typescript_cases.py:test_tagged_values_reject_coercion_and_unsafe_numbers_before_serialization:arg=tmp_path:type=None:default=None",
+      "tests/core/test_supervise_typescript_cases.py:test_tagged_values_reject_coercion_and_unsafe_numbers_before_serialization:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_worker.py",
+        "tests/core/test_supervise_typescript_cases.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/typescript_program.py",
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "package.json",
+        "pyproject.toml",
+        "tests/core/test_resolve_typescript_programs.py"
+      ],
+      "scope": [
+        "maid_runner/core/ts_semantic_worker.cjs"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_worker.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "run_typescript_cases",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "program",
+                  "type": "TypeScriptProgram"
+                },
+                {
+                  "name": "cases",
+                  "type": "tuple[tuple[int | bool, ...], ...]"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "tuple[int | bool, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_supervise_typescript_cases.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_named_exports_match_native_esm_without_namespace_receiver",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_case_isolation_survives_worker_recycling_and_mutation",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tagged_values_reject_coercion_and_unsafe_numbers_before_serialization",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_protocol_rejects_wrong_identity_order_lengths_and_invalid_termination",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_deadline_memory_flood_and_descendant_cleanup_block_partial_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_runtime_flags_preloads_and_context_dependence_are_unsupported",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_full_maximum_batch_preserves_all_ordered_results",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_execution.py",
+        "pyproject.toml",
+        "package.json",
+        "tests/core/test_resolve_typescript_programs.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/ts_semantic_worker.cjs",
+          "reason": "Create the private packaged Node ESM execution and worker thread entry, verified through Python protocol and native parity tests."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_resolve_typescript_programs.py",
+      "tests/core/test_supervise_typescript_cases.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_supervise_typescript_cases.py tests/core/test_resolve_typescript_programs.py"
+    ],
+    "acceptance_commands": []
+  }
+}

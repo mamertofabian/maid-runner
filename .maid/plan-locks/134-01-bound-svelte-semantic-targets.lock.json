@@ -1,0 +1,259 @@
+{
+  "manifest_path": "manifests/134-01-bound-svelte-semantic-targets.manifest.yaml",
+  "manifest_hash": "sha256-contract:0202841e930d68110c09caf23a1c39267f50ebf95d80f5f42228184db6b7e621",
+  "test_hashes": {
+    "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+    "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+    "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+    "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+    "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+    "tests/core/test_bound_svelte_semantic_targets.py": "sha256-pyast:v2:29406ce78fd3d649fa959ce3dbd6dee28cd794b5f91bcd7baedf4bed1dcde960"
+  },
+  "created_at": "2026-12-23T15:11:30.798647+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:20bcb6460600f652f3a72a1b0a7bd26c22f5a8eb84f588148d962e1cf85da821",
+      "prior_test_hashes": {
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/test_bound_svelte_semantic_targets.py": "sha256-pyast:v2:e17399f8319d5d41f6cbbe6b74ba700b782c251ed98163f23712edfa4aa8bb77"
+      },
+      "revised_at": "2026-12-23T15:11:52.871568+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/134-01-bound-svelte-semantic-targets.manifest.yaml -> manifests/134-01-bound-svelte-semantic-targets.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:0202841e930d68110c09caf23a1c39267f50ebf95d80f5f42228184db6b7e621",
+      "prior_test_hashes": {
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/test_bound_svelte_semantic_targets.py": "sha256-pyast:v2:e17399f8319d5d41f6cbbe6b74ba700b782c251ed98163f23712edfa4aa8bb77"
+      },
+      "revised_at": "2026-12-23T15:16:18.404515+00:00",
+      "reason": "Protect ordinary physical names and recognize Kit hook directory entries",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T15:16:40.500495+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_bound_svelte_semantic_targets.py tests/core/test_declare_typescript_contracts.py tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_resolve_typescript_programs.py tests/validators/test_svelte.py",
+        "exit_code": 1,
+        "output_tail": "                \"src/hooks.client.ts\",\n                \"src/lib/cart.remote.ts\",\n                \"./.svelte-kit/generated/pricing.ts\",\n                \"app/.svelte-kit/types/entry.ts\",\n                \"src/routes/$types.ts\",\n                \"./$lib/pricing.ts\",\n                \"$env/static/private.ts\",\n                \"$app/state.ts\",\n                \"virtual:pricing.ts\",\n            ):\n>               assert resolve_semantic_backend(path, art, \"property\") is None, path\nE               AssertionError: src/hooks/index.ts\nE               assert 'typescript' is None\nE                +  where 'typescript' = resolve_semantic_backend('src/hooks/index.ts', ArtifactSpec(kind=<ArtifactKind.FUNCTION: 'function'>, name='maximum', description=None, args=(), returns='boolean', r... True'),), strategy='exhaustive', generation=None, counterexample_inputs=False, mode='pure', state=None, preserves=())), 'property')\n\ntests/core/test_bound_svelte_semantic_targets.py:96: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_bound_svelte_semantic_targets.py::test_ordinary_shared_and_server_utilities_keep_typescript_identity\nFAILED tests/core/test_bound_svelte_semantic_targets.py::test_kit_entrypoints_generated_paths_and_virtual_specifiers_fail_passively\n2 failed, 56 passed in 21.91s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/test_bound_svelte_semantic_targets.py:test_component_module_instance_and_rune_targets_get_located_diagnostics",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_component_module_instance_and_rune_targets_get_located_diagnostics:arg=tmp_path:type=None:default=None",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_component_module_instance_and_rune_targets_get_located_diagnostics:kind=test_function",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_framework_only_sources_block_required_properties_without_running_project_code",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_framework_only_sources_block_required_properties_without_running_project_code:arg=tmp_path:type=None:default=None",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_framework_only_sources_block_required_properties_without_running_project_code:kind=test_function",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_kit_entrypoints_generated_paths_and_virtual_specifiers_fail_passively",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_kit_entrypoints_generated_paths_and_virtual_specifiers_fail_passively:arg=tmp_path:type=None:default=None",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_kit_entrypoints_generated_paths_and_virtual_specifiers_fail_passively:kind=test_function",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_nonsemantic_svelte_validation_and_python_contracts_keep_existing_behavior",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_nonsemantic_svelte_validation_and_python_contracts_keep_existing_behavior:arg=tmp_path:type=None:default=None",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_nonsemantic_svelte_validation_and_python_contracts_keep_existing_behavior:kind=test_function",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_ordinary_shared_and_server_utilities_keep_typescript_identity",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_ordinary_shared_and_server_utilities_keep_typescript_identity:arg=tmp_path:type=None:default=None",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_ordinary_shared_and_server_utilities_keep_typescript_identity:kind=test_function",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_scalar_generated_and_transition_plans_cannot_be_rebound_to_kit_targets",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_scalar_generated_and_transition_plans_cannot_be_rebound_to_kit_targets:arg=tmp_path:type=None:default=None",
+      "tests/core/test_bound_svelte_semantic_targets.py:test_scalar_generated_and_transition_plans_cannot_be_rebound_to_kit_targets:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_bound_svelte_semantic_targets.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/types.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "maid_runner/validators/svelte.py",
+        "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+        "manifests/132-01-declare-typescript-transitions.manifest.yaml",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/core/test_declare_typescript_contracts.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tests/core/test_resolve_semantic_capabilities.py",
+        "tests/core/test_resolve_typescript_programs.py",
+        "tests/validators/test_svelte.py"
+      ],
+      "scope": [
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/typescript_contract.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_bound_svelte_semantic_targets.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_ordinary_shared_and_server_utilities_keep_typescript_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_kit_entrypoints_generated_paths_and_virtual_specifiers_fail_passively",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_component_module_instance_and_rune_targets_get_located_diagnostics",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scalar_generated_and_transition_plans_cannot_be_rebound_to_kit_targets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_framework_only_sources_block_required_properties_without_running_project_code",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nonsemantic_svelte_validation_and_python_contracts_keep_existing_behavior",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+        "manifests/132-01-declare-typescript-transitions.manifest.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/validators/svelte.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "pyproject.toml",
+        "package.json",
+        "package-lock.json",
+        "tests/core/test_declare_typescript_contracts.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tests/core/test_resolve_semantic_capabilities.py",
+        "tests/core/test_resolve_typescript_programs.py",
+        "tests/validators/test_svelte.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/typescript_contract.py",
+          "reason": "Apply the shared passive path boundary in the private leaf check used by both preparation APIs."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Route unsupported component contracts to a precise field diagnostic without changing ordinary artifact loading."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_bound_svelte_semantic_targets.py",
+      "tests/core/test_declare_typescript_contracts.py",
+      "tests/core/test_declare_typescript_transitions.py",
+      "tests/core/test_resolve_semantic_capabilities.py",
+      "tests/core/test_resolve_typescript_programs.py",
+      "tests/validators/test_svelte.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_bound_svelte_semantic_targets.py tests/core/test_declare_typescript_contracts.py tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_resolve_typescript_programs.py tests/validators/test_svelte.py"
+    ],
+    "acceptance_commands": []
+  }
+}

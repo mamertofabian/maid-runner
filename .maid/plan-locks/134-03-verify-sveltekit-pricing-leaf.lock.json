@@ -1,0 +1,222 @@
+{
+  "manifest_path": "manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml",
+  "manifest_hash": "sha256-contract:522c6d8171fc83e78a379e363f24a6d569986ee27aace937494952714ad9ffe5",
+  "test_hashes": {
+    "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5"
+  },
+  "created_at": "2026-12-23T15:13:18.776453+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:3009c98c9360abbdad4b1cb87f23b5145c00b8aaafb483fc91a0df214331e56d",
+      "prior_test_hashes": {
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5"
+      },
+      "revised_at": "2026-12-23T15:15:54.154925+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/134-03-verify-sveltekit-pricing-leaf.manifest.yaml -> manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T15:15:03.622205+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_verify_sveltekit_pricing_leaf.py tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py",
+        "exit_code": 1,
+        "output_tail": "tests/cli/test_verify_sveltekit_pricing_leaf.py:70: in _setup\n    return _approve(tmp / \"src/lib\", _leaf(case))\n                                     ^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncase = 'correct'\n\n    def _leaf(case):\n>       from tools.sveltekit_pricing import pricing_leaf_project\nE       ModuleNotFoundError: No module named 'tools.sveltekit_pricing'\n\ntests/cli/test_verify_sveltekit_pricing_leaf.py:32: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/cli/test_verify_sveltekit_pricing_leaf.py::test_pricing_leaf_project_is_fresh_deterministic_and_rejects_unknown_cases\nFAILED tests/cli/test_verify_sveltekit_pricing_leaf.py::test_pricing_package_binds_the_declared_leaf_and_native_signature\nFAILED tests/cli/test_verify_sveltekit_pricing_leaf.py::test_locked_ordinary_examples_pass_for_both_thresholds\nFAILED tests/cli/test_verify_sveltekit_pricing_leaf.py::test_exclusive_threshold_fails_exactly_one_of_302_eligible_prices\nFAILED tests/cli/test_verify_sveltekit_pricing_leaf.py::test_repaired_prices_clear_the_same_property_without_rewriting_approval\nFAILED tests/cli/test_verify_sveltekit_pricing_leaf.py::test_pricing_reports_stay_leaf_scoped_and_reject_stale_inputs\n6 failed, 14 passed in 104.67s (0:01:44)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_exclusive_threshold_fails_exactly_one_of_302_eligible_prices",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_exclusive_threshold_fails_exactly_one_of_302_eligible_prices:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_exclusive_threshold_fails_exactly_one_of_302_eligible_prices:kind=test_function",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_locked_ordinary_examples_pass_for_both_thresholds",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_locked_ordinary_examples_pass_for_both_thresholds:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_locked_ordinary_examples_pass_for_both_thresholds:kind=test_function",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_leaf_project_is_fresh_deterministic_and_rejects_unknown_cases",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_leaf_project_is_fresh_deterministic_and_rejects_unknown_cases:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_leaf_project_is_fresh_deterministic_and_rejects_unknown_cases:kind=test_function",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_package_binds_the_declared_leaf_and_native_signature",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_package_binds_the_declared_leaf_and_native_signature:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_package_binds_the_declared_leaf_and_native_signature:kind=test_function",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_reports_stay_leaf_scoped_and_reject_stale_inputs",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_reports_stay_leaf_scoped_and_reject_stale_inputs:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_pricing_reports_stay_leaf_scoped_and_reject_stale_inputs:kind=test_function",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_repaired_prices_clear_the_same_property_without_rewriting_approval",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_repaired_prices_clear_the_same_property_without_rewriting_approval:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py:test_repaired_prices_clear_the_same_property_without_rewriting_approval:kind=test_function",
+      "tools/sveltekit_pricing.py:function:pricing_leaf_project",
+      "tools/sveltekit_pricing.py:function:pricing_leaf_project:arg=scenario:type=str:default=None",
+      "tools/sveltekit_pricing.py:function:pricing_leaf_project:kind=function",
+      "tools/sveltekit_pricing.py:function:pricing_leaf_project:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tools/sveltekit_pricing.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_file_tracking.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "manifests/130-02-resolve-typescript-programs.manifest.yaml",
+        "manifests/130-05-enforce-typescript-verification.manifest.yaml",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/core/test_evaluate_typescript_properties.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tools/sveltekit_pricing.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "pricing_leaf_project",
+              "args": [
+                {
+                  "name": "scenario",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, str]"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_pricing_leaf_project_is_fresh_deterministic_and_rejects_unknown_cases",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pricing_package_binds_the_declared_leaf_and_native_signature",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_locked_ordinary_examples_pass_for_both_thresholds",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_exclusive_threshold_fails_exactly_one_of_302_eligible_prices",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repaired_prices_clear_the_same_property_without_rewriting_approval",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pricing_reports_stay_leaf_scoped_and_reject_stale_inputs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "tools/semantic_parity.py",
+        "manifests/130-02-resolve-typescript-programs.manifest.yaml",
+        "manifests/130-05-enforce-typescript-verification.manifest.yaml",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/_file_tracking.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/core/test_evaluate_typescript_properties.py",
+        "tests/cli/test_enforce_typescript_verification.py"
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+      "tests/core/test_evaluate_typescript_properties.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_verify_sveltekit_pricing_leaf.py tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py"
+    ],
+    "acceptance_commands": []
+  }
+}

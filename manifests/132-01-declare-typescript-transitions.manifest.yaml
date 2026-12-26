@@ -1,0 +1,182 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Bind exact bounded TypeScript object declarations to shared transition rules
+type: feature
+created: '2026-12-23T00:38:29Z'
+metadata:
+  priority: high
+  epic: 132-00-typescript-state-transitions
+  tags:
+  - verification
+  - typescript
+  - transitions
+description: |
+  Requires completed Epics 130 and 131. First half of parent 132-01. Extend
+  schema v2 and passive binding only. No compiler startup, target execution, gate
+  activation, report or packet changes. Keep valid TS transitions unsupported for
+  required execution until 132-04. Never pass one to a scalar producer or Python
+  fixture builder.
+
+  Use mode transition and state.shape object. Bind state.parameter to exactly one
+  argument, for example account of type Account. The argument type is the local
+  record alias, checked against the actual source in 132-02. Reuse StateFixture
+  and StateField. Require exactly one such alias parameter at any position.
+  Restrict it to a simple nonprimitive TS identifier. Use the existing .ts
+  production path and synchronous named function restrictions. Reject absent,
+  duplicate and ambiguous targets, generics, optional/default args, multiple
+  objects, nested shapes, generated strategy, generation, JS, components, rune
+  modules and declaration files. Keep Python dict/dataclass rules disjoint,
+  including Python classes named number. Keep prepare_transition restricted to
+  Python bindings at Python entry points. Use PreparedTransition from the
+  TS-specific binder only after checking native shape, types and path. Exercise
+  cross-language swaps via both direct backend selection and manifest loading.
+  Preserve strict boolean counterexample_inputs syntax and existing defaults.
+
+  Require unique public fields with exact number or boolean types. Bound each
+  number field inclusively within ±9007199254740991 using min and max. Booleans
+  have no bounds. Domains cover only remaining number arguments. Keep the
+  existing identifier, slot, predicate and rule limits and reject reserved or
+  unsafe paths including __proto__, prototype and constructor. Use native types
+  for identity and the shared normalized expression types and TS limits for every
+  expression. Flatten state at its argument position in declared field order. Cap
+  the combined input product before filtering at 65,536, including boolean slots.
+  Bounds constrain initial values only. Output fields must remain valid native
+  scalars. Preserve invalid-slot dependency checks even for short circuits.
+  Predicates read initial fields in requires, final fields and old(account.field)
+  in ensures. Reject old in requires and invalid, duplicate or colliding rules
+  and preservation paths. Use existing return-shape and state-shape rules. Retain
+  full TS safe-integer checks on literals, arithmetic, observations and results
+  without narrowing Python integers. Preserve scalar contracts and their
+  historical digests.
+
+  Use withdraw(account: Account, amount: number) returning boolean as the common
+  fixture. The balance field ranges from 0 to 3, owner from 7 to 8, amount from 0
+  to 4. Require amount > 0 and amount <= account.balance. Ensure accepted with
+  result == True and debit with account.balance == old(account.balance) - amount.
+  Preserve account.owner under owner-fixed. Expect 40 candidates, 12 eligible, 28
+  excluded and five distinct required property IDs. Exercise load, save, schema
+  diagnostics, direct construction, contract comparison and plan drift for every
+  field, order, bound, path, predicate, disclosure and strategy change. Keep rule
+  identity separate from contract freshness. Red starts with shape object
+  rejected and the missing TS transition binder. Leave pins, public signatures
+  and locks unchanged.
+temptations:
+- risk: Admit an arbitrary class by accepting any argument type.
+  instead: Require the TS object shape and one local alias binding. Defer source proof to the compiler.
+- risk: Let a false requires clause hide an oversized product.
+  instead: Compute all slot widths before filtering. Test the exact limit and one over.
+- risk: Reuse Python integer bounds for old fields.
+  instead: Pass the native TS limits when compiling every predicate and test intermediate overflow.
+files:
+  create:
+  - path: tests/core/test_declare_typescript_transitions.py
+    artifacts:
+    - kind: test_function
+      name: test_withdrawal_round_trip_has_forty_candidates_and_five_rule_ids
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_native_fields_and_nonleading_state_preserve_slot_order
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_safe_limits_old_paths_and_short_circuits_are_checked
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_combined_product_is_capped_before_requires
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsupported_shapes_paths_and_mixed_languages_are_rejected
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_contract_and_lock_drift_preserve_unrelated_identities
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_declaration_alone_cannot_satisfy_a_required_transition
+      args:
+      - name: tmp_path
+  edit:
+  - path: maid_runner/core/typescript_contract.py
+    artifacts:
+    - kind: function
+      name: prepare_typescript_transition
+      args:
+      - name: file_path
+        type: str
+      - name: artifact
+        type: ArtifactSpec
+      returns: PreparedTransition
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Discriminate native TS transition fields and returns from Python fixtures and pure scalar constraints.
+  - path: maid_runner/core/manifest.py
+    reason: Route validated TS transitions to their passive binder and preserve ordered native round trips.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Permit only the new TS object mode and retain native contract identities.
+  - path: maid_runner/core/transition_contract.py
+    reason: Normalize TS slot types and limits in shared validation, predicate compilation and scalar judgement.
+  read:
+  - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_backend.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/transition_execution.py
+  - docs/draft-manifest-workflow.md
+  - tests/core/test_declare_state_transition_contracts.py
+  - tests/core/test_declare_typescript_contracts.py
+  - tests/core/test_resolve_semantic_capabilities.py
+  - tests/core/test_compare_semantic_contracts.py
+  - maid_runner/core/_file_discovery.py
+validate:
+- uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_declare_state_transition_contracts.py tests/core/test_declare_typescript_contracts.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_compare_semantic_contracts.py
+outcome:
+  status: completed
+  summary: Bound schema v2 TypeScript object declarations to shared ordered transition slots, native
+    scalar limits and independent shape and preservation rules.
+  lessons:
+  - lesson_type: test-design
+    summary: Check numeric results and requires separately from ensures. Exercise reserved state
+      roots, strict bindings and legal contextual type names.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review confirmed all state positions, boolean dependencies, invalid declarations
+      and Python compatibility. Reserved binding gaps were resolved.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/core/test_declare_state_transition_contracts.py
+    - tests/core/test_declare_typescript_contracts.py
+    - tests/core/test_resolve_semantic_capabilities.py
+    - tests/core/test_compare_semantic_contracts.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/132-01-declare-typescript-transitions.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T08:45:06+08:00'

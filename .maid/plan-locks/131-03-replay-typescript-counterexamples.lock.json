@@ -1,0 +1,305 @@
+{
+  "manifest_path": "manifests/131-03-replay-typescript-counterexamples.manifest.yaml",
+  "manifest_hash": "sha256-contract:cc4b5b8a1ec8d2be0e1de1fdbdc328b7baefbeeaea48e04af9dc3c6079254aa9",
+  "test_hashes": {
+    "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:0d6d236fd27e72c9bf31833ebd82c8a72d23ad9bf5887129c0a9b9f81e883694",
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/cli/test_replay_locked_counterexamples.py": "sha256-pyast:v2:0ea393a96c1a7716c2d598316ccd185dabde0f0ae125287700b8196d2ace7a1a",
+    "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+    "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:e79e2ba613bfb56a4836570fc2702c5dd73b1c66630c93d056a37316e87ad260",
+    "tests/cli/test_replay_typescript_counterexamples.py": "sha256-pyast:v2:70a2637d8f70e278c743ff5aded6da44d4cb021d027820627ff7deced4574b97"
+  },
+  "created_at": "2026-12-22T17:59:51.964453+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e040af7a308dd9f9aa253777a0ca38faa2daf12e6852280c313a71eef70c6d5f",
+      "prior_test_hashes": {
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:0d6d236fd27e72c9bf31833ebd82c8a72d23ad9bf5887129c0a9b9f81e883694",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_replay_locked_counterexamples.py": "sha256-pyast:v2:0ea393a96c1a7716c2d598316ccd185dabde0f0ae125287700b8196d2ace7a1a",
+        "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:e79e2ba613bfb56a4836570fc2702c5dd73b1c66630c93d056a37316e87ad260",
+        "tests/cli/test_replay_typescript_counterexamples.py": "sha256-pyast:v2:cece72e8d5049c7419eda2d718d0094c8d94d99452ff6f87f219140dbbab381f"
+      },
+      "revised_at": "2026-12-22T18:02:04.311973+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/131-03-replay-typescript-counterexamples.manifest.yaml -> manifests/131-03-replay-typescript-counterexamples.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:cc4b5b8a1ec8d2be0e1de1fdbdc328b7baefbeeaea48e04af9dc3c6079254aa9",
+      "prior_test_hashes": {
+        "tests/core/test_capture_typescript_counterexamples.py": "sha256-pyast:v2:0d6d236fd27e72c9bf31833ebd82c8a72d23ad9bf5887129c0a9b9f81e883694",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/cli/test_replay_locked_counterexamples.py": "sha256-pyast:v2:0ea393a96c1a7716c2d598316ccd185dabde0f0ae125287700b8196d2ace7a1a",
+        "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:e79e2ba613bfb56a4836570fc2702c5dd73b1c66630c93d056a37316e87ad260",
+        "tests/cli/test_replay_typescript_counterexamples.py": "sha256-pyast:v2:cece72e8d5049c7419eda2d718d0094c8d94d99452ff6f87f219140dbbab381f"
+      },
+      "revised_at": "2026-12-22T18:07:29.464587+00:00",
+      "reason": "Check only the selected current predicate and sanitize direct replay failures from malformed local configuration",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-22T18:09:42.558663+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_capture_typescript_counterexamples.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_replay_typescript_counterexamples.py tests/cli/test_replay_locked_counterexamples.py tests/cli/test_report_and_replay_state_transitions.py tests/core/test_locked_contract_drift_and_replay_paths.py",
+        "exit_code": 1,
+        "output_tail": "           ^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <yaml.loader.SafeLoader object at 0x74eb8422e120>\nnode = ScalarNode(tag='tag:yaml.org,2002:Unknown', value='SECRET_VALUE')\n\n    def construct_undefined(self, node):\n>       raise ConstructorError(None, None,\n                \"could not determine a constructor for the tag %r\" % node.tag,\n                node.start_mark)\nE       yaml.constructor.ConstructorError: could not determine a constructor for the tag 'tag:yaml.org,2002:Unknown'\nE         in \"<unicode string>\", line 1, column 10:\nE           private: !!Unknown SECRET_VALUE\nE                    ^\n\n.venv/lib/python3.12/site-packages/yaml/constructor.py:427: ConstructorError\n=========================== short test summary info ============================\nFAILED tests/cli/test_replay_typescript_counterexamples.py::test_changed_failure_is_distinct_from_exact_reproduction\nFAILED tests/cli/test_replay_typescript_counterexamples.py::test_invalid_foreign_ambiguous_and_redacted_cases_never_execute\n2 failed, 106 passed in 132.62s (0:02:12)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:arg=counterexample_id:type=str:default=None",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:arg=packet_path:type=Path:default=None",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:kind=function",
+      "maid_runner/core/typescript_replay.py:function:replay_typescript_case:returns=ReplayResult",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_approved_original_and_minimized_ids_replay_without_search",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_approved_original_and_minimized_ids_replay_without_search:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_approved_original_and_minimized_ids_replay_without_search:kind=test_function",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_changed_failure_is_distinct_from_exact_reproduction",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_changed_failure_is_distinct_from_exact_reproduction:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_changed_failure_is_distinct_from_exact_reproduction:kind=test_function",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_invalid_foreign_ambiguous_and_redacted_cases_never_execute",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_invalid_foreign_ambiguous_and_redacted_cases_never_execute:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_invalid_foreign_ambiguous_and_redacted_cases_never_execute:kind=test_function",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_single_repair_passes_one_rule_but_leaves_255_pairs",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_single_repair_passes_one_rule_but_leaves_255_pairs:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_single_repair_passes_one_rule_but_leaves_255_pairs:kind=test_function",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_stale_pins_missing_red_supersession_and_context_drift_block_replay",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_stale_pins_missing_red_supersession_and_context_drift_block_replay:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_stale_pins_missing_red_supersession_and_context_drift_block_replay:kind=test_function",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_text_json_and_direct_api_preserve_packet_and_verification_state",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_text_json_and_direct_api_preserve_packet_and_verification_state:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_text_json_and_direct_api_preserve_packet_and_verification_state:kind=test_function",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_timeout_or_midrun_drift_discards_the_observation",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_timeout_or_midrun_drift_discards_the_observation:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_replay_typescript_counterexamples.py:test_timeout_or_midrun_drift_discards_the_observation:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_replay.py",
+        "tests/cli/test_replay_typescript_counterexamples.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/agent-retry-protocol.md",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/cli/test_replay_locked_counterexamples.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tests/core/test_capture_typescript_counterexamples.py",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/typescript_counterexamples.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_replay.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "replay_typescript_case",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "packet_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "counterexample_id",
+                  "type": "str"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "ReplayResult"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_replay_typescript_counterexamples.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_approved_original_and_minimized_ids_replay_without_search",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_single_repair_passes_one_rule_but_leaves_255_pairs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_failure_is_distinct_from_exact_reproduction",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_foreign_ambiguous_and_redacted_cases_never_execute",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_pins_missing_red_supersession_and_context_drift_block_replay",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeout_or_midrun_drift_discards_the_observation",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_json_and_direct_api_preserve_packet_and_verification_state",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_capture_typescript_counterexamples.py",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/verification_requirements.py",
+        "docs/agent-retry-protocol.md",
+        "tests/cli/test_replay_locked_counterexamples.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tests/core/test_locked_contract_drift_and_replay_paths.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/counterexample_replay.py",
+          "reason": "Dispatch strictly typed TS cases through the existing replay API while preserving Python and transition gates."
+        },
+        {
+          "path": "maid_runner/core/counterexamples.py",
+          "reason": "Share local record authorization and data-only reading across capture and replay."
+        },
+        {
+          "path": "maid_runner/core/typescript_counterexamples.py",
+          "reason": "Reuse the exact stable context and original execution identity derivation at replay."
+        },
+        {
+          "path": "maid_runner/cli/commands/replay.py",
+          "reason": "Render bounded TS replay results with existing exit conventions and legacy formats."
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Update trusted target help and argument error handling without changing chain replay."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/cli/test_replay_locked_counterexamples.py",
+      "tests/cli/test_replay_typescript_counterexamples.py",
+      "tests/cli/test_report_and_replay_state_transitions.py",
+      "tests/core/test_capture_typescript_counterexamples.py",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_capture_typescript_counterexamples.py tests/cli/test_enforce_typescript_verification.py tests/cli/test_replay_typescript_counterexamples.py tests/cli/test_replay_locked_counterexamples.py tests/cli/test_report_and_replay_state_transitions.py tests/core/test_locked_contract_drift_and_replay_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}

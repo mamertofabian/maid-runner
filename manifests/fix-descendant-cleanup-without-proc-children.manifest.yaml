@@ -1,0 +1,199 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Reap supervised descendants on Linux kernels without per-task procfs children files
+type: fix
+created: '2026-12-24T08:36:29Z'
+metadata:
+  priority: high
+  tags:
+  - process-ownership
+  - test-execution
+  - procfs
+description: |
+  The command supervisor discovers descendants from
+  /proc/<pid>/task/<tid>/children. A kernel built without
+  CONFIG_PROC_CHILDREN has no such files. The supervisor reads each missing
+  file as an exited task, finds no descendants and reports a proven cleanup
+  while background processes keep running. The support check still passes.
+  Found by the 135-07 resource probe. Three existing cleanup tests also fail
+  on such a kernel.
+
+  Test for the supervisor's own children file once. When present keep the
+  121-43 traversal unchanged. Otherwise ask the kernel through a
+  non-reaping, non-blocking waitid whether this subreaper has any child.
+  Orphans are adopted by the subreaper, so no child means no descendant.
+  Only when a child exists read parent IDs from /proc/<pid>/stat and walk
+  the owned tree. Commands without leftovers therefore keep the 121-43
+  guarantee that no global process enumeration takes place.
+
+  Fail closed. A process that vanishes during the scan is harmless. A child
+  that the kernel reports but the scan cannot find, or an unreadable
+  process listing, is an ownership failure and never a clean exit. Report
+  it through the existing status file with exit code -2. The target
+  itself is known without any listing and must still be stopped. Preserve signals,
+  escalation, deadlines, output limits, exit codes and signatures. Do not
+  signal unrelated processes. No pinned test changes and no supersession.
+
+  Red reproduces the missing files on any Linux host by hiding them from the
+  real supervisor, and uses the native kernel as a second case.
+temptations:
+- risk: Replace the owned traversal with a global scan on every kernel.
+  instead: Keep the 121-43 path where it works, and scan only when the kernel confirms a surviving child.
+- risk: Mark these kernels unsupported so that cleanup is never attempted.
+  instead: Complete the cleanup there and reserve failure for descendants that cannot be found.
+- risk: Skip the existing cleanup tests on affected kernels.
+  instead: Make them pass unchanged.
+files:
+  create:
+  - path: tests/core/validation/test_cleanup_without_proc_children.py
+    artifacts:
+    - kind: test_function
+      name: test_clean_exit_reaps_every_background_child
+      args:
+      - name: kernel
+      - name: tmp_path
+    - kind: test_function
+      name: test_failed_exit_keeps_its_code_and_reaps_children
+      args:
+      - name: kernel
+      - name: tmp_path
+    - kind: test_function
+      name: test_timeout_reaps_children_of_other_threads
+      args:
+      - name: kernel
+      - name: tmp_path
+    - kind: test_function
+      name: test_orphaned_grandchildren_are_adopted_and_reaped
+      args:
+      - name: kernel
+      - name: tmp_path
+    - kind: test_function
+      name: test_unrelated_processes_are_left_running
+      args:
+      - name: kernel
+      - name: tmp_path
+    - kind: test_function
+      name: test_commands_without_leftovers_never_enumerate_all_processes
+      args:
+      - name: monkeypatch
+      - name: tmp_path
+    - kind: test_function
+      name: test_undiscoverable_children_never_count_as_a_clean_exit
+      args:
+      - name: monkeypatch
+      - name: tmp_path
+    - kind: test_function
+      name: test_children_missing_from_the_listing_are_not_a_clean_exit
+      args:
+      - name: monkeypatch
+      - name: tmp_path
+    - kind: test_function
+      name: test_bounded_output_commands_also_reap_children
+      args:
+      - name: kernel
+      - name: tmp_path
+    - kind: test_function
+      name: test_target_is_stopped_even_when_descendants_cannot_be_listed
+      args:
+      - name: monkeypatch
+      - name: tmp_path
+  edit:
+  - path: maid_runner/core/_test_command_execution.py
+    artifacts:
+    - kind: attribute
+      name: _COMMAND_SUPERVISOR_SOURCE
+      type: str
+      description: Self-contained Linux subreaper supervisor that proves cleanup with or without per-task children files.
+  read:
+  - manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml
+  - manifests/121-14-run-isolated-knockouts-with-bounded-workers.manifest.yaml
+  - manifests/135-07-check-typescript-verification-budgets.manifest.yaml
+  - tests/core/validation/test_test_command_execution.py
+  - tests/core/test_deep_verification_cache_and_timeout_hardening.py
+validate:
+- uv run python -m pytest -q -n 4 tests/core/validation/test_cleanup_without_proc_children.py tests/core/validation/test_test_command_execution.py tests/core/test_deep_verification_cache_and_timeout_hardening.py
+outcome:
+  status: completed
+  summary: The supervisor now proves cleanup on kernels without per-task children files. A non-reaping
+    waitid asks the kernel for any remaining child, and parent IDs are scanned only when one exists. Descendants
+    that cannot be found end in exit -2, and the target is still stopped.
+  lessons:
+  - lesson_type: implementation-pattern
+    summary: A missing procfs file must not read as an exited task. Let the kernel confirm that no child
+      remains before reporting a clean exit.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready with no blockers. Optional follow-ups are PID reuse during a scan and tests for malformed
+      stat data. The per-task children path could not run on this kernel.
+  - source: maid-plan-review
+    severity: ready
+    summary: Ready. Two of the three tests added in the last revision already passed when red evidence
+      was captured.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: With an inherited ignored SIGCHLD, exit codes were already lost before this change, and a
+      timeout can now report -2. This needs its own manifest.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - tests/core/validation/test_cleanup_without_proc_children.py
+    - tests/core/validation/test_test_command_execution.py
+    - tests/core/test_deep_verification_cache_and_timeout_hardening.py
+    status: passed
+    summary: 33 passed. Three existing cleanup tests that failed on this kernel pass unchanged.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/fix-descendant-cleanup-without-proc-children.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 554a36d2
+    status: passed
+    summary: Eleven stages passed on the final code with no blocking findings.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    - --pytest-workers
+    - '4'
+    status: failed
+    summary: 'Repo-wide maid test is not green on this aarch64 host: 356 of 363 commands passed. 32 failing
+      tests also fail on an untouched baseline export, because typescript_impact_resolution pins the Linux
+      x64 runner packages. They pass in a disposable copy with aarch64 pins. Two more passed on rerun
+      with umask 022.'
+  completed_at: '2026-12-24T13:33:01+00:00'

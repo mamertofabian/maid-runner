@@ -36,7 +36,7 @@ from maid_runner.core._risk_metrics import _RiskMetrics, _collect_risk_metrics
 from maid_runner.core.chain import ManifestChain
 from maid_runner.core.config import CriticalPathRule, load_config
 from maid_runner.core.result import FileTrackingStatus
-from maid_runner.validators.registry import ValidatorRegistry
+from .diff_scope import _discovery_registry
 
 
 class CoverageStatus(str, Enum):
@@ -125,7 +125,7 @@ def recommend_coverage(
             "--deep requires coverage_recommendation.deep.command in .maidrc.yaml"
         )
 
-    registry = ValidatorRegistry.with_builtin_validators()
+    registry = _discovery_registry()
     all_files = discover_source_files(
         root,
         extensions=registry.supported_extensions(),

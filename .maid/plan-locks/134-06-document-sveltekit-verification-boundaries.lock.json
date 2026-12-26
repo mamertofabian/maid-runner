@@ -1,0 +1,198 @@
+{
+  "manifest_path": "manifests/134-06-document-sveltekit-verification-boundaries.manifest.yaml",
+  "manifest_hash": "sha256-contract:9c47f7e1a5a1db07ac3bcbcb20e130af71330a3a84a2f8ba5e55bcf43941c387",
+  "test_hashes": {
+    "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+    "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+    "tests/docs/test_document_sveltekit_verification_boundaries.py": "sha256-pyast:v2:ab608c00c8238ab7c3ee84d0c7751cf769d8a1e41a2eba088a5bc858675ba415"
+  },
+  "created_at": "2026-12-23T15:38:27.959842+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:aa3f1afcc24627d382648741fa750fb9a0733632deedef82bad13d296e940a3a",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py": "sha256-pyast:v2:b25ff0e4258c5f428ae2d46048e25dd68bf791bff86c3a65e3cdb8a0b4a400ad",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/docs/test_document_sveltekit_verification_boundaries.py": "sha256-pyast:v2:ab608c00c8238ab7c3ee84d0c7751cf769d8a1e41a2eba088a5bc858675ba415"
+      },
+      "revised_at": "2026-12-23T15:39:39.361814+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/134-06-document-sveltekit-verification-boundaries.manifest.yaml -> manifests/134-06-document-sveltekit-verification-boundaries.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T15:39:33.991322+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_document_sveltekit_verification_boundaries.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "exit_code": 1,
+        "output_tail": "                           ^^^^^^^^^^\ntests/docs/test_document_sveltekit_verification_boundaries.py:28: in _program\n    _section()\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def _section():\n        marker = f\".. _{ANCHOR}:\"\n>       assert marker in EXAMPLES.read_text()\nE       AssertionError: assert '.. _sveltekit-pricing:' in 'Usage Examples\\n==============\\n\\nValidate One Manifest\\n---------------------\\n\\n:func:`maid_runner.validate` valida... extend dependency analysis only. The\\nbounded TypeScript execution profile still requires a supported leaf\\ntarget.\\n'\nE        +  where 'Usage Examples\\n==============\\n\\nValidate One Manifest\\n---------------------\\n\\n:func:`maid_runner.validate` valida... extend dependency analysis only. The\\nbounded TypeScript execution profile still requires a supported leaf\\ntarget.\\n' = read_text()\nE        +    where read_text = PosixPath('/home/atomrem/projects/codefrost-dev/maid-runner-ts-semantic/docs/reference/examples.rst').read_text\n\ntests/docs/test_document_sveltekit_verification_boundaries.py:20: AssertionError\n=========================== short test summary info ============================\nFAILED tests/docs/test_document_sveltekit_verification_boundaries.py::test_guide_links_to_a_complete_sveltekit_compatibility_table\nFAILED tests/docs/test_document_sveltekit_verification_boundaries.py::test_unsupported_examples_distinguish_declaration_execution_and_impact\nFAILED tests/docs/test_document_sveltekit_verification_boundaries.py::test_documented_commands_report_missing_tools_without_claiming_success\nFAILED tests/docs/test_document_sveltekit_verification_boundaries.py::test_published_pricing_workflow_proves_the_threshold_and_kit_only_failures\nFAILED tests/docs/test_document_sveltekit_verification_boundaries.py::test_published_repair_rechecks_both_roots_with_correct_scope\n5 failed, 13 passed in 65.82s (0:01:05)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_documented_commands_report_missing_tools_without_claiming_success",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_documented_commands_report_missing_tools_without_claiming_success:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_documented_commands_report_missing_tools_without_claiming_success:kind=test_function",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_guide_links_to_a_complete_sveltekit_compatibility_table",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_guide_links_to_a_complete_sveltekit_compatibility_table:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_guide_links_to_a_complete_sveltekit_compatibility_table:kind=test_function",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_published_pricing_workflow_proves_the_threshold_and_kit_only_failures",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_published_pricing_workflow_proves_the_threshold_and_kit_only_failures:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_published_pricing_workflow_proves_the_threshold_and_kit_only_failures:kind=test_function",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_published_repair_rechecks_both_roots_with_correct_scope",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_published_repair_rechecks_both_roots_with_correct_scope:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_published_repair_rechecks_both_roots_with_correct_scope:kind=test_function",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_unsupported_examples_distinguish_declaration_execution_and_impact",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_unsupported_examples_distinguish_declaration_execution_and_impact:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py:test_unsupported_examples_distinguish_declaration_execution_and_impact:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/docs/test_document_sveltekit_verification_boundaries.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/agent-retry-protocol.md",
+        "docs/draft-manifest-workflow.md",
+        "docs/reference/conf.py",
+        "docs/reference/index.rst",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/validators/svelte.py",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tools/sveltekit_pricing.py"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/docs/test_document_sveltekit_verification_boundaries.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_guide_links_to_a_complete_sveltekit_compatibility_table",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsupported_examples_distinguish_declaration_execution_and_impact",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_documented_commands_report_missing_tools_without_claiming_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_pricing_workflow_proves_the_threshold_and_kit_only_failures",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_repair_rechecks_both_roots_with_correct_scope",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "tools/sveltekit_pricing.py",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "docs/reference/index.rst",
+        "docs/reference/conf.py",
+        "docs/agent-retry-protocol.md",
+        "docs/draft-manifest-workflow.md",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/validators/svelte.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/obligations.py",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Add one executable reference section demonstrating the shared pricing fixture and its negative controls."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Link the runnable section and document the compatibility matrix and explicit deferrals."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_sveltekit_consumer_handoff.py",
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_document_sveltekit_verification_boundaries.py tests/cli/test_enforce_sveltekit_consumer_handoff.py tests/cli/test_verify_sveltekit_pricing_leaf.py"
+    ],
+    "acceptance_commands": []
+  }
+}

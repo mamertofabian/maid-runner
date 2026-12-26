@@ -1,0 +1,109 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Give repository test batches 20 minutes and run the budget tests one at a time in CI
+type: fix
+created: '2026-12-26T10:40:23Z'
+metadata:
+  priority: high
+  tags: [ci, test-runner, timeout, typescript, reliability]
+description: |
+  maid test joins compatible pytest commands of all manifests into one command
+  and stops it after 600 seconds. With the cross-language tests that command
+  covers 587 files. All five hosted jobs that ran it stopped it at the limit,
+  although the full-size checks were skipped there. Before these tests it needed
+  285 to 441 seconds for 537 files. The 48 new files that exist on this branch took
+  355 seconds alone with four workers on a busy four core share.
+
+  Raise the limit for commands of maid test and of the test stage of verify to
+  1,200 seconds. It stays finite. The accepted cost is that a hanging
+  command is stopped after 20 minutes instead of 10. The public default of
+  run_command stays 300 seconds.
+
+  The resource budget tests watch every worker process and stop when a reading
+  is older than 0.25 seconds. With other tests on the same four cores the
+  monitor missed short-lived workers in three hosted jobs. Add these seven tests
+  to tests/support/full_domain_tests.txt. The full-domain-checks job then runs
+  them one at a time on Python 3.12, and the other jobs of this repository skip
+  them. The accepted cost is that hosted CI no longer runs them on Python 3.10
+  and 3.11. The job took 12 minutes for its 17 checks and may take 60. The
+  budget tests add about six minutes. Local runs, forks and other repositories
+  keep them. The budgets,
+  the monitor and its assertions do not change.
+
+  Describe both in the documentation that names the old values.
+replaces_test_pins:
+- {owner: extend-repository-manifest-test-timeout, path: tests/core/test_manifest_test_command_timeout.py}
+- {owner: snapshot-cli-commands--main-2, path: tests/core/test_manifest_test_command_timeout.py}
+- {owner: run-full-domain-checks-in-one-ci-job, path: tests/ci/test_full_domain_checks.py}
+temptations:
+- risk: Remove the limit or raise the public default of run_command.
+  instead: Keep both finite and change only the bound of manifest test commands.
+- risk: Accept a missed worker in the budget probe when the machine is busy.
+  instead: Keep the probe strict and give it a quiet runner.
+- risk: Retry failed or timed out commands.
+  instead: Run each command once with enough time.
+files:
+  scope:
+  - path: maid_runner/core/test_runner.py
+    reason: The private bound for manifest test commands is defined here.
+  - path: tests/support/full_domain_tests.txt
+    reason: List the seven budget tests for the separate job.
+  - path: docs/github-actions.md
+    reason: Explain why the budget tests are listed.
+  - path: .github/workflows/maid-test.yml
+    reason: Name both kinds of listed tests in the comment of the step.
+  - path: docs/epic-135-handoff.md
+    reason: Name the new limit among the load-sensitive limits.
+  edit:
+  - path: tests/core/test_manifest_test_command_timeout.py
+    artifacts:
+    - {kind: test_function, name: test_manifest_test_commands_use_release_safe_bounded_timeout, args: [{name: tmp_path, type: Path}, {name: monkeypatch, type: pytest.MonkeyPatch}], returns: None}
+  - path: tests/ci/test_full_domain_checks.py
+    artifacts:
+    - {kind: test_function, name: test_every_listed_check_exists_once}
+  read:
+  - tests/conftest.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_manifest_test_command_timeout.py tests/core/test_test_runner.py tests/ci/test_full_domain_checks.py
+outcome:
+  status: completed
+  summary: Commands of maid test may now run for 1,200 seconds instead of 600. The seven resource budget tests
+    run one at a time in the separate CI job, and the other jobs of this repository skip them.
+  lessons:
+  - lesson_type: workflow
+    summary: maid plan revise --stash-implementation leaves a production file in place when its name matches
+      test_*.py. Check that each expected test failed in the captured evidence.
+    tags: [maid-runner-feedback]
+    paths: [maid_runner/core/test_runner.py, maid_runner/cli/commands/plan.py]
+  - lesson_type: test-design
+    summary: A count of listed tests does not show which tests are listed. Name the tests that must be there.
+    paths: [tests/ci/test_full_domain_checks.py]
+  review_notes:
+  - source: maid-plan-review
+    severity: resolved
+    summary: The test only counted the listed tests. It now requires every budget test by name.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Two fresh rounds without blockers. Revision 3 removed a read entry that verify rejected with E230
+      and added the workflow comment to the scope. Revision 4 recaptured the red evidence with the old limit,
+      because the stash had left test_runner.py in place. The code did not change after the second round.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: The skip reason in tests/conftest.py still says full-size check for the budget tests.
+  - source: implementation
+    severity: limitation
+    summary: Hosted CI had not run when this was written, so the new limit is an estimate from earlier hosted
+      runs and local timings. The deep profile was not run, at the request of the maintainer.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD]
+    status: passed
+    summary: All 9 stages passed without blocking findings, including the validation command of this manifest.
+  - command: [uv, run, python, -m, pytest, -v, '--durations=0', '@tests/support/full_domain_tests.txt']
+    status: passed
+    summary: On four cores with Python 3.12 all 24 listed tests passed in 529 seconds, inside the job limit
+      of 60 minutes.
+  completed_at: '2026-12-26T11:12:00+00:00'

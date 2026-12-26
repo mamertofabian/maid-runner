@@ -1,0 +1,266 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Judge exhaustive TypeScript results with the shared Python evaluator
+type: feature
+created: '2026-12-21T12:54:01Z'
+metadata:
+  priority: high
+  epic: 130-00-bounded-typescript-contracts
+  tags:
+  - verification
+  - rattle
+  - typescript
+description: |
+  After 130-03 passes feasibility. Compose 130-01 through 03 under one monotonic
+  deadline including compile, transport, evaluation, rechecks and cleanup. Reject
+  mismatched native declarations and out-of-profile paths before any project
+  execution. Delegate to Python's existing domain order, predicate interpreter, case
+  evaluator and obligation semantics. No second JS interpreter. Retain all 129
+  Python APIs, supervision and fixture behavior.
+
+  Use a bounded Python eligibility pass or a shared iterator to batch eligible
+  inputs before invocation. Preserve lexicographic order and exact bool versus int.
+  Check every consumed case against the approved tuple and ID, and require the
+  iterator to be exhausted exactly. Reuse the shared evaluator via a typed observer
+  over validated responses. Never accept worker-provided eligibility, counts, rule
+  IDs or judgements. Avoid running rejected tuples. Keep raw values, temporary
+  observations and witnesses private. Empty eligibility is inconclusive, including a
+  fully filtered singleton. Predicate overflow at any evaluated intermediate, wrong
+  result kind, interrupted transport, target exception, stale inputs and incomplete
+  work cannot produce satisfied evidence.
+
+  Define a frozen TypeScriptEvidence subclass of ExhaustiveEvidence with the
+  additional fields below. Keep method exhaustive and backend_version typescript-v1.
+  Use 130-02 execution provenance extended with worker, protocol and numeric policy
+  identity. Preserve full private first witnesses only during judgement. Return
+  sanitized per-property counts with first_failure always None. Keep Python witness
+  validation intact. Validate private evidence before removal and validate the
+  public representation separately. Require consistent source, native digest,
+  strategy, sorted property IDs, status, eligibility, totals, count bounds and
+  feasible union. A satisfied run needs complete nonempty coverage and zero
+  failures. Redacted failures can only block. Unavailable backend is unsupported.
+  Missing compilation, malformed responses, drift and timeout are inconclusive. For
+  pre-execution failures only, use None for unavailable provenance and empty
+  input_digests. Forbid these on satisfied or completed evidence. Never let such
+  failures replace a required current observation. Do not cache incomplete data.
+
+  Reconstruct eligible counts independently for positive evidence. Reject
+  boolean/integer substitutions and successes contradicted by identities, counts,
+  statuses or observed results. Public counts alone cannot establish what executed.
+  Accept current success only from a complete supervised run with its validated
+  private observations. Enforce the JS safe range and typed equality throughout
+  predicates, including intermediate overflow followed by cancellation. JavaScript
+  target arithmetic retains native rounding semantics. Compare observable results
+  only. Validate exact identity again at publication in 130-05. No disclosure,
+  replay, generation, transitions or CLI activation here.
+
+  Red starts with the missing evidence API. Require the faulty maximum over 0..255
+  squared to check 65,536 candidates and fail 256 distinct tuples with 256 lower-a,
+  255 lower-b and 255 member violations. Repair with Math.max and require 65,536
+  passes. Record end-to-end timing and RSS under the same constraints as 130-03.
+  Repeat Python parity and exercise a boolean result, nullary function, exclusions,
+  half-completed runs and edited dependencies.
+temptations:
+- risk: Skip witness validation because output must be redacted.
+  instead: Validate private observations first and reject inconsistent public counters separately.
+files:
+  create:
+  - path: maid_runner/core/typescript_evidence.py
+    artifacts:
+    - kind: class
+      name: TypeScriptEvidence
+      bases:
+      - ExhaustiveEvidence
+    - kind: attribute
+      name: execution_digest
+      of: TypeScriptEvidence
+      type: str | None
+    - kind: attribute
+      name: emit_digest
+      of: TypeScriptEvidence
+      type: str | None
+    - kind: attribute
+      name: backend_version
+      of: TypeScriptEvidence
+      type: str
+    - kind: attribute
+      name: runtime_version
+      of: TypeScriptEvidence
+      type: str | None
+    - kind: attribute
+      name: compiler_version
+      of: TypeScriptEvidence
+      type: str | None
+    - kind: attribute
+      name: input_digests
+      of: TypeScriptEvidence
+      type: tuple[tuple[str, str], ...]
+    - kind: function
+      name: run_typescript_check
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedSemanticContract
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: TypeScriptEvidence
+    - kind: function
+      name: validate_typescript_evidence
+      args:
+      - name: plan
+        type: PreparedSemanticContract
+      - name: evidence
+        type: TypeScriptEvidence
+      returns: None
+  - path: tests/core/test_evaluate_typescript_properties.py
+    artifacts:
+    - kind: test_function
+      name: test_faulty_and_repaired_maximum_have_exact_union_and_rule_counts
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_shared_order_filters_cases_and_preserves_boolean_and_nullary_types
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_empty_domain_overflow_and_invalid_results_cannot_satisfy_properties
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_incomplete_transport_or_mutation_discards_success_within_total_budget
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_sanitized_evidence_rejects_forged_counts_ids_and_numeric_aliases
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_python_signatures_witnesses_and_coverage_remain_unchanged
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/semantic_invocation.py
+    reason: Share finite traversal and validation of the initial empty TS evidence without changing public call signatures.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Allow internal finite accounting to validate TS observations under the TS path policy. Retain strict Python entry points.
+  read:
+  - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/semantic_reconciliation.py
+  - tools/semantic_parity.py
+  - tests/core/test_separate_semantic_invocation.py
+  - tests/cli/test_python_semantic_parity.py
+  - tests/core/test_resolve_typescript_programs.py
+validate:
+- uv run python -m pytest -q tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py tests/cli/test_python_semantic_parity.py tests/core/test_resolve_typescript_programs.py
+outcome:
+  status: completed
+  summary: Validated complete case streams with the Python evaluator, withheld private witnesses
+    and independently checked TypeScript counts and identity.
+  lessons:
+  - lesson_type: test-design
+    summary: Use a simulated deadline on fully excluded domains and recheck the public count projection
+      independently.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted deadline checks across scans, strict Python-only validation
+      and coherent missing-worker handling. Verified real nullary boolean execution and missing
+      inputs.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Revision 6 re-review confirmed that both public Python entry points reject TypeScript
+      evidence, raw witnesses stay private and the public validator rejects inconsistent failure
+      provenance. Eleven focused tests passed. The 2,048-entry inventory limit remains a compatibility
+      boundary.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_evaluate_typescript_properties.py
+    - tests/core/test_separate_semantic_invocation.py
+    - tests/cli/test_python_semantic_parity.py
+    - tests/core/test_resolve_typescript_programs.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/130-04-evaluate-typescript-properties.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 429 active contracts passed and 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed, zero failures.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - 051788f0
+    status: passed
+    summary: Critical tier selected deep verification with plan locks and red evidence. Human review
+      expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 051788f0
+    status: passed
+    summary: 11 stages passed with no skips. The existing E307 compiler bridge warning remained
+      nonblocking.
+  completed_at: '2026-12-22T23:55:53+08:00'
+  rationale: Linux x86_64, Node 26.0.0 and TypeScript 5.9.3. Fresh and repeated end-to-end checks
+    of 65,536 maximum cases, including resolution, native comparison, isolated execution, Python
+    judgement and freshness. Faulty cold 8.685/8.397/8.253 s, warm 8.499/8.365/8.266 s. Repaired
+    cold 8.139/8.258/8.190 s, warm 8.140/8.223/8.710 s. All faulty runs returned 256 violations,
+    all repaired runs zero. Peak sampled aggregate RSS 1,159,524,352 bytes, 74 observed processes
+    total, peak 18 threads across the process tree. Timings preceded additional deadline checks
+    and failure validation.

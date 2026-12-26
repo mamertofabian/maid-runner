@@ -1,0 +1,316 @@
+{
+  "manifest_path": "manifests/run-full-domain-checks-in-one-ci-job.manifest.yaml",
+  "manifest_hash": "sha256-contract:42049ec7f2a8282a4f70e3acbb5e2f28a89ec2f82d6c05c2f1f9568c12a118e1",
+  "test_hashes": {
+    "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:b8794eec0e4bb2f669d8fdcd9e9ec93d2f6dbc2a3f635bd93ca6db9ab7dd8e5f",
+    "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:6482de405f685fbc17bfddb98cca628b1b318d3e33e7b0b3f96517d4134d30c4",
+    "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:082cc6c7882e525fb1b886d7e681e952bddfdde930f97b87892d850cedc182d0",
+    "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:8b145efc4dc94d7a389678db937048b7698ef9ac64329e5028be7b07803ff2ce",
+    "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+    "tests/ci/test_github_pytest_worker_wiring.py": "sha256-pyast:v2:f65474540ec582b71d0e09ceecc097b2f836d668564053b16080a31e367f01cb",
+    "tests/test_conftest_no_sync.py": "sha256-pyast:v2:9ff9706ef7bd267dcc875448712ce383583d7b235d7741558e8ba5b07f486968"
+  },
+  "created_at": "2026-12-26T06:36:21.121891+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:08de201af235cb667f37e6be7f5fd7b4e6a0cab3c1e5103c7747dd440fbe842e",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:b8794eec0e4bb2f669d8fdcd9e9ec93d2f6dbc2a3f635bd93ca6db9ab7dd8e5f",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:1a85e95bd50644d268541f1bb56e85ed4af1d806d6f37f3a22e9c191b3d0d5d0",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:082cc6c7882e525fb1b886d7e681e952bddfdde930f97b87892d850cedc182d0",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:8b145efc4dc94d7a389678db937048b7698ef9ac64329e5028be7b07803ff2ce",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_github_pytest_worker_wiring.py": "sha256-pyast:v2:f65474540ec582b71d0e09ceecc097b2f836d668564053b16080a31e367f01cb",
+        "tests/test_conftest_no_sync.py": "sha256-pyast:v2:9ff9706ef7bd267dcc875448712ce383583d7b235d7741558e8ba5b07f486968"
+      },
+      "revised_at": "2026-12-26T06:40:40.006782+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/run-full-domain-checks-in-one-ci-job.manifest.yaml -> manifests/run-full-domain-checks-in-one-ci-job.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:92f6cb7d06e9c694d83ede95c3966f150a3667fcc03bcc443dfab44aedee3d21",
+      "prior_test_hashes": {
+        "tests/ci/test_website_ci_routing.py": "sha256-pyast:v2:b8794eec0e4bb2f669d8fdcd9e9ec93d2f6dbc2a3f635bd93ca6db9ab7dd8e5f",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:1a85e95bd50644d268541f1bb56e85ed4af1d806d6f37f3a22e9c191b3d0d5d0",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:082cc6c7882e525fb1b886d7e681e952bddfdde930f97b87892d850cedc182d0",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:8b145efc4dc94d7a389678db937048b7698ef9ac64329e5028be7b07803ff2ce",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a",
+        "tests/ci/test_github_pytest_worker_wiring.py": "sha256-pyast:v2:f65474540ec582b71d0e09ceecc097b2f836d668564053b16080a31e367f01cb",
+        "tests/test_conftest_no_sync.py": "sha256-pyast:v2:9ff9706ef7bd267dcc875448712ce383583d7b235d7741558e8ba5b07f486968"
+      },
+      "revised_at": "2026-12-26T06:55:20.173607+00:00",
+      "reason": "Drop the wheel comparison from the list. It always skips on hosted runners because no job prepares its wheel profiles, so the separate job would fail.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T07:00:15.905664+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/ci/test_full_domain_checks.py tests/ci/test_website_ci_routing.py tests/ci/test_github_actions_templates.py tests/ci/test_github_pytest_worker_wiring.py tests/test_conftest_no_sync.py tests/core/test_execute_isolated_state_transitions.py tests/performance/test_typescript_verification_budgets.py",
+        "exit_code": 1,
+        "output_tail": ">       job = _job(\"maid-test.yml\", \"full-domain-checks\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/ci/test_full_domain_checks.py:170: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nworkflow = 'maid-test.yml', name = 'full-domain-checks'\n\n    def _job(workflow, name):\n>       return _workflow(workflow)[\"jobs\"][name]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'full-domain-checks'\n\ntests/ci/test_full_domain_checks.py:25: KeyError\n=========================== short test summary info ============================\nFAILED tests/ci/test_full_domain_checks.py::test_the_hook_marks_exactly_the_listed_checks\nFAILED tests/ci/test_full_domain_checks.py::test_every_listed_check_exists_once\nFAILED tests/ci/test_full_domain_checks.py::test_the_separate_job_fails_when_a_check_fails_or_does_not_run\nFAILED tests/ci/test_full_domain_checks.py::test_one_required_job_runs_the_checks_that_the_other_jobs_skip\n4 failed, 59 passed in 290.13s (0:04:50)",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": []
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "127-02-execute-isolated-state-transitions",
+      "path": "tests/core/test_execute_isolated_state_transitions.py",
+      "predecessor_hash": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+      "replacement_hash": "sha256-pyast:v2:082cc6c7882e525fb1b886d7e681e952bddfdde930f97b87892d850cedc182d0"
+    },
+    {
+      "owner": "129-03-separate-semantic-invocation",
+      "path": "tests/core/test_execute_isolated_state_transitions.py",
+      "predecessor_hash": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+      "replacement_hash": "sha256-pyast:v2:082cc6c7882e525fb1b886d7e681e952bddfdde930f97b87892d850cedc182d0"
+    },
+    {
+      "owner": "132-03-execute-typescript-transitions",
+      "path": "tests/core/test_execute_isolated_state_transitions.py",
+      "predecessor_hash": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+      "replacement_hash": "sha256-pyast:v2:082cc6c7882e525fb1b886d7e681e952bddfdde930f97b87892d850cedc182d0"
+    },
+    {
+      "owner": "135-07-check-typescript-verification-budgets",
+      "path": "tests/performance/test_typescript_verification_budgets.py",
+      "predecessor_hash": "sha256-pyast:v2:c060d42666111f0be814d597323f0801a14b716ab869c902715ec6b2c97e5b63",
+      "replacement_hash": "sha256-pyast:v2:8b145efc4dc94d7a389678db937048b7698ef9ac64329e5028be7b07803ff2ce"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once",
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_listed_checks_are_skipped_only_where_another_job_runs_them",
+      "tests/ci/test_full_domain_checks.py:test_listed_checks_are_skipped_only_where_another_job_runs_them:arg=tmp_path:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_listed_checks_are_skipped_only_where_another_job_runs_them:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_missing_list_hides_nothing",
+      "tests/ci/test_full_domain_checks.py:test_missing_list_hides_nothing:arg=tmp_path:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_missing_list_hides_nothing:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_one_required_job_runs_the_checks_that_the_other_jobs_skip",
+      "tests/ci/test_full_domain_checks.py:test_one_required_job_runs_the_checks_that_the_other_jobs_skip:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_the_hook_marks_exactly_the_listed_checks",
+      "tests/ci/test_full_domain_checks.py:test_the_hook_marks_exactly_the_listed_checks:arg=monkeypatch:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_the_hook_marks_exactly_the_listed_checks:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_the_separate_job_fails_when_a_check_fails_or_does_not_run",
+      "tests/ci/test_full_domain_checks.py:test_the_separate_job_fails_when_a_check_fails_or_does_not_run:arg=tmp_path:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_the_separate_job_fails_when_a_check_fails_or_does_not_run:kind=test_function",
+      "tests/conftest.py:function:pytest_collection_modifyitems",
+      "tests/conftest.py:function:pytest_collection_modifyitems:arg=items:type=list[pytest.Item]:default=None",
+      "tests/conftest.py:function:pytest_collection_modifyitems:kind=function",
+      "tests/conftest.py:function:pytest_collection_modifyitems:returns=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_timeout_output_and_protocol_failures_leave_no_green_evidence",
+      "tests/core/test_execute_isolated_state_transitions.py:test_timeout_output_and_protocol_failures_leave_no_green_evidence:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_timeout_output_and_protocol_failures_leave_no_green_evidence:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_seeded_shrink_requires_approved_packet_collection_and_both_roles",
+      "tests/performance/test_typescript_verification_budgets.py:test_seeded_shrink_requires_approved_packet_collection_and_both_roles:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_seeded_shrink_requires_approved_packet_collection_and_both_roles:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/ci/test_full_domain_checks.py"
+      ],
+      "edit": [
+        "tests/conftest.py",
+        "tests/core/test_execute_isolated_state_transitions.py",
+        "tests/performance/test_typescript_verification_budgets.py"
+      ],
+      "read": [
+        ".github/workflows/publish.yml",
+        "tests/ci/test_website_ci_routing.py",
+        "uv.lock"
+      ],
+      "scope": [
+        ".github/workflows/maid-test.yml",
+        ".github/workflows/maid-validation.yml",
+        ".github/workflows/publish.yml",
+        "docs/github-actions.md",
+        "tests/support/full_domain_tests.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/ci/test_full_domain_checks.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_listed_checks_are_skipped_only_where_another_job_runs_them",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_the_hook_marks_exactly_the_listed_checks",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_list_hides_nothing",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_listed_check_exists_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_the_separate_job_fails_when_a_check_fails_or_does_not_run",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_one_required_job_runs_the_checks_that_the_other_jobs_skip"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tests/conftest.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "pytest_collection_modifyitems",
+              "description": "Skips the listed full-size checks when MAID_FULL_DOMAIN_CHECKS is separate.",
+              "args": [
+                {
+                  "name": "items",
+                  "type": "list[pytest.Item]"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_execute_isolated_state_transitions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_timeout_output_and_protocol_failures_leave_no_green_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "tests/performance/test_typescript_verification_budgets.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_seeded_shrink_requires_approved_packet_collection_and_both_roles",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        ".github/workflows/publish.yml",
+        "tests/ci/test_website_ci_routing.py",
+        "uv.lock"
+      ],
+      "scope": [
+        {
+          "path": "tests/support/full_domain_tests.txt",
+          "reason": "The list of tests that the separate job runs and the other jobs skip."
+        },
+        {
+          "path": ".github/workflows/publish.yml",
+          "reason": "Skip the listed tests in the Python version matrix."
+        },
+        {
+          "path": ".github/workflows/maid-validation.yml",
+          "reason": "Skip the listed tests in the validation job of this repository."
+        },
+        {
+          "path": ".github/workflows/maid-test.yml",
+          "reason": "Skip the listed tests in the MAID test job and add the job that runs them."
+        },
+        {
+          "path": "docs/github-actions.md",
+          "reason": "Describe the separate job and how to add a test to it."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "127-02-execute-isolated-state-transitions",
+        "path": "tests/core/test_execute_isolated_state_transitions.py"
+      },
+      {
+        "owner": "129-03-separate-semantic-invocation",
+        "path": "tests/core/test_execute_isolated_state_transitions.py"
+      },
+      {
+        "owner": "132-03-execute-typescript-transitions",
+        "path": "tests/core/test_execute_isolated_state_transitions.py"
+      },
+      {
+        "owner": "135-07-check-typescript-verification-budgets",
+        "path": "tests/performance/test_typescript_verification_budgets.py"
+      }
+    ],
+    "test_files": [
+      "tests/ci/test_full_domain_checks.py",
+      "tests/ci/test_github_actions_templates.py",
+      "tests/ci/test_github_pytest_worker_wiring.py",
+      "tests/ci/test_website_ci_routing.py",
+      "tests/core/test_execute_isolated_state_transitions.py",
+      "tests/performance/test_typescript_verification_budgets.py",
+      "tests/test_conftest_no_sync.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/ci/test_full_domain_checks.py tests/ci/test_website_ci_routing.py tests/ci/test_github_actions_templates.py tests/ci/test_github_pytest_worker_wiring.py tests/test_conftest_no_sync.py tests/core/test_execute_isolated_state_transitions.py tests/performance/test_typescript_verification_budgets.py"
+    ],
+    "acceptance_commands": []
+  }
+}

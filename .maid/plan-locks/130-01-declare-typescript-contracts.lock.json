@@ -1,0 +1,273 @@
+{
+  "manifest_path": "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+  "manifest_hash": "sha256-contract:60b9052629d2322185db5fc06cc73d9c34f8ccfa2c170f7118c3067f60bb3f61",
+  "test_hashes": {
+    "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+    "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:480293f4c0c28ac55ae6cf2bf065f68c5b7fdac43115a3b4d3737c11405544a6",
+    "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+    "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:3eae7d4955dfd1b9210335580b6f7839346c77e5bafb3134ad279c43f2547288"
+  },
+  "created_at": "2026-12-21T12:09:27.722933+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:00300a86947a29fc18b7e04ac4bde393b59739ac78c5a62c00fbc54493f002eb",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+        "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:480293f4c0c28ac55ae6cf2bf065f68c5b7fdac43115a3b4d3737c11405544a6",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:7300284c6ddc353238396d3968d5939f7fd3e90ca74f8627b9493b608676924f"
+      },
+      "revised_at": "2026-12-21T12:09:29.902832+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/130-01-declare-typescript-contracts.manifest.yaml -> manifests/130-01-declare-typescript-contracts.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a1d90b1f2696b7a3d1dcf009e3d903c6ff00c67e576a6a1a2f874483bd5d3f95",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+        "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:480293f4c0c28ac55ae6cf2bf065f68c5b7fdac43115a3b4d3737c11405544a6",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:7300284c6ddc353238396d3968d5939f7fd3e90ca74f8627b9493b608676924f"
+      },
+      "revised_at": "2026-12-21T12:11:49.404367+00:00",
+      "reason": "Cover duplicate TypeScript target identities and declaration diagnostic redaction",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a1d90b1f2696b7a3d1dcf009e3d903c6ff00c67e576a6a1a2f874483bd5d3f95",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6",
+        "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:480293f4c0c28ac55ae6cf2bf065f68c5b7fdac43115a3b4d3737c11405544a6",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:823a7954e371a83fe8b80fbca422789a40e7028cd371685f5ec5638764bcbeaa"
+      },
+      "revised_at": "2026-12-21T12:14:01.741956+00:00",
+      "reason": "Preserve Python dataclasses named number and reject non-file TS paths",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "read:tools/semantic_parity.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T12:14:03.647889+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_typescript_contracts.py tests/core/test_declare_bounded_semantic_contracts.py tests/core/test_validate_semantic_expressions.py tests/core/test_resolve_semantic_capabilities.py",
+        "exit_code": 1,
+        "output_tail": "E           ValueError: Expected synchronous top-level int or bool function\n\nmaid_runner/core/semantic_contract.py:65: ValueError\n___ test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan ____\n\ntmp_path = PosixPath('/tmp/pytest-of-atomrem/pytest-5041/test_metadata_is_passive_and_n0')\n\n    def test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan(tmp_path):\n>       from maid_runner.core.typescript_contract import prepare_typescript_contract\nE       ModuleNotFoundError: No module named 'maid_runner.core.typescript_contract'\n\ntests/core/test_declare_typescript_contracts.py:278: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_declare_typescript_contracts.py::test_native_number_boolean_and_nullary_contracts_round_trip\nFAILED tests/core/test_declare_typescript_contracts.py::test_maximum_accepts_exact_product_before_filtering\nFAILED tests/core/test_declare_typescript_contracts.py::test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed\nFAILED tests/core/test_declare_typescript_contracts.py::test_predicates_reject_unsafe_literals_and_detect_intermediate_overflow\nFAILED tests/core/test_declare_typescript_contracts.py::test_lock_rejects_changed_bounds_and_preserves_python_digest_vectors\nFAILED tests/core/test_declare_typescript_contracts.py::test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan\n6 failed, 30 passed in 1.70s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": []
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_contract",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_contract:arg=artifact:type=ArtifactSpec:default=None",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_contract:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_contract:kind=function",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_contract:returns=PreparedSemanticContract",
+      "tests/core/test_declare_typescript_contracts.py:test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed",
+      "tests/core/test_declare_typescript_contracts.py:test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_contracts.py:test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed:kind=test_function",
+      "tests/core/test_declare_typescript_contracts.py:test_lock_rejects_changed_bounds_and_preserves_python_digest_vectors",
+      "tests/core/test_declare_typescript_contracts.py:test_lock_rejects_changed_bounds_and_preserves_python_digest_vectors:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_contracts.py:test_lock_rejects_changed_bounds_and_preserves_python_digest_vectors:kind=test_function",
+      "tests/core/test_declare_typescript_contracts.py:test_maximum_accepts_exact_product_before_filtering",
+      "tests/core/test_declare_typescript_contracts.py:test_maximum_accepts_exact_product_before_filtering:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_contracts.py:test_maximum_accepts_exact_product_before_filtering:kind=test_function",
+      "tests/core/test_declare_typescript_contracts.py:test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan",
+      "tests/core/test_declare_typescript_contracts.py:test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_contracts.py:test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan:kind=test_function",
+      "tests/core/test_declare_typescript_contracts.py:test_native_number_boolean_and_nullary_contracts_round_trip",
+      "tests/core/test_declare_typescript_contracts.py:test_native_number_boolean_and_nullary_contracts_round_trip:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_contracts.py:test_native_number_boolean_and_nullary_contracts_round_trip:kind=test_function",
+      "tests/core/test_declare_typescript_contracts.py:test_predicates_reject_unsafe_literals_and_detect_intermediate_overflow",
+      "tests/core/test_declare_typescript_contracts.py:test_predicates_reject_unsafe_literals_and_detect_intermediate_overflow:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_contract.py",
+        "tests/core/test_declare_typescript_contracts.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/semantic-verification.md",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/validators/typescript.py",
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "tests/core/test_declare_bounded_semantic_contracts.py",
+        "tests/core/test_resolve_semantic_capabilities.py",
+        "tests/core/test_validate_semantic_expressions.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "prepare_typescript_contract",
+              "args": [
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "artifact",
+                  "type": "ArtifactSpec"
+                }
+              ],
+              "returns": "PreparedSemanticContract"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_declare_typescript_contracts.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_native_number_boolean_and_nullary_contracts_round_trip",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maximum_accepts_exact_product_before_filtering",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_predicates_reject_unsafe_literals_and_detect_intermediate_overflow"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_rejects_changed_bounds_and_preserves_python_digest_vectors",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/validators/typescript.py",
+        "docs/semantic-verification.md",
+        "tools/semantic_parity.py",
+        "tests/core/test_declare_bounded_semantic_contracts.py",
+        "tests/core/test_validate_semantic_expressions.py",
+        "tests/core/test_resolve_semantic_capabilities.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Extend only scalar contract branches. Keep transitions and nonsemantic artifacts compatible."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Bind path and native types on load and serialization, including number domains and nullary targets."
+        },
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "reason": "Separate language-specific binding and digest payloads while preserving Python-only execution checks."
+        },
+        {
+          "path": "maid_runner/core/semantic_expressions.py",
+          "reason": "Use the native declaration to select private predicate types, numeric limits, enumeration and input/result checks."
+        },
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Prevent typed TS plans entering supervised Python execution."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_bounded_semantic_contracts.py",
+      "tests/core/test_declare_typescript_contracts.py",
+      "tests/core/test_resolve_semantic_capabilities.py",
+      "tests/core/test_validate_semantic_expressions.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_typescript_contracts.py tests/core/test_declare_bounded_semantic_contracts.py tests/core/test_validate_semantic_expressions.py tests/core/test_resolve_semantic_capabilities.py"
+    ],
+    "acceptance_commands": []
+  }
+}

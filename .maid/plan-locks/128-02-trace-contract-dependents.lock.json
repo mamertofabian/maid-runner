@@ -1,0 +1,584 @@
+{
+  "manifest_path": "manifests/128-02-trace-contract-dependents.manifest.yaml",
+  "manifest_hash": "sha256-contract:12b08495661d60854bec25233aa120943030eaf9696d687b1f14aa30c5ece684",
+  "test_hashes": {
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e"
+  },
+  "created_at": "2026-12-20T04:52:40.232876+00:00",
+  "revision": 10,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:565febfd1a73765ef8524da38779a97cded85b99cafe80ebc903ac3fb291c626",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:4307024a3de84b3f39dc7192ac29baf65c25fd2bbcb46a035cfde78a48e372fb",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bb0a596e873caf3c5a1c0cd9fff48c7fb9433055d75e1e353001e5b623fca3"
+      },
+      "revised_at": "2026-12-20T04:52:41.482011+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/128-02-trace-contract-dependents.manifest.yaml -> manifests/128-02-trace-contract-dependents.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:4307024a3de84b3f39dc7192ac29baf65c25fd2bbcb46a035cfde78a48e372fb",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bb0a596e873caf3c5a1c0cd9fff48c7fb9433055d75e1e353001e5b623fca3"
+      },
+      "revised_at": "2026-12-20T05:04:02.301704+00:00",
+      "reason": "Expand directory test pins, widen for missing dependencies and bind full verification fallback to live sources.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:30b64bd29d53f3dd9f5a43d62b80cb9541f6b0b6a3fe1bd62e542079b02bb99f",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:dc614f79869dd6a5705b3e5004b6d17d2cb11d582ab85e2866e4c18039b36ae0"
+      },
+      "revised_at": "2026-12-20T05:08:30.300648+00:00",
+      "reason": "Fail closed for conflicting source roots, invalid relative imports and unsupported or missing non-Python inputs.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:30b64bd29d53f3dd9f5a43d62b80cb9541f6b0b6a3fe1bd62e542079b02bb99f",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:d2158781817a1624c2f7c96ad452cace97f854d63eba6e97b0d85c0a20dae582"
+      },
+      "revised_at": "2026-12-20T05:11:05.822331+00:00",
+      "reason": "Cover aliased dynamic module loading consistently for import and from-import forms.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:30b64bd29d53f3dd9f5a43d62b80cb9541f6b0b6a3fe1bd62e542079b02bb99f",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:ce9f74cfc97f852fe5c7a4e74b2de99ea2914c8a11156ac01d21ec63088b4c7f"
+      },
+      "revised_at": "2026-12-20T05:13:16.494968+00:00",
+      "reason": "Traverse prior edges when adding a first contract on an existing file, including simultaneous removal of import and read links.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:30b64bd29d53f3dd9f5a43d62b80cb9541f6b0b6a3fe1bd62e542079b02bb99f",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:2321725058198d4075d40a9c5c30167bb68bf593e373ec3e51829ab7f0bb92a2"
+      },
+      "revised_at": "2026-12-20T05:16:06.138610+00:00",
+      "reason": "Widen for opaque test wrappers or implicit discovery so command-only dependents cannot be omitted.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:9a4a1d66e430bf2729b4a6dcb462c6417c6302f6147c945eb6cbd0b77114b7e7"
+      },
+      "revised_at": "2026-12-20T05:20:08.612891+00:00",
+      "reason": "Follow package initializers and ancestor pytest hooks on both snapshots. Widen when imported modules cannot be resolved locally.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:697fbe4bd947b64da57adf74b3bd277eb58e0ed958e5050c908d6193558019ee",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:e5e620b5c40ed5ef4a103fcb5a11952dce88467b30d8daea53f91b4f45411550"
+      },
+      "revised_at": "2026-12-20T05:24:06.455490+00:00",
+      "reason": "Widen for external pytest plugins and retain one shortest route per semantic seed and active owner.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_trace_contract_dependents.py:test_observed_calls_never_filter_conservative_candidates:arg=monkeypatch:type=None:default=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:12b08495661d60854bec25233aa120943030eaf9696d687b1f14aa30c5ece684",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:a3e18e30a56528620f05dc835bc485b9232605172712b6a7eedcafd3d1107d28"
+      },
+      "revised_at": "2026-12-20T05:28:20.265670+00:00",
+      "reason": "Widen for explicit access to runtime namespaces that can resolve imports indirectly.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T05:28:22.622082+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_trace_contract_dependents.py tests/core/test_compare_semantic_contracts.py",
+        "exit_code": 1,
+        "output_tail": "            \"from p.missing import item\",\n            \"import missing_local\",\n            \"from . import p\",\n            \"import pkgutil\\npkgutil.resolve_name('p:p')\",\n            \"from runpy import run_module as load\\nload('p')\",\n            \"import builtins as b\\nb.exec('import p')\",\n        ]:\n            (tmp_path / \"u.py\").write_text(source)\n            r = _impact(tmp_path)\n>           assert (\n                r.full_scope and r.owners == _owners(\"pabcdeu\") and r.widening_reasons\n            ), source\nE           AssertionError: p = __builtins__[\"__import__\"](\"p\")\nE           assert (False)\nE            +  where False = ContractImpact(comparison=ContractComparison(baseline_commit='70b73733296bcdd4095f732ac3d48a303127bdfd', current_diges...ph_digest='v1:c71dfa159799e21bd140bf4f9fe912093d0497caa3fc9029b992fb7b8c52f2bc', full_scope=False, widening_reasons=()).full_scope\n\ntests/core/test_trace_contract_dependents.py:238: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_trace_contract_dependents.py::test_dynamic_unresolved_and_unsupported_imports_widen_scope\n1 failed, 25 passed in 2.11s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.comparison",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.comparison:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.comparison:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.comparison:type=ContractComparison",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.full_scope",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.full_scope:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.full_scope:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.full_scope:type=bool",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.graph_digest",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.graph_digest:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.graph_digest:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.graph_digest:type=str | None",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.observed_calls",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.observed_calls:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.observed_calls:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.observed_calls:type=tuple[ImpactReason, ...]",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.owners",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.owners:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.owners:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.owners:type=tuple[str, ...]",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.reasons",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.reasons:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.reasons:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.reasons:type=tuple[ImpactReason, ...]",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.widening_reasons",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.widening_reasons:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.widening_reasons:of=ContractImpact",
+      "maid_runner/core/contract_impact.py:attribute:ContractImpact.widening_reasons:type=tuple[str, ...]",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.edge_kinds",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.edge_kinds:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.edge_kinds:of=ImpactReason",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.edge_kinds:type=tuple[str, ...]",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.nodes",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.nodes:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.nodes:of=ImpactReason",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.nodes:type=tuple[str, ...]",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.owner",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.owner:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.owner:of=ImpactReason",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.owner:type=str",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.seed",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.seed:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.seed:of=ImpactReason",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.seed:type=ContractEndpoint",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.snapshots",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.snapshots:kind=attribute",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.snapshots:of=ImpactReason",
+      "maid_runner/core/contract_impact.py:attribute:ImpactReason.snapshots:type=tuple[str, ...]",
+      "maid_runner/core/contract_impact.py:class:ContractImpact",
+      "maid_runner/core/contract_impact.py:class:ContractImpact:kind=class",
+      "maid_runner/core/contract_impact.py:class:ImpactReason",
+      "maid_runner/core/contract_impact.py:class:ImpactReason:kind=class",
+      "maid_runner/core/contract_impact.py:function:trace_contract_dependents",
+      "maid_runner/core/contract_impact.py:function:trace_contract_dependents:arg=comparison:type=ContractComparison:default=None",
+      "maid_runner/core/contract_impact.py:function:trace_contract_dependents:arg=manifest_dir:type=str:default=None",
+      "maid_runner/core/contract_impact.py:function:trace_contract_dependents:arg=project_root:type=Path:default=None",
+      "maid_runner/core/contract_impact.py:function:trace_contract_dependents:kind=function",
+      "maid_runner/core/contract_impact.py:function:trace_contract_dependents:returns=ContractImpact",
+      "tests/core/test_trace_contract_dependents.py:test_deleted_import_and_removed_read_keep_historical_reason_paths",
+      "tests/core/test_trace_contract_dependents.py:test_deleted_import_and_removed_read_keep_historical_reason_paths:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_deleted_import_and_removed_read_keep_historical_reason_paths:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_diamond_cycle_and_long_tail_reach_each_owner_once_without_control",
+      "tests/core/test_trace_contract_dependents.py:test_diamond_cycle_and_long_tail_reach_each_owner_once_without_control:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_diamond_cycle_and_long_tail_reach_each_owner_once_without_control:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_dynamic_unresolved_and_unsupported_imports_widen_scope",
+      "tests/core/test_trace_contract_dependents.py:test_dynamic_unresolved_and_unsupported_imports_widen_scope:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_dynamic_unresolved_and_unsupported_imports_widen_scope:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_empty_complete_comparison_adds_no_graph_impact",
+      "tests/core/test_trace_contract_dependents.py:test_empty_complete_comparison_adds_no_graph_impact:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_empty_complete_comparison_adds_no_graph_impact:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_historical_consumers_continue_into_new_current_dependents",
+      "tests/core/test_trace_contract_dependents.py:test_historical_consumers_continue_into_new_current_dependents:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_historical_consumers_continue_into_new_current_dependents:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_incomplete_comparison_or_ambiguous_lineage_selects_all_active_owners",
+      "tests/core/test_trace_contract_dependents.py:test_incomplete_comparison_or_ambiguous_lineage_selects_all_active_owners:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_incomplete_comparison_or_ambiguous_lineage_selects_all_active_owners:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_missing_files_parse_failures_and_resource_limits_prevent_partial_success",
+      "tests/core/test_trace_contract_dependents.py:test_missing_files_parse_failures_and_resource_limits_prevent_partial_success:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_missing_files_parse_failures_and_resource_limits_prevent_partial_success:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_observed_calls_never_filter_conservative_candidates",
+      "tests/core/test_trace_contract_dependents.py:test_observed_calls_never_filter_conservative_candidates:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_observed_calls_never_filter_conservative_candidates:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_observed_calls_never_filter_conservative_candidates:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_relative_imports_and_initializers_resolve_against_the_correct_snapshot",
+      "tests/core/test_trace_contract_dependents.py:test_relative_imports_and_initializers_resolve_against_the_correct_snapshot:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_relative_imports_and_initializers_resolve_against_the_correct_snapshot:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_renamed_provider_and_superseded_consumer_resolve_to_active_successors",
+      "tests/core/test_trace_contract_dependents.py:test_renamed_provider_and_superseded_consumer_resolve_to_active_successors:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_renamed_provider_and_superseded_consumer_resolve_to_active_successors:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_shared_owners_test_imports_and_ownerless_intermediates_propagate",
+      "tests/core/test_trace_contract_dependents.py:test_shared_owners_test_imports_and_ownerless_intermediates_propagate:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_shared_owners_test_imports_and_ownerless_intermediates_propagate:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_stable_shortest_reasons_preserve_edge_kinds_without_claiming_calls",
+      "tests/core/test_trace_contract_dependents.py:test_stable_shortest_reasons_preserve_edge_kinds_without_claiming_calls:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_stable_shortest_reasons_preserve_edge_kinds_without_claiming_calls:kind=test_function",
+      "tests/core/test_trace_contract_dependents.py:test_stale_source_index_or_changed_comparison_cannot_narrow_selection",
+      "tests/core/test_trace_contract_dependents.py:test_stale_source_index_or_changed_comparison_cannot_narrow_selection:arg=tmp_path:type=None:default=None",
+      "tests/core/test_trace_contract_dependents.py:test_stale_source_index_or_changed_comparison_cannot_narrow_selection:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/contract_impact.py",
+        "tests/core/test_trace_contract_dependents.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/chain.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/graph/builder.py",
+        "maid_runner/graph/traversal.py",
+        "maid_runner/validators/registry.py",
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml",
+        "tests/core/test_compare_semantic_contracts.py"
+      ],
+      "scope": [
+        "maid_runner/core/_dependency_index.py",
+        "maid_runner/validators/python.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/contract_impact.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ImpactReason"
+            },
+            {
+              "kind": "attribute",
+              "name": "seed",
+              "of": "ImpactReason",
+              "type": "ContractEndpoint"
+            },
+            {
+              "kind": "attribute",
+              "name": "owner",
+              "of": "ImpactReason",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "nodes",
+              "of": "ImpactReason",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "edge_kinds",
+              "of": "ImpactReason",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "snapshots",
+              "of": "ImpactReason",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "ContractImpact"
+            },
+            {
+              "kind": "attribute",
+              "name": "comparison",
+              "of": "ContractImpact",
+              "type": "ContractComparison"
+            },
+            {
+              "kind": "attribute",
+              "name": "owners",
+              "of": "ContractImpact",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "reasons",
+              "of": "ContractImpact",
+              "type": "tuple[ImpactReason, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "observed_calls",
+              "of": "ContractImpact",
+              "type": "tuple[ImpactReason, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "graph_digest",
+              "of": "ContractImpact",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "full_scope",
+              "of": "ContractImpact",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "widening_reasons",
+              "of": "ContractImpact",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "trace_contract_dependents",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "manifest_dir",
+                  "type": "str"
+                },
+                {
+                  "name": "comparison",
+                  "type": "ContractComparison"
+                }
+              ],
+              "returns": "ContractImpact"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_trace_contract_dependents.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_diamond_cycle_and_long_tail_reach_each_owner_once_without_control",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_deleted_import_and_removed_read_keep_historical_reason_paths",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_renamed_provider_and_superseded_consumer_resolve_to_active_successors",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_historical_consumers_continue_into_new_current_dependents",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shared_owners_test_imports_and_ownerless_intermediates_propagate",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_relative_imports_and_initializers_resolve_against_the_correct_snapshot",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stable_shortest_reasons_preserve_edge_kinds_without_claiming_calls",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_observed_calls_never_filter_conservative_candidates",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_dynamic_unresolved_and_unsupported_imports_widen_scope",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_files_parse_failures_and_resource_limits_prevent_partial_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_source_index_or_changed_comparison_cannot_narrow_selection",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_complete_comparison_adds_no_graph_impact",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_incomplete_comparison_or_ambiguous_lineage_selects_all_active_owners",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_compare_semantic_contracts.py",
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/graph/builder.py",
+        "maid_runner/graph/traversal.py",
+        "maid_runner/validators/registry.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_dependency_index.py",
+          "reason": "Expose snapshot-local resolution and incompleteness without changing existing advisory consumers."
+        },
+        {
+          "path": "maid_runner/validators/python.py",
+          "reason": "Signal ambiguous or dynamic imports through the existing dependency collection boundary."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_trace_contract_dependents.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_trace_contract_dependents.py tests/core/test_compare_semantic_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

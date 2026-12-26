@@ -1,0 +1,198 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Declare independent evidence requirements in v2 manifests and protect them in plan locks
+type: feature
+created: '2026-12-19T21:16:58Z'
+metadata:
+  status: implementation-ready
+  priority: high
+  epic: 123-00-verification-strength
+  tags:
+  - verification
+  - evidence
+  - verification-strength
+description: |
+  Requires Epic 122. Make requirements explicit without changing the meaning of
+  any existing manifest. At the root or on an ArtifactSpec accept exactly
+  verification: {require: [structural, behavioral, runtime, knockout, property]}.
+  Each list is a nonempty unique subset of those case-sensitive strings. Share
+  one closed schema definition and reject null, scalar, unknown keys, aliases,
+  duplicates and wrong nesting. Keep declarations outside free-form metadata.
+
+  Append verification_require to Manifest and ArtifactSpec with empty tuple
+  defaults. Preserve input order through load_manifest and save_manifest, omit
+  absent keys and validate programmatically constructed values before saving.
+  Do not fold inheritance into the loader or change artifact identity. Preserve
+  v1 conversion, signatures, supersession and existing constructors. Confirm
+  maid schema --version 2 exposes the same definition at both locations and
+  the generated API reference reflects the typed fields. No second schema copy.
+
+  Use the existing strict v2 capability boundary. Demonstrate rejection at both
+  locations by the pre-change 2.30.0 schema with a focused compatibility fixture.
+  Document the minimum as the first release shipping all three children. Verify
+  the actual release number before publishing it. No version bump in this child.
+  Until 123-03 enforces requirements, verify must return a visible blocking
+  unsupported-policy result for any active opt-in manifest, including through
+  run_verify. Use a required property with no contract or available evidence
+  as the durable negative fixture. Assert a blocking result identifying the
+  unmet property through CLI and public API, independent of guard wording.
+  Keep this case failing verification after 123-03 replaces the guard.
+  Do not enable a release that silently accepts unenforced policy.
+
+  Check lock status after adding, removing or changing requirements at either
+  scope. Existing raw contract hashing already covers these keys. Also persist
+  policy keyed by scope, file and qualified artifact identity including signature
+  in lock snapshots. Compare it during revision so moving a requirement or
+  changing only the kind cannot preserve old red evidence through an empty
+  file/command delta. Treat missing legacy policy as empty. Keep outcome-only
+  changes eligible for preservation and invalidate direct YAML tampering.
+  Reject explicit --preserve-red-evidence on changed verification policy
+  before rewriting the lock, even when the test command remains unchanged.
+
+  Red: v2 currently rejects valid declarations and its typed model cannot
+  round-trip them. Test the public loader, saver, schema CLI, lock status and
+  revision behavior using temporary projects and dedicated behavioral files.
+temptations:
+- risk: Store requirements under metadata where old runners ignore them.
+  instead: Require strict root and artifact keys and check rejection by the older schema.
+- risk: Emit empty arrays when saving existing manifests.
+  instead: Omit absent policy and compare legacy round trips and contract hashes.
+- risk: Rely only on the lock hash after a policy-only revision.
+  instead: Test red-evidence preservation separately for root and per-signature edits.
+- risk: Accept new keys before verify can enforce them.
+  instead: Fail closed on active declarations until the shared verdict is wired.
+files:
+  create:
+  - path: tests/core/test_declare_verification_requirements.py
+    artifacts:
+    - kind: test_function
+      name: test_root_and_artifact_requirements_round_trip_without_inheritance
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_strict_schema_rejects_empty_duplicate_unknown_and_misplaced_requirements
+      args: []
+    - kind: test_function
+      name: test_schema_cli_and_generated_reference_expose_the_same_policy
+      args:
+      - name: capsys
+    - kind: test_function
+      name: test_legacy_manifests_and_v1_conversion_keep_existing_defaults
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pre_feature_schema_rejects_both_declaration_locations
+      args: []
+    - kind: test_function
+      name: test_policy_tampering_breaks_lock_at_each_scope
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_policy_only_revisions_require_new_red_but_outcome_edits_do_not
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_verify_blocks_required_property_without_evidence
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+  edit:
+  - path: maid_runner/core/types.py
+    artifacts:
+    - kind: attribute
+      name: verification_require
+      of: Manifest
+      type: tuple[str, ...]
+    - kind: attribute
+      name: verification_require
+      of: ArtifactSpec
+      type: tuple[str, ...]
+  scope:
+  - path: maid_runner/cli/commands/plan.py
+    reason: Reject explicit red preservation after a policy-only contract change.
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Define and reference the closed verification object in both v2 locations.
+  - path: maid_runner/core/manifest.py
+    reason: Parse, validate and serialize declared requirements through existing APIs.
+  - path: maid_runner/core/plan_lock.py
+    reason: Include both scopes in saved contract comparisons and red preservation checks.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Guard both public entry points against silently unenforced opt-ins.
+  - path: docs/reference/examples.rst
+    reason: Show both scopes and the runner compatibility boundary in the generated reference.
+  read:
+  - manifests/drafts/123-00-verification-strength.epic.yaml
+  - maid_runner/cli/commands/schema.py
+  - maid_runner/core/chain.py
+  - maid_runner/compat/v1_loader.py
+  - tests/core/test_plan_lock_red_evidence.py
+  - docs/reference/api.rst
+validate:
+- uv run python -m pytest -q tests/core/test_declare_verification_requirements.py tests/core/test_plan_lock_red_evidence.py
+outcome:
+  status: completed
+  summary: Added strict v2 evidence declarations with typed round trips and policy-aware red evidence
+    preservation.
+  lessons:
+  - lesson_type: test-design
+    summary: Compare policy at both scopes including overload signatures before automatic or explicit
+      red preservation. Validate containers before omitting empty defaults.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed schema compatibility, saving malformed values and pin replacement behavior. Independent
+      implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_verification_requirements.py
+    - tests/core/test_plan_lock_red_evidence.py
+    status: passed
+    summary: Declared test targets passed in assessed verification.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 400 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - d8f429a0
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T05:50:47+08:00'

@@ -8,10 +8,12 @@ import json
 from pathlib import Path
 import shlex
 
-from maid_runner.cli.commands._format import print_error
+from maid_runner.cli.commands._format import print_error, _impact_lines
 from maid_runner.core.chain import _INACTIVE_MANIFEST_DIR_NAMES
 from maid_runner.core.change_assessment import (
     assess_change_signals,
+    _contract_impact,
+    _assessment_inputs,
     recommend_verify_profile,
 )
 from maid_runner.core.config import load_config
@@ -57,19 +59,21 @@ def cmd_assess(args: argparse.Namespace) -> int:
     )
     root = Path(".")
     try:
-        manifest_dir, manifest_dir_source, emit_manifest_dir = (
-            _resolve_assessment_manifest_dir(
-                root,
-                baseline,
-                explicit_manifest_dir=getattr(args, "manifest_dir", None),
+        with _assessment_inputs(root, baseline) as (pinned, uncertain):
+            manifest_dir, manifest_dir_source, emit_manifest_dir = (
+                _resolve_assessment_manifest_dir(
+                    root,
+                    pinned,
+                    explicit_manifest_dir=getattr(args, "manifest_dir", None),
+                )
             )
-        )
-        signals = assess_change_signals(
-            root,
-            baseline,
-            manifest_dir=manifest_dir,
-        )
-        recommendation = recommend_verify_profile(signals)
+            signals = assess_change_signals(
+                root,
+                pinned,
+                manifest_dir=manifest_dir,
+            )
+            recommendation = recommend_verify_profile(signals)
+            impact = _contract_impact(root, manifest_dir, pinned)
     except DiffScopeError as exc:
         print_error(f"E116: {exc}", json_mode=json_mode)
         return 2
@@ -99,10 +103,16 @@ def cmd_assess(args: argparse.Namespace) -> int:
             )
         )
     verify_argv.extend((baseline_flag, baseline_value))
+    rationale = list(recommendation.rationale)
+    if uncertain:
+        rationale.append(
+            "Unresolved during passive assessment: " + ", ".join(sorted(uncertain))
+        )
     payload = {
+        "contract_impact": asdict(impact),
         "tier": recommendation.tier.value,
         "profile": recommendation.profile,
-        "rationale": list(recommendation.rationale),
+        "rationale": rationale,
         "human_gate_expected": recommendation.human_gate_expected,
         "manifest_dir": manifest_dir,
         "manifest_dir_source": manifest_dir_source,
@@ -117,7 +127,9 @@ def cmd_assess(args: argparse.Namespace) -> int:
     print(f"Recommended verify profile: {recommendation.profile}")
     print(f"Assessment tier: {recommendation.tier.value}")
     print(f"Manifest directory: {manifest_dir} ({manifest_dir_source})")
-    for reason in recommendation.rationale:
+    for line in _impact_lines(impact):
+        print(line)
+    for reason in rationale:
         print(f"  - {reason}")
     if recommendation.human_gate_expected:
         print("Human gate expected for this critical change.")
