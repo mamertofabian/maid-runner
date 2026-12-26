@@ -103,7 +103,7 @@ class TestRunnerWrapperConfig:
 
 @dataclass(frozen=True)
 class TestExecutionConfig:
-    """Validated pytest workers and shared process budget."""
+    """Validated pytest workers, shared process budget and time limit of a command."""
 
     pytest_workers: int | str = 1
     pytest_dist_mode: str = "loadscope"
@@ -112,6 +112,7 @@ class TestExecutionConfig:
     parallel_without_history: bool = False
     command_jobs: int = 1
     max_processes: int = 1
+    timeout_seconds: int = 600
 
     def __post_init__(self) -> None:
         workers = self.pytest_workers
@@ -155,6 +156,7 @@ class TestExecutionConfig:
         for name, value in (
             ("command_jobs", self.command_jobs),
             ("max_processes", self.max_processes),
+            ("timeout_seconds", self.timeout_seconds),
         ):
             if isinstance(value, bool) or not isinstance(value, int) or value < 1:
                 raise ValueError(f"test_execution.{name} must be a positive integer")
@@ -549,6 +551,7 @@ def _parse_test_execution(raw: object) -> TestExecutionConfig:
         "parallel_without_history",
         "command_jobs",
         "max_processes",
+        "timeout_seconds",
     }
     unknown = set(raw) - allowed
     if unknown:
@@ -566,6 +569,7 @@ def _parse_test_execution(raw: object) -> TestExecutionConfig:
         parallel_without_history=raw.get("parallel_without_history", False),
         command_jobs=raw.get("command_jobs", 1),
         max_processes=raw.get("max_processes", 1),
+        timeout_seconds=raw.get("timeout_seconds", 600),
     )
 
 

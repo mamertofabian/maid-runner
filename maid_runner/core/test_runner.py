@@ -38,6 +38,7 @@ from maid_runner.core._test_command_batching import (
     _dedupe_commands,
     _prune_covered_pytest_commands,
 )
+from maid_runner.core.config import load_config
 from maid_runner.core.manifest import load_manifest, validate_manifest_paths
 from maid_runner.core.result import (
     BatchTestResult,
@@ -46,9 +47,6 @@ from maid_runner.core.result import (
     ValidationError,
 )
 from maid_runner.core.types import Manifest, TestStream
-
-
-_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS = 600
 
 
 def _is_python_command(cmd: str) -> bool:
@@ -507,7 +505,7 @@ def _run_prepared_test_command(
     return run_command(
         prepared.command,
         cwd=project_root,
-        timeout=_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
+        timeout=load_config(project_root).test_execution.timeout_seconds,
         manifest_slug=manifest_slug,
         environment_overrides=prepared.environment_overrides,
     )

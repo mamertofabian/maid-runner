@@ -394,6 +394,15 @@ maid audit supersessions --manifest-dir manifests --json
 maid audit supersessions --manifest-dir manifests --seal
 ```
 
+One command of `maid test` may take 600 seconds by default. The pytest commands of all
+manifests can run as one command, so a large suite may need more:
+
+```yaml
+# .maidrc.yaml
+test_execution:
+  timeout_seconds: 1800
+```
+
 ### Plan Locks And Red-Phase Evidence
 
 `maid plan lock <manifest>` seals the approved manifest and its behavioral test

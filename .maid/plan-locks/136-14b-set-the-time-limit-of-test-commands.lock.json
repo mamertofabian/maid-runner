@@ -1,0 +1,151 @@
+{
+  "manifest_path": "manifests/136-14b-set-the-time-limit-of-test-commands.manifest.yaml",
+  "manifest_hash": "sha256-contract:f311bde270ab9fdc4a83270f6f1403395f0baea0d6cbb8bf0651c3452ca874ea",
+  "test_hashes": {
+    "tests/core/test_test_command_time_limit.py": "sha256-pyast:v2:d6c6b0248e5926155c91b00036b12d79549adcd88e397ed6b05c7ce50bd91f9b"
+  },
+  "created_at": "2026-12-26T05:53:21.267604+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:3b0a824610daca8982edd673b3ff14dfd2636cfec3ee467a0247db956f0bba49",
+      "prior_test_hashes": {
+        "tests/core/test_test_command_time_limit.py": "sha256-pyast:v2:d6c6b0248e5926155c91b00036b12d79549adcd88e397ed6b05c7ce50bd91f9b"
+      },
+      "revised_at": "2026-12-26T05:53:25.015683+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-14b-set-the-time-limit-of-test-commands.manifest.yaml -> manifests/136-14b-set-the-time-limit-of-test-commands.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-14b-set-the-time-limit-of-test-commands.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-14b-set-the-time-limit-of-test-commands.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T05:53:28.183896+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/core/test_test_command_time_limit.py -q",
+        "exit_code": 1,
+        "output_tail": "        root = Path(__file__).resolve().parents[2]\n    \n>       assert load_config(root).test_execution.timeout_seconds == 1800\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'TestExecutionConfig' object has no attribute 'timeout_seconds'\n\ntests/core/test_test_command_time_limit.py:78: AttributeError\n=========================== short test summary info ============================\nFAILED tests/core/test_test_command_time_limit.py::test_limit_is_ten_minutes_unless_the_project_sets_it\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[0]\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[-5]\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[true]\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[ten]\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[1.5]\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[.inf]\nFAILED tests/core/test_test_command_time_limit.py::test_limit_that_is_no_positive_whole_number_is_refused[null]\nFAILED tests/core/test_test_command_time_limit.py::test_command_that_takes_longer_than_the_limit_fails\nFAILED tests/core/test_test_command_time_limit.py::test_command_within_the_limit_passes\nFAILED tests/core/test_test_command_time_limit.py::test_this_repository_allows_its_long_combined_command_more_time\n11 failed in 0.19s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-14b-set-the-time-limit-of-test-commands.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.timeout_seconds",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.timeout_seconds:kind=attribute",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.timeout_seconds:of=TestExecutionConfig",
+      "maid_runner/core/config.py:attribute:TestExecutionConfig.timeout_seconds:type=int",
+      "tests/core/test_test_command_time_limit.py:test_command_that_takes_longer_than_the_limit_fails",
+      "tests/core/test_test_command_time_limit.py:test_command_that_takes_longer_than_the_limit_fails:kind=test_function",
+      "tests/core/test_test_command_time_limit.py:test_command_within_the_limit_passes",
+      "tests/core/test_test_command_time_limit.py:test_command_within_the_limit_passes:kind=test_function",
+      "tests/core/test_test_command_time_limit.py:test_limit_is_ten_minutes_unless_the_project_sets_it",
+      "tests/core/test_test_command_time_limit.py:test_limit_is_ten_minutes_unless_the_project_sets_it:kind=test_function",
+      "tests/core/test_test_command_time_limit.py:test_limit_that_is_no_positive_whole_number_is_refused",
+      "tests/core/test_test_command_time_limit.py:test_limit_that_is_no_positive_whole_number_is_refused:kind=test_function",
+      "tests/core/test_test_command_time_limit.py:test_this_repository_allows_its_long_combined_command_more_time",
+      "tests/core/test_test_command_time_limit.py:test_this_repository_allows_its_long_combined_command_more_time:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_test_command_time_limit.py"
+      ],
+      "edit": [
+        "maid_runner/core/config.py"
+      ],
+      "read": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "scope": [
+        ".maidrc.yaml",
+        "maid_runner/core/test_runner.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_test_command_time_limit.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_limit_is_ten_minutes_unless_the_project_sets_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limit_that_is_no_positive_whole_number_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_takes_longer_than_the_limit_fails"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_within_the_limit_passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_this_repository_allows_its_long_combined_command_more_time"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/config.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "timeout_seconds",
+              "description": "Seconds that one command of maid test may take. 600 by default.",
+              "of": "TestExecutionConfig",
+              "type": "int"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/test_runner.py",
+          "reason": "Uses the configured limit instead of a constant. No signature changes."
+        },
+        {
+          "path": ".maidrc.yaml",
+          "reason": "Sets the limit of this repository to 1800 seconds."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_test_command_time_limit.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/core/test_test_command_time_limit.py -q",
+      "uv run maid validate manifests/136-14b-set-the-time-limit-of-test-commands.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -6,6 +6,7 @@ test_execution:
   parallel_without_history: true
   command_jobs: 2
   max_processes: 16
+  timeout_seconds: 1800
 artifact_coverage:
   fallback_jobs: 8
   evidence_mode: derived

@@ -1,0 +1,126 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let a project set how long one test command of maid test may take
+type: feature
+created: '2026-12-26T05:53:24Z'
+metadata:
+  priority: high
+  tags:
+  - test-execution
+  - configuration
+description: |
+  Needed by child 136-15 and later of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml.
+
+  maid test joins the pytest commands of all manifests into one and ends it after 600 seconds. In this repository that command
+  took about 585 seconds with 4 workers on 2026-12-26, before the tests of the children 136-15 to 136-19. The limit was a
+  constant, so a project with a long suite had no choice but to split its commands.
+
+  test_execution.timeout_seconds in .maidrc.yaml now sets the limit of every command that maid test runs. The default stays
+  600, so nothing changes for a project that does not set it. The value is a positive whole number, as for command_jobs and
+  max_processes, and anything else is refused with the name of the key. This repository sets 1800. A command that hangs is
+  therefore noticed after half an hour here, instead of after ten minutes.
+
+  Limits. The red runs of maid plan lock have their own option --command-timeout, and maid manifest promote has none. The
+  artifact coverage has its own key artifact_coverage.timeout_seconds. Neither changes here.
+temptations:
+- risk: Raise the constant for everybody.
+  instead: Keep 600 as the default, and let a project say what it needs.
+- risk: Remove tests, or weaken them, until the command fits into the limit.
+  instead: Set the limit of this repository, and say why.
+files:
+  create:
+  - path: tests/core/test_test_command_time_limit.py
+    artifacts:
+    - kind: test_function
+      name: test_limit_is_ten_minutes_unless_the_project_sets_it
+    - kind: test_function
+      name: test_limit_that_is_no_positive_whole_number_is_refused
+    - kind: test_function
+      name: test_command_that_takes_longer_than_the_limit_fails
+    - kind: test_function
+      name: test_command_within_the_limit_passes
+    - kind: test_function
+      name: test_this_repository_allows_its_long_combined_command_more_time
+  edit:
+  - path: maid_runner/core/config.py
+    artifacts:
+    - kind: attribute
+      name: timeout_seconds
+      of: TestExecutionConfig
+      type: int
+      description: Seconds that one command of maid test may take. 600 by default.
+  scope:
+  - path: maid_runner/core/test_runner.py
+    reason: Uses the configured limit instead of a constant. No signature changes.
+  - path: .maidrc.yaml
+    reason: Sets the limit of this repository to 1800 seconds.
+  read:
+  - maid_runner/core/_test_command_execution.py
+validate:
+- uv run python -m pytest tests/core/test_test_command_time_limit.py -q
+- uv run maid validate manifests/136-14b-set-the-time-limit-of-test-commands.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T06:05:59Z'
+  summary: A project sets with test_execution.timeout_seconds in .maidrc.yaml how long one command of maid test may take. The default stays 600 seconds. This repository uses 1800.
+  rationale: maid test joins the pytest commands of all manifests, so the time of one command grows with the project. A constant limit would have forced this repository to split or drop tests.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: performance
+    summary: A limit for a command that grows with the project has to be a setting of the project. Look at such limits before a batch of slow tests lands, not after it fails.
+    tags:
+    - test-execution
+    - configuration
+    paths:
+    - maid_runner/core/test_runner.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: ready
+    summary: The review found nothing blocking. Every way of running commands, tried with a limit of one second, stopped in time. The README now says that 600 seconds is the default.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: the probes that collect the tests before the combined command have limits of their own, 30 and 120 seconds, and could be reached by a much larger suite.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/core/test_test_command_time_limit.py
+    - -q
+    status: passed
+    summary: 11 passed in the tests of this child. Red evidence at lock revision 2 is 11 failed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.
