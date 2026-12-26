@@ -1,0 +1,250 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let a run use the Codex CLI for its sessions
+type: feature
+created: '2026-12-26T11:39:20Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - agents
+description: |
+  Child 136-19 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Agent processes" and
+  "Roles and sessions" in docs/plans/orchestrated-maid-runs.md. The adapter passes the contract suite that the Claude adapter
+  passes, and .maidrc.yaml can name codex for every role or for some.
+
+  Facts from recorded sessions of Codex 0.180.0 on Linux. The recordings are in tests/orchestration/recordings/codex, without
+  IDs, paths and data of the machine.
+  - With --sandbox read-only a session read a file and could write neither in the repository nor in /tmp.
+  - With --sandbox workspace-write a session in a linked worktree changed its files and ran them. It could not write beside the
+    worktree, and git add failed, because the git folder is outside.
+  - codex exec resume has no option for the sandbox. The adapter therefore never resumes. Each step starts a fresh session
+    with the whole context, which the steps support since 136-05.
+  - Codex takes an instruction as argument and adds standard input to it. The rules of a run are the argument, and the prompt
+    of the step is the input, as the contract suite asks.
+  - Codex reports neither the model it used nor turns nor cost. They stay unknown. A limit of the cost cannot stop such a run;
+    the limit of the sessions does.
+  - A small model at low effort sometimes ran no command and still answered, once with a value that is not in the file. An
+    answer after no finished command and no changed file is therefore an invalid result.
+  - A failure is only a sentence. The adapter looks for words of a usage limit in what Codex itself reports, never in words of
+    the agent. A turn that failed before any work was refused by the service, for example because the model is unknown.
+
+  Design choices.
+  - The options are exactly those of the recordings, except limits.jsonl, which was made without the rules. Approvals are set to never through --config, which Codex recommends for
+    this in its own warning although the option is marked deprecated. If a version drops it, every session fails visibly.
+  - --ignore-user-config and --ignore-rules, because MCP servers, and commands that a rule file allows, run outside of the
+    sandbox. The trust of the person in a project is one of the settings that are ignored, so Codex loads no configuration and
+    no server of the project either. It says so in the recorded warning, and an experiment confirmed it: without the option the
+    servers of a trusted project and of the user started, with it none did. A live test repeats this and needs no sign-in.
+    A model that the person set in config.toml is not used then; .maidrc.yaml names it.
+  - --web-search disabled, because text of the repository could leave in a search.
+  - UV_NO_CACHE=1, because uv run fails if it cannot write its cache, and the sandbox refuses that. Recorded with codex sandbox:
+    uv run then works in an environment that is already synchronized.
+  - session_rules holds the rules that both adapters send. The Claude adapter sends the same text as before.
+
+  Limits. The sandbox also lets writers write in the folder for temporary files. Sessions have no network. One command, also one
+  that failed, is enough work for an answer to be used. A usage limit was
+  never recorded; the test uses the words that the program contains. No whole run was done with Codex yet; 136-21 does it.
+temptations:
+- risk: Resume a session of Codex, because the command exists.
+  instead: Start a fresh one. Nothing proves that a resumed session keeps its write limits.
+- risk: Use --dangerously-bypass-approvals-and-sandbox so that tests of the project can run.
+  instead: Keep the sandbox. The driver runs every gate outside of it.
+- risk: Look for words of a limit in the whole output.
+  instead: Read only error and turn.failed events. An agent can write such words in its answer.
+- risk: Edit a recording until the adapter reads it.
+  instead: Record again with the options of the adapter, and pin the digest.
+files:
+  create:
+  - path: maid_runner/orchestration/codex_adapter.py
+    artifacts:
+    - kind: class
+      name: CodexAdapter
+      description: Calls codex exec --json and reads its event stream. Implements AgentAdapter.
+    - kind: attribute
+      name: name
+      of: CodexAdapter
+      type: str
+      description: 'Read-only property: codex.'
+    - kind: attribute
+      name: can_resume
+      of: CodexAdapter
+      type: bool
+      description: 'Read-only property: False.'
+    - kind: method
+      name: command
+      of: CodexAdapter
+      args:
+      - name: request
+        type: AgentRequest
+      - name: schema_path
+        type: Path
+      returns: AgentCommand
+      description: The call for this request.
+    - kind: method
+      name: read_reply
+      of: CodexAdapter
+      args:
+      - name: exit_code
+        type: int | None
+      - name: stdout
+        type: str
+      - name: stderr
+        type: str
+      returns: AgentReply
+      description: Reads the events. The end of the turn decides the outcome.
+  - path: maid_runner/orchestration/session_rules.py
+    artifacts:
+    - kind: function
+      name: session_rules
+      args:
+      - name: role
+        type: AgentRole
+      returns: str
+      description: What every session is told, whichever agent it uses.
+  - path: tests/orchestration/test_codex_adapter.py
+    artifacts:
+    - kind: test_function
+      name: test_recordings_are_unchanged
+    - kind: test_function
+      name: test_each_role_gets_exactly_the_recorded_options
+    - kind: test_function
+      name: test_adapter_has_the_shared_interface_and_never_resumes
+    - kind: test_function
+      name: test_model_and_effort_come_before_the_rules
+    - kind: test_function
+      name: test_both_agents_are_told_the_same_rules
+    - kind: test_function
+      name: test_environment_is_not_that_of_another_session
+    - kind: test_function
+      name: test_recorded_reviewer_could_read_but_not_write
+    - kind: test_function
+      name: test_recorded_writer_could_write_only_in_its_folder
+    - kind: test_function
+      name: test_answer_of_an_agent_that_did_nothing_is_not_used
+    - kind: test_function
+      name: test_changed_file_counts_as_work
+    - kind: test_function
+      name: test_turn_that_the_service_refuses
+    - kind: test_function
+      name: test_turn_that_breaks_off_after_work_is_a_failure
+    - kind: test_function
+      name: test_turn_that_fails_after_a_finished_one_is_a_failure
+    - kind: test_function
+      name: test_only_events_of_codex_tell_of_a_limit
+    - kind: test_function
+      name: test_error_that_codex_overcame_does_not_count
+    - kind: test_function
+      name: test_words_of_the_agent_do_not_look_like_a_limit
+    - kind: test_function
+      name: test_lines_that_are_not_events_are_skipped
+    - kind: test_function
+      name: test_run_is_planned_with_codex
+    - kind: test_function
+      name: test_live_session_loads_no_servers_of_a_trusted_project
+    - kind: test_function
+      name: test_live_reviewer_session
+  scope:
+  - path: maid_runner/orchestration/claude_adapter.py
+    reason: Takes its rules from session_rules. The text and the signatures stay the same.
+  - path: maid_runner/orchestration/run_control.py
+    reason: Adds codex to the adapters that the commands use.
+  - path: tests/orchestration/recordings/codex/invented.jsonl
+    reason: Recorded session or error text, without IDs and paths.
+  - path: tests/orchestration/recordings/codex/limits.jsonl
+    reason: Recorded session or error text, without IDs and paths.
+  - path: tests/orchestration/recordings/codex/project_config.txt
+    reason: Recorded session or error text, without IDs and paths.
+  - path: tests/orchestration/recordings/codex/reviewer.jsonl
+    reason: Recorded session or error text, without IDs and paths.
+  - path: tests/orchestration/recordings/codex/signed_out.txt
+    reason: Recorded session or error text, without IDs and paths.
+  - path: tests/orchestration/recordings/codex/unknown_model.jsonl
+    reason: Recorded session or error text, without IDs and paths.
+  - path: tests/orchestration/recordings/codex/writer.jsonl
+    reason: Recorded session or error text, without IDs and paths.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/orchestration/agent_session.py
+  - tests/orchestration/agent_contract.py
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/run_person.py
+  - tests/orchestration/test_claude_adapter.py
+validate:
+- uv run python -m pytest tests/orchestration/test_codex_adapter.py tests/orchestration/test_claude_adapter.py -q
+- uv run maid validate manifests/136-19-run-codex-sessions.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T12:26:27Z'
+  summary: 'The roles of a run can use Codex. Each step is a fresh session in the sandbox of Codex: reviewers can only read, writers can write in the worktree.'
+  rationale: Codex cannot resume a session with a chosen sandbox, so the adapter never resumes. The settings, rules and servers of the user stay out, because they can run commands outside of the sandbox.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: agent-adapter
+    summary: Record real sessions before writing an adapter. The recordings showed that resume has no sandbox option, that no model or cost is reported, and that a small model can answer without doing anything.
+    tags:
+    - orchestration
+    - codex
+    paths:
+    - maid_runner/orchestration/codex_adapter.py
+  - lesson_type: agent-adapter
+    summary: What a tool ignores must be shown with a control. The servers of a trusted project started without --ignore-user-config and did not start with it.
+    tags:
+    - orchestration
+    - codex
+    paths:
+    - maid_runner/orchestration/codex_adapter.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review asked for evidence that the configuration of a trusted project cannot add servers outside of the sandbox. An experiment with a control showed it, and a live test repeats it. The report called unknown turns zero, which was corrected in 136-17. Words of a limit count only in events of Codex now.
+  - source: implementation_review
+    severity: ready
+    summary: The second review found nothing blocking. The live test about servers of a trusted project passed on 2026-12-26 with Codex 0.180.0.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open for unattended use: a message with 429 is not recognized as a usage limit, and any failure before the first command is called unavailable. Each adapter removes only the session variables of its own agent, so a run that is started inside a session of the other one passes those on. The command does not warn that max-cost cannot stop a run with Codex.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_codex_adapter.py
+    - -q
+    status: passed
+    summary: 35 passed in the tests of this child. Red evidence at lock revision 2 is 34 failed, 38 passed, 3 skipped; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

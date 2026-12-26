@@ -2,7 +2,7 @@
 
 **Status:** Partly implemented. `maid run` plans a task, asks for approval, implements and
 commits child by child, checks the whole run, reports it, and can be resumed after a kill
-(children 136-01 to 136-18). The Codex adapter and unattended use are planned.
+(children 136-01 to 136-19). Sessions use Claude Code or Codex. Unattended use is planned.
 **Epic:** `manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml`
 **Written:** 2026-12-24 against `release/v2.next` at `c228241a`
 
@@ -577,17 +577,37 @@ ID, exit classification, reported model and usage.
 
 Help text shows that both installed CLIs offer schema-checked final output and
 resumable sessions: `claude` 2.1.355 (`--json-schema`, `--resume`) and `codex`
-0.180.0 (`--output-schema`, `exec resume`). Recorded sessions of `claude` 2.1.358
-confirmed the first of these points. Codex has not been tested live:
+0.180.0 (`--output-schema`, `exec resume`). Sessions of `claude` 2.1.358 and `codex`
+0.180.0 were recorded, and the tests of the adapters use the recordings:
 
 - **Claude:** a session limited to the tools Read, Grep and Glob could not write. A
   writer in `auto` mode edited files and ran commands unattended. A resumed session kept
   its ID and context. The reported total cost includes earlier calls, so the driver uses
   the usage since the last result.
-- **Codex:** `exec` accepts `--sandbox`, but `exec resume` lists neither `--sandbox`
-  nor `--cd`. Its `-c` override is marked deprecated. If a resumed session does not
-  keep its write limits, Codex writers start a fresh session with a compact context
-  instead.
+- **Codex:** a session with `--sandbox read-only` could read but write nowhere. A writer
+  with `workspace-write` could write in its worktree and in the folder for temporary
+  files, but not beside the worktree and not in the git folder. It has no network.
+  `exec resume` has no option for the sandbox, so Codex sessions are never resumed: each
+  step starts a fresh one. Codex reports neither model nor cost, so `--max-cost` cannot
+  stop it, and `--max-sessions` must. The user's `config.toml` is not loaded, and so
+  no project counts as trusted. MCP servers and rule files of the user and of the project
+  are therefore not loaded either. They could act outside the sandbox. An answer of a session that
+  ran no command and changed no file is not used, because recorded sessions invented some.
+
+To use Codex, install its skills with `maid init --tool codex`, commit them, and name it in
+`.maidrc.yaml`, for all roles or for some:
+
+```yaml
+orchestration:
+  roles:
+    default: {agent: codex}
+    implementation_reviewer: {agent: claude}
+```
+
+Name the model here too if you do not want the default of Codex, because the one in
+`config.toml` is not read. Sessions have no network, so `orchestration.setup` must make
+the environment complete. Each agent that a role names needs its own skills in the
+repository.
 
 Rules for every adapter:
 
@@ -692,7 +712,7 @@ the smaller ones.
 One real task was planned with live Claude sessions on 2026-12-25: two sessions, about one
 minute. Afterwards a script typed the decisions in a terminal: a rejection with feedback, an
 approval, an accepted commit, answers to questions of the planner, and an approval that
-permits commits. All worked. No person has approved a real plan yet. Codex has no adapter yet.
+permits commits. All worked. No person has approved a real plan yet. No run was done with Codex yet.
 
 A run on this repository needs `orchestration.maid: uv run maid` and a setup command that
 runs `scripts/sync_claude_files.py`, both in `.maidrc.yaml`.

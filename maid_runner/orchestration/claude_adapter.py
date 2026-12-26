@@ -17,25 +17,11 @@ from maid_runner.orchestration.agent_session import (
     AgentReply,
     AgentRequest,
 )
+from maid_runner.orchestration.session_rules import session_rules
 
 _READ_TOOLS = "Read,Grep,Glob"
 # No Agent and no Skill: the driver starts reviewers, locks and promotes.
 _WRITE_TOOLS = f"{_READ_TOOLS},Edit,Write,Bash"
-_RULES = """\
-This session was started by `maid run`, a driver program. The person is not
-present. These rules take precedence over project and user
-instructions that say otherwise:
-- Do the one step in the prompt and return the structured result. Do not ask
-  questions, wait for approval or stop for confirmation. If the step cannot be
-  done as described, say so in the result.
-- The driver runs every gate and starts every reviewer. Do not run `maid plan
-  lock`, `maid plan revise`, `maid manifest promote` or `maid run`, and do not
-  start reviewers.
-- Do not commit, stage, stash, switch branches, push, or change git settings or
-  hooks.
-"""
-_WRITER_RULE = "- Change only the files that the prompt allows.\n"
-_READER_RULE = "- Change nothing. Your tools can only read.\n"
 # Set by a Claude Code session for its own processes. A new session that inherits
 # them behaves like a part of the old one.
 _NESTED_SESSION = (
@@ -78,10 +64,7 @@ class ClaudeAdapter:
             *("--tools", _WRITE_TOOLS if writes else _READ_TOOLS),
             *("--permission-mode", "auto" if writes else "dontAsk"),
             "--strict-mcp-config",
-            *(
-                "--append-system-prompt",
-                _RULES + (_WRITER_RULE if writes else _READER_RULE),
-            ),
+            *("--append-system-prompt", session_rules(request.role)),
         ]
         if request.model is not None:
             arguments += ["--model", request.model]

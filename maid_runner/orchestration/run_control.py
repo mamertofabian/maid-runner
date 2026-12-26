@@ -42,6 +42,7 @@ from maid_runner.orchestration.child_queue import (
     work_on_child,
 )
 from maid_runner.orchestration.claude_adapter import ClaudeAdapter
+from maid_runner.orchestration.codex_adapter import CodexAdapter
 from maid_runner.orchestration.child_commit import (
     CHILD_COMMIT,
     child_commits,
@@ -140,7 +141,10 @@ _CHILD_STOPS = (StopReason.CHILD_COMMIT, StopReason.CRITICAL_CHANGE)
 _DRAFTS = "manifests/drafts/"
 _FINAL = (RunState.READY, RunState.CANCELLED)
 
-ADAPTERS: dict[str, AgentAdapter] = {"claude": ClaudeAdapter()}
+ADAPTERS: dict[str, AgentAdapter] = {
+    "claude": ClaudeAdapter(),
+    "codex": CodexAdapter(),
+}
 
 
 class RunControlError(Exception):

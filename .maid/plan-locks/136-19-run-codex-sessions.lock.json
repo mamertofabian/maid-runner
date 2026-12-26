@@ -1,0 +1,377 @@
+{
+  "manifest_path": "manifests/136-19-run-codex-sessions.manifest.yaml",
+  "manifest_hash": "sha256-contract:ef8accc0bea379131abec7bab01350a43ce7e11f9a28d0bcfcc460d5c3f743b2",
+  "test_hashes": {
+    "tests/orchestration/test_claude_adapter.py": "sha256-pyast:v2:d2fec7d0c6f7ebd4fb2fbe6b9e578c7ca876191e932425e5d30bda3f59406e73",
+    "tests/orchestration/test_codex_adapter.py": "sha256-pyast:v2:2d4fa4c0c6515e640bd162638bda4771c79119a6aa9cd23a01761f3df63f0bf6"
+  },
+  "created_at": "2026-12-26T11:39:12.581088+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:0784857f41151b5f58944cddd11c1742451f503da05b224003b914a9483face6",
+      "prior_test_hashes": {
+        "tests/orchestration/test_claude_adapter.py": "sha256-pyast:v2:d2fec7d0c6f7ebd4fb2fbe6b9e578c7ca876191e932425e5d30bda3f59406e73",
+        "tests/orchestration/test_codex_adapter.py": "sha256-pyast:v2:2d4fa4c0c6515e640bd162638bda4771c79119a6aa9cd23a01761f3df63f0bf6"
+      },
+      "revised_at": "2026-12-26T11:39:20.685188+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-19-run-codex-sessions.manifest.yaml -> manifests/136-19-run-codex-sessions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-19-run-codex-sessions.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-19-run-codex-sessions.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T11:39:28.344568+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_codex_adapter.py tests/orchestration/test_claude_adapter.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_codex_adapter.py::test_both_agents_are_told_the_same_rules\nFAILED tests/orchestration/test_codex_adapter.py::test_environment_is_not_that_of_another_session\nFAILED tests/orchestration/test_codex_adapter.py::test_recorded_reviewer_could_read_but_not_write\nFAILED tests/orchestration/test_codex_adapter.py::test_recorded_writer_could_write_only_in_its_folder\nFAILED tests/orchestration/test_codex_adapter.py::test_answer_of_an_agent_that_did_nothing_is_not_used\nFAILED tests/orchestration/test_codex_adapter.py::test_changed_file_counts_as_work\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_the_service_refuses[You've hit your usage limit. Try again at 5:00 PM.-usage_limit]\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_the_service_refuses[Rate limit exceeded-usage_limit]\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_the_service_refuses[Quota exceeded-usage_limit]\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_the_service_refuses[Your key has reached its spend limit.-usage_limit]\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_the_service_refuses[Your workspace is out of credits.-usage_limit]\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_the_service_refuses[The 'no-such-model' model is not supported-unavailable]\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_breaks_off_after_work_is_a_failure\nFAILED tests/orchestration/test_codex_adapter.py::test_turn_that_fails_after_a_finished_one_is_a_failure\nFAILED tests/orchestration/test_codex_adapter.py::test_only_events_of_codex_tell_of_a_limit\nFAILED tests/orchestration/test_codex_adapter.py::test_error_that_codex_overcame_does_not_count\nFAILED tests/orchestration/test_codex_adapter.py::test_words_of_the_agent_do_not_look_like_a_limit\nFAILED tests/orchestration/test_codex_adapter.py::test_lines_that_are_not_events_are_skipped\nFAILED tests/orchestration/test_codex_adapter.py::test_run_is_planned_with_codex\n34 failed, 38 passed, 3 skipped in 4.70s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-19-run-codex-sessions.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.can_resume",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.can_resume:kind=attribute",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.can_resume:of=CodexAdapter",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.can_resume:type=bool",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.name",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.name:kind=attribute",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.name:of=CodexAdapter",
+      "maid_runner/orchestration/codex_adapter.py:attribute:CodexAdapter.name:type=str",
+      "maid_runner/orchestration/codex_adapter.py:class:CodexAdapter",
+      "maid_runner/orchestration/codex_adapter.py:class:CodexAdapter:kind=class",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.command",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.command:arg=request:type=AgentRequest:default=None",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.command:arg=schema_path:type=Path:default=None",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.command:kind=method",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.command:of=CodexAdapter",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.command:returns=AgentCommand",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply:arg=exit_code:type=int | None:default=None",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply:arg=stderr:type=str:default=None",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply:arg=stdout:type=str:default=None",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply:kind=method",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply:of=CodexAdapter",
+      "maid_runner/orchestration/codex_adapter.py:method:CodexAdapter.read_reply:returns=AgentReply",
+      "maid_runner/orchestration/session_rules.py:function:session_rules",
+      "maid_runner/orchestration/session_rules.py:function:session_rules:arg=role:type=AgentRole:default=None",
+      "maid_runner/orchestration/session_rules.py:function:session_rules:kind=function",
+      "maid_runner/orchestration/session_rules.py:function:session_rules:returns=str",
+      "tests/orchestration/test_codex_adapter.py:test_adapter_has_the_shared_interface_and_never_resumes",
+      "tests/orchestration/test_codex_adapter.py:test_adapter_has_the_shared_interface_and_never_resumes:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_answer_of_an_agent_that_did_nothing_is_not_used",
+      "tests/orchestration/test_codex_adapter.py:test_answer_of_an_agent_that_did_nothing_is_not_used:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_both_agents_are_told_the_same_rules",
+      "tests/orchestration/test_codex_adapter.py:test_both_agents_are_told_the_same_rules:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_changed_file_counts_as_work",
+      "tests/orchestration/test_codex_adapter.py:test_changed_file_counts_as_work:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_each_role_gets_exactly_the_recorded_options",
+      "tests/orchestration/test_codex_adapter.py:test_each_role_gets_exactly_the_recorded_options:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_environment_is_not_that_of_another_session",
+      "tests/orchestration/test_codex_adapter.py:test_environment_is_not_that_of_another_session:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_error_that_codex_overcame_does_not_count",
+      "tests/orchestration/test_codex_adapter.py:test_error_that_codex_overcame_does_not_count:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_lines_that_are_not_events_are_skipped",
+      "tests/orchestration/test_codex_adapter.py:test_lines_that_are_not_events_are_skipped:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_live_reviewer_session",
+      "tests/orchestration/test_codex_adapter.py:test_live_reviewer_session:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_live_session_loads_no_servers_of_a_trusted_project",
+      "tests/orchestration/test_codex_adapter.py:test_live_session_loads_no_servers_of_a_trusted_project:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_model_and_effort_come_before_the_rules",
+      "tests/orchestration/test_codex_adapter.py:test_model_and_effort_come_before_the_rules:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_only_events_of_codex_tell_of_a_limit",
+      "tests/orchestration/test_codex_adapter.py:test_only_events_of_codex_tell_of_a_limit:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_recorded_reviewer_could_read_but_not_write",
+      "tests/orchestration/test_codex_adapter.py:test_recorded_reviewer_could_read_but_not_write:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_recorded_writer_could_write_only_in_its_folder",
+      "tests/orchestration/test_codex_adapter.py:test_recorded_writer_could_write_only_in_its_folder:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_recordings_are_unchanged",
+      "tests/orchestration/test_codex_adapter.py:test_recordings_are_unchanged:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_run_is_planned_with_codex",
+      "tests/orchestration/test_codex_adapter.py:test_run_is_planned_with_codex:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_turn_that_breaks_off_after_work_is_a_failure",
+      "tests/orchestration/test_codex_adapter.py:test_turn_that_breaks_off_after_work_is_a_failure:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_turn_that_fails_after_a_finished_one_is_a_failure",
+      "tests/orchestration/test_codex_adapter.py:test_turn_that_fails_after_a_finished_one_is_a_failure:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_turn_that_the_service_refuses",
+      "tests/orchestration/test_codex_adapter.py:test_turn_that_the_service_refuses:kind=test_function",
+      "tests/orchestration/test_codex_adapter.py:test_words_of_the_agent_do_not_look_like_a_limit",
+      "tests/orchestration/test_codex_adapter.py:test_words_of_the_agent_do_not_look_like_a_limit:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/codex_adapter.py",
+        "maid_runner/orchestration/session_rules.py",
+        "tests/orchestration/test_codex_adapter.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "tests/orchestration/test_claude_adapter.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/claude_adapter.py",
+        "maid_runner/orchestration/run_control.py",
+        "tests/orchestration/recordings/codex/invented.jsonl",
+        "tests/orchestration/recordings/codex/limits.jsonl",
+        "tests/orchestration/recordings/codex/project_config.txt",
+        "tests/orchestration/recordings/codex/reviewer.jsonl",
+        "tests/orchestration/recordings/codex/signed_out.txt",
+        "tests/orchestration/recordings/codex/unknown_model.jsonl",
+        "tests/orchestration/recordings/codex/writer.jsonl"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/codex_adapter.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "CodexAdapter",
+              "description": "Calls codex exec --json and reads its event stream. Implements AgentAdapter."
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "description": "Read-only property: codex.",
+              "of": "CodexAdapter",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "can_resume",
+              "description": "Read-only property: False.",
+              "of": "CodexAdapter",
+              "type": "bool"
+            },
+            {
+              "kind": "method",
+              "name": "command",
+              "description": "The call for this request.",
+              "of": "CodexAdapter",
+              "args": [
+                {
+                  "name": "request",
+                  "type": "AgentRequest"
+                },
+                {
+                  "name": "schema_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "AgentCommand"
+            },
+            {
+              "kind": "method",
+              "name": "read_reply",
+              "description": "Reads the events. The end of the turn decides the outcome.",
+              "of": "CodexAdapter",
+              "args": [
+                {
+                  "name": "exit_code",
+                  "type": "int | None"
+                },
+                {
+                  "name": "stdout",
+                  "type": "str"
+                },
+                {
+                  "name": "stderr",
+                  "type": "str"
+                }
+              ],
+              "returns": "AgentReply"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/session_rules.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "session_rules",
+              "description": "What every session is told, whichever agent it uses.",
+              "args": [
+                {
+                  "name": "role",
+                  "type": "AgentRole"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_codex_adapter.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_recordings_are_unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_each_role_gets_exactly_the_recorded_options"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_adapter_has_the_shared_interface_and_never_resumes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_model_and_effort_come_before_the_rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_both_agents_are_told_the_same_rules"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_environment_is_not_that_of_another_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recorded_reviewer_could_read_but_not_write"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_recorded_writer_could_write_only_in_its_folder"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_of_an_agent_that_did_nothing_is_not_used"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_file_counts_as_work"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_turn_that_the_service_refuses"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_turn_that_breaks_off_after_work_is_a_failure"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_turn_that_fails_after_a_finished_one_is_a_failure"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_events_of_codex_tell_of_a_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_error_that_codex_overcame_does_not_count"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_words_of_the_agent_do_not_look_like_a_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lines_that_are_not_events_are_skipped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_is_planned_with_codex"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_live_session_loads_no_servers_of_a_trusted_project"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_live_reviewer_session"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "tests/orchestration/test_claude_adapter.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/claude_adapter.py",
+          "reason": "Takes its rules from session_rules. The text and the signatures stay the same."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "Adds codex to the adapters that the commands use."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/invented.jsonl",
+          "reason": "Recorded session or error text, without IDs and paths."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/limits.jsonl",
+          "reason": "Recorded session or error text, without IDs and paths."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/project_config.txt",
+          "reason": "Recorded session or error text, without IDs and paths."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/reviewer.jsonl",
+          "reason": "Recorded session or error text, without IDs and paths."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/signed_out.txt",
+          "reason": "Recorded session or error text, without IDs and paths."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/unknown_model.jsonl",
+          "reason": "Recorded session or error text, without IDs and paths."
+        },
+        {
+          "path": "tests/orchestration/recordings/codex/writer.jsonl",
+          "reason": "Recorded session or error text, without IDs and paths."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_claude_adapter.py",
+      "tests/orchestration/test_codex_adapter.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_codex_adapter.py tests/orchestration/test_claude_adapter.py -q",
+      "uv run maid validate manifests/136-19-run-codex-sessions.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
