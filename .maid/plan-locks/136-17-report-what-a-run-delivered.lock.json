@@ -1,0 +1,665 @@
+{
+  "manifest_path": "manifests/136-17-report-what-a-run-delivered.manifest.yaml",
+  "manifest_hash": "sha256-contract:0d7d70b8576bc7df5e5e86b0cd1b80b43c687796a37b3bcd13665a7ab3925568",
+  "test_hashes": {
+    "tests/orchestration/test_run_report.py": "sha256-pyast:v2:9ee93c01646cba33c536bdabb9c580fe9a157786a8e8437a6f9302a60bc26f5e"
+  },
+  "created_at": "2026-12-26T11:25:42.897947+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:bc5a19000fd8fd4d936b98b0a25cb0d27d107459c46de07c0da282d569b87f38",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_report.py": "sha256-pyast:v2:9ee93c01646cba33c536bdabb9c580fe9a157786a8e8437a6f9302a60bc26f5e"
+      },
+      "revised_at": "2026-12-26T11:29:04.636999+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-17-report-what-a-run-delivered.manifest.yaml -> manifests/136-17-report-what-a-run-delivered.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-17-report-what-a-run-delivered.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-17-report-what-a-run-delivered.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T11:32:29.688504+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_run_report.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_run_report.py::test_older_report_does_not_replace_a_newer_one\nFAILED tests/orchestration/test_run_report.py::test_report_during_the_work_stores_nothing\nFAILED tests/orchestration/test_run_report.py::test_agent_session_gets_no_report\nFAILED tests/orchestration/test_run_report.py::test_run_without_a_setup_has_no_report\nFAILED tests/orchestration/test_run_report.py::test_text_of_agents_cannot_pretend_to_be_the_report\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[# Big-- \\\\# Big]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[- item-- \\\\- item]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[1. first-- 1\\\\. first]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[2 limits-- 2 limits]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[2026-12-26-- 2026-12-26]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[back\\\\slash-- back\\\\\\\\slash]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[see https://x.invalid-- see https:\\\\//x.invalid]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[see WWW.x.invalid-- see WWW\\\\.x.invalid]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[~~no~~-- \\\\~\\\\~no\\\\~\\\\~]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[___-- \\\\_\\\\_\\\\_]\nFAILED tests/orchestration/test_run_report.py::test_text_at_the_start_of_a_line_stays_text[_no_ add_limit.py-- \\\\_no\\\\_ add_limit.py]\nFAILED tests/orchestration/test_run_report.py::test_report_says_so_if_nothing_is_missing\nFAILED tests/orchestration/test_run_report.py::test_remarks_about_the_plan_are_shown\nFAILED tests/orchestration/test_run_report.py::test_command_with_a_backtick_stays_one_piece_of_code\n75 failed in 201.78s (0:03:21)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-17-report-what-a-run-delivered.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.at",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.at:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.at:of=GateRun",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.at:type=str",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.command",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.command:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.command:of=GateRun",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.command:type=str",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.commit",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.commit:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.commit:of=GateRun",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.commit:type=str",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.exit_code",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.exit_code:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.exit_code:of=GateRun",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.exit_code:type=int | None",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.final",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.final:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.final:of=GateRun",
+      "maid_runner/orchestration/run_history.py:attribute:GateRun.final:type=bool",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.at",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.at:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.at:of=RunStep",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.at:type=str",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.commit",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.commit:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.commit:of=RunStep",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.commit:type=str | None",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.data",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.data:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.data:of=RunStep",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.data:type=dict[str, Any]",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.name",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.name:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.name:of=RunStep",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.name:type=str",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.result",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.result:kind=attribute",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.result:of=RunStep",
+      "maid_runner/orchestration/run_history.py:attribute:RunStep.result:type=dict[str, Any] | None",
+      "maid_runner/orchestration/run_history.py:class:GateRun",
+      "maid_runner/orchestration/run_history.py:class:GateRun:kind=class",
+      "maid_runner/orchestration/run_history.py:class:RunStep",
+      "maid_runner/orchestration/run_history.py:class:RunStep:kind=class",
+      "maid_runner/orchestration/run_history.py:function:last_gates",
+      "maid_runner/orchestration/run_history.py:function:last_gates:arg=steps:type=Iterable[RunStep]:default=None",
+      "maid_runner/orchestration/run_history.py:function:last_gates:kind=function",
+      "maid_runner/orchestration/run_history.py:function:last_gates:returns=tuple[GateRun, ...]",
+      "maid_runner/orchestration/run_history.py:function:run_steps",
+      "maid_runner/orchestration/run_history.py:function:run_steps:arg=events:type=Iterable[StepEvent]:default=None",
+      "maid_runner/orchestration/run_history.py:function:run_steps:kind=function",
+      "maid_runner/orchestration/run_history.py:function:run_steps:returns=list[RunStep]",
+      "maid_runner/orchestration/run_report.py:function:describe_report",
+      "maid_runner/orchestration/run_report.py:function:describe_report:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_report.py:function:describe_report:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_report.py:function:describe_report:kind=function",
+      "maid_runner/orchestration/run_report.py:function:describe_report:returns=dict[str, Any]",
+      "maid_runner/orchestration/run_report.py:function:render_report",
+      "maid_runner/orchestration/run_report.py:function:render_report:arg=report:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/run_report.py:function:render_report:kind=function",
+      "maid_runner/orchestration/run_report.py:function:render_report:returns=str",
+      "maid_runner/orchestration/run_report.py:function:save_report",
+      "maid_runner/orchestration/run_report.py:function:save_report:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_report.py:function:save_report:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_report.py:function:save_report:kind=function",
+      "maid_runner/orchestration/run_report.py:function:save_report:returns=dict[str, Any]",
+      "maid_runner/orchestration/run_store.py:method:RunStore.folder",
+      "maid_runner/orchestration/run_store.py:method:RunStore.folder:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_store.py:method:RunStore.folder:kind=method",
+      "maid_runner/orchestration/run_store.py:method:RunStore.folder:of=RunStore",
+      "maid_runner/orchestration/run_store.py:method:RunStore.folder:returns=Path",
+      "tests/orchestration/test_run_report.py:test_acceptance_that_was_cut_off_is_given_again",
+      "tests/orchestration/test_run_report.py:test_acceptance_that_was_cut_off_is_given_again:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_agent_session_gets_no_report",
+      "tests/orchestration/test_run_report.py:test_agent_session_gets_no_report:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_approval_that_was_taken_back_is_marked",
+      "tests/orchestration/test_run_report.py:test_approval_that_was_taken_back_is_marked:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_approvals_that_cannot_be_read_are_named",
+      "tests/orchestration/test_run_report.py:test_approvals_that_cannot_be_read_are_named:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_attestation_lets_maid_check_the_branch_after_a_merge",
+      "tests/orchestration/test_run_report.py:test_attestation_lets_maid_check_the_branch_after_a_merge:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_attestation_of_a_run_that_went_on_is_not_shown",
+      "tests/orchestration/test_run_report.py:test_attestation_of_a_run_that_went_on_is_not_shown:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_changed_contract_and_its_approval_are_shown",
+      "tests/orchestration/test_run_report.py:test_changed_contract_and_its_approval_are_shown:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_changed_locked_test_is_always_shown",
+      "tests/orchestration/test_run_report.py:test_changed_locked_test_is_always_shown:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_command_prints_the_report_and_stores_it",
+      "tests/orchestration/test_run_report.py:test_command_prints_the_report_and_stores_it:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_command_with_a_backtick_stays_one_piece_of_code",
+      "tests/orchestration/test_run_report.py:test_command_with_a_backtick_stays_one_piece_of_code:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_cost_of_a_killed_session_is_unknown_in_a_cancelled_run",
+      "tests/orchestration/test_run_report.py:test_cost_of_a_killed_session_is_unknown_in_a_cancelled_run:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_criterion_without_a_test_is_shown_with_who_accepted_it",
+      "tests/orchestration/test_run_report.py:test_criterion_without_a_test_is_shown_with_who_accepted_it:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_every_commit_is_listed_with_its_files",
+      "tests/orchestration/test_run_report.py:test_every_commit_is_listed_with_its_files:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_every_gate_names_its_exit_code_and_its_commit",
+      "tests/orchestration/test_run_report.py:test_every_gate_names_its_exit_code_and_its_commit:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_every_permitted_commit_names_the_person",
+      "tests/orchestration/test_run_report.py:test_every_permitted_commit_names_the_person:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_everything_the_person_permitted_is_not_verified",
+      "tests/orchestration/test_run_report.py:test_everything_the_person_permitted_is_not_verified:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_failed_gate_of_the_whole_run_keeps_its_exit_code",
+      "tests/orchestration/test_run_report.py:test_failed_gate_of_the_whole_run_keeps_its_exit_code:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gate_does_not_show_where_maid_is_installed",
+      "tests/orchestration/test_run_report.py:test_gate_does_not_show_where_maid_is_installed:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gate_says_when_it_ran_on_which_commit_and_whether_it_was_the_last",
+      "tests/orchestration/test_run_report.py:test_gate_says_when_it_ran_on_which_commit_and_whether_it_was_the_last:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gates_belong_to_the_files_of_the_last_writer",
+      "tests/orchestration/test_run_report.py:test_gates_belong_to_the_files_of_the_last_writer:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gates_from_before_the_last_writer_are_not_shown_as_current",
+      "tests/orchestration/test_run_report.py:test_gates_from_before_the_last_writer_are_not_shown_as_current:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gates_of_a_child_in_work_do_not_count_for_the_whole_run",
+      "tests/orchestration/test_run_report.py:test_gates_of_a_child_in_work_do_not_count_for_the_whole_run:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gates_of_a_reopened_child_do_not_count_for_the_whole_run",
+      "tests/orchestration/test_run_report.py:test_gates_of_a_reopened_child_do_not_count_for_the_whole_run:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_gates_still_count_after_a_writer_who_changed_nothing",
+      "tests/orchestration/test_run_report.py:test_gates_still_count_after_a_writer_who_changed_nothing:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_missing_attestation_is_named_with_its_reason",
+      "tests/orchestration/test_run_report.py:test_missing_attestation_is_named_with_its_reason:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_older_report_does_not_replace_a_newer_one",
+      "tests/orchestration/test_run_report.py:test_older_report_does_not_replace_a_newer_one:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_only_gates_that_passed_are_shown_to_a_reviewer",
+      "tests/orchestration/test_run_report.py:test_only_gates_that_passed_are_shown_to_a_reviewer:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_only_sensitive_files_that_are_not_of_the_run_itself_are_named",
+      "tests/orchestration/test_run_report.py:test_only_sensitive_files_that_are_not_of_the_run_itself_are_named:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_plan_without_an_approval_has_a_report_too",
+      "tests/orchestration/test_run_report.py:test_plan_without_an_approval_has_a_report_too:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_problems_that_did_not_stop_the_run_are_named",
+      "tests/orchestration/test_run_report.py:test_problems_that_did_not_stop_the_run_are_named:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_remarks_about_the_plan_are_shown",
+      "tests/orchestration/test_run_report.py:test_remarks_about_the_plan_are_shown:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_report_during_the_work_stores_nothing",
+      "tests/orchestration/test_run_report.py:test_report_during_the_work_stores_nothing:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_report_of_a_run_that_waits_names_the_commands",
+      "tests/orchestration/test_run_report.py:test_report_of_a_run_that_waits_names_the_commands:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_report_says_so_if_nothing_is_missing",
+      "tests/orchestration/test_run_report.py:test_report_says_so_if_nothing_is_missing:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_report_says_what_was_asked_and_what_was_delivered",
+      "tests/orchestration/test_run_report.py:test_report_says_what_was_asked_and_what_was_delivered:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_reviews_time_and_cost_come_from_the_sessions",
+      "tests/orchestration/test_run_report.py:test_reviews_time_and_cost_come_from_the_sessions:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_run_in_work_says_what_is_not_known_yet",
+      "tests/orchestration/test_run_report.py:test_run_in_work_says_what_is_not_known_yet:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_run_that_becomes_ready_stores_its_report",
+      "tests/orchestration/test_run_report.py:test_run_that_becomes_ready_stores_its_report:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_run_without_a_setup_has_no_report",
+      "tests/orchestration/test_run_report.py:test_run_without_a_setup_has_no_report:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_session_that_cost_nothing_is_not_unknown",
+      "tests/orchestration/test_run_report.py:test_session_that_cost_nothing_is_not_unknown:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_steps_join_an_intent_with_its_result",
+      "tests/orchestration/test_run_report.py:test_steps_join_an_intent_with_its_result:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_text_at_the_start_of_a_line_stays_text",
+      "tests/orchestration/test_run_report.py:test_text_at_the_start_of_a_line_stays_text:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_text_of_agents_cannot_pretend_to_be_the_report",
+      "tests/orchestration/test_run_report.py:test_text_of_agents_cannot_pretend_to_be_the_report:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_unknown_cost_and_missing_checks_are_named",
+      "tests/orchestration/test_run_report.py:test_unknown_cost_and_missing_checks_are_named:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_unknown_turns_are_not_shown_as_none",
+      "tests/orchestration/test_run_report.py:test_unknown_turns_are_not_shown_as_none:kind=test_function",
+      "tests/orchestration/test_run_report.py:test_what_is_unknown_about_a_gate_is_named",
+      "tests/orchestration/test_run_report.py:test_what_is_unknown_about_a_gate_is_named:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/run_history.py",
+        "maid_runner/orchestration/run_report.py",
+        "tests/orchestration/test_run_report.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/delivery_attestation.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/run_view.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/run.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/whole_run.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/run_history.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "RunStep"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "RunStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "at",
+              "of": "RunStep",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "data",
+              "of": "RunStep",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "result",
+              "of": "RunStep",
+              "type": "dict[str, Any] | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "commit",
+              "description": "Read-only property.",
+              "of": "RunStep",
+              "type": "str | None"
+            },
+            {
+              "kind": "class",
+              "name": "GateRun"
+            },
+            {
+              "kind": "attribute",
+              "name": "command",
+              "of": "GateRun",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "exit_code",
+              "of": "GateRun",
+              "type": "int | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "commit",
+              "of": "GateRun",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "at",
+              "of": "GateRun",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "final",
+              "of": "GateRun",
+              "type": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "run_steps",
+              "args": [
+                {
+                  "name": "events",
+                  "type": "Iterable[StepEvent]"
+                }
+              ],
+              "returns": "list[RunStep]"
+            },
+            {
+              "kind": "function",
+              "name": "last_gates",
+              "args": [
+                {
+                  "name": "steps",
+                  "type": "Iterable[RunStep]"
+                }
+              ],
+              "returns": "tuple[GateRun, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/run_report.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "describe_report",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "save_report",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "render_report",
+              "args": [
+                {
+                  "name": "report",
+                  "type": "Mapping[str, Any]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_run_report.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_report_says_what_was_asked_and_what_was_delivered"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_commit_is_listed_with_its_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_gate_names_its_exit_code_and_its_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviews_time_and_cost_come_from_the_sessions"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criterion_without_a_test_is_shown_with_who_accepted_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_permitted_commit_names_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_that_was_taken_back_is_marked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_sensitive_files_that_are_not_of_the_run_itself_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_everything_the_person_permitted_is_not_verified"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_acceptance_that_was_cut_off_is_given_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_locked_test_is_always_shown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_contract_and_its_approval_are_shown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_cost_and_missing_checks_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cost_of_a_killed_session_is_unknown_in_a_cancelled_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_turns_are_not_shown_as_none"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_session_that_cost_nothing_is_not_unknown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_problems_that_did_not_stop_the_run_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_in_work_says_what_is_not_known_yet"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_of_a_child_in_work_do_not_count_for_the_whole_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_still_count_after_a_writer_who_changed_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_of_a_run_that_waits_names_the_commands"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_what_is_unknown_about_a_gate_is_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_from_before_the_last_writer_are_not_shown_as_current"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_of_a_reopened_child_do_not_count_for_the_whole_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approvals_that_cannot_be_read_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_gate_of_the_whole_run_keeps_its_exit_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_without_an_approval_has_a_report_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attestation_lets_maid_check_the_branch_after_a_merge"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attestation_of_a_run_that_went_on_is_not_shown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_attestation_is_named_with_its_reason"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_belong_to_the_files_of_the_last_writer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_says_when_it_ran_on_which_commit_and_whether_it_was_the_last"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_does_not_show_where_maid_is_installed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_steps_join_an_intent_with_its_result"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_gates_that_passed_are_shown_to_a_reviewer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_prints_the_report_and_stores_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_that_becomes_ready_stores_its_report"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_older_report_does_not_replace_a_newer_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_during_the_work_stores_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_session_gets_no_report"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_without_a_setup_has_no_report"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_of_agents_cannot_pretend_to_be_the_report"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_at_the_start_of_a_line_stays_text"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_says_so_if_nothing_is_missing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_remarks_about_the_plan_are_shown"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_with_a_backtick_stays_one_piece_of_code"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/run_store.py",
+          "artifacts": [
+            {
+              "kind": "method",
+              "name": "folder",
+              "of": "RunStore",
+              "args": [
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "Path"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/delivery_attestation.py",
+        "maid_runner/core/plan_lock.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/code_review.py",
+          "reason": "passed_gates reads the history with run_history. Its signature stays."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "Records who accepted, and the files of the drafts commit. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_session.py",
+          "reason": "run_command records the commit that it starts on. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run.py",
+          "reason": "check_run stores the attestation before the run is ready. No signature changes."
+        },
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "reason": "The handler of the report command. Handlers are private."
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "The parser of the report command."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_run_report.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_run_report.py -q",
+      "uv run maid validate manifests/136-17-report-what-a-run-delivered.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

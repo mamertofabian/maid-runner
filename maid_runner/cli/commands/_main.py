@@ -1403,6 +1403,8 @@ def _register_run_parser(sub: argparse._SubParsersAction) -> None:
     status = action("status", "Show one run, or list all runs", run_id=False)
     status.add_argument("run_id", nargs="?", help="ID of the run")
     status.add_argument("--json", action="store_true", help="Print JSON")
+    report = action("report", "Show what a run delivered, with the evidence")
+    report.add_argument("--json", action="store_true", help="Print JSON")
     action("accept", "Permit what the run waits for, in your own terminal")
     resume = action("resume", "Continue a stopped or blocked run")
     resume.add_argument("--feedback", help="Tell the agent what to do differently")

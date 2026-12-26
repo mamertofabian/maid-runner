@@ -1,7 +1,8 @@
 # Orchestrated MAID Runs
 
-**Status:** Partly implemented. `maid run` plans a task, asks for approval and commits
-the approved drafts (children 136-01 to 136-09). Everything after that is planned.
+**Status:** Partly implemented. `maid run` plans a task, asks for approval, implements and
+commits child by child, checks the whole run and reports it (children 136-01 to 136-17).
+Recovery after a kill at any point, the Codex adapter and unattended use are planned.
 **Epic:** `manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml`
 **Written:** 2026-12-24 against `release/v2.next` at `c228241a`
 
@@ -529,6 +530,7 @@ cancel          present once the person asked for the end of the run
 sessions/       prompts, streamed output, structured results
 gates/          commands, exit codes, output, failure packets
 report.md / report.json
+attestation.json  what `maid verify --delivered` needs, made before the run is ready
 ```
 
 Code changes live in a separate git worktree on branch `maid-run/<run-id>` (the prefix
@@ -644,6 +646,12 @@ The report is generated from recorded data, not written by a model. Acceptance
 criteria and their test links exist only in the run store, so the report includes them
 in full. `maid verify --delivered` can check the branch after someone merges it; the
 report includes the attestation it needs.
+
+`maid run` stores `report.json`, `report.md` and `attestation.json` with the records of a
+run that becomes ready. `maid run report` makes the report again from the records, also for a
+run that is not ready, and says then what is not known yet. Text of agents stays on its
+line there and cannot add headings, links or images. Only an address in it can become a link
+to itself in some viewers, and a `@name` a mention where the report is pasted.
 
 ## Rules that must change with this plan
 

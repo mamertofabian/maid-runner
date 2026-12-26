@@ -270,6 +270,7 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
             except (ApprovalInvalidError, RunBlockedError) as error:
                 raise RunControlError(str(error)) from error
             return _move(owner, RunEvent.REJECT)
+        _settle_decision(owner)
         # A change is not known while an approval is still open.
         _settle_approval(owner)
         _require_record(store, run_id)
@@ -339,21 +340,25 @@ def accept_run(
         position = _require_state(owner, RunState.AWAITING_PERSON)
         if position.stop is StopReason.UNPROVEN_CRITERION:
             _settle_decision(owner)
+            _record_accept(owner, position, by, terminal)
             decide_unproven(owner)
             return _move(owner, RunEvent.ACCEPT)
         if position.stop is StopReason.WEAKER_TEST:
             _settle_decision(owner)
+            _record_accept(owner, position, by, terminal)
             decide_weaker_tests(owner)
             return _move(owner, RunEvent.ACCEPT)
         if position.stop in _CHILD_STOPS:
             _settle_decision(owner)
             _settle_approval(owner)
+            _record_accept(owner, position, by, terminal)
             try:
                 permit_commit(owner, by, terminal)
             except ApprovalInvalidError as error:
                 raise RunControlError(str(error)) from error
             return _move(owner, RunEvent.ACCEPT)
         _settle_approval(owner)
+        _settle_decision(owner)
         # A changed record is no reason to refuse; the next step leads to a new one.
         with suppress(ApprovalInvalidError):
             approval = current_approval(store, run_id)
@@ -361,9 +366,20 @@ def accept_run(
                 raise RunControlError(
                     "the plan was rejected, but this was interrupted; reject it again"
                 )
+            _record_accept(owner, position, by, terminal)
             # Names the approval, so that it does not permit the commit of a later one.
             owner.save_file(_ACCEPTED, approval.approved_at.encode())
         return _move(owner, RunEvent.ACCEPT)
+
+
+def _record_accept(
+    owner: RunOwner, position: RunPosition, by: str, terminal: str
+) -> None:
+    """Record who accepts, for the report. What is accepted is a step of its own."""
+    stop = position.stop.value if position.stop else None
+    data = {"stop": stop, "by": by, "terminal": terminal}
+    owner.record_intent("accept", data)
+    owner.record_result("accept", data)
 
 
 def resume_run(
@@ -775,7 +791,7 @@ def _restore_approval(owner: RunOwner, change: ContractChangeRecord) -> None:
 def _settle_decision(owner: RunOwner) -> None:
     """Close a decision that was interrupted. The person decides again now."""
     pending = owner.store.pending_intent(owner.run_id)
-    if pending is not None and pending.step == "decision":
+    if pending is not None and pending.step in ("decision", "accept"):
         owner.record_result(pending.step, {"outcome": "interrupted"})
 
 
@@ -913,7 +929,8 @@ def _commit_drafts(context: RunContext) -> None:
         f"chore: add approved manifests of run {owner.run_id}\n\n{approval.plan.goal}\n"
     )
     try:
-        commit_step(context, _COMMIT, {}, _draft_paths(approval), message)
+        paths = sorted(_draft_paths(approval))
+        commit_step(context, _COMMIT, {"files": paths}, paths, message)
     except CommitRefusedError as error:
         raise RunBlockedError(BlockReason.COMMIT_FAILED, str(error)) from error
 

@@ -45,7 +45,11 @@ from maid_runner.orchestration.session_changes import (
     capture_state,
     session_changes,
 )
-from maid_runner.orchestration.workspace import RunWorkspace
+from maid_runner.orchestration.workspace import (
+    RunWorkspace,
+    WorkspaceError,
+    head_commit,
+)
 
 _SESSION = "session"
 _COMMAND = "command"
@@ -144,7 +148,8 @@ def run_command(
     stop_if_asked(context)
     _check_limits(context)
     intent = context.owner.record_intent(
-        _COMMAND, {"purpose": purpose, "command": list(command)}
+        _COMMAND,
+        {"purpose": purpose, "command": list(command), "commit": _head(context)},
     )
     output = context.owner.new_folder(f"gates/{intent.sequence:04}") / "output.txt"
     record = run_driver_command(
@@ -173,6 +178,17 @@ def run_command(
         detail = f"the output of {' '.join(command)} cannot be read: {error}"
         raise RunBlockedError(BlockReason.ENVIRONMENT, detail) from error
     return record, text
+
+
+def _head(context: RunContext) -> str:
+    """Return the commit that a command starts on, or nothing if git cannot say it.
+
+    It is a fact for the report, so it stops nothing.
+    """
+    try:
+        return head_commit(context.workspace)
+    except (GitError, WorkspaceError):
+        return ""
 
 
 def last_session_changes(context: RunContext) -> SessionChanges | None:

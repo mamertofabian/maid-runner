@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import platform
-import shlex
 from dataclasses import asdict, dataclass, replace
 
 from maid_runner.orchestration.agent_session import AgentRole
@@ -23,7 +22,6 @@ from maid_runner.orchestration.code_review_prompts import (
     CODE_REVIEW_SCHEMA,
     code_review_prompt,
 )
-from maid_runner.orchestration.driver_commands import maid_command
 from maid_runner.orchestration.hardening import load_hardening
 from maid_runner.orchestration.implementation import (
     gates_passed,
@@ -31,6 +29,7 @@ from maid_runner.orchestration.implementation import (
     return_findings,
     tell_implementer,
 )
+from maid_runner.orchestration.run_history import last_gates, run_steps
 from maid_runner.orchestration.run_model import BlockReason, RunState
 from maid_runner.orchestration.run_session import (
     RunBlockedError,
@@ -231,31 +230,16 @@ def _changes(context: RunContext, child: ChildContract) -> list[str]:
 
 
 def passed_gates(context: RunContext) -> list[str]:
-    """Return the commands that judged the files, from the history of the run.
+    """Return the commands that passed for the files, from the history of the run.
 
-    They are the last ones of ``implement_child``, so this holds once they passed. The
-    installed maid is called ``maid``, because its folder can name the person.
+    They are the last ones of ``implement_child``, so this holds once they passed.
     """
-    installed = shlex.join(maid_command(replace(context.driver, maid=("maid",))))
-    found: list[str] = []
-    latest: list[str] = []
-    for event in context.owner.store.events(context.owner.run_id):
-        if event.kind is not StepEventKind.INTENT:
-            continue
-        if event.step == "session":
-            latest = []
-            continue
-        kind, _, command = str(event.data.get("purpose", "")).partition(" ")
-        if kind in ("check", "gate"):
-            # Where the driver keeps the output is not for the reviewer.
-            command = command.partition(" --packet ")[0]
-            if command.startswith(f"{installed} "):
-                command = f"maid{command.removeprefix(installed)}"
-            latest.append(command)
-        if kind == "gate":
-            # Checks without gates after them judged the tests, not the code.
-            found = list(latest)
-    return list(dict.fromkeys(found))
+    steps = run_steps(context.owner.store.events(context.owner.run_id))
+    return [
+        gate.command
+        for gate in last_gates(steps)
+        if gate.exit_code == 0 and not gate.final
+    ]
 
 
 def _revisions(context: RunContext, slug: str) -> int:

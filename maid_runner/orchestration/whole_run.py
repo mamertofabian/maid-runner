@@ -12,6 +12,8 @@ import platform
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
+from maid_runner.core.delivery_attestation import compute_delivery_attestation
+
 from maid_runner.orchestration.agent_session import AgentRole
 from maid_runner.orchestration.approval import (
     Approval,
@@ -78,6 +80,7 @@ from maid_runner.orchestration.workspace import (
     uncommitted_files,
 )
 
+_ATTESTATION = "attestation.json"
 _FILE = "whole_run.json"
 _EPIC = b"# manifest-kind: epic"
 _CONSUMED = b"# archive-kind: consumed-draft-epic"
@@ -259,10 +262,29 @@ def check_run(context: RunContext) -> RunPosition:
         if asked := ask_about_proofs(context, slug):
             return asked
     _require_clean(context)
+    _attest(context, approval, head)
     facts = RunFacts(approval_current=True, delivery_conditions_met=True)
     position = advance(position, RunEvent.DELIVERED, facts)
     owner.save_position(position)
     return position
+
+
+def _attest(context: RunContext, approval: Approval, head: str) -> None:
+    """Store what ``maid verify --delivered`` needs to check the branch after a merge.
+
+    The locks of the children must say the same as their manifests. If not, the file
+    holds the problem instead, and the report names it.
+    """
+    top = context.workspace.path
+    manifests = [
+        top / child_files(child.slug).promoted for child in approval.plan.children
+    ]
+    try:
+        data = compute_delivery_attestation(top, manifests, head)
+    except Exception as error:  # A damaged lock has no public error of its own.
+        data = {"problem": str(error)}
+    content = json.dumps(data, indent=2).encode()
+    context.owner.save_file(_ATTESTATION, content + b"\n")
 
 
 def answer_run_check(owner: RunOwner, feedback: str) -> None:

@@ -194,6 +194,10 @@ class RunStore:
         """Return the intent that has no result yet."""
         return _pending(self.events(run_id))
 
+    def folder(self, run_id: str) -> Path:
+        """Return where a run is stored, to show it to the person."""
+        return self._existing(run_id)
+
     def read_file(self, run_id: str, name: str) -> bytes:
         """Return a file that :meth:`RunOwner.save_file` stored."""
         self.load(run_id)

@@ -1,0 +1,360 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Report what a run delivered, with the evidence and with everything that is not verified
+type: feature
+created: '2026-12-26T11:29:04Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - cli
+description: |
+  Child 136-17 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Delivery report" and
+  "Storage and recovery" in docs/plans/orchestrated-maid-runs.md.
+
+  maid run report prints what a run delivered, as Markdown or JSON. Every fact comes from the store of the run, no model writes
+  the report, and it quotes agents only as text. These are always shown: criteria that were accepted without a test, unknown
+  cost, checks that the project does not have, every change of a contract and every change of a locked test.
+
+  New facts in the history of a run:
+  - Each command of the driver records the commit that it started on. If git cannot say it, the report says unknown.
+  - Each acceptance records who accepted, on which terminal and what the run waited for. If that was cut off, the person
+    accepts or refuses again.
+  - The commit of the drafts names its files, as the commit of a child does since 136-14a.
+
+  run_history reads steps and gates from that history. A gate belongs to the files that the last writer left. If a writer
+  changes nothing, no gate runs again, so the gates before it count until newer ones ran. The final verify joins them. Sessions
+  of reviewers change nothing, a commit ends the group, and only the last run of each command counts. passed_gates uses this now
+  and lists only commands that ended with exit code 0. Until now a gate that never ended could be shown to a reviewer as passed.
+
+  Before a run becomes ready, the driver computes the attestation of core.delivery_attestation for all manifests of the run at
+  its last commit. maid verify --delivered can then check the branch after a merge. If the attestation cannot be made, the
+  report says why. The run becomes ready anyway, because it is no condition of the design.
+
+  The command that continues a run stores report.json and report.md when it becomes ready. maid run report makes them again. While a driver works
+  it only prints. An agent session cannot call it, as the design says for every command except show and status.
+
+  Limits. The minutes of a killed step are unknown and count as none. Older runs have no commits and no persons for their
+  steps, which the report shows as unknown.
+temptations:
+- risk: Let a model write a summary, because it reads better.
+  instead: Generate every line from the store. Texts of agents are quoted and marked by where they stand.
+- risk: Look at the worktree or ask git when a fact is missing.
+  instead: Record it when it happens, or show it as unknown.
+- risk: Leave a section out when it is empty and let the reader guess.
+  instead: Everything that was skipped, is unknown or was accepted has its own line under what is not verified.
+- risk: Print texts of agents as they are.
+  instead: Keep them on one line and escape what Markdown or a terminal would act on.
+files:
+  create:
+  - path: maid_runner/orchestration/run_history.py
+    artifacts:
+    - kind: class
+      name: RunStep
+    - kind: attribute
+      name: name
+      of: RunStep
+      type: str
+    - kind: attribute
+      name: at
+      of: RunStep
+      type: str
+    - kind: attribute
+      name: data
+      of: RunStep
+      type: dict[str, Any]
+    - kind: attribute
+      name: result
+      of: RunStep
+      type: dict[str, Any] | None
+    - kind: attribute
+      name: commit
+      of: RunStep
+      type: str | None
+      description: Read-only property.
+    - kind: class
+      name: GateRun
+    - kind: attribute
+      name: command
+      of: GateRun
+      type: str
+    - kind: attribute
+      name: exit_code
+      of: GateRun
+      type: int | None
+    - kind: attribute
+      name: commit
+      of: GateRun
+      type: str
+    - kind: attribute
+      name: at
+      of: GateRun
+      type: str
+    - kind: attribute
+      name: final
+      of: GateRun
+      type: bool
+    - kind: function
+      name: run_steps
+      args:
+      - name: events
+        type: Iterable[StepEvent]
+      returns: list[RunStep]
+    - kind: function
+      name: last_gates
+      args:
+      - name: steps
+        type: Iterable[RunStep]
+      returns: tuple[GateRun, ...]
+  - path: maid_runner/orchestration/run_report.py
+    artifacts:
+    - kind: function
+      name: describe_report
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: dict[str, Any]
+    - kind: function
+      name: save_report
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: dict[str, Any]
+    - kind: function
+      name: render_report
+      args:
+      - name: report
+        type: Mapping[str, Any]
+      returns: str
+  - path: tests/orchestration/test_run_report.py
+    artifacts:
+    - kind: test_function
+      name: test_report_says_what_was_asked_and_what_was_delivered
+    - kind: test_function
+      name: test_every_commit_is_listed_with_its_files
+    - kind: test_function
+      name: test_every_gate_names_its_exit_code_and_its_commit
+    - kind: test_function
+      name: test_reviews_time_and_cost_come_from_the_sessions
+    - kind: test_function
+      name: test_criterion_without_a_test_is_shown_with_who_accepted_it
+    - kind: test_function
+      name: test_every_permitted_commit_names_the_person
+    - kind: test_function
+      name: test_approval_that_was_taken_back_is_marked
+    - kind: test_function
+      name: test_only_sensitive_files_that_are_not_of_the_run_itself_are_named
+    - kind: test_function
+      name: test_everything_the_person_permitted_is_not_verified
+    - kind: test_function
+      name: test_acceptance_that_was_cut_off_is_given_again
+    - kind: test_function
+      name: test_changed_locked_test_is_always_shown
+    - kind: test_function
+      name: test_changed_contract_and_its_approval_are_shown
+    - kind: test_function
+      name: test_unknown_cost_and_missing_checks_are_named
+    - kind: test_function
+      name: test_cost_of_a_killed_session_is_unknown_in_a_cancelled_run
+    - kind: test_function
+      name: test_unknown_turns_are_not_shown_as_none
+    - kind: test_function
+      name: test_session_that_cost_nothing_is_not_unknown
+    - kind: test_function
+      name: test_problems_that_did_not_stop_the_run_are_named
+    - kind: test_function
+      name: test_run_in_work_says_what_is_not_known_yet
+    - kind: test_function
+      name: test_gates_of_a_child_in_work_do_not_count_for_the_whole_run
+    - kind: test_function
+      name: test_gates_still_count_after_a_writer_who_changed_nothing
+    - kind: test_function
+      name: test_report_of_a_run_that_waits_names_the_commands
+    - kind: test_function
+      name: test_what_is_unknown_about_a_gate_is_named
+    - kind: test_function
+      name: test_gates_from_before_the_last_writer_are_not_shown_as_current
+    - kind: test_function
+      name: test_gates_of_a_reopened_child_do_not_count_for_the_whole_run
+    - kind: test_function
+      name: test_approvals_that_cannot_be_read_are_named
+    - kind: test_function
+      name: test_failed_gate_of_the_whole_run_keeps_its_exit_code
+    - kind: test_function
+      name: test_plan_without_an_approval_has_a_report_too
+    - kind: test_function
+      name: test_attestation_lets_maid_check_the_branch_after_a_merge
+    - kind: test_function
+      name: test_attestation_of_a_run_that_went_on_is_not_shown
+    - kind: test_function
+      name: test_missing_attestation_is_named_with_its_reason
+    - kind: test_function
+      name: test_gates_belong_to_the_files_of_the_last_writer
+    - kind: test_function
+      name: test_gate_says_when_it_ran_on_which_commit_and_whether_it_was_the_last
+    - kind: test_function
+      name: test_gate_does_not_show_where_maid_is_installed
+    - kind: test_function
+      name: test_steps_join_an_intent_with_its_result
+    - kind: test_function
+      name: test_only_gates_that_passed_are_shown_to_a_reviewer
+    - kind: test_function
+      name: test_command_prints_the_report_and_stores_it
+    - kind: test_function
+      name: test_run_that_becomes_ready_stores_its_report
+    - kind: test_function
+      name: test_older_report_does_not_replace_a_newer_one
+    - kind: test_function
+      name: test_report_during_the_work_stores_nothing
+    - kind: test_function
+      name: test_agent_session_gets_no_report
+    - kind: test_function
+      name: test_run_without_a_setup_has_no_report
+    - kind: test_function
+      name: test_text_of_agents_cannot_pretend_to_be_the_report
+    - kind: test_function
+      name: test_text_at_the_start_of_a_line_stays_text
+    - kind: test_function
+      name: test_report_says_so_if_nothing_is_missing
+    - kind: test_function
+      name: test_remarks_about_the_plan_are_shown
+    - kind: test_function
+      name: test_command_with_a_backtick_stays_one_piece_of_code
+  edit:
+  - path: maid_runner/orchestration/run_store.py
+    artifacts:
+    - kind: method
+      name: folder
+      of: RunStore
+      args:
+      - name: run_id
+        type: str
+      returns: Path
+  scope:
+  - path: maid_runner/orchestration/code_review.py
+    reason: passed_gates reads the history with run_history. Its signature stays.
+  - path: maid_runner/orchestration/run_control.py
+    reason: Records who accepted, and the files of the drafts commit. No signature changes.
+  - path: maid_runner/orchestration/run_session.py
+    reason: run_command records the commit that it starts on. No signature changes.
+  - path: maid_runner/orchestration/whole_run.py
+    reason: check_run stores the attestation before the run is ready. No signature changes.
+  - path: maid_runner/cli/commands/run.py
+    reason: The handler of the report command. Handlers are private.
+  - path: maid_runner/cli/commands/_main.py
+    reason: The parser of the report command.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - maid_runner/core/delivery_attestation.py
+  - maid_runner/core/plan_lock.py
+  - tests/orchestration/agent_contract.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/run_person.py
+  - maid_runner/orchestration/agent_session.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_commit.py
+  - maid_runner/orchestration/child_outcome.py
+  - maid_runner/orchestration/contract_change.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/locked_tests.py
+  - maid_runner/orchestration/planning.py
+  - maid_runner/orchestration/run_view.py
+validate:
+- uv run python -m pytest tests/orchestration/test_run_report.py -q
+- uv run maid validate manifests/136-17-report-what-a-run-delivered.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T12:26:27Z'
+  summary: maid run report prints what a run delivered, as Markdown or JSON. A run that becomes ready stores the report and the delivery attestation.
+  rationale: No model writes the report. Every fact comes from the history of the run, and what is unknown is shown as unknown.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: reporting
+    summary: A record of a gate must say which commit it judged and how it ended. A gate without an end was once shown to a reviewer as passed.
+    tags:
+    - orchestration
+    - evidence
+    paths:
+    - maid_runner/orchestration/run_history.py
+  - lesson_type: maid-workflow
+    summary: Validate all manifests before a review, not only the new one. A public name in a file under files.scope breaks the manifests that own the file.
+    tags:
+    - orchestration
+    - validation
+    paths:
+    - maid_runner/orchestration/whole_run.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review found that a kill while an acceptance was recorded left a step that neither accept nor reject could close. The person decides again now. The report also hid weaker tests that a person had permitted from what is not verified, and showed an attestation for a run that had gone on. Eight smaller findings were corrected too.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The second review found that the gates of a child in work were shown as gates of the whole run. They have a place of their own now.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The third review found that gates vanished from the Outcome if an implementer was asked again and changed nothing, because no gate runs again then. It also found that the stored report told the person to wait, because the report itself owned the run while it was made. Both are corrected.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The fourth review found that a new public constant made two earlier manifests fail in a validation of the whole repository, which the validation of one manifest does not show. The constant is private now.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The fifth review found that a session that was killed had no unknown cost, so the total cost looked complete, also in the last report of a cancelled run. Every session without a known cost is counted now, and an unknown role counts as a writer.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The sixth review found that gates from before a change by a commit hook stayed in the list, because no session of an agent came in between. A gate that runs again starts a new group now. The report also marks approvals that were taken back, and names only sensitive files that are not of the run itself.
+  - source: implementation_review
+    severity: ready
+    summary: The seventh review found nothing blocking. It put hostile text into every field that agents write and found no way out of its line.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: a run that waits for a commit shows fewer gates than count if the implementer changed nothing. The decision list is not complete for the commit of the drafts. If the approval file was lost, later approvals can be marked as taken back. Several lines of the report have no test.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_run_report.py
+    - -q
+    status: passed
+    summary: 75 passed in the tests of this child. Red evidence at lock revision 2 is 75 failed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

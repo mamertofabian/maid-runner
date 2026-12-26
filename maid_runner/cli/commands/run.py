@@ -236,6 +236,18 @@ def _status(args: argparse.Namespace) -> int:
     return 0
 
 
+def _report(args: argparse.Namespace) -> int:
+    from maid_runner.orchestration.run_report import render_report, save_report
+
+    _refuse_inside_session()
+    report = save_report(_store(), args.run_id)
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        print(render_report(report), end="")
+    return 0
+
+
 def _cancel(args: argparse.Namespace) -> int:
     from maid_runner.orchestration.run_control import cancel_run
 
@@ -255,6 +267,7 @@ _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
     "approve": _approve,
     "reject": _reject,
     "status": _status,
+    "report": _report,
     "accept": _accept,
     "resume": _resume,
     "cancel": _cancel,
@@ -273,6 +286,11 @@ def _continue(store: RunStore, run_id: str, start: bool = True) -> int:
         progress.show()
     print()
     _print_run(store, run_id, False)
+    if position.state is RunState.READY:
+        from maid_runner.orchestration.run_report import save_report
+
+        save_report(store, run_id)
+        print(f"Report: maid run report {run_id}")
     if position.state is RunState.APPROVED:
         return 0 if drafts_commit(store, run_id) and not start else 1
     unfinished = (
@@ -397,13 +415,19 @@ def _print_run(store: RunStore, run_id: str, as_json: bool) -> None:
         print(render_run(data), end="")
 
 
-def _own_terminal() -> str:
-    """Return the name of the person's terminal. Raises RunControlError without one."""
+def _refuse_inside_session() -> None:
     from maid_runner.orchestration.agent_session import SESSION_MARKER
     from maid_runner.orchestration.run_control import RunControlError
 
     if os.environ.get(SESSION_MARKER):
         raise RunControlError("an agent session cannot do this")
+
+
+def _own_terminal() -> str:
+    """Return the name of the person's terminal. Raises RunControlError without one."""
+    from maid_runner.orchestration.run_control import RunControlError
+
+    _refuse_inside_session()
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise RunControlError("this needs your own interactive terminal")
     return os.ttyname(sys.stdin.fileno())
