@@ -156,11 +156,13 @@ def implement_child(context: RunContext, slug: str) -> RunPosition:
 def gates_passed(context: RunContext, slug: str) -> bool:
     """Whether every gate passed for exactly the files that are there now.
 
-    Not as long as a gap or a claim about a test is open.
+    Not as long as a gap or a claim about a test is open, or the implementer has not
+    read all problems and all feedback.
     """
     owner = context.owner
     record = load_implementation(owner.store, owner.run_id, slug)
-    if record.gaps or record.test_claim:
+    unread = record.problems or record.delivered < len(record.feedback)
+    if record.gaps or record.test_claim or unread:
         return False
     return record.passed != "" and record.passed == files_digest(context)
 
@@ -184,6 +186,26 @@ def return_to_implementer(owner: RunOwner, slug: str, problems: str = "") -> Non
         record, problems=problems.strip(), gaps=(), test_claim="", attempts=0
     )
     _save(owner, settled)
+
+
+def return_findings(
+    owner: RunOwner, slug: str, problems: str, test_claim: str, gap: str
+) -> None:
+    """Record what a review of the code found. Empty texts mean nothing.
+
+    ``implement_child`` then goes on as if the implementer had reported the gap or the
+    claim, and only afterwards with the problems of the code. Whoever settles the gap or
+    the claim calls this again with the texts that are still open.
+    """
+    record = load_implementation(owner.store, owner.run_id, slug)
+    found = replace(
+        record,
+        problems=problems,
+        test_claim=test_claim,
+        gaps=(gap,) if gap else (),
+        attempts=0,
+    )
+    _save(owner, found)
 
 
 def _ask_implementer(

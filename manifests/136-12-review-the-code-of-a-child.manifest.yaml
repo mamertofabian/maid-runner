@@ -1,0 +1,315 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let a fresh reviewer judge the code of a child after every gate passed
+type: feature
+created: '2026-12-25T13:50:31Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - review
+description: |
+  Child 136-12 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by step 9 of "One
+  child, step by step" in docs/plans/orchestrated-maid-runs.md. Changes of locked tests, which this child of the epic
+  also names, are 136-12b. Nothing calls review_code yet; 136-15 runs the children.
+
+  review_code needs a running run without an open step, and gates that passed for exactly the files that are there. Every
+  review is a new session that may change nothing. It gets facts only: the manifest, every changed file and what happened
+  to it, the criteria with the tests that prove them, the commands that the driver ran on these files, the system they ran
+  on, how often the locked manifest or tests were changed, and what the person said about the code. It learns nothing of
+  earlier findings, and nothing that the implementer says about its work.
+
+  A blocking finding, one about a test, or a gap in the contract sends the work back. return_findings stores it where the
+  implementer would have stored its own report, so implement_child goes on with the gap first, then with the test, and
+  then with the code, and all gates run again before the next review. A finding about a test waits as test_claim for
+  136-12b. Other findings are remarks. They repeat nothing and are kept from every round for the report.
+
+  reviewed identifies the files that passed, so every later change needs a new review. After review_rounds reviews with
+  blocking findings (rounds) the run blocks with review_unresolved. Only answer_code_review lets it go on, with new rounds, and
+  both the implementer and the later reviewers read this feedback, so that the person can overrule a finding. A gap does
+  not block here, because the change of the contract has a limit of its own (136-13).
+
+  gates_passed is now also false while the implementer has not read all problems and all feedback, and code_reviewed is
+  false whenever gates_passed is. So no finding can be left behind by a later review that does not see it. What the person
+  says after a review needs a new one, even if no file changes.
+
+  Whoever settles a gap (136-13) keeps the claim and the problems of the same review by calling return_findings again with
+  these two and without the gap. Whoever settles a claim (136-12b) gives the problems to return_to_implementer.
+
+  Limits.
+  - If the driver dies directly after the findings are stored, this review is not counted. The findings are not lost.
+  - Whether a remark matters is up to the person who reads the report.
+temptations:
+- risk: Tell the reviewer what was found or fixed before, or that this is the last round.
+  instead: Build the packet from the files and the history of commands only, and add the feedback of the person.
+- risk: Accept the work when the limit of rounds is reached.
+  instead: Block with review_unresolved and wait for the person.
+- risk: Send every finding to the implementer, also one about a locked test.
+  instead: Keep findings about tests apart, because the implementer may not change tests.
+files:
+  create:
+  - path: maid_runner/orchestration/code_review.py
+    artifacts:
+    - kind: class
+      name: CodeReviewRecord
+      description: Frozen. How far the review of the code of one child is.
+    - kind: attribute
+      name: slug
+      of: CodeReviewRecord
+      type: str
+    - kind: attribute
+      name: rounds
+      of: CodeReviewRecord
+      type: int
+    - kind: attribute
+      name: reviewed
+      of: CodeReviewRecord
+      type: str
+      description: Identifies the files that passed a review.
+    - kind: attribute
+      name: problems
+      of: CodeReviewRecord
+      type: str
+      description: Blocking findings of the last review.
+    - kind: attribute
+      name: given_up
+      of: CodeReviewRecord
+      type: BlockReason | None
+    - kind: attribute
+      name: remarks
+      of: CodeReviewRecord
+      type: tuple[str, ...]
+      description: Other findings of all rounds.
+    - kind: function
+      name: load_code_review
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: CodeReviewRecord
+      description: The record of a child, also before its start. RunStoreError if it is corrupt.
+    - kind: function
+      name: review_code
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Whether a fresh review passed. If not, implement_child goes on with the findings. RunBlockedError at the limit.
+    - kind: function
+      name: code_reviewed
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Whether a review passed for exactly the files that are there now.
+    - kind: function
+      name: answer_code_review
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: feedback
+        type: str
+      returns: None
+      description: Records what the person says about the findings, which grants new rounds.
+  - path: maid_runner/orchestration/code_review_prompts.py
+    artifacts:
+    - kind: attribute
+      name: CODE_REVIEW_SCHEMA
+      type: dict[str, Any]
+    - kind: function
+      name: code_review_prompt
+      args:
+      - name: skills
+        type: str
+      - name: manifest
+        type: str
+      - name: criteria
+        type: Iterable[str]
+      - name: changes
+        type: Iterable[str]
+      - name: gates
+        type: Iterable[str]
+      - name: revisions
+        type: int
+      - name: system
+        type: str
+      - name: feedback
+        type: Iterable[str]
+      returns: str
+      description: The packet of a review. It does not mention earlier reviews.
+  - path: tests/orchestration/test_code_review.py
+    artifacts:
+    - kind: test_function
+      name: test_review_without_findings_passes_for_these_files
+    - kind: test_function
+      name: test_changed_code_must_be_reviewed_again
+    - kind: test_function
+      name: test_code_with_a_failing_gate_is_not_reviewed
+    - kind: test_function
+      name: test_blocking_finding_repeats_the_gates_with_a_fresh_reviewer
+    - kind: test_function
+      name: test_remark_alone_does_not_repeat_anything
+    - kind: test_function
+      name: test_every_kind_of_blocking_finding_fails_the_review
+    - kind: test_function
+      name: test_finding_about_a_test_waits_like_a_claim
+    - kind: test_function
+      name: test_gap_in_the_contract_goes_to_the_planner
+    - kind: test_function
+      name: test_all_findings_of_one_review_are_settled_one_after_the_other
+    - kind: test_function
+      name: test_remark_about_a_test_is_no_claim
+    - kind: test_function
+      name: test_findings_are_not_lost_if_the_driver_dies
+    - kind: test_function
+      name: test_feedback_after_a_review_makes_it_worthless_until_it_is_read
+    - kind: test_function
+      name: test_gap_after_a_review_makes_it_worthless
+    - kind: test_function
+      name: test_findings_of_a_review_are_recorded_for_the_next_step
+    - kind: test_function
+      name: test_open_work_makes_passed_gates_worthless
+    - kind: test_function
+      name: test_files_are_looked_at_again_after_every_gate_run
+    - kind: test_function
+      name: test_settled_claim_starts_with_new_attempts
+    - kind: test_function
+      name: test_reviews_are_limited_until_the_person_gives_feedback
+    - kind: test_function
+      name: test_only_reviews_with_blocking_findings_are_counted
+    - kind: test_function
+      name: test_rounds_add_up_over_new_code
+    - kind: test_function
+      name: test_reviewer_gets_facts_about_the_change
+    - kind: test_function
+      name: test_reviewer_knows_what_the_driver_ran_on_these_files
+    - kind: test_function
+      name: test_reviewer_learns_of_criteria_and_locks_that_were_changed
+    - kind: test_function
+      name: test_reviewer_may_not_change_the_code
+    - kind: test_function
+      name: test_review_needs_a_running_run_without_an_open_step
+    - kind: test_function
+      name: test_damaged_review_record_is_an_error
+    - kind: test_function
+      name: test_prompt_and_schema_of_the_review
+  edit:
+  - path: maid_runner/orchestration/implementation.py
+    artifacts:
+    - kind: function
+      name: return_findings
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: problems
+        type: str
+      - name: test_claim
+        type: str
+      - name: gap
+        type: str
+      returns: None
+      description: Records what a review of the code found. Empty texts mean nothing.
+  scope:
+  - path: tests/orchestration/run_child.py
+    reason: Test helper. Steps for an implementer and for a reviewer of the code.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/agent_session.py
+  - maid_runner/orchestration/child_contract.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/planning_prompts.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_code_review.py -q
+- uv run maid validate manifests/136-12-review-the-code-of-a-child.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T16:01:15Z'
+  summary: After every gate passed, a fresh reviewer judges the code of a child. The driver builds the packet from the files and from its own history of commands. Findings go back to where the implementer reports its own problems, claims and gaps, so all gates run again before the next review.
+  rationale: A review only counts for the content that was reviewed, so reviewed identifies the files and how much the person had said about them. The reviewer does not learn of earlier findings, because that makes a verdict depend on what was fixed instead of on what is there. Only the person can grant new rounds after the limit, so code with open findings is never accepted because time ran out.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: A result that counts for a state of the files must also be void while something about that state is undelivered. A later review that did not see an old finding passed the code, and the finding was gone.
+    tags:
+    - orchestration
+    - review
+    paths:
+    - maid_runner/orchestration/implementation.py
+    - maid_runner/orchestration/code_review.py
+  - lesson_type: contract
+    summary: One review can report a gap, a claim about a test and problems in the code. Whoever settles one of them must put the others back, so say in the contract who keeps what.
+    tags:
+    - orchestration
+    - contract
+    paths:
+    - maid_runner/orchestration/implementation.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review found that code could count as reviewed while the implementer had not read an earlier finding. gates_passed is now false as long as anything is unread.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The second review found that settling a gap could lose the claim and the problems of the same review. The contract now says who puts them back, and a test settles all three one after the other. Feedback after a review now needs a new review.
+  - source: implementation_review
+    severity: ready
+    summary: The third review found no way to count code as reviewed with an open finding or for other files, and no blocking problem.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Small points for the next child that changes these files: clear reviewed before findings are stored, copy the list of commands in _gates, and leave out commands of an earlier gate run without a session in between. For 136-15: feedback for a blocked review goes through answer_code_review. A person cannot overrule a reviewer who repeats a finding against the feedback, except by another answer.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_code_review.py
+    - -q
+    status: passed
+    summary: 31 passed. Red evidence at lock revision 2 is 29 failed and 2 passed. The two hold behaviour of 136-11 that had no test.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run for 136-12, 136-12a and 136-12b together. A deep verify was started twice and never finished. The first stopped at the knockout stage, because files were shared by hard links. The second was ended for its run time. One deep verify follows at the end of the milestone.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with 136-12a and 136-12b.

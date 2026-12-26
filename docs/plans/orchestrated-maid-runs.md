@@ -360,7 +360,9 @@ before each one and cannot continue without it.
    staged before step 12, because a stash-based revision refuses staged draft
    deletions.
 9. **Implementation review** by a fresh reviewer. Blocking findings return to the
-   implementer and step 8 repeats. Advisory findings go to the report.
+   implementer and step 8 repeats. A blocking finding about a test leads to step 10
+   first. Advisory findings go to the report. The reviewer also reads what the person
+   said about the code, so that the person can overrule a finding.
 10. **A test gap or a claimed test defect** goes to the test author. A fresh test
     review passes, the driver revises the lock safely, and step 8 repeats. The rules
     under "Changing locked tests" apply.

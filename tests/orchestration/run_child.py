@@ -111,6 +111,33 @@ def verdict_step(*blocking, remarks=(), gap="", **step):
     return scripted_step(result, **step)
 
 
+def code_step(files, *, gap="", claim="", **step):
+    """An implementer that writes ``files``."""
+    result = {
+        "summary": "Wrote the code",
+        "contract_gap": gap,
+        "test_claim": claim,
+        "notes": [],
+    }
+    return scripted_step(result, write=files, **step)
+
+
+def code_verdict(*blocking, tests=(), remarks=(), gap="", **step):
+    """A reviewer of the code. ``tests`` are blocking findings about tests."""
+    findings = [
+        {
+            "blocking": text not in remarks,
+            "about_tests": text in tests,
+            "location": "add_limit.py:1",
+            "problem": text,
+            "suggestion": "Change it.",
+        }
+        for text in (*blocking, *tests, *remarks)
+    ]
+    result = {"summary": "Looked at it", "contract_gap": gap, "findings": findings}
+    return scripted_step(result, **step)
+
+
 class ChildRun:
     """A run in state ``running`` with two approved children, C0 and C1 prove them."""
 

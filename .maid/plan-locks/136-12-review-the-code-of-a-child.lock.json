@@ -1,0 +1,556 @@
+{
+  "manifest_path": "manifests/136-12-review-the-code-of-a-child.manifest.yaml",
+  "manifest_hash": "sha256-contract:c3dd3ce57b793184416aa87380ea227cd9c2cdf9102dd9279fb54f32db32c4e5",
+  "test_hashes": {
+    "tests/orchestration/test_code_review.py": "sha256-pyast:v2:754080605b704ecfeab8a6512ab6b5f861ed8357b60b90f71761e7e8c8bbd9db"
+  },
+  "created_at": "2026-12-25T13:49:52.258708+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7930844be3a1305b4c2eb0cb3da6e944ffbb45d58d9ec21682919a77561d459d",
+      "prior_test_hashes": {
+        "tests/orchestration/test_code_review.py": "sha256-pyast:v2:754080605b704ecfeab8a6512ab6b5f861ed8357b60b90f71761e7e8c8bbd9db"
+      },
+      "revised_at": "2026-12-25T13:50:31.988656+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-12-review-the-code-of-a-child.manifest.yaml -> manifests/136-12-review-the-code-of-a-child.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-12-review-the-code-of-a-child.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-12-review-the-code-of-a-child.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T13:51:11.203134+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_code_review.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_code_review.py::test_remark_about_a_test_is_no_claim\nFAILED tests/orchestration/test_code_review.py::test_findings_are_not_lost_if_the_driver_dies\nFAILED tests/orchestration/test_code_review.py::test_feedback_after_a_review_makes_it_worthless_until_it_is_read\nFAILED tests/orchestration/test_code_review.py::test_gap_after_a_review_makes_it_worthless\nFAILED tests/orchestration/test_code_review.py::test_findings_of_a_review_are_recorded_for_the_next_step\nFAILED tests/orchestration/test_code_review.py::test_open_work_makes_passed_gates_worthless[found0]\nFAILED tests/orchestration/test_code_review.py::test_open_work_makes_passed_gates_worthless[found1]\nFAILED tests/orchestration/test_code_review.py::test_open_work_makes_passed_gates_worthless[found2]\nFAILED tests/orchestration/test_code_review.py::test_reviews_are_limited_until_the_person_gives_feedback[True]\nFAILED tests/orchestration/test_code_review.py::test_reviews_are_limited_until_the_person_gives_feedback[False]\nFAILED tests/orchestration/test_code_review.py::test_only_reviews_with_blocking_findings_are_counted\nFAILED tests/orchestration/test_code_review.py::test_rounds_add_up_over_new_code\nFAILED tests/orchestration/test_code_review.py::test_reviewer_gets_facts_about_the_change\nFAILED tests/orchestration/test_code_review.py::test_reviewer_knows_what_the_driver_ran_on_these_files\nFAILED tests/orchestration/test_code_review.py::test_reviewer_learns_of_criteria_and_locks_that_were_changed\nFAILED tests/orchestration/test_code_review.py::test_reviewer_may_not_change_the_code\nFAILED tests/orchestration/test_code_review.py::test_review_needs_a_running_run_without_an_open_step\nFAILED tests/orchestration/test_code_review.py::test_damaged_review_record_is_an_error\nFAILED tests/orchestration/test_code_review.py::test_prompt_and_schema_of_the_review\n29 failed, 2 passed in 36.06s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-12-review-the-code-of-a-child.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.given_up",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.given_up:of=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.problems",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.problems:kind=attribute",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.problems:of=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.problems:type=str",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.remarks",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.remarks:kind=attribute",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.remarks:of=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.remarks:type=tuple[str, ...]",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.reviewed",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.reviewed:kind=attribute",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.reviewed:of=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.reviewed:type=str",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.rounds",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.rounds:kind=attribute",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.rounds:of=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.rounds:type=int",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.slug",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.slug:kind=attribute",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.slug:of=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:attribute:CodeReviewRecord.slug:type=str",
+      "maid_runner/orchestration/code_review.py:class:CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:class:CodeReviewRecord:kind=class",
+      "maid_runner/orchestration/code_review.py:function:answer_code_review",
+      "maid_runner/orchestration/code_review.py:function:answer_code_review:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/code_review.py:function:answer_code_review:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/code_review.py:function:answer_code_review:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/code_review.py:function:answer_code_review:kind=function",
+      "maid_runner/orchestration/code_review.py:function:answer_code_review:returns=None",
+      "maid_runner/orchestration/code_review.py:function:code_reviewed",
+      "maid_runner/orchestration/code_review.py:function:code_reviewed:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/code_review.py:function:code_reviewed:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/code_review.py:function:code_reviewed:kind=function",
+      "maid_runner/orchestration/code_review.py:function:code_reviewed:returns=bool",
+      "maid_runner/orchestration/code_review.py:function:load_code_review",
+      "maid_runner/orchestration/code_review.py:function:load_code_review:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/code_review.py:function:load_code_review:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/code_review.py:function:load_code_review:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/code_review.py:function:load_code_review:kind=function",
+      "maid_runner/orchestration/code_review.py:function:load_code_review:returns=CodeReviewRecord",
+      "maid_runner/orchestration/code_review.py:function:review_code",
+      "maid_runner/orchestration/code_review.py:function:review_code:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/code_review.py:function:review_code:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/code_review.py:function:review_code:kind=function",
+      "maid_runner/orchestration/code_review.py:function:review_code:returns=bool",
+      "maid_runner/orchestration/code_review_prompts.py:attribute:CODE_REVIEW_SCHEMA",
+      "maid_runner/orchestration/code_review_prompts.py:attribute:CODE_REVIEW_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/code_review_prompts.py:attribute:CODE_REVIEW_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=changes:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=criteria:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=gates:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=revisions:type=int:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:arg=system:type=str:default=None",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:kind=function",
+      "maid_runner/orchestration/code_review_prompts.py:function:code_review_prompt:returns=str",
+      "maid_runner/orchestration/implementation.py:function:return_findings",
+      "maid_runner/orchestration/implementation.py:function:return_findings:arg=gap:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_findings:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_findings:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_findings:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_findings:arg=test_claim:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:return_findings:kind=function",
+      "maid_runner/orchestration/implementation.py:function:return_findings:returns=None",
+      "tests/orchestration/test_code_review.py:test_all_findings_of_one_review_are_settled_one_after_the_other",
+      "tests/orchestration/test_code_review.py:test_all_findings_of_one_review_are_settled_one_after_the_other:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_blocking_finding_repeats_the_gates_with_a_fresh_reviewer",
+      "tests/orchestration/test_code_review.py:test_blocking_finding_repeats_the_gates_with_a_fresh_reviewer:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_changed_code_must_be_reviewed_again",
+      "tests/orchestration/test_code_review.py:test_changed_code_must_be_reviewed_again:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_code_with_a_failing_gate_is_not_reviewed",
+      "tests/orchestration/test_code_review.py:test_code_with_a_failing_gate_is_not_reviewed:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_damaged_review_record_is_an_error",
+      "tests/orchestration/test_code_review.py:test_damaged_review_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_every_kind_of_blocking_finding_fails_the_review",
+      "tests/orchestration/test_code_review.py:test_every_kind_of_blocking_finding_fails_the_review:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_feedback_after_a_review_makes_it_worthless_until_it_is_read",
+      "tests/orchestration/test_code_review.py:test_feedback_after_a_review_makes_it_worthless_until_it_is_read:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_files_are_looked_at_again_after_every_gate_run",
+      "tests/orchestration/test_code_review.py:test_files_are_looked_at_again_after_every_gate_run:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_finding_about_a_test_waits_like_a_claim",
+      "tests/orchestration/test_code_review.py:test_finding_about_a_test_waits_like_a_claim:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_findings_are_not_lost_if_the_driver_dies",
+      "tests/orchestration/test_code_review.py:test_findings_are_not_lost_if_the_driver_dies:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_findings_of_a_review_are_recorded_for_the_next_step",
+      "tests/orchestration/test_code_review.py:test_findings_of_a_review_are_recorded_for_the_next_step:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_gap_after_a_review_makes_it_worthless",
+      "tests/orchestration/test_code_review.py:test_gap_after_a_review_makes_it_worthless:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_gap_in_the_contract_goes_to_the_planner",
+      "tests/orchestration/test_code_review.py:test_gap_in_the_contract_goes_to_the_planner:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_only_reviews_with_blocking_findings_are_counted",
+      "tests/orchestration/test_code_review.py:test_only_reviews_with_blocking_findings_are_counted:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_open_work_makes_passed_gates_worthless",
+      "tests/orchestration/test_code_review.py:test_open_work_makes_passed_gates_worthless:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_prompt_and_schema_of_the_review",
+      "tests/orchestration/test_code_review.py:test_prompt_and_schema_of_the_review:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_remark_about_a_test_is_no_claim",
+      "tests/orchestration/test_code_review.py:test_remark_about_a_test_is_no_claim:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_remark_alone_does_not_repeat_anything",
+      "tests/orchestration/test_code_review.py:test_remark_alone_does_not_repeat_anything:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_review_needs_a_running_run_without_an_open_step",
+      "tests/orchestration/test_code_review.py:test_review_needs_a_running_run_without_an_open_step:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_review_without_findings_passes_for_these_files",
+      "tests/orchestration/test_code_review.py:test_review_without_findings_passes_for_these_files:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_reviewer_gets_facts_about_the_change",
+      "tests/orchestration/test_code_review.py:test_reviewer_gets_facts_about_the_change:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_reviewer_knows_what_the_driver_ran_on_these_files",
+      "tests/orchestration/test_code_review.py:test_reviewer_knows_what_the_driver_ran_on_these_files:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_reviewer_learns_of_criteria_and_locks_that_were_changed",
+      "tests/orchestration/test_code_review.py:test_reviewer_learns_of_criteria_and_locks_that_were_changed:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_reviewer_may_not_change_the_code",
+      "tests/orchestration/test_code_review.py:test_reviewer_may_not_change_the_code:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_reviews_are_limited_until_the_person_gives_feedback",
+      "tests/orchestration/test_code_review.py:test_reviews_are_limited_until_the_person_gives_feedback:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_rounds_add_up_over_new_code",
+      "tests/orchestration/test_code_review.py:test_rounds_add_up_over_new_code:kind=test_function",
+      "tests/orchestration/test_code_review.py:test_settled_claim_starts_with_new_attempts",
+      "tests/orchestration/test_code_review.py:test_settled_claim_starts_with_new_attempts:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/code_review_prompts.py",
+        "tests/orchestration/test_code_review.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/implementation.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "tests/orchestration/run_child.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/code_review.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "CodeReviewRecord",
+              "description": "Frozen. How far the review of the code of one child is."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "of": "CodeReviewRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "rounds",
+              "of": "CodeReviewRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "reviewed",
+              "description": "Identifies the files that passed a review.",
+              "of": "CodeReviewRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "Blocking findings of the last review.",
+              "of": "CodeReviewRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "of": "CodeReviewRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "remarks",
+              "description": "Other findings of all rounds.",
+              "of": "CodeReviewRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "load_code_review",
+              "description": "The record of a child, also before its start. RunStoreError if it is corrupt.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "CodeReviewRecord"
+            },
+            {
+              "kind": "function",
+              "name": "review_code",
+              "description": "Whether a fresh review passed. If not, implement_child goes on with the findings. RunBlockedError at the limit.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "code_reviewed",
+              "description": "Whether a review passed for exactly the files that are there now.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "answer_code_review",
+              "description": "Records what the person says about the findings, which grants new rounds.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/code_review_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "CODE_REVIEW_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "code_review_prompt",
+              "description": "The packet of a review. It does not mention earlier reviews.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "changes",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "gates",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "revisions",
+                  "type": "int"
+                },
+                {
+                  "name": "system",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_code_review.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_review_without_findings_passes_for_these_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_code_must_be_reviewed_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_code_with_a_failing_gate_is_not_reviewed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_blocking_finding_repeats_the_gates_with_a_fresh_reviewer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_remark_alone_does_not_repeat_anything"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_kind_of_blocking_finding_fails_the_review"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finding_about_a_test_waits_like_a_claim"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_in_the_contract_goes_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_all_findings_of_one_review_are_settled_one_after_the_other"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_remark_about_a_test_is_no_claim"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_findings_are_not_lost_if_the_driver_dies"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_after_a_review_makes_it_worthless_until_it_is_read"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_after_a_review_makes_it_worthless"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_findings_of_a_review_are_recorded_for_the_next_step"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_open_work_makes_passed_gates_worthless"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_are_looked_at_again_after_every_gate_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_settled_claim_starts_with_new_attempts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviews_are_limited_until_the_person_gives_feedback"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_reviews_with_blocking_findings_are_counted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rounds_add_up_over_new_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_gets_facts_about_the_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_knows_what_the_driver_ran_on_these_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_learns_of_criteria_and_locks_that_were_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_may_not_change_the_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_review_needs_a_running_run_without_an_open_step"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_review_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompt_and_schema_of_the_review"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/implementation.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "return_findings",
+              "description": "Records what a review of the code found. Empty texts mean nothing.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                },
+                {
+                  "name": "test_claim",
+                  "type": "str"
+                },
+                {
+                  "name": "gap",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/agent_session.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "tests/orchestration/run_child.py",
+          "reason": "Test helper. Steps for an implementer and for a reviewer of the code."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_code_review.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_code_review.py -q",
+      "uv run maid validate manifests/136-12-review-the-code-of-a-child.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
