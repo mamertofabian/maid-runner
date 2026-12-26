@@ -36,6 +36,10 @@ the variable unset and run every test, and so do forks and callers in other repo
 add a test of this size, add it to the list and update the count in
 `tests/ci/test_full_domain_checks.py`.
 
+The list also holds the resource budget tests in
+`tests/performance/test_typescript_verification_budgets.py`. They are smaller, but they watch the
+memory of every worker process, and parallel tests can keep them from seeing a short-lived worker.
+
 ## Validation Gate
 
 Use the validation template when a pull request or push should prove that the

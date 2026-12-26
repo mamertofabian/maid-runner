@@ -1,0 +1,230 @@
+{
+  "manifest_path": "manifests/fit-repository-test-batches-on-hosted-runners.manifest.yaml",
+  "manifest_hash": "sha256-contract:329738fba861298c20a279849a4c69a6f3fe2a3618f1ebc7edd587230ea342d8",
+  "test_hashes": {
+    "tests/core/test_manifest_test_command_timeout.py": "sha256-pyast:v2:d24e93efe0be778132f7f7a7bfc400a4c1814ea4c5cc063464bc4d6cae73641a",
+    "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:8501798f605bdb208824538ad9a68ef9b138b21cef80ee435a8f9f07317a8203",
+    "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a"
+  },
+  "created_at": "2026-12-26T10:35:00.403306+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:ed90f1ac7ac43a8ed9d88db5f069bbf55fb9d9b423fd83dfcd0c6b9d6825c8d8",
+      "prior_test_hashes": {
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:ca6bb0592074dc8366c9cc8b478a070ba009ebcc4c4b90f5673dbeb85be017f9",
+        "tests/core/test_manifest_test_command_timeout.py": "sha256-pyast:v2:d24e93efe0be778132f7f7a7bfc400a4c1814ea4c5cc063464bc4d6cae73641a",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:8501798f605bdb208824538ad9a68ef9b138b21cef80ee435a8f9f07317a8203",
+        "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a"
+      },
+      "revised_at": "2026-12-26T10:40:23.468556+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fit-repository-test-batches-on-hosted-runners.manifest.yaml -> manifests/fit-repository-test-batches-on-hosted-runners.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5a13d25b94f46616d5c1e49fc04e635aabbae3b91ce60a272769dd55e97318d4",
+      "prior_test_hashes": {
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:ca6bb0592074dc8366c9cc8b478a070ba009ebcc4c4b90f5673dbeb85be017f9",
+        "tests/core/test_manifest_test_command_timeout.py": "sha256-pyast:v2:d24e93efe0be778132f7f7a7bfc400a4c1814ea4c5cc063464bc4d6cae73641a",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:8501798f605bdb208824538ad9a68ef9b138b21cef80ee435a8f9f07317a8203",
+        "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a"
+      },
+      "revised_at": "2026-12-26T10:43:32.610181+00:00",
+      "reason": "Drop the budget test file from files.read, because this contract lists its tests but does not run them (E230). Add the workflow comment to the scope.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:.github/workflows/maid-test.yml"
+        ],
+        "files_removed": [
+          "read:.github/workflows/maid-test.yml",
+          "read:tests/performance/test_typescript_verification_budgets.py"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:329738fba861298c20a279849a4c69a6f3fe2a3618f1ebc7edd587230ea342d8",
+      "prior_test_hashes": {
+        "tests/core/test_manifest_test_command_timeout.py": "sha256-pyast:v2:d24e93efe0be778132f7f7a7bfc400a4c1814ea4c5cc063464bc4d6cae73641a",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:8501798f605bdb208824538ad9a68ef9b138b21cef80ee435a8f9f07317a8203",
+        "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a"
+      },
+      "revised_at": "2026-12-26T11:09:19.680682+00:00",
+      "reason": "Recapture the red evidence with the old limit in maid_runner/core/test_runner.py. The stash leaves that file in place because its name matches test_*.py.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T11:09:27.658331+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_manifest_test_command_timeout.py tests/core/test_test_runner.py tests/ci/test_full_domain_checks.py",
+        "exit_code": 1,
+        "output_tail": "E         At index 0 diff: 600 != 1200\nE         Use -v to get more diff\n\ntests/core/test_manifest_test_command_timeout.py:99: AssertionError\n_____________________ test_every_listed_check_exists_once ______________________\n[gw2] linux -- Python 3.12.16 /home/mamertofabian/orca/workspaces/maid-runner/typescript-semantic-verification/.venv/bin/python\n\n    def test_every_listed_check_exists_once():\n        listed = (ROOT / LISTED).read_text().splitlines()\n        # A longer list hides more from Python 3.10 and 3.11, a shorter one brings\n        # back the timeouts. Change the number together with the list.\n>       assert len(listed) == 24 and listed == sorted(set(listed))\nE       AssertionError: assert (17 == 24)\nE        +  where 17 = len(['tests/cli/test_document_typescript_repair_loop.py::test_default_and_locked_disclosure_paths_follow_the_documented_co..._enforce_typescript_verification.py::test_locked_vitest_maximum_passes_examples_then_fails_and_repairs_all_pairs', ...])\n\ntests/ci/test_full_domain_checks.py:129: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_manifest_test_command_timeout.py::test_manifest_test_commands_use_release_safe_bounded_timeout\nFAILED tests/ci/test_full_domain_checks.py::test_every_listed_check_exists_once\n2 failed, 93 passed in 3.68s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/recycle-typescript-case-workers-after-64-cases.lock.json",
+      "maid_runner/core/ts_semantic_worker.cjs",
+      "manifests/recycle-typescript-case-workers-after-64-cases.manifest.yaml",
+      "tests/performance/test_typescript_verification_budgets.py",
+      "tools/check_typescript_budgets.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "extend-repository-manifest-test-timeout",
+      "path": "tests/core/test_manifest_test_command_timeout.py",
+      "predecessor_hash": "sha256-pyast:v2:907b03bfe4513c4856b5884012be5e93f61870acc25c022e49674ca32761ee3a",
+      "replacement_hash": "sha256-pyast:v2:d24e93efe0be778132f7f7a7bfc400a4c1814ea4c5cc063464bc4d6cae73641a"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/core/test_manifest_test_command_timeout.py",
+      "predecessor_hash": "sha256-pyast:v2:907b03bfe4513c4856b5884012be5e93f61870acc25c022e49674ca32761ee3a",
+      "replacement_hash": "sha256-pyast:v2:d24e93efe0be778132f7f7a7bfc400a4c1814ea4c5cc063464bc4d6cae73641a"
+    },
+    {
+      "owner": "run-full-domain-checks-in-one-ci-job",
+      "path": "tests/ci/test_full_domain_checks.py",
+      "predecessor_hash": "sha256-pyast:v2:6482de405f685fbc17bfddb98cca628b1b318d3e33e7b0b3f96517d4134d30c4",
+      "replacement_hash": "sha256-pyast:v2:8501798f605bdb208824538ad9a68ef9b138b21cef80ee435a8f9f07317a8203"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once",
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once:kind=test_function",
+      "tests/core/test_manifest_test_command_timeout.py:test_manifest_test_commands_use_release_safe_bounded_timeout",
+      "tests/core/test_manifest_test_command_timeout.py:test_manifest_test_commands_use_release_safe_bounded_timeout:arg=monkeypatch:type=pytest.MonkeyPatch:default=None",
+      "tests/core/test_manifest_test_command_timeout.py:test_manifest_test_commands_use_release_safe_bounded_timeout:arg=tmp_path:type=Path:default=None",
+      "tests/core/test_manifest_test_command_timeout.py:test_manifest_test_commands_use_release_safe_bounded_timeout:kind=test_function",
+      "tests/core/test_manifest_test_command_timeout.py:test_manifest_test_commands_use_release_safe_bounded_timeout:returns=None"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "tests/ci/test_full_domain_checks.py",
+        "tests/core/test_manifest_test_command_timeout.py"
+      ],
+      "read": [
+        "tests/conftest.py"
+      ],
+      "scope": [
+        ".github/workflows/maid-test.yml",
+        "docs/epic-135-handoff.md",
+        "docs/github-actions.md",
+        "maid_runner/core/test_runner.py",
+        "tests/support/full_domain_tests.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "tests/core/test_manifest_test_command_timeout.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_manifest_test_commands_use_release_safe_bounded_timeout",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "monkeypatch",
+                  "type": "pytest.MonkeyPatch"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/ci/test_full_domain_checks.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_every_listed_check_exists_once"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/conftest.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/test_runner.py",
+          "reason": "The private bound for manifest test commands is defined here."
+        },
+        {
+          "path": "tests/support/full_domain_tests.txt",
+          "reason": "List the seven budget tests for the separate job."
+        },
+        {
+          "path": "docs/github-actions.md",
+          "reason": "Explain why the budget tests are listed."
+        },
+        {
+          "path": ".github/workflows/maid-test.yml",
+          "reason": "Name both kinds of listed tests in the comment of the step."
+        },
+        {
+          "path": "docs/epic-135-handoff.md",
+          "reason": "Name the new limit among the load-sensitive limits."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "extend-repository-manifest-test-timeout",
+        "path": "tests/core/test_manifest_test_command_timeout.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/core/test_manifest_test_command_timeout.py"
+      },
+      {
+        "owner": "run-full-domain-checks-in-one-ci-job",
+        "path": "tests/ci/test_full_domain_checks.py"
+      }
+    ],
+    "test_files": [
+      "tests/ci/test_full_domain_checks.py",
+      "tests/core/test_manifest_test_command_timeout.py",
+      "tests/core/test_test_runner.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_manifest_test_command_timeout.py tests/core/test_test_runner.py tests/ci/test_full_domain_checks.py"
+    ],
+    "acceptance_commands": []
+  }
+}

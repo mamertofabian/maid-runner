@@ -96,7 +96,7 @@ validate:
     result = run_tests(manifest_dir="manifests", project_root=tmp_path, jobs=1)
 
     assert result.success is True
-    assert observed_timeouts == [600]
+    assert observed_timeouts == [1200]
     assert len(observed_commands) == 1
     assert "tests/test_app.py" in observed_commands[0]
     assert "tests/test_other.py" in observed_commands[0]

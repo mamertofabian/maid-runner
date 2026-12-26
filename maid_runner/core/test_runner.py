@@ -48,7 +48,7 @@ from maid_runner.core.result import (
 from maid_runner.core.types import Manifest, TestStream
 
 
-_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS = 600
+_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS = 1200
 
 
 def _is_python_command(cmd: str) -> bool:

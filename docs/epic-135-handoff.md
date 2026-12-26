@@ -79,7 +79,7 @@ amounts, and the comparison tool fails anything above them:
   workloads have no baseline on arm64, because `1b9b29d4` pins x64 packages
   only.
 * Several limits are sensitive to load: 30 s for a verification worker, 300 s
-  for a knockout command and 600 s for a `maid test` command.
+  for a knockout command and 1,200 s for a `maid test` command.
   `.maidrc.yaml` allows eight knockout jobs, which can overload a machine with
   fewer cores.
 

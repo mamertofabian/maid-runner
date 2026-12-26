@@ -165,7 +165,8 @@ jobs:
       - name: Sync maid-runner packaged agent payloads
         run: uv run python scripts/sync_claude_files.py
 
-      # One at a time. Each check needs all four cores to meet its 30 second limit.
+      # One at a time. A full-size check needs all four cores to meet its 30 second
+      # limit, and the resource budget tests need a quiet machine.
       - name: Run the listed checks
         run: |
           set -o pipefail

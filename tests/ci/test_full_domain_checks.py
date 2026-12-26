@@ -126,7 +126,11 @@ def test_every_listed_check_exists_once():
     listed = (ROOT / LISTED).read_text().splitlines()
     # A longer list hides more from Python 3.10 and 3.11, a shorter one brings
     # back the timeouts. Change the number together with the list.
-    assert len(listed) == 17 and listed == sorted(set(listed))
+    assert len(listed) == 24 and listed == sorted(set(listed))
+    # The resource monitor misses short-lived workers beside parallel tests.
+    budgets = "tests/performance/test_typescript_verification_budgets.py"
+    names = re.findall(r"^def (test_\w+)\(", (ROOT / budgets).read_text(), re.M)
+    assert {f"{budgets}::{name}" for name in names} <= set(listed)
 
     result = _pytest(ROOT, "-q", "--collect-only", f"@{LISTED}")
 
