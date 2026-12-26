@@ -180,12 +180,16 @@ def test_one_required_job_runs_the_checks_that_the_other_jobs_skip():
     assert job["env"] == {"UV_LINK_MODE": "copy", "UV_PYTHON": "3.12"}
     [python] = [s for s in job["steps"] if "setup-python" in s.get("uses", "")]
     assert python["with"]["python-version"] == "3.12"
+    # The runner's own Node 24 needs far more processor time for each case.
+    [node] = [s for s in job["steps"] if "setup-node" in s.get("uses", "")]
+    assert node["with"] == {"node-version": "26"}
+    assert set(node) == {"name", "uses", "with"}
     step = _run_listed_step()
     # One at a time: two of these checks need more than four cores together.
     assert step["run"].count("pytest") == 1 and COMMAND in step["run"]
     assert "if" not in step and "continue-on-error" not in step
     runs = [step.get("run", "") for step in job["steps"]]
-    assert runs.index("npm ci") < runs.index(step["run"])
+    assert job["steps"].index(node) < runs.index("npm ci") < runs.index(step["run"])
 
     # The caller is already part of the CI gate and of the release gate.
     caller = _job("publish.yml", "maid-tests")

@@ -40,6 +40,10 @@ The list also holds the resource budget tests in
 `tests/performance/test_typescript_verification_budgets.py`. They are smaller, but they watch the
 memory of every worker process, and parallel tests can keep them from seeing a short-lived worker.
 
+This job installs Node 26, the version that [semantic verification](semantic-verification.md) is
+measured with. The older Node of the hosted runner needs much more processor time for each case. The
+other jobs keep the runner's Node.
+
 ## Validation Gate
 
 Use the validation template when a pull request or push should prove that the
