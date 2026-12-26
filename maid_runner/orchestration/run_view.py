@@ -16,6 +16,7 @@ from typing import Any
 from maid_runner.orchestration.approval import Approval, plan_to_data
 from maid_runner.orchestration.driver_commands import DriverSettings, maid_command
 from maid_runner.orchestration.hardening import waiting_child
+from maid_runner.orchestration.locked_tests import waiting_tests
 from maid_runner.orchestration.planning import load_planning
 from maid_runner.orchestration.run_control import (
     RunControlError,
@@ -152,6 +153,8 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
         )
     if position.stop is StopReason.UNPROVEN_CRITERION:
         data["detail"] = _unproven(store, run_id)
+    if position.stop is StopReason.WEAKER_TEST:
+        data["detail"] = _weaker(store, run_id)
     data["next"] = _next_steps(run_id, data, position.block)
     return data
 
@@ -390,6 +393,26 @@ def _unproven(store: RunStore, run_id: str) -> str:
         [
             f"These criteria of {child.slug} have no test. Accepting leaves them "
             "unproven. Rejecting with feedback sends them back to the test author.",
+            *lines,
+        ]
+    )
+
+
+def _weaker(store: RunStore, run_id: str) -> str:
+    child = waiting_tests(store, run_id)
+    lines = []
+    for item in child.changes:
+        if item.kind.is_weaker:
+            # One line, so that it cannot look like another change.
+            reason = " ".join(item.reason.split())
+            lines.append(f"- {item.path} ({item.kind.value}): {reason}")
+            lines += [f"    {line}" for line in item.difference.splitlines()[1:]]
+    return "\n".join(
+        [
+            f"These locked tests of {child.slug} became weaker or are gone. Accepting "
+            "permits that. Rejecting with feedback brings all of its locked tests back, "
+            "and the implementer goes on.",
+            f"Their author says: {' '.join(child.summary.split())}",
             *lines,
         ]
     )

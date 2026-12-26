@@ -138,6 +138,39 @@ def code_verdict(*blocking, tests=(), remarks=(), gap="", **step):
     return scripted_step(result, **step)
 
 
+def change_step(files=None, *, right="", links=None, unproven=(), gap="", **step):
+    """A test author that answers a claim, with new ``files`` or a reason."""
+    result = {**answer(*unproven, links=links, gap=gap), "tests_are_right": right}
+    return scripted_step(result, write=files or {}, **step)
+
+
+def change_verdict(
+    *kinds, blocking=(), remarks=(), gap="", numbers=None, rest="equivalent", **step
+):
+    """A reviewer that classifies the first differences as ``kinds``, others as ``rest``."""
+    if numbers is None:
+        numbers = range(1, 10)
+        kinds = (*kinds, *([rest] if rest else []) * (9 - len(kinds)))
+    result = {
+        "summary": "Compared them",
+        "contract_gap": gap,
+        "findings": [
+            {
+                "blocking": text in blocking,
+                "location": TEST,
+                "problem": text,
+                "suggestion": "Change it.",
+            }
+            for text in (*blocking, *remarks)
+        ],
+        "changes": [
+            {"number": number, "kind": kind, "reason": f"It is {kind}"}
+            for number, kind in zip(numbers, kinds)
+        ],
+    }
+    return scripted_step(result, **step)
+
+
 class ChildRun:
     """A run in state ``running`` with two approved children, C0 and C1 prove them."""
 

@@ -279,11 +279,13 @@ current child continues afterwards.
 Stashing the implementation makes almost any test fail, so fresh red evidence does not
 show that a changed test is still as strong. For every test change after the lock:
 
-- The test reviewer receives the difference from the locked version and classifies each
-  change as added, tightened, equivalent, weakened or removed. The reviewer is not told
-  which role asked for it.
-- The driver separately lists removed tests, and treats an unclassified change as
-  weakened.
+- The test author decides from the manifest whether the claim is right. If the tests are
+  right, the implementer reads why, and nothing is locked again.
+- The test reviewer receives the numbered differences from the locked tests and manifest and
+  classifies each one as added, tightened, equivalent, weakened or removed. The reviewer
+  is told neither the claim nor which role made it.
+- The driver separately lists declared tests, proofs of criteria and validation commands
+  that are gone, and treats an unclassified difference as weakened.
 - A weakened or removed test stops the run in `awaiting_person` with the difference and
   the reason. No reviewer can approve it.
 - Every change after the lock appears in the report.

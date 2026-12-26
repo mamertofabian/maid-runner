@@ -1,0 +1,573 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let a run change the locked tests of a child, and ask the person before one gets weaker
+type: feature
+created: '2026-12-25T15:38:18Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - plan-lock
+  - review
+description: |
+  Child 136-12b of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by step 10 of "One
+  child, step by step" and "Changing locked tests" in docs/plans/orchestrated-maid-runs.md. Nothing calls
+  change_locked_tests yet; 136-15 runs the children.
+
+  change_locked_tests settles one open claim that a test is wrong or missing. The implementer or a review of the code left
+  it in the record of the implementation. Without a claim it does nothing.
+  1. The test author gets the claim in its own session. It decides from the manifest whether the claim is right. It may
+     write only the promoted manifest and the tests of the approved contract.
+  2. If it says that the tests are right and changed nothing, the implementer reads why, and the lock stays.
+  3. Otherwise the driver checks the answer, maid validate in behavioral mode and the project checks, as before the first
+     lock. A material change of the manifest, or a gap that the author or the reviewer reports, leads to drafting. The
+     claim stays open then.
+  4. A fresh reviewer gets the numbered differences from the locked tests and the locked manifest, and classifies each one
+     as added, tightened, equivalent, weakened or removed. It also gets the proofs before and after, what failing project checks print, and
+     what the person said about the tests. It learns neither the claim nor who asked. A difference without a classification
+     counts as weakened, and of two classifications the weaker one counts.
+  5. The driver itself adds a removed test for each name that is gone, if the locked manifest declared it or it proved a
+     criterion, and for each criterion that lost its test without the consent of the person. A
+     validation command that the manifest does not run any more is removed too, and a test that it does not declare any more
+     counts as weakened.
+  6. If anything is weakened or removed, the run waits for the person with weaker_test. maid run status shows these
+     differences with their reasons, and what the author says. maid run accept permits them for exactly these files and
+     this answer of the author. maid run reject writes the
+     manifest and the tests back as they were locked, and the implementer reads the feedback. The next author and reviewer
+     of these tests read it too, also after an interruption. Like all feedback it grants new rounds.
+  7. revise_lock locks the tests again. The proofs of the criteria are updated, and all changes are kept for the report.
+  Then the implementer goes on. If a review also found problems in the code, they are its next work. Otherwise the gates
+  judge the code as it is first.
+
+  Later drafts and the epic may have changed with an approved contract. approved_drafts names the ones that are as approved,
+  and they do not count as foreign changes.
+
+  Limits work as before the first lock. rounds counts reviews and claims that were turned down, over all claims, so the
+  same claim cannot come back forever. Only feedback of the person (tell_locked_tests) grants new rounds, and the
+  reviewer reads it too. Limits that one claim reached do not block another one, except that of the rounds.
+
+  The outcome of a claim is stored before the implementer gets it, so a driver that dies at the end loses nothing.
+
+  Limits.
+  - A difference is a block of changed lines. A block that holds a stronger and a weaker change counts as the reviewer
+    classifies it as a whole.
+  - A renamed test counts as removed, so the person is asked.
+  - New evidence only shows that the tests fail without the code. The classification judges their strength.
+  - The driver looks for the name of a test in its file. A name that is left in a comment is found, too. Then the reviewer
+    and maid validate must notice that the test is gone.
+  - Feedback on the tests stays valid for later claims about the same child.
+  - If the driver dies while it closes a claim, and the implementer then reports the same claim in the same words, the
+    claim is closed once more without asking the author. It has to be reported again.
+  - Test files that the approved contract does not name cannot be created here.
+temptations:
+- risk: Show the claim to the reviewer, so that it understands the change.
+  instead: Show only the differences, the manifest and the criteria. The reviewer judges the tests, not the request.
+- risk: Find weaker tests by reading the code of the tests in the driver.
+  instead: Let the reviewer classify every numbered difference and check only names in the driver. AGENTS.md rules out growing analyzers.
+- risk: Treat fresh red evidence as proof that a changed test is as strong as before.
+  instead: Ask the person for every difference that is weakened, removed or not classified.
+- risk: Let the test author fit a test to what the code does.
+  instead: Tell it to decide from the manifest, and let a reviewer judge the tests by the manifest again.
+files:
+  create:
+  - path: maid_runner/orchestration/locked_tests.py
+    artifacts:
+    - kind: class
+      name: ChangeKind
+      bases:
+      - str
+      - Enum
+      description: What a difference does to the strength of the locked tests.
+    - kind: attribute
+      name: ADDED
+      of: ChangeKind
+      type: str
+    - kind: attribute
+      name: TIGHTENED
+      of: ChangeKind
+      type: str
+    - kind: attribute
+      name: EQUIVALENT
+      of: ChangeKind
+      type: str
+    - kind: attribute
+      name: WEAKENED
+      of: ChangeKind
+      type: str
+    - kind: attribute
+      name: REMOVED
+      of: ChangeKind
+      type: str
+    - kind: attribute
+      name: is_weaker
+      of: ChangeKind
+      type: bool
+      description: Property. Whether only the person can permit it.
+    - kind: class
+      name: ChangedTest
+      description: Frozen. One difference from the locked tests, or a criterion that lost its test.
+    - kind: attribute
+      name: path
+      of: ChangedTest
+      type: str
+    - kind: attribute
+      name: kind
+      of: ChangedTest
+      type: ChangeKind
+    - kind: attribute
+      name: reason
+      of: ChangedTest
+      type: str
+    - kind: attribute
+      name: difference
+      of: ChangedTest
+      type: str
+    - kind: class
+      name: LockedTestsRecord
+      description: Frozen. How far the change of the locked tests of one child is.
+    - kind: attribute
+      name: slug
+      of: LockedTestsRecord
+      type: str
+    - kind: attribute
+      name: wanted
+      of: LockedTestsRecord
+      type: str
+      description: The claim that is open, or empty.
+    - kind: attribute
+      name: session
+      of: LockedTestsRecord
+      type: str | None
+    - kind: attribute
+      name: asked
+      of: LockedTestsRecord
+      type: bool
+    - kind: attribute
+      name: links
+      of: LockedTestsRecord
+      type: tuple[CriterionLink, ...]
+    - kind: attribute
+      name: unproven
+      of: LockedTestsRecord
+      type: tuple[UnprovenCriterion, ...]
+    - kind: attribute
+      name: right
+      of: LockedTestsRecord
+      type: str
+      description: Why the author finds the tests right, or empty.
+    - kind: attribute
+      name: summary
+      of: LockedTestsRecord
+      type: str
+      description: What the author says about its answer.
+    - kind: attribute
+      name: feedback
+      of: LockedTestsRecord
+      type: tuple[str, ...]
+    - kind: attribute
+      name: delivered
+      of: LockedTestsRecord
+      type: int
+    - kind: attribute
+      name: problems
+      of: LockedTestsRecord
+      type: str
+    - kind: attribute
+      name: failure
+      of: LockedTestsRecord
+      type: str
+    - kind: attribute
+      name: checks_told
+      of: LockedTestsRecord
+      type: bool
+    - kind: attribute
+      name: attempts
+      of: LockedTestsRecord
+      type: int
+    - kind: attribute
+      name: rounds
+      of: LockedTestsRecord
+      type: int
+    - kind: attribute
+      name: reviewed
+      of: LockedTestsRecord
+      type: str
+      description: Identifies the manifest and tests that were reviewed.
+    - kind: attribute
+      name: changes
+      of: LockedTestsRecord
+      type: tuple[ChangedTest, ...]
+      description: What the last review classified.
+    - kind: attribute
+      name: accepted
+      of: LockedTestsRecord
+      type: str
+      description: Identifies the files whose weaker tests the person permitted.
+    - kind: attribute
+      name: closing
+      of: LockedTestsRecord
+      type: str | None
+      description: What the implementer is told at the end. Unless it is None, only that is left to do.
+    - kind: attribute
+      name: locking
+      of: LockedTestsRecord
+      type: bool
+      description: Whether the new lock was started. Then it is only finished, whatever comes first.
+    - kind: attribute
+      name: refused
+      of: LockedTestsRecord
+      type: str
+      description: Feedback of a rejection whose tests are not restored yet.
+    - kind: attribute
+      name: given_up
+      of: LockedTestsRecord
+      type: BlockReason | None
+    - kind: attribute
+      name: settled
+      of: LockedTestsRecord
+      type: tuple[ChangedTest, ...]
+      description: All changes that were locked, for the report.
+    - kind: attribute
+      name: remarks
+      of: LockedTestsRecord
+      type: tuple[str, ...]
+    - kind: function
+      name: load_locked_tests
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: LockedTestsRecord
+      description: The record of a child. RunStoreError if it is corrupt.
+    - kind: function
+      name: waiting_tests
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: LockedTestsRecord
+      description: The record as it was when the run stopped for a weaker test. ValueError if it does not wait.
+    - kind: function
+      name: change_locked_tests
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RunPosition
+      description: Settles the open claim about a test. RunBlockedError or RunStoppedError otherwise.
+    - kind: function
+      name: tell_locked_tests
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: feedback
+        type: str
+      returns: None
+      description: Records feedback of the person on a change that is stuck, which grants new rounds.
+    - kind: function
+      name: decide_weaker_tests
+      args:
+      - name: owner
+        type: RunOwner
+      - name: feedback
+        type: str | None
+        default: None
+      returns: None
+      description: Permits the weaker tests that the run stopped for, or refuses them with feedback.
+  - path: maid_runner/orchestration/locked_tests_prompts.py
+    artifacts:
+    - kind: attribute
+      name: CHANGE_SCHEMA
+      type: dict[str, Any]
+    - kind: attribute
+      name: CHANGE_REVIEW_SCHEMA
+      type: dict[str, Any]
+    - kind: function
+      name: change_prompt
+      args:
+      - name: skills
+        type: str
+      - name: manifest
+        type: str
+      - name: files
+        type: Iterable[str]
+      - name: criteria
+        type: Mapping[str, str]
+      - name: planned
+        type: Iterable[str]
+      - name: answer
+        type: Mapping[str, Any]
+      - name: claim
+        type: str
+      returns: str
+      description: The prompt of a test author for one claim.
+    - kind: function
+      name: change_message
+      args:
+      - name: feedback
+        type: Iterable[str]
+      - name: problems
+        type: str
+      returns: str
+      description: What the test author is told next about the same claim.
+    - kind: function
+      name: change_review_prompt
+      args:
+      - name: skills
+        type: str
+      - name: manifest
+        type: str
+      - name: tests
+        type: Iterable[str]
+      - name: criteria
+        type: Mapping[str, str]
+      - name: planned
+        type: Iterable[str]
+      - name: answer
+        type: Mapping[str, Any]
+      - name: differences
+        type: Iterable[str]
+      returns: str
+      description: The prompt of a review of changed tests, without the claim and earlier findings.
+  - path: tests/orchestration/test_changed_tests.py
+    artifacts:
+    - kind: test_function
+      name: test_claim_leads_to_a_new_lock_with_the_installed_maid
+    - kind: test_function
+      name: test_later_steps_go_on_with_the_changed_tests
+    - kind: test_function
+      name: test_without_a_claim_there_is_nothing_to_do
+    - kind: test_function
+      name: test_findings_about_the_code_wait_until_the_tests_are_settled
+    - kind: test_function
+      name: test_change_that_is_not_weaker_needs_no_person
+    - kind: test_function
+      name: test_claim_that_is_wrong_goes_back_to_the_implementer
+    - kind: test_function
+      name: test_same_claim_again_and_again_needs_the_person
+    - kind: test_function
+      name: test_wrong_answer_goes_back_to_the_author
+    - kind: test_function
+      name: test_same_wrong_answer_twice_stops
+    - kind: test_function
+      name: test_attempts_are_limited
+    - kind: test_function
+      name: test_limits_of_one_claim_do_not_block_another
+    - kind: test_function
+      name: test_weaker_test_is_locked_only_after_the_person_accepts
+    - kind: test_function
+      name: test_permission_holds_only_for_the_files_that_the_person_saw
+    - kind: test_function
+      name: test_permission_holds_only_for_the_manifest_that_the_person_saw
+    - kind: test_function
+      name: test_permission_ends_when_the_author_answers_again
+    - kind: test_function
+      name: test_changes_end_with_the_next_answer_also_if_that_is_a_gap
+    - kind: test_function
+      name: test_change_that_was_never_locked_is_not_reported
+    - kind: test_function
+      name: test_test_that_is_not_declared_any_more_counts_as_weaker
+    - kind: test_function
+      name: test_command_that_is_gone_counts_as_removed
+    - kind: test_function
+      name: test_change_that_an_interrupted_claim_did_not_lock_is_not_reported
+    - kind: test_function
+      name: test_refused_change_keeps_the_findings_about_the_code
+    - kind: test_function
+      name: test_refused_change_brings_the_locked_tests_back
+    - kind: test_function
+      name: test_difference_without_a_classification_counts_as_weaker
+    - kind: test_function
+      name: test_weakest_of_two_classifications_counts
+    - kind: test_function
+      name: test_test_that_is_gone_counts_as_removed_whatever_the_reviewer_says
+    - kind: test_function
+      name: test_test_is_gone_with_its_name_or_its_file
+    - kind: test_function
+      name: test_locked_test_is_known_by_the_manifest_or_by_a_criterion
+    - kind: test_function
+      name: test_criterion_that_lost_its_test_needs_the_person
+    - kind: test_function
+      name: test_every_separate_difference_is_classified
+    - kind: test_function
+      name: test_finding_goes_back_to_the_author_and_to_a_fresh_reviewer
+    - kind: test_function
+      name: test_reviews_are_limited
+    - kind: test_function
+      name: test_feedback_from_before_the_lock_is_still_known
+    - kind: test_function
+      name: test_reviewer_does_not_learn_who_asked_or_why
+    - kind: test_function
+      name: test_gap_in_the_contract_goes_to_the_planner
+    - kind: test_function
+      name: test_change_of_the_contract_is_no_change_of_a_test
+    - kind: test_function
+      name: test_failing_validation_goes_back_to_the_author
+    - kind: test_function
+      name: test_failing_project_check_is_told_once
+    - kind: test_function
+      name: test_check_that_changes_the_tests_is_followed_by_a_new_look
+    - kind: test_function
+      name: test_foreign_file_blocks
+    - kind: test_function
+      name: test_changed_draft_is_known_only_as_it_was_approved
+    - kind: test_function
+      name: test_author_may_not_change_the_code
+    - kind: test_function
+      name: test_lock_without_evidence_needs_the_person
+    - kind: test_function
+      name: test_new_session_gets_the_whole_task
+    - kind: test_function
+      name: test_lost_session_is_replaced
+    - kind: test_function
+      name: test_interrupted_end_is_finished_later
+    - kind: test_function
+      name: test_new_lock_is_reported_although_the_person_or_a_review_speaks_first
+    - kind: test_function
+      name: test_feedback_before_the_new_lock_is_heard_first
+    - kind: test_function
+      name: test_interrupted_end_is_not_mixed_with_the_next_claim
+    - kind: test_function
+      name: test_interrupted_rejection_is_finished_later
+    - kind: test_function
+      name: test_rejection_holds_if_another_claim_has_come
+    - kind: test_function
+      name: test_work_needs_a_running_run_without_an_open_step
+    - kind: test_function
+      name: test_damaged_record_is_an_error
+    - kind: test_function
+      name: test_person_reads_what_became_weaker_and_why
+    - kind: test_function
+      name: test_person_decides_with_the_commands_of_a_run
+    - kind: test_function
+      name: test_prompts_and_schemas_of_changed_tests
+    - kind: test_function
+      name: test_record_of_the_first_tests_can_be_stored_again
+    - kind: test_function
+      name: test_finding_of_a_code_review_leads_to_a_changed_test
+  edit:
+  - path: maid_runner/orchestration/child_contract.py
+    artifacts:
+    - kind: function
+      name: approved_drafts
+      args:
+      - name: context
+        type: RunContext
+      returns: frozenset[str]
+      description: The changed drafts of the run, with its epic, that are as the person approved them.
+  - path: maid_runner/orchestration/hardening.py
+    artifacts:
+    - kind: function
+      name: save_hardening
+      args:
+      - name: owner
+        type: RunOwner
+      - name: record
+        type: HardeningRecord
+      returns: None
+      description: Stores the record of a child, for example with the proofs of changed tests.
+  scope:
+  - path: maid_runner/orchestration/run_control.py
+    reason: accept_run and reject_run also decide on a weaker test. No signature changes.
+  - path: maid_runner/orchestration/run_view.py
+    reason: The status shows which tests became weaker and why. No signature changes.
+  - path: tests/orchestration/run_child.py
+    reason: Test helper. Steps for a test author that answers a claim and for a reviewer that classifies.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/agent_contract.py
+  - maid_runner/orchestration/child_lock.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/driver_commands.py
+  - maid_runner/orchestration/hardening_prompts.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/lock_revision.py
+  - maid_runner/orchestration/planning_prompts.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_changed_tests.py -q
+- uv run maid validate manifests/136-12b-change-locked-tests.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-25T16:01:15Z'
+  summary: When the implementer reports a wrong locked test, the driver gives the claim to the test author, checks the changed tests, has them reviewed and locks them again. A change that asks less than the locked tests waits for the person, who accepts it or has the locked tests written back.
+  rationale: Neither the implementer nor the test author may weaken a locked contract alone. The driver adds removed tests, removed commands and criteria without a test itself, whatever the reviewer reports, and binds the permission of the person to the digest of the manifest and the tests.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: A step that can be killed inside must store that it began before it acts. Without that, feedback that arrived first made the driver report a new lock as if nothing had been changed.
+    tags:
+    - orchestration
+    - recovery
+    paths:
+    - maid_runner/orchestration/locked_tests.py
+  - lesson_type: contract
+    summary: A permission belongs to the exact files the person saw. Bind it to their digest, and clear it with every new answer.
+    tags:
+    - orchestration
+    - approval
+    paths:
+    - maid_runner/orchestration/locked_tests.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: Four reviews asked for changes. The last one found that a new lock was reported wrongly when the driver was killed while it locked and feedback was handled first. The record now says that locking began, and the next call finishes it before anything else.
+  - source: implementation_review
+    severity: ready
+    summary: The fifth review found no way to lock weaker or removed tests without the person.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: the mark that locking began stays after a failure, so a byte-exact manual return to the locked text is reported as a new lock, although the lock did not change. Feedback of a rejection can reach the implementer twice after a kill. Status names only the weaker differences and not the number of the others.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_changed_tests.py
+    - -q
+    status: passed
+    summary: 74 passed. Red evidence at lock revision 2 is 55 failed and 19 errors.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run for 136-12, 136-12a and 136-12b together. A deep verify was started twice and never finished. The first stopped at the knockout stage, because files were shared by hard links. The second was ended for its run time. One deep verify follows at the end of the milestone.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with 136-12 and 136-12a.

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Mapping
+from contextlib import suppress
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -20,6 +21,7 @@ from maid_runner.orchestration.approval import (
 from maid_runner.orchestration.child_lock import child_files
 from maid_runner.orchestration.contract_comparison import (
     ChildContext,
+    ContractError,
     compare_contracts,
     new_test_files,
     read_contract,
@@ -104,6 +106,26 @@ def contract_changes(
         for name in unapproved_test_edits(child.contract, changed, comparison)
     ]
     return (*changes, *tests)
+
+
+def approved_drafts(context: RunContext) -> frozenset[str]:
+    """Return the changed drafts of the run, with its epic, that are as approved.
+
+    A changed contract can change them too, and they are not committed at once.
+    """
+    approval, top = _approval(context), context.workspace.path
+    epic = (approval.epic,) if approval.epic else ()
+    contracts = {
+        item.draft_path: item.contract for item in (*approval.contracts, *epic)
+    }
+    found = set()
+    for path in contracts.keys() & uncommitted_files(top).keys():
+        place = top / path
+        with suppress(ContractError):
+            regular = place.is_file() and not place.is_symlink()
+            if regular and read_contract(place) == contracts[path]:
+                found.add(path)
+    return frozenset(found)
 
 
 def files_digest(context: RunContext) -> str:

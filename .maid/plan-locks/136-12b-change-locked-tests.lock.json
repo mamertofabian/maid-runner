@@ -1,0 +1,1163 @@
+{
+  "manifest_path": "manifests/136-12b-change-locked-tests.manifest.yaml",
+  "manifest_hash": "sha256-contract:37bcf02e8798c55c12ad812ff50302b250c2b2d4d13ca0f6bc07dcebe1dbf095",
+  "test_hashes": {
+    "tests/orchestration/test_changed_tests.py": "sha256-pyast:v2:84291e13bfc024cf410b50e52424bc1cc9cdf037beeb937b8193559c555f9c56"
+  },
+  "created_at": "2026-12-25T15:37:00.191392+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:0a45bd099ea78b2f34a6b8dae7e3b7d6d16d3befd53fabf7e90d625f073e3fa1",
+      "prior_test_hashes": {
+        "tests/orchestration/test_changed_tests.py": "sha256-pyast:v2:84291e13bfc024cf410b50e52424bc1cc9cdf037beeb937b8193559c555f9c56"
+      },
+      "revised_at": "2026-12-25T15:38:18.817955+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-12b-change-locked-tests.manifest.yaml -> manifests/136-12b-change-locked-tests.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-12b-change-locked-tests.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-12b-change-locked-tests.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T15:39:21.405267+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_changed_tests.py -q",
+        "exit_code": 1,
+        "output_tail": "ERROR tests/orchestration/test_changed_tests.py::test_weaker_test_is_locked_only_after_the_person_accepts\nERROR tests/orchestration/test_changed_tests.py::test_permission_holds_only_for_the_files_that_the_person_saw\nERROR tests/orchestration/test_changed_tests.py::test_permission_holds_only_for_the_manifest_that_the_person_saw\nERROR tests/orchestration/test_changed_tests.py::test_permission_ends_when_the_author_answers_again\nERROR tests/orchestration/test_changed_tests.py::test_changes_end_with_the_next_answer_also_if_that_is_a_gap\nERROR tests/orchestration/test_changed_tests.py::test_change_that_an_interrupted_claim_did_not_lock_is_not_reported\nERROR tests/orchestration/test_changed_tests.py::test_refused_change_keeps_the_findings_about_the_code\nERROR tests/orchestration/test_changed_tests.py::test_refused_change_brings_the_locked_tests_back\nERROR tests/orchestration/test_changed_tests.py::test_new_lock_is_reported_although_the_person_or_a_review_speaks_first[False]\nERROR tests/orchestration/test_changed_tests.py::test_new_lock_is_reported_although_the_person_or_a_review_speaks_first[True]\nERROR tests/orchestration/test_changed_tests.py::test_feedback_before_the_new_lock_is_heard_first\nERROR tests/orchestration/test_changed_tests.py::test_interrupted_end_is_not_mixed_with_the_next_claim[True]\nERROR tests/orchestration/test_changed_tests.py::test_interrupted_end_is_not_mixed_with_the_next_claim[False]\nERROR tests/orchestration/test_changed_tests.py::test_interrupted_rejection_is_finished_later[tell_implementer]\nERROR tests/orchestration/test_changed_tests.py::test_interrupted_rejection_is_finished_later[return_to_implementer]\nERROR tests/orchestration/test_changed_tests.py::test_rejection_holds_if_another_claim_has_come\nERROR tests/orchestration/test_changed_tests.py::test_person_reads_what_became_weaker_and_why\nERROR tests/orchestration/test_changed_tests.py::test_person_decides_with_the_commands_of_a_run[True]\nERROR tests/orchestration/test_changed_tests.py::test_person_decides_with_the_commands_of_a_run[False]\n55 failed, 19 errors in 59.41s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-12b-change-locked-tests.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_contract.py:function:approved_drafts",
+      "maid_runner/orchestration/child_contract.py:function:approved_drafts:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:approved_drafts:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:approved_drafts:returns=frozenset[str]",
+      "maid_runner/orchestration/hardening.py:function:save_hardening",
+      "maid_runner/orchestration/hardening.py:function:save_hardening:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/hardening.py:function:save_hardening:arg=record:type=HardeningRecord:default=None",
+      "maid_runner/orchestration/hardening.py:function:save_hardening:kind=function",
+      "maid_runner/orchestration/hardening.py:function:save_hardening:returns=None",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.ADDED",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.ADDED:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.ADDED:of=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.ADDED:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.EQUIVALENT",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.EQUIVALENT:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.EQUIVALENT:of=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.EQUIVALENT:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.REMOVED",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.REMOVED:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.REMOVED:of=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.REMOVED:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.TIGHTENED",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.TIGHTENED:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.TIGHTENED:of=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.TIGHTENED:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.WEAKENED",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.WEAKENED:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.WEAKENED:of=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.WEAKENED:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.is_weaker",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.is_weaker:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.is_weaker:of=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangeKind.is_weaker:type=bool",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.difference",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.difference:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.difference:of=ChangedTest",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.difference:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.kind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.kind:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.kind:of=ChangedTest",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.kind:type=ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.path",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.path:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.path:of=ChangedTest",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.path:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.reason",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.reason:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.reason:of=ChangedTest",
+      "maid_runner/orchestration/locked_tests.py:attribute:ChangedTest.reason:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.accepted",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.accepted:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.accepted:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.accepted:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.asked",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.asked:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.asked:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.asked:type=bool",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.attempts",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.attempts:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.attempts:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.attempts:type=int",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.changes",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.changes:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.changes:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.changes:type=tuple[ChangedTest, ...]",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.checks_told",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.checks_told:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.checks_told:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.checks_told:type=bool",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.closing",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.closing:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.closing:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.closing:type=str | None",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.delivered",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.delivered:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.delivered:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.delivered:type=int",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.failure",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.failure:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.failure:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.failure:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.feedback",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.feedback:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.feedback:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.feedback:type=tuple[str, ...]",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.given_up",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.given_up:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.links",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.links:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.links:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.links:type=tuple[CriterionLink, ...]",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.locking",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.locking:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.locking:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.locking:type=bool",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.problems",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.problems:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.problems:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.problems:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.refused",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.refused:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.refused:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.refused:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.remarks",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.remarks:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.remarks:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.remarks:type=tuple[str, ...]",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.reviewed",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.reviewed:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.reviewed:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.reviewed:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.right",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.right:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.right:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.right:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.rounds",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.rounds:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.rounds:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.rounds:type=int",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.session",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.session:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.session:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.session:type=str | None",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.settled",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.settled:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.settled:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.settled:type=tuple[ChangedTest, ...]",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.slug",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.slug:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.slug:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.slug:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.summary",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.summary:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.summary:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.summary:type=str",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.unproven",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.unproven:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.unproven:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.unproven:type=tuple[UnprovenCriterion, ...]",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.wanted",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.wanted:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.wanted:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.wanted:type=str",
+      "maid_runner/orchestration/locked_tests.py:class:ChangeKind",
+      "maid_runner/orchestration/locked_tests.py:class:ChangeKind:base=Enum",
+      "maid_runner/orchestration/locked_tests.py:class:ChangeKind:base=str",
+      "maid_runner/orchestration/locked_tests.py:class:ChangeKind:kind=class",
+      "maid_runner/orchestration/locked_tests.py:class:ChangedTest",
+      "maid_runner/orchestration/locked_tests.py:class:ChangedTest:kind=class",
+      "maid_runner/orchestration/locked_tests.py:class:LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:class:LockedTestsRecord:kind=class",
+      "maid_runner/orchestration/locked_tests.py:function:change_locked_tests",
+      "maid_runner/orchestration/locked_tests.py:function:change_locked_tests:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:change_locked_tests:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:change_locked_tests:kind=function",
+      "maid_runner/orchestration/locked_tests.py:function:change_locked_tests:returns=RunPosition",
+      "maid_runner/orchestration/locked_tests.py:function:decide_weaker_tests",
+      "maid_runner/orchestration/locked_tests.py:function:decide_weaker_tests:arg=feedback:type=str | None:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:decide_weaker_tests:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:decide_weaker_tests:kind=function",
+      "maid_runner/orchestration/locked_tests.py:function:decide_weaker_tests:returns=None",
+      "maid_runner/orchestration/locked_tests.py:function:load_locked_tests",
+      "maid_runner/orchestration/locked_tests.py:function:load_locked_tests:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:load_locked_tests:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:load_locked_tests:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:load_locked_tests:kind=function",
+      "maid_runner/orchestration/locked_tests.py:function:load_locked_tests:returns=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:function:tell_locked_tests",
+      "maid_runner/orchestration/locked_tests.py:function:tell_locked_tests:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:tell_locked_tests:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:tell_locked_tests:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:tell_locked_tests:kind=function",
+      "maid_runner/orchestration/locked_tests.py:function:tell_locked_tests:returns=None",
+      "maid_runner/orchestration/locked_tests.py:function:waiting_tests",
+      "maid_runner/orchestration/locked_tests.py:function:waiting_tests:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:waiting_tests:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:waiting_tests:kind=function",
+      "maid_runner/orchestration/locked_tests.py:function:waiting_tests:returns=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests_prompts.py:attribute:CHANGE_REVIEW_SCHEMA",
+      "maid_runner/orchestration/locked_tests_prompts.py:attribute:CHANGE_REVIEW_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/locked_tests_prompts.py:attribute:CHANGE_REVIEW_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/locked_tests_prompts.py:attribute:CHANGE_SCHEMA",
+      "maid_runner/orchestration/locked_tests_prompts.py:attribute:CHANGE_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/locked_tests_prompts.py:attribute:CHANGE_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_message",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_message:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_message:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_message:kind=function",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_message:returns=str",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=answer:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=claim:type=str:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=criteria:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=files:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=planned:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:kind=function",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_prompt:returns=str",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=answer:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=criteria:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=differences:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=planned:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:arg=tests:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:kind=function",
+      "maid_runner/orchestration/locked_tests_prompts.py:function:change_review_prompt:returns=str",
+      "tests/orchestration/test_changed_tests.py:test_attempts_are_limited",
+      "tests/orchestration/test_changed_tests.py:test_attempts_are_limited:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_author_may_not_change_the_code",
+      "tests/orchestration/test_changed_tests.py:test_author_may_not_change_the_code:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_change_of_the_contract_is_no_change_of_a_test",
+      "tests/orchestration/test_changed_tests.py:test_change_of_the_contract_is_no_change_of_a_test:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_change_that_an_interrupted_claim_did_not_lock_is_not_reported",
+      "tests/orchestration/test_changed_tests.py:test_change_that_an_interrupted_claim_did_not_lock_is_not_reported:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_change_that_is_not_weaker_needs_no_person",
+      "tests/orchestration/test_changed_tests.py:test_change_that_is_not_weaker_needs_no_person:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_change_that_was_never_locked_is_not_reported",
+      "tests/orchestration/test_changed_tests.py:test_change_that_was_never_locked_is_not_reported:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_changed_draft_is_known_only_as_it_was_approved",
+      "tests/orchestration/test_changed_tests.py:test_changed_draft_is_known_only_as_it_was_approved:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_changes_end_with_the_next_answer_also_if_that_is_a_gap",
+      "tests/orchestration/test_changed_tests.py:test_changes_end_with_the_next_answer_also_if_that_is_a_gap:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_check_that_changes_the_tests_is_followed_by_a_new_look",
+      "tests/orchestration/test_changed_tests.py:test_check_that_changes_the_tests_is_followed_by_a_new_look:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_claim_leads_to_a_new_lock_with_the_installed_maid",
+      "tests/orchestration/test_changed_tests.py:test_claim_leads_to_a_new_lock_with_the_installed_maid:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_claim_that_is_wrong_goes_back_to_the_implementer",
+      "tests/orchestration/test_changed_tests.py:test_claim_that_is_wrong_goes_back_to_the_implementer:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_command_that_is_gone_counts_as_removed",
+      "tests/orchestration/test_changed_tests.py:test_command_that_is_gone_counts_as_removed:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_criterion_that_lost_its_test_needs_the_person",
+      "tests/orchestration/test_changed_tests.py:test_criterion_that_lost_its_test_needs_the_person:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_damaged_record_is_an_error",
+      "tests/orchestration/test_changed_tests.py:test_damaged_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_difference_without_a_classification_counts_as_weaker",
+      "tests/orchestration/test_changed_tests.py:test_difference_without_a_classification_counts_as_weaker:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_every_separate_difference_is_classified",
+      "tests/orchestration/test_changed_tests.py:test_every_separate_difference_is_classified:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_failing_project_check_is_told_once",
+      "tests/orchestration/test_changed_tests.py:test_failing_project_check_is_told_once:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_failing_validation_goes_back_to_the_author",
+      "tests/orchestration/test_changed_tests.py:test_failing_validation_goes_back_to_the_author:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_feedback_before_the_new_lock_is_heard_first",
+      "tests/orchestration/test_changed_tests.py:test_feedback_before_the_new_lock_is_heard_first:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_feedback_from_before_the_lock_is_still_known",
+      "tests/orchestration/test_changed_tests.py:test_feedback_from_before_the_lock_is_still_known:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_finding_goes_back_to_the_author_and_to_a_fresh_reviewer",
+      "tests/orchestration/test_changed_tests.py:test_finding_goes_back_to_the_author_and_to_a_fresh_reviewer:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_finding_of_a_code_review_leads_to_a_changed_test",
+      "tests/orchestration/test_changed_tests.py:test_finding_of_a_code_review_leads_to_a_changed_test:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_findings_about_the_code_wait_until_the_tests_are_settled",
+      "tests/orchestration/test_changed_tests.py:test_findings_about_the_code_wait_until_the_tests_are_settled:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_foreign_file_blocks",
+      "tests/orchestration/test_changed_tests.py:test_foreign_file_blocks:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_gap_in_the_contract_goes_to_the_planner",
+      "tests/orchestration/test_changed_tests.py:test_gap_in_the_contract_goes_to_the_planner:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_interrupted_end_is_finished_later",
+      "tests/orchestration/test_changed_tests.py:test_interrupted_end_is_finished_later:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_interrupted_end_is_not_mixed_with_the_next_claim",
+      "tests/orchestration/test_changed_tests.py:test_interrupted_end_is_not_mixed_with_the_next_claim:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_interrupted_rejection_is_finished_later",
+      "tests/orchestration/test_changed_tests.py:test_interrupted_rejection_is_finished_later:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_later_steps_go_on_with_the_changed_tests",
+      "tests/orchestration/test_changed_tests.py:test_later_steps_go_on_with_the_changed_tests:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_limits_of_one_claim_do_not_block_another",
+      "tests/orchestration/test_changed_tests.py:test_limits_of_one_claim_do_not_block_another:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_lock_without_evidence_needs_the_person",
+      "tests/orchestration/test_changed_tests.py:test_lock_without_evidence_needs_the_person:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_locked_test_is_known_by_the_manifest_or_by_a_criterion",
+      "tests/orchestration/test_changed_tests.py:test_locked_test_is_known_by_the_manifest_or_by_a_criterion:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_lost_session_is_replaced",
+      "tests/orchestration/test_changed_tests.py:test_lost_session_is_replaced:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_new_lock_is_reported_although_the_person_or_a_review_speaks_first",
+      "tests/orchestration/test_changed_tests.py:test_new_lock_is_reported_although_the_person_or_a_review_speaks_first:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_new_session_gets_the_whole_task",
+      "tests/orchestration/test_changed_tests.py:test_new_session_gets_the_whole_task:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_permission_ends_when_the_author_answers_again",
+      "tests/orchestration/test_changed_tests.py:test_permission_ends_when_the_author_answers_again:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_permission_holds_only_for_the_files_that_the_person_saw",
+      "tests/orchestration/test_changed_tests.py:test_permission_holds_only_for_the_files_that_the_person_saw:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_permission_holds_only_for_the_manifest_that_the_person_saw",
+      "tests/orchestration/test_changed_tests.py:test_permission_holds_only_for_the_manifest_that_the_person_saw:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_person_decides_with_the_commands_of_a_run",
+      "tests/orchestration/test_changed_tests.py:test_person_decides_with_the_commands_of_a_run:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_person_reads_what_became_weaker_and_why",
+      "tests/orchestration/test_changed_tests.py:test_person_reads_what_became_weaker_and_why:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_prompts_and_schemas_of_changed_tests",
+      "tests/orchestration/test_changed_tests.py:test_prompts_and_schemas_of_changed_tests:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_record_of_the_first_tests_can_be_stored_again",
+      "tests/orchestration/test_changed_tests.py:test_record_of_the_first_tests_can_be_stored_again:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_refused_change_brings_the_locked_tests_back",
+      "tests/orchestration/test_changed_tests.py:test_refused_change_brings_the_locked_tests_back:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_refused_change_keeps_the_findings_about_the_code",
+      "tests/orchestration/test_changed_tests.py:test_refused_change_keeps_the_findings_about_the_code:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_rejection_holds_if_another_claim_has_come",
+      "tests/orchestration/test_changed_tests.py:test_rejection_holds_if_another_claim_has_come:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_reviewer_does_not_learn_who_asked_or_why",
+      "tests/orchestration/test_changed_tests.py:test_reviewer_does_not_learn_who_asked_or_why:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_reviews_are_limited",
+      "tests/orchestration/test_changed_tests.py:test_reviews_are_limited:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_same_claim_again_and_again_needs_the_person",
+      "tests/orchestration/test_changed_tests.py:test_same_claim_again_and_again_needs_the_person:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_same_wrong_answer_twice_stops",
+      "tests/orchestration/test_changed_tests.py:test_same_wrong_answer_twice_stops:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_test_is_gone_with_its_name_or_its_file",
+      "tests/orchestration/test_changed_tests.py:test_test_is_gone_with_its_name_or_its_file:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_test_that_is_gone_counts_as_removed_whatever_the_reviewer_says",
+      "tests/orchestration/test_changed_tests.py:test_test_that_is_gone_counts_as_removed_whatever_the_reviewer_says:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_test_that_is_not_declared_any_more_counts_as_weaker",
+      "tests/orchestration/test_changed_tests.py:test_test_that_is_not_declared_any_more_counts_as_weaker:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_weaker_test_is_locked_only_after_the_person_accepts",
+      "tests/orchestration/test_changed_tests.py:test_weaker_test_is_locked_only_after_the_person_accepts:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_weakest_of_two_classifications_counts",
+      "tests/orchestration/test_changed_tests.py:test_weakest_of_two_classifications_counts:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_without_a_claim_there_is_nothing_to_do",
+      "tests/orchestration/test_changed_tests.py:test_without_a_claim_there_is_nothing_to_do:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_work_needs_a_running_run_without_an_open_step",
+      "tests/orchestration/test_changed_tests.py:test_work_needs_a_running_run_without_an_open_step:kind=test_function",
+      "tests/orchestration/test_changed_tests.py:test_wrong_answer_goes_back_to_the_author",
+      "tests/orchestration/test_changed_tests.py:test_wrong_answer_goes_back_to_the_author:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/locked_tests_prompts.py",
+        "tests/orchestration/test_changed_tests.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/hardening.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/hardening_prompts.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_view.py",
+        "tests/orchestration/run_child.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/locked_tests.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ChangeKind",
+              "description": "What a difference does to the strength of the locked tests.",
+              "bases": [
+                "str",
+                "Enum"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "ADDED",
+              "of": "ChangeKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "TIGHTENED",
+              "of": "ChangeKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "EQUIVALENT",
+              "of": "ChangeKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "WEAKENED",
+              "of": "ChangeKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "REMOVED",
+              "of": "ChangeKind",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "is_weaker",
+              "description": "Property. Whether only the person can permit it.",
+              "of": "ChangeKind",
+              "type": "bool"
+            },
+            {
+              "kind": "class",
+              "name": "ChangedTest",
+              "description": "Frozen. One difference from the locked tests, or a criterion that lost its test."
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "ChangedTest",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "ChangedTest",
+              "type": "ChangeKind"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ChangedTest",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "difference",
+              "of": "ChangedTest",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "LockedTestsRecord",
+              "description": "Frozen. How far the change of the locked tests of one child is."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "wanted",
+              "description": "The claim that is open, or empty.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "session",
+              "of": "LockedTestsRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "asked",
+              "of": "LockedTestsRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "links",
+              "of": "LockedTestsRecord",
+              "type": "tuple[CriterionLink, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "unproven",
+              "of": "LockedTestsRecord",
+              "type": "tuple[UnprovenCriterion, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "right",
+              "description": "Why the author finds the tests right, or empty.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "summary",
+              "description": "What the author says about its answer.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "feedback",
+              "of": "LockedTestsRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "delivered",
+              "of": "LockedTestsRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failure",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "checks_told",
+              "of": "LockedTestsRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "attempts",
+              "of": "LockedTestsRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "rounds",
+              "of": "LockedTestsRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "reviewed",
+              "description": "Identifies the manifest and tests that were reviewed.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "changes",
+              "description": "What the last review classified.",
+              "of": "LockedTestsRecord",
+              "type": "tuple[ChangedTest, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "accepted",
+              "description": "Identifies the files whose weaker tests the person permitted.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "closing",
+              "description": "What the implementer is told at the end. Unless it is None, only that is left to do.",
+              "of": "LockedTestsRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "locking",
+              "description": "Whether the new lock was started. Then it is only finished, whatever comes first.",
+              "of": "LockedTestsRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "refused",
+              "description": "Feedback of a rejection whose tests are not restored yet.",
+              "of": "LockedTestsRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "of": "LockedTestsRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "settled",
+              "description": "All changes that were locked, for the report.",
+              "of": "LockedTestsRecord",
+              "type": "tuple[ChangedTest, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "remarks",
+              "of": "LockedTestsRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "load_locked_tests",
+              "description": "The record of a child. RunStoreError if it is corrupt.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "LockedTestsRecord"
+            },
+            {
+              "kind": "function",
+              "name": "waiting_tests",
+              "description": "The record as it was when the run stopped for a weaker test. ValueError if it does not wait.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "LockedTestsRecord"
+            },
+            {
+              "kind": "function",
+              "name": "change_locked_tests",
+              "description": "Settles the open claim about a test. RunBlockedError or RunStoppedError otherwise.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "tell_locked_tests",
+              "description": "Records feedback of the person on a change that is stuck, which grants new rounds.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "decide_weaker_tests",
+              "description": "Permits the weaker tests that the run stopped for, or refuses them with feedback.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/locked_tests_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "CHANGE_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "CHANGE_REVIEW_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "change_prompt",
+              "description": "The prompt of a test author for one claim.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "files",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "planned",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "answer",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "claim",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "change_message",
+              "description": "What the test author is told next about the same claim.",
+              "args": [
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "change_review_prompt",
+              "description": "The prompt of a review of changed tests, without the claim and earlier findings.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "tests",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Mapping[str, str]"
+                },
+                {
+                  "name": "planned",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "answer",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "differences",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_changed_tests.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_claim_leads_to_a_new_lock_with_the_installed_maid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_later_steps_go_on_with_the_changed_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_without_a_claim_there_is_nothing_to_do"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_findings_about_the_code_wait_until_the_tests_are_settled"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_is_not_weaker_needs_no_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claim_that_is_wrong_goes_back_to_the_implementer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_claim_again_and_again_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_answer_goes_back_to_the_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_wrong_answer_twice_stops"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attempts_are_limited"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limits_of_one_claim_do_not_block_another"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_weaker_test_is_locked_only_after_the_person_accepts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permission_holds_only_for_the_files_that_the_person_saw"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permission_holds_only_for_the_manifest_that_the_person_saw"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permission_ends_when_the_author_answers_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changes_end_with_the_next_answer_also_if_that_is_a_gap"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_was_never_locked_is_not_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_that_is_not_declared_any_more_counts_as_weaker"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_that_is_gone_counts_as_removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_an_interrupted_claim_did_not_lock_is_not_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_change_keeps_the_findings_about_the_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_change_brings_the_locked_tests_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_difference_without_a_classification_counts_as_weaker"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_weakest_of_two_classifications_counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_that_is_gone_counts_as_removed_whatever_the_reviewer_says"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_is_gone_with_its_name_or_its_file"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_locked_test_is_known_by_the_manifest_or_by_a_criterion"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criterion_that_lost_its_test_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_separate_difference_is_classified"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finding_goes_back_to_the_author_and_to_a_fresh_reviewer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviews_are_limited"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_from_before_the_lock_is_still_known"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_does_not_learn_who_asked_or_why"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_in_the_contract_goes_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_of_the_contract_is_no_change_of_a_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_validation_goes_back_to_the_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_project_check_is_told_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_check_that_changes_the_tests_is_followed_by_a_new_look"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_foreign_file_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_draft_is_known_only_as_it_was_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_author_may_not_change_the_code"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_without_evidence_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_session_gets_the_whole_task"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lost_session_is_replaced"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_end_is_finished_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_lock_is_reported_although_the_person_or_a_review_speaks_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_before_the_new_lock_is_heard_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_end_is_not_mixed_with_the_next_claim"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_rejection_is_finished_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejection_holds_if_another_claim_has_come"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_work_needs_a_running_run_without_an_open_step"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_reads_what_became_weaker_and_why"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_decides_with_the_commands_of_a_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompts_and_schemas_of_changed_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_record_of_the_first_tests_can_be_stored_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finding_of_a_code_review_leads_to_a_changed_test"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "approved_drafts",
+              "description": "The changed drafts of the run, with its epic, that are as the person approved them.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "frozenset[str]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "save_hardening",
+              "description": "Stores the record of a child, for example with the proofs of changed tests.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "record",
+                  "type": "HardeningRecord"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/agent_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/driver_commands.py",
+        "maid_runner/orchestration/hardening_prompts.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "accept_run and reject_run also decide on a weaker test. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "The status shows which tests became weaker and why. No signature changes."
+        },
+        {
+          "path": "tests/orchestration/run_child.py",
+          "reason": "Test helper. Steps for a test author that answers a claim and for a reviewer that classifies."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_changed_tests.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_changed_tests.py -q",
+      "uv run maid validate manifests/136-12b-change-locked-tests.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

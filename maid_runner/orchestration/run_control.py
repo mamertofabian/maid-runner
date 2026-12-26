@@ -45,6 +45,7 @@ from maid_runner.orchestration.driver_commands import (
 )
 from maid_runner.orchestration.git_commands import GitError, git_paths, run_git
 from maid_runner.orchestration.hardening import decide_unproven
+from maid_runner.orchestration.locked_tests import decide_weaker_tests
 from maid_runner.orchestration.planning import (
     InputKind,
     PlanningRecord,
@@ -205,8 +206,9 @@ def answer_questions(store: RunStore, run_id: str, text: str) -> RunPosition:
 def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
     """Send the plan back to the planner, also instead of committing its drafts.
 
-    For a criterion without a test, the feedback goes to the test author instead, and
-    the approval stays.
+    For a criterion without a test, the feedback goes to the test author instead. For a
+    weaker test, the locked tests come back and the implementer reads the feedback. The
+    approval stays in both cases.
     """
     _refuse_inside_session()
     if not feedback.strip():
@@ -218,6 +220,10 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
         if position.stop is StopReason.UNPROVEN_CRITERION:
             _settle_decision(owner)
             decide_unproven(owner, feedback)
+            return _move(owner, RunEvent.REJECT)
+        if position.stop is StopReason.WEAKER_TEST:
+            _settle_decision(owner)
+            decide_weaker_tests(owner, feedback)
             return _move(owner, RunEvent.REJECT)
         # First, so that a kill in between leaves nothing that can be accepted.
         _end_approval(owner)
@@ -260,7 +266,8 @@ def approve_run(store: RunStore, run_id: str, approval: Approval) -> RunPosition
 def accept_run(store: RunStore, run_id: str) -> RunPosition:
     """Permit what the run waits for.
 
-    That is the commit of the drafts, or a criterion that stays without a test.
+    That is the commit of the drafts, a criterion that stays without a test, or a
+    weaker test than the locked one.
     """
     _refuse_inside_session()
     with store.own(run_id) as owner:
@@ -268,6 +275,10 @@ def accept_run(store: RunStore, run_id: str) -> RunPosition:
         if position.stop is StopReason.UNPROVEN_CRITERION:
             _settle_decision(owner)
             decide_unproven(owner)
+            return _move(owner, RunEvent.ACCEPT)
+        if position.stop is StopReason.WEAKER_TEST:
+            _settle_decision(owner)
+            decide_weaker_tests(owner)
             return _move(owner, RunEvent.ACCEPT)
         if position.stop is not StopReason.DRAFTS_COMMIT:
             raise RunControlError(f"{position.stop} cannot be accepted yet")

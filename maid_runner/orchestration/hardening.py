@@ -286,6 +286,11 @@ def decide_unproven(owner: RunOwner, feedback: str | None = None) -> None:
     owner.record_result(_DECISION, data)
 
 
+def save_hardening(owner: RunOwner, record: HardeningRecord) -> None:
+    """Store the record of a child, for example with the proofs of changed tests."""
+    _save(owner, record)
+
+
 def _with_feedback(record: HardeningRecord, feedback: str) -> HardeningRecord:
     if not isinstance(feedback, str) or not feedback.strip():
         raise ValueError("the feedback is empty")
