@@ -44,18 +44,19 @@ def test_swapped_monitoring_midrun_does_not_corrupt_coverage_evidence(
     (project / "test_target_module.py").write_text(
         "import sys\n"
         "from types import SimpleNamespace\n"
+        "import pytest\n"
         "from target_module import probed_call\n\n"
         "_EVENTS = SimpleNamespace(\n"
         "    PY_START=1, PY_RETURN=2, PY_RESUME=4, PY_YIELD=8,\n"
         "    PY_UNWIND=16, LINE=32,\n"
         ")\n\n\n"
         "def test_probe_runs_while_monitoring_is_swapped():\n"
-        "    original = getattr(sys, 'monitoring', None)\n"
-        "    sys.monitoring = SimpleNamespace(events=_EVENTS, PROFILER_ID=0)\n"
-        "    try:\n"
+        "    stub = SimpleNamespace(events=_EVENTS, PROFILER_ID=0)\n"
+        "    with pytest.MonkeyPatch.context() as mp:\n"
+        "        # Python before 3.12 has no sys.monitoring. The patch then removes\n"
+        "        # it again. A leftover None breaks the import of Hypothesis.\n"
+        "        mp.setattr(sys, 'monitoring', stub, raising=False)\n"
         "        assert probed_call() == 'probed'\n"
-        "    finally:\n"
-        "        sys.monitoring = original\n"
     )
 
     record = SubprocessRuntimeCommandExecutor().execute(

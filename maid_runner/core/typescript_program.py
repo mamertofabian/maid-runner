@@ -25,12 +25,12 @@ _COMPILER = Path(__file__).with_name("ts_semantic_compiler.cjs")
 _LIB = Path("node_modules/typescript/lib")
 # Search paths such as NODE_PATH are removed by _launch. They cannot supply
 # the compiler, which must resolve to the captured project installation.
+# LD_LIBRARY_PATH is removed too and does not block: setup-python exports it.
 _REJECTED_ENV = (
     "NODE_OPTIONS",
     "NODE_COMPILE_CACHE",
     "NODE_EXTRA_CA_CERTS",
     "LD_PRELOAD",
-    "LD_LIBRARY_PATH",
 )
 _OPTIONS = {
     "target",
