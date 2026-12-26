@@ -1,0 +1,426 @@
+{
+  "manifest_path": "manifests/136-15-work-on-the-children.manifest.yaml",
+  "manifest_hash": "sha256-contract:74f79aed2b48115d8da17b239844295420f9f47f5b19246e47fb9eb6ad9f0acf",
+  "test_hashes": {
+    "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:69ba3ca4aca76d67476095de618ddc4bd5a6a1f035eb7e681dafe0648446fe40",
+    "tests/orchestration/test_contract_approval.py": "sha256-pyast:v2:b31ab369f5c1acc86a7b9c598c3c95facdfb528575b6c3ff04185c7850139be5",
+    "tests/orchestration/test_child_queue.py": "sha256-pyast:v2:ceaed9842397b62d431609a6c38d48a00f821f091a2b23bf8b342813d5167842"
+  },
+  "created_at": "2026-12-26T05:15:23.050963+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:de56ac87efc8c0bcb0948be1cd067419a9b72798e00019f8ee39b7c7700cd6fb",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_cmd.py": "sha256-pyast:v2:69ba3ca4aca76d67476095de618ddc4bd5a6a1f035eb7e681dafe0648446fe40",
+        "tests/orchestration/test_contract_approval.py": "sha256-pyast:v2:b31ab369f5c1acc86a7b9c598c3c95facdfb528575b6c3ff04185c7850139be5",
+        "tests/orchestration/test_child_queue.py": "sha256-pyast:v2:ceaed9842397b62d431609a6c38d48a00f821f091a2b23bf8b342813d5167842"
+      },
+      "revised_at": "2026-12-26T05:17:03.941198+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-15-work-on-the-children.manifest.yaml -> manifests/136-15-work-on-the-children.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-15-work-on-the-children.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-15-work-on-the-children.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T05:18:21.541059+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_child_queue.py tests/orchestration/test_run_cmd.py tests/orchestration/test_contract_approval.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_child_queue.py::test_status_offers_only_what_is_possible[fault]\nFAILED tests/orchestration/test_child_queue.py::test_status_offers_only_what_is_possible[blocked]\nFAILED tests/orchestration/test_child_queue.py::test_commit_that_git_refuses_blocks_the_run\nFAILED tests/orchestration/test_child_queue.py::test_changed_record_of_the_approval_stops_the_work\nFAILED tests/orchestration/test_child_queue.py::test_approval_is_read_again_before_the_next_child\nFAILED tests/orchestration/test_child_queue.py::test_worktree_that_is_gone_blocks_as_a_fault\nFAILED tests/orchestration/test_child_queue.py::test_stop_during_the_last_verify_repeats_only_that\nFAILED tests/orchestration/test_child_queue.py::test_stop_between_two_steps_starts_nothing\nFAILED tests/orchestration/test_child_queue.py::test_no_child_is_next_without_an_approval\nFAILED tests/orchestration/test_child_queue.py::test_cancel_during_the_work_ends_the_run\nFAILED tests/orchestration/test_child_queue.py::test_approve_starts_the_work_in_the_same_terminal\nFAILED tests/orchestration/test_child_queue.py::test_approve_without_a_start_leaves_the_work_to_resume\nFAILED tests/orchestration/test_child_queue.py::test_status_shows_how_far_the_children_are\nFAILED tests/orchestration/test_child_queue.py::test_child_is_in_work_from_its_first_session_on\nFAILED tests/orchestration/test_child_queue.py::test_stopped_work_ends_with_an_error_code\nFAILED tests/orchestration/test_run_cmd.py::test_approval_without_commits_stops_until_it_is_accepted\nFAILED tests/orchestration/test_run_cmd.py::test_approval_that_is_stopped_before_the_commit_is_unfinished\nFAILED tests/orchestration/test_run_cmd.py::test_approval_with_commits_commits_the_drafts\nFAILED tests/orchestration/test_contract_approval.py::test_person_reads_and_approves_only_the_difference\n36 failed, 78 passed in 71.53s (0:01:11)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-15-work-on-the-children.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "136-09-maid-run-commands",
+      "path": "tests/orchestration/test_run_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:a1d47896a69730050ea6861a49b0e0950be9ff4e6e9b76d9e419f60ed35d16a0",
+      "replacement_hash": "sha256-pyast:v2:69ba3ca4aca76d67476095de618ddc4bd5a6a1f035eb7e681dafe0648446fe40"
+    },
+    {
+      "owner": "136-13a-decide-on-a-changed-contract",
+      "path": "tests/orchestration/test_contract_approval.py",
+      "predecessor_hash": "sha256-pyast:v2:0b4b046570b61f7520fa85ff7fad71998a49716a30c7da6c7ea4956227309dca",
+      "replacement_hash": "sha256-pyast:v2:b31ab369f5c1acc86a7b9c598c3c95facdfb528575b6c3ff04185c7850139be5"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_queue.py:function:next_child",
+      "maid_runner/orchestration/child_queue.py:function:next_child:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/child_queue.py:function:next_child:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/child_queue.py:function:next_child:kind=function",
+      "maid_runner/orchestration/child_queue.py:function:next_child:returns=str | None",
+      "maid_runner/orchestration/child_queue.py:function:work_on_child",
+      "maid_runner/orchestration/child_queue.py:function:work_on_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_queue.py:function:work_on_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_queue.py:function:work_on_child:kind=function",
+      "maid_runner/orchestration/child_queue.py:function:work_on_child:returns=RunPosition",
+      "maid_runner/orchestration/run_control.py:function:continue_run",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=adapters:type=Mapping[str, AgentAdapter]:default=ADAPTERS",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=start:type=bool:default=False",
+      "maid_runner/orchestration/run_control.py:function:continue_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:continue_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:continue_run:returns=RunPosition",
+      "tests/orchestration/test_child_queue.py:test_approval_is_read_again_before_the_next_child",
+      "tests/orchestration/test_child_queue.py:test_approval_is_read_again_before_the_next_child:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_approve_starts_the_work_in_the_same_terminal",
+      "tests/orchestration/test_child_queue.py:test_approve_starts_the_work_in_the_same_terminal:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_approve_without_a_start_leaves_the_work_to_resume",
+      "tests/orchestration/test_child_queue.py:test_approve_without_a_start_leaves_the_work_to_resume:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_cancel_during_the_work_ends_the_run",
+      "tests/orchestration/test_child_queue.py:test_cancel_during_the_work_ends_the_run:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_changed_record_of_the_approval_stops_the_work",
+      "tests/orchestration/test_child_queue.py:test_changed_record_of_the_approval_stops_the_work:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_child_is_in_work_from_its_first_session_on",
+      "tests/orchestration/test_child_queue.py:test_child_is_in_work_from_its_first_session_on:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_children_wait_until_the_start_is_wanted",
+      "tests/orchestration/test_child_queue.py:test_children_wait_until_the_start_is_wanted:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_commit_that_git_refuses_blocks_the_run",
+      "tests/orchestration/test_child_queue.py:test_commit_that_git_refuses_blocks_the_run:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_criterion_without_a_test_waits_and_then_goes_on",
+      "tests/orchestration/test_child_queue.py:test_criterion_without_a_test_waits_and_then_goes_on:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_every_commit_waits_for_the_person_without_permission",
+      "tests/orchestration/test_child_queue.py:test_every_commit_waits_for_the_person_without_permission:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_findings_return_to_whoever_can_solve_them",
+      "tests/orchestration/test_child_queue.py:test_findings_return_to_whoever_can_solve_them:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_gap_is_settled_by_the_planner_and_the_person",
+      "tests/orchestration/test_child_queue.py:test_gap_is_settled_by_the_planner_and_the_person:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_hook_that_refuses_a_commit_returns_the_child_to_work",
+      "tests/orchestration/test_child_queue.py:test_hook_that_refuses_a_commit_returns_the_child_to_work:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_limit_blocks_the_run_and_says_why",
+      "tests/orchestration/test_child_queue.py:test_limit_blocks_the_run_and_says_why:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_minutes_block_the_run_before_the_next_session",
+      "tests/orchestration/test_child_queue.py:test_minutes_block_the_run_before_the_next_session:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_no_child_is_next_without_an_approval",
+      "tests/orchestration/test_child_queue.py:test_no_child_is_next_without_an_approval:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_refused_commit_goes_to_the_implementer",
+      "tests/orchestration/test_child_queue.py:test_refused_commit_goes_to_the_implementer:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_review_rounds_block_the_run",
+      "tests/orchestration/test_child_queue.py:test_review_rounds_block_the_run:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_running_children_wait_too_without_a_start",
+      "tests/orchestration/test_child_queue.py:test_running_children_wait_too_without_a_start:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_status_offers_only_what_is_possible",
+      "tests/orchestration/test_child_queue.py:test_status_offers_only_what_is_possible:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_status_shows_how_far_the_children_are",
+      "tests/orchestration/test_child_queue.py:test_status_shows_how_far_the_children_are:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_stop_between_two_steps_starts_nothing",
+      "tests/orchestration/test_child_queue.py:test_stop_between_two_steps_starts_nothing:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_stop_during_the_last_verify_repeats_only_that",
+      "tests/orchestration/test_child_queue.py:test_stop_during_the_last_verify_repeats_only_that:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_stopped_work_ends_with_an_error_code",
+      "tests/orchestration/test_child_queue.py:test_stopped_work_ends_with_an_error_code:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_two_children_are_finished_without_the_person",
+      "tests/orchestration/test_child_queue.py:test_two_children_are_finished_without_the_person:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_withdrawn_change_goes_on_without_the_person",
+      "tests/orchestration/test_child_queue.py:test_withdrawn_change_goes_on_without_the_person:kind=test_function",
+      "tests/orchestration/test_child_queue.py:test_worktree_that_is_gone_blocks_as_a_fault",
+      "tests/orchestration/test_child_queue.py:test_worktree_that_is_gone_blocks_as_a_fault:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/child_queue.py",
+        "tests/orchestration/test_child_queue.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/run_control.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "tests/orchestration/test_contract_approval.py",
+        "tests/orchestration/test_run_cmd.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/run.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_child_queue.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_two_children_are_finished_without_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_children_wait_until_the_start_is_wanted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_running_children_wait_too_without_a_start"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_findings_return_to_whoever_can_solve_them"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_refuses_a_commit_returns_the_child_to_work"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_commit_waits_for_the_person_without_permission"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_commit_goes_to_the_implementer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criterion_without_a_test_waits_and_then_goes_on"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_is_settled_by_the_planner_and_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_withdrawn_change_goes_on_without_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_limit_blocks_the_run_and_says_why"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_minutes_block_the_run_before_the_next_session"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_review_rounds_block_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_offers_only_what_is_possible"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_that_git_refuses_blocks_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_record_of_the_approval_stops_the_work"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_is_read_again_before_the_next_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worktree_that_is_gone_blocks_as_a_fault"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_during_the_last_verify_repeats_only_that"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_between_two_steps_starts_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_no_child_is_next_without_an_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_cancel_during_the_work_ends_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approve_starts_the_work_in_the_same_terminal"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approve_without_a_start_leaves_the_work_to_resume"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_shows_how_far_the_children_are"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_is_in_work_from_its_first_session_on"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stopped_work_ends_with_an_error_code"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/child_queue.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "next_child",
+              "description": "The first child of the approved plan without a commit.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "str | None"
+            },
+            {
+              "kind": "function",
+              "name": "work_on_child",
+              "description": "Does every step that is left for a child.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "continue_run",
+              "description": "Does what needs no person, with start also the work on the children.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "adapters",
+                  "type": "Mapping[str, AgentAdapter]",
+                  "default": "ADAPTERS"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "start",
+                  "type": "bool",
+                  "default": "False"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/test_run_cmd.py",
+        "tests/orchestration/test_contract_approval.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "The option --no-start of approve."
+        },
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "reason": "The commands start the work, and their exit codes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "The status shows the children. No signature changes."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "136-09-maid-run-commands",
+        "path": "tests/orchestration/test_run_cmd.py"
+      },
+      {
+        "owner": "136-13a-decide-on-a-changed-contract",
+        "path": "tests/orchestration/test_contract_approval.py"
+      }
+    ],
+    "test_files": [
+      "tests/orchestration/test_child_queue.py",
+      "tests/orchestration/test_contract_approval.py",
+      "tests/orchestration/test_run_cmd.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_child_queue.py tests/orchestration/test_run_cmd.py tests/orchestration/test_contract_approval.py -q",
+      "uv run maid validate manifests/136-15-work-on-the-children.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

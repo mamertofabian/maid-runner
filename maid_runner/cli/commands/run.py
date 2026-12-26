@@ -169,7 +169,7 @@ def _approve(args: argparse.Namespace) -> int:
     _confirm("approve")
     approve_run(store, args.run_id, approval)
     print("Approved.")
-    return _continue(store, args.run_id)
+    return _continue(store, args.run_id, start=not args.no_start)
 
 
 def _accept(args: argparse.Namespace) -> int:
@@ -253,18 +253,23 @@ _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
 }
 
 
-def _continue(store: RunStore, run_id: str) -> int:
+def _continue(store: RunStore, run_id: str, start: bool = True) -> int:
+    from maid_runner.orchestration.child_queue import next_child
     from maid_runner.orchestration.run_control import continue_run, drafts_commit
     from maid_runner.orchestration.run_model import RunState
 
     with _stop_on_signals() as stopping:
         progress = _Progress(store, run_id, stopping)
-        position: RunPosition = continue_run(store, run_id, should_stop=progress)
+        position: RunPosition = continue_run(
+            store, run_id, should_stop=progress, start=start
+        )
         progress.show()
     print()
     _print_run(store, run_id, False)
     if position.state is RunState.APPROVED:
-        return 0 if drafts_commit(store, run_id) else 1
+        return 0 if drafts_commit(store, run_id) and not start else 1
+    if position.state is RunState.RUNNING:
+        return 0 if next_child(store, run_id) is None else 1  # It was stopped.
     unfinished = (RunState.BLOCKED, RunState.DRAFTING, RunState.CANCELLED)
     return 1 if position.state in unfinished else 0
 

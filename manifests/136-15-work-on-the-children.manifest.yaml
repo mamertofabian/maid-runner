@@ -1,0 +1,262 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Implement the children of an approved plan one after another
+type: feature
+created: '2026-12-26T05:17:03Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - queue
+description: |
+  Child 136-15 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "One child, step by step",
+  "States" and "What the person does" in docs/plans/orchestrated-maid-runs.md. 136-15a lets resume continue the work on children
+  and grant more attempts or higher limits. 136-16 checks the whole run and makes it ready.
+
+  The steps of a child exist since 136-10 to 136-14a. Each one knows from its own record what is left to do. work_on_child only
+  decides which one is next, so nothing about the order is stored, and a stopped or killed driver goes on at the same place.
+  The order is: an approved change of the contract, the tests and the lock, a finished Outcome, a claim about a locked test,
+  the code with its gates, the review, and the commit. An Outcome that was written but not verified is taken out before
+  anything else looks at the files. next_child is the first child of the approved plan without a commit.
+
+  continue_run now goes on from state to state until somebody else is needed: it commits the drafts, starts, settles gaps in
+  contracts and works on the children. It works on children only if start is true. Callers that only record a decision, such as
+  approve --no-start, leave the run approved. maid run resume starts it later.
+
+  A limit or a fault blocks the run with the reason that the steps report. An error of git or the file system blocks with
+  commit_failed before the start and with environment after it. The approval is read again before every child and every change
+  of a contract. If its record was changed, the run ends as 136-13a describes.
+
+  After the last child the run stays running, and the status says that the check of the whole run is not available yet. maid
+  run exits with 0 then, and with 1 if the work was stopped. The status lists every child with its commits.
+
+  A child whose work was stopped or blocked cannot go on before 136-15a. Until then the status says so and offers only to end
+  the run, because maid run resume refuses it. A commit is the exception, as 136-14a promises: after commit_failed and
+  recovery_ambiguous the status offers resume, which settles the commit and then goes on with the children.
+
+  This manifest takes over the test file of the commands from 136-09, because approve, accept and resume start the work now.
+  Three tests changed: one expected the text that implementation is not available, one now uses --no-start, and one expected
+  that resume ends after the commit of the drafts. It also takes over the test file of 136-13a, where one test that approves
+  a changed contract now uses --no-start.
+temptations:
+- risk: Store the current step of a child, and go on from there after a kill.
+  instead: Ask the records of the steps. A stored step can disagree with the files.
+- risk: Let the queue count attempts, or catch a block of a step and try another one.
+  instead: Every step has its limits. Let the block reach the run, and let the person decide.
+- risk: Start the work by default in continue_run and change the locked tests of 136-09a.
+  instead: Keep start off by default, and let the commands ask for it.
+replaces_test_pins:
+- owner: 136-09-maid-run-commands
+  path: tests/orchestration/test_run_cmd.py
+- owner: 136-13a-decide-on-a-changed-contract
+  path: tests/orchestration/test_contract_approval.py
+files:
+  create:
+  - path: tests/orchestration/test_child_queue.py
+    artifacts:
+    - kind: test_function
+      name: test_two_children_are_finished_without_the_person
+    - kind: test_function
+      name: test_children_wait_until_the_start_is_wanted
+    - kind: test_function
+      name: test_running_children_wait_too_without_a_start
+    - kind: test_function
+      name: test_findings_return_to_whoever_can_solve_them
+    - kind: test_function
+      name: test_hook_that_refuses_a_commit_returns_the_child_to_work
+    - kind: test_function
+      name: test_every_commit_waits_for_the_person_without_permission
+    - kind: test_function
+      name: test_refused_commit_goes_to_the_implementer
+    - kind: test_function
+      name: test_criterion_without_a_test_waits_and_then_goes_on
+    - kind: test_function
+      name: test_gap_is_settled_by_the_planner_and_the_person
+    - kind: test_function
+      name: test_withdrawn_change_goes_on_without_the_person
+    - kind: test_function
+      name: test_limit_blocks_the_run_and_says_why
+    - kind: test_function
+      name: test_minutes_block_the_run_before_the_next_session
+    - kind: test_function
+      name: test_review_rounds_block_the_run
+    - kind: test_function
+      name: test_status_offers_only_what_is_possible
+    - kind: test_function
+      name: test_commit_that_git_refuses_blocks_the_run
+    - kind: test_function
+      name: test_changed_record_of_the_approval_stops_the_work
+    - kind: test_function
+      name: test_approval_is_read_again_before_the_next_child
+    - kind: test_function
+      name: test_worktree_that_is_gone_blocks_as_a_fault
+    - kind: test_function
+      name: test_stop_during_the_last_verify_repeats_only_that
+    - kind: test_function
+      name: test_stop_between_two_steps_starts_nothing
+    - kind: test_function
+      name: test_no_child_is_next_without_an_approval
+    - kind: test_function
+      name: test_cancel_during_the_work_ends_the_run
+    - kind: test_function
+      name: test_approve_starts_the_work_in_the_same_terminal
+    - kind: test_function
+      name: test_approve_without_a_start_leaves_the_work_to_resume
+    - kind: test_function
+      name: test_status_shows_how_far_the_children_are
+    - kind: test_function
+      name: test_child_is_in_work_from_its_first_session_on
+    - kind: test_function
+      name: test_stopped_work_ends_with_an_error_code
+  - path: maid_runner/orchestration/child_queue.py
+    artifacts:
+    - kind: function
+      name: next_child
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: str | None
+      description: The first child of the approved plan without a commit.
+    - kind: function
+      name: work_on_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RunPosition
+      description: Does every step that is left for a child.
+  edit:
+  - path: maid_runner/orchestration/run_control.py
+    artifacts:
+    - kind: function
+      name: continue_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: adapters
+        type: Mapping[str, AgentAdapter]
+        default: ADAPTERS
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      - name: start
+        type: bool
+        default: 'False'
+      returns: RunPosition
+      description: Does what needs no person, with start also the work on the children.
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: The option --no-start of approve.
+  - path: maid_runner/cli/commands/run.py
+    reason: The commands start the work, and their exit codes.
+  - path: maid_runner/orchestration/run_view.py
+    reason: The status shows the children. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/test_run_cmd.py
+  - tests/orchestration/test_contract_approval.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/run_person.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_commit.py
+  - maid_runner/orchestration/child_outcome.py
+  - maid_runner/orchestration/code_review.py
+  - maid_runner/orchestration/contract_change.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/locked_tests.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+validate:
+- uv run python -m pytest tests/orchestration/test_child_queue.py tests/orchestration/test_run_cmd.py tests/orchestration/test_contract_approval.py -q
+- uv run maid validate manifests/136-15-work-on-the-children.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T06:05:59Z'
+  summary: After the approval maid run implements the children one after another, each up to its commit. The next step follows from the records of the steps, so a stopped run goes on at the same place.
+  rationale: The queue stores no current step, because a stored step could disagree with the files. Every step keeps its own limits, and a block reaches the run unchanged.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: 'An intermediate child must be true by itself. A status that offers an action, and the action, have to be tested together: whatever is not offered must be refused, and whatever is offered must work.'
+    tags:
+    - orchestration
+    - queue
+    paths:
+    - maid_runner/orchestration/run_view.py
+  - lesson_type: state-machine
+    summary: A program that derives the next step from finished records needs no recovery of its own after a kill. Only the steps do.
+    tags:
+    - orchestration
+    - queue
+    paths:
+    - maid_runner/orchestration/child_queue.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: 'The first review found that the status offered maid run resume for a child whose work had stopped, although resume refused it. The second found the opposite: some blocked runs could be resumed although the status said that only cancel is left. One test now holds both directions.'
+  - source: implementation_review
+    severity: needs_changes
+    summary: 'The third review found that the refusal broke two locked tests of 136-14a: a commit that failed must be tried again. Resume settles commits now. The tests of this child alone had not shown it, so the whole folder of orchestration tests ran before every later review.'
+  - source: implementation_review
+    severity: needs_changes
+    summary: 'The fourth review found two wrong statements to the person: the help said that an approved plan is not implemented, and the status said that a child in work had not begun. Both are corrected.'
+  - source: implementation_review
+    severity: ready
+    summary: The fifth review found nothing blocking. It stopped the driver after each session and at seven other places, and every run ended with the same eight sessions.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: accept starts the work even if the approval was given with --no-start, because the option is not stored. A stop between the commit of the drafts and the first step can only be cancelled until 136-15a.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_child_queue.py
+    - tests/orchestration/test_run_cmd.py
+    - tests/orchestration/test_contract_approval.py
+    - -q
+    status: passed
+    summary: 32 passed in the tests of this child. Red evidence at lock revision 2 is 36 failed, 78 passed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

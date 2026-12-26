@@ -499,7 +499,9 @@ def test_person_reads_and_approves_only_the_difference(changed):
     data = json.loads(output)
     assert data["child"] == SLUG and data["reported"] == [GAP]
     assert list(data["contracts"]) == [OWN] and data["plan"] == []
-    code, output = changed.in_terminal("approve", changed.id, typed="approve\n")
+    code, output = changed.in_terminal(
+        "approve", changed.id, "--no-start", typed="approve\n"
+    )
     assert code == 0 and "It needs a number" in output and "Approved." in output
     assert "Planned tests" not in output
     assert changed.current.reason.value == "contract_change"

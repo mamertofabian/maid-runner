@@ -42,7 +42,8 @@ printed. Commits are permitted only with `approve --allow-commits`. From Milesto
 `approve` starts the implementation in the same terminal; `--no-start` only records
 the approval. `resume` starts an approved run or continues a stopped one. `accept`
 answers a stop that waits for the person. `answer`, `accept` and `reject` continue the
-run in the same terminal, as `approve` does. `cancel` ends a run and leaves its branch
+run in the same terminal, as `approve` does. `status` lists the children with their
+commits. `cancel` ends a run and leaves its branch
 and worktree in place. No command merges, pushes, opens a pull request, or deletes a
 branch or worktree.
 

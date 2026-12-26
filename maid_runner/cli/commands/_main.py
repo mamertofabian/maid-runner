@@ -1356,11 +1356,11 @@ def _register_evaluate_parser(sub: argparse._SubParsersAction) -> None:
 def _register_run_parser(sub: argparse._SubParsersAction) -> None:
     p = sub.add_parser(
         "run",
-        help="Plan a task with agent CLIs until its contracts are approved",
+        help="Plan a task with agent CLIs, and implement it once you approved",
         description=(
-            "Turn an idea into reviewed draft manifests. A run works in its own git "
-            "worktree and stops whenever it needs you. Implementation of an approved "
-            "plan is not available yet."
+            "Turn an idea into reviewed draft manifests, and after your approval into "
+            "reviewed commits. A run works on its own branch in its own git worktree, "
+            "and stops whenever it needs you. It never pushes or merges."
         ),
     )
     rsub = p.add_subparsers(dest="run_command", metavar="<action>")
@@ -1392,6 +1392,11 @@ def _register_run_parser(sub: argparse._SubParsersAction) -> None:
         "--allow-commits",
         action="store_true",
         help="Let the run commit on its own branch without asking again",
+    )
+    approve.add_argument(
+        "--no-start",
+        action="store_true",
+        help="Do not implement the plan now; maid run resume starts it later",
     )
     reject = action("reject", "Refuse what the run waits for, and say why")
     reject.add_argument("--feedback", required=True, help="What must change")

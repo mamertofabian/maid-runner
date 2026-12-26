@@ -683,14 +683,16 @@ def test_approval_without_commits_stops_until_it_is_accepted(planned):
     data = json.loads(planned.run("show", planned.id, "--json")[1])
     assert data["approved"]["terminal"] == approval.terminal
 
+    planned.cli.plan(scripted_step(outcome="unavailable"))
     code, output = planned.in_terminal("accept", planned.id, typed="accept\n")
 
     assert (
         f"permits one commit of the approved manifests on the branch maid-run/{planned.id}"
         in " ".join(output.split())
     )
-    assert (code, planned.state, len(planned.commits)) == (0, "approved", 1)
-    assert "not available yet" in output
+    # The work on the first child begins at once.
+    assert (code, planned.state, len(planned.commits)) == (1, "blocked", 1)
+    assert "test_author ..." in output
 
 
 def test_approval_that_is_stopped_before_the_commit_is_unfinished(planned, monkeypatch):
@@ -715,13 +717,14 @@ def test_approval_that_is_stopped_before_the_commit_is_unfinished(planned, monke
     assert (code, planned.state, planned.commits) == (1, "approved", [])
     approval = current_approval(planned.store, planned.id)
     assert approval.approved_by == f"user {os.getuid()}"
-    assert planned.run("resume", planned.id)[0] == 0
-    assert len(planned.commits) == 1
+    planned.cli.plan(scripted_step(outcome="unavailable"))
+    code, output, _ = planned.run("resume", planned.id)
+    assert (code, len(planned.commits)) == (1, 1) and "test_author ..." in output
 
 
 def test_approval_with_commits_commits_the_drafts(planned):
     code, output = planned.in_terminal(
-        "approve", planned.id, "--allow-commits", typed="approve\n"
+        "approve", planned.id, "--allow-commits", "--no-start", typed="approve\n"
     )
 
     assert "without asking again" in output

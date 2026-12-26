@@ -1,8 +1,9 @@
 """What the person can do with a run, and the work that follows from it.
 
-Implements the first part of "States" in ``docs/plans/orchestrated-maid-runs.md``: a
-run is planned, approved, and its approved drafts are committed. Each action only
-changes the state. ``continue_run`` then does everything that needs no person.
+Implements "States" in ``docs/plans/orchestrated-maid-runs.md``: a run is planned and
+approved, its approved drafts are committed, and its children are implemented. Each
+action only changes the state. ``continue_run`` then does everything that needs no
+person.
 """
 
 from __future__ import annotations
@@ -35,6 +36,7 @@ from maid_runner.orchestration.approval import (
     record_approval,
     withdraw_approval,
 )
+from maid_runner.orchestration.child_queue import next_child, work_on_child
 from maid_runner.orchestration.claude_adapter import ClaudeAdapter
 from maid_runner.orchestration.child_commit import (
     CHILD_COMMIT,
@@ -195,19 +197,21 @@ def continue_run(
     run_id: str,
     adapters: Mapping[str, AgentAdapter] = ADAPTERS,
     should_stop: Callable[[], bool] | None = None,
+    start: bool = False,
 ) -> RunPosition:
     """Do what needs no person, and return where the run is then.
 
     Plans a drafting run or settles a gap in its contracts, and commits the drafts of
-    an approved one. In other states
-    there is nothing to do. A run that was asked to stop keeps its state, and one
-    that was asked to cancel is cancelled.
+    an approved one. Only with ``start`` it also works on the children, one after
+    another, until all are committed. In other states there is nothing to do. A run
+    that was asked to stop keeps its state, and one that was asked to cancel is
+    cancelled.
     """
     _refuse_inside_session()
     stopping = _with_cancel(store, run_id, should_stop)
     with store.own(run_id) as owner:
         if not stopping():
-            _work(owner, adapters, stopping)
+            _work(owner, adapters, stopping, start)
         return _cancelled_if_asked(owner) or store.load(run_id).position
 
 
@@ -478,6 +482,9 @@ def _resume(
     store, run_id = owner.store, owner.run_id
     position = store.load(run_id).position
     origin = position.blocked_from or position.state
+    commit = (BlockReason.COMMIT_FAILED, BlockReason.RECOVERY_AMBIGUOUS)
+    if origin is RunState.RUNNING and position.block not in commit:
+        raise RunControlError("going on with a child after a stop is not available yet")
     if origin is not RunState.DRAFTING and (feedback or limits):
         raise RunControlError(
             f"feedback and limits are for planning, not for a run that is "
@@ -532,38 +539,67 @@ def _work(
     owner: RunOwner,
     adapters: Mapping[str, AgentAdapter],
     should_stop: Callable[[], bool],
+    start: bool,
 ) -> None:
-    state = owner.store.load(owner.run_id).position.state
-    if state not in (RunState.DRAFTING, RunState.APPROVED):
-        return
-    context = _context(owner, adapters, should_stop)
-    try:
-        _settle(context)
+    going = True
+    while going:
+        # Read again, because a repaired base changes how the run works.
+        context = _context(owner, adapters, should_stop)
+        try:
+            going = _work_on(context, start)
+        except RunStoppedError:
+            return
+        except RunBlockedError as error:
+            _block(owner, error.reason, error.detail)
+            return
+        except ApprovalInvalidError as error:
+            _block(owner, BlockReason.APPROVAL_INVALID, str(error))
+            return
+        except (ContractError, GitError, OSError, WorkspaceError) as error:
+            state = owner.store.load(owner.run_id).position.state
+            committing = state is RunState.APPROVED
+            reason = (
+                BlockReason.COMMIT_FAILED if committing else BlockReason.ENVIRONMENT
+            )
+            _block(owner, reason, str(error))
+            return
+
+
+def _work_on(context: RunContext, start: bool) -> bool:
+    """Do what the state asks for, and return whether something can be left to do."""
+    owner = context.owner
+    store, run_id = owner.store, owner.run_id
+    state = store.load(run_id).position.state
+    if state not in (RunState.DRAFTING, RunState.APPROVED, RunState.RUNNING):
+        return False
+    _settle(context)
+    if drafts_commit(store, run_id) is None:
         if state is RunState.APPROVED:
             _commit_drafts(context)
-        elif drafts_commit(owner.store, owner.run_id) is not None:
-            _change_contract(context)
-        else:
-            _check_base(context)
-            # A repair of the base by the person gives the run another base commit.
-            run_planning(_context(owner, adapters, should_stop))
-    except RunStoppedError:
-        return
-    except RunBlockedError as error:
-        _block(owner, error.reason, error.detail)
-    except ApprovalInvalidError as error:
-        _block(owner, BlockReason.APPROVAL_INVALID, str(error))
-    except (ContractError, GitError, OSError, WorkspaceError) as error:
-        drafting = state is RunState.DRAFTING
-        reason = BlockReason.ENVIRONMENT if drafting else BlockReason.COMMIT_FAILED
-        _block(owner, reason, str(error))
+            return start
+        _check_base(context)
+        # A repair of the base by the person gives the run another base commit.
+        run_planning(_context(owner, context.adapters, context.should_stop))
+        return False
+    if problem := approval_problem(store, run_id):
+        raise RunBlockedError(BlockReason.APPROVAL_INVALID, problem)
+    if state is RunState.DRAFTING:
+        _change_contract(context)
+    elif not start:
+        return False
+    elif state is RunState.APPROVED:
+        facts = RunFacts(approval_current=True, drafts_committed=True)
+        _move(owner, RunEvent.DRIVER_STARTED, facts)
+    elif slug := next_child(store, run_id):
+        work_on_child(context, slug)
+    else:
+        return False
+    return True
 
 
 def _change_contract(context: RunContext) -> None:
     """Settle the gap that a session reported after the work on the plan had begun."""
     owner = context.owner
-    if problem := approval_problem(owner.store, owner.run_id):
-        raise RunBlockedError(BlockReason.APPROVAL_INVALID, problem)
     if change := open_change(owner.store, owner.run_id):
         change_contract(context, change.slug)
     else:

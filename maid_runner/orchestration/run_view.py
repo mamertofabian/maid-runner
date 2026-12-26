@@ -17,8 +17,14 @@ from typing import Any
 
 import yaml
 
-from maid_runner.orchestration.approval import Approval, plan_to_data
+from maid_runner.orchestration.approval import (
+    Approval,
+    ApprovalInvalidError,
+    current_approval,
+    plan_to_data,
+)
 from maid_runner.orchestration.child_commit import waiting_commit
+from maid_runner.orchestration.child_commit import child_commits
 from maid_runner.orchestration.contract_change import (
     ContractChangeRecord,
     open_change,
@@ -248,6 +254,7 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
         "branch": None,
         "base_commit": None,
         "drafts_commit": drafts_commit(store, run_id),
+        "children": _progress(store, run_id),
         "limits": None,
         **_usage(store.events(run_id)),
     }
@@ -279,6 +286,16 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
         gaps = " ".join(" ".join(change.gaps).split())
         data["detail"] = f"The contract of {change.slug} may be wrong: {gaps}"
     data["next"] = _next_steps(run_id, data, position.block)
+    paused = (position.blocked_from or position.state) is RunState.RUNNING
+    if data["driver_running"] or data["cancel_requested"]:
+        paused = False
+    if position.block in (BlockReason.COMMIT_FAILED, BlockReason.RECOVERY_AMBIGUOUS):
+        paused = False  # Resume settles a commit.
+    if paused and any(not item["commits"] for item in data["children"]):
+        data["next"] = [
+            "Going on with a child after a stop is not available yet. Its files are "
+            f"kept in {data['worktree']}. End the run with maid run cancel {run_id}."
+        ]
     if data["next"] and (problem := approval_problem(store, run_id)):
         data["detail"] = problem
         data["next"] = [f"maid run cancel {run_id}"]
@@ -360,6 +377,7 @@ def render_run(run: Mapping[str, Any]) -> str:
     ):
         if run[key]:
             lines.append(f"{name}: {plain_text(run[key])}")
+    lines += _listed("Children", _children(run))
     lines.append(f"Used: {_used(run)}")
     if run["limits"]:
         lines += _listed("Limits", _limits(run["limits"]))
@@ -483,6 +501,44 @@ def _usage(events: tuple[StepEvent, ...]) -> dict[str, Any]:
     }
 
 
+def _progress(store: RunStore, run_id: str) -> list[dict[str, Any]]:
+    """Return the children of the approved plan with their commits, in their order."""
+    try:
+        approval = current_approval(store, run_id)
+    except ApprovalInvalidError:
+        return []
+    children: list[dict[str, Any]] = []
+    working = _worked_since_commit(store.events(run_id))
+    for child in approval.plan.children if approval else ():
+        commits = list(child_commits(store, run_id, child.slug))
+        begun = bool(commits) or working
+        children.append({"slug": child.slug, "commits": commits, "begun": begun})
+        working = working and bool(commits)  # Only one child is in work.
+    return children
+
+
+def _worked_since_commit(events: Iterable[StepEvent]) -> bool:
+    """Whether a session followed the last commit. The first one is of the drafts."""
+    committed = worked = False
+    for event in events:
+        if event.kind is StepEventKind.RESULT and event.data.get("commit"):
+            committed, worked = True, False
+        elif event.step == "session":
+            worked = committed
+    return worked
+
+
+def _children(run: Mapping[str, Any]) -> list[str]:
+    lines = []
+    for child in run["children"]:
+        if child["commits"]:
+            text = f"committed as {', '.join(child['commits'])}"
+        else:
+            text = "in work" if child["begun"] else "not begun"
+        lines.append(f"{child['slug']}: {text}")
+    return lines
+
+
 def _next_steps(
     run_id: str, data: Mapping[str, Any], block: BlockReason | None
 ) -> list[str]:
@@ -496,11 +552,12 @@ def _next_steps(
         return [f"wait, or {cancel}"]
     resume = f"maid run resume {run_id}"
     reject = f'maid run reject {run_id} --feedback "..."'
-    if state is RunState.APPROVED and data["drafts_commit"]:
+    done = data["children"] and all(item["commits"] for item in data["children"])
+    if state is RunState.RUNNING and done:
         return [
-            "Implementation by maid run is not available yet. The approved drafts are "
-            f"on {data['branch']}. Implement them there with the maid-implement-draft "
-            "skill."
+            "The check of the whole run is not available yet. All children are committed "
+            f"on {data['branch']}. Check them there with maid verify --profile handoff "
+            f"--since {data['base_commit']}, and end the run with {cancel}."
         ]
     if block is not None:
         needed = resume_condition(block)
