@@ -26,6 +26,7 @@ from maid_runner.orchestration.run_session import (
     RunContext,
     run_command,
 )
+from maid_runner.orchestration.workspace import replace_file
 
 _SHOWN = 6000
 _COLORS = re.compile(r"\x1b\[[0-9;]*m")
@@ -354,6 +355,6 @@ def _copy(slug: str) -> str:
 
 def _put_back(top: Path, files: ChildFiles, draft: bytes) -> None:
     # The draft first, so that an interruption never leaves the worktree without it.
-    (top / files.draft).write_bytes(draft)
+    replace_file(top / files.draft, draft)
     for name in (files.lock, files.promoted):
         (top / name).unlink(missing_ok=True)

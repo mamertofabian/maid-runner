@@ -1,0 +1,330 @@
+{
+  "manifest_path": "manifests/136-18-recover-a-run-at-every-step.manifest.yaml",
+  "manifest_hash": "sha256-contract:c4a34cf81c8609afdd5ffd2bfdd96c25338e3211ab39ddf09b3cbf975d9fe425",
+  "test_hashes": {
+    "tests/orchestration/test_recovery.py": "sha256-pyast:v2:e9394b11b8bbf64d778660747905cf69fdef3e061f65d7db9b384a18c5eb8f9d",
+    "tests/orchestration/test_interrupted_steps.py": "sha256-pyast:v2:afdb291527f59827c8cdcac02a3fb3b9a7def48e94b3238aed86e5b9a06c78b3"
+  },
+  "created_at": "2026-12-26T11:34:30.892067+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:453b7e9b9df544cdd625b20bb3ca88a2c7c74993e871f560655ac8d4dd2fef10",
+      "prior_test_hashes": {
+        "tests/orchestration/test_recovery.py": "sha256-pyast:v2:e9394b11b8bbf64d778660747905cf69fdef3e061f65d7db9b384a18c5eb8f9d",
+        "tests/orchestration/test_interrupted_steps.py": "sha256-pyast:v2:afdb291527f59827c8cdcac02a3fb3b9a7def48e94b3238aed86e5b9a06c78b3"
+      },
+      "revised_at": "2026-12-26T11:36:06.571537+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-18-recover-a-run-at-every-step.manifest.yaml -> manifests/136-18-recover-a-run-at-every-step.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-18-recover-a-run-at-every-step.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-18-recover-a-run-at-every-step.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T11:37:31.393093+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist load tests/orchestration/test_recovery.py",
+        "exit_code": 1,
+        "output_tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_recovery.py::test_run_ends_the_same_wherever_its_driver_dies[4]\nFAILED tests/orchestration/test_recovery.py::test_run_ends_the_same_wherever_its_driver_dies[2]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[0]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[3]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[1]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[5]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[6]\nFAILED tests/orchestration/test_recovery.py::test_index_that_a_dead_driver_left_is_in_nobodys_way\nFAILED tests/orchestration/test_recovery.py::test_only_files_that_the_driver_left_are_removed\nFAILED tests/orchestration/test_recovery.py::test_link_beside_a_file_is_not_followed\nFAILED tests/orchestration/test_recovery.py::test_file_is_replaced_as_a_whole_with_its_mode\nFAILED tests/orchestration/test_recovery.py::test_implementation_in_the_stash_stops_until_it_is_back\nFAILED tests/orchestration/test_recovery.py::test_half_written_file_is_removed\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[2]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[4]\nFAILED tests/orchestration/test_recovery.py::test_eventful_run_ends_the_same_wherever_its_driver_dies[7]\n16 failed, 6 passed, 702 warnings in 62.28s (0:01:02)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_interrupted_steps.py -q",
+        "exit_code": 1,
+        "output_tail": "            run.work(*_child(FIRST), should_stop=lambda: len(run.roles) == 2)\n        (shown,) = _about(run, slug)\n        assert work in shown\n    \n        assert run.run(\"cancel\", run.id)[0] == 0\n    \n        (shown,) = _about(run, slug)\n>       assert \"not finished\" in shown and \"in work\" not in shown\nE       AssertionError: assert ('not finished' in '- show-limit: committed as e4b5be8ec3fbcec5b8d5f6343f1b12d4e0f31a0f, and in work again after the check of the whole run')\n\n/home/mamertofabian/.local/share/epic-136/c18/tests/orchestration/test_interrupted_steps.py:192: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_interrupted_steps.py::test_person_can_grant_more_after_a_kill[limits]\nFAILED tests/orchestration/test_interrupted_steps.py::test_hook_that_takes_too_long_is_named_with_the_limit\nFAILED tests/orchestration/test_interrupted_steps.py::test_feedback_reaches_the_implementer_while_a_claim_ends\nFAILED tests/orchestration/test_interrupted_steps.py::test_revision_that_nobody_left_open_is_not_touched\nFAILED tests/orchestration/test_interrupted_steps.py::test_failed_revision_leaves_nothing_open\nFAILED tests/orchestration/test_interrupted_steps.py::test_child_of_a_cancelled_run_is_not_in_work[False]\nFAILED tests/orchestration/test_interrupted_steps.py::test_child_of_a_cancelled_run_is_not_in_work[True]\n7 failed, 2 passed in 18.46s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-18-recover-a-run-at-every-step.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/lock_revision.py:function:settle_revision",
+      "maid_runner/orchestration/lock_revision.py:function:settle_revision:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:settle_revision:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:settle_revision:kind=function",
+      "maid_runner/orchestration/lock_revision.py:function:settle_revision:returns=None",
+      "maid_runner/orchestration/workspace.py:function:remove_leftovers",
+      "maid_runner/orchestration/workspace.py:function:remove_leftovers:arg=workspace:type=RunWorkspace:default=None",
+      "maid_runner/orchestration/workspace.py:function:remove_leftovers:kind=function",
+      "maid_runner/orchestration/workspace.py:function:remove_leftovers:returns=None",
+      "maid_runner/orchestration/workspace.py:function:replace_file",
+      "maid_runner/orchestration/workspace.py:function:replace_file:arg=content:type=bytes:default=None",
+      "maid_runner/orchestration/workspace.py:function:replace_file:arg=path:type=Path:default=None",
+      "maid_runner/orchestration/workspace.py:function:replace_file:kind=function",
+      "maid_runner/orchestration/workspace.py:function:replace_file:returns=None",
+      "tests/orchestration/test_interrupted_steps.py:test_child_of_a_cancelled_run_is_not_in_work",
+      "tests/orchestration/test_interrupted_steps.py:test_child_of_a_cancelled_run_is_not_in_work:kind=test_function",
+      "tests/orchestration/test_interrupted_steps.py:test_failed_revision_leaves_nothing_open",
+      "tests/orchestration/test_interrupted_steps.py:test_failed_revision_leaves_nothing_open:kind=test_function",
+      "tests/orchestration/test_interrupted_steps.py:test_feedback_reaches_the_implementer_while_a_claim_ends",
+      "tests/orchestration/test_interrupted_steps.py:test_feedback_reaches_the_implementer_while_a_claim_ends:kind=test_function",
+      "tests/orchestration/test_interrupted_steps.py:test_hook_that_takes_too_long_is_named_with_the_limit",
+      "tests/orchestration/test_interrupted_steps.py:test_hook_that_takes_too_long_is_named_with_the_limit:kind=test_function",
+      "tests/orchestration/test_interrupted_steps.py:test_person_can_grant_more_after_a_kill",
+      "tests/orchestration/test_interrupted_steps.py:test_person_can_grant_more_after_a_kill:kind=test_function",
+      "tests/orchestration/test_interrupted_steps.py:test_revision_that_nobody_left_open_is_not_touched",
+      "tests/orchestration/test_interrupted_steps.py:test_revision_that_nobody_left_open_is_not_touched:kind=test_function",
+      "tests/orchestration/test_interrupted_steps.py:test_stop_request_starts_no_other_step",
+      "tests/orchestration/test_interrupted_steps.py:test_stop_request_starts_no_other_step:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_each_place_is_the_same_one_in_every_part",
+      "tests/orchestration/test_recovery.py:test_each_place_is_the_same_one_in_every_part:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_eventful_run_ends_the_same_wherever_its_driver_dies",
+      "tests/orchestration/test_recovery.py:test_eventful_run_ends_the_same_wherever_its_driver_dies:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_file_is_replaced_as_a_whole_with_its_mode",
+      "tests/orchestration/test_recovery.py:test_file_is_replaced_as_a_whole_with_its_mode:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_half_written_file_is_removed",
+      "tests/orchestration/test_recovery.py:test_half_written_file_is_removed:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_implementation_in_the_stash_stops_until_it_is_back",
+      "tests/orchestration/test_recovery.py:test_implementation_in_the_stash_stops_until_it_is_back:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_index_that_a_dead_driver_left_is_in_nobodys_way",
+      "tests/orchestration/test_recovery.py:test_index_that_a_dead_driver_left_is_in_nobodys_way:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_link_beside_a_file_is_not_followed",
+      "tests/orchestration/test_recovery.py:test_link_beside_a_file_is_not_followed:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_lock_file_of_git_is_named_and_can_be_removed",
+      "tests/orchestration/test_recovery.py:test_lock_file_of_git_is_named_and_can_be_removed:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_only_files_that_the_driver_left_are_removed",
+      "tests/orchestration/test_recovery.py:test_only_files_that_the_driver_left_are_removed:kind=test_function",
+      "tests/orchestration/test_recovery.py:test_run_ends_the_same_wherever_its_driver_dies",
+      "tests/orchestration/test_recovery.py:test_run_ends_the_same_wherever_its_driver_dies:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_interrupted_steps.py",
+        "tests/orchestration/test_recovery.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/child_queue.py",
+        "maid_runner/orchestration/dropped_files.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_view.py",
+        "maid_runner/orchestration/whole_run.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_recovery.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_each_place_is_the_same_one_in_every_part"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_run_ends_the_same_wherever_its_driver_dies"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_eventful_run_ends_the_same_wherever_its_driver_dies"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_index_that_a_dead_driver_left_is_in_nobodys_way"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_implementation_in_the_stash_stops_until_it_is_back"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_file_of_git_is_named_and_can_be_removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_half_written_file_is_removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_files_that_the_driver_left_are_removed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_link_beside_a_file_is_not_followed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_is_replaced_as_a_whole_with_its_mode"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_interrupted_steps.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_person_can_grant_more_after_a_kill"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_request_starts_no_other_step"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_takes_too_long_is_named_with_the_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_reaches_the_implementer_while_a_claim_ends"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_revision_that_nobody_left_open_is_not_touched"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_revision_leaves_nothing_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_of_a_cancelled_run_is_not_in_work"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/workspace.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "replace_file",
+              "description": "Replaces a file of the worktree as a whole, and keeps its mode.",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "Path"
+                },
+                {
+                  "name": "content",
+                  "type": "bytes"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "remove_leftovers",
+              "description": "Deletes what a killed driver left beside such files.",
+              "args": [
+                {
+                  "name": "workspace",
+                  "type": "RunWorkspace"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/lock_revision.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "settle_revision",
+              "description": "Finishes or undoes a revision that a dead driver left open.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/child_commit.py",
+          "reason": "Files of the worktree are replaced as a whole. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/child_lock.py",
+          "reason": "Files of the worktree are replaced as a whole. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/dropped_files.py",
+          "reason": "Files of the worktree are replaced as a whole. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run.py",
+          "reason": "Files of the worktree are replaced as a whole. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/child_outcome.py",
+          "reason": "Replaces files as a whole, and puts back an index that was left. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/child_queue.py",
+          "reason": "Settles an open revision before the next step, and gives feedback to the implementer while a claim ends. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "Removes leftovers before the next step, and settles an open step before an amendment. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "Says of a cancelled run that a child is not finished. No signature changes."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_interrupted_steps.py",
+      "tests/orchestration/test_recovery.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist load tests/orchestration/test_recovery.py",
+      "uv run python -m pytest tests/orchestration/test_interrupted_steps.py -q",
+      "uv run maid validate manifests/136-18-recover-a-run-at-every-step.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

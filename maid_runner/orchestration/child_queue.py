@@ -35,6 +35,7 @@ from maid_runner.orchestration.implementation import (
     load_implementation,
     tell_implementer,
 )
+from maid_runner.orchestration.lock_revision import settle_revision
 from maid_runner.orchestration.locked_tests import (
     change_locked_tests,
     load_locked_tests,
@@ -97,9 +98,12 @@ def tell_child(context: RunContext, slug: str, feedback: str) -> None:
         raise ValueError("the feedback is empty")
     take_back_outcome(context, slug)
     claimed = load_implementation(store, run_id, slug).test_claim
+    claim = load_locked_tests(store, run_id, slug)
+    # A claim that is only given back needs no test author any more.
+    ending = bool(claim.refused) or claim.closing is not None
     if load_code_review(store, run_id, slug).given_up is not None:
         answer_code_review(owner, slug, feedback)
-    elif not claimed:
+    elif not claimed or ending:
         tell_implementer(owner, slug, feedback)
     if claimed:
         tell_locked_tests(owner, slug, feedback)
@@ -114,6 +118,7 @@ def _is_finished(store: RunStore, run_id: str, slug: str) -> bool:
 
 def _do_next_step(context: RunContext, slug: str) -> None:
     store, run_id = context.owner.store, context.owner.run_id
+    settle_revision(context, slug)
     reopen_child(context, slug)
     if settle_contract(context, slug):
         return

@@ -119,6 +119,9 @@ from maid_runner.orchestration.whole_run import (
     prove_again,
 )
 from maid_runner.orchestration.workspace import (
+    remove_leftovers,
+)
+from maid_runner.orchestration.workspace import (
     CommitRefusedError,
     RunWorkspace,
     WorkspaceError,
@@ -561,6 +564,8 @@ def _resume(
         _establish(context, position.block, feedback, limits)
         if needed := resume_condition(position.block):
             conditions.add(needed)
+    if limits and begun:
+        _close_open_step(context)
     if feedback and begun:
         _tell_worker(context, change, feedback)
         _amend(owner, ApprovalReason.EXTRA_ATTEMPTS, by, terminal)
@@ -574,6 +579,23 @@ def _resume(
         # Last, or the same limits would not count as higher after a kill in between.
         _save_setup(owner, replace(load_setup(store, run_id), limits=limits))
     return position
+
+
+def _close_open_step(context: RunContext) -> None:
+    """Settle what a dead driver left open, because an amendment is a step too."""
+    try:
+        _settle(context)
+    except ApprovalInvalidError:
+        return  # The next step notices this and leads to a new approval.
+    except (
+        GitError,
+        OSError,
+        RunBlockedError,
+        RunStoppedError,
+        ValueError,
+        WorkspaceError,
+    ) as error:
+        raise RunControlError(getattr(error, "detail", str(error))) from error
 
 
 def _tell_worker(
@@ -738,6 +760,8 @@ def _context(
 def _settle(context: RunContext) -> None:
     """Close a step that a dead driver left open, or raise RunBlockedError."""
     owner = context.owner
+    if context.workspace.path.is_dir():
+        remove_leftovers(context.workspace)
     pending = owner.store.pending_intent(owner.run_id)
     if pending is None:
         return

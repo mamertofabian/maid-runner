@@ -51,6 +51,9 @@ from maid_runner.orchestration.run_store import (
     RunStore,
     RunStoreError,
 )
+from maid_runner.orchestration.workspace import (
+    replace_file,
+)
 from maid_runner.orchestration.workspace import uncommitted_files
 
 _INDEX = ".maid/outcomes.json"
@@ -155,6 +158,7 @@ def take_back_outcome(context: RunContext, slug: str) -> None:
     record = load_outcome(owner.store, owner.run_id, slug)
     if record.outcome is None:
         return
+    _hide_index(context, slug)  # A driver can die between maid learn and this.
     child = load_child(context, slug)
     path = context.workspace.path / child.comparison.promoted_path
     try:
@@ -166,7 +170,7 @@ def take_back_outcome(context: RunContext, slug: str) -> None:
             # Only the Outcome belongs to the driver.
             detail = f"{path} was changed after its Outcome was written"
             raise RunBlockedError(BlockReason.SCOPE_VIOLATION, detail)
-        path.write_bytes(record.plain.encode(errors="surrogateescape"))
+        replace_file(path, record.plain.encode(errors="surrogateescape"))
     _save(owner, _without_outcome(record))
 
 
@@ -270,13 +274,13 @@ def _write(
     )
     # Stored first, so that a kill in between leaves nothing that is unknown.
     _save(context.owner, record)
-    path.write_bytes(f"{plain}{end}{added}".encode(errors="surrogateescape"))
+    replace_file(path, f"{plain}{end}{added}".encode(errors="surrogateescape"))
     try:
         now = read_contract(path)
     except ContractError:
         now = {}
     if now != {**contract, "outcome": outcome}:
-        path.write_bytes(plain.encode(errors="surrogateescape"))
+        replace_file(path, plain.encode(errors="surrogateescape"))
         _save(context.owner, _without_outcome(record))
         raise RunBlockedError(
             BlockReason.ENVIRONMENT,
@@ -379,9 +383,16 @@ def _refresh_index(context: RunContext, slug: str) -> str:
         )
     finally:
         # It would be one more file in the commit. A stop can come after it was written.
-        if seen := _INDEX in uncommitted_files(context.workspace.path):
-            put_back(context, slug, [_INDEX])
+        seen = _hide_index(context, slug)
     return f"git does not ignore {_INDEX}, so it stays as it was" if seen else problem
+
+
+def _hide_index(context: RunContext, slug: str) -> bool:
+    """Put an index that git does not ignore back, and say whether there was one."""
+    if _INDEX not in uncommitted_files(context.workspace.path):
+        return False
+    put_back(context, slug, [_INDEX])
+    return True
 
 
 def _limit_reached(record: OutcomeRecord, reason: BlockReason) -> RunBlockedError:

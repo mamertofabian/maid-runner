@@ -31,8 +31,15 @@ from maid_runner.orchestration.run_session import (
     RunContext,
     run_command,
 )
-from maid_runner.orchestration.run_store import RunFileMissingError, RunStoreError
+from maid_runner.orchestration.run_store import (
+    RunFileMissingError,
+    RunStoreError,
+    StepEventKind,
+)
 from maid_runner.orchestration.session_changes import WriteStep, allowed_changes
+from maid_runner.orchestration.workspace import (
+    replace_file,
+)
 from maid_runner.orchestration.workspace import uncommitted_files
 
 _SHOWN = 6000
@@ -145,7 +152,7 @@ def restore_locked(context: RunContext, slug: str) -> None:
     require_regular(top, texts.keys() | new)
     for path, text in texts.items():
         (top / path).parent.mkdir(parents=True, exist_ok=True)
-        (top / path).write_bytes(text.encode(errors="surrogateescape"))
+        replace_file(top / path, text.encode(errors="surrogateescape"))
     for path in new:
         (top / path).unlink(missing_ok=True)
 
@@ -187,6 +194,21 @@ def revise_lock(
             # The plain form would also save the evidence of tests that pass.
             if problems := check_red(context, slug).problems:
                 raise _no_evidence(slug, "\n".join(problems))
+        data = {
+            "child": slug,
+            "reason": reason,
+            "form": revision.form.value,
+            "tolerated": list(revision.tolerated),
+        }
+        texts = [before[name].decode(errors="surrogateescape") for name in before]
+        left = {
+            **dict(zip(("lock", "manifest"), texts)),
+            "code": _code(context, files),
+            "stashes": _stashes(context),
+            "events": len(context.owner.store.events(context.owner.run_id)),
+            "data": data,
+        }
+        context.owner.save_file(_open_file(slug), json.dumps(left).encode())
         _revise(context, files, reason, revision)
         # With the code put aside, nobody else has seen the output of the tests.
         checked = revision.form is not RevisionForm.STASH
@@ -201,20 +223,66 @@ def revise_lock(
         pending = context.owner.store.pending_intent(context.owner.run_id)
         if not ambiguous and pending is None:
             for name, content in before.items():
-                (top / name).write_bytes(content)
+                replace_file(top / name, content)
+            # Nothing is open any more, so that nobody settles it later.
+            context.owner.save_file(_open_file(slug), b"null")
         if isinstance(error, ContractError):
             raise _no_evidence(slug, str(error)) from error
         raise
     remember_lock(context, slug)
-    data = {
-        "child": slug,
-        "reason": reason,
-        "form": revision.form.value,
-        "tolerated": list(revision.tolerated),
-    }
-    context.owner.record_intent(_STEP, data)
-    context.owner.record_result(_STEP, data)
+    _record_revision(context, left)
+    context.owner.save_file(_open_file(slug), b"null")
     return revision
+
+
+def settle_revision(context: RunContext, slug: str) -> None:
+    """Finish or undo a revision that a dead driver left open.
+
+    The new lock counts only if the driver had already remembered it. Otherwise the lock
+    and the manifest are as before, and ``revise_lock`` can start again. Raises
+    RunBlockedError with recovery_ambiguous while the implementation is not back.
+    """
+    owner, top, files = context.owner, context.workspace.path, child_files(slug)
+    try:
+        left = json.loads(owner.store.read_file(owner.run_id, _open_file(slug)))
+    except RunFileMissingError:
+        return
+    if left is None:
+        return
+    if left["data"]["form"] == RevisionForm.STASH.value:
+        _require_back(context, left["code"], _code(context, files), left["stashes"])
+    lock = top / files.lock
+    if (
+        lock.is_file()
+        and _text(lock) == locked_child(context, slug).lock != left["lock"]
+    ):
+        _record_revision(context, left)
+    else:
+        for name, text in (
+            (files.lock, left["lock"]),
+            (files.promoted, left["manifest"]),
+        ):
+            replace_file(top / name, text.encode(errors="surrogateescape"))
+    owner.save_file(_open_file(slug), b"null")
+
+
+def _record_revision(context: RunContext, left: Mapping[str, Any]) -> None:
+    """Add the revision to the history, unless it is there already."""
+    owner, data = context.owner, left["data"]
+    since = owner.store.events(owner.run_id)[left["events"] :]
+    # A step that was interrupted has a result, but not this one.
+    if not any(
+        event.step == _STEP
+        and event.data.get("child")
+        and event.kind is StepEventKind.RESULT
+        for event in since
+    ):
+        owner.record_intent(_STEP, data)
+        owner.record_result(_STEP, data)
+
+
+def _open_file(slug: str) -> str:
+    return f"open_revisions/{slug}.json"
 
 
 def _locked_contract(context: RunContext, files: ChildFiles, slug: str) -> Any:

@@ -1,8 +1,8 @@
 # Orchestrated MAID Runs
 
 **Status:** Partly implemented. `maid run` plans a task, asks for approval, implements and
-commits child by child, checks the whole run and reports it (children 136-01 to 136-17).
-Recovery after a kill at any point, the Codex adapter and unattended use are planned.
+commits child by child, checks the whole run, reports it, and can be resumed after a kill
+(children 136-01 to 136-18). The Codex adapter and unattended use are planned.
 **Epic:** `manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml`
 **Written:** 2026-12-24 against `release/v2.next` at `c228241a`
 
@@ -555,6 +555,13 @@ compares the last intent with git, the plan lock and the manifests:
 | Recording an approval | Finish it if the new record is complete, else drop it. If the state did not change yet, ask again |
 | Lock, promote or commit | Complete if the result is present, run if untouched, else `recovery_ambiguous` |
 | Stash-based revision | Look for MAID's stash entry. Never drop it. If implementation is not back in place, block and name the entry |
+
+The driver replaces a file of the worktree as a whole, so a kill never leaves half of one.
+It removes a leftover of its own beside the file. An interrupted revision of a lock is
+undone and made again, unless its result was already checked and stored. A leftover
+`index.lock` of git blocks the run with its path, because another process could own it. A
+record of the approval that was changed after the drafts commit ends the run: only
+`cancel` is left.
 
 Only one driver can operate a run. Stash entries are shared by all worktrees, so the
 driver acts only on an entry it can match to its own worktree and step.

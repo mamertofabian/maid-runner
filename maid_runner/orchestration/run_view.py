@@ -527,9 +527,13 @@ def _children(run: Mapping[str, Any]) -> list[str]:
         if child["commits"]:
             text = f"committed as {', '.join(child['commits'])}"
             if child["reopened"]:
-                text += ", and in work again after the check of the whole run"
+                if run["state"] == "cancelled":
+                    text += ", then reopened and not finished"
+                else:
+                    text += ", and in work again after the check of the whole run"
         else:
-            text = "in work" if child["begun"] else "not begun"
+            work = "not finished" if run["state"] == "cancelled" else "in work"
+            text = work if child["begun"] else "not begun"
         lines.append(f"{child['slug']}: {text}")
     return lines
 

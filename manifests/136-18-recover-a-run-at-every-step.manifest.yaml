@@ -1,0 +1,249 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let a run end the same wherever its driver was killed
+type: feature
+created: '2026-12-26T11:36:06Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - recovery
+description: |
+  Child 136-18 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Storage and recovery" in
+  docs/plans/orchestrated-maid-runs.md.
+
+  The steps of a run were built so that each one can be repeated. This child proves it for whole runs. A test ends the driver
+  process at the first write where no earlier driver died, then resumes the run, until one driver reaches the end. It dies
+  before and after every write of the store, every command and every commit, and in the middle of every file that the driver
+  writes into the worktree. One run is plain. The other one changes a contract, locks changed tests in the plain form and with
+  the code put aside, and reopens a committed child. Both must end ready, with the expected files, one commit for each piece
+  of work and no approval of something that the person did not read.
+
+  The test found what this child corrects:
+  1. A manifest could be cut off in the middle, and nothing recognized that. replace_file writes a file beside the old one and
+     puts it in its place at once. remove_leftovers deletes what a dead driver left there. All writes of the driver use it.
+  2. A driver that died between maid plan revise and its own record blocked with recovery_ambiguous for good. revise_lock now
+     stores what it is about to do. settle_revision takes the new lock if the driver had remembered it already, and otherwise
+     puts the old lock and manifest back, so that the revision is made again. If the code was put aside and is not back, the
+     run blocks and names the entry of the stash, which the driver never touches.
+  3. An index of Outcomes that git does not ignore could stay behind and then belonged to nobody. It is put back now.
+
+  The reviews of the earlier children named smaller gaps between two steps, which this child closes too:
+  - resume with only a higher limit failed after a kill, because the open step was not settled before the amendment.
+  - Feedback that the person gave while a refused or settled claim about a test was only given back reached nobody who was
+    still asked. The implementer gets it now.
+  - A commit hook that takes too long blocked the run without a word about hooks or the limit.
+  - The status of a cancelled run said that a child is in work.
+  - Nothing proved that a stop request starts no other session and no other command. The code was right.
+
+  If the driver dies while it records an approval, the person is asked again, as the table in the document says.
+
+  A revision that fails while its driver lives is closed at once, so nobody undoes it again later.
+
+  Limits. The test ends the process before and after each write of the store, each command, each commit and each deletion, and
+  in the middle of a file. Every place has the same key in every part of the test, which a test of its own checks. Places with
+  the same content count once. What git restores for the driver is no place of its own. It does not end git, MAID or
+  an agent in the middle of their work; the table says how each of them is settled. A leftover index.lock of git blocks the
+  run with its path, because another git process could own it.
+temptations:
+- risk: Kill only at the places that are known to be safe.
+  instead: Choose the places from what is written, and let every new write become a place by itself.
+- risk: Raise an exception instead of ending the process.
+  instead: Use os._exit in a process of its own. A real kill runs no except and no finally.
+- risk: Pop or drop the stash entry to help the person.
+  instead: Name the entry and wait. Stash entries are shared by all worktrees.
+- risk: Accept a new lock because it looks right.
+  instead: Count it only if the driver had checked and remembered it. Otherwise make it again.
+files:
+  create:
+  - path: tests/orchestration/test_recovery.py
+    artifacts:
+    - kind: test_function
+      name: test_each_place_is_the_same_one_in_every_part
+    - kind: test_function
+      name: test_run_ends_the_same_wherever_its_driver_dies
+    - kind: test_function
+      name: test_eventful_run_ends_the_same_wherever_its_driver_dies
+    - kind: test_function
+      name: test_index_that_a_dead_driver_left_is_in_nobodys_way
+    - kind: test_function
+      name: test_implementation_in_the_stash_stops_until_it_is_back
+    - kind: test_function
+      name: test_lock_file_of_git_is_named_and_can_be_removed
+    - kind: test_function
+      name: test_half_written_file_is_removed
+    - kind: test_function
+      name: test_only_files_that_the_driver_left_are_removed
+    - kind: test_function
+      name: test_link_beside_a_file_is_not_followed
+    - kind: test_function
+      name: test_file_is_replaced_as_a_whole_with_its_mode
+  - path: tests/orchestration/test_interrupted_steps.py
+    artifacts:
+    - kind: test_function
+      name: test_person_can_grant_more_after_a_kill
+    - kind: test_function
+      name: test_stop_request_starts_no_other_step
+    - kind: test_function
+      name: test_hook_that_takes_too_long_is_named_with_the_limit
+    - kind: test_function
+      name: test_feedback_reaches_the_implementer_while_a_claim_ends
+    - kind: test_function
+      name: test_revision_that_nobody_left_open_is_not_touched
+    - kind: test_function
+      name: test_failed_revision_leaves_nothing_open
+    - kind: test_function
+      name: test_child_of_a_cancelled_run_is_not_in_work
+  edit:
+  - path: maid_runner/orchestration/workspace.py
+    artifacts:
+    - kind: function
+      name: replace_file
+      args:
+      - name: path
+        type: Path
+      - name: content
+        type: bytes
+      returns: None
+      description: Replaces a file of the worktree as a whole, and keeps its mode.
+    - kind: function
+      name: remove_leftovers
+      args:
+      - name: workspace
+        type: RunWorkspace
+      returns: None
+      description: Deletes what a killed driver left beside such files.
+  - path: maid_runner/orchestration/lock_revision.py
+    artifacts:
+    - kind: function
+      name: settle_revision
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: None
+      description: Finishes or undoes a revision that a dead driver left open.
+  scope:
+  - path: maid_runner/orchestration/child_commit.py
+    reason: Files of the worktree are replaced as a whole. No signature changes.
+  - path: maid_runner/orchestration/child_lock.py
+    reason: Files of the worktree are replaced as a whole. No signature changes.
+  - path: maid_runner/orchestration/dropped_files.py
+    reason: Files of the worktree are replaced as a whole. No signature changes.
+  - path: maid_runner/orchestration/whole_run.py
+    reason: Files of the worktree are replaced as a whole. No signature changes.
+  - path: maid_runner/orchestration/child_outcome.py
+    reason: Replaces files as a whole, and puts back an index that was left. No signature changes.
+  - path: maid_runner/orchestration/child_queue.py
+    reason: Settles an open revision before the next step, and gives feedback to the implementer while a claim ends. No signature changes.
+  - path: maid_runner/orchestration/run_control.py
+    reason: Removes leftovers before the next step, and settles an open step before an amendment. No signature changes.
+  - path: maid_runner/orchestration/run_view.py
+    reason: Says of a cancelled run that a child is not finished. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/agent_contract.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/run_person.py
+validate:
+- uv run python -m pytest -q -n 4 --dist load tests/orchestration/test_recovery.py
+- uv run python -m pytest tests/orchestration/test_interrupted_steps.py -q
+- uv run maid validate manifests/136-18-recover-a-run-at-every-step.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T12:26:27Z'
+  summary: A run can be continued after its driver dies at any write, command or commit. A test ends the driver at each of these places in two whole runs and compares the results.
+  rationale: Steps that can be repeated were a claim of every earlier child. One test that ends the driver everywhere checks the claim, and it also covers steps that somebody adds later.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: recovery
+    summary: A test that kills the program at every write finds gaps that no reviewer named. Here these were half a manifest, and a new lock without its record.
+    tags:
+    - orchestration
+    - testing
+    paths:
+    - maid_runner/orchestration/locked_tests.py
+  - lesson_type: recovery
+    summary: Write a file beside the old one and put it in place at once. A half file that nobody recognizes is worse than a missing one.
+    tags:
+    - orchestration
+    - files
+    paths:
+    - maid_runner/orchestration/workspace.py
+  - lesson_type: test-design
+    summary: If the parts of a test share work by a hash, each part must compute the same hash. The folder of the test was in it, so some places belonged to nobody. A test now compares the places of two runs.
+    tags:
+    - orchestration
+    - testing
+    paths:
+    - maid_runner/orchestration/test_recovery.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review found that about a third of the places with a path in them were skipped at random, and that a revision which failed while its driver lived could be undone again later. Both are corrected. The test now also ends the driver around deletions and around each single command and commit.
+  - source: implementation_review
+    severity: ready
+    summary: 'The second review found nothing blocking. It counted the places again: of 413 in a run without a kill, 15 had no death with exactly that key, because a kill changes what is recorded later. At least 4 differ in more than a number. Neighbouring places cover the same states, so the claim is nearly, but not literally, every place.'
+  - source: implementation_review
+    severity: ready
+    summary: After that review, two tests failed on a slow machine, because their stop condition was only true until the driver took a commit back. The test waits for a complete step now. A third review of the whole change found nothing blocking.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: the test starts after the first approval, and kills during a recovery are covered only by chance. No direct test tells the two ways of settle_revision apart, replace_file overwrites a tracked file that has exactly the name of its temporary one, and the run with changed contracts never really uses the stash.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - load
+    - tests/orchestration/test_recovery.py;
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_interrupted_steps.py
+    - -q
+    status: passed
+    summary: 22 passed in the tests of this child. Red evidence at lock revision 2 is 16 failed, 6 passed, 702 warnings; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

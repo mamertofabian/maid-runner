@@ -2,7 +2,7 @@
 
 Implements the paragraph on worktrees in "Storage and recovery" of
 ``docs/plans/orchestrated-maid-runs.md``. Nothing here deletes a branch, a
-worktree or a file.
+worktree or a file, except what ``replace_file`` left.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import shutil
 import stat
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -26,6 +27,7 @@ from maid_runner.orchestration.git_commands import (
     run_git,
 )
 
+_LEFTOVER = ".maid-tmp"
 _RUN_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 
 
@@ -152,6 +154,32 @@ def create_workspace(
     return RunWorkspace(path, branch, commit)
 
 
+def replace_file(path: Path, content: bytes) -> None:
+    """Write a file of the worktree so that it is never there with half of its content.
+
+    A driver that is killed can leave the new text beside it. ``remove_leftovers`` knows
+    these files by their name.
+    """
+    beside = path.with_name(f".{path.name}{_LEFTOVER}")
+    beside.unlink(missing_ok=True)  # It could be a link to another file.
+    beside.write_bytes(content)
+    if path.exists():
+        shutil.copymode(path, beside)
+    os.replace(beside, path)
+
+
+def remove_leftovers(workspace: RunWorkspace) -> None:
+    """Delete what a killed driver left beside the files that it was replacing."""
+    places = [Path(name) for name in uncommitted_paths(workspace.path)]
+    left = [i for i in places if i.name.startswith(".") and i.name.endswith(_LEFTOVER)]
+    if not left:
+        return
+    tracked = git_paths(run_git(workspace.path, "ls-files", "-z"))
+    for place in left:
+        if str(place) not in tracked:
+            (workspace.path / place).unlink(missing_ok=True)
+
+
 def head_commit(workspace: RunWorkspace) -> str:
     """Return the current commit. Raises WorkspaceError off the run's branch."""
     try:
@@ -216,6 +244,10 @@ def commit_paths(
         if result.outcome is not CommandOutcome.COMPLETED or result.exit_code != 0:
             detail = result.error or f"{result.stdout}\n{result.stderr}".strip()
             detail = f"{result.outcome.value}: {detail[-2000:]}"
+            if result.outcome is CommandOutcome.TIMED_OUT:
+                limit = f"did not end within {timeout:g} seconds"
+                said = f"{result.stdout}\n{result.stderr}".strip()[-2000:]
+                detail = f"timed_out: git commit, with the hooks of the project, {limit}\n{said}".strip()
             # A hook that was ended can leave files in another state than before.
             if proven and left != (now := _others(workspace, wanted)):
                 detail += f"\nfiles were changed meanwhile: {_differing(left, now)}"

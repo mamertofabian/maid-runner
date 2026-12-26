@@ -70,6 +70,9 @@ from maid_runner.orchestration.run_store import (
     StepEventKind,
 )
 from maid_runner.orchestration.workspace import (
+    replace_file,
+)
+from maid_runner.orchestration.workspace import (
     CommitRefusedError,
     WorkspaceError,
     commit_paths,
@@ -335,7 +338,7 @@ def _hook_refused(
     slug, top = child.plan.slug, context.workspace.path
     kept, lock = locked_child(context, slug), child_files(slug).lock
     if lock in changed and _same_json(kept.lock, top / lock):
-        (top / lock).write_bytes(kept.lock.encode(errors="surrogateescape"))
+        replace_file(top / lock, kept.lock.encode(errors="surrogateescape"))
     tests = sorted(changed & kept.tests.keys())
     if not tests:
         told = f"A commit hook of the project refuses the change:\n{detail[-_SHOWN:]}"

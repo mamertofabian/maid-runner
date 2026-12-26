@@ -75,6 +75,9 @@ from maid_runner.orchestration.run_store import (
 )
 from maid_runner.orchestration.whole_run_prompts import RUN_REVIEW_SCHEMA, run_prompt
 from maid_runner.orchestration.workspace import (
+    replace_file,
+)
+from maid_runner.orchestration.workspace import (
     CommitRefusedError,
     head_commit,
     uncommitted_files,
@@ -542,7 +545,7 @@ def _consume_epic(
         marked = _CONSUMED + first[len(_EPIC) :] + b"\n" + rest
         if path.read_bytes() not in (text, marked):
             return record  # Somebody changed it, which stops the run.
-        path.write_bytes(marked)
+        replace_file(path, marked)
     except (GitError, OSError, ValueError) as error:
         return _epic_done(owner, record, f"it cannot be marked: {error}")
     message = (
@@ -551,13 +554,13 @@ def _consume_epic(
     )
     files = uncommitted_files(workspace.path)
     if files.keys() != {name}:
-        path.write_bytes(text)
+        replace_file(path, text)
         return record
     data = {"child": name, "before": head_commit(workspace), "files": files}
     try:
         commit_step(context, CHILD_COMMIT, data, [name], message)
     except CommitRefusedError as error:
-        path.write_bytes(text)
+        replace_file(path, text)
         return _epic_done(owner, record, f"the commit was refused: {error}")
     return _epic_done(owner, record, "consumed")
 

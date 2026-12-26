@@ -20,6 +20,9 @@ from maid_runner.orchestration.run_model import BlockReason
 from maid_runner.orchestration.run_session import RunBlockedError, RunContext
 from maid_runner.orchestration.run_store import RunOwner
 from maid_runner.orchestration.session_changes import WriteStep, allowed_changes
+from maid_runner.orchestration.workspace import (
+    replace_file,
+)
 from maid_runner.orchestration.workspace import uncommitted_files
 
 
@@ -74,7 +77,7 @@ def keep_dropped(owner: RunOwner, slug: str, dropped: Mapping[str, str]) -> str:
     for path, text in dropped.items():
         place = folder / path
         place.parent.mkdir(parents=True, exist_ok=True)
-        place.write_bytes(text.encode(errors="surrogateescape"))
+        replace_file(place, text.encode(errors="surrogateescape"))
     return str(folder)
 
 
