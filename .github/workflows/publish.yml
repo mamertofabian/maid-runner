@@ -149,6 +149,8 @@ jobs:
       UV_LINK_MODE: copy
       # Apply the matrix interpreter to every uv command, including nested test commands.
       UV_PYTHON: ${{ matrix.python-version }}
+      # The full-domain-checks job of maid-test.yml runs the checks skipped here.
+      MAID_FULL_DOMAIN_CHECKS: ${{ github.repository == 'mamertofabian/maid-runner' && 'separate' || '' }}
     # _publish_release_branch_python_diagnostics
     strategy:
       fail-fast: false

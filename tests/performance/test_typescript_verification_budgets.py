@@ -324,7 +324,9 @@ def test_wrong_counts_and_incomplete_trials_never_pass(tmp_path):
 def test_seeded_shrink_requires_approved_packet_collection_and_both_roles(tmp_path):
     [row] = _smoke()["generation"]
     assert row["attempts"] == 1 and row["shrink_probes"] == 2
-    assert row["generator"] == "6.177.1" and row["red_locked"] is True
+    # uv.lock resolves an older Hypothesis for Python 3.10.
+    generator = "6.177.1" if sys.version_info >= (3, 11) else "6.168.5"
+    assert row["generator"] == generator and row["red_locked"] is True
     assert row["original_matches"] is True and row["minimized_matches"] is True
     assert row["unapproved_witnesses"] == 0
     # The probe compares these with the budgets. Here they only have to exist.

@@ -261,7 +261,8 @@ def test_timeout_output_and_protocol_failures_leave_no_green_evidence(tmp_path):
         ("print('x'*1000000)\n" + _GOOD, "output-limit"),
         ("import os;os._exit(1)", None),
     ]:
-        e = _run(tmp_path, body, timeout=1, limit=1024)
+        # Only the endless loop may run out of time, also on a busy machine.
+        e = _run(tmp_path, body, timeout=1 if reason == "timeout" else 6, limit=1024)
         assert not e.complete and e.status == "inconclusive" and e.diagnostic
         if reason:
             assert e.diagnostic == reason
