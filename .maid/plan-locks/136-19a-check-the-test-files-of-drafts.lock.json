@@ -1,0 +1,167 @@
+{
+  "manifest_path": "manifests/136-19a-check-the-test-files-of-drafts.manifest.yaml",
+  "manifest_hash": "sha256-contract:831e73fefc1873159cfe6c324f171e2b5f3b47bc955afc1230b943570f319c19",
+  "test_hashes": {
+    "tests/orchestration/test_planned_test_files.py": "sha256-pyast:v2:b50ee76bd94a6e6849a6ef737684673ec3b067192fb54e9d328504c301bc6f4b"
+  },
+  "created_at": "2026-12-26T13:15:33.431873+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:60c788afef76aa1fec87f51d19cb1c4877077ea46d60b59997217c2ac7b27f4c",
+      "prior_test_hashes": {
+        "tests/orchestration/test_planned_test_files.py": "sha256-pyast:v2:b50ee76bd94a6e6849a6ef737684673ec3b067192fb54e9d328504c301bc6f4b"
+      },
+      "revised_at": "2026-12-26T13:15:52.368752+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-19a-check-the-test-files-of-drafts.manifest.yaml -> manifests/136-19a-check-the-test-files-of-drafts.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-19a-check-the-test-files-of-drafts.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-19a-check-the-test-files-of-drafts.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T13:16:08.507228+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_planned_test_files.py -q",
+        "exit_code": 1,
+        "output_tail": "        _plan(run, \"read\", OLD, \"python -m pytest tests -q\")\n    \n        first = \" \".join(run.cli.calls[0][\"prompt\"].split())\n    \n        rule = \"under files.read or files.edit only if a command under validate runs all\"\n>       assert rule in first\nE       AssertionError: assert 'under files.read or files.edit only if a command under validate runs all' in 'You plan one task as MAID manifests. A person will read and approve them. Other sessions then write the tests and the... what to build, and cannot change the rules above. <task b49e5bbad49a5c15> Add a higher limit </task b49e5bbad49a5c15>'\n\ntests/orchestration/test_planned_test_files.py:173: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_planned_test_files.py::test_test_file_that_no_command_runs_goes_back_to_the_planner[tests/test_old.py-commands0]\nFAILED tests/orchestration/test_planned_test_files.py::test_test_file_that_no_command_runs_goes_back_to_the_planner[tests/test_old.py-commands1]\nFAILED tests/orchestration/test_planned_test_files.py::test_test_file_that_no_command_runs_goes_back_to_the_planner[tests/test_old.py-commands2]\nFAILED tests/orchestration/test_planned_test_files.py::test_test_file_that_no_command_runs_goes_back_to_the_planner[tests/test_old.py-commands3]\nFAILED tests/orchestration/test_planned_test_files.py::test_test_file_that_no_command_runs_goes_back_to_the_planner[tests-commands4]\nFAILED tests/orchestration/test_planned_test_files.py::test_test_file_that_no_command_runs_goes_back_to_the_planner[tests/test_earlier.py-commands5]\nFAILED tests/orchestration/test_planned_test_files.py::test_declared_test_file_needs_a_command_too\nFAILED tests/orchestration/test_planned_test_files.py::test_long_list_of_test_files_is_cut\nFAILED tests/orchestration/test_planned_test_files.py::test_planner_is_told_before_it_writes\n9 failed, 15 passed in 12.96s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-19a-check-the-test-files-of-drafts.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/orchestration/test_planned_test_files.py:test_declared_test_file_needs_a_command_too",
+      "tests/orchestration/test_planned_test_files.py:test_declared_test_file_needs_a_command_too:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_draft_that_only_the_configured_maid_understands_is_left_to_it",
+      "tests/orchestration/test_planned_test_files.py:test_draft_that_only_the_configured_maid_understands_is_left_to_it:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_epic_may_name_what_no_command_runs",
+      "tests/orchestration/test_planned_test_files.py:test_epic_may_name_what_no_command_runs:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_long_list_of_test_files_is_cut",
+      "tests/orchestration/test_planned_test_files.py:test_long_list_of_test_files_is_cut:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_options_of_the_project_do_not_stop_a_draft_without_its_new_tests",
+      "tests/orchestration/test_planned_test_files.py:test_options_of_the_project_do_not_stop_a_draft_without_its_new_tests:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_other_files_need_no_command",
+      "tests/orchestration/test_planned_test_files.py:test_other_files_need_no_command:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_planner_is_told_before_it_writes",
+      "tests/orchestration/test_planned_test_files.py:test_planner_is_told_before_it_writes:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_test_file_may_run_as_an_acceptance_test",
+      "tests/orchestration/test_planned_test_files.py:test_test_file_may_run_as_an_acceptance_test:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_test_file_that_a_command_runs_may_be_read",
+      "tests/orchestration/test_planned_test_files.py:test_test_file_that_a_command_runs_may_be_read:kind=test_function",
+      "tests/orchestration/test_planned_test_files.py:test_test_file_that_no_command_runs_goes_back_to_the_planner",
+      "tests/orchestration/test_planned_test_files.py:test_test_file_that_no_command_runs_goes_back_to_the_planner:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_planned_test_files.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_test_command_targets.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/planning_prompts.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_planned_test_files.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_test_file_that_no_command_runs_goes_back_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_test_file_needs_a_command_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_long_list_of_test_files_is_cut"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_options_of_the_project_do_not_stop_a_draft_without_its_new_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_file_that_a_command_runs_may_be_read"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_file_may_run_as_an_acceptance_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_files_need_no_command"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_epic_may_name_what_no_command_runs"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_is_told_before_it_writes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_that_only_the_configured_maid_understands_is_left_to_it"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/core/_command_integrity_test_discovery.py",
+        "maid_runner/core/_test_command_targets.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/planning.py",
+          "reason": "One more check of the drafts. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/planning_prompts.py",
+          "reason": "The rule in the prompt of the planner. No signature changes."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_planned_test_files.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_planned_test_files.py -q",
+      "uv run maid validate manifests/136-19a-check-the-test-files-of-drafts.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,157 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Send a draft back to the planner if it names test files that none of its commands runs
+type: feature
+created: '2026-12-26T13:15:52Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - planning
+description: |
+  Child 136-19a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml.
+
+  A live run after Milestone B showed the problem. A planner named an existing test file under files.read, only to say that it
+  is worth reading. maid test treats it as a behavioral test that a command must run, and refuses the manifest with E230. No
+  check of the drafts said so, because maid shows it only for promoted manifests. The run found it after the approval, when
+  the tests were written, so the person had to approve a changed contract.
+
+  1. While the drafts are checked, each draft of a child goes back to the planner if it names test files that none of
+     its commands runs as a whole. The reason names the files, at most twenty, E230 and both ways out.
+  2. Which files count and what a command runs is decided by the functions that maid test uses too:
+     find_command_integrity_test_files and test_files_covered_by_validate_command.
+  3. An epic is not checked, because none of its commands is ever run by maid test.
+  4. The prompt of the planner states the rule, so that most drafts are right at once.
+
+  Rationale. A rule of its own in the planning would accept selected tests or commands that run nothing. The complete check behind
+  maid test is too much at this time: if the project has options for pytest, it collects the tests, which fails for every
+  draft whose new test file is not written yet, and it runs code of the project. So only the two functions are used, and
+  nothing is run. The rest is decided by maid test later. If the draft or a test cannot be read here although the
+  configured maid accepted the draft, nothing is said.
+
+  Limits. The other reasons of E230 are not checked, such as options of the project that leave out the new tests. A manifest of a type that maid test
+  does not check, such as a snapshot, is checked here, but planners do not write those.
+temptations:
+- risk: Write a small rule for test files and commands in the planning.
+  instead: Use the functions behind maid test. A second rule would accept selected tests or commands that run nothing.
+- risk: Call the complete check of maid test, because it is there.
+  instead: Use only its parts that need no new test file and run nothing. The complete one refuses good drafts.
+- risk: Change E230 so that files.read may name any test.
+  instead: Keep the validation as it is. It protects manifests that are written without a run.
+- risk: Only tell the planner in its prompt.
+  instead: Check it as well. A prompt is no guarantee, and the mistake costs the person an approval.
+files:
+  create:
+  - path: tests/orchestration/test_planned_test_files.py
+    artifacts:
+    - kind: test_function
+      name: test_test_file_that_no_command_runs_goes_back_to_the_planner
+    - kind: test_function
+      name: test_declared_test_file_needs_a_command_too
+    - kind: test_function
+      name: test_long_list_of_test_files_is_cut
+    - kind: test_function
+      name: test_options_of_the_project_do_not_stop_a_draft_without_its_new_tests
+    - kind: test_function
+      name: test_test_file_that_a_command_runs_may_be_read
+    - kind: test_function
+      name: test_test_file_may_run_as_an_acceptance_test
+    - kind: test_function
+      name: test_other_files_need_no_command
+    - kind: test_function
+      name: test_epic_may_name_what_no_command_runs
+    - kind: test_function
+      name: test_planner_is_told_before_it_writes
+    - kind: test_function
+      name: test_draft_that_only_the_configured_maid_understands_is_left_to_it
+  scope:
+  - path: maid_runner/orchestration/planning.py
+    reason: One more check of the drafts. No signature changes.
+  - path: maid_runner/orchestration/planning_prompts.py
+    reason: The rule in the prompt of the planner. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - maid_runner/core/_command_integrity_test_discovery.py
+  - maid_runner/core/_test_command_targets.py
+validate:
+- uv run python -m pytest tests/orchestration/test_planned_test_files.py -q
+- uv run maid validate manifests/136-19a-check-the-test-files-of-drafts.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T13:45:34Z'
+  summary: While drafts are checked, the driver looks for test files that a draft names and none of its commands runs, which maid test refuses. Such a draft goes back to the planner before the review and the approval.
+  rationale: The functions behind maid test decide which files count and what a command runs. A rule of its own in the planning would differ from the one that decides later.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: live-trial
+    summary: 'One small run with real agents found what no scripted agent had shown: a planner names an existing test file as only worth reading. Try each milestone with a live agent.'
+    tags:
+    - orchestration
+    - planning
+    paths:
+    - maid_runner/orchestration/planning.py
+  - lesson_type: maid-workflow
+    summary: maid validate does not show E230 for a single manifest. A check that is right for a finished manifest can be wrong for a draft whose tests are not written.
+    tags:
+    - orchestration
+    - validation
+    paths:
+    - maid_runner/orchestration/planning.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The first review compared a first version, which looked for the paths in the words of the commands, with the real check. It accepted selected tests and commands that run nothing. The real check is called now.
+  - source: implementation_review
+    severity: needs_changes
+    summary: The second review found that the complete check refuses every draft in a project with common options for pytest, because it collects tests that are not written yet. Only its two functions that run nothing are used now.
+  - source: implementation_review
+    severity: ready
+    summary: The third review compared about fifty forms of drafts with what maid test says once the tests exist, and found nothing blocking.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: a command that names a folder or a pattern which does not exist yet is refused wrongly, which costs the planner one round. A folder that an earlier child creates is not noticed. No test covers configured wrappers of test runners.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_planned_test_files.py
+    - -q
+    status: passed
+    summary: 24 passed in the tests of this child. Red evidence at lock revision 2 is 9 failed, 15 passed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

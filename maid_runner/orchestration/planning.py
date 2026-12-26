@@ -13,8 +13,25 @@ import re
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, replace
 from enum import Enum
+from functools import partial
+from pathlib import Path
 from typing import Any
 
+from maid_runner.core._command_integrity_test_discovery import (
+    find_command_integrity_test_files,
+)
+from maid_runner.core._django_test_targets import (
+    django_test_paths_from_validate_segment,
+)
+from maid_runner.core._test_command_targets import (
+    test_files_covered_by_validate_command,
+)
+from maid_runner.core.config import load_config
+from maid_runner.core.manifest import (
+    ManifestLoadError,
+    ManifestSchemaError,
+    load_manifest,
+)
 from maid_runner.orchestration.agent_session import AgentRole
 from maid_runner.orchestration.approval import plan_from_data, plan_to_data
 from maid_runner.orchestration.contract_comparison import (
@@ -60,6 +77,7 @@ from maid_runner.orchestration.workspace import uncommitted_files, uncommitted_p
 
 _FILE = "planning.json"
 _DRAFTS = "manifests/drafts/"
+_LISTED = 20
 _SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 
@@ -356,10 +374,50 @@ def _file_problems(context: RunContext, path: str) -> list[str]:
     result, output = run_command(context, f"check {path}", command)
     if not result.passed:
         return [f"{path}: maid validate failed:\n{output.strip()[-4000:]}"]
-    return [
+    found = [
         f"{path}: declares the test function {name!r}. Describe it in planned_tests"
         for name in _test_functions(contract)
     ]
+    if path.endswith(".epic.yaml"):  # No command of an epic is ever run.
+        return found
+    if tests := _tests_without_command(context.workspace.path, path):
+        more = f" and {len(tests) - _LISTED} more" if len(tests) > _LISTED else ""
+        found.append(
+            f"{path}: no command under validate runs all of these test files, "
+            f"and maid test refuses that (E230): {', '.join(tests[:_LISTED])}{more}. If "
+            "a file is only worth reading, leave it out of files.read. Otherwise name "
+            "the whole file, without a selector, in a command"
+        )
+    return found
+
+
+def _tests_without_command(top: Path, path: str) -> list[str]:
+    """Return the test files that a draft names and none of its commands runs.
+
+    maid test refuses them later (E230), and after the approval only a changed contract
+    could help. The rest of its check needs the new test files, which are not written
+    yet. No command is run here.
+    """
+    try:
+        draft = load_manifest(top / path)
+        wrappers = load_config(top).test_runner_wrappers
+        tests = find_command_integrity_test_files(draft, top)
+        accepted = draft.acceptance.tests if draft.acceptance else ()
+        for command in (*draft.validate_commands, *accepted):
+            covered = test_files_covered_by_validate_command(
+                command,
+                tests,
+                top,
+                django_test_paths_from_validate_segment=partial(
+                    django_test_paths_from_validate_segment,
+                    test_runner_wrappers=wrappers,
+                ),
+                test_runner_wrappers=wrappers,
+            )
+            tests = [name for name in tests if name not in covered]
+        return tests
+    except (ManifestLoadError, ManifestSchemaError, OSError, ValueError):
+        return []  # The configured maid accepted the draft, and it decides later.
 
 
 def _dependents(context: RunContext, record: PlanningRecord) -> str:

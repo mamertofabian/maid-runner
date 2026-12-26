@@ -164,6 +164,8 @@ description: |
   only to a new approval.
   136-19 Codex adapter. Accept when it passes the same contract suite and write
   rules, and resumed sessions are proven to keep their write limits or are not used.
+  136-19a, found by the live task after Milestone B: a draft that names an existing test
+  file which no command runs goes back to the planner before the approval.
 
   Milestone C: unattended use.
   136-20 Add the background driver to the design document first. Background driver,

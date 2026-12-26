@@ -180,8 +180,9 @@ child will need to change, so that they are declared before approval and not
 discovered later.
 
 Drafts must be precise before a person sees them. Every public artifact has its
-final signature, so later stages rarely need to come back. Schema validation and
-an independent plan review must pass first.
+final signature, so later stages rarely need to come back. Schema validation, a
+check that the commands run every test file the drafts name, and an independent plan
+review must pass first.
 
 `maid run show` presents: goal, children in order, files and public artifacts
 touched, acceptance criteria, planned tests, assumptions, exclusions, limits, paths
@@ -707,12 +708,21 @@ the smaller ones.
 | Point | Child |
 |---|---|
 | A child in work finds that the contract of a committed child is wrong. The planner can only change the child in work and later drafts, so the committed one waits for the check of the whole run | none yet |
-| Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |
 
 One real task was planned with live Claude sessions on 2026-12-25: two sessions, about one
 minute. Afterwards a script typed the decisions in a terminal: a rejection with feedback, an
 approval, an accepted commit, answers to questions of the planner, and an approval that
-permits commits. All worked. No person has approved a real plan yet. No run was done with Codex yet.
+permits commits. All worked.
+
+After Milestone B, on 2026-12-26, one small task ran from start to end with live Claude
+sessions: two dependent children, 19 sessions, 9 minutes, reported cost 4.50. The run ended
+ready, its branch merged cleanly, and `maid verify --delivered` accepted the result. A script
+typed both approvals. The second one was needed because the planner had named an existing test
+file under `files.read` that no command runs, which `maid test` refuses. The driver now looks
+for that in the drafts, before the review (136-19a).
+
+No person has approved a real plan yet. No whole run was done with Codex yet, only single
+sessions.
 
 A run on this repository needs `orchestration.maid: uv run maid` and a setup command that
 runs `scripts/sync_claude_files.py`, both in `.maidrc.yaml`.

@@ -81,6 +81,9 @@ Rules for the plan:
   Give each child a new test file that no other child uses. Name the file by its path,
   also for unittest. It does not exist yet, so do
   not declare it. The other session can write only this file and declared ones.
+- Name a test file, or a folder with tests, under files.read or files.edit only
+  if a command under validate runs all of it, because maid test refuses the manifest
+  otherwise. You can read files without naming them.
 - Declare every existing test file, test helper and shared file that a child must
   change. Run `maid plan dependents <test file>` for each existing test, and declare
   replaces_test_pins where a locked test changes.
