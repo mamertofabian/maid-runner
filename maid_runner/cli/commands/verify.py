@@ -29,6 +29,7 @@ from maid_runner.core.result import (
     VerificationResult,
     VerificationStageResult,
 )
+from maid_runner.core.test_runner import _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS
 
 if TYPE_CHECKING:
     from maid_runner.core.knockout import KnockoutReport
@@ -128,6 +129,9 @@ def _verify_with_packet(args: argparse.Namespace, pending) -> int:
             include_tests=getattr(args, "include_tests", False),
             test_jobs=test_jobs,
             pytest_workers=pytest_workers,
+            test_command_timeout=getattr(
+                args, "test_command_timeout", _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS
+            ),
             test_scope=getattr(args, "test_scope", "repository"),
             require_plan_lock=getattr(args, "require_plan_lock", False),
             require_red_evidence=getattr(args, "require_red_evidence", False),
@@ -488,6 +492,7 @@ def _run_verify(
     include_tests: bool = False,
     test_jobs: int = 1,
     pytest_workers: Union[int, str, None] = None,
+    test_command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
     test_scope: str = "repository",
     require_plan_lock: bool = False,
     require_red_evidence: bool = False,
@@ -629,6 +634,7 @@ def _run_verify(
             include_tests=include_tests,
             test_jobs=test_jobs,
             pytest_workers=pytest_workers,
+            test_command_timeout=test_command_timeout,
             test_scope=test_scope,
             require_plan_lock=require_plan_lock,
             require_red_evidence=require_red_evidence,
@@ -716,6 +722,7 @@ def _run_verify_cached(
     include_tests: bool = False,
     test_jobs: int = 1,
     pytest_workers: int | str | None = None,
+    test_command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
     test_scope: str = "repository",
     require_plan_lock: bool = False,
     require_red_evidence: bool = False,
@@ -1007,6 +1014,7 @@ def _run_verify_cached(
             manifest_paths=test_manifest_paths,
             evidence_run=evidence_run,
             reuse_ordinary_tests=reuse_ordinary_tests,
+            command_timeout=test_command_timeout,
         )
         if test_scope_widening:
             if tests_stage._tests is not None:
@@ -1686,6 +1694,7 @@ def _tests_result_from_reused_evidence(
     test_jobs: int,
     pytest_workers: int | str | None,
     chain_errors,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ):
     from maid_runner.core.result import BatchTestResult
     from maid_runner.core.test_runner import _run_implementation_commands
@@ -1708,6 +1717,7 @@ def _tests_result_from_reused_evidence(
             jobs=test_jobs,
             pytest_workers=pytest_workers,
             scheduling_notices=scheduling_notices,
+            command_timeout=command_timeout,
         )
         if early is not None:
             return early
@@ -1731,6 +1741,7 @@ def _tests_stage(
     pytest_workers: int | str | None = None,
     evidence_run: RuntimeEvidenceRun | None = None,
     reuse_ordinary_tests: bool = False,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> VerificationStageResult:
     started = time.monotonic()
     try:
@@ -1771,6 +1782,7 @@ def _tests_stage(
                     test_jobs,
                     pytest_workers,
                     chain.diagnostics(),
+                    command_timeout,
                 )
             else:
                 result = run_tests(
@@ -1779,6 +1791,7 @@ def _tests_stage(
                     fail_fast=fail_fast,
                     jobs=test_jobs,
                     pytest_workers=pytest_workers,
+                    command_timeout=command_timeout,
                 )
         else:
             from maid_runner.core.chain import get_cached_manifest_chain
@@ -1825,6 +1838,7 @@ def _tests_stage(
                     test_jobs,
                     pytest_workers,
                     chain_errors,
+                    command_timeout,
                 )
             else:
                 _, implementation_commands = _collect_test_command_streams(active)
@@ -1841,6 +1855,7 @@ def _tests_stage(
                     jobs=test_jobs,
                     pytest_workers=pytest_workers,
                     scheduling_notices=scheduling_notices,
+                    command_timeout=command_timeout,
                 )
                 result = early_result
                 if result is None:

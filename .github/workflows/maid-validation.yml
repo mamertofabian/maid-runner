@@ -103,6 +103,8 @@ jobs:
           BASE_REF_INPUT: ${{ inputs['base-ref'] || '' }}
           TEST_JOBS: ${{ inputs['test-jobs'] || 1 }}
           PYTEST_WORKERS: ${{ inputs['pytest-workers'] || (github.repository == 'mamertofabian/maid-runner' && 4) || '' }}
+          # Callers may install a MAID Runner that does not know this option.
+          COMMAND_TIMEOUT: ${{ github.repository == 'mamertofabian/maid-runner' && 2400 || '' }}
           EXTRA_VERIFY_ARGS: ${{ inputs['extra-verify-args'] || '' }}
           UPLOAD_SARIF: ${{ inputs['upload-sarif'] || false }}
         run: |
@@ -113,6 +115,10 @@ jobs:
           if [[ -n "$PYTEST_WORKERS" ]]; then
             PYTEST_WORKER_ARGS=(--pytest-workers "$PYTEST_WORKERS")
           fi
+          COMMAND_TIMEOUT_ARGS=()
+          if [[ -n "$COMMAND_TIMEOUT" ]]; then
+            COMMAND_TIMEOUT_ARGS=(--test-command-timeout "$COMMAND_TIMEOUT")
+          fi
           SARIF_PATH=".maid/maid-verify.sarif"
           VERIFY_SARIF_ARGS=()
           if [[ "$UPLOAD_SARIF" == "true" ]]; then
@@ -122,15 +128,15 @@ jobs:
           VERIFY_EXIT=0
           if [[ -n "$BASE_REF_INPUT" ]]; then
             BASE_REF="$BASE_REF_INPUT"
-            uv run maid verify --manifest-dir "$MANIFEST_DIR" --base-ref "$BASE_REF" --test-jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" --json "${VERIFY_SARIF_ARGS[@]}" $EXTRA_VERIFY_ARGS > .maid/maid-verify.json
+            uv run maid verify --manifest-dir "$MANIFEST_DIR" --base-ref "$BASE_REF" --test-jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" "${COMMAND_TIMEOUT_ARGS[@]}" --json "${VERIFY_SARIF_ARGS[@]}" $EXTRA_VERIFY_ARGS > .maid/maid-verify.json
             VERIFY_EXIT=$?
           elif [[ "${{ github.event_name }}" == "pull_request" ]]; then
             git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
             BASE_REF="origin/${{ github.base_ref }}"
-            uv run maid verify --manifest-dir "$MANIFEST_DIR" --base-ref "$BASE_REF" --test-jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" --json "${VERIFY_SARIF_ARGS[@]}" $EXTRA_VERIFY_ARGS > .maid/maid-verify.json
+            uv run maid verify --manifest-dir "$MANIFEST_DIR" --base-ref "$BASE_REF" --test-jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" "${COMMAND_TIMEOUT_ARGS[@]}" --json "${VERIFY_SARIF_ARGS[@]}" $EXTRA_VERIFY_ARGS > .maid/maid-verify.json
             VERIFY_EXIT=$?
           else
-            uv run maid verify --manifest-dir "$MANIFEST_DIR" --no-changed-scope --test-jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" --json "${VERIFY_SARIF_ARGS[@]}" $EXTRA_VERIFY_ARGS > .maid/maid-verify.json
+            uv run maid verify --manifest-dir "$MANIFEST_DIR" --no-changed-scope --test-jobs "$TEST_JOBS" "${PYTEST_WORKER_ARGS[@]}" "${COMMAND_TIMEOUT_ARGS[@]}" --json "${VERIFY_SARIF_ARGS[@]}" $EXTRA_VERIFY_ARGS > .maid/maid-verify.json
             VERIFY_EXIT=$?
           fi
 

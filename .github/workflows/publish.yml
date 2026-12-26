@@ -128,7 +128,8 @@ jobs:
         run: |
           uv run maid verify --profile handoff --since "$BASE" \
             --file-tracking-scope task --plan-lock-scope task --test-scope task \
-            --require-plan-lock --require-red-evidence --pytest-workers 4
+            --require-plan-lock --require-red-evidence --pytest-workers 4 \
+            --test-command-timeout 2400
       - name: Test website tools on Python 3.10
         if: needs.scope.outputs.lane == 'website-python'
         env:
@@ -182,7 +183,7 @@ jobs:
       run: uv run maid validate
     - name: Run MAID tests
       # _publish_maid_test_worker_boundary
-      run: uv run maid test --jobs 1 --pytest-workers 4
+      run: uv run maid test --jobs 1 --pytest-workers 4 --command-timeout 2400
     - name: Run full test suite
       run: uv run python -m pytest tests/ -v
 

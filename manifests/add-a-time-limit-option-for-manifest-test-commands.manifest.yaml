@@ -1,0 +1,155 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let maid test and maid verify choose the time limit of a manifest test command
+type: feature
+created: '2026-12-26T14:52:01Z'
+metadata:
+  priority: high
+  tags: [ci, test-runner, timeout, cli, reliability]
+description: |
+  maid test joins compatible pytest commands of all manifests into one command.
+  On hosted runners that command took 694 to 1,032 seconds when it finished, and
+  on Python 3.10 it was stopped once at the fixed limit of 1,200 seconds. The
+  speed of these runners differs by chance, so no fixed limit suits both a
+  hosted runner and a developer who wants a hanging command to stop soon.
+
+  Add --command-timeout SECONDS to maid test and --test-command-timeout SECONDS
+  to maid verify. The verify option names the tests stage, like --test-jobs,
+  because other stages have limits of their own. Both accept positive whole
+  seconds and default to 600, the limit before it was raised to 1,200. The batch
+  of this repository takes 391 seconds with four workers on the development
+  machine. The public default of run_command stays 300 seconds. maid plan keeps
+  its own option for evidence commands and does not change.
+
+  In both commands the option reaches every way to run the tests: one manifest,
+  one batch, separate commands, parallel jobs, tests limited to a task, and
+  commands without reusable runtime evidence. The last two need prepared
+  evidence or a git baseline, so their test calls the private tests stage. maid
+  validate --run-tests has no option and returns to the default of 600 seconds.
+
+  The hosted jobs of this repository pass 2,400 seconds. Reusable workflows add
+  the option only in this repository, because callers may install a MAID Runner
+  that does not know it. The accepted cost is that a hanging command there is
+  stopped after 40 minutes instead of 20.
+replaces_test_pins:
+- {owner: fit-repository-test-batches-on-hosted-runners, path: tests/core/test_manifest_test_command_timeout.py}
+- {owner: snapshot-cli-commands--main-2, path: tests/ci/test_publish_workflow.py}
+- {owner: fix-publish-python-311-maid-tests, path: tests/ci/test_publish_workflow.py}
+- {owner: run-publish-workflow-on-prs-and-tags, path: tests/ci/test_publish_workflow.py}
+- {owner: fix-publish-environment-isolation, path: tests/ci/test_publish_workflow.py}
+- {owner: website-distill-why-section, path: tests/ci/test_publish_workflow.py}
+- {owner: fix-harness-hook-permission-contracts, path: tests/ci/test_publish_workflow.py}
+- {owner: website-only-pr-ci, path: tests/ci/test_publish_workflow.py}
+temptations:
+- risk: Remove the limit in CI or accept zero as no limit.
+  instead: Require a positive number, so that a hanging command always stops.
+- risk: Pass the option in every repository that calls the reusable workflows.
+  instead: Pass it only in this repository.
+- risk: Forward the option on the common path only.
+  instead: Test each way in which commands are started.
+files:
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: Register both options in private parser functions.
+  - path: maid_runner/cli/commands/test.py
+    reason: Hand the chosen limit to the test runner.
+  - path: maid_runner/cli/commands/verify.py
+    reason: Hand the chosen limit through private functions to the tests stage.
+  - path: .github/workflows/maid-test.yml
+    reason: Pass 2,400 seconds in this repository.
+  - path: .github/workflows/maid-validation.yml
+    reason: Pass 2,400 seconds in this repository.
+  - path: .github/workflows/publish.yml
+    reason: Pass 2,400 seconds in the Python matrix and the website job, which falls back to all tests without a usable baseline.
+  - path: README.md
+    reason: List both options.
+  - path: docs/github-actions.md
+    reason: Explain the limit of the hosted jobs.
+  - path: docs/epic-135-handoff.md
+    reason: Correct the limit among the load-sensitive limits.
+  create:
+  - path: tests/cli/test_test_command_timeout_options.py
+    artifacts:
+    - {kind: test_function, name: test_maid_test_applies_the_chosen_limit_to_every_command}
+    - {kind: test_function, name: test_library_callers_can_choose_the_limit}
+    - {kind: test_function, name: test_verify_applies_the_chosen_limit_to_its_tests_stage}
+    - {kind: test_function, name: test_every_kind_of_tests_stage_uses_the_chosen_limit}
+    - {kind: test_function, name: test_a_command_over_the_limit_is_stopped_and_fails}
+    - {kind: test_function, name: test_the_limit_must_be_a_positive_number_of_seconds}
+  - path: tests/ci/test_hosted_command_timeout.py
+    artifacts:
+    - {kind: test_function, name: test_only_this_repository_raises_the_limit}
+    - {kind: test_function, name: test_direct_jobs_use_the_same_limit}
+  edit:
+  - path: maid_runner/core/test_runner.py
+    artifacts:
+    - kind: function
+      name: run_manifest_tests
+      description: Runs the commands of one manifest and stops each after command_timeout seconds.
+      args:
+      - {name: manifest_path, type: 'Union[str, Path]'}
+      - {name: fail_fast, type: bool, default: 'False'}
+      - {name: project_root, type: 'Union[str, Path]', default: "'.'"}
+      - {name: pytest_workers, type: int | str | None, default: None}
+      - {name: command_timeout, type: int, default: _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS}
+      returns: BatchTestResult
+    - kind: function
+      name: run_tests
+      description: Runs the commands of all active manifests and stops each after command_timeout seconds.
+      args:
+      - {name: manifest_dir, type: 'Union[str, Path]', default: "'manifests/'"}
+      - {name: fail_fast, type: bool, default: 'False'}
+      - {name: project_root, type: 'Union[str, Path]', default: "'.'"}
+      - {name: batch, type: bool | None, default: None}
+      - {name: jobs, type: int, default: '1'}
+      - {name: pytest_workers, type: 'Union[Union[int, str], None]', default: None}
+      - {name: command_timeout, type: int, default: _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS}
+      returns: BatchTestResult
+  - path: tests/core/test_manifest_test_command_timeout.py
+    artifacts:
+    - {kind: test_function, name: test_manifest_test_commands_use_release_safe_bounded_timeout, args: [{name: tmp_path, type: Path}, {name: monkeypatch, type: pytest.MonkeyPatch}], returns: None}
+  - path: tests/ci/test_publish_workflow.py
+    artifacts:
+    - {kind: test_function, name: test_publish_workflow_installs_npm_dependencies_before_maid_tests, returns: None}
+    - {kind: test_function, name: test_publish_workflow_bounds_maid_test_workers_on_hosted_matrix, returns: None}
+  read:
+  - tests/ci/test_github_pytest_worker_wiring.py
+  - tests/cli/test_test_cmd.py
+  - tests/cli/test_verify_cmd.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_test_command_timeout_options.py tests/ci/test_hosted_command_timeout.py tests/core/test_manifest_test_command_timeout.py tests/ci/test_publish_workflow.py tests/ci/test_github_pytest_worker_wiring.py tests/cli/test_test_cmd.py tests/cli/test_verify_cmd.py
+outcome:
+  status: completed
+  summary: maid test --command-timeout and maid verify --test-command-timeout set the time limit of manifest
+    test commands. The default is 600 seconds again, and the hosted jobs of this repository allow 2,400.
+  lessons:
+  - lesson_type: workflow
+    summary: Hosted runners of one label differ by a factor of 1.7 for the same test batch. Make a limit for
+      them a setting instead of raising the default for everyone.
+    paths: [.github/workflows/maid-test.yml, maid_runner/core/test_runner.py]
+  - lesson_type: validation-gap
+    summary: Spell the types of unchanged parameters exactly like the earlier contracts. An equivalent spelling
+      is reported as a conflicting signature, and only the coherence check shows it.
+    paths: [maid_runner/core/test_runner.py]
+  review_notes:
+  - source: maid-plan-review
+    severity: resolved
+    summary: The website job now also passes the limit, the local duration is recorded, and the description
+      says that maid validate --run-tests keeps the default.
+  - source: maid-implementation-review
+    severity: ready
+    summary: One fresh round without blockers. Afterwards one sentence was added to the guide, saying that
+      maid-test.yml has no input for the limit.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: Acceptance commands keep their limit of 300 seconds, forks keep 600 seconds, and a loaded
+      development machine could exceed the default.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD, --summary]
+    status: passed
+    summary: All 9 stages passed without blocking findings, including the validation command of this manifest.
+  completed_at: '2026-12-26T16:00:00+00:00'

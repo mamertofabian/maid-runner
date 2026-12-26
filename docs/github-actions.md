@@ -188,6 +188,12 @@ GitHub-hosted runner capacity. Reusable-workflow callers that omit
 an explicit supported override. This does not change maid-runner's
 eight-worker local default.
 
+`maid test` joins compatible pytest commands of all manifests into one command. In this repository
+that command can need more than the default 600 seconds on a hosted runner, so these jobs pass
+`--command-timeout 2400` to `maid test` and `--test-command-timeout 2400` to `maid verify`. Callers
+in other repositories keep the default. They can pass `--test-command-timeout` to `maid verify`
+through `extra-verify-args`. `maid-test.yml` has no input for the limit.
+
 `maid-validation.yml` also accepts:
 
 - `base-ref`: Explicit comparison base for `maid verify --base-ref`.

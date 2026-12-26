@@ -373,7 +373,10 @@ def _register_validate_parser(sub: argparse._SubParsersAction) -> None:
 
 
 def _register_test_parser(sub: argparse._SubParsersAction) -> None:
-    from maid_runner.core.test_runner import _positive_jobs_arg
+    from maid_runner.core.test_runner import (
+        _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
+        _positive_jobs_arg,
+    )
 
     p = sub.add_parser("test", help="Run validation commands from manifests")
     p.set_defaults(jobs_explicit=False, pytest_workers_explicit=False)
@@ -404,6 +407,13 @@ def _register_test_parser(sub: argparse._SubParsersAction) -> None:
         type=_pytest_workers_arg,
         default=None,
         help="Run pytest with a positive worker count or auto",
+    )
+    p.add_argument(
+        "--command-timeout",
+        type=_positive_command_timeout_arg,
+        default=_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
+        metavar="SECONDS",
+        help="Stop a manifest test command after this many seconds (default: %(default)s)",
     )
     p.add_argument(
         "--verbose", action="store_true", help="Print command output while tests run"
@@ -438,7 +448,10 @@ def _register_test_parser(sub: argparse._SubParsersAction) -> None:
 
 
 def _register_verify_parser(sub: argparse._SubParsersAction) -> None:
-    from maid_runner.core.test_runner import _positive_jobs_arg
+    from maid_runner.core.test_runner import (
+        _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
+        _positive_jobs_arg,
+    )
     from maid_runner.core.verify_profiles import (
         _DEFAULT_FAILURE_PACKET_PATH,
         verify_profile_names,
@@ -593,6 +606,13 @@ def _register_verify_parser(sub: argparse._SubParsersAction) -> None:
         type=_pytest_workers_arg,
         default=None,
         help="Run verify's pytest commands with a positive worker count or auto",
+    )
+    p.add_argument(
+        "--test-command-timeout",
+        type=_positive_command_timeout_arg,
+        default=_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
+        metavar="SECONDS",
+        help="Stop a command of the tests stage after this many seconds (default: %(default)s)",
     )
     p.add_argument(
         "--test-scope",

@@ -48,7 +48,7 @@ from maid_runner.core.result import (
 from maid_runner.core.types import Manifest, TestStream
 
 
-_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS = 1200
+_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS = 600
 
 
 def _is_python_command(cmd: str) -> bool:
@@ -108,6 +108,7 @@ def run_manifest_tests(
     fail_fast: bool = False,
     project_root: Union[str, Path] = ".",
     pytest_workers: int | str | None = None,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> BatchTestResult:
     manifest = load_manifest(manifest_path)
     project_root = Path(project_root)
@@ -137,6 +138,7 @@ def run_manifest_tests(
             pytest_workers=pytest_workers,
             command_jobs=1,
             scheduling_notices=scheduling_notices,
+            command_timeout=command_timeout,
         )
         results.append(result)
         if result.success:
@@ -175,6 +177,7 @@ def run_tests(
     batch: bool | None = None,
     jobs: int = 1,
     pytest_workers: int | str | None = None,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> BatchTestResult:
     chain_outermost = _enter_manifest_chain_cache_scope()
     try:
@@ -185,6 +188,7 @@ def run_tests(
             batch=batch,
             jobs=jobs,
             pytest_workers=pytest_workers,
+            command_timeout=command_timeout,
         )
     finally:
         _exit_manifest_chain_cache_scope(chain_outermost)
@@ -198,6 +202,7 @@ def _run_tests_cached(
     batch: bool | None = None,
     jobs: int = 1,
     pytest_workers: int | str | None = None,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> BatchTestResult:
     project_root = Path(project_root)
     chain_dir = project_root / manifest_dir
@@ -241,6 +246,7 @@ def _run_tests_cached(
         jobs=jobs,
         pytest_workers=pytest_workers,
         scheduling_notices=scheduling_notices,
+        command_timeout=command_timeout,
     )
     if early_result is not None:
         return early_result
@@ -316,6 +322,7 @@ def _run_implementation_commands(
     jobs: int = 1,
     pytest_workers: int | str | None = None,
     scheduling_notices: list[TestSchedulingNotice] | None = None,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> tuple[list[TestRunResult], int, int, BatchTestResult | None]:
     results = list(previous_results)
     passed = previous_passed
@@ -401,6 +408,7 @@ def _run_implementation_commands(
                     prepared,
                     project_root,
                     slug,
+                    command_timeout,
                 )
                 result_slots.append((prepared, future))
 
@@ -441,6 +449,7 @@ def _run_implementation_commands(
                 pytest_workers=pytest_workers,
                 command_jobs=jobs,
                 scheduling_notices=notices,
+                command_timeout=command_timeout,
             )
         results.append(result)
         if result.success:
@@ -503,11 +512,12 @@ def _run_prepared_test_command(
     prepared: PreparedPytestCommand,
     project_root: Path,
     manifest_slug: str,
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> TestRunResult:
     return run_command(
         prepared.command,
         cwd=project_root,
-        timeout=_MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
+        timeout=command_timeout,
         manifest_slug=manifest_slug,
         environment_overrides=prepared.environment_overrides,
     )
@@ -532,6 +542,7 @@ def _run_external_test_command(
     pytest_workers: int | str | None,
     command_jobs: int,
     scheduling_notices: list[TestSchedulingNotice],
+    command_timeout: int = _MANIFEST_TEST_COMMAND_TIMEOUT_SECONDS,
 ) -> TestRunResult:
     prepared = _prepare_external_test_command(
         command,
@@ -540,7 +551,9 @@ def _run_external_test_command(
         command_jobs=command_jobs,
         scheduling_notices=scheduling_notices,
     )
-    result = _run_prepared_test_command(prepared, project_root, manifest_slug)
+    result = _run_prepared_test_command(
+        prepared, project_root, manifest_slug, command_timeout
+    )
     _finalize_prepared_test_command(prepared, result, project_root, scheduling_notices)
     return result
 
