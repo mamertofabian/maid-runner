@@ -1,0 +1,186 @@
+{
+  "manifest_path": "manifests/136-16b-change-the-contract-of-a-committed-child.manifest.yaml",
+  "manifest_hash": "sha256-contract:18299106bf83111ea734d979e204c4f5082ed844403d3cf6e2dfc1eb68bdc056",
+  "test_hashes": {
+    "tests/orchestration/test_reopened_contracts.py": "sha256-pyast:v2:70122d754581c84060ae583b0f5033899e338696f9ed888a2bee42fe185997de"
+  },
+  "created_at": "2026-12-26T08:36:54.698766+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e63261d945810a11f119ad1f93a6ee429ba6c906f4588217c0d441fd47d9c3d5",
+      "prior_test_hashes": {
+        "tests/orchestration/test_reopened_contracts.py": "sha256-pyast:v2:70122d754581c84060ae583b0f5033899e338696f9ed888a2bee42fe185997de"
+      },
+      "revised_at": "2026-12-26T08:37:55.337736+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-16b-change-the-contract-of-a-committed-child.manifest.yaml -> manifests/136-16b-change-the-contract-of-a-committed-child.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-16b-change-the-contract-of-a-committed-child.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-16b-change-the-contract-of-a-committed-child.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T08:38:54.972103+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_reopened_contracts.py -q",
+        "exit_code": 1,
+        "output_tail": ">       assert committed.work(found, _planner(files), review_step()) == \"awaiting_approval\"\nE       AssertionError: assert 'blocked environment' == 'awaiting_approval'\nE         \nE         - awaiting_approval\nE         + blocked environment\n\n/home/mamertofabian/.local/share/epic-136/c16b/tests/orchestration/test_reopened_contracts.py:282: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_reopened_contracts.py::test_child_that_does_not_depend_on_it_stays_finished\nFAILED tests/orchestration/test_reopened_contracts.py::test_planner_cannot_change_another_finished_child\nFAILED tests/orchestration/test_reopened_contracts.py::test_plan_of_another_finished_child_must_stay\nFAILED tests/orchestration/test_reopened_contracts.py::test_contract_that_stays_reopens_nobody_else\nFAILED tests/orchestration/test_reopened_contracts.py::test_findings_of_the_same_check_are_not_lost\nERROR tests/orchestration/test_reopened_contracts.py::test_dependent_child_follows_the_changed_contract\nERROR tests/orchestration/test_reopened_contracts.py::test_dependent_child_may_leave_everything_as_it_is\nERROR tests/orchestration/test_reopened_contracts.py::test_person_sees_and_approves_only_the_reopened_contract\nERROR tests/orchestration/test_reopened_contracts.py::test_rejected_change_reopens_nobody_else\nERROR tests/orchestration/test_reopened_contracts.py::test_killed_driver_reopens_the_dependent_child_once[_reopen_dependents]\nERROR tests/orchestration/test_reopened_contracts.py::test_killed_driver_reopens_the_dependent_child_once[settle_contract]\n5 failed, 1 passed, 6 errors in 56.22s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-16b-change-the-contract-of-a-committed-child.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/orchestration/test_reopened_contracts.py:test_changed_test_that_is_only_in_scope_is_a_problem",
+      "tests/orchestration/test_reopened_contracts.py:test_changed_test_that_is_only_in_scope_is_a_problem:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_child_that_does_not_depend_on_it_stays_finished",
+      "tests/orchestration/test_reopened_contracts.py:test_child_that_does_not_depend_on_it_stays_finished:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_contract_that_stays_reopens_nobody_else",
+      "tests/orchestration/test_reopened_contracts.py:test_contract_that_stays_reopens_nobody_else:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_dependent_child_follows_the_changed_contract",
+      "tests/orchestration/test_reopened_contracts.py:test_dependent_child_follows_the_changed_contract:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_dependent_child_may_leave_everything_as_it_is",
+      "tests/orchestration/test_reopened_contracts.py:test_dependent_child_may_leave_everything_as_it_is:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_findings_of_the_same_check_are_not_lost",
+      "tests/orchestration/test_reopened_contracts.py:test_findings_of_the_same_check_are_not_lost:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_killed_driver_reopens_the_dependent_child_once",
+      "tests/orchestration/test_reopened_contracts.py:test_killed_driver_reopens_the_dependent_child_once:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_person_sees_and_approves_only_the_reopened_contract",
+      "tests/orchestration/test_reopened_contracts.py:test_person_sees_and_approves_only_the_reopened_contract:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_plan_of_another_finished_child_must_stay",
+      "tests/orchestration/test_reopened_contracts.py:test_plan_of_another_finished_child_must_stay:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_planner_cannot_change_another_finished_child",
+      "tests/orchestration/test_reopened_contracts.py:test_planner_cannot_change_another_finished_child:kind=test_function",
+      "tests/orchestration/test_reopened_contracts.py:test_rejected_change_reopens_nobody_else",
+      "tests/orchestration/test_reopened_contracts.py:test_rejected_change_reopens_nobody_else:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_reopened_contracts.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_queue.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/whole_run.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_reopened_contracts.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_dependent_child_follows_the_changed_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_dependent_child_may_leave_everything_as_it_is"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_that_does_not_depend_on_it_stays_finished"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_sees_and_approves_only_the_reopened_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_cannot_change_another_finished_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_of_another_finished_child_must_stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_test_that_is_only_in_scope_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_contract_that_stays_reopens_nobody_else"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_change_reopens_nobody_else"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_findings_of_the_same_check_are_not_lost"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_driver_reopens_the_dependent_child_once"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/run_person.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_queue.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/locked_tests.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/contract_change.py",
+          "reason": "Committed children are no later drafts. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "The approval of a change keeps every other committed child. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run.py",
+          "reason": "reopen_child also reopens the dependent children. No signature changes."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_reopened_contracts.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_reopened_contracts.py -q",
+      "uv run maid validate manifests/136-16b-change-the-contract-of-a-committed-child.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

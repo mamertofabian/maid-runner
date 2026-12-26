@@ -36,6 +36,7 @@ from maid_runner.orchestration.contract_comparison import ContractError, read_co
 from maid_runner.orchestration.git_commands import GitError, git_paths, run_git
 from maid_runner.orchestration.hardening import (
     ask_about_proofs,
+    for_contract,
     load_hardening,
     lose_proofs,
     waiting_child,
@@ -152,11 +153,15 @@ def reopened_child(store: RunStore, run_id: str, slug: str) -> ReopenedChild | N
 def reopen_child(context: RunContext, slug: str) -> None:
     """Give the findings about a committed child to whoever must act on them, once.
 
-    Its Outcome is taken back. A second call changes nothing.
+    Its Outcome is taken back. If its contract was changed since its last lock, the
+    committed children that depend on it are reopened too. A second call changes nothing.
     """
     owner = context.owner
     item = reopened_child(owner.store, owner.run_id, slug)
-    if item is None or item.told:
+    if item is None:
+        return
+    if item.told:
+        _reopen_dependents(context, slug)
         return
     take_back_outcome(context, slug)
     grant_ends(owner, slug)
@@ -165,6 +170,41 @@ def reopen_child(context: RunContext, slug: str) -> None:
     record = load_run_check(owner.store, owner.run_id)
     told = tuple(replace(i, told=True) if i == item else i for i in record.reopened)
     _save(owner, replace(record, reopened=told))
+
+
+def _reopen_dependents(context: RunContext, slug: str) -> None:
+    """Let the children that build on a changed contract look at their code again.
+
+    The next lock makes the new contract the known one. This runs before every step, so
+    also before that lock.
+    """
+    owner = context.owner
+    store, run_id = owner.store, owner.run_id
+    tests = load_hardening(store, run_id, slug)
+    if for_contract(load_child(context, slug), tests).basis == tests.basis:
+        return
+    problem = _CHANGED.format(slug=slug, manifest=child_files(slug).promoted)
+    record = load_run_check(store, run_id)
+    reopened = {item.slug: item for item in record.reopened}
+    for child in _approval(context).plan.children:
+        done = len(child_commits(store, run_id, child.slug))
+        if slug not in child.depends_on or not done:
+            continue
+        item = reopened_child(store, run_id, child.slug)
+        item = item or ReopenedChild(child.slug, done)
+        if problem not in item.problems:
+            problems = f"{item.problems}\n{problem}".strip()
+            item = replace(item, problems=problems, told=False)
+        reopened[child.slug] = item
+    _save(owner, replace(record, reopened=tuple(reopened.values())))
+
+
+_CHANGED = (
+    "- The contract of {slug}, on which this child depends, was changed after this child "
+    "was finished. Read {manifest} and the code that came with it. Change what does not "
+    "fit any more. If everything fits, change nothing. If the manifest of this child "
+    "does not fit, report that as a gap."
+)
 
 
 def check_run(context: RunContext) -> RunPosition:

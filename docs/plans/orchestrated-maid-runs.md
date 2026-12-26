@@ -280,9 +280,13 @@ structured contract gap instead of working around it. The run moves to `drafting
    the same way. If the person rejects a weaker test here, it goes back to its author.
    Work then returns to the gates.
 
-If the wrong contract belongs to a child that is already committed, that child is
-reopened first, then every later committed child that depends on it, in order. The
-current child continues afterwards.
+If the check of the whole run finds that the contract of a committed child is wrong, that
+child is reopened, and its gap takes the way above. The contracts of the other committed
+children cannot change with it. Once the changed contract applies, every committed child
+that names the reopened one in `depends_on` is reopened too, and works after it in the
+order of the plan. Its implementer looks at whether its code still fits. If its own
+manifest does not fit any more, that is a gap of that child, and the same happens for the
+children that depend on it.
 
 ### Changing locked tests
 
@@ -667,6 +671,7 @@ the smaller ones.
 
 | Point | Child |
 |---|---|
+| A child in work finds that the contract of a committed child is wrong. The planner can only change the child in work and later drafts, so the committed one waits for the check of the whole run | none yet |
 | Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |
 
 One real task was planned with live Claude sessions on 2026-12-25: two sessions, about one

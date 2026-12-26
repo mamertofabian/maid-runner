@@ -1,0 +1,147 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Change the contract of a committed child, and reopen the children that depend on it
+type: feature
+created: '2026-12-26T08:37:55Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - review
+description: |
+  Child 136-16b of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by the end of "Contract
+  changes after the lock" and by the check of the whole run in docs/plans/orchestrated-maid-runs.md.
+
+  The check of the whole run can find that the contract of a committed child is wrong. 136-16 reopens that child with a gap, and
+  the gap takes the way of 136-13 to 136-13b. Until now that way expected a child whose later ones are still drafts.
+  1. The planner changes only the manifest of the reopened child. The drafts of the committed children do not exist any more,
+     and neither their contracts nor their parts of the plan can change.
+  2. The approval of the change keeps the contracts of all other committed children as they were approved. It does not read
+     their manifests, which hold an Outcome now.
+  3. Once the changed contract applies, each committed child that names the reopened one in depends_on is reopened too, before
+     the new lock. Its implementer is told to look at whether its code still fits. The plan decides the order.
+  4. If the manifest of such a child does not fit either, its implementer reports a gap, and all of this repeats for the
+     children that depend on it. A change that needs no approval reopens nobody.
+
+  Tests use the public commands of a run with two children, scripted agents and a stand-in for maid.
+
+  Limits. Only children that name the changed one in depends_on are reopened. The others are covered by the gates and the last
+  review. A file that a committed child added and the new contract drops stays, unless the planner declares it under
+  files.delete. A child in work that finds the contract of a committed one wrong cannot reopen it; the plan names this as open.
+temptations:
+- risk: Let the planner edit the manifests of all children at once, to save a round.
+  instead: One child, one contract, one approval. A dependent child reports its own gap.
+- risk: Reopen every later child, to be safe.
+  instead: Reopen the ones that depend on it. The gates and the last review judge everything.
+- risk: Reopen the dependent children when the gap is reported.
+  instead: Wait until the changed contract applies. The planner or the person may leave it as it is.
+files:
+  create:
+  - path: tests/orchestration/test_reopened_contracts.py
+    artifacts:
+    - kind: test_function
+      name: test_dependent_child_follows_the_changed_contract
+    - kind: test_function
+      name: test_dependent_child_may_leave_everything_as_it_is
+    - kind: test_function
+      name: test_child_that_does_not_depend_on_it_stays_finished
+    - kind: test_function
+      name: test_person_sees_and_approves_only_the_reopened_contract
+    - kind: test_function
+      name: test_planner_cannot_change_another_finished_child
+    - kind: test_function
+      name: test_plan_of_another_finished_child_must_stay
+    - kind: test_function
+      name: test_changed_test_that_is_only_in_scope_is_a_problem
+    - kind: test_function
+      name: test_contract_that_stays_reopens_nobody_else
+    - kind: test_function
+      name: test_rejected_change_reopens_nobody_else
+    - kind: test_function
+      name: test_findings_of_the_same_check_are_not_lost
+    - kind: test_function
+      name: test_killed_driver_reopens_the_dependent_child_once
+  scope:
+  - path: maid_runner/orchestration/contract_change.py
+    reason: Committed children are no later drafts. No signature changes.
+  - path: maid_runner/orchestration/run_control.py
+    reason: The approval of a change keeps every other committed child. No signature changes.
+  - path: maid_runner/orchestration/whole_run.py
+    reason: reopen_child also reopens the dependent children. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/run_person.py
+  - maid_runner/orchestration/child_commit.py
+  - maid_runner/orchestration/child_queue.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/locked_tests.py
+validate:
+- uv run python -m pytest tests/orchestration/test_reopened_contracts.py -q
+- uv run maid validate manifests/136-16b-change-the-contract-of-a-committed-child.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T09:25:49Z'
+  summary: If the check of the whole run finds a wrong contract, the committed child takes the usual way of a contract change. Each committed child that depends on it is reopened after the new contract applies.
+  rationale: Only children that name the changed one in depends_on are reopened, because the plan is the only place that states the dependency. The gates and the last review cover the others.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: A changed contract must reach its dependents after it applies, never before. Otherwise they are judged against a contract that nobody approved.
+    tags:
+    - orchestration
+    - dependencies
+    paths:
+    - maid_runner/orchestration/contract_change.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: ready
+    summary: The review found nothing blocking. It noticed that no test had a finished child that does not depend on the changed one; that test was added after the review. The planted defects are caught, except two that no run can reach.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: the prompt of the planner does not say that finished children which depend on the change are reopened, and the person is not told which ones before approving.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_reopened_contracts.py
+    - -q
+    status: passed
+    summary: 12 passed in the tests of this child. Red evidence at lock revision 2 is 5 failed, 1 passed, 6 errors; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

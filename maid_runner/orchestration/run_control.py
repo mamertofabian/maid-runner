@@ -44,6 +44,7 @@ from maid_runner.orchestration.child_queue import (
 from maid_runner.orchestration.claude_adapter import ClaudeAdapter
 from maid_runner.orchestration.child_commit import (
     CHILD_COMMIT,
+    child_commits,
     commit_step,
     permit_commit,
     refuse_commit,
@@ -1054,8 +1055,10 @@ def _changed_approval(
         )
     top = load_setup(store, run_id).workspace.path
     slugs = [item.slug for item in current.contracts]
-    # What is finished stays as it was approved.
+    # What is finished stays as it was approved, also after a reopened child.
     done = set(slugs[: slugs.index(change.slug)])
+    done |= {slug for slug in slugs if child_commits(store, run_id, slug)}
+    done.discard(change.slug)
     try:
         contracts = tuple(
             item if item.slug in done else _contract_now(store, run_id, top, item)

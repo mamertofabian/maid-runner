@@ -455,7 +455,7 @@ def _ask_planner(
         session = load_planning(owner.store, owner.run_id).session
     resumed = session or None if adapter and adapter.can_resume else None
     manifest = _manifest(owner.store, owner.run_id, child.plan.slug)
-    drafts = _later_drafts(_approval(context), child.plan.slug)
+    drafts = _later_drafts(owner.store, owner.run_id, child.plan.slug)
     if resumed is None or not record.asked:
         prompt = contract_change_prompt(
             f".{settings.agent}/skills",
@@ -549,7 +549,8 @@ def _problems(
         owner.store, owner.run_id, child.plan.slug
     )
     problems = [] if record.reason else ["The reason is empty"]
-    problems += _plan_problems(approval, child, record.plan)
+    done = _finished(owner.store, owner.run_id, approval, child.plan.slug)
+    problems += _plan_problems(approval, done, record.plan)
     top, changed = context.workspace.path, uncommitted_files(context.workspace.path)
     for path in sorted(
         _editable(owner.store, owner.run_id, child.plan.slug) & {*changed, manifest}
@@ -581,7 +582,7 @@ def _problems(
 
 
 def _plan_problems(
-    approval: Approval, child: ChildContract, plan: RunPlan | None
+    approval: Approval, done: list[str], plan: RunPlan | None
 ) -> list[str]:
     """Return which finished or unknown parts of the plan were changed."""
     if plan is None:
@@ -589,8 +590,6 @@ def _plan_problems(
     before = approval.plan
     if [item.slug for item in plan.children] != [i.slug for i in before.children]:
         return ["The children and their order cannot be changed any more"]
-    done = [item.slug for item in before.children]
-    done = done[: done.index(child.plan.slug)]
     return [
         f"{slug} is finished, so its part of the plan must stay as it is"
         for slug in done
@@ -632,7 +631,7 @@ def _in_manifests(
     found = _named(
         manifest, manifest_changes(context, child, manifest, created, permitted)
     )
-    for later in _later_slugs(_approval(context), slug):
+    for later in _later_slugs(owner.store, owner.run_id, slug):
         other = load_child(context, later)
         draft = other.comparison.draft_path
         found += _named(
@@ -665,7 +664,7 @@ def _reviewed(
             prompt=contract_review_prompt(
                 f".{agent}/skills",
                 _manifest(owner.store, owner.run_id, child.plan.slug),
-                _later_drafts(approval, child.plan.slug),
+                _later_drafts(owner.store, owner.run_id, child.plan.slug),
                 plan_to_data(record.plan or approval.plan),
                 record.gaps,
                 record.reason,
@@ -859,20 +858,38 @@ def _manifest(store: RunStore, run_id: str, slug: str) -> str:
     return files.promoted if locked else files.draft
 
 
-def _later_slugs(approval: Approval, slug: str) -> list[str]:
+def _finished(store: RunStore, run_id: str, approval: Approval, slug: str) -> list[str]:
+    """Return the other children that are finished. Their contracts stay.
+
+    These are the earlier ones, and later ones too if this child was reopened.
+    """
+    # Not above, because that module needs this one.
+    from maid_runner.orchestration.child_commit import child_commits
+
     slugs = [item.slug for item in approval.plan.children]
-    return slugs[slugs.index(slug) + 1 :]
+    later = slugs[slugs.index(slug) + 1 :]
+    done = [item for item in later if child_commits(store, run_id, item)]
+    return [*slugs[: slugs.index(slug)], *done]
 
 
-def _later_drafts(approval: Approval, slug: str) -> tuple[str, ...]:
+def _later_slugs(store: RunStore, run_id: str, slug: str) -> list[str]:
+    """Return the children after this one that are still drafts."""
+    approval = _approved(store, run_id)
+    done = _finished(store, run_id, approval, slug)
+    slugs = [item.slug for item in approval.plan.children]
+    return [item for item in slugs[slugs.index(slug) + 1 :] if item not in done]
+
+
+def _later_drafts(store: RunStore, run_id: str, slug: str) -> tuple[str, ...]:
     """Return the epic and the drafts of the children after this one."""
+    approval = _approved(store, run_id)
     epic = (approval.epic.draft_path,) if approval.epic else ()
-    later = _later_slugs(approval, slug)
+    later = _later_slugs(store, run_id, slug)
     return (*epic, *(child_files(name).draft for name in later))
 
 
 def _editable(store: RunStore, run_id: str, slug: str) -> frozenset[str]:
-    drafts = _later_drafts(_approved(store, run_id), slug)
+    drafts = _later_drafts(store, run_id, slug)
     return frozenset((*drafts, _manifest(store, run_id, slug)))
 
 
