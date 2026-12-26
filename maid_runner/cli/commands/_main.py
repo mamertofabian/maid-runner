@@ -1405,7 +1405,7 @@ def _register_run_parser(sub: argparse._SubParsersAction) -> None:
     status.add_argument("--json", action="store_true", help="Print JSON")
     action("accept", "Permit what the run waits for, in your own terminal")
     resume = action("resume", "Continue a stopped or blocked run")
-    resume.add_argument("--feedback", help="Tell the planner what to do differently")
+    resume.add_argument("--feedback", help="Tell the agent what to do differently")
     limits(resume)
     action("cancel", "End a run and keep its branch, worktree and records")
 

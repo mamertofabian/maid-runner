@@ -10,18 +10,34 @@ from __future__ import annotations
 
 from maid_runner.orchestration.approval import ApprovalInvalidError, current_approval
 from maid_runner.orchestration.child_commit import child_commits, finish_child
-from maid_runner.orchestration.child_outcome import outcome_verified, take_back_outcome
-from maid_runner.orchestration.code_review import code_reviewed, review_code
+from maid_runner.orchestration.child_outcome import (
+    grant_ends,
+    load_outcome,
+    outcome_verified,
+    take_back_outcome,
+)
+from maid_runner.orchestration.code_review import (
+    answer_code_review,
+    code_reviewed,
+    load_code_review,
+    review_code,
+)
 from maid_runner.orchestration.contract_change import settle_contract
-from maid_runner.orchestration.hardening import harden_child, load_hardening
+from maid_runner.orchestration.hardening import (
+    harden_child,
+    load_hardening,
+    tell_test_author,
+)
 from maid_runner.orchestration.implementation import (
     gates_passed,
     implement_child,
     load_implementation,
+    tell_implementer,
 )
 from maid_runner.orchestration.locked_tests import (
     change_locked_tests,
     load_locked_tests,
+    tell_locked_tests,
 )
 from maid_runner.orchestration.run_model import RunPosition, RunState
 from maid_runner.orchestration.run_session import RunContext, stop_if_asked
@@ -59,6 +75,33 @@ def work_on_child(context: RunContext, slug: str) -> RunPosition:
             return position
         stop_if_asked(context)
         _do_next_step(context, slug)
+
+
+def tell_child(context: RunContext, slug: str, feedback: str) -> None:
+    """Give what the person says to whoever works on a child now.
+
+    That is the test author before the lock and while a claim about a locked test is
+    open, and otherwise the implementer. Every limit that the child reached starts again.
+    A finished Outcome is taken back, because the files can change now. Raises
+    ValueError for empty feedback, and RunBlockedError if the Outcome was changed.
+    """
+    owner = context.owner
+    store, run_id = owner.store, owner.run_id
+    if load_hardening(store, run_id, slug).created is None:
+        tell_test_author(owner, slug, feedback)
+        return
+    if not feedback.strip():
+        raise ValueError("the feedback is empty")
+    take_back_outcome(context, slug)
+    claimed = load_implementation(store, run_id, slug).test_claim
+    if load_code_review(store, run_id, slug).given_up is not None:
+        answer_code_review(owner, slug, feedback)
+    elif not claimed:
+        tell_implementer(owner, slug, feedback)
+    if claimed:
+        tell_locked_tests(owner, slug, feedback)
+    if load_outcome(store, run_id, slug).given_up is not None:
+        grant_ends(owner, slug)
 
 
 def _do_next_step(context: RunContext, slug: str) -> None:

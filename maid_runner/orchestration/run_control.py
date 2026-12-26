@@ -36,7 +36,11 @@ from maid_runner.orchestration.approval import (
     record_approval,
     withdraw_approval,
 )
-from maid_runner.orchestration.child_queue import next_child, work_on_child
+from maid_runner.orchestration.child_queue import (
+    next_child,
+    tell_child,
+    work_on_child,
+)
 from maid_runner.orchestration.claude_adapter import ClaudeAdapter
 from maid_runner.orchestration.child_commit import (
     CHILD_COMMIT,
@@ -361,12 +365,16 @@ def resume_run(
     limits: RunLimits | None = None,
     adapters: Mapping[str, AgentAdapter] = ADAPTERS,
     should_stop: Callable[[], bool] | None = None,
+    by: str = "",
+    terminal: str = "",
 ) -> RunPosition:
     """Return a blocked or interrupted run to work once its condition is met.
 
-    Raises RunControlError with what is missing. ``feedback`` goes to the planner and
-    grants new attempts. ``limits`` replace the limits of a run without approval. A
-    plan whose drafts the person edited goes back to the checks and the review.
+    Raises RunControlError with what is missing. ``feedback`` grants new attempts and
+    goes to the planner, or to whoever works on the child. ``limits`` replace those of
+    the run. After the approval they can only be raised, and both become a part of it:
+    ``by`` and ``terminal`` say who granted them and where. A plan whose drafts the
+    person edited goes back to the checks and the review.
     """
     _refuse_inside_session()
     if feedback is not None and not feedback.strip():
@@ -375,7 +383,8 @@ def resume_run(
     with store.own(run_id) as owner:
         _require_open(store.load(run_id).position)
         try:
-            position = _resume(_context(owner, adapters, stopping), feedback, limits)
+            context = _context(owner, adapters, stopping)
+            position = _resume(context, feedback, limits, by, terminal)
         except RunControlError:
             # A cancel during preflight ends in a refusal, but is no refusal.
             if (cancelled := _cancelled_if_asked(owner)) is None:
@@ -476,25 +485,29 @@ def _cancelled_if_asked(owner: RunOwner) -> RunPosition | None:
 
 
 def _resume(
-    context: RunContext, feedback: str | None, limits: RunLimits | None
+    context: RunContext,
+    feedback: str | None,
+    limits: RunLimits | None,
+    by: str,
+    terminal: str,
 ) -> RunPosition:
     owner = context.owner
     store, run_id = owner.store, owner.run_id
     position = store.load(run_id).position
     origin = position.blocked_from or position.state
-    commit = (BlockReason.COMMIT_FAILED, BlockReason.RECOVERY_AMBIGUOUS)
-    if origin is RunState.RUNNING and position.block not in commit:
-        raise RunControlError("going on with a child after a stop is not available yet")
-    if origin is not RunState.DRAFTING and (feedback or limits):
+    if origin not in (RunState.DRAFTING, RunState.RUNNING) and (feedback or limits):
         raise RunControlError(
-            f"feedback and limits are for planning, not for a run that is "
-            f"{origin.value}"
+            "feedback and limits are for the work on a plan or its children, not for a "
+            f"run that is {origin.value}"
         )
     _settle_approval(owner)
     _require_record(store, run_id)
     change = open_change(store, run_id)
-    if limits and drafts_commit(store, run_id):
-        raise RunControlError("the limits of an approved plan cannot be changed yet")
+    begun = drafts_commit(store, run_id) is not None
+    if limits and begun and (lower := _lower_limits(context.limits, limits)):
+        raise RunControlError(
+            f"the limits of an approved plan can only be raised, not {lower}"
+        )
     if position.state is RunState.AWAITING_APPROVAL:
         try:
             if change:
@@ -513,26 +526,75 @@ def _resume(
         return _move(owner, RunEvent.DRAFT_EDITED)
     if position.state is RunState.APPROVED:
         return position
-    if position.state not in (RunState.DRAFTING, RunState.BLOCKED):
+    if position.state not in (
+        RunState.DRAFTING,
+        RunState.RUNNING,
+        RunState.BLOCKED,
+    ):
         raise RunControlError(_needed(position))
     conditions: set[ResumeCondition] = set()
     if position.block is not None:
         _establish(context, position.block, feedback, limits)
         if needed := resume_condition(position.block):
             conditions.add(needed)
-    if feedback and change:
-        try:
-            tell_contract_planner(owner, change.slug, feedback)
-        except ValueError as error:
-            raise RunControlError(str(error)) from error
+    if feedback and begun:
+        _tell_worker(context, change, feedback)
+        _amend(owner, ApprovalReason.EXTRA_ATTEMPTS, by, terminal)
     elif feedback:
         _tell(owner, InputKind.FEEDBACK, feedback)
     facts = RunFacts(driver_live=False, resume_conditions=frozenset(conditions))
     position = _move(owner, RunEvent.RESUME, facts)
     if limits is not None:
+        if begun:
+            _amend(owner, ApprovalReason.LIMITS, by, terminal, limits=limits)
         # Last, or the same limits would not count as higher after a kill in between.
         _save_setup(owner, replace(load_setup(store, run_id), limits=limits))
     return position
+
+
+def _tell_worker(
+    context: RunContext, change: ContractChangeRecord | None, feedback: str
+) -> None:
+    """Give feedback to whoever works on an approved plan now."""
+    owner = context.owner
+    try:
+        _settle(context)
+        if change:
+            tell_contract_planner(owner, change.slug, feedback)
+        elif slug := next_child(owner.store, owner.run_id):
+            tell_child(context, slug, feedback)
+        else:
+            raise RunControlError("no child is left that could use the feedback")
+    except (GitError, OSError, RunBlockedError, ValueError) as error:
+        raise RunControlError(str(error)) from error
+
+
+def _amend(
+    owner: RunOwner, reason: ApprovalReason, by: str, terminal: str, **changes: Any
+) -> None:
+    """Add to the approval what the person grants for the work that is left."""
+    approval = current_approval(owner.store, owner.run_id)
+    assert approval is not None  # _require_record looked at it.
+    amended = replace(
+        approval,
+        reason=reason,
+        approved_by=by or approval.approved_by,
+        terminal=terminal or approval.terminal,
+        approved_at=datetime.now(timezone.utc).isoformat(),
+        **changes,
+    )
+    record_approval(owner, amended)
+
+
+def _lower_limits(now: RunLimits, wanted: RunLimits) -> str:
+    """Name the limits that would become lower. None is no limit."""
+    before = asdict(now)
+    lower = [
+        f"{name} {value}"
+        for name, value in asdict(wanted).items()
+        if value is not None and (before[name] is None or value < before[name])
+    ]
+    return ", ".join(lower)
 
 
 def _work(
@@ -739,7 +801,7 @@ def _require_solved(context: RunContext) -> None:
     # After a clean session, a difference to its start is the work of the person.
     if sessions and (sessions[-1].get("forbidden") or sessions[-1].get("guarded")):
         _require_reverted(context)
-    if open_change(owner.store, owner.run_id):
+    if drafts_commit(owner.store, owner.run_id):
         return  # The next step knows which files belong to the child.
     changed = uncommitted_paths(context.workspace.path)
     if other := [path for path in changed if not path.startswith(_DRAFTS)]:
@@ -1103,6 +1165,7 @@ def _needed(position: RunPosition) -> str:
         RunState.BLOCKED: "it can only be resumed or cancelled",
         RunState.APPROVED: "its plan is approved",
         RunState.DRAFTING: "it is being planned; resume it if no driver is running",
+        RunState.RUNNING: "its children are in work; resume it if no driver is running",
     }
     text = needs.get(position.state, "nothing more can be done with it")
     return f"the run is in state '{position.state.value}': {text}"

@@ -481,8 +481,9 @@ def test_limit_of_an_approved_plan_offers_only_what_works(run):
             )
         )
 
-    assert run.next == [f"maid run cancel {run.id}"]
-    assert "cannot be changed yet" in run.refused(run.resume, **refused)
+    # This run had no limit, so that every limit would be a lower one.
+    assert "higher --max-sessions" in run.next[0]
+    assert "can only be raised" in run.refused(run.resume, **refused)
 
 
 # --- What the person reads -----------------------------------------------------

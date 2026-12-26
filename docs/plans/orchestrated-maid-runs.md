@@ -485,7 +485,10 @@ rounds (5), and optional maximums for sessions, minutes and reported cost. An un
 maximum is shown as unlimited. Hook time and usage waiting are settings, not run limits.
 
 Extra attempts and higher limits need the person's own terminal and are added to the
-approval record. They never waive a gate, a review or a contract approval.
+approval record. They never waive a gate, a review or a contract approval. The limits of an
+approved plan can only be raised. Feedback goes to the test author before the lock and while
+a claim about a locked test is open, to the planner while a contract changes, and otherwise
+to the implementer.
 
 `maid-implementation-review` forbids using a round count to accept work. The
 review limit respects that: reaching it blocks the run.
@@ -652,7 +655,6 @@ the smaller ones.
 
 | Point | Child |
 |---|---|
-| Count additional attempts from the history | 136-15 |
 | Mark the epic of a run as consumed when the run is ready | 136-16 |
 | Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |
 

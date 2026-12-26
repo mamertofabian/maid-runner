@@ -286,16 +286,6 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
         gaps = " ".join(" ".join(change.gaps).split())
         data["detail"] = f"The contract of {change.slug} may be wrong: {gaps}"
     data["next"] = _next_steps(run_id, data, position.block)
-    paused = (position.blocked_from or position.state) is RunState.RUNNING
-    if data["driver_running"] or data["cancel_requested"]:
-        paused = False
-    if position.block in (BlockReason.COMMIT_FAILED, BlockReason.RECOVERY_AMBIGUOUS):
-        paused = False  # Resume settles a commit.
-    if paused and any(not item["commits"] for item in data["children"]):
-        data["next"] = [
-            "Going on with a child after a stop is not available yet. Its files are "
-            f"kept in {data['worktree']}. End the run with maid run cancel {run_id}."
-        ]
     if data["next"] and (problem := approval_problem(store, run_id)):
         data["detail"] = problem
         data["next"] = [f"maid run cancel {run_id}"]
@@ -564,8 +554,6 @@ def _next_steps(
         if needed is ResumeCondition.FEEDBACK_GIVEN:
             resume += ' --feedback "..."'
         elif needed is ResumeCondition.HIGHER_LIMIT_CONFIRMED:
-            if data["drafts_commit"]:
-                return [cancel]  # The limits of an approved plan cannot be changed.
             resume += " with a higher --max-sessions, --max-minutes or --max-cost"
         return [resume, cancel]
     return {

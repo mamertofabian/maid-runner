@@ -1,0 +1,224 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let the person continue the work on children with feedback or higher limits
+type: feature
+created: '2026-12-26T05:54:46Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - queue
+description: |
+  Child 136-15a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml, split from 136-15. Behaviour is defined by the
+  two tables under "States" in docs/plans/orchestrated-maid-runs.md and by the text after them. 136-18 adds the recovery of
+  every step that a killed driver leaves open.
+
+  resume_run now continues a run whose children are in work: one that was stopped, and one that is blocked, once the
+  condition of its reason is met.
+  - attempts_exhausted, no_progress, review_unresolved, evidence_unavailable: the person gives feedback. tell_child passes it
+    to whoever is working: the test author before the lock and while a claim about a locked test is open, otherwise the
+    implementer. While a contract changes, the planner gets it as before. Every limit that the child reached starts again.
+  - budget_exhausted: the person gives a higher limit. The limits of an approved plan can only be raised, because the person
+    approved a plan with at most this cost.
+  - commit_failed: nothing may be staged. The commit is then tried again.
+  - scope_violation: what the last session changed without permission is gone.
+  - Others: always, because the next step is the test.
+
+  Feedback and limits can also be given to a run that was only stopped. An Outcome that is written already is taken back
+  then, so that the files are judged again. Both are amendments of the approval, with the reasons extra_attempts and limits
+  that 136-03c prepared, and say who granted them, when and where. The commands ask for both only in the person's terminal.
+
+  This manifest takes over the test file of 136-13a, which 136-15 owns now, and changes one test of it, which expected that the limits of an
+  approved plan cannot be changed yet.
+
+  Limits. A driver that is killed between storing the feedback and its amendment asks the person for the feedback again, so
+  the agent can read it twice. If a review ended with findings about a test, both its author and the implementer read the
+  feedback. If the run was only stopped, a kill at that place leaves the feedback without its amendment.
+temptations:
+- risk: Reset every counter of the child when the person gives feedback.
+  instead: Use the functions of the steps. Each one resets only what the person can grant.
+- risk: Accept any new limits of an approved plan, as before the approval.
+  instead: Refuse a limit that is lower, and name it.
+- risk: Let resume without a terminal pass feedback, because the text is harmless.
+  instead: Keep the check of the terminal. Feedback grants more work.
+replaces_test_pins:
+- owner: 136-15-work-on-the-children
+  path: tests/orchestration/test_contract_approval.py
+files:
+  create:
+  - path: tests/orchestration/test_resume_work.py
+    artifacts:
+    - kind: test_function
+      name: test_feedback_goes_to_the_test_author_before_the_lock
+    - kind: test_function
+      name: test_feedback_goes_to_the_implementer_after_failed_gates
+    - kind: test_function
+      name: test_feedback_about_a_review_grants_new_rounds
+    - kind: test_function
+      name: test_feedback_about_a_claim_goes_to_its_author
+    - kind: test_function
+      name: test_feedback_after_too_many_failed_ends_lets_the_child_end
+    - kind: test_function
+      name: test_feedback_to_a_stopped_run_reopens_a_finished_child
+    - kind: test_function
+      name: test_feedback_during_a_changed_contract_goes_to_the_planner
+    - kind: test_function
+      name: test_feedback_is_recorded_as_a_grant_of_the_person
+    - kind: test_function
+      name: test_feedback_without_a_child_is_refused
+    - kind: test_function
+      name: test_child_refuses_empty_feedback_after_the_lock
+    - kind: test_function
+      name: test_higher_limit_continues_the_work_and_is_approved
+    - kind: test_function
+      name: test_status_offers_the_higher_limit
+    - kind: test_function
+      name: test_forbidden_change_must_be_gone
+    - kind: test_function
+      name: test_commit_is_tried_again_once_nothing_is_staged
+    - kind: test_function
+      name: test_agent_that_was_away_is_asked_again
+    - kind: test_function
+      name: test_resume_goes_on_after_a_stop_without_a_terminal
+    - kind: test_function
+      name: test_feedback_and_limits_need_the_terminal_of_the_person
+  edit:
+  - path: maid_runner/orchestration/child_queue.py
+    artifacts:
+    - kind: function
+      name: tell_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      - name: feedback
+        type: str
+      returns: None
+      description: Gives what the person says to whoever works on a child now.
+  - path: maid_runner/orchestration/run_control.py
+    artifacts:
+    - kind: function
+      name: resume_run
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: feedback
+        type: str | None
+        default: None
+      - name: limits
+        type: RunLimits | None
+        default: None
+      - name: adapters
+        type: Mapping[str, AgentAdapter]
+        default: ADAPTERS
+      - name: should_stop
+        type: Callable[[], bool] | None
+        default: None
+      - name: by
+        type: str
+        default: ''''''
+      - name: terminal
+        type: str
+        default: ''''''
+      returns: RunPosition
+      description: Returns a blocked or interrupted run to work.
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: The help text of resume --feedback.
+  - path: maid_runner/cli/commands/run.py
+    reason: resume says who typed it and where.
+  - path: maid_runner/orchestration/run_view.py
+    reason: The status offers a higher limit. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/test_contract_approval.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_outcome.py
+  - maid_runner/orchestration/code_review.py
+  - maid_runner/orchestration/contract_change.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/locked_tests.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+validate:
+- uv run python -m pytest tests/orchestration/test_resume_work.py tests/orchestration/test_contract_approval.py -q
+- uv run maid validate manifests/136-15a-resume-the-work-on-children.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T06:05:59Z'
+  summary: maid run resume continues a stopped or blocked run whose children are in work. The person gives feedback, which grants new attempts, or raises a limit. Both are recorded as amendments of the approval.
+  rationale: The person grants only what the steps let them grant, so tell_child uses the functions of the steps instead of clearing counters. A limit of an approved plan can only be raised, because the person approved a plan with at most this cost.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: approval
+    summary: A grant is a decision like an approval. It needs who, when and where in the same record, or a later reader cannot tell why more work was allowed.
+    tags:
+    - orchestration
+    - approval
+    paths:
+    - maid_runner/orchestration/run_control.py
+  - lesson_type: testing
+    summary: A test that a counter starts again is not enough. That the other counters stay needs its own test.
+    tags:
+    - orchestration
+    - queue
+    paths:
+    - maid_runner/orchestration/child_queue.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: ready
+    summary: Two reviews found nothing blocking. The second followed after a line that only 136-15 needs was removed here. The tests caught 14 of 17 planted defects. Two of the others change nothing that matters; the third, feedback after a kill, got a test in 136-18.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: raising another limit than the one that was reached blocks again at once, and a caller of the API that gives no name is recorded as the last approver. 136-18 corrects that a limit alone was refused after a kill.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_resume_work.py
+    - tests/orchestration/test_contract_approval.py
+    - -q
+    status: passed
+    summary: 17 passed in the tests of this child. Red evidence at lock revision 2 is 17 failed, 37 passed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

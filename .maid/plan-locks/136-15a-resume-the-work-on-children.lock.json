@@ -1,0 +1,347 @@
+{
+  "manifest_path": "manifests/136-15a-resume-the-work-on-children.manifest.yaml",
+  "manifest_hash": "sha256-contract:c0c103fa2e94f86739d925c3c2ed8e9719384f78925db54d3af2022abe9149f4",
+  "test_hashes": {
+    "tests/orchestration/test_contract_approval.py": "sha256-pyast:v2:923dd960fc0d2f2ed14081ab44a6151c945b1869a1351c2704ddc362b74f2614",
+    "tests/orchestration/test_resume_work.py": "sha256-pyast:v2:dbf3af2a0a6876bce244bbe11171d1ed53faacca4db82c38358153a59e68191a"
+  },
+  "created_at": "2026-12-26T05:53:42.754266+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:4d5cd845e7abd95eb18fffaa2d118ddd407069f1f9424ad9cada47fd93b890c2",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_approval.py": "sha256-pyast:v2:923dd960fc0d2f2ed14081ab44a6151c945b1869a1351c2704ddc362b74f2614",
+        "tests/orchestration/test_resume_work.py": "sha256-pyast:v2:dbf3af2a0a6876bce244bbe11171d1ed53faacca4db82c38358153a59e68191a"
+      },
+      "revised_at": "2026-12-26T05:54:46.630977+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-15a-resume-the-work-on-children.manifest.yaml -> manifests/136-15a-resume-the-work-on-children.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-15a-resume-the-work-on-children.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-15a-resume-the-work-on-children.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T05:55:52.686049+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_resume_work.py tests/orchestration/test_contract_approval.py -q",
+        "exit_code": 1,
+        "output_tail": "/home/mamertofabian/.local/share/epic-136/c15a/tests/orchestration/test_contract_approval.py:485: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_resume_work.py::test_feedback_goes_to_the_test_author_before_the_lock\nFAILED tests/orchestration/test_resume_work.py::test_feedback_goes_to_the_implementer_after_failed_gates\nFAILED tests/orchestration/test_resume_work.py::test_feedback_about_a_review_grants_new_rounds\nFAILED tests/orchestration/test_resume_work.py::test_feedback_about_a_claim_goes_to_its_author\nFAILED tests/orchestration/test_resume_work.py::test_feedback_after_too_many_failed_ends_lets_the_child_end\nFAILED tests/orchestration/test_resume_work.py::test_feedback_to_a_stopped_run_reopens_a_finished_child\nFAILED tests/orchestration/test_resume_work.py::test_feedback_during_a_changed_contract_goes_to_the_planner\nFAILED tests/orchestration/test_resume_work.py::test_feedback_is_recorded_as_a_grant_of_the_person\nFAILED tests/orchestration/test_resume_work.py::test_feedback_without_a_child_is_refused\nFAILED tests/orchestration/test_resume_work.py::test_child_refuses_empty_feedback_after_the_lock\nFAILED tests/orchestration/test_resume_work.py::test_higher_limit_continues_the_work_and_is_approved\nFAILED tests/orchestration/test_resume_work.py::test_status_offers_the_higher_limit\nFAILED tests/orchestration/test_resume_work.py::test_forbidden_change_must_be_gone\nFAILED tests/orchestration/test_resume_work.py::test_agent_that_was_away_is_asked_again\nFAILED tests/orchestration/test_resume_work.py::test_resume_goes_on_after_a_stop_without_a_terminal\nFAILED tests/orchestration/test_resume_work.py::test_feedback_and_limits_need_the_terminal_of_the_person\nFAILED tests/orchestration/test_contract_approval.py::test_limit_of_an_approved_plan_offers_only_what_works\n17 failed, 37 passed in 60.66s (0:01:00)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-15a-resume-the-work-on-children.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "136-15-work-on-the-children",
+      "path": "tests/orchestration/test_contract_approval.py",
+      "predecessor_hash": "sha256-pyast:v2:b31ab369f5c1acc86a7b9c598c3c95facdfb528575b6c3ff04185c7850139be5",
+      "replacement_hash": "sha256-pyast:v2:923dd960fc0d2f2ed14081ab44a6151c945b1869a1351c2704ddc362b74f2614"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_queue.py:function:tell_child",
+      "maid_runner/orchestration/child_queue.py:function:tell_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_queue.py:function:tell_child:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/child_queue.py:function:tell_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_queue.py:function:tell_child:kind=function",
+      "maid_runner/orchestration/child_queue.py:function:tell_child:returns=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=adapters:type=Mapping[str, AgentAdapter]:default=ADAPTERS",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=by:type=str:default=''",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=feedback:type=str | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=limits:type=RunLimits | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=should_stop:type=Callable[[], bool] | None:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:resume_run:arg=terminal:type=str:default=''",
+      "maid_runner/orchestration/run_control.py:function:resume_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:resume_run:returns=RunPosition",
+      "tests/orchestration/test_resume_work.py:test_agent_that_was_away_is_asked_again",
+      "tests/orchestration/test_resume_work.py:test_agent_that_was_away_is_asked_again:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_child_refuses_empty_feedback_after_the_lock",
+      "tests/orchestration/test_resume_work.py:test_child_refuses_empty_feedback_after_the_lock:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_commit_is_tried_again_once_nothing_is_staged",
+      "tests/orchestration/test_resume_work.py:test_commit_is_tried_again_once_nothing_is_staged:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_about_a_claim_goes_to_its_author",
+      "tests/orchestration/test_resume_work.py:test_feedback_about_a_claim_goes_to_its_author:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_about_a_review_grants_new_rounds",
+      "tests/orchestration/test_resume_work.py:test_feedback_about_a_review_grants_new_rounds:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_after_too_many_failed_ends_lets_the_child_end",
+      "tests/orchestration/test_resume_work.py:test_feedback_after_too_many_failed_ends_lets_the_child_end:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_and_limits_need_the_terminal_of_the_person",
+      "tests/orchestration/test_resume_work.py:test_feedback_and_limits_need_the_terminal_of_the_person:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_during_a_changed_contract_goes_to_the_planner",
+      "tests/orchestration/test_resume_work.py:test_feedback_during_a_changed_contract_goes_to_the_planner:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_goes_to_the_implementer_after_failed_gates",
+      "tests/orchestration/test_resume_work.py:test_feedback_goes_to_the_implementer_after_failed_gates:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_goes_to_the_test_author_before_the_lock",
+      "tests/orchestration/test_resume_work.py:test_feedback_goes_to_the_test_author_before_the_lock:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_is_recorded_as_a_grant_of_the_person",
+      "tests/orchestration/test_resume_work.py:test_feedback_is_recorded_as_a_grant_of_the_person:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_to_a_stopped_run_reopens_a_finished_child",
+      "tests/orchestration/test_resume_work.py:test_feedback_to_a_stopped_run_reopens_a_finished_child:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_feedback_without_a_child_is_refused",
+      "tests/orchestration/test_resume_work.py:test_feedback_without_a_child_is_refused:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_forbidden_change_must_be_gone",
+      "tests/orchestration/test_resume_work.py:test_forbidden_change_must_be_gone:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_higher_limit_continues_the_work_and_is_approved",
+      "tests/orchestration/test_resume_work.py:test_higher_limit_continues_the_work_and_is_approved:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_resume_goes_on_after_a_stop_without_a_terminal",
+      "tests/orchestration/test_resume_work.py:test_resume_goes_on_after_a_stop_without_a_terminal:kind=test_function",
+      "tests/orchestration/test_resume_work.py:test_status_offers_the_higher_limit",
+      "tests/orchestration/test_resume_work.py:test_status_offers_the_higher_limit:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_resume_work.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_queue.py",
+        "maid_runner/orchestration/run_control.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/test_contract_approval.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/run.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_resume_work.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_feedback_goes_to_the_test_author_before_the_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_goes_to_the_implementer_after_failed_gates"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_about_a_review_grants_new_rounds"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_about_a_claim_goes_to_its_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_after_too_many_failed_ends_lets_the_child_end"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_to_a_stopped_run_reopens_a_finished_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_during_a_changed_contract_goes_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_is_recorded_as_a_grant_of_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_without_a_child_is_refused"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_refuses_empty_feedback_after_the_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_higher_limit_continues_the_work_and_is_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_status_offers_the_higher_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_forbidden_change_must_be_gone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_is_tried_again_once_nothing_is_staged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_agent_that_was_away_is_asked_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_resume_goes_on_after_a_stop_without_a_terminal"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_and_limits_need_the_terminal_of_the_person"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_queue.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "tell_child",
+              "description": "Gives what the person says to whoever works on a child now.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "resume_run",
+              "description": "Returns a blocked or interrupted run to work.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "limits",
+                  "type": "RunLimits | None",
+                  "default": "None"
+                },
+                {
+                  "name": "adapters",
+                  "type": "Mapping[str, AgentAdapter]",
+                  "default": "ADAPTERS"
+                },
+                {
+                  "name": "should_stop",
+                  "type": "Callable[[], bool] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "by",
+                  "type": "str",
+                  "default": "''"
+                },
+                {
+                  "name": "terminal",
+                  "type": "str",
+                  "default": "''"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/test_contract_approval.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "The help text of resume --feedback."
+        },
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "reason": "resume says who typed it and where."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "The status offers a higher limit. No signature changes."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "136-15-work-on-the-children",
+        "path": "tests/orchestration/test_contract_approval.py"
+      }
+    ],
+    "test_files": [
+      "tests/orchestration/test_contract_approval.py",
+      "tests/orchestration/test_resume_work.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_resume_work.py tests/orchestration/test_contract_approval.py -q",
+      "uv run maid validate manifests/136-15a-resume-the-work-on-children.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

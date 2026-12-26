@@ -194,11 +194,19 @@ def _resume(args: argparse.Namespace) -> int:
 
     store = _store()
     limits = _limits(args, load_setup(store, args.run_id).limits)
-    if args.feedback or limits:
-        _own_terminal()  # Both grant more work than before.
+    # Both grant more work than before.
+    terminal = _own_terminal() if args.feedback or limits else ""
     with _stop_on_signals() as stopping:
         progress = _Progress(store, args.run_id, stopping)
-        resume_run(store, args.run_id, args.feedback, limits, should_stop=progress)
+        resume_run(
+            store,
+            args.run_id,
+            args.feedback,
+            limits,
+            should_stop=progress,
+            by=_user() if terminal else "",
+            terminal=terminal,
+        )
         progress.show()
     return _continue(store, args.run_id)
 
