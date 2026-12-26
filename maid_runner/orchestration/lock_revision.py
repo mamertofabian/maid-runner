@@ -7,11 +7,14 @@ stays changed only if the new one holds the evidence of a failing test.
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from enum import Enum
+from pathlib import Path
 from typing import Any
 
+from maid_runner.orchestration.child_contract import load_child
 from maid_runner.orchestration.child_lock import (
     ChildFiles,
     check_red,
@@ -27,6 +30,7 @@ from maid_runner.orchestration.run_session import (
     RunContext,
     run_command,
 )
+from maid_runner.orchestration.run_store import RunFileMissingError, RunStoreError
 from maid_runner.orchestration.session_changes import WriteStep, allowed_changes
 from maid_runner.orchestration.workspace import uncommitted_files
 
@@ -52,17 +56,96 @@ class LockRevision:
     tolerated: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class LockedChild:
+    """What the driver locked last: the lock, and the files that belong to it.
+
+    ``contract`` is the content of ``manifest``. ``tests`` is the text of every declared
+    test and test helper by its path.
+    """
+
+    lock: str
+    manifest: str
+    contract: dict[str, Any]
+    tests: dict[str, str]
+
+
 def remember_lock(context: RunContext, slug: str) -> None:
     """Keep the lock of a promoted child, so that a revision knows what it replaces.
 
     Only for a lock without a ``lock_problem``. The manifest must still match it.
     """
     files, top = child_files(slug), context.workspace.path
-    kept = {
-        "lock": (top / files.lock).read_text(encoding="utf-8"),
-        "contract": read_contract(top / files.promoted),
-    }
-    context.owner.save_file(_file(slug), json.dumps(kept).encode())
+    contract = read_contract(top / files.promoted)
+    declared = allowed_changes(WriteStep.TEST_GAP, files.promoted, contract).paths
+    kept = LockedChild(
+        lock=_text(top / files.lock),
+        manifest=_text(top / files.promoted),
+        contract=contract,
+        tests={
+            path: _text(top / path)
+            for path in sorted(declared - {files.promoted})
+            if (top / path).is_file()
+        },
+    )
+    context.owner.save_file(_file(slug), json.dumps(asdict(kept)).encode())
+
+
+def locked_child(context: RunContext, slug: str) -> LockedChild:
+    """Return what the driver locked last for a child.
+
+    Raises RunBlockedError with recovery_ambiguous if it never locked it.
+    """
+    owner, name = context.owner, _file(slug)
+    try:
+        return LockedChild(**json.loads(owner.store.read_file(owner.run_id, name)))
+    except RunFileMissingError as error:
+        problem = f"this run does not know the lock of {slug}"
+        raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, problem) from error
+    except (TypeError, ValueError) as error:
+        problem = f"run '{owner.run_id}': corrupt {name}: {error}"
+        raise RunStoreError(problem) from error
+
+
+def restore_locked(context: RunContext, slug: str) -> None:
+    """Write the manifest and the tests back as they were locked last.
+
+    New test files that this lock does not know are deleted, if the approved contract
+    let the test author write them. The lock and the code stay as they are.
+
+    Raises RunBlockedError with recovery_ambiguous before it changes anything, if the
+    lock is another one or if a link or a folder is in the place of a file.
+    """
+    top, files = context.workspace.path, child_files(slug)
+    kept, child = locked_child(context, slug), load_child(context, slug)
+    _require_last_lock(context, files, kept)
+    texts = {files.promoted: kept.manifest, **kept.tests}
+    # The draft of a committed child is in no commit any more, but it is no test.
+    known = child.comparison.base_paths | kept.tests.keys() | {files.draft}
+    new = child.test_files - known
+    for path in sorted(texts.keys() | new):
+        place = top / path
+        folders = [top / name for name in Path(path).parents][:-1]
+        links = any(item.is_symlink() for item in (place, *folders))
+        if links or place.is_dir() or any(item.is_file() for item in folders):
+            # Writing there could change a file outside of the worktree.
+            problem = f"{path} cannot be written: a link, or a file and a folder in "
+            problem += "each other's place, is in the way. Remove it"
+            raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, problem)
+    for path, text in texts.items():
+        (top / path).parent.mkdir(parents=True, exist_ok=True)
+        (top / path).write_bytes(text.encode(errors="surrogateescape"))
+    for path in new:
+        (top / path).unlink(missing_ok=True)
+
+
+def _require_last_lock(
+    context: RunContext, files: ChildFiles, kept: LockedChild
+) -> None:
+    lock = context.workspace.path / files.lock
+    if not lock.is_file() or _text(lock) != kept.lock:
+        problem = f"{files.lock} is not the lock that the driver made last"
+        raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, problem)
 
 
 def revise_lock(
@@ -83,6 +166,8 @@ def revise_lock(
     locked = _locked_contract(context, files, slug)
     status = _status(context, files)
     if status is None:
+        # MAID ignores comments and formatting, but a restored test should have them.
+        remember_lock(context, slug)
         return None
     before = {name: (top / name).read_bytes() for name in (files.lock, files.promoted)}
     try:
@@ -123,15 +208,16 @@ def revise_lock(
 
 def _locked_contract(context: RunContext, files: ChildFiles, slug: str) -> Any:
     """Return the contract of the last lock that the driver made."""
-    owner, lock = context.owner, context.workspace.path / files.lock
-    kept = json.loads(owner.store.read_file(owner.run_id, _file(slug)))
-    if not lock.is_file() or lock.read_text(encoding="utf-8") != kept["lock"]:
-        problem = f"{files.lock} is not the lock that the driver made last"
+    kept = locked_child(context, slug)
+    if os.path.lexists(context.workspace.path / files.draft):
+        # Then it is unclear which manifest counts.
+        problem = f"{files.draft} is there although the child is promoted"
         raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, problem)
+    _require_last_lock(context, files, kept)
     if not (context.workspace.path / files.promoted).is_file():
         problem = f"{files.promoted} is missing"
         raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, problem)
-    return kept["contract"]
+    return kept.contract
 
 
 def _choose(
@@ -182,16 +268,39 @@ def _revise(
     try:
         record, text = run_command(running, f"revise {files.lock}", command)
     finally:
-        if stash and _code(context, files) != before:
-            left = [item for item in _stashes(context) if item not in stashes]
-            raise RunBlockedError(
-                BlockReason.RECOVERY_AMBIGUOUS,
-                "maid plan revise put the implementation aside and it is not back as "
-                f"it was in {context.workspace.path}. MAID does not touch the stash. "
-                f"New entries: {', '.join(left) or 'none'}",
-            )
+        if stash:
+            _require_back(context, before, _code(context, files), stashes)
     if record.exit_code != 0:
         raise _no_evidence(files.promoted, f"maid plan revise failed:\n{text.strip()}")
+
+
+def _require_back(
+    context: RunContext,
+    before: Mapping[str, str],
+    after: Mapping[str, str],
+    stashes: list[str],
+) -> None:
+    """Raise RunBlockedError unless the implementation is back, and only there."""
+    # All worktrees share the stash, and others may use it at the same time.
+    mine = f" On {context.workspace.branch}: maid plan revise "
+    left = [item for item in _stashes(context) if item not in stashes and mine in item]
+    different = sorted(
+        path
+        for path in before.keys() | after.keys()
+        if before.get(path) != after.get(path)
+    )
+    if different or left:
+        raise RunBlockedError(
+            BlockReason.RECOVERY_AMBIGUOUS,
+            "maid plan revise put the implementation aside, and "
+            + (
+                f"these files are not as they were: {', '.join(different[:20])}. "
+                if different
+                else "it is back, but also still in the stash. "
+            )
+            + f"The worktree is {context.workspace.path}. The driver does not touch the "
+            f"stash. New entries: {', '.join(left) or 'none'}",
+        )
 
 
 def _status(context: RunContext, files: ChildFiles) -> dict[str, Any] | None:
@@ -227,6 +336,11 @@ def _code(context: RunContext, files: ChildFiles) -> dict[str, str]:
 def _stashes(context: RunContext) -> list[str]:
     output = run_git(context.workspace.path, "stash", "list", "--format=%H %gs")
     return output.decode(errors="replace").splitlines()
+
+
+def _text(path: Path) -> str:
+    # A file that is no Unicode comes back as it was.
+    return path.read_bytes().decode(errors="surrogateescape")
 
 
 def _no_evidence(name: str, problem: str) -> RunBlockedError:

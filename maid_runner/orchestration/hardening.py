@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shlex
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, replace
 from typing import Any
 
@@ -234,8 +234,14 @@ def harden_child(context: RunContext, slug: str) -> RunPosition:
 
 
 def tell_test_author(owner: RunOwner, slug: str, feedback: str) -> None:
-    """Record feedback of the person. It grants new attempts and rounds."""
+    """Record feedback of the person. It grants new attempts and rounds.
+
+    Raises ValueError after the lock, and while the run waits for a decision on a
+    criterion, because that decision replaces the record.
+    """
     record = load_hardening(owner.store, owner.run_id, slug)
+    if owner.store.load(owner.run_id).position.stop is StopReason.UNPROVEN_CRITERION:
+        raise ValueError("the run waits for a decision, which takes feedback itself")
     if record.created is not None:
         raise ValueError(f"{slug} is locked already")
     _save(owner, _with_feedback(record, feedback))
@@ -365,9 +371,12 @@ def _checked(
     context: RunContext, child: ChildContract, record: HardeningRecord
 ) -> HardeningRecord:
     """Check the tests, cheapest first, and let a reviewer examine them."""
-    problems = _answer_problems(context, child, record)
+    files, draft = files_digest(context), child.comparison.draft_path
+    changed = _own_changes(context, child)
+    problems = answer_problems(
+        context, child, draft, changed, record.links, record.unproven
+    )
     if not problems:
-        draft = child.comparison.draft_path
         command = maid_command(
             context.driver, "validate", draft, "--mode", "behavioral", "--quiet"
         )
@@ -376,7 +385,7 @@ def _checked(
             problems = [f"maid validate failed:\n{output.strip()[-_SHOWN:]}"]
     if problems:
         return _rejected(context, child, record, problems)
-    failing = _failing_checks(context)
+    failing = failing_checks(context)
     if failing and not record.checks_told:
         # A type check can fail because the code is missing, so only the author and
         # the reviewer can judge this.
@@ -389,41 +398,63 @@ def _checked(
     red = check_red(context, child.plan.slug)
     if red.problems:
         return _rejected(context, child, record, list(red.problems))
+    if files_digest(context) != files:
+        return _changed_by_checks(context, record)
     record = replace(
         record, attempts=0, failing_checks=failing, checks_told=bool(failing)
     )
     return _reviewed(context, child, record, red.output)
 
 
-def _answer_problems(
-    context: RunContext, child: ChildContract, record: HardeningRecord
+def _changed_by_checks(context: RunContext, record: HardeningRecord) -> HardeningRecord:
+    """Return the record for new checks, because these judged other files."""
+    record = replace(record, attempts=record.attempts + 1)
+    if record.attempts >= context.limits.attempts_per_gate:
+        again = "a check changed the tests or the manifest, so it judged other files"
+        reason = BlockReason.ATTEMPTS_EXHAUSTED
+        raise _give_up(context, replace(record, problems=again), reason)
+    return record
+
+
+def answer_problems(
+    context: RunContext,
+    child: ChildContract,
+    manifest: str,
+    changed: Iterable[str],
+    links: Iterable[CriterionLink],
+    unproven: Iterable[UnprovenCriterion],
 ) -> list[str]:
-    """Return what is wrong with the links and the declared files."""
+    """Return what is wrong with the answer of a test author.
+
+    ``manifest`` is the draft or the promoted manifest, and ``changed`` the tests that
+    it must declare.
+    """
+    links, unproven = tuple(links), tuple(unproven)
     top = context.workspace.path
     try:
-        contract = read_contract(top / child.comparison.draft_path)
+        contract = read_contract(top / manifest)
     except ContractError as error:
         return [str(error)]
-    tests = _tests(contract, child.comparison.draft_path)
+    tests = _tests(contract, manifest)
     commands = [_shown(item) for item in contract.get("validate") or []]
     problems = [
         f"{path} is not declared in the manifest. Declare it or remove it"
-        for path in _own_changes(context, child)
+        for path in changed
         if path not in tests
     ]
-    named = {link.criterion for link in record.links}
-    named |= {item.criterion for item in record.unproven}
+    missing = {item.criterion for item in unproven}
+    named = missing | {link.criterion for link in links}
     for name in sorted(named - child.criteria.keys()):
         problems.append(f"{name!r} is no criterion of this manifest")
     for name in child.criteria.keys() - named:
         problems.append(f"{name} has neither a test nor a reason why it has none")
-    for name in _undecided(replace(record, accepted=())):
-        if any(link.criterion == name for link in record.links):
+    for name in missing:
+        if any(link.criterion == name for link in links):
             problems.append(f"{name} is linked to a test and also called unproven")
-    for item in record.unproven:
+    for item in unproven:
         if not item.reason.strip():
             problems.append(f"{item.criterion} is called unproven without a reason")
-    for link in record.links:
+    for link in links:
         where = f"the link of {link.criterion}"
         if link.path not in tests or not (top / link.path).is_file():
             problems.append(f"{where}: {link.path!r} is no declared test file")
@@ -434,7 +465,8 @@ def _answer_problems(
     return sorted(problems)
 
 
-def _failing_checks(context: RunContext) -> str:
+def failing_checks(context: RunContext) -> str:
+    """Return what the project checks that fail print, or an empty text."""
     failing = []
     for command in context.driver.checks:
         name = shlex.join(command)
@@ -465,6 +497,7 @@ def _reviewed(
                     "links": [asdict(item) for item in record.links],
                     "unproven": [asdict(item) for item in record.unproven],
                     "accepted": list(record.accepted),
+                    "feedback": list(record.feedback),
                 },
                 record.failing_checks,
                 red[-4 * _SHOWN :],

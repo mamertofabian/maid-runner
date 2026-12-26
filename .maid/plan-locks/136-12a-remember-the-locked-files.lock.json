@@ -1,0 +1,403 @@
+{
+  "manifest_path": "manifests/136-12a-remember-the-locked-files.manifest.yaml",
+  "manifest_hash": "sha256-contract:467160041f19bc1cd32b942bc2d09e0ac8ac021256ce2a6ab6d011cad1b91369",
+  "test_hashes": {
+    "tests/orchestration/test_locked_files.py": "sha256-pyast:v2:360e3b886168a7e218bc5cf841c1a858cb45bb29c5d6058783f3da3636317441"
+  },
+  "created_at": "2026-12-25T13:51:35.803811+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:01dd8386196a4026ef4b21fe165f519009e3dddfbc3029f153d4d3907aa578c3",
+      "prior_test_hashes": {
+        "tests/orchestration/test_locked_files.py": "sha256-pyast:v2:360e3b886168a7e218bc5cf841c1a858cb45bb29c5d6058783f3da3636317441"
+      },
+      "revised_at": "2026-12-25T13:51:55.089536+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-12a-remember-the-locked-files.manifest.yaml -> manifests/136-12a-remember-the-locked-files.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-12a-remember-the-locked-files.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-12a-remember-the-locked-files.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T13:52:14.291186+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_locked_files.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_through_a_link[tests/test_add_limit.py]\nFAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_through_a_link[tests/test_new.py]\nFAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_through_a_link[tests]\nFAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_through_a_link[manifests/add-limit.manifest.yaml]\nFAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_if_something_else_is_in_the_way[True]\nFAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_if_something_else_is_in_the_way[False]\nFAILED tests/orchestration/test_locked_files.py::test_nothing_is_restored_under_another_lock\nFAILED tests/orchestration/test_locked_files.py::test_comments_that_maid_ignores_are_remembered\nFAILED tests/orchestration/test_locked_files.py::test_file_that_is_no_unicode_comes_back_unchanged\nFAILED tests/orchestration/test_locked_files.py::test_draft_that_is_back_stops_a_revision\nFAILED tests/orchestration/test_locked_files.py::test_entry_that_is_left_in_the_stash_is_named\nFAILED tests/orchestration/test_locked_files.py::test_files_that_are_not_back_are_named\nFAILED tests/orchestration/test_locked_files.py::test_files_that_changed_without_an_entry_are_named\nFAILED tests/orchestration/test_locked_files.py::test_reviewer_reads_what_the_person_said_about_the_tests\nFAILED tests/orchestration/test_locked_files.py::test_no_feedback_is_taken_while_a_decision_waits\nFAILED tests/orchestration/test_locked_files.py::test_review_sees_only_what_the_checks_judged\nFAILED tests/orchestration/test_locked_files.py::test_check_that_always_changes_the_tests_is_stopped\nFAILED tests/orchestration/test_locked_files.py::test_answer_of_a_test_author_is_checked_against_a_manifest\nFAILED tests/orchestration/test_locked_files.py::test_failing_project_checks_are_collected\n26 failed, 1 passed in 16.08s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-12a-remember-the-locked-files.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/hardening.py:function:answer_problems",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:arg=changed:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:arg=child:type=ChildContract:default=None",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:arg=links:type=Iterable[CriterionLink]:default=None",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:arg=unproven:type=Iterable[UnprovenCriterion]:default=None",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:kind=function",
+      "maid_runner/orchestration/hardening.py:function:answer_problems:returns=list[str]",
+      "maid_runner/orchestration/hardening.py:function:failing_checks",
+      "maid_runner/orchestration/hardening.py:function:failing_checks:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/hardening.py:function:failing_checks:kind=function",
+      "maid_runner/orchestration/hardening.py:function:failing_checks:returns=str",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.contract",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.contract:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.contract:of=LockedChild",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.contract:type=dict[str, Any]",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.lock",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.lock:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.lock:of=LockedChild",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.lock:type=str",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.manifest",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.manifest:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.manifest:of=LockedChild",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.manifest:type=str",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.tests",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.tests:kind=attribute",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.tests:of=LockedChild",
+      "maid_runner/orchestration/lock_revision.py:attribute:LockedChild.tests:type=dict[str, str]",
+      "maid_runner/orchestration/lock_revision.py:class:LockedChild",
+      "maid_runner/orchestration/lock_revision.py:class:LockedChild:kind=class",
+      "maid_runner/orchestration/lock_revision.py:function:locked_child",
+      "maid_runner/orchestration/lock_revision.py:function:locked_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:locked_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:locked_child:kind=function",
+      "maid_runner/orchestration/lock_revision.py:function:locked_child:returns=LockedChild",
+      "maid_runner/orchestration/lock_revision.py:function:restore_locked",
+      "maid_runner/orchestration/lock_revision.py:function:restore_locked:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:restore_locked:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:restore_locked:kind=function",
+      "maid_runner/orchestration/lock_revision.py:function:restore_locked:returns=None",
+      "tests/orchestration/test_locked_files.py:test_answer_of_a_test_author_is_checked_against_a_manifest",
+      "tests/orchestration/test_locked_files.py:test_answer_of_a_test_author_is_checked_against_a_manifest:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_check_that_always_changes_the_tests_is_stopped",
+      "tests/orchestration/test_locked_files.py:test_check_that_always_changes_the_tests_is_stopped:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_comments_that_maid_ignores_are_remembered",
+      "tests/orchestration/test_locked_files.py:test_comments_that_maid_ignores_are_remembered:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_committed_test_that_the_lock_does_not_know_stays",
+      "tests/orchestration/test_locked_files.py:test_committed_test_that_the_lock_does_not_know_stays:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_draft_of_a_committed_child_is_not_deleted",
+      "tests/orchestration/test_locked_files.py:test_draft_of_a_committed_child_is_not_deleted:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_draft_that_is_back_stops_a_revision",
+      "tests/orchestration/test_locked_files.py:test_draft_that_is_back_stops_a_revision:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_entry_of_another_worktree_is_not_our_problem",
+      "tests/orchestration/test_locked_files.py:test_entry_of_another_worktree_is_not_our_problem:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_entry_that_is_left_in_the_stash_is_named",
+      "tests/orchestration/test_locked_files.py:test_entry_that_is_left_in_the_stash_is_named:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_failing_project_checks_are_collected",
+      "tests/orchestration/test_locked_files.py:test_failing_project_checks_are_collected:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_file_that_is_no_unicode_comes_back_unchanged",
+      "tests/orchestration/test_locked_files.py:test_file_that_is_no_unicode_comes_back_unchanged:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_files_that_are_not_back_are_named",
+      "tests/orchestration/test_locked_files.py:test_files_that_are_not_back_are_named:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_files_that_changed_without_an_entry_are_named",
+      "tests/orchestration/test_locked_files.py:test_files_that_changed_without_an_entry_are_named:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_lock_that_the_run_does_not_know_stops_the_work",
+      "tests/orchestration/test_locked_files.py:test_lock_that_the_run_does_not_know_stops_the_work:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_locked_files_come_back_and_new_tests_go",
+      "tests/orchestration/test_locked_files.py:test_locked_files_come_back_and_new_tests_go:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_no_feedback_is_taken_while_a_decision_waits",
+      "tests/orchestration/test_locked_files.py:test_no_feedback_is_taken_while_a_decision_waits:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_nothing_is_restored_if_something_else_is_in_the_way",
+      "tests/orchestration/test_locked_files.py:test_nothing_is_restored_if_something_else_is_in_the_way:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_nothing_is_restored_through_a_link",
+      "tests/orchestration/test_locked_files.py:test_nothing_is_restored_through_a_link:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_nothing_is_restored_under_another_lock",
+      "tests/orchestration/test_locked_files.py:test_nothing_is_restored_under_another_lock:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_review_sees_only_what_the_checks_judged",
+      "tests/orchestration/test_locked_files.py:test_review_sees_only_what_the_checks_judged:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_reviewer_reads_what_the_person_said_about_the_tests",
+      "tests/orchestration/test_locked_files.py:test_reviewer_reads_what_the_person_said_about_the_tests:kind=test_function",
+      "tests/orchestration/test_locked_files.py:test_run_remembers_the_files_of_a_lock",
+      "tests/orchestration/test_locked_files.py:test_run_remembers_the_files_of_a_lock:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_locked_files.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/lock_revision.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/hardening_prompts.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_locked_files.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_run_remembers_the_files_of_a_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_that_the_run_does_not_know_stops_the_work"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_locked_files_come_back_and_new_tests_go"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_of_a_committed_child_is_not_deleted"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_committed_test_that_the_lock_does_not_know_stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_restored_through_a_link"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_restored_if_something_else_is_in_the_way"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_restored_under_another_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_comments_that_maid_ignores_are_remembered"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_is_no_unicode_comes_back_unchanged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_that_is_back_stops_a_revision"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_entry_that_is_left_in_the_stash_is_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_entry_of_another_worktree_is_not_our_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_that_are_not_back_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_that_changed_without_an_entry_are_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_reads_what_the_person_said_about_the_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_no_feedback_is_taken_while_a_decision_waits"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_review_sees_only_what_the_checks_judged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_check_that_always_changes_the_tests_is_stopped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_of_a_test_author_is_checked_against_a_manifest"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_project_checks_are_collected"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/lock_revision.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "LockedChild",
+              "description": "Frozen. What the driver locked last for a child."
+            },
+            {
+              "kind": "attribute",
+              "name": "lock",
+              "description": "The text of the lock.",
+              "of": "LockedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "manifest",
+              "description": "The text of the manifest.",
+              "of": "LockedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract",
+              "description": "The content of the manifest.",
+              "of": "LockedChild",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "attribute",
+              "name": "tests",
+              "description": "Text of declared tests and helpers by path.",
+              "of": "LockedChild",
+              "type": "dict[str, str]"
+            },
+            {
+              "kind": "function",
+              "name": "locked_child",
+              "description": "What the driver locked last. RunBlockedError if it never locked the child.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "LockedChild"
+            },
+            {
+              "kind": "function",
+              "name": "restore_locked",
+              "description": "Writes the manifest and the tests back as they were locked, and deletes new tests.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "answer_problems",
+              "description": "What is wrong with the answer of a test author. changed are tests that the manifest must declare.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "child",
+                  "type": "ChildContract"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "changed",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "links",
+                  "type": "Iterable[CriterionLink]"
+                },
+                {
+                  "name": "unproven",
+                  "type": "Iterable[UnprovenCriterion]"
+                }
+              ],
+              "returns": "list[str]"
+            },
+            {
+              "kind": "function",
+              "name": "failing_checks",
+              "description": "What the project checks that fail print, or an empty text.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/hardening_prompts.py",
+          "reason": "Tells the test reviewer what the feedback in its packet is. No signature changes."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_locked_files.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_locked_files.py -q",
+      "uv run maid validate manifests/136-12a-remember-the-locked-files.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}
