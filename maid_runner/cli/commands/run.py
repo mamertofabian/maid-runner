@@ -262,7 +262,6 @@ _COMMANDS: dict[str, Callable[[argparse.Namespace], int]] = {
 
 
 def _continue(store: RunStore, run_id: str, start: bool = True) -> int:
-    from maid_runner.orchestration.child_queue import next_child
     from maid_runner.orchestration.run_control import continue_run, drafts_commit
     from maid_runner.orchestration.run_model import RunState
 
@@ -276,9 +275,11 @@ def _continue(store: RunStore, run_id: str, start: bool = True) -> int:
     _print_run(store, run_id, False)
     if position.state is RunState.APPROVED:
         return 0 if drafts_commit(store, run_id) and not start else 1
-    if position.state is RunState.RUNNING:
-        return 0 if next_child(store, run_id) is None else 1  # It was stopped.
-    unfinished = (RunState.BLOCKED, RunState.DRAFTING, RunState.CANCELLED)
+    unfinished = (
+        *(RunState.BLOCKED, RunState.CANCELLED),
+        # It was stopped.
+        *(RunState.DRAFTING, RunState.RUNNING),
+    )
     return 1 if position.state in unfinished else 0
 
 

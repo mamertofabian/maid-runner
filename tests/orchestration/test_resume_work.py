@@ -203,9 +203,11 @@ def test_feedback_without_a_child_is_refused(approved):
     approved.work(*_child(FIRST), *_last())
     assert _done(approved)
 
-    assert "no child is left" in approved.refused(approved.resume, feedback=SAID)
+    # The run is ready, and its last reviewer has finished.
+    assert "ready" in approved.refused(approved.resume, feedback=SAID)
     assert "empty" in approved.refused(approved.resume, feedback=" ")
-    assert approved.resume() == "running" and _reasons(approved) == ["plan"]
+    assert "ready" in approved.refused(approved.resume)
+    assert _reasons(approved) == ["plan"]
 
 
 def test_child_refuses_empty_feedback_after_the_lock(approved):

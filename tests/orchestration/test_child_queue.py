@@ -77,9 +77,11 @@ def _child(slug):
 
 
 # What follows the last commit: the sessions, the state, and all roles until then.
-FINAL: list[dict] = []
-END = "running"
-ALL = CHILD * 2
+FINAL: list[dict] = [
+    scripted_step({"summary": "Looked at the whole run", "findings": []})
+]
+END = "ready"
+ALL = [*CHILD * 2, "implementation_reviewer"]
 
 
 def _last():
@@ -199,6 +201,7 @@ def test_two_children_are_finished_without_the_person(approved):
         }
     # Another driver finds nothing to do.
     assert approved.work() == END and approved.roles == ALL
+    assert approved.go() == END
 
 
 def test_children_wait_until_the_start_is_wanted(approved):
@@ -429,10 +432,10 @@ def test_commit_that_git_refuses_blocks_the_run(approved, monkeypatch):
     offered = describe_run(approved.store, approved.id)["next"]
     assert offered[0] == f"maid run resume {approved.id}"
     git(approved.project, "config", "user.name", "Test")
-    approved.cli.plan(*_child(SECOND))
+    approved.cli.plan(*_last())
     code, output, _ = approved.run("resume", approved.id)
     assert code == 0, output
-    assert approved.next is None and approved.roles == CHILD * 2
+    assert approved.next is None and approved.roles == ALL
 
 
 def test_changed_record_of_the_approval_stops_the_work(approved):
@@ -547,8 +550,7 @@ def test_approve_starts_the_work_in_the_same_terminal(queue):
         assert text in output
     for slug in SLUGS:
         assert f"- {slug}: committed as {queue.commits_of(slug)[0]}" in output
-    assert "maid verify --profile handoff --since" in output
-    assert f"maid run cancel {queue.id}" in output
+    assert "git merge " in output
 
 
 def test_approve_without_a_start_leaves_the_work_to_resume(queue):
@@ -586,8 +588,8 @@ def test_status_shows_how_far_the_children_are(queue):
     assert f"- {SECOND}: in work" in output
     children = json.loads(queue.run("status", queue.id, "--json")[1])["children"]
     assert children == [
-        {"slug": FIRST, "commits": [commit], "begun": True},
-        {"slug": SECOND, "commits": [], "begun": True},
+        {"slug": FIRST, "commits": [commit], "begun": True, "reopened": False},
+        {"slug": SECOND, "commits": [], "begun": True, "reopened": False},
     ]
 
 

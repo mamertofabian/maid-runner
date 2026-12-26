@@ -111,6 +111,11 @@ from maid_runner.orchestration.run_store import (
     StepEventKind,
     find_run_root,
 )
+from maid_runner.orchestration.whole_run import (
+    answer_run_check,
+    check_run,
+    load_run_check,
+)
 from maid_runner.orchestration.workspace import (
     CommitRefusedError,
     RunWorkspace,
@@ -561,10 +566,12 @@ def _tell_worker(
         _settle(context)
         if change:
             tell_contract_planner(owner, change.slug, feedback)
+        elif load_run_check(owner.store, owner.run_id).given_up:
+            answer_run_check(owner, feedback)
         elif slug := next_child(owner.store, owner.run_id):
             tell_child(context, slug, feedback)
         else:
-            raise RunControlError("no child is left that could use the feedback")
+            answer_run_check(owner, feedback)
     except (GitError, OSError, RunBlockedError, ValueError) as error:
         raise RunControlError(str(error)) from error
 
@@ -655,7 +662,7 @@ def _work_on(context: RunContext, start: bool) -> bool:
     elif slug := next_child(store, run_id):
         work_on_child(context, slug)
     else:
-        return False
+        check_run(context)
     return True
 
 

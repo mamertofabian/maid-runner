@@ -91,6 +91,7 @@ def approved_child(context: RunContext, approval: Approval, slug: str) -> ChildC
         other_child_paths=frozenset(
             path for other in contracts.values() for path in _paths(other)
         ),
+        own_paths=_added(context, slug),
     )
     declared = allowed_changes(WriteStep.TESTS, files.draft, contract).paths
     return ChildContract(
@@ -101,6 +102,19 @@ def approved_child(context: RunContext, approval: Approval, slug: str) -> ChildC
         },
         comparison=comparison,
         test_files=declared | new_test_files(contract, comparison),
+    )
+
+
+def _added(context: RunContext, slug: str) -> frozenset[str]:
+    """Return the files that the commits of a child added."""
+    # Not above, because that module needs this one.
+    from maid_runner.orchestration.child_commit import child_commits
+
+    words = "diff-tree --no-commit-id --name-only --no-renames --diff-filter=A -r -z"
+    return frozenset(
+        path
+        for commit in child_commits(context.owner.store, context.owner.run_id, slug)
+        for path in git_paths(run_git(context.workspace.path, *words.split(), commit))
     )
 
 

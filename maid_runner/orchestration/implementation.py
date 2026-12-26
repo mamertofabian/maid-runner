@@ -168,6 +168,16 @@ def gates_passed(context: RunContext, slug: str) -> bool:
     return record.passed != "" and record.passed == files_digest(context)
 
 
+def failed_run_gate(context: RunContext, base: str) -> str | None:
+    """Run the gates for everything since ``base``, and return the first failure.
+
+    They judge all manifests, and nothing comes from a cache. Raises RunBlockedError if
+    one could not judge, and RunStoppedError.
+    """
+    everything = (("validate", "--mode", "implementation", "--quiet"),)
+    return _first_failure(context, base, everything, "--no-cache")
+
+
 def verify_afresh(context: RunContext) -> str | None:
     """Run the verify that fits the change again, without any cache.
 
@@ -268,28 +278,41 @@ def _ask_implementer(
 
 
 def _failed_gate(context: RunContext, child: ChildContract) -> str | None:
-    """Run the gates, cheapest first, and return what the first failure printed."""
+    manifest = child.comparison.promoted_path
+    own = (
+        ("validate", manifest, "--mode", "implementation", "--quiet"),
+        ("test", "--manifest", manifest),
+    )
+    base = run_git(context.workspace.path, "rev-parse", "HEAD").decode().strip()
+    return _first_failure(context, base, own)
+
+
+def _first_failure(
+    context: RunContext, base: str, own: tuple[tuple[str, ...], ...], *options: str
+) -> str | None:
+    """Run the gates, cheapest first, and return what the first failure printed.
+
+    ``own`` are those before the verify of everything since ``base``, which gets the
+    ``options``.
+    """
     for command in context.driver.checks:
         name = shlex.join(command)
         result, output = run_command(context, f"check {name}", command)
         if not result.passed:
             return _shown(name, output)
-    manifest = child.comparison.promoted_path
-    for arguments in (
-        ("validate", manifest, "--mode", "implementation", "--quiet"),
-        ("test", "--manifest", manifest),
-    ):
+    for arguments in own:
         if failed := _failed_maid(context, maid_command(context.driver, *arguments)):
             return failed
-    base = run_git(context.workspace.path, "rev-parse", "HEAD").decode().strip()
-    if failed := _failed_verify(context, _recommended(context, base)):
+    verify = (*_recommended(context, base), *options)
+    if failed := _failed_verify(context, verify):
         return failed
     # Verify runs only the tests of the changed manifests.
     if failed := _failed_maid(context, maid_command(context.driver, "test")):
         return failed
-    installed = maid_command(replace(context.driver, maid=("maid",)), *_handoff(base))
+    words = (*_handoff(base), *options)
+    installed = maid_command(replace(context.driver, maid=("maid",)), *words)
     if (
-        installed != maid_command(context.driver, *_handoff(base))
+        installed != maid_command(context.driver, *words)
         and (context.workspace.path / "maid_runner/__init__.py").is_file()
     ):
         # The gates above ran the version of MAID Runner that is being changed.

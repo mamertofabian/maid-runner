@@ -1,0 +1,433 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Check a whole run after its last child, and reopen a child that needs work
+type: feature
+created: '2026-12-26T06:09:21Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - review
+description: |
+  Child 136-16 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by the text after "One
+  child, step by step" and by the conditions of ready in docs/plans/orchestrated-maid-runs.md. 136-16a settles findings about
+  the tests of committed code and lost proofs. 136-16b changes the contract of a committed child. 136-17 writes the report.
+
+  check_run follows the last child. Everything is committed then, so all it says is about one commit.
+  1. The epic is marked as consumed in a commit of its own, as the older epics of this project are. This never stops the run.
+  2. The gates run for everything since the base commit: project checks, maid validate for all manifests, the recommended
+     verify without a cache, maid test, and for MAID Runner itself the installed version.
+  3. A fresh reviewer reads the whole change, the goal, all criteria with their tests, and what is out of scope.
+  4. The run is ready if no child is open, nothing is uncommitted, every promoted manifest is as approved with a completed
+     Outcome, no draft is left, and every criterion has a test that still exists or was accepted without one.
+
+  A blocking finding reopens the child that the reviewer names, or the last one if it names none. A failed gate reopens the
+  last child, because nobody knows whose fault it is and the last one has seen everything. The findings are stored first, and
+  reopen_child then takes the Outcome back and gives them to whoever acts on them, once. next_child names a reopened child
+  until it has one more commit. The gates, the review and the Outcome of the child repeat as before its first commit.
+
+  Checks that reopen a child count as rounds, and the limit of review rounds holds for them. Feedback of the person grants new
+  rounds. The implementers of the reopened children read it, and so does the next reviewer of the run.
+
+  Changes and gates that leave files, or a branch that moved during the gates, block with environment, because no child would
+  own them. A condition that does not hold blocks with evidence_unavailable and names it.
+
+  The comparison of a contract treats the files that a child added in its commits as its own new files, as before the commit.
+  Otherwise the tests that its author had declared would count as a change that needs a new approval.
+
+  This manifest takes over the test files of 136-15 and 136-15a. The end of a run and its last session changed there.
+
+  Limits. A finding about a test or a contract is given to its author as during the first round. If no failing test is
+  possible for committed code, the run blocks with evidence_unavailable until 136-16a. Whether a test still exists is a search
+  for its name in the file. That it passes is what maid test says.
+temptations:
+- risk: Mark the run ready when the last child is committed, because each child passed its gates.
+  instead: Judge the whole run on its last commit, and store which commit that was.
+- risk: Give a failed gate or an unnamed finding to nobody, or drop it.
+  instead: Reopen the last child, and let the limit end it.
+- risk: Tell the reviewer what earlier reviews found, so that it is faster.
+  instead: Give it the facts of the change only. It must judge afresh.
+- risk: Edit the files of a committed child outside of its steps.
+  instead: Reopen it, so that its gates, its review, its Outcome and its commit repeat.
+replaces_test_pins:
+- owner: 136-15-work-on-the-children
+  path: tests/orchestration/test_child_queue.py
+- owner: 136-15a-resume-the-work-on-children
+  path: tests/orchestration/test_resume_work.py
+files:
+  create:
+  - path: tests/orchestration/test_whole_run.py
+    artifacts:
+    - kind: test_function
+      name: test_run_is_ready_after_its_gates_and_a_fresh_review
+    - kind: test_function
+      name: test_reviewer_gets_the_whole_change_and_no_history
+    - kind: test_function
+      name: test_ready_run_shows_how_to_look_at_it_and_merge_it
+    - kind: test_function
+      name: test_check_needs_a_running_run_with_finished_children
+    - kind: test_function
+      name: test_new_run_has_an_empty_record
+    - kind: test_function
+      name: test_prompt_marks_foreign_text_and_empty_lists
+    - kind: test_function
+      name: test_gates_of_a_run_stop_at_the_first_failure
+    - kind: test_function
+      name: test_finding_reopens_the_child_that_it_names
+    - kind: test_function
+      name: test_files_of_a_committed_child_stay_its_own
+    - kind: test_function
+      name: test_reopened_children_keep_the_order_of_the_plan
+    - kind: test_function
+      name: test_finding_without_a_known_child_is_not_lost
+    - kind: test_function
+      name: test_findings_about_tests_and_contracts_go_to_their_authors
+    - kind: test_function
+      name: test_failing_gate_reopens_the_last_child
+    - kind: test_function
+      name: test_repeated_reopening_ends_at_the_limit
+    - kind: test_function
+      name: test_feedback_before_the_review_goes_to_the_next_reviewer
+    - kind: test_function
+      name: test_answer_needs_a_text
+    - kind: test_function
+      name: test_file_that_no_child_made_blocks_the_check
+    - kind: test_function
+      name: test_gate_that_changes_files_judged_nothing
+    - kind: test_function
+      name: test_gate_that_could_not_judge_blocks
+    - kind: test_function
+      name: test_condition_that_does_not_hold_prevents_ready
+    - kind: test_function
+      name: test_draft_that_is_back_prevents_ready
+    - kind: test_function
+      name: test_accepted_criterion_needs_no_test
+    - kind: test_function
+      name: test_stop_before_the_review_keeps_the_gates
+    - kind: test_function
+      name: test_new_commit_needs_new_gates_and_a_new_review
+    - kind: test_function
+      name: test_review_of_an_earlier_commit_does_not_count
+    - kind: test_function
+      name: test_branch_that_moves_during_the_gates_blocks
+    - kind: test_function
+      name: test_reviewer_reads_what_the_person_said_to_a_reopened_child
+    - kind: test_function
+      name: test_killed_driver_gives_the_findings_once
+    - kind: test_function
+      name: test_reopening_twice_changes_nothing
+    - kind: test_function
+      name: test_reopened_child_gets_all_attempts_for_its_outcome
+    - kind: test_function
+      name: test_corrupt_record_is_an_error
+    - kind: test_function
+      name: test_epic_is_marked_as_consumed_before_the_check
+    - kind: test_function
+      name: test_refused_commit_of_the_epic_does_not_stop_the_run
+    - kind: test_function
+      name: test_epic_that_cannot_be_marked_does_not_stop_the_run
+    - kind: test_function
+      name: test_epic_is_not_marked_while_other_files_are_changed
+    - kind: test_function
+      name: test_epic_stays_without_the_permission_to_commit
+    - kind: test_function
+      name: test_killed_commit_of_the_epic_is_made_once
+  - path: maid_runner/orchestration/whole_run.py
+    artifacts:
+    - kind: class
+      name: ReopenedChild
+      description: A committed child that needs more work.
+    - kind: attribute
+      name: slug
+      of: ReopenedChild
+      type: str
+      description: The child.
+    - kind: attribute
+      name: commits
+      of: ReopenedChild
+      type: int
+      description: How many commits it had. It is finished again with more.
+    - kind: attribute
+      name: problems
+      of: ReopenedChild
+      type: str
+      description: What its implementer must do.
+    - kind: attribute
+      name: test_claim
+      of: ReopenedChild
+      type: str
+      description: What its test author must do.
+    - kind: attribute
+      name: gap
+      of: ReopenedChild
+      type: str
+      description: What the planner must settle.
+    - kind: attribute
+      name: told
+      of: ReopenedChild
+      type: bool
+      description: Whether they know it.
+    - kind: class
+      name: RunCheckRecord
+      description: How far the check of the whole run is.
+    - kind: attribute
+      name: passed
+      of: RunCheckRecord
+      type: str
+      description: The commit that passed every gate.
+    - kind: attribute
+      name: reviewed
+      of: RunCheckRecord
+      type: str
+      description: Identifies the commit and the feedback that a review covered.
+    - kind: attribute
+      name: rounds
+      of: RunCheckRecord
+      type: int
+      description: Checks that reopened a child since the person said something.
+    - kind: attribute
+      name: problems
+      of: RunCheckRecord
+      type: str
+      description: The findings of the last check.
+    - kind: attribute
+      name: given_up
+      of: RunCheckRecord
+      type: BlockReason | None
+      description: Why only the person lets the work go on.
+    - kind: attribute
+      name: remarks
+      of: RunCheckRecord
+      type: tuple[str, ...]
+      description: All other findings, for the report.
+    - kind: attribute
+      name: feedback
+      of: RunCheckRecord
+      type: tuple[str, ...]
+      description: What the person said.
+    - kind: attribute
+      name: reopened
+      of: RunCheckRecord
+      type: tuple[ReopenedChild, ...]
+      description: The children that the last check reopened.
+    - kind: attribute
+      name: epic
+      of: RunCheckRecord
+      type: str
+      description: What became of the epic.
+    - kind: function
+      name: load_run_check
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      returns: RunCheckRecord
+      description: The stored record, or a new one. RunStoreError if it cannot be read.
+    - kind: function
+      name: reopened_child
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: ReopenedChild | None
+      description: Why a committed child needs more work.
+    - kind: function
+      name: reopen_child
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: None
+      description: Gives the findings to whoever must act on them, once.
+    - kind: function
+      name: check_run
+      args:
+      - name: context
+        type: RunContext
+      returns: RunPosition
+      description: Judges everything since the base commit of the run.
+    - kind: function
+      name: answer_run_check
+      args:
+      - name: owner
+        type: RunOwner
+      - name: feedback
+        type: str
+      returns: None
+      description: Records what the person says about the whole run.
+  - path: maid_runner/orchestration/whole_run_prompts.py
+    artifacts:
+    - kind: attribute
+      name: RUN_REVIEW_SCHEMA
+      type: dict[str, Any]
+      description: The answer of the reviewer.
+    - kind: function
+      name: run_prompt
+      args:
+      - name: skills
+        type: str
+      - name: goal
+        type: str
+      - name: base
+        type: str
+      - name: manifests
+        type: Iterable[str]
+      - name: criteria
+        type: Iterable[str]
+      - name: out_of_scope
+        type: Iterable[str]
+      - name: changes
+        type: Iterable[str]
+      - name: gates
+        type: Iterable[str]
+      - name: system
+        type: str
+      - name: feedback
+        type: Iterable[str]
+      returns: str
+      description: The prompt of the review, without earlier reviews.
+  edit:
+  - path: maid_runner/orchestration/contract_comparison.py
+    artifacts:
+    - kind: attribute
+      name: own_paths
+      of: ChildContext
+      type: frozenset[str]
+      description: The files that the commits of this child added.
+  - path: maid_runner/orchestration/implementation.py
+    artifacts:
+    - kind: function
+      name: failed_run_gate
+      args:
+      - name: context
+        type: RunContext
+      - name: base
+        type: str
+      returns: str | None
+      description: Runs the gates for everything since base, and returns the first failure.
+  scope:
+  - path: maid_runner/orchestration/child_contract.py
+    reason: It finds the files that a child added. No signature changes.
+  - path: maid_runner/orchestration/child_queue.py
+    reason: A reopened child is next. No signature changes.
+  - path: maid_runner/orchestration/run_control.py
+    reason: The driver checks the run, and feedback reaches the check. No signature changes.
+  - path: maid_runner/orchestration/run_view.py
+    reason: The status shows reopened children and what to do when ready. No signature changes.
+  - path: maid_runner/cli/commands/run.py
+    reason: The exit code of a finished run.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/test_child_queue.py
+  - tests/orchestration/test_resume_work.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_commit.py
+  - maid_runner/orchestration/child_outcome.py
+  - maid_runner/orchestration/code_review.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/planning_prompts.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_whole_run.py -q
+- uv run python -m pytest tests/orchestration/test_child_queue.py -q
+- uv run python -m pytest tests/orchestration/test_resume_work.py -q
+- uv run maid validate manifests/136-16-check-the-whole-run.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T09:25:49Z'
+  summary: 'After the last child the driver checks the whole run on one commit: the gates, a fresh review of the whole change and the conditions of ready. A finding reopens the child that it belongs to.'
+  rationale: Everything is committed when the check starts, so each result says something about exactly one commit. A failed gate reopens the last child, because nobody knows whose fault it is and the last one has seen everything.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: state-machine
+    summary: Reopening finished work is safe when the finding is stored before anything is taken back, and is given to the worker once.
+    tags:
+    - orchestration
+    - review
+    paths:
+    - maid_runner/orchestration/whole_run.py
+  - lesson_type: maid-workflow
+    summary: maid manifest promote gives each red command 300 seconds and has no option for it. Slow tests need one command for each file.
+    tags:
+    - orchestration
+    - promotion
+    paths:
+    - maid_runner/orchestration/whole_run.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: 'The first review found that 136-15a also pinned a test file that changes here, because its manifest named the file under files.read. That manifest was corrected before it landed. Of the smaller findings, five were corrected here: the name of a manifest instead of a child, an epic that is gone or has no mark, feedback to a reopened child that the next reviewer did not read, and two missing tests.'
+  - source: implementation_review
+    severity: ready
+    summary: The second review found nothing blocking. All planted defects are caught, except one that removes a second, redundant safety call.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: a kill between the round limit and the block allows one more round, a reopened child keeps its used review rounds, and the hint for evidence_unavailable does not say that the person must repair the condition with a commit.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_whole_run.py
+    - -q;
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_child_queue.py
+    - -q;
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_resume_work.py
+    - -q
+    status: passed
+    summary: 43 passed in the tests of this child. Red evidence at lock revision 2 is 43 failed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

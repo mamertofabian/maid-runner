@@ -42,18 +42,20 @@ from maid_runner.orchestration.locked_tests import (
 from maid_runner.orchestration.run_model import RunPosition, RunState
 from maid_runner.orchestration.run_session import RunContext, stop_if_asked
 from maid_runner.orchestration.run_store import RunStore
+from maid_runner.orchestration.whole_run import reopen_child, reopened_child
 
 
 def next_child(store: RunStore, run_id: str) -> str | None:
-    """Return the first child of the approved plan that has no commit, or None.
+    """Return the first child of the approved plan that is not finished, or None.
 
+    It has no commit yet, or the check of the whole run reopened it since.
     Raises ApprovalInvalidError if no approval is current.
     """
     approval = current_approval(store, run_id)
     if approval is None:
         raise ApprovalInvalidError("there is no current approval")
     for child in approval.plan.children:
-        if not child_commits(store, run_id, child.slug):
+        if not _is_finished(store, run_id, child.slug):
             return child.slug
     return None
 
@@ -71,7 +73,7 @@ def work_on_child(context: RunContext, slug: str) -> RunPosition:
         position = owner.store.load(owner.run_id).position
         if position.state is not RunState.RUNNING:
             return position
-        if child_commits(owner.store, owner.run_id, slug):
+        if _is_finished(owner.store, owner.run_id, slug):
             return position
         stop_if_asked(context)
         _do_next_step(context, slug)
@@ -104,8 +106,14 @@ def tell_child(context: RunContext, slug: str, feedback: str) -> None:
         grant_ends(owner, slug)
 
 
+def _is_finished(store: RunStore, run_id: str, slug: str) -> bool:
+    committed = child_commits(store, run_id, slug)
+    return bool(committed) and reopened_child(store, run_id, slug) is None
+
+
 def _do_next_step(context: RunContext, slug: str) -> None:
     store, run_id = context.owner.store, context.owner.run_id
+    reopen_child(context, slug)
     if settle_contract(context, slug):
         return
     if load_hardening(store, run_id, slug).created is None:

@@ -397,8 +397,12 @@ Gates run as subprocesses in the run worktree and its own environment, so a chan
 MAID Runner itself is checked by the changed code.
 
 After the last child the driver repeats step 8 for the whole run from its base
-commit, and a fresh reviewer examines the combined change against the `RunPlan`.
-A blocking finding reopens the child that owns the affected files:
+commit, without a cache and for all manifests, and a fresh reviewer examines the
+combined change against the `RunPlan`. Before that it marks the epic as consumed, in a
+commit of its own. The run does not depend on that mark: without the permission to commit,
+or if a hook refuses, the epic stays as it is. A failed gate reopens the last child. Its
+number of rounds counts like that of the review, and reviewing starts again after every new
+commit. A blocking finding reopens the child that owns the affected files:
 
 - No contract or test change: implementer, then steps 8 to 12, as a new commit.
 - New or changed test that fails on the committed code: revise the lock before the fix,
@@ -655,7 +659,6 @@ the smaller ones.
 
 | Point | Child |
 |---|---|
-| Mark the epic of a run as consumed when the run is ready | 136-16 |
 | Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |
 
 One real task was planned with live Claude sessions on 2026-12-25: two sessions, about one

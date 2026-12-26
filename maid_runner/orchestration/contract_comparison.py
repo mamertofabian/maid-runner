@@ -106,7 +106,8 @@ class ChildContext:
 
     ``promoted_created`` is the ``created`` value that the driver read directly
     after it promoted the child. It is None before promotion, and also when the
-    approved copy itself was taken after promotion.
+    approved copy itself was taken after promotion. ``base_paths`` are the files of the
+    last commit, and ``own_paths`` those that this child has added to them.
     """
 
     draft_path: str
@@ -115,6 +116,7 @@ class ChildContext:
     base_paths: frozenset[str]
     other_child_paths: frozenset[str]
     driver_outcome: Mapping[str, Any] | None = None
+    own_paths: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -192,7 +194,7 @@ def unapproved_test_edits(
     }
     scoped = _declared_paths(contract, "scope")
     declared = edited | scoped | _declared_paths(contract, "create")
-    existing = _folded(context.base_paths | context.other_child_paths)
+    existing = _existing(context)
     found = []
     for path in sorted(set(changed_paths)):
         parts = PurePosixPath(path.replace("\\", "/")).parts
@@ -318,9 +320,14 @@ def _is_own_new_test(path: str, context: ChildContext) -> bool:
         and not any(
             part.startswith(".") or part.lower() in _TOOL_DIRECTORIES for part in parts
         )
-        and path.casefold()
-        not in _folded(context.base_paths | context.other_child_paths)
+        and path.casefold() not in _existing(context)
     )
+
+
+def _existing(context: ChildContext) -> set[str]:
+    """Files that are not the child's own, also after it was committed."""
+    earlier = context.base_paths - context.own_paths
+    return _folded(earlier | context.other_child_paths)
 
 
 def _is_known_test_command(

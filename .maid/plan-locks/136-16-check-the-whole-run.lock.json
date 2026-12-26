@@ -1,0 +1,823 @@
+{
+  "manifest_path": "manifests/136-16-check-the-whole-run.manifest.yaml",
+  "manifest_hash": "sha256-contract:a8c0ee65b93780a05eccfb22480f64a69562e454120b2cc2930b157e8ad4114d",
+  "test_hashes": {
+    "tests/orchestration/test_child_queue.py": "sha256-pyast:v2:b9030f6eb8ca86fabf11151c3d0b61ad5bc4b6d7dbf2f5c771961fdbcd0ec8bb",
+    "tests/orchestration/test_resume_work.py": "sha256-pyast:v2:597c027f358c62cab33ad829178efbced27f0bf604433924931b8c7eaef42544",
+    "tests/orchestration/test_whole_run.py": "sha256-pyast:v2:9730127cb796cae5dcf0dbb0b77937a97a001a5ba1efea32ebf84794ada0db20"
+  },
+  "created_at": "2026-12-26T06:03:52.546044+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a530be3d480a2e3048d9738c4f2f33a9863d02f26ec65d77876f8b7661ae96e7",
+      "prior_test_hashes": {
+        "tests/orchestration/test_child_queue.py": "sha256-pyast:v2:b9030f6eb8ca86fabf11151c3d0b61ad5bc4b6d7dbf2f5c771961fdbcd0ec8bb",
+        "tests/orchestration/test_resume_work.py": "sha256-pyast:v2:597c027f358c62cab33ad829178efbced27f0bf604433924931b8c7eaef42544",
+        "tests/orchestration/test_whole_run.py": "sha256-pyast:v2:9730127cb796cae5dcf0dbb0b77937a97a001a5ba1efea32ebf84794ada0db20"
+      },
+      "revised_at": "2026-12-26T06:09:21.869231+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-16-check-the-whole-run.manifest.yaml -> manifests/136-16-check-the-whole-run.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-16-check-the-whole-run.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-16-check-the-whole-run.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T06:14:47.598874+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_whole_run.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_whole_run.py::test_accepted_criterion_needs_no_test\nFAILED tests/orchestration/test_whole_run.py::test_stop_before_the_review_keeps_the_gates\nFAILED tests/orchestration/test_whole_run.py::test_new_commit_needs_new_gates_and_a_new_review\nFAILED tests/orchestration/test_whole_run.py::test_review_of_an_earlier_commit_does_not_count\nFAILED tests/orchestration/test_whole_run.py::test_branch_that_moves_during_the_gates_blocks\nFAILED tests/orchestration/test_whole_run.py::test_reviewer_reads_what_the_person_said_to_a_reopened_child\nFAILED tests/orchestration/test_whole_run.py::test_killed_driver_gives_the_findings_once[take_back_outcome]\nFAILED tests/orchestration/test_whole_run.py::test_killed_driver_gives_the_findings_once[return_findings]\nFAILED tests/orchestration/test_whole_run.py::test_reopening_twice_changes_nothing\nFAILED tests/orchestration/test_whole_run.py::test_reopened_child_gets_all_attempts_for_its_outcome\nFAILED tests/orchestration/test_whole_run.py::test_corrupt_record_is_an_error\nFAILED tests/orchestration/test_whole_run.py::test_epic_is_marked_as_consumed_before_the_check\nFAILED tests/orchestration/test_whole_run.py::test_refused_commit_of_the_epic_does_not_stop_the_run\nFAILED tests/orchestration/test_whole_run.py::test_epic_that_cannot_be_marked_does_not_stop_the_run[gone]\nFAILED tests/orchestration/test_whole_run.py::test_epic_that_cannot_be_marked_does_not_stop_the_run[unknown]\nFAILED tests/orchestration/test_whole_run.py::test_epic_is_not_marked_while_other_files_are_changed\nFAILED tests/orchestration/test_whole_run.py::test_epic_stays_without_the_permission_to_commit\nFAILED tests/orchestration/test_whole_run.py::test_killed_commit_of_the_epic_is_made_once[False]\nFAILED tests/orchestration/test_whole_run.py::test_killed_commit_of_the_epic_is_made_once[True]\n43 failed in 169.03s (0:02:49)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_child_queue.py -q",
+        "exit_code": 1,
+        "output_tail": "E         \nE         At index 0 diff: {'slug': 'add-limit', 'commits': ['56d7babd99ed20371a4b211887547ab078d89b79'], 'begun': True} != {'slug': 'add-limit', 'commits': ['56d7babd99ed20371a4b211887547ab078d89b79'], 'begun': True, 'reopened': False}\nE         Use -v to get more diff\n\n/home/mamertofabian/.local/share/epic-136/c16/tests/orchestration/test_child_queue.py:590: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_child_queue.py::test_two_children_are_finished_without_the_person\nFAILED tests/orchestration/test_child_queue.py::test_children_wait_until_the_start_is_wanted\nFAILED tests/orchestration/test_child_queue.py::test_hook_that_refuses_a_commit_returns_the_child_to_work\nFAILED tests/orchestration/test_child_queue.py::test_every_commit_waits_for_the_person_without_permission\nFAILED tests/orchestration/test_child_queue.py::test_criterion_without_a_test_waits_and_then_goes_on\nFAILED tests/orchestration/test_child_queue.py::test_gap_is_settled_by_the_planner_and_the_person[test author]\nFAILED tests/orchestration/test_child_queue.py::test_gap_is_settled_by_the_planner_and_the_person[implementer]\nFAILED tests/orchestration/test_child_queue.py::test_withdrawn_change_goes_on_without_the_person\nFAILED tests/orchestration/test_child_queue.py::test_commit_that_git_refuses_blocks_the_run\nFAILED tests/orchestration/test_child_queue.py::test_stop_during_the_last_verify_repeats_only_that\nFAILED tests/orchestration/test_child_queue.py::test_approve_starts_the_work_in_the_same_terminal\nFAILED tests/orchestration/test_child_queue.py::test_approve_without_a_start_leaves_the_work_to_resume\nFAILED tests/orchestration/test_child_queue.py::test_status_shows_how_far_the_children_are\n13 failed, 19 passed in 83.89s (0:01:23)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_resume_work.py -q",
+        "exit_code": 1,
+        "output_tail": ">       assert approved.work(*rest) == END and _done(approved)\nE       AssertionError: assert ('running' == 'ready'\nE         \nE         - ready\nE         + running)\n\n/home/mamertofabian/.local/share/epic-136/c16/tests/orchestration/test_resume_work.py:304: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_resume_work.py::test_feedback_goes_to_the_test_author_before_the_lock\nFAILED tests/orchestration/test_resume_work.py::test_feedback_goes_to_the_implementer_after_failed_gates\nFAILED tests/orchestration/test_resume_work.py::test_feedback_about_a_review_grants_new_rounds\nFAILED tests/orchestration/test_resume_work.py::test_feedback_after_too_many_failed_ends_lets_the_child_end\nFAILED tests/orchestration/test_resume_work.py::test_feedback_to_a_stopped_run_reopens_a_finished_child\nFAILED tests/orchestration/test_resume_work.py::test_feedback_during_a_changed_contract_goes_to_the_planner\nFAILED tests/orchestration/test_resume_work.py::test_feedback_without_a_child_is_refused\nFAILED tests/orchestration/test_resume_work.py::test_higher_limit_continues_the_work_and_is_approved\nFAILED tests/orchestration/test_resume_work.py::test_forbidden_change_must_be_gone\nFAILED tests/orchestration/test_resume_work.py::test_commit_is_tried_again_once_nothing_is_staged\nFAILED tests/orchestration/test_resume_work.py::test_agent_that_was_away_is_asked_again\n11 failed, 6 passed in 66.67s (0:01:06)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-16-check-the-whole-run.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "136-15-work-on-the-children",
+      "path": "tests/orchestration/test_child_queue.py",
+      "predecessor_hash": "sha256-pyast:v2:ceaed9842397b62d431609a6c38d48a00f821f091a2b23bf8b342813d5167842",
+      "replacement_hash": "sha256-pyast:v2:b9030f6eb8ca86fabf11151c3d0b61ad5bc4b6d7dbf2f5c771961fdbcd0ec8bb"
+    },
+    {
+      "owner": "136-15a-resume-the-work-on-children",
+      "path": "tests/orchestration/test_resume_work.py",
+      "predecessor_hash": "sha256-pyast:v2:dbf3af2a0a6876bce244bbe11171d1ed53faacca4db82c38358153a59e68191a",
+      "replacement_hash": "sha256-pyast:v2:597c027f358c62cab33ad829178efbced27f0bf604433924931b8c7eaef42544"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.own_paths",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.own_paths:kind=attribute",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.own_paths:of=ChildContext",
+      "maid_runner/orchestration/contract_comparison.py:attribute:ChildContext.own_paths:type=frozenset[str]",
+      "maid_runner/orchestration/implementation.py:function:failed_run_gate",
+      "maid_runner/orchestration/implementation.py:function:failed_run_gate:arg=base:type=str:default=None",
+      "maid_runner/orchestration/implementation.py:function:failed_run_gate:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/implementation.py:function:failed_run_gate:kind=function",
+      "maid_runner/orchestration/implementation.py:function:failed_run_gate:returns=str | None",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.commits",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.commits:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.commits:of=ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.commits:type=int",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.gap",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.gap:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.gap:of=ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.gap:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.problems",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.problems:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.problems:of=ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.problems:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.slug",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.slug:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.slug:of=ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.slug:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.test_claim",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.test_claim:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.test_claim:of=ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.test_claim:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.told",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.told:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.told:of=ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:attribute:ReopenedChild.told:type=bool",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.epic",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.epic:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.epic:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.epic:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.feedback",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.feedback:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.feedback:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.feedback:type=tuple[str, ...]",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.given_up",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.given_up:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.passed",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.passed:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.passed:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.passed:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.problems",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.problems:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.problems:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.problems:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.remarks",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.remarks:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.remarks:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.remarks:type=tuple[str, ...]",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reopened",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reopened:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reopened:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reopened:type=tuple[ReopenedChild, ...]",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reviewed",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reviewed:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reviewed:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.reviewed:type=str",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.rounds",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.rounds:kind=attribute",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.rounds:of=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:attribute:RunCheckRecord.rounds:type=int",
+      "maid_runner/orchestration/whole_run.py:class:ReopenedChild",
+      "maid_runner/orchestration/whole_run.py:class:ReopenedChild:kind=class",
+      "maid_runner/orchestration/whole_run.py:class:RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:class:RunCheckRecord:kind=class",
+      "maid_runner/orchestration/whole_run.py:function:answer_run_check",
+      "maid_runner/orchestration/whole_run.py:function:answer_run_check:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/whole_run.py:function:answer_run_check:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/whole_run.py:function:answer_run_check:kind=function",
+      "maid_runner/orchestration/whole_run.py:function:answer_run_check:returns=None",
+      "maid_runner/orchestration/whole_run.py:function:check_run",
+      "maid_runner/orchestration/whole_run.py:function:check_run:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/whole_run.py:function:check_run:kind=function",
+      "maid_runner/orchestration/whole_run.py:function:check_run:returns=RunPosition",
+      "maid_runner/orchestration/whole_run.py:function:load_run_check",
+      "maid_runner/orchestration/whole_run.py:function:load_run_check:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/whole_run.py:function:load_run_check:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/whole_run.py:function:load_run_check:kind=function",
+      "maid_runner/orchestration/whole_run.py:function:load_run_check:returns=RunCheckRecord",
+      "maid_runner/orchestration/whole_run.py:function:reopen_child",
+      "maid_runner/orchestration/whole_run.py:function:reopen_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/whole_run.py:function:reopen_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/whole_run.py:function:reopen_child:kind=function",
+      "maid_runner/orchestration/whole_run.py:function:reopen_child:returns=None",
+      "maid_runner/orchestration/whole_run.py:function:reopened_child",
+      "maid_runner/orchestration/whole_run.py:function:reopened_child:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/whole_run.py:function:reopened_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/whole_run.py:function:reopened_child:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/whole_run.py:function:reopened_child:kind=function",
+      "maid_runner/orchestration/whole_run.py:function:reopened_child:returns=ReopenedChild | None",
+      "maid_runner/orchestration/whole_run_prompts.py:attribute:RUN_REVIEW_SCHEMA",
+      "maid_runner/orchestration/whole_run_prompts.py:attribute:RUN_REVIEW_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/whole_run_prompts.py:attribute:RUN_REVIEW_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=base:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=changes:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=criteria:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=gates:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=goal:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=manifests:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=out_of_scope:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=system:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:kind=function",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:returns=str",
+      "tests/orchestration/test_whole_run.py:test_accepted_criterion_needs_no_test",
+      "tests/orchestration/test_whole_run.py:test_accepted_criterion_needs_no_test:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_answer_needs_a_text",
+      "tests/orchestration/test_whole_run.py:test_answer_needs_a_text:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_branch_that_moves_during_the_gates_blocks",
+      "tests/orchestration/test_whole_run.py:test_branch_that_moves_during_the_gates_blocks:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_check_needs_a_running_run_with_finished_children",
+      "tests/orchestration/test_whole_run.py:test_check_needs_a_running_run_with_finished_children:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_condition_that_does_not_hold_prevents_ready",
+      "tests/orchestration/test_whole_run.py:test_condition_that_does_not_hold_prevents_ready:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_corrupt_record_is_an_error",
+      "tests/orchestration/test_whole_run.py:test_corrupt_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_draft_that_is_back_prevents_ready",
+      "tests/orchestration/test_whole_run.py:test_draft_that_is_back_prevents_ready:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_epic_is_marked_as_consumed_before_the_check",
+      "tests/orchestration/test_whole_run.py:test_epic_is_marked_as_consumed_before_the_check:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_epic_is_not_marked_while_other_files_are_changed",
+      "tests/orchestration/test_whole_run.py:test_epic_is_not_marked_while_other_files_are_changed:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_epic_stays_without_the_permission_to_commit",
+      "tests/orchestration/test_whole_run.py:test_epic_stays_without_the_permission_to_commit:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_epic_that_cannot_be_marked_does_not_stop_the_run",
+      "tests/orchestration/test_whole_run.py:test_epic_that_cannot_be_marked_does_not_stop_the_run:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_failing_gate_reopens_the_last_child",
+      "tests/orchestration/test_whole_run.py:test_failing_gate_reopens_the_last_child:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_feedback_before_the_review_goes_to_the_next_reviewer",
+      "tests/orchestration/test_whole_run.py:test_feedback_before_the_review_goes_to_the_next_reviewer:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_file_that_no_child_made_blocks_the_check",
+      "tests/orchestration/test_whole_run.py:test_file_that_no_child_made_blocks_the_check:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_files_of_a_committed_child_stay_its_own",
+      "tests/orchestration/test_whole_run.py:test_files_of_a_committed_child_stay_its_own:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_finding_reopens_the_child_that_it_names",
+      "tests/orchestration/test_whole_run.py:test_finding_reopens_the_child_that_it_names:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_finding_without_a_known_child_is_not_lost",
+      "tests/orchestration/test_whole_run.py:test_finding_without_a_known_child_is_not_lost:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_findings_about_tests_and_contracts_go_to_their_authors",
+      "tests/orchestration/test_whole_run.py:test_findings_about_tests_and_contracts_go_to_their_authors:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_gate_that_changes_files_judged_nothing",
+      "tests/orchestration/test_whole_run.py:test_gate_that_changes_files_judged_nothing:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_gate_that_could_not_judge_blocks",
+      "tests/orchestration/test_whole_run.py:test_gate_that_could_not_judge_blocks:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_gates_of_a_run_stop_at_the_first_failure",
+      "tests/orchestration/test_whole_run.py:test_gates_of_a_run_stop_at_the_first_failure:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_killed_commit_of_the_epic_is_made_once",
+      "tests/orchestration/test_whole_run.py:test_killed_commit_of_the_epic_is_made_once:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_killed_driver_gives_the_findings_once",
+      "tests/orchestration/test_whole_run.py:test_killed_driver_gives_the_findings_once:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_new_commit_needs_new_gates_and_a_new_review",
+      "tests/orchestration/test_whole_run.py:test_new_commit_needs_new_gates_and_a_new_review:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_new_run_has_an_empty_record",
+      "tests/orchestration/test_whole_run.py:test_new_run_has_an_empty_record:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_prompt_marks_foreign_text_and_empty_lists",
+      "tests/orchestration/test_whole_run.py:test_prompt_marks_foreign_text_and_empty_lists:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_ready_run_shows_how_to_look_at_it_and_merge_it",
+      "tests/orchestration/test_whole_run.py:test_ready_run_shows_how_to_look_at_it_and_merge_it:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_refused_commit_of_the_epic_does_not_stop_the_run",
+      "tests/orchestration/test_whole_run.py:test_refused_commit_of_the_epic_does_not_stop_the_run:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_reopened_child_gets_all_attempts_for_its_outcome",
+      "tests/orchestration/test_whole_run.py:test_reopened_child_gets_all_attempts_for_its_outcome:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_reopened_children_keep_the_order_of_the_plan",
+      "tests/orchestration/test_whole_run.py:test_reopened_children_keep_the_order_of_the_plan:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_reopening_twice_changes_nothing",
+      "tests/orchestration/test_whole_run.py:test_reopening_twice_changes_nothing:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_repeated_reopening_ends_at_the_limit",
+      "tests/orchestration/test_whole_run.py:test_repeated_reopening_ends_at_the_limit:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_review_of_an_earlier_commit_does_not_count",
+      "tests/orchestration/test_whole_run.py:test_review_of_an_earlier_commit_does_not_count:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_reviewer_gets_the_whole_change_and_no_history",
+      "tests/orchestration/test_whole_run.py:test_reviewer_gets_the_whole_change_and_no_history:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_reviewer_reads_what_the_person_said_to_a_reopened_child",
+      "tests/orchestration/test_whole_run.py:test_reviewer_reads_what_the_person_said_to_a_reopened_child:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_run_is_ready_after_its_gates_and_a_fresh_review",
+      "tests/orchestration/test_whole_run.py:test_run_is_ready_after_its_gates_and_a_fresh_review:kind=test_function",
+      "tests/orchestration/test_whole_run.py:test_stop_before_the_review_keeps_the_gates",
+      "tests/orchestration/test_whole_run.py:test_stop_before_the_review_keeps_the_gates:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/whole_run.py",
+        "maid_runner/orchestration/whole_run_prompts.py",
+        "tests/orchestration/test_whole_run.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/implementation.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/test_child_queue.py",
+        "tests/orchestration/test_resume_work.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/run.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_queue.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_whole_run.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_run_is_ready_after_its_gates_and_a_fresh_review"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_gets_the_whole_change_and_no_history"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ready_run_shows_how_to_look_at_it_and_merge_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_check_needs_a_running_run_with_finished_children"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_run_has_an_empty_record"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompt_marks_foreign_text_and_empty_lists"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gates_of_a_run_stop_at_the_first_failure"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finding_reopens_the_child_that_it_names"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_files_of_a_committed_child_stay_its_own"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reopened_children_keep_the_order_of_the_plan"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finding_without_a_known_child_is_not_lost"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_findings_about_tests_and_contracts_go_to_their_authors"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_gate_reopens_the_last_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repeated_reopening_ends_at_the_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_before_the_review_goes_to_the_next_reviewer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_needs_a_text"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_no_child_made_blocks_the_check"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_changes_files_judged_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gate_that_could_not_judge_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_condition_that_does_not_hold_prevents_ready"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_draft_that_is_back_prevents_ready"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_accepted_criterion_needs_no_test"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_before_the_review_keeps_the_gates"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_commit_needs_new_gates_and_a_new_review"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_review_of_an_earlier_commit_does_not_count"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_branch_that_moves_during_the_gates_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviewer_reads_what_the_person_said_to_a_reopened_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_driver_gives_the_findings_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reopening_twice_changes_nothing"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reopened_child_gets_all_attempts_for_its_outcome"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_corrupt_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_epic_is_marked_as_consumed_before_the_check"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_commit_of_the_epic_does_not_stop_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_epic_that_cannot_be_marked_does_not_stop_the_run"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_epic_is_not_marked_while_other_files_are_changed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_epic_stays_without_the_permission_to_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_commit_of_the_epic_is_made_once"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ReopenedChild",
+              "description": "A committed child that needs more work."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "description": "The child.",
+              "of": "ReopenedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "commits",
+              "description": "How many commits it had. It is finished again with more.",
+              "of": "ReopenedChild",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "What its implementer must do.",
+              "of": "ReopenedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "test_claim",
+              "description": "What its test author must do.",
+              "of": "ReopenedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "gap",
+              "description": "What the planner must settle.",
+              "of": "ReopenedChild",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "told",
+              "description": "Whether they know it.",
+              "of": "ReopenedChild",
+              "type": "bool"
+            },
+            {
+              "kind": "class",
+              "name": "RunCheckRecord",
+              "description": "How far the check of the whole run is."
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "description": "The commit that passed every gate.",
+              "of": "RunCheckRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "reviewed",
+              "description": "Identifies the commit and the feedback that a review covered.",
+              "of": "RunCheckRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "rounds",
+              "description": "Checks that reopened a child since the person said something.",
+              "of": "RunCheckRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "description": "The findings of the last check.",
+              "of": "RunCheckRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "description": "Why only the person lets the work go on.",
+              "of": "RunCheckRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "remarks",
+              "description": "All other findings, for the report.",
+              "of": "RunCheckRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "feedback",
+              "description": "What the person said.",
+              "of": "RunCheckRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "reopened",
+              "description": "The children that the last check reopened.",
+              "of": "RunCheckRecord",
+              "type": "tuple[ReopenedChild, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "epic",
+              "description": "What became of the epic.",
+              "of": "RunCheckRecord",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "load_run_check",
+              "description": "The stored record, or a new one. RunStoreError if it cannot be read.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunCheckRecord"
+            },
+            {
+              "kind": "function",
+              "name": "reopened_child",
+              "description": "Why a committed child needs more work.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "ReopenedChild | None"
+            },
+            {
+              "kind": "function",
+              "name": "reopen_child",
+              "description": "Gives the findings to whoever must act on them, once.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "check_run",
+              "description": "Judges everything since the base commit of the run.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "answer_run_check",
+              "description": "Records what the person says about the whole run.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "RUN_REVIEW_SCHEMA",
+              "description": "The answer of the reviewer.",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "run_prompt",
+              "description": "The prompt of the review, without earlier reviews.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "goal",
+                  "type": "str"
+                },
+                {
+                  "name": "base",
+                  "type": "str"
+                },
+                {
+                  "name": "manifests",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "out_of_scope",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "changes",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "gates",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "system",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/contract_comparison.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "own_paths",
+              "description": "The files that the commits of this child added.",
+              "of": "ChildContext",
+              "type": "frozenset[str]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/implementation.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "failed_run_gate",
+              "description": "Runs the gates for everything since base, and returns the first failure.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "base",
+                  "type": "str"
+                }
+              ],
+              "returns": "str | None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/test_child_queue.py",
+        "tests/orchestration/test_resume_work.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/code_review.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/child_contract.py",
+          "reason": "It finds the files that a child added. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/child_queue.py",
+          "reason": "A reopened child is next. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "The driver checks the run, and feedback reaches the check. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "The status shows reopened children and what to do when ready. No signature changes."
+        },
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "reason": "The exit code of a finished run."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "136-15-work-on-the-children",
+        "path": "tests/orchestration/test_child_queue.py"
+      },
+      {
+        "owner": "136-15a-resume-the-work-on-children",
+        "path": "tests/orchestration/test_resume_work.py"
+      }
+    ],
+    "test_files": [
+      "tests/orchestration/test_child_queue.py",
+      "tests/orchestration/test_resume_work.py",
+      "tests/orchestration/test_whole_run.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_whole_run.py -q",
+      "uv run python -m pytest tests/orchestration/test_child_queue.py -q",
+      "uv run python -m pytest tests/orchestration/test_resume_work.py -q",
+      "uv run maid validate manifests/136-16-check-the-whole-run.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

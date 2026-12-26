@@ -48,6 +48,7 @@ from maid_runner.orchestration.run_model import (
     StopReason,
     resume_condition,
 )
+from maid_runner.orchestration.whole_run import reopened_child
 from maid_runner.orchestration.run_store import (
     RunStore,
     RunStoreError,
@@ -502,7 +503,9 @@ def _progress(store: RunStore, run_id: str) -> list[dict[str, Any]]:
     for child in approval.plan.children if approval else ():
         commits = list(child_commits(store, run_id, child.slug))
         begun = bool(commits) or working
-        children.append({"slug": child.slug, "commits": commits, "begun": begun})
+        item = {"slug": child.slug, "commits": commits, "begun": begun}
+        item["reopened"] = reopened_child(store, run_id, child.slug) is not None
+        children.append(item)
         working = working and bool(commits)  # Only one child is in work.
     return children
 
@@ -523,6 +526,8 @@ def _children(run: Mapping[str, Any]) -> list[str]:
     for child in run["children"]:
         if child["commits"]:
             text = f"committed as {', '.join(child['commits'])}"
+            if child["reopened"]:
+                text += ", and in work again after the check of the whole run"
         else:
             text = "in work" if child["begun"] else "not begun"
         lines.append(f"{child['slug']}: {text}")
@@ -533,7 +538,10 @@ def _next_steps(
     run_id: str, data: Mapping[str, Any], block: BlockReason | None
 ) -> list[str]:
     state = RunState(data["state"])
-    if state in (RunState.READY, RunState.CANCELLED):
+    if state is RunState.READY:
+        change = f"{data['base_commit']}..{data['branch']}"
+        return [f"git log -p {change}", f"git merge {data['branch']}"]
+    if state is RunState.CANCELLED:
         return []
     cancel = f"maid run cancel {run_id}"
     if data["worktree"] is None or data["cancel_requested"]:
@@ -542,13 +550,6 @@ def _next_steps(
         return [f"wait, or {cancel}"]
     resume = f"maid run resume {run_id}"
     reject = f'maid run reject {run_id} --feedback "..."'
-    done = data["children"] and all(item["commits"] for item in data["children"])
-    if state is RunState.RUNNING and done:
-        return [
-            "The check of the whole run is not available yet. All children are committed "
-            f"on {data['branch']}. Check them there with maid verify --profile handoff "
-            f"--since {data['base_commit']}, and end the run with {cancel}."
-        ]
     if block is not None:
         needed = resume_condition(block)
         if needed is ResumeCondition.FEEDBACK_GIVEN:
