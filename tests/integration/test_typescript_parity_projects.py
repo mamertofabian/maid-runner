@@ -123,13 +123,15 @@ def test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly(tmp_pa
             [
                 sys.executable,
                 "-I",
+                # Knockout tests that run meanwhile watch the shared environment.
+                "-B",
                 "-c",
                 textwrap.dedent(
                     """
-            import runpy
+            import runpy, sys
             project=runpy.run_path("tools/semantic_parity.py")["typescript_parity_project"]
             try: project("maximum")
-            except ValueError: print("rejected")
+            except ValueError: print("rejected", sys.dont_write_bytecode)
         """
                 ),
             ],
@@ -139,7 +141,7 @@ def test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly(tmp_pa
             timeout=15,
         )
         assert (
-            result.returncode == 0 and result.stdout.strip() == "rejected"
+            result.returncode == 0 and result.stdout.strip() == "rejected True"
         ), result.stderr
 
 

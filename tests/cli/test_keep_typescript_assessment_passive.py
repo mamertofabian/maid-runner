@@ -163,7 +163,8 @@ def test_git_monitor_filter_and_diff_markers_stay_untouched(tmp_path):
     base = _commit(parent)
     _git(child, "config", "filter.impact.clean", "touch ../nested-ran; cat")
     _put(child, ".gitattributes", "*.ts filter=impact")
-    _put(child, "src/p.ts", "export function p(x:number):number{return 1000}")
+    # Of equal length, or Git may report the change without reading the file.
+    _put(child, "src/p.ts", "export function p(x:number):number{return 3}")
     nested = parent / "nested-ran"
     _git(parent, "diff", "--name-status")
     assert nested.exists()

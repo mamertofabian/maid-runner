@@ -176,8 +176,9 @@ class _Sampler:
     so shared pages count more than once.
     """
 
-    def __init__(self, exempt=()):
+    def __init__(self, exempt=(), launches=()):
         self.exempt = exempt
+        self.launches = launches
         self.workers = {}
         self.alive = {}
         self.tail = 0.0
@@ -215,10 +216,24 @@ class _Sampler:
         _require(self.workers and self.tail <= _TAIL, "unobserved-worker")
 
     def _retire(self, seen):
-        """Bound how long each finished worker ran after its last reading."""
+        """Bound how long each finished worker ran after its last reading.
+
+        This thread can notice the end late, while the main thread is busy. A
+        worker belongs to a launch that was running at its last reading, and it
+        had ended when that launch returned. Without such a launch, or while
+        one has not returned, the moment of noticing is the bound.
+        """
         now = time.monotonic()
         for pid in set(self.alive) - seen:
-            self.tail = max(self.tail, now - self.alive.pop(pid))
+            read = self.alive.pop(pid)
+            ends = [
+                now if row["ended"] is None else row["ended"]
+                for row in self.launches
+                if row["worker"]
+                and row["started"] <= read
+                and (row["ended"] is None or row["ended"] >= read)
+            ]
+            self.tail = max(self.tail, max(ends, default=now) - read)
 
     def _sample(self):
         total = 0
@@ -290,12 +305,13 @@ def _launches():
 
     def finish(*args, **kwargs):
         result = execute(*args, **kwargs)
-        rows[-1]["exit"] = result.exit_code
+        rows[-1].update(exit=result.exit_code, ended=time.monotonic())
         return result
 
     def observe(root, command, deadline, limit):
         worker = "--experimental-vm-modules" in command
         row = {"worker": worker, "limit": limit, "ok": False, "exit": None}
+        row.update(started=time.monotonic(), ended=None)
         rows.append(row)
         if worker:
             request, response = command[4:6]
@@ -578,7 +594,11 @@ def _verdict(evidence):
 
 def _trial(ctx, name, project, expected, condition, load=()):
     exempt = {p.pid for p in load}
-    with _launches() as launches, _capture() as seen, _Sampler(exempt) as sampler:
+    with (
+        _launches() as launches,
+        _capture() as seen,
+        _Sampler(exempt, launches) as sampler,
+    ):
         start = time.monotonic()
         evidence = project.check()
         elapsed = time.monotonic() - start

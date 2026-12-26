@@ -192,6 +192,48 @@ def _sha(value):
     )
 
 
+@contextlib.contextmanager
+def _starved_from(first, folder):
+    """Give the monitor one reading of each worker, starting with the given one.
+
+    A worker then runs on for one second, so that the reading is always older
+    than the limit of 0.25 seconds when the worker ends.
+    """
+    from tools import check_typescript_budgets as probe
+
+    _live()
+    linger, exe = folder / "linger.cjs", folder / "node"
+    linger.write_text(
+        "if (require('node:worker_threads').isMainThread) process.on('exit', () =>"
+        " Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000));"
+    )
+    exe.write_text(
+        f"#!/bin/sh\nNODE='{shutil.which('node')}'\n"
+        'if [ "$1" = --experimental-vm-modules ]; then shift; '
+        f'exec "$NODE" --experimental-vm-modules --require \'{linger}\' "$@"; fi\n'
+        'exec "$NODE" "$@"\n'
+    )
+    exe.chmod(0o755)
+    real, workers = os.readlink, []
+
+    def readlink(path, *args, **kwargs):
+        target = real(path, *args, **kwargs)
+        if str(path).startswith("/proc/") and target.endswith("/node"):
+            process = Path(path).parent
+            if process not in workers:
+                workers.append(process)
+            limit = time.monotonic() + 40
+            while len(workers) >= first and process.exists():
+                assert time.monotonic() < limit
+                time.sleep(0.01)
+        return target
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("PATH", f"{folder}{os.pathsep}{os.environ['PATH']}")
+        mp.setattr(probe.os, "readlink", readlink)
+        yield workers
+
+
 def test_smoke_mode_is_explicit_and_cannot_claim_full_qualification(tmp_path):
     for argv in ((), ("--smoke", "--full"), ("--other",)):
         code, report = _main(*argv)
@@ -367,23 +409,9 @@ def test_worker_and_process_tree_memory_are_distinct_observations(tmp_path):
         assert memory["worker_processes"] == row["worker_launches"]
 
     # A high-water mark read long before the worker ended is not its maximum.
-    _live()
-    with pytest.MonkeyPatch.context() as mp:
-        from tools import check_typescript_budgets as probe
-
-        real = os.readlink
-        workers = []
-
-        def starved(path, *args, **kwargs):
-            target = real(path, *args, **kwargs)
-            if str(path).startswith("/proc/") and target.endswith("/node"):
-                workers.append(path)
-                time.sleep(1)
-            return target
-
-        mp.setattr(probe.os, "readlink", starved)
+    with _starved_from(1, tmp_path) as workers:
         code, starving = _main("--smoke")
-    assert workers and code == 1
+    assert len(workers) == 1 and code == 1
     assert starving["failures"] == [
         {"stage": "maximum-faulty:isolated", "reason": "unobserved-worker"}
     ]
@@ -405,6 +433,78 @@ def test_worker_and_process_tree_memory_are_distinct_observations(tmp_path):
     guard = _named(report["controls"])["memory-guard"]
     assert guard["checked"] == 0 and guard["observed"] is None
     assert guard["paired_checked"] == 1024
+
+
+def test_a_late_monitor_does_not_lengthen_the_unseen_time(monkeypatch):
+    """On a busy machine the monitor can notice much later that a worker ended."""
+    from tools import check_typescript_budgets as probe
+
+    _live()
+    late, notice = [], probe._Sampler._retire
+
+    def delayed(self, seen):
+        if not late and set(self.alive) - set(seen):
+            late.append(True)
+            time.sleep(1)
+        notice(self, seen)
+
+    monkeypatch.setattr(probe._Sampler, "_retire", delayed)
+    code, report = _main("--smoke")
+
+    assert late and (code, report["failures"]) == (0, [])
+    memory = report["trials"][0]["memory"]
+    assert memory["worker_processes"] == 1
+    assert 0 <= memory["worker_unobserved_tail_seconds"] <= 0.25
+
+
+def test_the_unseen_time_of_every_worker_counts(tmp_path):
+    from tools import check_typescript_budgets as probe
+
+    # Two trials with one worker each come first. The next one needs several.
+    with _starved_from(4, tmp_path) as workers:
+        code, report = _main("--smoke")
+    assert len(workers) >= 4 and code == 1
+    assert report["failures"] == [
+        {"stage": "transition-wide:isolated", "reason": "unobserved-worker"}
+    ]
+
+    # The deep run starts its workers elsewhere, so only the notice is known.
+    sampler = probe._Sampler()
+    sampler.alive = {1: time.monotonic() - 1}
+    sampler._retire(set())
+    assert sampler.tail >= 1
+
+    def unseen(*launches):
+        """Notice now that a worker ended whose last reading is a second old."""
+        now = time.monotonic()
+        rows = [
+            {
+                "worker": worker,
+                "started": now + started,
+                "ended": None if ended is None else now + ended,
+            }
+            for worker, started, ended in launches
+        ]
+        sampler = probe._Sampler(launches=rows)
+        sampler.alive = {1: now - 1}
+        sampler._retire(set())
+        return sampler.tail
+
+    own = (True, -2, -0.8)
+    # Neither a compiler nor a later worker lengthens the time.
+    others = (False, -2, -0.1), (True, -0.7, -0.1), (True, -0.7, None)
+    assert unseen(own, *others) == pytest.approx(0.2, abs=0.01)
+    # Of launches that overlapped at the reading, the last one to return counts.
+    assert unseen(own, (True, -2, -0.4)) == pytest.approx(0.6, abs=0.01)
+    # An unfinished launch and one that returned before the reading prove nothing.
+    assert unseen(own, (True, -2, None)) >= 1
+    assert unseen((True, -4, -3)) >= 1
+
+    for tail, accepted in ((0.25, True), (0.26, False)):
+        sampler = probe._Sampler()
+        sampler.samples, sampler.workers, sampler.tail = 2, {1: MIB}, tail
+        with contextlib.nullcontext() if accepted else pytest.raises(probe._Invalid):
+            sampler.verify()
 
 
 def test_diagnostic_limits_do_not_replace_protocol_limits(tmp_path):
