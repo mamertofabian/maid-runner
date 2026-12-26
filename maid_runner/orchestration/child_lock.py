@@ -86,10 +86,12 @@ class RedCheck:
     """Whether the tests of a child fail as they must before the implementation.
 
     ``problems`` are for the test author, and ``output`` is what the commands printed.
+    ``passing`` says that every command ran to its end and none failed.
     """
 
     problems: tuple[str, ...]
     output: str
+    passing: bool = False
 
 
 def child_files(slug: str) -> ChildFiles:
@@ -156,7 +158,8 @@ def check_red(context: RunContext, slug: str) -> RedCheck:
             "a test runner that MAID knows must end with 1 because a test fails. A "
             "failing maid validate or linter does not count."
         )
-    return RedCheck(tuple(problems), "\n\n".join(shown))
+    passing = bool(results) and all(item["exit_code"] == 0 for item in results)
+    return RedCheck(tuple(problems), "\n\n".join(shown), passing)
 
 
 def lock_child(context: RunContext, slug: str) -> str:

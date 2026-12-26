@@ -54,6 +54,10 @@ from maid_runner.orchestration.run_store import (
 from maid_runner.orchestration.workspace import uncommitted_files
 
 _INDEX = ".maid/outcomes.json"
+_LEFT_OUT = (
+    "The tests were changed for this after the commit. The code passes the new ones "
+    "already, so they cannot be locked. The locked tests are back:"
+)
 _SHOWN = 2000
 
 
@@ -294,7 +298,11 @@ def _outcome(context: RunContext, child: ChildContract) -> dict[str, Any]:
     lines = [f"Delivered by run {run_id}."]
     for name, text in child.criteria.items():
         proofs = [link.test for link in tests.links if link.criterion == name]
-        how = f"proven by {', '.join(proofs)}" if proofs else "accepted without a test"
+        how = "accepted without a test"
+        if proofs:
+            how = f"proven by {', '.join(proofs)}"
+        elif name not in tests.accepted:
+            how = "no test is known to prove it"
         lines.append(f"{name}: {text} ({how})")
     notes = [
         (
@@ -310,6 +318,8 @@ def _outcome(context: RunContext, child: ChildContract) -> dict[str, Any]:
     ]
     notes += [("contract review", "advisory", text) for text in settled.remarks]
     notes += [("implementer", "info", text) for text in work.notes]
+    asked = dict.fromkeys(item.reason for item in changed.untestable)
+    notes += [("test author", "advisory", f"{_LEFT_OUT}\n{text}") for text in asked]
     lessons: list[dict[str, Any]] = [
         {"lesson_type": "contract-gap", "summary": text} for text in settled.settled
     ]

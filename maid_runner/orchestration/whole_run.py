@@ -34,12 +34,21 @@ from maid_runner.orchestration.child_outcome import (
 from maid_runner.orchestration.code_review import passed_gates
 from maid_runner.orchestration.contract_comparison import ContractError, read_contract
 from maid_runner.orchestration.git_commands import GitError, git_paths, run_git
-from maid_runner.orchestration.hardening import load_hardening
+from maid_runner.orchestration.hardening import (
+    ask_about_proofs,
+    load_hardening,
+    lose_proofs,
+    waiting_child,
+)
 from maid_runner.orchestration.implementation import (
     failed_run_gate,
     load_implementation,
     return_findings,
     tell_implementer,
+)
+from maid_runner.orchestration.locked_tests import (
+    grant_rounds,
+    load_locked_tests,
 )
 from maid_runner.orchestration.run_model import (
     BlockReason,
@@ -162,7 +171,8 @@ def check_run(context: RunContext) -> RunPosition:
     """Judge everything since the base commit of the run, and return the position.
 
     It is ``ready`` if every condition holds. It stays ``running`` if a child was
-    reopened, see ``reopened_child``. Raises RunBlockedError and RunStoppedError, and
+    reopened, see ``reopened_child``, and is ``awaiting_person`` for a criterion whose
+    test is gone. Raises RunBlockedError and RunStoppedError, and
     can be called again after them. ValueError if a child is not committed yet.
     """
     owner = context.owner
@@ -203,6 +213,11 @@ def check_run(context: RunContext) -> RunPosition:
             BlockReason.EVIDENCE_UNAVAILABLE,
             "the run cannot be delivered:\n" + _listed(unmet),
         )
+    for slug in slugs:
+        if lost := _lost_proofs(context, slug):
+            lose_proofs(owner, slug, lost)
+        if asked := ask_about_proofs(context, slug):
+            return asked
     _require_clean(context)
     facts = RunFacts(approval_current=True, delivery_conditions_met=True)
     position = advance(position, RunEvent.DELIVERED, facts)
@@ -223,6 +238,37 @@ def answer_run_check(owner: RunOwner, feedback: str) -> None:
     for item in record.reopened:
         if reopened_child(owner.store, owner.run_id, item.slug):
             tell_implementer(owner, item.slug, feedback)
+
+
+def prove_again(owner: RunOwner) -> None:
+    """Open the claim that criteria need a test, because the person refused them.
+
+    For a locked child that the run waits for, and committed ones are reopened for it.
+    Before the lock ``harden_child`` goes on by itself. A second call changes nothing.
+    """
+    store, run_id = owner.store, owner.run_id
+    waiting = waiting_child(store, run_id)
+    if waiting.created is None:
+        return
+    slug = waiting.slug
+    grant_rounds(owner, slug)
+    wanted = [
+        f"{item.criterion}: {item.reason}"
+        for item in waiting.unproven
+        if item.criterion not in waiting.accepted
+    ]
+    claim = f"The person wants a test for these criteria:\n{_listed(wanted)}"
+    record = load_run_check(store, run_id)
+    done = len(child_commits(store, run_id, slug))
+    item = ReopenedChild(slug, done, test_claim=claim)
+    if item in record.reopened:
+        return
+    if _is_open(store, run_id, slug):
+        problems = load_implementation(store, run_id, slug).problems
+        return_findings(owner, slug, problems, claim, "")
+        return
+    others = tuple(other for other in record.reopened if other.slug != slug)
+    _save(owner, replace(record, reopened=(*others, item)))
 
 
 def _is_open(store: RunStore, run_id: str, slug: str) -> bool:
@@ -319,7 +365,10 @@ def _prompt(
             for link in tests.links
             if link.criterion == item.id
         ]
-        proof = f"Proven by {', '.join(links)}" if links else _NO_PROOF
+        unknown = item.id not in tests.accepted
+        proof = "No test is known to prove it" if unknown else _NO_PROOF
+        if links:
+            proof = f"Proven by {', '.join(links)}"
         criteria.append(f"{item.id} ({item.child}): {item.text}\n  {proof}")
     changed = git_paths(
         run_git(
@@ -339,6 +388,13 @@ def _prompt(
         gates=passed_gates(context),
         system=platform.platform(),
         feedback=_feedback(owner, record),
+        untestable=dict.fromkeys(
+            item.reason
+            for child in plan.children
+            for item in load_locked_tests(
+                owner.store, owner.run_id, child.slug
+            ).untestable
+        ),
     )
 
 
@@ -377,12 +433,20 @@ def _unmet(context: RunContext, approval: Approval) -> list[str]:
             problems += [f"{files.promoted}: {text}" for text in changes]
         except ContractError as error:
             problems.append(str(error))
-        for name, text in known.criteria.items():
-            links = [link for link in tests.links if link.criterion == name]
-            proven = any(_is_there(top / link.path, link.test) for link in links)
-            if not proven and name not in tests.accepted:
-                problems.append(f"{name} ({slug}) has no test any more: {text}")
     return problems
+
+
+def _lost_proofs(context: RunContext, slug: str) -> dict[str, str]:
+    """Return the criteria of a child that no test proves any more, and why."""
+    owner, top = context.owner, context.workspace.path
+    tests, lost = load_hardening(owner.store, owner.run_id, slug), {}
+    for name in load_child(context, slug).criteria:
+        links = [link for link in tests.links if link.criterion == name]
+        proven = any(_is_there(top / link.path, link.test) for link in links)
+        if not proven and name not in tests.accepted:
+            gone = ", ".join(f"{link.path}: {link.test}" for link in links)
+            lost[name] = f"Its test is gone: {gone}" if gone else "It has no test."
+    return lost
 
 
 def _is_there(path: Path, test: str) -> bool:

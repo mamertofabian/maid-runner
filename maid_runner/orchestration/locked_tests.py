@@ -25,7 +25,7 @@ from maid_runner.orchestration.child_contract import (
     contract_changes,
     load_child,
 )
-from maid_runner.orchestration.child_lock import child_files
+from maid_runner.orchestration.child_lock import check_red, child_files
 from maid_runner.orchestration.contract_change import lock_is_outdated
 from maid_runner.orchestration.contract_comparison import ContractError, read_contract
 from maid_runner.orchestration.driver_commands import maid_command
@@ -37,6 +37,7 @@ from maid_runner.orchestration.hardening import (
     failing_checks,
     for_contract,
     load_hardening,
+    lose_proofs,
     save_hardening,
 )
 from maid_runner.orchestration.implementation import (
@@ -89,6 +90,11 @@ from maid_runner.orchestration.workspace import uncommitted_files
 _SHOWN = 6000
 _DECISION = "decision"
 _WAITING = "weaker_tests.json"
+_LEFT_OUT = (
+    "Only a new test proves it well enough, says the test author. The committed code "
+    "passes that test already, so it cannot be locked."
+)
+_SILENT = "It lost its test, and no locked test was named for it since."
 
 
 class ChangeKind(str, Enum):
@@ -130,7 +136,10 @@ class LockedTestsRecord:
     from the person, ``attempts`` failed checks. ``settled`` are all changes of the lock
     so far, for the report, and ``remarks`` the findings that did not block.
     ``started`` identifies the files as the claim found them, and ``relock`` says that
-    the contract was another one than that of the lock then.
+    the contract was another one than that of the lock then. ``untestable`` are changes
+    that could not be locked, because the committed code passes them already; the reason
+    is the claim. ``left_out`` says that the locked tests must come back for this, and
+    names the criteria that lose their proof with it.
     """
 
     slug: str
@@ -159,6 +168,8 @@ class LockedTestsRecord:
     remarks: tuple[str, ...] = ()
     started: str = ""
     relock: bool = False
+    untestable: tuple[ChangedTest, ...] = ()
+    left_out: tuple[str, ...] | None = None
 
 
 def load_locked_tests(store: RunStore, run_id: str, slug: str) -> LockedTestsRecord:
@@ -244,8 +255,16 @@ def change_locked_tests(context: RunContext, slug: str) -> RunPosition:
         elif record.right and not (
             _differs(context, child) or _is_other_contract(context, child)
         ):
-            _turn_down(context, record, work.problems)
-            return position
+            # The answer must be usable if it has to settle a proof that was lost.
+            if _open_proofs(context, slug) and (
+                wrong := answer_problems(
+                    context, child, promoted, (), record.links, record.unproven
+                )
+            ):
+                record, gap = _rejected(context, child, record, wrong), ""
+            else:
+                _turn_down(context, record, work.problems)
+                return position
         elif record.reviewed != _tests_digest(context, child):
             record, gap = _checked(context, child, record)
         elif _weaker(record) and record.accepted != record.reviewed:
@@ -592,6 +611,9 @@ def _lock_again(context: RunContext, record: LockedTestsRecord, problems: str) -
         revise_lock(context, slug, reason, approved_drafts(context))
     except RunBlockedError as error:
         if error.reason is BlockReason.EVIDENCE_UNAVAILABLE:
+            if _passes_already(context, record):
+                _leave_out(context, record, problems)
+                return
             # The lock is as before, and the same tests would fail again.
             record = replace(record, reviewed="", problems=error.detail, locking=False)
             raise _give_up(context, record, error.reason) from error
@@ -613,11 +635,104 @@ def _lock_again(context: RunContext, record: LockedTestsRecord, problems: str) -
     _close(context, record, problems)
 
 
+def _passes_already(context: RunContext, record: LockedTestsRecord) -> bool:
+    """Whether the changed tests pass on code that is committed.
+
+    Then no failing run is possible, and nothing is wrong with the code. With code that
+    is not committed nobody knows what the last commit would do.
+    """
+    child = load_child(context, record.slug)
+    comparison = child.comparison
+    code = allowed_changes(
+        WriteStep.IMPLEMENTATION, comparison.promoted_path, child.contract
+    ).paths
+    if record.relock or not comparison.own_paths:
+        return False
+    if code.intersection(uncommitted_files(context.workspace.path)):
+        return False
+    return check_red(context, record.slug).passing
+
+
+def _leave_out(context: RunContext, record: LockedTestsRecord, problems: str) -> None:
+    """Bring the locked tests back, and remember what was asked for."""
+    child, kept = (
+        load_child(context, record.slug),
+        locked_child(context, record.slug).tests,
+    )
+    accepted = _hardened(context, record.slug).accepted
+    lost = []
+    for name in child.criteria:
+        links = [link for link in record.links if link.criterion == name]
+        locked = any(_holds(kept.get(link.path, ""), link.test) for link in links)
+        if links and not locked and name not in accepted:
+            lost.append(name)
+    # Tests that prove less got here only because the person permitted them.
+    _use_answer(context, record, permitted=True)
+    asked = [
+        replace(item, reason=record.wanted)
+        for item in record.changes
+        if item.difference
+    ]
+    record = replace(
+        record,
+        locking=False,
+        reviewed="",
+        untestable=(*record.untestable, *asked),
+        left_out=tuple(lost),
+    )
+    _close(context, record, problems)
+
+
 def _turn_down(context: RunContext, record: LockedTestsRecord, problems: str) -> None:
     """Tell the implementer that the tests are right."""
+    _use_answer(context, record)
     text = f"The tests stay as they are. Their author says why:\n{record.right}"
     record = replace(record, rounds=record.rounds + 1)
     _close(context, record, f"{text}\n{problems}".strip())
+
+
+def _open_proofs(context: RunContext, slug: str) -> tuple[str, ...]:
+    """Return the criteria with neither a locked proof nor the word of the person."""
+    known, child = _hardened(context, slug), load_child(context, slug)
+    settled = {*known.accepted, *(link.criterion for link in known.links)}
+    return tuple(name for name in child.criteria if name not in settled)
+
+
+def _use_answer(
+    context: RunContext, record: LockedTestsRecord, *, permitted: bool = False
+) -> None:
+    """Take what the author says about criteria that lost their proof.
+
+    The locked tests stay, so only a link to one of them counts. A criterion without a
+    test goes to the person, unless they have just ``permitted`` that.
+    """
+    owner, slug = context.owner, record.slug
+    known, kept = _hardened(context, slug), locked_child(context, slug).tests
+    names = _open_proofs(context, slug)
+    links = [
+        link
+        for link in record.links
+        if link.criterion in names and _holds(kept.get(link.path, ""), link.test)
+    ]
+    missing = [item for item in record.unproven if item.criterion in names]
+    others = [item for item in known.unproven if item not in missing]
+    accepted = [item.criterion for item in missing] if permitted else []
+    save_hardening(
+        owner,
+        replace(
+            known,
+            links=(*known.links, *links),
+            unproven=(*others, *missing),
+            accepted=(*known.accepted, *accepted),
+        ),
+    )
+
+
+def grant_rounds(owner: RunOwner, slug: str) -> None:
+    """Let the claims about the tests of a child count from the start again."""
+    record = load_locked_tests(owner.store, owner.run_id, slug)
+    if record.rounds or record.attempts or record.given_up:
+        _save(owner, replace(record, rounds=0, attempts=0, given_up=None))
 
 
 def _take_back(
@@ -659,10 +774,19 @@ def _close(
 def _finish(context: RunContext, record: LockedTestsRecord) -> LockedTestsRecord:
     """Give the claim back, unless that is done or another claim has replaced it."""
     owner, slug = context.owner, record.slug
+    if record.left_out is not None:
+        restore_locked(context, slug)
+        lose_proofs(owner, slug, dict.fromkeys(record.left_out, _LEFT_OUT))
+    if not _is_other_contract(context, load_child(context, slug)):
+        # However the claim ended, the person decides on what is open now.
+        known = {item.criterion for item in _hardened(context, slug).unproven}
+        silent = [i for i in _open_proofs(context, slug) if i not in known]
+        if silent:
+            lose_proofs(owner, slug, dict.fromkeys(silent, _SILENT))
     work = load_implementation(owner.store, owner.run_id, slug)
     if work.test_claim == record.wanted:
         return_to_implementer(owner, slug, record.closing or "")
-    record = replace(record, wanted="", closing=None)
+    record = replace(record, wanted="", closing=None, left_out=None)
     _save(owner, record)
     return record
 
@@ -854,12 +978,13 @@ def _read_record(store: RunStore, run_id: str, name: str) -> LockedTestsRecord:
                 ChangedTest(**{**item, "kind": ChangeKind(item["kind"])})
                 for item in data[key]
             )
-            for key in ("changes", "settled")
+            for key in ("changes", "settled", "untestable")
         }
         return LockedTestsRecord(
             **{
                 **data,
                 **changes,
+                "left_out": None if data["left_out"] is None else (*data["left_out"],),
                 "remarks": tuple(data["remarks"]),
                 "feedback": tuple(data["feedback"]),
                 "links": tuple(CriterionLink(**item) for item in data["links"]),

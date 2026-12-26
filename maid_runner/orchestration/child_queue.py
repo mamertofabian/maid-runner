@@ -24,6 +24,7 @@ from maid_runner.orchestration.code_review import (
 )
 from maid_runner.orchestration.contract_change import settle_contract
 from maid_runner.orchestration.hardening import (
+    ask_about_proofs,
     harden_child,
     load_hardening,
     tell_test_author,
@@ -128,6 +129,8 @@ def _do_next_step(context: RunContext, slug: str) -> None:
     claim = load_implementation(store, run_id, slug).test_claim
     if claim or tests.refused or tests.closing is not None:
         change_locked_tests(context, slug)
+    elif ask_about_proofs(context, slug) is not None:
+        return
     elif not gates_passed(context, slug):
         implement_child(context, slug)
     elif not code_reviewed(context, slug):

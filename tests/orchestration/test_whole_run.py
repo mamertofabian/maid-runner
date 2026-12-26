@@ -426,7 +426,7 @@ def _commit(run, path, change):
         (
             _test(SECOND),
             lambda text: text.replace("test_higher", "test_other"),
-            f"C1 ({SECOND}) has no test any more",
+            f"Its test is gone: {_test(SECOND)}: test_higher",
         ),
         (
             PROMOTED.format(FIRST),
@@ -444,9 +444,14 @@ def _commit(run, path, change):
 def test_condition_that_does_not_hold_prevents_ready(committed, path, change, detail):
     _commit(committed, path, change)
 
-    assert committed.work(_final()) == "blocked evidence_unavailable"
+    state = committed.work(_final())
 
-    assert detail in committed.detail
+    if path == _test(SECOND):  # The person decides about a lost proof.
+        assert state == "awaiting_person unproven_criterion"
+        assert detail in committed.run("status", committed.id)[1]
+    else:
+        assert state == "blocked evidence_unavailable"
+        assert detail in committed.detail
 
 
 def test_draft_that_is_back_prevents_ready(committed):

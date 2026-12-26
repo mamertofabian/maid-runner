@@ -265,12 +265,17 @@ def decide_unproven(owner: RunOwner, feedback: str | None = None) -> None:
     """Record what the person says about the criteria that the run stopped for.
 
     Without feedback they are accepted as unproven. With it the test author tries
-    again. Raises ValueError if no child waits for this.
+    again, for a locked child with a claim about its tests that the caller opens. Raises
+    ValueError if no child waits for this.
     """
     record = waiting_child(owner.store, owner.run_id)
     names = _undecided(record)
     if feedback is None:
         decided = replace(record, accepted=(*record.accepted, *names), refused=())
+    elif record.created is not None:
+        # The locked tests are not changed here, see ``prove_again`` in whole_run.
+        left = tuple(i for i in record.unproven if i.criterion not in names)
+        decided = replace(_with_feedback(record, feedback), unproven=left)
     else:
         refused = f"{_REFUSED}\n{_reasons(record, names)}"
         told = _with_feedback(record, feedback)
@@ -285,6 +290,34 @@ def decide_unproven(owner: RunOwner, feedback: str | None = None) -> None:
     owner.record_intent(_DECISION, data)
     _save(owner, decided)
     owner.record_result(_DECISION, data)
+
+
+def lose_proofs(owner: RunOwner, slug: str, lost: Mapping[str, str]) -> None:
+    """Record that no locked test proves these criteria any more, each with the reason.
+
+    ``ask_about_proofs`` then asks the person. A second call changes nothing.
+    """
+    record = load_hardening(owner.store, owner.run_id, slug)
+    links = tuple(link for link in record.links if link.criterion not in lost)
+    others = tuple(item for item in record.unproven if item.criterion not in lost)
+    new = tuple(UnprovenCriterion(name, reason) for name, reason in lost.items())
+    _save(owner, replace(record, links=links, unproven=(*others, *new)))
+
+
+def ask_about_proofs(context: RunContext, slug: str) -> RunPosition | None:
+    """Let the person decide on criteria that a locked child does not prove any more.
+
+    Returns the new position, or None if there is nothing to decide.
+    """
+    owner = context.owner
+    record = load_hardening(owner.store, owner.run_id, slug)
+    if record.created is None or not _undecided(record):
+        return None
+    _save(owner, record, _WAITING)
+    position = owner.store.load(owner.run_id).position
+    return _move(
+        context, position, RunEvent.PERSON_NEEDED, StopReason.UNPROVEN_CRITERION
+    )
 
 
 def save_hardening(owner: RunOwner, record: HardeningRecord) -> None:

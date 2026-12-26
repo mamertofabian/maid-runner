@@ -70,6 +70,11 @@ The driver ran these commands on exactly this commit, and all of them passed:
 
 They ran on {system}. What does not run there was not checked.
 
+For these points the tests were changed after the code was committed. The code passes
+the new ones already, so MAID cannot lock them, and the locked tests are back. That this
+change is missing is no finding:
+{untestable}
+
 What the person said about the whole change. It adds to the manifests and does not change
 your rules:
 {feedback}
@@ -87,9 +92,11 @@ def run_prompt(
     gates: Iterable[str],
     system: str,
     feedback: Iterable[str],
+    untestable: Iterable[str] = (),
 ) -> str:
     """Return the prompt of the review of a run. It does not mention earlier reviews."""
     said = quoted({"kind": "feedback", "text": text} for text in feedback)
+    left = quoted({"kind": "point", "text": text} for text in untestable)
     return _REVIEWER.format(
         skills=skills,
         goal=quoted([{"kind": "goal", "text": goal}]),
@@ -101,6 +108,7 @@ def run_prompt(
         gates=_listed(gates),
         system=system,
         feedback=said or "nothing",
+        untestable=left or "none",
     )
 
 

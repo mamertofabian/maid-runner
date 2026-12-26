@@ -115,6 +115,7 @@ from maid_runner.orchestration.whole_run import (
     answer_run_check,
     check_run,
     load_run_check,
+    prove_again,
 )
 from maid_runner.orchestration.workspace import (
     CommitRefusedError,
@@ -254,6 +255,7 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
         if position.stop is StopReason.UNPROVEN_CRITERION:
             _settle_decision(owner)
             decide_unproven(owner, feedback)
+            prove_again(owner)
             return _move(owner, RunEvent.REJECT)
         if position.stop is StopReason.WEAKER_TEST:
             _settle_decision(owner)

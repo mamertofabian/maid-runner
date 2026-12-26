@@ -1,0 +1,302 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Settle findings about the tests of committed code, and lost proofs
+type: feature
+created: '2026-12-26T08:29:46Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - review
+description: |
+  Child 136-16a of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by the list after "One
+  child, step by step" and by "States" in docs/plans/orchestrated-maid-runs.md. 136-16b changes the contract of a committed child.
+
+  A review of the whole run can ask for a test of code that is committed.
+  1. The new test fails. change_locked_tests locks it before the fix, without putting anything aside. This worked before, and a
+     test with the installed maid shows it.
+  2. The new test passes. No failing run is possible, so MAID cannot lock it. Until now the run blocked with evidence_unavailable.
+     Now the locked tests come back and the claim ends. untestable keeps the difference, with the claim as its reason. The
+     Outcome of the child names the claim, and the next reviewer of the run reads that it is no finding.
+
+  The second way needs three facts: the child has a commit, none of its code differs from the last commit, and every command of
+  its manifest passes. Otherwise the run blocks as before, because then the tests or the code can be the cause.
+
+  If the links of the author say that only the new test proves a criterion, the criterion has lost its proof. lose_proofs
+  records that, and ask_about_proofs stops the run as for every criterion without a test. The check of the whole run does the
+  same for a criterion whose test is gone. Until now it blocked there, and no command could help.
+  - accept: the criterion is accepted without a test, and the work goes on where it was.
+  - reject with feedback: prove_again opens a claim for the test author, and reopens the child if it is finished. If the author
+    names a locked test, that is the proof again. An answer that names none and gives no reason goes back to the author. With a
+    reason the person is asked again before anything is committed, and every refusal grants new rounds.
+  However a claim ends, each criterion then has a locked test that is named for it, or the person decided on it, or the person is
+  asked. If they permitted a change that leaves a criterion without a test, they decided on it.
+
+  Limits. A weaker test that the person permitted is taken back too if the committed code passes it, because no failing run is
+  possible for it either. The stricter one stays, and the Outcome names the claim. That a new test passes means that the
+  commands passed. That they run it is judged by the reviewer of the tests. If the person accepts a lost proof of a child that is committed already, its Outcome is not written again. The record
+  of the run keeps the decision. All test findings of a claim are given to the next reviewer as settled, also if the new test
+  covers only one. A test that was only made stricter counts as the same proof, because only names are compared. If the implementer has
+  changed code already, a new test that passes still blocks. A reject that was interrupted and then became an accept leaves the
+  claim open, so the author is asked once more.
+
+  This manifest takes over the test file of 136-16. A lost proof was one of the conditions that block there.
+temptations:
+- risk: Lock the passing test anyway, or make it fail by breaking the code for a moment.
+  instead: Leave it out and say so. A lock is evidence of a test that failed before its code.
+- risk: Accept a lost proof silently, because the new test passes.
+  instead: Ask the person. No locked test proves the criterion any more.
+- risk: Treat every failed revision of a lock like this.
+  instead: Require a commit of the child, unchanged code and commands that all pass.
+replaces_test_pins:
+- owner: 136-16-check-the-whole-run
+  path: tests/orchestration/test_whole_run.py
+files:
+  create:
+  - path: tests/orchestration/test_proofs_after_commit.py
+    artifacts:
+    - kind: test_function
+      name: test_new_test_of_committed_code_with_the_installed_maid
+    - kind: test_function
+      name: test_new_test_of_a_child_without_a_commit_blocks
+    - kind: test_function
+      name: test_what_was_asked_for_is_kept_for_the_person
+    - kind: test_function
+      name: test_other_findings_of_the_review_reach_the_implementer
+    - kind: test_function
+      name: test_without_a_run_on_the_committed_code_the_person_must_help
+    - kind: test_function
+      name: test_killed_driver_leaves_the_test_out_once
+    - kind: test_function
+      name: test_red_check_says_whether_everything_passes
+    - kind: test_function
+      name: test_next_reviewer_knows_what_cannot_be_locked
+    - kind: test_function
+      name: test_criterion_that_only_the_new_test_proves_needs_the_person
+    - kind: test_function
+      name: test_locked_test_that_the_author_names_is_the_proof_again
+    - kind: test_function
+      name: test_refused_criterion_goes_to_the_test_author_again
+    - kind: test_function
+      name: test_answer_that_settles_nothing_goes_back_to_the_author
+    - kind: test_function
+      name: test_new_test_beside_the_proof_that_the_author_names
+    - kind: test_function
+      name: test_every_refusal_grants_new_rounds
+    - kind: test_function
+      name: test_rounds_are_granted_for_one_child
+    - kind: test_function
+      name: test_decision_about_a_weaker_answer_settles_the_lost_proof
+    - kind: test_function
+      name: test_accepted_criterion_is_not_asked_about_again
+    - kind: test_function
+      name: test_proof_that_is_gone_needs_the_person
+    - kind: test_function
+      name: test_refused_loss_reopens_the_committed_child
+    - kind: test_function
+      name: test_proofs_are_lost_once_and_only_after_the_lock
+    - kind: test_function
+      name: test_claim_for_a_refused_criterion_is_opened_once
+    - kind: test_function
+      name: test_prompt_marks_the_points_that_cannot_be_locked
+  edit:
+  - path: maid_runner/orchestration/child_lock.py
+    artifacts:
+    - kind: attribute
+      name: passing
+      of: RedCheck
+      type: bool
+      description: Whether every command ran to its end and none failed.
+  - path: maid_runner/orchestration/hardening.py
+    artifacts:
+    - kind: function
+      name: lose_proofs
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: lost
+        type: Mapping[str, str]
+      returns: None
+      description: Records that no locked test proves these criteria any more, with the reasons.
+    - kind: function
+      name: ask_about_proofs
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RunPosition | None
+      description: Lets the person decide on such criteria. None if there are none.
+  - path: maid_runner/orchestration/locked_tests.py
+    artifacts:
+    - kind: function
+      name: grant_rounds
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      returns: None
+      description: Lets the claims about the tests of a child count from the start again.
+    - kind: attribute
+      name: untestable
+      of: LockedTestsRecord
+      type: tuple[ChangedTest, ...]
+      description: Changes that the committed code passes already.
+    - kind: attribute
+      name: left_out
+      of: LockedTestsRecord
+      type: tuple[str, ...] | None
+      description: Criteria that lose their proof while such a change is taken back.
+  - path: maid_runner/orchestration/whole_run.py
+    artifacts:
+    - kind: function
+      name: prove_again
+      args:
+      - name: owner
+        type: RunOwner
+      returns: None
+      description: Opens the claim that refused criteria of a locked child need a test.
+  - path: maid_runner/orchestration/whole_run_prompts.py
+    artifacts:
+    - kind: function
+      name: run_prompt
+      args:
+      - name: skills
+        type: str
+      - name: goal
+        type: str
+      - name: base
+        type: str
+      - name: manifests
+        type: Iterable[str]
+      - name: criteria
+        type: Iterable[str]
+      - name: out_of_scope
+        type: Iterable[str]
+      - name: changes
+        type: Iterable[str]
+      - name: gates
+        type: Iterable[str]
+      - name: system
+        type: str
+      - name: feedback
+        type: Iterable[str]
+      - name: untestable
+        type: Iterable[str]
+        default: ()
+      returns: str
+      description: The prompt of the review, also with what cannot be locked.
+      replaces: 136-16-check-the-whole-run
+  scope:
+  - path: maid_runner/orchestration/child_outcome.py
+    reason: The Outcome names what was asked for. No signature changes.
+  - path: maid_runner/orchestration/child_queue.py
+    reason: The person is asked before the gates. No signature changes.
+  - path: maid_runner/orchestration/run_control.py
+    reason: A rejection opens the claim. No signature changes.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/test_whole_run.py
+  - tests/orchestration/run_child.py
+  - tests/orchestration/run_harness.py
+  - maid_runner/orchestration/child_commit.py
+  - maid_runner/orchestration/child_contract.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/lock_revision.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_view.py
+validate:
+- uv run python -m pytest tests/orchestration/test_proofs_after_commit.py -q
+- uv run python -m pytest tests/orchestration/test_whole_run.py -q
+- uv run maid validate manifests/136-16a-settle-tests-of-committed-code.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T09:25:49Z'
+  summary: A finding about a test of committed code is settled. A new test that fails is locked before the fix. One that passes cannot be locked, so it is taken back and the Outcome names it. A lost proof of a criterion is shown to the person.
+  rationale: MAID needs a failing run before a lock. For committed code that is right there is none, and forging one would make the evidence worthless. The person therefore decides about a criterion without a proof.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: red-evidence
+    summary: A test that passes on finished code cannot get red evidence. Record the finding and its reason instead of making the test fail artificially.
+    tags:
+    - orchestration
+    - testing
+    paths:
+    - maid_runner/orchestration/locked_tests.py
+  - lesson_type: state-machine
+    summary: If several ways end the same work, state what must hold at the end and check it in one place. Three reviews each found another way that lost a criterion while every way was corrected on its own.
+    tags:
+    - orchestration
+    - recovery
+    paths:
+    - maid_runner/orchestration/locked_tests.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: process
+    severity: advisory
+    summary: Tests and code were written together in a work folder. The red evidence is from a clean copy without the code, before the code was added to it.
+  - source: implementation_review
+    severity: needs_changes
+    summary: 'The first review found that the answer of the test author was dropped after the person had refused a lost proof. The child was then committed with an Outcome that said accepted. The answer is used now: a locked test that the author names is the proof again, and without one the person is asked before the next commit.'
+  - source: implementation_review
+    severity: needs_changes
+    summary: The second review found that this answer was not checked. An author who named the test that was just left out, or who named nothing, got a commit before the person was asked. Such an answer goes back to the author now. Four smaller findings were corrected too.
+  - source: implementation_review
+    severity: needs_changes
+    summary: 'The third review found that an answer beside a new test was still lost: a criterion that the person had just accepted was asked about again after the commit, and only one of two ways granted new rounds after a refusal. One rule now holds at the end of every claim: each criterion has a locked test, or the word of the person, or is asked about.'
+  - source: implementation_review
+    severity: ready
+    summary: 'The fourth review found nothing blocking. It planted 16 defects, and the tests missed one that matters little: a link to a test that was taken back would stay beside a good one.'
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: after a commit by hand that renames a locked test the person can be asked three times, all findings of one claim count as settled together, and the question about a weaker test does not say that a test of committed code is taken back.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_proofs_after_commit.py
+    - -q;
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_whole_run.py
+    - -q
+    status: passed
+    summary: 30 passed in the tests of this child. Red evidence at lock revision 2 is 29 failed, 1 passed; tests that passed there hold behaviour that must stay.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

@@ -1,0 +1,499 @@
+{
+  "manifest_path": "manifests/136-16a-settle-tests-of-committed-code.manifest.yaml",
+  "manifest_hash": "sha256-contract:5be0f70d1977d115031c9459785c2fe7534c9253bd9bb16fce14cc8cda35ff39",
+  "test_hashes": {
+    "tests/orchestration/test_whole_run.py": "sha256-pyast:v2:0d91d3f8532f70580d0eb124633f88677d66e52ceb0e0d3837927e589fd0994a",
+    "tests/orchestration/test_proofs_after_commit.py": "sha256-pyast:v2:740a3250901c1ff0a402c3bb70424d059fde48cd89e3d68f57f3d752b56fe0e7"
+  },
+  "created_at": "2026-12-26T08:23:45.355758+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:8c72ad75eea817af6b45d91dc9cf49cb382d411d3531a0050f025616e43cecbc",
+      "prior_test_hashes": {
+        "tests/orchestration/test_whole_run.py": "sha256-pyast:v2:0d91d3f8532f70580d0eb124633f88677d66e52ceb0e0d3837927e589fd0994a",
+        "tests/orchestration/test_proofs_after_commit.py": "sha256-pyast:v2:740a3250901c1ff0a402c3bb70424d059fde48cd89e3d68f57f3d752b56fe0e7"
+      },
+      "revised_at": "2026-12-26T08:29:46.476723+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-16a-settle-tests-of-committed-code.manifest.yaml -> manifests/136-16a-settle-tests-of-committed-code.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-16a-settle-tests-of-committed-code.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-16a-settle-tests-of-committed-code.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T08:35:39.629688+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_proofs_after_commit.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_proofs_after_commit.py::test_red_check_says_whether_everything_passes\nFAILED tests/orchestration/test_proofs_after_commit.py::test_next_reviewer_knows_what_cannot_be_locked\nFAILED tests/orchestration/test_proofs_after_commit.py::test_criterion_that_only_the_new_test_proves_needs_the_person\nFAILED tests/orchestration/test_proofs_after_commit.py::test_locked_test_that_the_author_names_is_the_proof_again\nFAILED tests/orchestration/test_proofs_after_commit.py::test_refused_criterion_goes_to_the_test_author_again\nFAILED tests/orchestration/test_proofs_after_commit.py::test_answer_that_settles_nothing_goes_back_to_the_author[left out]\nFAILED tests/orchestration/test_proofs_after_commit.py::test_answer_that_settles_nothing_goes_back_to_the_author[nothing]\nFAILED tests/orchestration/test_proofs_after_commit.py::test_new_test_beside_the_proof_that_the_author_names\nFAILED tests/orchestration/test_proofs_after_commit.py::test_every_refusal_grants_new_rounds[none]\nFAILED tests/orchestration/test_proofs_after_commit.py::test_every_refusal_grants_new_rounds[another]\nFAILED tests/orchestration/test_proofs_after_commit.py::test_rounds_are_granted_for_one_child\nFAILED tests/orchestration/test_proofs_after_commit.py::test_decision_about_a_weaker_answer_settles_the_lost_proof[True]\nFAILED tests/orchestration/test_proofs_after_commit.py::test_decision_about_a_weaker_answer_settles_the_lost_proof[False]\nFAILED tests/orchestration/test_proofs_after_commit.py::test_accepted_criterion_is_not_asked_about_again\nFAILED tests/orchestration/test_proofs_after_commit.py::test_proof_that_is_gone_needs_the_person\nFAILED tests/orchestration/test_proofs_after_commit.py::test_refused_loss_reopens_the_committed_child\nFAILED tests/orchestration/test_proofs_after_commit.py::test_proofs_are_lost_once_and_only_after_the_lock\nFAILED tests/orchestration/test_proofs_after_commit.py::test_claim_for_a_refused_criterion_is_opened_once\nFAILED tests/orchestration/test_proofs_after_commit.py::test_prompt_marks_the_points_that_cannot_be_locked\n29 failed, 1 passed in 131.03s (0:02:11)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_whole_run.py -q",
+        "exit_code": 1,
+        "output_tail": "            ),\n        ],\n        ids=[\"proof\", \"outcome\", \"contract\"],\n    )\n    def test_condition_that_does_not_hold_prevents_ready(committed, path, change, detail):\n        _commit(committed, path, change)\n    \n        state = committed.work(_final())\n    \n        if path == _test(SECOND):  # The person decides about a lost proof.\n>           assert state == \"awaiting_person unproven_criterion\"\nE           AssertionError: assert 'blocked evidence_unavailable' == 'awaiting_per...ven_criterion'\nE             \nE             - awaiting_person unproven_criterion\nE             + blocked evidence_unavailable\n\n/home/mamertofabian/.local/share/epic-136/c16a/tests/orchestration/test_whole_run.py:450: AssertionError\n=========================== short test summary info ============================\nFAILED tests/orchestration/test_whole_run.py::test_condition_that_does_not_hold_prevents_ready[proof]\n1 failed, 42 passed in 216.13s (0:03:36)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-16a-settle-tests-of-committed-code.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "136-16-check-the-whole-run",
+      "path": "tests/orchestration/test_whole_run.py",
+      "predecessor_hash": "sha256-pyast:v2:9730127cb796cae5dcf0dbb0b77937a97a001a5ba1efea32ebf84794ada0db20",
+      "replacement_hash": "sha256-pyast:v2:0d91d3f8532f70580d0eb124633f88677d66e52ceb0e0d3837927e589fd0994a"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.passing",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.passing:kind=attribute",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.passing:of=RedCheck",
+      "maid_runner/orchestration/child_lock.py:attribute:RedCheck.passing:type=bool",
+      "maid_runner/orchestration/hardening.py:function:ask_about_proofs",
+      "maid_runner/orchestration/hardening.py:function:ask_about_proofs:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/hardening.py:function:ask_about_proofs:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:ask_about_proofs:kind=function",
+      "maid_runner/orchestration/hardening.py:function:ask_about_proofs:returns=RunPosition | None",
+      "maid_runner/orchestration/hardening.py:function:lose_proofs",
+      "maid_runner/orchestration/hardening.py:function:lose_proofs:arg=lost:type=Mapping[str, str]:default=None",
+      "maid_runner/orchestration/hardening.py:function:lose_proofs:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/hardening.py:function:lose_proofs:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/hardening.py:function:lose_proofs:kind=function",
+      "maid_runner/orchestration/hardening.py:function:lose_proofs:returns=None",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.left_out",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.left_out:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.left_out:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.left_out:type=tuple[str, ...] | None",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.untestable",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.untestable:kind=attribute",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.untestable:of=LockedTestsRecord",
+      "maid_runner/orchestration/locked_tests.py:attribute:LockedTestsRecord.untestable:type=tuple[ChangedTest, ...]",
+      "maid_runner/orchestration/locked_tests.py:function:grant_rounds",
+      "maid_runner/orchestration/locked_tests.py:function:grant_rounds:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:grant_rounds:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/locked_tests.py:function:grant_rounds:kind=function",
+      "maid_runner/orchestration/locked_tests.py:function:grant_rounds:returns=None",
+      "maid_runner/orchestration/whole_run.py:function:prove_again",
+      "maid_runner/orchestration/whole_run.py:function:prove_again:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/whole_run.py:function:prove_again:kind=function",
+      "maid_runner/orchestration/whole_run.py:function:prove_again:returns=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=base:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=changes:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=criteria:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=gates:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=goal:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=manifests:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=out_of_scope:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=system:type=str:default=None",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:arg=untestable:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:kind=function",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:replaces=136-16-check-the-whole-run",
+      "maid_runner/orchestration/whole_run_prompts.py:function:run_prompt:returns=str",
+      "tests/orchestration/test_proofs_after_commit.py:test_accepted_criterion_is_not_asked_about_again",
+      "tests/orchestration/test_proofs_after_commit.py:test_accepted_criterion_is_not_asked_about_again:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_answer_that_settles_nothing_goes_back_to_the_author",
+      "tests/orchestration/test_proofs_after_commit.py:test_answer_that_settles_nothing_goes_back_to_the_author:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_claim_for_a_refused_criterion_is_opened_once",
+      "tests/orchestration/test_proofs_after_commit.py:test_claim_for_a_refused_criterion_is_opened_once:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_criterion_that_only_the_new_test_proves_needs_the_person",
+      "tests/orchestration/test_proofs_after_commit.py:test_criterion_that_only_the_new_test_proves_needs_the_person:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_decision_about_a_weaker_answer_settles_the_lost_proof",
+      "tests/orchestration/test_proofs_after_commit.py:test_decision_about_a_weaker_answer_settles_the_lost_proof:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_every_refusal_grants_new_rounds",
+      "tests/orchestration/test_proofs_after_commit.py:test_every_refusal_grants_new_rounds:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_killed_driver_leaves_the_test_out_once",
+      "tests/orchestration/test_proofs_after_commit.py:test_killed_driver_leaves_the_test_out_once:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_locked_test_that_the_author_names_is_the_proof_again",
+      "tests/orchestration/test_proofs_after_commit.py:test_locked_test_that_the_author_names_is_the_proof_again:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_new_test_beside_the_proof_that_the_author_names",
+      "tests/orchestration/test_proofs_after_commit.py:test_new_test_beside_the_proof_that_the_author_names:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_new_test_of_a_child_without_a_commit_blocks",
+      "tests/orchestration/test_proofs_after_commit.py:test_new_test_of_a_child_without_a_commit_blocks:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_new_test_of_committed_code_with_the_installed_maid",
+      "tests/orchestration/test_proofs_after_commit.py:test_new_test_of_committed_code_with_the_installed_maid:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_next_reviewer_knows_what_cannot_be_locked",
+      "tests/orchestration/test_proofs_after_commit.py:test_next_reviewer_knows_what_cannot_be_locked:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_other_findings_of_the_review_reach_the_implementer",
+      "tests/orchestration/test_proofs_after_commit.py:test_other_findings_of_the_review_reach_the_implementer:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_prompt_marks_the_points_that_cannot_be_locked",
+      "tests/orchestration/test_proofs_after_commit.py:test_prompt_marks_the_points_that_cannot_be_locked:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_proof_that_is_gone_needs_the_person",
+      "tests/orchestration/test_proofs_after_commit.py:test_proof_that_is_gone_needs_the_person:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_proofs_are_lost_once_and_only_after_the_lock",
+      "tests/orchestration/test_proofs_after_commit.py:test_proofs_are_lost_once_and_only_after_the_lock:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_red_check_says_whether_everything_passes",
+      "tests/orchestration/test_proofs_after_commit.py:test_red_check_says_whether_everything_passes:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_refused_criterion_goes_to_the_test_author_again",
+      "tests/orchestration/test_proofs_after_commit.py:test_refused_criterion_goes_to_the_test_author_again:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_refused_loss_reopens_the_committed_child",
+      "tests/orchestration/test_proofs_after_commit.py:test_refused_loss_reopens_the_committed_child:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_rounds_are_granted_for_one_child",
+      "tests/orchestration/test_proofs_after_commit.py:test_rounds_are_granted_for_one_child:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_what_was_asked_for_is_kept_for_the_person",
+      "tests/orchestration/test_proofs_after_commit.py:test_what_was_asked_for_is_kept_for_the_person:kind=test_function",
+      "tests/orchestration/test_proofs_after_commit.py:test_without_a_run_on_the_committed_code_the_person_must_help",
+      "tests/orchestration/test_proofs_after_commit.py:test_without_a_run_on_the_committed_code_the_person_must_help:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/orchestration/test_proofs_after_commit.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/locked_tests.py",
+        "maid_runner/orchestration/whole_run.py",
+        "maid_runner/orchestration/whole_run_prompts.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_view.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/test_whole_run.py"
+      ],
+      "scope": [
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/child_queue.py",
+        "maid_runner/orchestration/run_control.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_proofs_after_commit.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_new_test_of_committed_code_with_the_installed_maid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_test_of_a_child_without_a_commit_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_what_was_asked_for_is_kept_for_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_findings_of_the_review_reach_the_implementer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_without_a_run_on_the_committed_code_the_person_must_help"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_driver_leaves_the_test_out_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_red_check_says_whether_everything_passes"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_next_reviewer_knows_what_cannot_be_locked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_criterion_that_only_the_new_test_proves_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_locked_test_that_the_author_names_is_the_proof_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_criterion_goes_to_the_test_author_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_that_settles_nothing_goes_back_to_the_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_test_beside_the_proof_that_the_author_names"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_refusal_grants_new_rounds"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rounds_are_granted_for_one_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_decision_about_a_weaker_answer_settles_the_lost_proof"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_accepted_criterion_is_not_asked_about_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_proof_that_is_gone_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_loss_reopens_the_committed_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_proofs_are_lost_once_and_only_after_the_lock"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_claim_for_a_refused_criterion_is_opened_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompt_marks_the_points_that_cannot_be_locked"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_lock.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "passing",
+              "description": "Whether every command ran to its end and none failed.",
+              "of": "RedCheck",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/hardening.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "lose_proofs",
+              "description": "Records that no locked test proves these criteria any more, with the reasons.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "lost",
+                  "type": "Mapping[str, str]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "ask_about_proofs",
+              "description": "Lets the person decide on such criteria. None if there are none.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition | None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/locked_tests.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "grant_rounds",
+              "description": "Lets the claims about the tests of a child count from the start again.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "attribute",
+              "name": "untestable",
+              "description": "Changes that the committed code passes already.",
+              "of": "LockedTestsRecord",
+              "type": "tuple[ChangedTest, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "left_out",
+              "description": "Criteria that lose their proof while such a change is taken back.",
+              "of": "LockedTestsRecord",
+              "type": "tuple[str, ...] | None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "prove_again",
+              "description": "Opens the claim that refused criteria of a locked child need a test.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/whole_run_prompts.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "run_prompt",
+              "description": "The prompt of the review, also with what cannot be locked.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "goal",
+                  "type": "str"
+                },
+                {
+                  "name": "base",
+                  "type": "str"
+                },
+                {
+                  "name": "manifests",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "criteria",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "out_of_scope",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "changes",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "gates",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "system",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "untestable",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "str",
+              "replaces": "136-16-check-the-whole-run"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/test_whole_run.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/child_commit.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/orchestration/child_outcome.py",
+          "reason": "The Outcome names what was asked for. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/child_queue.py",
+          "reason": "The person is asked before the gates. No signature changes."
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "reason": "A rejection opens the claim. No signature changes."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "136-16-check-the-whole-run",
+        "path": "tests/orchestration/test_whole_run.py"
+      }
+    ],
+    "test_files": [
+      "tests/orchestration/test_proofs_after_commit.py",
+      "tests/orchestration/test_whole_run.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_proofs_after_commit.py -q",
+      "uv run python -m pytest tests/orchestration/test_whole_run.py -q",
+      "uv run maid validate manifests/136-16a-settle-tests-of-committed-code.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

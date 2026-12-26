@@ -408,8 +408,11 @@ commit. A blocking finding reopens the child that owns the affected files:
 - New or changed test that fails on the committed code: revise the lock before the fix,
   as `docs/draft-manifest-workflow.md` requires once implementation is committed.
 - Missing test for code that is already correct: no valid red evidence is possible, so
-  the test is not added. It is reported as advisory, or as an unproven criterion when
-  a criterion depends on it.
+  the test is not added. The locked tests come back, and the Outcome of the child names
+  what was asked for. The next reviewer of the run reads that it is no finding. If the
+  test author says that only the new test proves a criterion, the person decides on it as
+  on any other unproven criterion. The gates, the review and the commit repeat, so that
+  the Outcome is about what is there.
 - Contract change: the contract change path first.
 
 ## States
@@ -437,7 +440,7 @@ commit. A blocking finding reopens the child that owns the affected files:
 | | `reject --feedback` on a child's commit | `running`: the writer acts on it and the gates repeat |
 | | `reject --feedback` on a weaker test | `running`: the locked test is restored and the implementer continues. If the contract was changed since the lock, the test goes back to its author instead |
 | | `reject --feedback` on a critical change | `drafting`, as a contract change |
-| | `reject --feedback` on an unproven criterion | `running`: the test author tries again. If no failing test is possible, `running` then blocks with `evidence_unavailable` |
+| | `reject --feedback` on an unproven criterion | `running`: the test author tries again. If no failing test is possible, `running` then blocks with `evidence_unavailable`. For a locked child the person is asked again |
 | `blocked` | `resume`, when the condition below is met | the state it was blocked in |
 | `blocked` with `approval_invalid` | `resume` | `drafting` if it was blocked there, otherwise `awaiting_approval`. Refused once the drafts are committed: only `cancel` is left |
 | any of the above | `cancel` | `cancelled` |
@@ -446,6 +449,11 @@ Only `drafting`, `approved` and `running` can become `blocked`. `running` can bl
 every reason, and `drafting` for every reason except `commit_failed`. The run model does no
 I/O: resume conditions and facts such as "the approval is current" are inputs that the driver establishes, and a
 transition whose input is missing or false is rejected.
+
+A committed child can lose the test of a criterion, for example through a later commit by
+hand. The check of the whole run then stops in `awaiting_person` for that criterion.
+`accept` lets the check go on, and `reject --feedback` reopens the child for its test
+author.
 
 The approval is current from `approve` until the person rejects the drafts commit or the
 record is found changed. Rejecting a proposed contract change does not end it, because
