@@ -117,6 +117,8 @@ description: |
   finding repeats all gates and gets a fresh reviewer, an advisory finding does not, a
   review limit blocks, and a test gap gets fresh red evidence with later drafts
   present. Extend accept to weaker tests.
+  Split into 136-12 (the review), 136-12a (the files a lock covers are remembered) and
+  136-12b (changes to locked tests, and accept).
   136-13 Contract change after lock. Planner edit including later drafts, plan
   review, comparison, person decision, safe revision, test review and return to the
   gates. Accept when an implementer that reports a wrong signature, before or after
@@ -124,6 +126,8 @@ description: |
   returns to work without the person, a change that also edits a later draft revises
   the lock, a rejected change never reaches the lock, and an implementer edit of the
   manifest is still a violation.
+  Split into 136-13 (the planner settles a gap), 136-13a (the person decides on the
+  change) and 136-13b (the work goes on with the new contract).
   136-14 Finish one child: Outcome, final verify and commit, plus accept for child
   commits and critical changes. Accept when the commit holds exactly the changed
   paths, a failing or file-changing hook leaves nothing staged and repeats the gates
@@ -132,16 +136,21 @@ description: |
   rejection follows the state table.
   The critical-change stop must also cover a changed file whose name contains a
   backslash. maid assess leaves such a file out of its changed paths today.
+  Split into 136-14 (Outcome and final verify) and 136-14a (critical changes, commit and
+  accept).
   136-15 Child queue and limits, with the driver started by approve. Accept when a
   two-child run completes without the person, each limit blocks with its reason,
   extra attempts and higher limits are refused without the person's terminal, and
   the run's own manifests and locks do not cause a critical-change stop.
+  Split into 136-15 (the queue, started by approve) and 136-15a (resume with feedback).
   136-16 Whole-run check and reopened children. Accept when a final finding reopens
   the right child, a contract change to a committed child also reopens its later
   dependents in order, repeated reopening ends at the review limit, a criterion whose
   proof was lost stops for the person, a missing test for correct committed code is
   reported and leaves the lock unchanged, and each unmet ready condition in the design
   prevents ready.
+  Split into 136-16 (the check and reopened children), 136-16a (findings about the tests
+  of committed code, and lost proofs) and 136-16b (contract change of a committed child).
   136-17 Delivery report and the report command. Accept when every fact in the
   report comes from the run store, and accepted unproven criteria, unknown cost,
   optional checks that did not run and contract changes and every change to a locked

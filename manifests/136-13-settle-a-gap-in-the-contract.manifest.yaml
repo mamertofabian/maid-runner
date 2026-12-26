@@ -1,0 +1,556 @@
+# draft-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Let the planner of a run change a contract that a session found wrong, or say why it stays
+type: feature
+created: '2026-12-26T00:16:40Z'
+metadata:
+  priority: high
+  tags:
+  - orchestration
+  - planning
+  - review
+description: |
+  Child 136-13 of manifests/drafts/136-00-orchestrated-maid-runs.epic.yaml. Behaviour is defined by "Contract changes after
+  the lock" and "States" in docs/plans/orchestrated-maid-runs.md. The commands of the person for such a change are 136-13a,
+  and what a changed contract means for the tests and the code of the child is 136-13b. Nothing calls change_contract yet.
+
+  A test author, a reviewer or the implementer reported a gap, or a session changed the manifest materially. The gap is in the
+  record of the tests before the lock, and in the record of the implementation after it. The run is drafting. change_contract
+  settles the gap.
+  1. The planner goes on in its session. It may change the manifest of the child, the later drafts and the epic. It returns
+     whether a change is needed, the reason, and the complete plan. What the person said about earlier gaps is marked so.
+  2. The driver checks the answer without a model: the schema of each changed manifest, the children and their order, the plan
+     of finished children, changed tests that the new contract does not declare, and whether the answer fits the files.
+  3. Unless nothing differs, a fresh plan reviewer examines the change. It learns what was reported, the reason, the
+     differences from the approval, also the ones that need none, what was approved since the report, and what the person said, and nothing of earlier
+     findings.
+  4. If anything differs from the approval that needs a new one, the run waits in awaiting_approval, with everything that is
+     material in changes. Otherwise the gap is settled and the run is running again.
+
+  settle_contract settles a reviewed change once the approval covers it, and does nothing else. So nobody has to say that the
+  change was approved. Before the lock, the test author reads how the gap was settled. After it, the implementer reads it, and
+  if the manifest is not as it was locked, it is also a claim for change_locked_tests, because the tests must be looked at and
+  locked again. Problems and claims that were open stay open.
+
+  The text about a settled gap says what happened, whatever the planner answered: which changes the person approved since
+  the report, as the stored approvals say it, that a manifest was changed without need of an approval, or that the
+  contract stays.
+
+  Limits.
+  - If the same gap comes back after the contract stayed, or the planner lets it stay twice in a row, the run blocks with
+    no_progress. The one who reports it and the planner do not agree then.
+  - rounds counts reviews over all gaps until the person decides. So changes that need no approval cannot go on forever.
+  - If the driver is killed while it settles a withdrawal, and the next session reports the very same words, that report is
+    taken for the settled one. The block with no_progress then comes one report later.
+  - tell_contract_planner records what the person says, also after a rejection, and grants new attempts and rounds.
+
+  What differs is told without leaving anything out, because the person approves these words. Of long values only the part from
+  the first difference to the last is told.
+
+  Left to 136-13b, before anything calls these steps.
+  - Approved changes of later drafts and of the epic stay uncommitted until the child is committed. Until 136-13b, harden_child
+    and implement_child take them for foreign files and block.
+  - Files that the new contract does not name any more are not put back yet, so also change_contract can block on them.
+  - A criterion or planned test that changes only in the plan does not yet send locked tests back to their author.
+
+  Not included: new, removed or reordered children, and changes to the plan of finished children.
+temptations:
+- risk: Take the word of the planner that a change is small.
+  instead: Compare the manifests and the plan with the approved copy. Everything that the comparison does not permit needs the person.
+- risk: Record somewhere that the person approved the change.
+  instead: Compare again with the current approval. An approval that covers the reviewed files settles the gap.
+- risk: Give the planner new attempts for every gap without end.
+  instead: Count the reviews over all gaps, and stop when the contract stays twice in a row.
+- risk: Clear the claim or the problems of a review together with the gap.
+  instead: Keep both, because the gap was only the first of the findings.
+files:
+  create:
+  - path: maid_runner/orchestration/contract_change.py
+    artifacts:
+    - kind: class
+      name: ContractChangeRecord
+      description: Frozen. How far the change of the contract of one child is.
+    - kind: attribute
+      name: slug
+      of: ContractChangeRecord
+      type: str
+    - kind: attribute
+      name: gaps
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+      description: The gaps that are open, or nothing.
+    - kind: attribute
+      name: session
+      of: ContractChangeRecord
+      type: str | None
+    - kind: attribute
+      name: asked
+      of: ContractChangeRecord
+      type: bool
+    - kind: attribute
+      name: needed
+      of: ContractChangeRecord
+      type: bool
+      description: Whether the planner says that a change is needed.
+    - kind: attribute
+      name: reason
+      of: ContractChangeRecord
+      type: str
+    - kind: attribute
+      name: plan
+      of: ContractChangeRecord
+      type: RunPlan | None
+      description: The plan that goes with the change.
+    - kind: attribute
+      name: feedback
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+    - kind: attribute
+      name: delivered
+      of: ContractChangeRecord
+      type: int
+    - kind: attribute
+      name: before
+      of: ContractChangeRecord
+      type: str
+      description: Identifies the manifests as they were when the gap was reported.
+    - kind: attribute
+      name: problems
+      of: ContractChangeRecord
+      type: str
+    - kind: attribute
+      name: failure
+      of: ContractChangeRecord
+      type: str
+    - kind: attribute
+      name: attempts
+      of: ContractChangeRecord
+      type: int
+    - kind: attribute
+      name: rounds
+      of: ContractChangeRecord
+      type: int
+      description: Reviews since the person last decided.
+    - kind: attribute
+      name: reviewed
+      of: ContractChangeRecord
+      type: str
+      description: Identifies the manifests and the plan that were reviewed.
+    - kind: attribute
+      name: changes
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+      description: What the person must approve.
+    - kind: attribute
+      name: edited
+      of: ContractChangeRecord
+      type: bool
+      description: Whether the reviewed manifests differ from those of the report.
+    - kind: attribute
+      name: approvals
+      of: ContractChangeRecord
+      type: int
+      description: How many approvals there were when the gap was reported.
+    - kind: attribute
+      name: approved_at
+      of: ContractChangeRecord
+      type: str
+      description: When the last of these approvals was given.
+    - kind: attribute
+      name: heard
+      of: ContractChangeRecord
+      type: int
+      description: How much of the feedback belongs to earlier gaps.
+    - kind: attribute
+      name: known
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+      description: Permitted differences from before the report.
+    - kind: attribute
+      name: given_up
+      of: ContractChangeRecord
+      type: BlockReason | None
+    - kind: attribute
+      name: withdrawn
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+      description: Gaps after which the contract stayed the same.
+    - kind: attribute
+      name: settled
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+      description: How each gap was settled, for the report.
+    - kind: attribute
+      name: remarks
+      of: ContractChangeRecord
+      type: tuple[str, ...]
+    - kind: function
+      name: load_contract_change
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: slug
+        type: str
+      returns: ContractChangeRecord
+      description: The record of a child. RunStoreError if it is corrupt.
+    - kind: function
+      name: approval_before
+      args:
+      - name: store
+        type: RunStore
+      - name: run_id
+        type: str
+      - name: record
+        type: ContractChangeRecord
+      returns: Approval
+      description: The approval that applied when the gap was reported. ApprovalInvalidError if it is gone.
+    - kind: function
+      name: plan_changes
+      args:
+      - name: before
+        type: RunPlan
+      - name: after
+        type: RunPlan
+      returns: list[str]
+      description: How two plans differ, in plain words and without leaving anything out.
+    - kind: function
+      name: change_contract
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: RunPosition
+      description: Settles the open gap of a child, or stops for the approval of the change. RunBlockedError or RunStoppedError otherwise.
+    - kind: function
+      name: settle_contract
+      args:
+      - name: context
+        type: RunContext
+      - name: slug
+        type: str
+      returns: bool
+      description: Gives the work back to its writers if the approval covers the reviewed change. False if none waits for this.
+    - kind: function
+      name: tell_contract_planner
+      args:
+      - name: owner
+        type: RunOwner
+      - name: slug
+        type: str
+      - name: feedback
+        type: str
+      returns: None
+      description: Records what the person says about a change. ValueError if none is open.
+  - path: maid_runner/orchestration/contract_change_prompts.py
+    artifacts:
+    - kind: attribute
+      name: CONTRACT_CHANGE_SCHEMA
+      type: dict[str, Any]
+    - kind: function
+      name: contract_change_prompt
+      args:
+      - name: skills
+        type: str
+      - name: manifest
+        type: str
+      - name: drafts
+        type: Iterable[str]
+      - name: plan
+        type: Mapping[str, Any]
+      - name: gaps
+        type: Iterable[str]
+      - name: earlier
+        type: Iterable[str]
+        default: ()
+      - name: feedback
+        type: Iterable[str]
+        default: ()
+      returns: str
+      description: The prompt of a planner for one reported gap.
+    - kind: function
+      name: contract_change_message
+      args:
+      - name: feedback
+        type: Iterable[str]
+      - name: problems
+        type: str
+      returns: str
+      description: What the planner is told next about the same gap.
+    - kind: function
+      name: contract_review_prompt
+      args:
+      - name: skills
+        type: str
+      - name: manifest
+        type: str
+      - name: drafts
+        type: Iterable[str]
+      - name: plan
+        type: Mapping[str, Any]
+      - name: gaps
+        type: Iterable[str]
+      - name: reason
+        type: str
+      - name: changes
+        type: Iterable[str]
+      - name: feedback
+        type: Iterable[str]
+      - name: earlier
+        type: Iterable[str]
+        default: ()
+      returns: str
+      description: The prompt of a review of the change, without earlier findings.
+  - path: tests/orchestration/test_contract_change.py
+    artifacts:
+    - kind: test_function
+      name: test_changed_signature_needs_one_approval_and_then_new_tests
+    - kind: test_function
+      name: test_gap_before_the_lock_changes_the_draft
+    - kind: test_function
+      name: test_later_draft_and_plan_change_with_the_contract
+    - kind: test_function
+      name: test_changed_plan_is_a_change_although_the_manifests_stay
+    - kind: test_function
+      name: test_differences_of_two_plans_are_complete
+    - kind: test_function
+      name: test_changed_epic_needs_an_approval
+    - kind: test_function
+      name: test_withdrawn_change_goes_back_to_work_without_the_person
+    - kind: test_function
+      name: test_withdrawn_change_before_the_lock_reaches_the_test_author
+    - kind: test_function
+      name: test_change_that_needs_no_approval_is_reviewed_and_locked_again
+    - kind: test_function
+      name: test_answer_that_denies_a_change_is_reviewed_and_reported_as_a_change
+    - kind: test_function
+      name: test_file_that_a_killed_planner_wrote_is_a_change
+    - kind: test_function
+      name: test_broken_manifest_is_repaired_by_the_planner
+    - kind: test_function
+      name: test_feedback_about_an_earlier_gap_is_no_answer_to_the_next
+    - kind: test_function
+      name: test_gap_that_comes_back_after_a_withdrawal_needs_the_person
+    - kind: test_function
+      name: test_endless_changes_without_the_person_are_stopped
+    - kind: test_function
+      name: test_rejected_change_is_revised_or_withdrawn
+    - kind: test_function
+      name: test_other_findings_of_the_same_review_stay_open
+    - kind: test_function
+      name: test_feedback_needs_an_open_gap
+    - kind: test_function
+      name: test_wrong_answer_goes_back_to_the_planner
+    - kind: test_function
+      name: test_children_and_their_order_stay
+    - kind: test_function
+      name: test_plan_of_a_finished_child_stays
+    - kind: test_function
+      name: test_promotion_of_a_finished_child_is_no_approved_change
+    - kind: test_function
+      name: test_manifest_that_is_a_link_goes_back_to_the_planner
+    - kind: test_function
+      name: test_same_wrong_answer_twice_stops
+    - kind: test_function
+      name: test_schema_error_goes_back_to_the_planner
+    - kind: test_function
+      name: test_test_that_the_new_contract_does_not_declare_is_a_problem
+    - kind: test_function
+      name: test_finding_goes_back_to_the_planner_and_to_a_fresh_reviewer
+    - kind: test_function
+      name: test_reviews_are_limited
+    - kind: test_function
+      name: test_planner_and_reviewer_get_what_they_need
+    - kind: test_function
+      name: test_planner_may_change_only_manifests
+    - kind: test_function
+      name: test_foreign_file_blocks
+    - kind: test_function
+      name: test_planner_of_the_run_goes_on_and_a_lost_session_is_replaced
+    - kind: test_function
+      name: test_new_session_gets_the_whole_task
+    - kind: test_function
+      name: test_new_session_gets_what_the_person_said
+    - kind: test_function
+      name: test_interrupted_end_is_finished_later
+    - kind: test_function
+      name: test_interrupted_end_before_the_lock_is_finished_later
+    - kind: test_function
+      name: test_interrupted_end_is_not_mixed_with_the_next_gap
+    - kind: test_function
+      name: test_approval_of_something_else_is_no_approval_of_the_change
+    - kind: test_function
+      name: test_change_that_was_undone_by_hand_was_not_approved
+    - kind: test_function
+      name: test_only_what_the_person_approved_is_reported
+    - kind: test_function
+      name: test_later_drafts_the_plan_and_the_epic_are_reported_as_approved
+    - kind: test_function
+      name: test_approval_is_reported_after_a_kill
+    - kind: test_function
+      name: test_approval_belongs_to_the_gap_it_was_given_for
+    - kind: test_function
+      name: test_feedback_after_the_approval_is_heard_first
+    - kind: test_function
+      name: test_change_after_the_review_is_reviewed_again
+    - kind: test_function
+      name: test_work_needs_a_drafting_run_without_an_open_step
+    - kind: test_function
+      name: test_damaged_record_is_an_error
+    - kind: test_function
+      name: test_discarded_approvals_end_the_work_on_a_gap
+    - kind: test_function
+      name: test_approval_before_a_new_gap_is_the_current_one
+    - kind: test_function
+      name: test_change_in_between_makes_a_second_withdrawal_a_first_one
+    - kind: test_function
+      name: test_changes_of_a_manifest_are_told_without_those_of_tests
+    - kind: test_function
+      name: test_difference_at_the_end_of_a_long_text_is_told
+    - kind: test_function
+      name: test_earlier_approval_is_compared_with_the_current_one
+    - kind: test_function
+      name: test_prompts_and_schema_of_a_contract_change
+  edit:
+  - path: maid_runner/orchestration/child_contract.py
+    artifacts:
+    - kind: function
+      name: approved_child
+      args:
+      - name: context
+        type: RunContext
+      - name: approval
+        type: Approval
+      - name: slug
+        type: str
+      returns: ChildContract
+      description: What one approval, also an earlier one, says about a child.
+    - kind: function
+      name: contract_differences
+      args:
+      - name: child
+        type: ChildContract
+      - name: current
+        type: Mapping[str, Any]
+      - name: created
+        type: str | None
+        default: None
+      - name: permitted
+        type: bool
+        default: 'False'
+      returns: tuple[str, ...]
+      description: What a contract says otherwise than the approved one.
+    - kind: function
+      name: manifest_changes
+      args:
+      - name: context
+        type: RunContext
+      - name: child
+        type: ChildContract
+      - name: path
+        type: str
+      - name: created
+        type: str | None
+        default: None
+      - name: permitted
+        type: bool
+        default: 'False'
+      returns: tuple[str, ...]
+      description: What a manifest says otherwise than the approval and may not without a new one.
+  scope:
+  - path: tests/orchestration/run_child.py
+    reason: Test helper. A step for a planner that changes the contract or lets it stay.
+  read:
+  - docs/plans/orchestrated-maid-runs.md
+  - tests/orchestration/run_harness.py
+  - tests/orchestration/agent_contract.py
+  - maid_runner/orchestration/approval.py
+  - maid_runner/orchestration/child_lock.py
+  - maid_runner/orchestration/contract_comparison.py
+  - maid_runner/orchestration/hardening.py
+  - maid_runner/orchestration/implementation.py
+  - maid_runner/orchestration/lock_revision.py
+  - maid_runner/orchestration/planning.py
+  - maid_runner/orchestration/planning_prompts.py
+  - maid_runner/orchestration/run_model.py
+  - maid_runner/orchestration/run_session.py
+  - maid_runner/orchestration/run_store.py
+  - maid_runner/orchestration/session_changes.py
+  - maid_runner/orchestration/workspace.py
+validate:
+- uv run python -m pytest tests/orchestration/test_contract_change.py -q
+- uv run maid validate manifests/136-13-settle-a-gap-in-the-contract.manifest.yaml --mode behavioral --quiet
+outcome:
+  status: completed
+  completed_at: '2026-12-26T03:47:23Z'
+  summary: When a contract is wrong, the planner changes it or explains why it stays. The driver compares the answer with the approval, has it reviewed, and returns to work, or waits for the person if anything differs that needs a new approval.
+  rationale: The driver compares files with the approved copy instead of trusting the answer of the planner. What was approved since the report comes from the stored approvals, so neither a kill nor an edited file can make the report say something else.
+  agent:
+    model: claude-opus-5-6
+    provider: anthropic
+    client: claude-code
+    skills:
+    - maid-planner
+  lessons:
+  - lesson_type: contract
+    summary: Counting stored records is not enough to find one again. A discarded record made the count point to another approval, so the record now also holds the time of the approval it means.
+    tags:
+    - orchestration
+    - approval
+    paths:
+    - maid_runner/orchestration/contract_change.py
+  - lesson_type: contract
+    summary: A planner that withdraws every change can loop without end. Two withdrawals in a row now stop the run for the person.
+    tags:
+    - orchestration
+    - limits
+    paths:
+    - maid_runner/orchestration/contract_change.py
+  review_notes:
+  - source: plan_review
+    severity: advisory
+    summary: There was no separate plan review. The manifest was locked under the approval the user gave in advance for this epic, and the implementation reviews also judged the contract.
+  - source: implementation_review
+    severity: needs_changes
+    summary: Three reviews asked for changes. The last one found that the approvals since a gap were counted wrongly after a changed approval record had been discarded.
+  - source: implementation_review
+    severity: ready
+    summary: The fourth review found nothing blocking. It caught 16 of 17 planted defects with the tests, and the last one changes no behaviour.
+  - source: implementation_review
+    severity: follow_up
+    summary: 'Left open: if the approval record is changed while a gap is open, the run can only be cancelled. A withdrawn change is told to the implementer, but not to a test author who reported the gap. The tests of interruptions replace private helpers by name. A check for a record that counts more approvals than exist follows with a later child.'
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/orchestration/test_contract_change.py
+    - -q
+    status: passed
+    summary: 70 passed. Red evidence at lock revision 2 is 70 failed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --since
+    - HEAD
+    status: passed
+    summary: Passed in one run together with the children that were landed with this one.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All commands of the active manifests passed at lock revision 2, in one run together with the children that were landed with this one.

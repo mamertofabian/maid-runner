@@ -11,6 +11,7 @@ import json
 from collections.abc import Mapping
 from contextlib import suppress
 from dataclasses import dataclass, replace
+from os.path import commonprefix
 from typing import Any
 
 from maid_runner.orchestration.approval import (
@@ -33,6 +34,9 @@ from maid_runner.orchestration.run_session import RunBlockedError, RunContext
 from maid_runner.orchestration.session_changes import WriteStep, allowed_changes
 from maid_runner.orchestration.workspace import uncommitted_files
 
+_LONG = 2000  # Shorter values are shown as they are.
+_AROUND = 100
+
 
 @dataclass(frozen=True)
 class ChildContract:
@@ -54,7 +58,11 @@ def load_child(context: RunContext, slug: str) -> ChildContract:
     Raises RunBlockedError with approval_invalid if there is none, and ValueError if it
     has no such child.
     """
-    approval = _approval(context)
+    return approved_child(context, _approval(context), slug)
+
+
+def approved_child(context: RunContext, approval: Approval, slug: str) -> ChildContract:
+    """Return what one approval, also an earlier one, says about a child."""
     contracts = {item.slug: item.contract for item in approval.contracts}
     if slug not in contracts:
         raise ValueError(f"{slug!r} is no child of this run")
@@ -84,22 +92,49 @@ def load_child(context: RunContext, slug: str) -> ChildContract:
     )
 
 
+def contract_differences(
+    child: ChildContract,
+    current: Mapping[str, Any],
+    created: str | None = None,
+    permitted: bool = False,
+) -> tuple[str, ...]:
+    """Return what a contract says otherwise than the approved one, in plain words.
+
+    These are the differences that need a new approval, or with ``permitted`` the other
+    ones. ``created`` is what the promotion wrote.
+    """
+    comparison = replace(child.comparison, promoted_created=created)
+    return tuple(
+        f"{change.location} was changed from {_differing(change.before, change.after)}"
+        for change in compare_contracts(child.contract, current, comparison)
+        if change.permitted is permitted
+    )
+
+
+def manifest_changes(
+    context: RunContext,
+    child: ChildContract,
+    path: str,
+    created: str | None = None,
+    permitted: bool = False,
+) -> tuple[str, ...]:
+    """Return ``contract_differences`` for the draft or the promoted manifest at ``path``.
+
+    ContractError if it cannot be read.
+    """
+    current = read_contract(context.workspace.path / path)
+    return contract_differences(child, current, created, permitted)
+
+
 def contract_changes(
     context: RunContext, child: ChildContract, path: str, created: str | None = None
 ) -> tuple[str, ...]:
     """Return every change since the approval that needs a new one, in plain words.
 
-    ``path`` is the draft or the promoted manifest, and ``created`` what the promotion
-    wrote. Changed tests count too. ContractError if the manifest cannot be read.
+    Like ``manifest_changes``, but changed tests count too.
     """
     comparison = replace(child.comparison, promoted_created=created)
-    current = read_contract(context.workspace.path / path)
-    changes = [
-        f"{change.location} was changed from {_short(change.before)} to "
-        f"{_short(change.after)}"
-        for change in compare_contracts(child.contract, current, comparison)
-        if not change.permitted
-    ]
+    changes = manifest_changes(context, child, path, created)
     changed = uncommitted_files(context.workspace.path)
     tests = [
         f"{name} was changed without an approved declaration"
@@ -161,6 +196,21 @@ def _paths(contract: Mapping[str, Any]) -> list[str]:
     ]
 
 
-def _short(value: Any) -> str:
-    text = "nothing" if value is None else json.dumps(value, ensure_ascii=False)
-    return text if len(text) <= 2000 else f"{text[:2000]}…"
+def _differing(before: Any, after: Any) -> str:
+    """Return "one to other" for two values.
+
+    Of long ones it is everything from the first difference to the last, because the
+    person approves what is said here.
+    """
+    old, new = (
+        "nothing" if value is None else json.dumps(value, ensure_ascii=False)
+        for value in (before, after)
+    )
+    if max(len(old), len(new)) <= _LONG:
+        return f"{old} to {new}"
+    start = max(0, len(commonprefix([old, new])) - _AROUND)
+    end = len(commonprefix([old[start:][::-1], new[start:][::-1]])) - _AROUND
+    first, last = ("…" if start else ""), ("…" if end > 0 else "")
+    return " to ".join(
+        f"{first}{text[start : len(text) - max(0, end)]}{last}" for text in (old, new)
+    )

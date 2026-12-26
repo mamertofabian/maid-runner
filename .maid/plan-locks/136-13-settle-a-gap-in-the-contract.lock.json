@@ -1,0 +1,1114 @@
+{
+  "manifest_path": "manifests/136-13-settle-a-gap-in-the-contract.manifest.yaml",
+  "manifest_hash": "sha256-contract:6d6213905e2252d60502ff3faffe5f5a07718ffe8239fa65399df65b76439b2c",
+  "test_hashes": {
+    "tests/orchestration/test_contract_change.py": "sha256-pyast:v2:04587b39f5c52fcf20d90da667d2fc7655a623e34407d7802a453977bdbdff59"
+  },
+  "created_at": "2026-12-26T00:15:38.635352+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:58be9a509b3deb5cec4021e10044404bb449f8fff79d2d15147bbd72c7412623",
+      "prior_test_hashes": {
+        "tests/orchestration/test_contract_change.py": "sha256-pyast:v2:04587b39f5c52fcf20d90da667d2fc7655a623e34407d7802a453977bdbdff59"
+      },
+      "revised_at": "2026-12-26T00:16:40.523096+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-13-settle-a-gap-in-the-contract.manifest.yaml -> manifests/136-13-settle-a-gap-in-the-contract.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-13-settle-a-gap-in-the-contract.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-13-settle-a-gap-in-the-contract.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T00:17:47.807590+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_contract_change.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_contract_change.py::test_approval_of_something_else_is_no_approval_of_the_change\nFAILED tests/orchestration/test_contract_change.py::test_change_that_was_undone_by_hand_was_not_approved[False]\nFAILED tests/orchestration/test_contract_change.py::test_change_that_was_undone_by_hand_was_not_approved[True]\nFAILED tests/orchestration/test_contract_change.py::test_only_what_the_person_approved_is_reported\nFAILED tests/orchestration/test_contract_change.py::test_later_drafts_the_plan_and_the_epic_are_reported_as_approved\nFAILED tests/orchestration/test_contract_change.py::test_approval_is_reported_after_a_kill\nFAILED tests/orchestration/test_contract_change.py::test_approval_belongs_to_the_gap_it_was_given_for\nFAILED tests/orchestration/test_contract_change.py::test_feedback_after_the_approval_is_heard_first\nFAILED tests/orchestration/test_contract_change.py::test_change_after_the_review_is_reviewed_again\nFAILED tests/orchestration/test_contract_change.py::test_work_needs_a_drafting_run_without_an_open_step\nFAILED tests/orchestration/test_contract_change.py::test_damaged_record_is_an_error\nFAILED tests/orchestration/test_contract_change.py::test_discarded_approvals_end_the_work_on_a_gap[1]\nFAILED tests/orchestration/test_contract_change.py::test_discarded_approvals_end_the_work_on_a_gap[2]\nFAILED tests/orchestration/test_contract_change.py::test_approval_before_a_new_gap_is_the_current_one\nFAILED tests/orchestration/test_contract_change.py::test_change_in_between_makes_a_second_withdrawal_a_first_one\nFAILED tests/orchestration/test_contract_change.py::test_changes_of_a_manifest_are_told_without_those_of_tests\nFAILED tests/orchestration/test_contract_change.py::test_difference_at_the_end_of_a_long_text_is_told\nFAILED tests/orchestration/test_contract_change.py::test_earlier_approval_is_compared_with_the_current_one\nFAILED tests/orchestration/test_contract_change.py::test_prompts_and_schema_of_a_contract_change\n70 failed in 62.24s (0:01:02)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-13-settle-a-gap-in-the-contract.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_contract.py:function:approved_child",
+      "maid_runner/orchestration/child_contract.py:function:approved_child:arg=approval:type=Approval:default=None",
+      "maid_runner/orchestration/child_contract.py:function:approved_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:approved_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:approved_child:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:approved_child:returns=ChildContract",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences:arg=child:type=ChildContract:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences:arg=created:type=str | None:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences:arg=current:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences:arg=permitted:type=bool:default=False",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:contract_differences:returns=tuple[str, ...]",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:arg=child:type=ChildContract:default=None",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:arg=created:type=str | None:default=None",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:arg=path:type=str:default=None",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:arg=permitted:type=bool:default=False",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:kind=function",
+      "maid_runner/orchestration/child_contract.py:function:manifest_changes:returns=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approvals",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approvals:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approvals:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approvals:type=int",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approved_at",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approved_at:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approved_at:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.approved_at:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.asked",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.asked:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.asked:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.asked:type=bool",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.attempts",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.attempts:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.attempts:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.attempts:type=int",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.before",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.before:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.before:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.before:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.changes",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.changes:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.changes:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.changes:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.delivered",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.delivered:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.delivered:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.delivered:type=int",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.edited",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.edited:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.edited:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.edited:type=bool",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.failure",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.failure:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.failure:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.failure:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.feedback",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.feedback:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.feedback:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.feedback:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.gaps",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.gaps:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.gaps:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.gaps:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.given_up",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.given_up:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.given_up:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.given_up:type=BlockReason | None",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.heard",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.heard:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.heard:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.heard:type=int",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.known",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.known:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.known:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.known:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.needed",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.needed:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.needed:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.needed:type=bool",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.plan",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.plan:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.plan:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.plan:type=RunPlan | None",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.problems",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.problems:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.problems:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.problems:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reason",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reason:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reason:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reason:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.remarks",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.remarks:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.remarks:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.remarks:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reviewed",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reviewed:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reviewed:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.reviewed:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.rounds",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.rounds:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.rounds:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.rounds:type=int",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.session",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.session:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.session:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.session:type=str | None",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.settled",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.settled:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.settled:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.settled:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.slug",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.slug:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.slug:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.slug:type=str",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.withdrawn",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.withdrawn:kind=attribute",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.withdrawn:of=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:attribute:ContractChangeRecord.withdrawn:type=tuple[str, ...]",
+      "maid_runner/orchestration/contract_change.py:class:ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:class:ContractChangeRecord:kind=class",
+      "maid_runner/orchestration/contract_change.py:function:approval_before",
+      "maid_runner/orchestration/contract_change.py:function:approval_before:arg=record:type=ContractChangeRecord:default=None",
+      "maid_runner/orchestration/contract_change.py:function:approval_before:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:approval_before:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/contract_change.py:function:approval_before:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:approval_before:returns=Approval",
+      "maid_runner/orchestration/contract_change.py:function:change_contract",
+      "maid_runner/orchestration/contract_change.py:function:change_contract:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/contract_change.py:function:change_contract:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:change_contract:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:change_contract:returns=RunPosition",
+      "maid_runner/orchestration/contract_change.py:function:load_contract_change",
+      "maid_runner/orchestration/contract_change.py:function:load_contract_change:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:load_contract_change:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:load_contract_change:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/contract_change.py:function:load_contract_change:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:load_contract_change:returns=ContractChangeRecord",
+      "maid_runner/orchestration/contract_change.py:function:plan_changes",
+      "maid_runner/orchestration/contract_change.py:function:plan_changes:arg=after:type=RunPlan:default=None",
+      "maid_runner/orchestration/contract_change.py:function:plan_changes:arg=before:type=RunPlan:default=None",
+      "maid_runner/orchestration/contract_change.py:function:plan_changes:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:plan_changes:returns=list[str]",
+      "maid_runner/orchestration/contract_change.py:function:settle_contract",
+      "maid_runner/orchestration/contract_change.py:function:settle_contract:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/contract_change.py:function:settle_contract:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:settle_contract:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:settle_contract:returns=bool",
+      "maid_runner/orchestration/contract_change.py:function:tell_contract_planner",
+      "maid_runner/orchestration/contract_change.py:function:tell_contract_planner:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:tell_contract_planner:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/contract_change.py:function:tell_contract_planner:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/contract_change.py:function:tell_contract_planner:kind=function",
+      "maid_runner/orchestration/contract_change.py:function:tell_contract_planner:returns=None",
+      "maid_runner/orchestration/contract_change_prompts.py:attribute:CONTRACT_CHANGE_SCHEMA",
+      "maid_runner/orchestration/contract_change_prompts.py:attribute:CONTRACT_CHANGE_SCHEMA:kind=attribute",
+      "maid_runner/orchestration/contract_change_prompts.py:attribute:CONTRACT_CHANGE_SCHEMA:type=dict[str, Any]",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_message",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_message:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_message:arg=problems:type=str:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_message:kind=function",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_message:returns=str",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=drafts:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=earlier:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=feedback:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=gaps:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=plan:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:kind=function",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_change_prompt:returns=str",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=changes:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=drafts:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=earlier:type=Iterable[str]:default=()",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=feedback:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=gaps:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=manifest:type=str:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=plan:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=reason:type=str:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:arg=skills:type=str:default=None",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:kind=function",
+      "maid_runner/orchestration/contract_change_prompts.py:function:contract_review_prompt:returns=str",
+      "tests/orchestration/test_contract_change.py:test_answer_that_denies_a_change_is_reviewed_and_reported_as_a_change",
+      "tests/orchestration/test_contract_change.py:test_answer_that_denies_a_change_is_reviewed_and_reported_as_a_change:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_approval_before_a_new_gap_is_the_current_one",
+      "tests/orchestration/test_contract_change.py:test_approval_before_a_new_gap_is_the_current_one:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_approval_belongs_to_the_gap_it_was_given_for",
+      "tests/orchestration/test_contract_change.py:test_approval_belongs_to_the_gap_it_was_given_for:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_approval_is_reported_after_a_kill",
+      "tests/orchestration/test_contract_change.py:test_approval_is_reported_after_a_kill:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_approval_of_something_else_is_no_approval_of_the_change",
+      "tests/orchestration/test_contract_change.py:test_approval_of_something_else_is_no_approval_of_the_change:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_broken_manifest_is_repaired_by_the_planner",
+      "tests/orchestration/test_contract_change.py:test_broken_manifest_is_repaired_by_the_planner:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_change_after_the_review_is_reviewed_again",
+      "tests/orchestration/test_contract_change.py:test_change_after_the_review_is_reviewed_again:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_change_in_between_makes_a_second_withdrawal_a_first_one",
+      "tests/orchestration/test_contract_change.py:test_change_in_between_makes_a_second_withdrawal_a_first_one:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_change_that_needs_no_approval_is_reviewed_and_locked_again",
+      "tests/orchestration/test_contract_change.py:test_change_that_needs_no_approval_is_reviewed_and_locked_again:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_change_that_was_undone_by_hand_was_not_approved",
+      "tests/orchestration/test_contract_change.py:test_change_that_was_undone_by_hand_was_not_approved:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_changed_epic_needs_an_approval",
+      "tests/orchestration/test_contract_change.py:test_changed_epic_needs_an_approval:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_changed_plan_is_a_change_although_the_manifests_stay",
+      "tests/orchestration/test_contract_change.py:test_changed_plan_is_a_change_although_the_manifests_stay:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_changed_signature_needs_one_approval_and_then_new_tests",
+      "tests/orchestration/test_contract_change.py:test_changed_signature_needs_one_approval_and_then_new_tests:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_changes_of_a_manifest_are_told_without_those_of_tests",
+      "tests/orchestration/test_contract_change.py:test_changes_of_a_manifest_are_told_without_those_of_tests:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_children_and_their_order_stay",
+      "tests/orchestration/test_contract_change.py:test_children_and_their_order_stay:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_damaged_record_is_an_error",
+      "tests/orchestration/test_contract_change.py:test_damaged_record_is_an_error:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_difference_at_the_end_of_a_long_text_is_told",
+      "tests/orchestration/test_contract_change.py:test_difference_at_the_end_of_a_long_text_is_told:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_differences_of_two_plans_are_complete",
+      "tests/orchestration/test_contract_change.py:test_differences_of_two_plans_are_complete:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_discarded_approvals_end_the_work_on_a_gap",
+      "tests/orchestration/test_contract_change.py:test_discarded_approvals_end_the_work_on_a_gap:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_earlier_approval_is_compared_with_the_current_one",
+      "tests/orchestration/test_contract_change.py:test_earlier_approval_is_compared_with_the_current_one:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_endless_changes_without_the_person_are_stopped",
+      "tests/orchestration/test_contract_change.py:test_endless_changes_without_the_person_are_stopped:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_feedback_about_an_earlier_gap_is_no_answer_to_the_next",
+      "tests/orchestration/test_contract_change.py:test_feedback_about_an_earlier_gap_is_no_answer_to_the_next:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_feedback_after_the_approval_is_heard_first",
+      "tests/orchestration/test_contract_change.py:test_feedback_after_the_approval_is_heard_first:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_feedback_needs_an_open_gap",
+      "tests/orchestration/test_contract_change.py:test_feedback_needs_an_open_gap:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_file_that_a_killed_planner_wrote_is_a_change",
+      "tests/orchestration/test_contract_change.py:test_file_that_a_killed_planner_wrote_is_a_change:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_finding_goes_back_to_the_planner_and_to_a_fresh_reviewer",
+      "tests/orchestration/test_contract_change.py:test_finding_goes_back_to_the_planner_and_to_a_fresh_reviewer:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_foreign_file_blocks",
+      "tests/orchestration/test_contract_change.py:test_foreign_file_blocks:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_gap_before_the_lock_changes_the_draft",
+      "tests/orchestration/test_contract_change.py:test_gap_before_the_lock_changes_the_draft:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_gap_that_comes_back_after_a_withdrawal_needs_the_person",
+      "tests/orchestration/test_contract_change.py:test_gap_that_comes_back_after_a_withdrawal_needs_the_person:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_interrupted_end_before_the_lock_is_finished_later",
+      "tests/orchestration/test_contract_change.py:test_interrupted_end_before_the_lock_is_finished_later:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_interrupted_end_is_finished_later",
+      "tests/orchestration/test_contract_change.py:test_interrupted_end_is_finished_later:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_interrupted_end_is_not_mixed_with_the_next_gap",
+      "tests/orchestration/test_contract_change.py:test_interrupted_end_is_not_mixed_with_the_next_gap:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_later_draft_and_plan_change_with_the_contract",
+      "tests/orchestration/test_contract_change.py:test_later_draft_and_plan_change_with_the_contract:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_later_drafts_the_plan_and_the_epic_are_reported_as_approved",
+      "tests/orchestration/test_contract_change.py:test_later_drafts_the_plan_and_the_epic_are_reported_as_approved:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_manifest_that_is_a_link_goes_back_to_the_planner",
+      "tests/orchestration/test_contract_change.py:test_manifest_that_is_a_link_goes_back_to_the_planner:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_new_session_gets_the_whole_task",
+      "tests/orchestration/test_contract_change.py:test_new_session_gets_the_whole_task:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_new_session_gets_what_the_person_said",
+      "tests/orchestration/test_contract_change.py:test_new_session_gets_what_the_person_said:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_only_what_the_person_approved_is_reported",
+      "tests/orchestration/test_contract_change.py:test_only_what_the_person_approved_is_reported:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_other_findings_of_the_same_review_stay_open",
+      "tests/orchestration/test_contract_change.py:test_other_findings_of_the_same_review_stay_open:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_plan_of_a_finished_child_stays",
+      "tests/orchestration/test_contract_change.py:test_plan_of_a_finished_child_stays:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_planner_and_reviewer_get_what_they_need",
+      "tests/orchestration/test_contract_change.py:test_planner_and_reviewer_get_what_they_need:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_planner_may_change_only_manifests",
+      "tests/orchestration/test_contract_change.py:test_planner_may_change_only_manifests:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_planner_of_the_run_goes_on_and_a_lost_session_is_replaced",
+      "tests/orchestration/test_contract_change.py:test_planner_of_the_run_goes_on_and_a_lost_session_is_replaced:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_promotion_of_a_finished_child_is_no_approved_change",
+      "tests/orchestration/test_contract_change.py:test_promotion_of_a_finished_child_is_no_approved_change:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_prompts_and_schema_of_a_contract_change",
+      "tests/orchestration/test_contract_change.py:test_prompts_and_schema_of_a_contract_change:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_rejected_change_is_revised_or_withdrawn",
+      "tests/orchestration/test_contract_change.py:test_rejected_change_is_revised_or_withdrawn:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_reviews_are_limited",
+      "tests/orchestration/test_contract_change.py:test_reviews_are_limited:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_same_wrong_answer_twice_stops",
+      "tests/orchestration/test_contract_change.py:test_same_wrong_answer_twice_stops:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_schema_error_goes_back_to_the_planner",
+      "tests/orchestration/test_contract_change.py:test_schema_error_goes_back_to_the_planner:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_test_that_the_new_contract_does_not_declare_is_a_problem",
+      "tests/orchestration/test_contract_change.py:test_test_that_the_new_contract_does_not_declare_is_a_problem:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_withdrawn_change_before_the_lock_reaches_the_test_author",
+      "tests/orchestration/test_contract_change.py:test_withdrawn_change_before_the_lock_reaches_the_test_author:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_withdrawn_change_goes_back_to_work_without_the_person",
+      "tests/orchestration/test_contract_change.py:test_withdrawn_change_goes_back_to_work_without_the_person:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_work_needs_a_drafting_run_without_an_open_step",
+      "tests/orchestration/test_contract_change.py:test_work_needs_a_drafting_run_without_an_open_step:kind=test_function",
+      "tests/orchestration/test_contract_change.py:test_wrong_answer_goes_back_to_the_planner",
+      "tests/orchestration/test_contract_change.py:test_wrong_answer_goes_back_to_the_planner:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/contract_change.py",
+        "maid_runner/orchestration/contract_change_prompts.py",
+        "tests/orchestration/test_contract_change.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/child_contract.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py",
+        "tests/orchestration/agent_contract.py",
+        "tests/orchestration/run_harness.py"
+      ],
+      "scope": [
+        "tests/orchestration/run_child.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/orchestration/contract_change.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ContractChangeRecord",
+              "description": "Frozen. How far the change of the contract of one child is."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "gaps",
+              "description": "The gaps that are open, or nothing.",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "session",
+              "of": "ContractChangeRecord",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "asked",
+              "of": "ContractChangeRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "needed",
+              "description": "Whether the planner says that a change is needed.",
+              "of": "ContractChangeRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "plan",
+              "description": "The plan that goes with the change.",
+              "of": "ContractChangeRecord",
+              "type": "RunPlan | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "feedback",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "delivered",
+              "of": "ContractChangeRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "before",
+              "description": "Identifies the manifests as they were when the gap was reported.",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "problems",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failure",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "attempts",
+              "of": "ContractChangeRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "rounds",
+              "description": "Reviews since the person last decided.",
+              "of": "ContractChangeRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "reviewed",
+              "description": "Identifies the manifests and the plan that were reviewed.",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "changes",
+              "description": "What the person must approve.",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "edited",
+              "description": "Whether the reviewed manifests differ from those of the report.",
+              "of": "ContractChangeRecord",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "approvals",
+              "description": "How many approvals there were when the gap was reported.",
+              "of": "ContractChangeRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "approved_at",
+              "description": "When the last of these approvals was given.",
+              "of": "ContractChangeRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "heard",
+              "description": "How much of the feedback belongs to earlier gaps.",
+              "of": "ContractChangeRecord",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "known",
+              "description": "Permitted differences from before the report.",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "given_up",
+              "of": "ContractChangeRecord",
+              "type": "BlockReason | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "withdrawn",
+              "description": "Gaps after which the contract stayed the same.",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "settled",
+              "description": "How each gap was settled, for the report.",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "remarks",
+              "of": "ContractChangeRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "load_contract_change",
+              "description": "The record of a child. RunStoreError if it is corrupt.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "ContractChangeRecord"
+            },
+            {
+              "kind": "function",
+              "name": "approval_before",
+              "description": "The approval that applied when the gap was reported. ApprovalInvalidError if it is gone.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "record",
+                  "type": "ContractChangeRecord"
+                }
+              ],
+              "returns": "Approval"
+            },
+            {
+              "kind": "function",
+              "name": "plan_changes",
+              "description": "How two plans differ, in plain words and without leaving anything out.",
+              "args": [
+                {
+                  "name": "before",
+                  "type": "RunPlan"
+                },
+                {
+                  "name": "after",
+                  "type": "RunPlan"
+                }
+              ],
+              "returns": "list[str]"
+            },
+            {
+              "kind": "function",
+              "name": "change_contract",
+              "description": "Settles the open gap of a child, or stops for the approval of the change. RunBlockedError or RunStoppedError otherwise.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "settle_contract",
+              "description": "Gives the work back to its writers if the approval covers the reviewed change. False if none waits for this.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "tell_contract_planner",
+              "description": "Records what the person says about a change. ValueError if none is open.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/contract_change_prompts.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "CONTRACT_CHANGE_SCHEMA",
+              "type": "dict[str, Any]"
+            },
+            {
+              "kind": "function",
+              "name": "contract_change_prompt",
+              "description": "The prompt of a planner for one reported gap.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "drafts",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "plan",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "gaps",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "earlier",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                },
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "contract_change_message",
+              "description": "What the planner is told next about the same gap.",
+              "args": [
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "problems",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            },
+            {
+              "kind": "function",
+              "name": "contract_review_prompt",
+              "description": "The prompt of a review of the change, without earlier findings.",
+              "args": [
+                {
+                  "name": "skills",
+                  "type": "str"
+                },
+                {
+                  "name": "manifest",
+                  "type": "str"
+                },
+                {
+                  "name": "drafts",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "plan",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "gaps",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "reason",
+                  "type": "str"
+                },
+                {
+                  "name": "changes",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "feedback",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "earlier",
+                  "type": "Iterable[str]",
+                  "default": "()"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/orchestration/test_contract_change.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_changed_signature_needs_one_approval_and_then_new_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_before_the_lock_changes_the_draft"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_later_draft_and_plan_change_with_the_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_plan_is_a_change_although_the_manifests_stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_differences_of_two_plans_are_complete"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changed_epic_needs_an_approval"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_withdrawn_change_goes_back_to_work_without_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_withdrawn_change_before_the_lock_reaches_the_test_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_needs_no_approval_is_reviewed_and_locked_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_answer_that_denies_a_change_is_reviewed_and_reported_as_a_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_file_that_a_killed_planner_wrote_is_a_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_broken_manifest_is_repaired_by_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_about_an_earlier_gap_is_no_answer_to_the_next"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_gap_that_comes_back_after_a_withdrawal_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_endless_changes_without_the_person_are_stopped"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rejected_change_is_revised_or_withdrawn"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_findings_of_the_same_review_stay_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_needs_an_open_gap"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_answer_goes_back_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_children_and_their_order_stay"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_of_a_finished_child_stays"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_promotion_of_a_finished_child_is_no_approved_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_manifest_that_is_a_link_goes_back_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_wrong_answer_twice_stops"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_error_goes_back_to_the_planner"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_test_that_the_new_contract_does_not_declare_is_a_problem"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_finding_goes_back_to_the_planner_and_to_a_fresh_reviewer"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reviews_are_limited"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_and_reviewer_get_what_they_need"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_may_change_only_manifests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_foreign_file_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_planner_of_the_run_goes_on_and_a_lost_session_is_replaced"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_session_gets_the_whole_task"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_new_session_gets_what_the_person_said"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_end_is_finished_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_end_before_the_lock_is_finished_later"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_end_is_not_mixed_with_the_next_gap"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_of_something_else_is_no_approval_of_the_change"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_that_was_undone_by_hand_was_not_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_what_the_person_approved_is_reported"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_later_drafts_the_plan_and_the_epic_are_reported_as_approved"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_is_reported_after_a_kill"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_belongs_to_the_gap_it_was_given_for"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_feedback_after_the_approval_is_heard_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_after_the_review_is_reviewed_again"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_work_needs_a_drafting_run_without_an_open_step"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_is_an_error"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_discarded_approvals_end_the_work_on_a_gap"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approval_before_a_new_gap_is_the_current_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_change_in_between_makes_a_second_withdrawal_a_first_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_changes_of_a_manifest_are_told_without_those_of_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_difference_at_the_end_of_a_long_text_is_told"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_earlier_approval_is_compared_with_the_current_one"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_prompts_and_schema_of_a_contract_change"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/child_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "approved_child",
+              "description": "What one approval, also an earlier one, says about a child.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "approval",
+                  "type": "Approval"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "ChildContract"
+            },
+            {
+              "kind": "function",
+              "name": "contract_differences",
+              "description": "What a contract says otherwise than the approved one.",
+              "args": [
+                {
+                  "name": "child",
+                  "type": "ChildContract"
+                },
+                {
+                  "name": "current",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "created",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "permitted",
+                  "type": "bool",
+                  "default": "False"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "manifest_changes",
+              "description": "What a manifest says otherwise than the approval and may not without a new one.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "child",
+                  "type": "ChildContract"
+                },
+                {
+                  "name": "path",
+                  "type": "str"
+                },
+                {
+                  "name": "created",
+                  "type": "str | None",
+                  "default": "None"
+                },
+                {
+                  "name": "permitted",
+                  "type": "bool",
+                  "default": "False"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/agent_contract.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/contract_comparison.py",
+        "maid_runner/orchestration/hardening.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/planning.py",
+        "maid_runner/orchestration/planning_prompts.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/run_store.py",
+        "maid_runner/orchestration/session_changes.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "scope": [
+        {
+          "path": "tests/orchestration/run_child.py",
+          "reason": "Test helper. A step for a planner that changes the contract or lets it stay."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/orchestration/test_contract_change.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_contract_change.py -q",
+      "uv run maid validate manifests/136-13-settle-a-gap-in-the-contract.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

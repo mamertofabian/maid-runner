@@ -171,6 +171,16 @@ def change_verdict(
     return scripted_step(result, **step)
 
 
+def planner_step(run, files=None, *, reason="It needs a number", **plan):
+    """A planner that changes ``files`` and the plan, or lets the contract stay."""
+    from maid_runner.orchestration.approval import current_approval, plan_to_data
+
+    approved = plan_to_data(current_approval(run.owner.store, run.owner.run_id).plan)
+    needed = plan.pop("needed", files is not None or bool(plan))
+    result = {"change_needed": needed, "reason": reason, **approved, **plan}
+    return scripted_step(result, write=files or {})
+
+
 class ChildRun:
     """A run in state ``running`` with two approved children, C0 and C1 prove them."""
 

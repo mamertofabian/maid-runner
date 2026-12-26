@@ -263,9 +263,12 @@ structured contract gap instead of working around it. The run moves to `drafting
    fresh plan reviewer checks them.
 2. If the comparison finds a material change, the person approves or rejects all of it
    together. After a rejection the planner revises or withdraws the change. A withdrawn
-   or immaterial change returns to `running` without the person, once the driver
-   confirms that a withdrawn manifest matches its lock again. If the same gap is
-   reported again after a withdrawal, the run is blocked with `no_progress`.
+   or immaterial change returns to `running` without the person. If the manifest does not
+   match its lock then, the tests are looked at and locked again as in step 4. If the
+   same gap is reported again after a withdrawal, or the planner withdraws twice in a
+   row, the run is blocked with `no_progress`. Reviews of contract changes are counted
+   over all gaps until the person decides something. The children, their order and the
+   plan of finished children cannot change.
 3. The run is `running` again from here. The implementer reverts its edits to paths that are no longer declared.
 4. The test author updates the tests, a fresh test review passes, and the driver
    revises the lock as described in the next section. Work then returns to the gates.
