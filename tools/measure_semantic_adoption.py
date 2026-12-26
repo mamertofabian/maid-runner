@@ -1,8 +1,10 @@
-"""Compare the current runner with the one before the semantic backend split.
+"""Compare the current runner with the ones before each semantic change.
 
 Checkout only. ``--suite python --repeat 3`` measures eight Python workloads
-under both runners on this machine. ``--smoke`` runs the same code on small
-inputs and never qualifies as a measurement. Exit 0 means every comparison was
+under the current runner and the one before the semantic backend split.
+``--suite typescript`` compares each TypeScript workload with the first release
+that supported it. ``--smoke`` runs the same code on small inputs and never
+qualifies as a measurement. Exit 0 means every comparison was
 complete and correct, 1 means one failed and 2 means nothing could be measured.
 The bounded JSON summary holds counts and digests, never raw output.
 """
@@ -11,7 +13,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from importlib import metadata
@@ -29,7 +31,7 @@ import sys
 import tarfile
 import tempfile
 import time
-from typing import Any
+from typing import Any, NamedTuple
 
 import yaml
 
@@ -221,7 +223,7 @@ def _version(name):
         return None
 
 
-def _prerequisites(scratch):
+def _prerequisites(scratch, revisions):
     if platform.system() != "Linux":
         raise _Unavailable("unsupported-host")
     if not shutil.which("git"):
@@ -250,13 +252,14 @@ def _prerequisites(scratch):
         raise _Unavailable("blocked-strace") from None
     if done.returncode:
         raise _Unavailable("blocked-strace")
-    try:
-        name = _BASELINE + "^{commit}"
-        found = _git("rev-parse", "--verify", "--end-of-options", name)
-    except _Invalid:
-        raise _Unavailable("missing-baseline") from None
-    if found.decode().strip() != _BASELINE:
-        raise _Unavailable("missing-baseline")
+    for revision in revisions:
+        try:
+            name = revision + "^{commit}"
+            found = _git("rev-parse", "--verify", "--end-of-options", name)
+        except _Invalid:
+            raise _Unavailable("missing-baseline") from None
+        if found.decode().strip() != revision:
+            raise _Unavailable("missing-baseline")
 
 
 def _load():
@@ -317,6 +320,10 @@ def _copy_checkout(target, *paths):
 
 
 class _Context:
+    tools: tuple[str, ...] = _TOOLS
+    node = False
+    trace_flags: tuple[str, ...] = ("-e", "signal=none")
+
     def __init__(self, scratch, report, repeat, full):
         self.scratch, self.report = scratch, report
         self.repeat, self.full = repeat, full
@@ -329,14 +336,14 @@ class _Context:
         _write(scratch, {"launcher/maid.py": _LAUNCHER, "meter.py": _METER})
         tools = scratch / "tools"
         tools.mkdir()
-        for name in _TOOLS:
+        for name in self.tools:
             found = shutil.which(name, path=os.defpath + ":/usr/bin:/bin")
-            if name == "git":
-                found = shutil.which("git")
+            if name in ("git", "node", "npx"):
+                found = shutil.which(name)
             if found:
                 (tools / name).symlink_to(found)
         self.path = f"{Path(sys.executable).parent}{os.pathsep}{tools}"
-        if shutil.which("node", path=self.path):
+        if not self.node and shutil.which("node", path=self.path):
             raise _Unavailable("node-on-path")
 
     def env(self, runner):
@@ -352,22 +359,29 @@ class _Context:
             "GIT_CEILING_DIRECTORIES": str(self.stage),
         }
 
+    def launches(self, calls, parents):
+        """Further counts that only some suites need."""
+        return {}
+
     def fail(self, workload, runner, reason):
         failure = f"{workload}:{runner}:{reason}"
         if failure not in self.report["failures"]:
             self.report["failures"].append(failure)
 
 
-def _prepare_runners(ctx):
-    exported = ctx.scratch / "baseline-tree"
-    exported.mkdir()
-    if not _export(_BASELINE, exported):
+def _export_runner(ctx, revision, folder):
+    """Unpack one verified revision and keep its package as a runner."""
+    exported = ctx.scratch / "trees" / revision
+    exported.mkdir(parents=True)
+    if not _export(revision, exported):
         ctx.fail("setup", "baseline", "wrong-runner")
         raise _Invalid("setup")
-    shutil.copytree(exported / "maid_runner", ctx.snapshots["baseline"] / "maid_runner")
-    _copy_checkout(ctx.snapshots["candidate"], "maid_runner")
+    shutil.copytree(exported / "maid_runner", folder / "maid_runner")
+    return exported
 
-    def compiled(folder):
+
+def _compiled(folders):
+    def one(folder):
         subprocess.run(
             [sys.executable, "-I", "-m", "compileall", "-q", str(folder)],
             check=True,
@@ -376,19 +390,29 @@ def _prepare_runners(ctx):
         )
 
     with ThreadPoolExecutor(2) as pool:
-        list(pool.map(compiled, ctx.snapshots.values()))
+        list(pool.map(one, folders))
+
+
+def _prepare_runners(ctx):
+    exported = _export_runner(ctx, _BASELINE, ctx.snapshots["baseline"])
+    _copy_checkout(ctx.snapshots["candidate"], "maid_runner")
+    _compiled(ctx.snapshots.values())
     for runner, folder in ctx.snapshots.items():
         ctx.content[runner] = _identity(_files(folder, "__pycache__"))
-    changes = _git("status", "--porcelain", "--", "maid_runner")
     ctx.report["runners"] = {
         "baseline": {"revision": _BASELINE, "content": ctx.content["baseline"]},
-        "candidate": {
-            "revision": _git("rev-parse", "HEAD").decode().strip(),
-            "content": ctx.content["candidate"],
-            "uncommitted": bool(changes.strip()),
-        },
+        "candidate": _candidate(ctx.content["candidate"]),
     }
     return exported
+
+
+def _candidate(content):
+    changes = _git("status", "--porcelain", "--", "maid_runner")
+    return {
+        "revision": _git("rev-parse", "HEAD").decode().strip(),
+        "content": content,
+        "uncommitted": bool(changes.strip()),
+    }
 
 
 # --- input projects --------------------------------------------------------
@@ -448,6 +472,11 @@ class _Workload:
 
     def __init__(self, ctx, name, corpus):
         self.ctx, self.name = ctx, name
+        self.expected = _EXPECTED["assess" if name == "current-tree" else name]
+        self.ceilings = _CEILINGS.get(name, {})
+        self.reasons = {
+            count: reason for (work, count), reason in _REASONS.items() if work == name
+        }
         self.templates: dict[str, Path] = {}
         self.args: dict[str, tuple[str, ...]] = {}
         self.known: dict[str, dict[str, Any]] = {}
@@ -553,10 +582,13 @@ class _Workload:
             found.update(os.path.join(parent, name) for name in names)
         return found
 
+    def verdict(self, runner, text):
+        return _verdict(self, runner, text)
+
     def command(self, runner):
         parts = ("maid", *self.args[runner])
         return " ".join(
-            "<counterexample>" if p.startswith("ce1-") else p for p in parts
+            "<counterexample>" if re.match(r"ce\d+-", p) else p for p in parts
         )
 
     def leftovers(self):
@@ -609,7 +641,7 @@ def _timed(ctx, workload, runner):
     code, out = _contained(command, ctx.project, ctx.env(runner))
     _require(code == 0, "meter-failed")
     status, seconds, peak = json.loads(out)
-    verdict = _verdict(workload, runner, output.read_text(errors="replace"))
+    verdict = workload.verdict(runner, output.read_text(errors="replace"))
     return status, verdict, seconds, peak
 
 
@@ -679,12 +711,13 @@ _CALLS = (
     "?access,faccessat,?faccessat2,?stat,?lstat,?newfstatat,?statx"
 )
 _LINE = re.compile(r"(\d+) +(.*)")
-_OPENED = re.compile(r"(?:open|openat|openat2)\((.*)\) = \d+<(.*?)>(?:\(deleted\))?$")
+# strace pads the result of an interrupted call with spaces.
+_OPENED = re.compile(r"(?:open|openat|openat2)\((.*)\) += \d+<(.*?)>(?:\(deleted\))?$")
 _STARTED = re.compile(r'execve(?:at)?\((?:[^"]*, )?"((?:[^"\\]|\\.)*)", \["?([^",\]]*)')
 _LOOKED = re.compile(
     r'(?:access|faccessat2?|l?stat|newfstatat|statx)\((?:[^"]*, )?"((?:[^"\\]|\\.)*)"'
 )
-_CHILD = re.compile(r"(?:clone|clone3|fork|vfork)\(.*\) = (\d+)$")
+_CHILD = re.compile(r"(?:clone|clone3|fork|vfork)\(.*\) += (\d+)$")
 _RESUMED = re.compile(r"<\.\.\. (\w+) resumed>(.*)")
 _BYTECODE = re.compile(r"(.*)/maid_runner/(?:.*/)?__pycache__/[^/]+\.pyc[^/]*$")
 _PYTHON = re.compile(r"python[\d.]*$")
@@ -796,6 +829,7 @@ def _count(ctx, workload, runner, lines, status):
         "manifest_opens": opens,
         "full_scans": complete(scans),
         "contract_snapshots": sum(map(complete, copies.values())),
+        **ctx.launches(calls, parents),
     }, {
         "content": ctx.content[runner] if ours else None,
         "elsewhere": elsewhere,
@@ -810,13 +844,14 @@ def _traced(ctx, workload, runner):
     record.unlink(missing_ok=True)
     command = [
         strace,
-        *("-f", "-y", "-q", "-e", f"trace={_CALLS}", "-e", "signal=none"),
+        *("-f", "-y", "-q", "-e", f"trace={_CALLS}"),
+        *ctx.trace_flags,
         *("-o", str(record), sys.executable, str(ctx.launcher)),
         *workload.args[runner],
     ]
     status, out = _contained(command, ctx.project, ctx.env(runner))
     output.write_bytes(out)
-    verdict = _verdict(workload, runner, out.decode(errors="replace"))
+    verdict = workload.verdict(runner, out.decode(errors="replace"))
     _require(record.is_file(), "incomplete-trace")
     _require(record.stat().st_size <= _TRACE_LIMIT, "incomplete-trace")
     with record.open(encoding="utf-8", errors="surrogateescape") as lines:
@@ -841,9 +876,7 @@ def _summary(samples):
 
 
 def _check(ctx, workload, runner, status, verdict, reason="unexpected-outcome"):
-    code, facts = _EXPECTED[
-        "assess" if workload.name == "current-tree" else workload.name
-    ]
+    code, facts = workload.expected
     if status != code or any(verdict.get(k) != v for k, v in facts.items()):
         ctx.fail(workload.name, runner, reason)
         return False
@@ -927,7 +960,7 @@ def _measure(ctx, workload, runners, count):
                 row["loaded"] = loaded
             if loaded["elsewhere"] or loaded["content"] != ctx.content[runner]:
                 ctx.fail(workload.name, runner, "wrong-runner")
-            if counts["node_attempts"]:
+            if counts["node_attempts"] and not ctx.node:
                 started = "started" if counts["node_starts"] else "attempted"
                 ctx.fail(workload.name, runner, f"node-{started}")
             _check(ctx, workload, runner, code, seen)
@@ -946,7 +979,7 @@ def _failed(ctx, workload):
 
 def _increases(ctx, workload, rows):
     found = []
-    ceilings = _CEILINGS.get(workload.name, {})
+    ceilings = workload.ceilings
     for state in rows["candidate"]["trace"]:
         old = rows["baseline"]["trace"].get(state)
         if old is None:
@@ -963,7 +996,7 @@ def _increases(ctx, workload, rows):
                         "state": state,
                         "added": added,
                         "ceiling": ceilings[count],
-                        "reason": _REASONS[workload.name, count],
+                        "reason": workload.reasons[count],
                     }
                 )
     return found
@@ -1013,7 +1046,7 @@ def _compare(ctx, workload, rows, repeated):
     ctx.report["comparisons"].append(comparison)
 
 
-def _suite(ctx, names):
+def _python_suite(ctx, names):
     exported = _prepare_runners(ctx)
     corpus = _corpus(ctx, exported) if "assess" in names else None
     for name in names:
@@ -1038,21 +1071,45 @@ def _suite(ctx, names):
         ctx.report["current_tree"] = rows["candidate"]
 
 
+class _Suite(NamedTuple):
+    names: tuple[str, ...]
+    small: tuple[str, ...]
+    compared: tuple[str, ...]
+    context: Callable[..., _Context]
+    revisions: Callable[[Sequence[str]], Sequence[str]]
+    measure: Callable[[Any, Sequence[str]], None]
+
+
+def _suites():
+    # Imported late, because that module builds on this one.
+    from tools.typescript_adoption import _SUITE
+
+    names = tuple(_COMMANDS)
+    python = _Suite(
+        names, _SMOKE, names, _Context, lambda _: (_BASELINE,), _python_suite
+    )
+    return {"python": python, "typescript": _SUITE}
+
+
 def _run(args, report):
     report["mode"] = "smoke" if args.smoke else "full"
     repeat = args.repeat or (1 if args.smoke else 3)
-    names = tuple(dict.fromkeys(args.only)) if args.only else _SMOKE
-    if not args.smoke:
-        names = tuple(_COMMANDS)
+    suite = _suites()[args.suite]
+    if args.only:
+        names = tuple(dict.fromkeys(args.only))
+    else:
+        names = suite.small if args.smoke else suite.names
     report["repeat"] = repeat
     scratch = Path(os.path.realpath(tempfile.mkdtemp(prefix="maid-adoption-")))
     try:
-        _prerequisites(scratch)
+        _prerequisites(scratch, suite.revisions(names))
         started = time.perf_counter()
-        ctx = _Context(scratch, report, repeat, not args.smoke)
+        ctx = suite.context(scratch, report, repeat, not args.smoke)
         try:
             report["environment"] = _environment()
-            _suite(ctx, names)
+            suite.measure(ctx, names)
+        except _Unavailable:
+            raise
         except _Invalid as stop:
             if not report["failures"]:
                 ctx.fail("suite", "run", str(stop))
@@ -1066,7 +1123,9 @@ def _run(args, report):
         return 2
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
-    if report["failures"] or len(report["comparisons"]) != len(names):
+    excluded = {entry["workload"] for entry in report.get("excluded", ())}
+    due = [n for n in names if n in suite.compared and n not in excluded]
+    if report["failures"] or [c["workload"] for c in report["comparisons"]] != due:
         return 1
     report["status"] = "valid"
     report["qualified"] = not args.smoke
@@ -1075,12 +1134,10 @@ def _run(args, report):
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("python",), required=True)
+    parser.add_argument("--suite", choices=("python", "typescript"), required=True)
     parser.add_argument("--repeat", type=int, help="paired cold and warm trials")
     parser.add_argument("--smoke", action="store_true", help="small, never qualifies")
-    parser.add_argument(
-        "--only", action="append", choices=tuple(_COMMANDS), help="smoke runs only"
-    )
+    parser.add_argument("--only", action="append", help="smoke runs only")
     report: dict[str, Any] = {
         "suite": None,
         "mode": None,
@@ -1101,6 +1158,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             parser.error("a full run needs at least three trials")
         if args.only and not args.smoke:
             parser.error("--only selects workloads for smoke runs")
+        if not set(args.only or ()) <= set(_suites()[args.suite].names):
+            parser.error("--only accepts the names of the chosen suite")
     except SystemExit as stop:
         if not stop.code:
             raise
@@ -1120,4 +1179,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Use the importable module, so that both suites share one set of classes.
+    from tools.measure_semantic_adoption import main as run
+
+    raise SystemExit(run())

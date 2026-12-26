@@ -292,3 +292,102 @@ Both arguments range from 0 through 255 inclusive using Python `int` or safe int
 ## Check a member discount at the threshold
 
 The standalone discount checks 302 input pairs. The withdrawal also checks preserved state, and the Kit gate exercises its own application helper. See the [executable comparison](reference/examples.rst#checkout-discount).
+
+## Measure the runners
+
+The measurement tools run from a trusted source checkout only. They need
+Linux on x64 or arm64, the development environment, Node, npx, `strace`,
+Git and the full local history. They never download anything. Provision
+first:
+
+```bash
+uv sync --group dev
+npm ci
+npm ci --prefix tests/fixtures/sveltekit-pricing
+```
+
+Run the full comparisons one after another on an otherwise idle machine.
+The TypeScript suite takes 20 to 30 minutes and checks every case of the
+maximum example:
+
+```bash
+uv run python -m tools.measure_semantic_adoption --suite python --repeat 3
+uv run python -m tools.measure_semantic_adoption --suite typescript --repeat 3
+```
+
+A smoke run checks the same code on small inputs and is never a
+measurement. `--only` selects one workload or control:
+
+```bash
+uv run python -m tools.measure_semantic_adoption --suite typescript --smoke --only validate
+```
+
+The Python suite compares the current runner with the one before the
+backend split, `b5b309a9`. The TypeScript suite compares each workload with
+the first release that supported it:
+
+| Workloads | Baseline |
+|---|---|
+| `validate`, `assess`, `handoff`, `deep`, `maximum` | `5ed31b25` |
+| `generated`, `replay` | `2c19ee76` |
+| `withdrawal`, `transition` | `88e1e588` |
+| `graph`, `consumers` | `1b9b29d4` |
+| `kit` | `97a4dfe9` |
+
+`transition` replays an approved state change. `graph` assesses a project
+with seven owners and selects six of them: the changed one and the five
+that depend on it. `consumers` runs their handoff. Four controls measure
+nothing: `interior`, `mixed`, `boundary` and `freshness`.
+
+Exit 0 means that every comparison is complete and correct. Exit 1 means
+that one failed. Its reason has the form `workload:runner:reason`, and the
+failed run stays in the report without a comparison. Exit 2 means that
+nothing was measured, for example `missing-node`, `missing-packages`,
+`missing-kit`, `missing-strace` or `missing-baseline`. Restore missing
+history with an explicit `git fetch`.
+
+### Read a report
+
+- Only `"qualified": true` marks a measurement. Quote it with the reported
+  machine, versions, load and sample counts. Compare medians only next to
+  their minimum and maximum. Never compare two machines.
+- `population` tells what a verdict covers. `exhaustive` covers the whole
+  declared domain, `sampled` only the drawn cases, and `selected` one
+  approved case. Never add them up.
+- `calibrations` come from separate untimed runs. `submitted` counts the
+  cases that reached Node, and `judged` those up to the first failure.
+  Published totals cover judged cases only. Reduction probes and
+  reproduction runs are listed apart from both.
+- `native` repeats the same cases in a plain build without MAID. It shows
+  that the results agree and what building and running cost alone. It
+  verifies no contract, so it is no faster way to do the same work.
+- Every workload that runs cases has both entries. The others have no
+  cases to repeat. Replay output does not name its program, so only the
+  results of `replay` and `transition` are compared, not the module.
+- `launches` counts processes by purpose. Supervisors and everything below
+  a declared test command are not compiler, worker or graph launches.
+- `excluded` lists combinations that an older release cannot run in the
+  same way here. `1b9b29d4` knows only the x64 packages. On arm64 it falls
+  back to all seven owners, so it has no comparison there. That the
+  current runner selects six is a supported platform, not a speedup.
+- `increases` lists extra work since a baseline with its cause and limit.
+  The maintainer accepted these amounts. The limits keep the extra work
+  from growing unnoticed.
+  `findings` lists workloads whose first series was slower. These are
+  measured a second time. Only `slower_again` in the comparison tells
+  whether that series was slower too.
+
+Resource limits of the worker are a different question. Check them with
+`uv run python -m tools.check_typescript_budgets --full`, and do not mix
+its numbers with command timings.
+
+### Recover from a regression
+
+1. Repeat the full run alone. Another busy process is the usual cause of
+   `timed-out`, of a missed 30 second limit and of a slower series.
+2. Run the failing workload with `--smoke --only` and the workload's name.
+   A wrong verdict, count or launch shows there too.
+3. Keep the report and the small reproducer. Correct production code under
+   its own manifest, with the reproducer as its failing test.
+4. Run the affected comparison and its approval gates again. Do not raise
+   a limit, drop a sample or change a baseline to make a run pass.

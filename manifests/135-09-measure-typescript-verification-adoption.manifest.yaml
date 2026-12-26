@@ -1,0 +1,607 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Compare native, first-supported and current TypeScript runs and publish reproducible release checks
+type: feature
+created: '2026-12-25T08:42:51Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - performance
+description: |
+  Completes parent 135-04 after 135-02 through 135-08. Extend the existing
+  checkout measurement tool through the same main signature. Support
+  --suite typescript --repeat 3 with a labeled small smoke mode. Preserve
+  the Python suite, commands, independent tracing and failure conventions.
+  Publish operator instructions in the semantic guide. Do not add a public
+  MAID command or a production performance cache.
+
+  Use local Git objects for first support. Compare ordinary TS gates and
+  exhaustive maximum with 5ed31b25, generated verification and scalar
+  replay with 2c19ee76, and withdrawal and transition replay with
+  88e1e588. For precise graph work use 1b9b29d4 and for the Kit
+  application use 97a4dfe9. Resolve full revisions and confirm loaded
+  runner origins. The confirmed content of a runner's folder includes its
+  packaged helpers. Use the same fixture inputs per comparison, including
+  an exhaustive declaration without later disclosure extensions on 130.
+  Generate genuine locks and approved packets under each runner. Keep
+  stable values and IDs separate from paths, versions and fresh digests.
+
+  Measure validate, assess --since HEAD, handoff and deep with comparable
+  flags and real baselines. Include a TS-only supported graph, mixed
+  fallback and the two-root Kit example as current CLI integration checks.
+  Check the six-versus-seven graph selection and distinct graph process
+  count, and distinguish the standalone property from a real consumer
+  build. Widening is valid only for the intended incomplete fixture.
+  Identify non-applicable historical combinations explicitly. Do not
+  run tools from a different release to fill a missing baseline.
+
+  Run a separate untimed calibration in an isolated process for each
+  runner and workload. Publish no comparison before it agrees. Timing rows
+  of a failed workload stay in the report next to the reason. Observe the
+  real ordered worker requests and responses at the batch boundary without
+  replacing any results. Distinguish submitted cases from the judged
+  prefix through the first failure. Track filtered draws, reduction
+  probes, reproduction and singleton replay separately. Use a control in
+  which the failing case is inside a larger batch. Compare every submitted
+  observation with native execution and reconcile only judged cases to
+  public totals. An approved packet may contain selected witnesses.
+  Neither a report nor a packet contains the complete execution stream. Do
+  not infer intervening draws or probes from those projections. Reject
+  missing, reordered or incomplete captures. Use synthetic data only,
+  retain counts and digests, and keep timed commands uninstrumented.
+
+  For maximum, generated cases, replay and withdrawal compare the
+  runner with a fresh native project build and local Node execution
+  using the same ordered eligible inputs. Compare values, return and
+  post-state, checked and excluded totals, selected-rule results and
+  violation counts. For sampled and replay workloads use approved synthetic
+  inputs and identical trial order. Preserve the distinction between
+  sampling, subset replay and exhaustive checking. Native results are
+  a parity and cost reference only. Separate native build and execution
+  costs from end-to-end MAID verification. Do not assign native timings
+  to MAID-only stages or report a speedup for a missing comparison.
+
+  Use the measurement protocol from 135-08, including three or more paired
+  cold/warm trials, median and spread, memory, process and inventory counts,
+  separate compiler, worker and graph launches, and isolated deep runs.
+  Tie conclusions to actual host, dependencies, flags and approved source.
+  Exercise representative invalidations from 135-06, outside clean timing.
+  Compare the 135-07 resource results separately from diagnostic CLI timings.
+  Keep unsupported runs and failed measurements visible. Reproduce and
+  resolve material regressions before closing the epic. If a fix needs
+  production scope, retain the reproducer and plan that change explicitly
+  before editing. Rerun the affected comparisons and gates after a fix.
+
+  Red starts with the unsupported suite argument in the 135-08 entry
+  point. Require an actual small comparison, not just parser acceptance.
+  Execute the immutable acceptance command separately from maid test.
+  Record compact reproducible commands, observed results, skips and limits
+  in Outcome. Finish with all child locks, real red evidence, independent
+  review, Outcomes and the learning refresh. Run repository validation,
+  tests, assessment and the exact recommended verification in isolation.
+  No automatic release, upload or new TS runtime or knockout producer.
+
+  Put the TypeScript suite in tools/typescript_adoption.py. The existing
+  entry point keeps its signature, chooses the suite and shares its
+  preparation, timing, tracing and failure code. The one public function
+  typescript_baselines() returns a fresh map from each compared workload
+  to its full revision.
+
+  Workloads and their baselines. validate, assess, handoff, deep and
+  maximum use 5ed31b25. generated and replay use 2c19ee76. withdrawal and
+  transition, the replay of an approved transition, use 88e1e588. graph,
+  an assessment of the seven-owner example, and consumers, its handoff,
+  use 1b9b29d4. kit, the handoff of the two-root example, uses 97a4dfe9.
+  Controls run beside them. interior is a generated check whose failure
+  lies inside a larger batch, under 2c19ee76 and the candidate. mixed,
+  boundary and freshness use the candidate only. Smoke runs default to
+  maximum, generated, replay, withdrawal and transition. They shrink the
+  domain of a to 40 through 43 wherever the maximum example is used, so
+  that parallel tests stay clear of the 30 second limit of the oldest
+  runner. A full run checks all 65,536 cases wherever a compared workload
+  uses that example. Controls keep their small domains. --only selects
+  workloads or controls, for smoke runs only, and rejects names of the
+  other suite.
+
+  A pilot on Linux arm64 found the following. 1b9b29d4 pins only the x64
+  packages of the graph toolchain, so it selects all seven owners there.
+  Run it once untimed, report the observed widening under excluded with
+  the reason baseline-pins-other-machine, and publish no comparison of
+  graph or consumers. Measure the candidate alone. On x64 compare both.
+  Any other outcome on arm64 fails. The x64 comparison follows the same
+  code but cannot be observed on this host, so Outcome must say that it
+  is untested. PATH is part of the approved identity of a witness, so
+  preparation and runs share one private PATH. Besides the folder of the
+  Python interpreter it holds git, sh, cp, env, uname, node and npx.
+
+  Launches are counted per process, by the last program that it started,
+  since a wrapper script starts twice. A supervisor repeats the supervised
+  command in its own arguments, so recognize supervisors before anything
+  else. Processes below a declared test command are tests. The rest are
+  worker, compiler, graph or, for a Node process with another purpose,
+  other. These are launches that MAID makes itself. A property check
+  starts one worker and two compilers, the bridge and MAID's own tsc
+  build. A graph comparison starts one graph process per snapshot, so two.
+  validate, a clean assess and kit start none.
+
+  With a TypeScript owner in the inventory, the current runner does more
+  work than 5ed31b25. assess makes 3 more full scans and 26 more process
+  starts, and the handoff outside Git makes 6 more full scans. The
+  cause is the impact tracing of 1b9b29d4. It binds the fallback owners to
+  one unchanged tree and reads both sides of the TypeScript sources
+  through git. The numbers accepted for Python in 135-08 are 1 scan and 19
+  starts, and 4 scans, so that acceptance does not cover these. List them
+  as increases below equal fixed ceilings in this suite only. They are
+  provisional. Outcome and the final report must name them as an open
+  decision of the maintainer, not as accepted. deep, maximum and all
+  other workloads have no ceiling, so any increase fails.
+
+  The 135-08 tool needs three corrections that its Python results do not
+  notice. strace pads the result of an interrupted call with spaces, which
+  the patterns for opened files and child processes must allow. strace
+  mentions the end of a process by a signal only for signals that it
+  reports, and Vitest ends its workers that way, so this suite reports all
+  signals. It also filters system calls in the kernel. Otherwise tracing
+  slows the worker about threefold, close to its 30 second deadline. Replay commands name packets of every version by one
+  placeholder. Repeat the Python suite to show equal counts.
+
+  Calibration runs the real command line in its own process and records
+  one line per launch, drawn group and request with its response. It
+  passes every value through unchanged. The last line records the exit.
+  Phases are exhaustive, draws, reduction, reproduction and replay. Check
+  consecutive line numbers, one end per launch, matching request identity,
+  consecutive case IDs, and equal counts. Exhaustive inputs must equal an
+  independent enumeration of the eligible domain. Drawn inputs that meet
+  the precondition must equal the submitted draws in order. Rules are
+  evaluated again outside MAID. The judged prefix, totals and violations
+  must equal the public report. Reduction probes, which are fewer than
+  the logical steps, never enter those totals. Evidence with reduction
+  steps needs the probes and the reproduction in the capture. A value
+  outside the expected form is a broken capture as well. Both runners
+  must have run equal cases in equal order with equal results. Otherwise
+  the candidate reads mismatched-cases and no comparison is published.
+
+  Every workload that runs cases is calibrated and repeated natively,
+  including handoff and deep. validate, assess, graph, consumers and kit
+  run no cases, so they have no stream to capture. Replay output does not
+  name the program that it ran, so replay and transition cannot compare
+  its digest.
+
+  The native step builds a fresh copy of the project with its own tsc and
+  runs the captured inputs in plain Node. Every observation is compared,
+  including the final fields of a record. The emitted module must have
+  the digest that the evidence reports. Build and execution seconds are
+  separate series of --repeat samples in native and never part of a
+  comparison.
+
+  Each compared workload fails when launches differ from the stated
+  numbers, with the reason unexpected-launches, or when a Node process
+  belongs to neither MAID nor a declared test command.
+
+  The interior control uses domains a 40 through 43 and b -100 through -5,
+  requires b <= -20, seed 7, 20 examples, at most 80 attempts and at most
+  25 reduction steps. It draws 26 cases, filters 6 and submits 20 in two
+  batches of 1 and 19. The failure is the eighth eligible and eleventh
+  drawn case, so 8 are judged and the public report has 11 attempts, 3
+  rejected and 8 eligible and distinct. It makes 8 probes for 25 logical
+  steps, and two reproduction requests. The native step repeats all 30.
+
+  boundary stages the divergent Kit application and its byte-identical
+  standalone leaf. The leaf passes all 302 cases while the consumer
+  handoff fails its tests. mixed assesses a changed Python owner beside a
+  TypeScript owner, widens to both, starts no graph process, and reports
+  the failure for the TypeScript owner only. freshness starts from a warm
+  passing check and changes one input at a time: source bytes of equal
+  length with restored timestamps, then the compiler target from ES2022 to
+  ES2023, then installed compiler bytes. Each change must reach a fresh
+  check with a new execution identity, and restoring the bytes must
+  restore the first one. Every step starts one worker.
+
+  Interfaces the controls rely on, besides those of 135-08. The tests break
+  real runs from outside, through a substituted program on PATH or a
+  changed input project, so these are part of the contract:
+  - node, npx and strace are found on the PATH of the caller. strace is
+    called with a separate -o FILE. Its first line stays first.
+  - Runners are directories named baseline or candidate, and a baseline's
+    parent names its revision. Every step for a runner, including the
+    native build and run, has PYTHONPATH set to its directory. MAID removes
+    that variable for its own Node children, which tells them apart.
+  - The baseline archive comes from git archive.
+  - The native build is node TSC --project tsconfig.json --outDir DIR.
+  - The native run is node DIR/native.mjs MODULE EXPORT CAPTURE RESULTS
+    FIELDS. It starts before the capture is judged. FIELDS is a JSON list
+    of the record's field names and empty for normal functions. RESULTS
+    receives one observation per request row.
+  - A capture has one JSON object per line with n, the line number from 0,
+    kind and phase. Kinds are launch and landed, which pair up, drawn with
+    rows, exchange, and one last finished with exit and totals, the number
+    of lines of every earlier kind. An exchange has count, first, nonces,
+    the pair sent and received, request and response. Its rows start with
+    the case ID. A request row has the wired arguments next. A response row
+    has the wired result next, or a list of the wired final fields, the
+    wired result and the status. Integers are wired as ["i", TEXT] and
+    booleans as ["b", VALUE].
+  - Projects come from semantic_parity.typescript_parity_project at the
+    time of the call.
+  Missing prerequisites exit 2 without rows: missing-node, missing-packages
+  for the root packages, missing-kit for kit and boundary, and those of
+  135-08. No history is fetched. Another revision's archive under a
+  baseline's name reads wrong-runner. A broken capture reads
+  incomplete-capture, and one that is complete but disagrees with the
+  public report mismatched-totals. Native faults read native-mismatch, or
+  native-failed when the plain build or run ends badly. Wrong facts read
+  unexpected-outcome. A runner and workload that ran report one reason of
+  the calibration. A failed build or run comes first, then the capture,
+  then its totals, and last the native results. A capture that is only
+  written again must pass, which shows that the faults and not the
+  substitution cause the failures.
+  Files stay in one scratch folder that is removed at the end.
+
+  Skipped tests are no evidence. Install both locked package trees and put
+  Node and strace on PATH for the lock and every green run. The new
+  tests are split into three files with one command each, so that a busy
+  machine stays below the 300 seconds that knockout checks and evidence
+  capture allow for one command. MAID does not accept a selected part of
+  a file as proof that its tests ran. The helpers stay in one of them.
+  The tests of 135-07 stay with that contract, which nothing here changes.
+temptations:
+- risk: Compare different input populations across runtimes.
+  instead: Validate the complete ordered workload and native observations before publishing any comparison.
+- risk: Hide a compiler launch in an aggregate process count.
+  instead: Count actual worker and compiler invocations separately from supervisors and test launchers.
+- risk: Call a fallback run a precision improvement.
+  instead: Compare the selected owners, reasons, counts and verdicts across revisions before publishing a comparison.
+files:
+  create:
+  - path: tools/typescript_adoption.py
+    artifacts:
+    - kind: function
+      name: typescript_baselines
+      args: []
+      returns: dict[str, str]
+  - path: tests/performance/test_typescript_verification_adoption.py
+    artifacts:
+    - kind: test_function
+      name: test_typescript_smoke_runs_a_real_native_and_supervised_comparison
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_generation_and_replay_never_count_as_exhaustive_trials
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one
+      args:
+      - name: monkeypatch
+    - kind: test_function
+      name: test_normal_and_mutating_targets_compare_native_post_state_and_results
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries
+      args:
+      - name: tmp_path
+  - path: tests/performance/test_typescript_adoption_captures.py
+    artifacts:
+    - kind: test_function
+      name: test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: faults
+    - kind: test_function
+      name: test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: fault
+    - kind: test_function
+      name: test_operator_commands_and_python_suite_stay_usable
+      args:
+      - name: tmp_path
+  - path: tests/performance/test_typescript_adoption_gates.py
+    artifacts:
+    - kind: test_function
+      name: test_first_supported_baselines_use_matching_approvals_and_tools
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_graph_launch_counts_exclude_supervisors_and_test_commands
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_ordinary_gates_list_extra_work_below_fixed_limits
+      args: []
+  edit:
+  - path: tools/measure_semantic_adoption.py
+    artifacts:
+    - kind: function
+      name: main
+      args:
+      - name: argv
+        type: Sequence[str] | None
+        default: None
+      returns: int
+  scope:
+  - path: docs/semantic-verification.md
+    reason: Publish setup, baseline mapping, measurement commands, supported interpretations and regression recovery guidance.
+  read:
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/check_typescript_budgets.py
+  - tools/check_semantic_installation.py
+  - tools/semantic_parity.py
+  - tools/sveltekit_pricing.py
+  - docs/reference/examples.rst
+  - docs/agent-retry-protocol.md
+  - pyproject.toml
+  - uv.lock
+  - package.json
+  - package-lock.json
+  - tests/fixtures/sveltekit-pricing/package.json
+  - tests/fixtures/sveltekit-pricing/package-lock.json
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/_test_command_execution.py
+  - maid_runner/core/ts_compiler_resolver.py
+  - maid_runner/core/generated_evidence.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_generation.py
+  - maid_runner/core/typescript_counterexamples.py
+  - maid_runner/core/semantic_invocation.py
+  - maid_runner/core/semantic_reconciliation.py
+  - maid_runner/core/ts_semantic_worker.cjs
+  - maid_runner/core/typescript_transition_evidence.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/replay.py
+  - tests/performance/test_python_verification_baseline.py
+acceptance:
+  tests:
+  - uv run python -m tools.measure_semantic_adoption --suite typescript --repeat 3
+  immutable: true
+validate:
+- uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py
+- uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_captures.py
+- uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_gates.py
+- uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_python_verification_baseline.py
+outcome:
+  status: completed
+  summary: Extended the checkout benchmark with a TypeScript suite. Ten workloads agree with the first
+    release that supported them, on equal cases that plain Node repeats with equal results. No workload
+    was slower. Extra manifest reads and process starts since those releases are accepted by the maintainer
+    and capped.
+  lessons:
+  - lesson_type: test-design
+    summary: A substituted program only proves something when the fault really fires. The tool's private
+      PATH had no cat, so the first shims changed nothing. Let the fault script fail loudly when it cannot
+      apply its change.
+  - lesson_type: test-design
+    summary: MAID does not accept a test selection with -k as proof that a file ran (E230), and knockout
+      checks stop a command after 300 seconds. Divide long tests into whole files, not selections.
+  - lesson_type: implementation-pattern
+    summary: Equal verdicts do not show equal inputs. Two samples can fail the same rules on different
+      cases, so compare digests of the ordered cases and results before any timing.
+  - lesson_type: implementation-pattern
+    summary: Trace a CPU-heavy worker with strace --seccomp-bpf. Without it every system call stops the
+      process, and the traced handoff came close to its 30 second deadline.
+  review_notes:
+  - source: maintainer-decision
+    severity: accepted
+    summary: The maintainer accepted the extra work on 2026-12-26 as an exception to the rule of the epic
+      against repeated scans. With a TypeScript owner in the inventory, assess makes 3 more full scans
+      and 26 more process starts than 5ed31b25, and the non-Git handoff 6 more full scans. The cause is
+      the impact tracing of 1b9b29d4. The ceilings 3, 26 and 6 stay as limits, so anything above them
+      fails. The plan called them provisional before this decision.
+  - source: maid-plan-review
+    severity: ready
+    summary: Two rounds of changes, then ready before the lock.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready without blockers on the final code at lock revision 7. Earlier rounds found two wrong
+      sentences in the guide, malformed captures that ended the whole suite, no calibration for handoff
+      and deep, and no check that both runners ran equal cases.
+  - source: implementation
+    severity: advisory
+    summary: A prototype in a scratch clone tested the plan before the first lock, and was copied in after
+      promotion. Revisions 3, 6 and 7 strengthened the tests, 4 and 5 only divided them and enabled kernel
+      filtering. All recaptured red with the implementation stashed. No assertion was removed.
+  - source: implementation
+    severity: limitation
+    summary: The x64 comparison of graph and consumers never ran, for want of an x64 host. On arm64 both
+      have no comparison, because 1b9b29d4 pins only x64 packages and falls back to all seven owners.
+      Replay output does not name its program, so replay and transition compare results but no module
+      digest.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: The capture check requires that probes and reproduction are present but not how many, and
+      an old strace without --seccomp-bpf fails with exit 1 instead of 2. Runner identity is confirmed
+      in traced runs only.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - load
+    - tests/performance/test_typescript_verification_adoption.py
+    status: passed
+    summary: 5 passed without skips. Red evidence exit 1.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - load
+    - tests/performance/test_typescript_adoption_captures.py
+    status: passed
+    summary: 16 passed without skips. Red evidence exit 1. The case of unequal draws fails when the equal-cases
+      check is disabled.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - load
+    - tests/performance/test_typescript_adoption_gates.py
+    status: passed
+    summary: 3 passed without skips. Red evidence exit 1.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/performance/test_python_verification_baseline.py
+    status: passed
+    summary: 16 passed. Unchanged tests of 135-08.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - tools.measure_semantic_adoption
+    - --suite
+    - typescript
+    - --repeat
+    - '3'
+    status: passed
+    summary: Exit 0 in 1089 s, qualified, no failures or findings. Two earlier runs exited 1 while another
+      project loaded the machine to a load average of up to 13.8. maximum, then handoff, reached or came
+      close to the 30 s deadline in both runners. The tool published no comparison for them. Kernel filtering
+      was added after the second.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - tools.measure_semantic_adoption
+    - --suite
+    - python
+    - --repeat
+    - '3'
+    status: passed
+    summary: Exit 0 in 463 s, qualified. Process starts, manifest opens, scans and snapshots equal those
+      in the Outcome of 135-08.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - tools.check_typescript_budgets
+    - --full
+    status: passed
+    summary: Exit 0, qualified. A separate check of the worker limits. Its numbers are not command timings.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-09-measure-typescript-verification-adoption.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - HEAD
+    status: passed
+    summary: All 11 stages passed on the final code, including knockout of both public functions. Two
+      earlier runs failed, first on the 300 second command limit, then on E230.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    - --pytest-workers
+    - '4'
+    status: failed
+    summary: 369 of 370 commands passed while another project loaded the machine. In the command of 132-06
+      one existing test, test_maximum_product_uses_bounded_ordered_batches, reached its 30 s deadline,
+      and again in three reruns under load. The whole command passed on a quiet machine, 132 of 132. No
+      runner code changed here.
+  completed_at: '2026-12-26T00:37:56+00:00'
+  rationale: 'Linux 6.18.56 aarch64, 7 CPUs, CPython 3.12.16, Node 26.15.1, TypeScript 5.9.3, Vitest 4.1.7,
+    Hypothesis 6.177.1, strace 6.13. Candidate package content d7cffd884c77 at 3ceff761 without uncommitted
+    runner changes. Load average 4.02 before and 3.61 after, partly from another project. Median [min-max]
+    of 3 trials and largest single process. Counts are from cold traced runs. validate: baseline cold
+    0.25 [0.25-0.25] s, 46 MiB, warm 0.25 [0.25-0.25] s, 46 MiB, starts 1, opens 1, scans 1; candidate
+    cold 0.25 [0.25-0.26] s, 45 MiB, warm 0.25 [0.25-0.26] s, 46 MiB, starts 1, opens 1, scans 1. assess:
+    baseline cold 0.55 [0.55-0.57] s, 46 MiB, warm 0.55 [0.55-0.57] s, 46 MiB, starts 18, opens 6, scans
+    5; candidate cold 0.56 [0.56-0.57] s, 46 MiB, warm 0.56 [0.55-0.57] s, 46 MiB, starts 44, opens 9,
+    scans 8. handoff: baseline cold 9.40 [7.68-9.59] s, 970 MiB, warm 7.89 [7.77-9.39] s, 954 MiB, starts
+    24, opens 14, scans 13; candidate cold 8.02 [7.87-9.38] s, 988 MiB, warm 7.96 [7.75-10.06] s, 940
+    MiB, starts 24, opens 20, scans 19. deep: baseline cold 8.49 [8.36-10.41] s, 959 MiB, warm 8.54 [8.36-10.12]
+    s, 968 MiB, starts 20, opens 9, scans 9; candidate cold 8.76 [8.24-10.08] s, 976 MiB, warm 9.23 [8.21-9.87]
+    s, 957 MiB, starts 20, opens 9, scans 9. maximum: baseline cold 10.16 [10.04-11.18] s, 969 MiB, warm
+    11.68 [11.01-12.20] s, 983 MiB, starts 20, opens 9, scans 9; candidate cold 10.82 [10.18-11.30] s,
+    916 MiB, warm 10.72 [10.67-11.78] s, 936 MiB, starts 20, opens 9, scans 9. generated: baseline cold
+    2.98 [2.93-3.00] s, 208 MiB, warm 2.90 [2.88-2.97] s, 208 MiB, starts 22, opens 9, scans 9; candidate
+    cold 2.95 [2.93-2.98] s, 206 MiB, warm 2.88 [2.88-2.93] s, 207 MiB, starts 22, opens 9, scans 9. replay:
+    baseline cold 1.59 [1.56-1.69] s, 199 MiB, warm 1.61 [1.54-1.61] s, 199 MiB, starts 7, opens 6, scans
+    6; candidate cold 1.58 [1.58-1.60] s, 200 MiB, warm 1.61 [1.60-1.64] s, 200 MiB, starts 7, opens 6,
+    scans 6. withdrawal: baseline cold 2.75 [2.74-2.76] s, 208 MiB, warm 2.72 [2.67-2.79] s, 208 MiB,
+    starts 20, opens 9, scans 9; candidate cold 2.66 [2.63-2.72] s, 206 MiB, warm 2.69 [2.62-2.73] s,
+    207 MiB, starts 20, opens 9, scans 9. transition: baseline cold 1.56 [1.56-1.60] s, 199 MiB, warm
+    1.57 [1.55-1.58] s, 199 MiB, starts 7, opens 6, scans 6; candidate cold 1.58 [1.55-1.59] s, 199 MiB,
+    warm 1.57 [1.54-1.57] s, 200 MiB, starts 7, opens 6, scans 6. graph: candidate cold 1.85 [1.75-1.88]
+    s, 210 MiB, warm 1.75 [1.75-1.80] s, 210 MiB, starts 52, opens 56, scans 6. consumers: candidate cold
+    2.63 [2.62-2.65] s, 212 MiB, warm 2.59 [2.59-2.62] s, 212 MiB, starts 92, opens 105, scans 13. kit:
+    baseline cold 2.30 [2.25-2.37] s, 490 MiB, warm 2.25 [2.24-2.76] s, 486 MiB, starts 80, opens 44,
+    scans 17; candidate cold 2.44 [2.30-2.52] s, 485 MiB, warm 2.38 [2.30-2.41] s, 486 MiB, starts 80,
+    opens 44, scans 17. Plain Node on the same cases, for the candidate and without mismatches, which
+    verifies no contract: handoff: 65536 cases, build 0.17 s, run 0.049 s. deep: 65536 cases, build 0.19
+    s, run 0.058 s. maximum: 65536 cases, build 0.18 s, run 0.052 s. generated: 1 cases, build 0.19 s,
+    run 0.014 s. replay: 1 cases, build 0.18 s, run 0.013 s. withdrawal: 12 cases, build 0.17 s, run 0.012
+    s. transition: 1 cases, build 0.17 s, run 0.012 s. interior: 30 cases, build 0.17 s, run 0.013 s.'
