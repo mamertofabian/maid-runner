@@ -602,14 +602,14 @@ def test_made_commit_is_not_lost_if_git_cannot_answer_at_first(planned):
 
 def test_commit_without_supervision_blocks(planned, monkeypatch):
     from maid_runner.core.command_supervision import SupervisionUnavailableError
-    from maid_runner.orchestration import run_control
+    from maid_runner.orchestration import child_commit
 
     def unavailable(*_, **__):
         raise SupervisionUnavailableError("no supervision here")
 
     planned.approve()
     with monkeypatch.context() as patch:
-        patch.setattr(run_control, "commit_paths", unavailable)
+        patch.setattr(child_commit, "commit_paths", unavailable)
         assert planned.go() == "blocked commit_failed"
 
     assert "no supervision" in planned.detail

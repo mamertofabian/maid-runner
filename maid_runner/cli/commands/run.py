@@ -176,7 +176,7 @@ def _accept(args: argparse.Namespace) -> int:
     from maid_runner.orchestration.run_control import RunControlError, accept_run
     from maid_runner.orchestration.run_model import RunState
 
-    _own_terminal()
+    terminal = _own_terminal()
     store = _store()
     if store.load(args.run_id).position.state is not RunState.AWAITING_PERSON:
         raise RunControlError(
@@ -185,7 +185,7 @@ def _accept(args: argparse.Namespace) -> int:
         )
     _print_run(store, args.run_id, False)
     _confirm("accept")
-    accept_run(store, args.run_id)
+    accept_run(store, args.run_id, _user(), terminal)
     return _continue(store, args.run_id)
 
 

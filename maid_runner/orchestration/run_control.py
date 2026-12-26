@@ -36,6 +36,13 @@ from maid_runner.orchestration.approval import (
     withdraw_approval,
 )
 from maid_runner.orchestration.claude_adapter import ClaudeAdapter
+from maid_runner.orchestration.child_commit import (
+    CHILD_COMMIT,
+    commit_step,
+    permit_commit,
+    refuse_commit,
+    settle_child_commit,
+)
 from maid_runner.orchestration.contract_change import (
     ContractChangeRecord,
     approval_before,
@@ -102,7 +109,6 @@ from maid_runner.orchestration.workspace import (
     CommitRefusedError,
     RunWorkspace,
     WorkspaceError,
-    commit_paths,
     create_workspace,
     head_commit,
     uncommitted_files,
@@ -114,6 +120,7 @@ _BLOCK = "block.json"
 _PREFLIGHT = "preflight"
 _ACCEPTED = "accepted_drafts.txt"
 _COMMIT = "drafts_commit"
+_CHILD_STOPS = (StopReason.CHILD_COMMIT, StopReason.CRITICAL_CHANGE)
 _DRAFTS = "manifests/drafts/"
 _FINAL = (RunState.READY, RunState.CANCELLED)
 
@@ -218,8 +225,10 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
 
     For a criterion without a test, the feedback goes to the test author instead. For a
     weaker test, the locked tests come back and the implementer reads the feedback, or
-    the test author if the contract had changed. A changed contract goes back to the
-    planner. The approval stays in these cases.
+    the test author if the contract had changed. The implementer also reads why the code
+    of a child is not committed. Sensitive files that the person does not want to change
+    lead to another contract. A changed contract goes back to the planner. The approval
+    stays in these cases.
     """
     _refuse_inside_session()
     if not feedback.strip():
@@ -236,6 +245,14 @@ def reject_run(store: RunStore, run_id: str, feedback: str) -> RunPosition:
         if position.stop is StopReason.WEAKER_TEST:
             _settle_decision(owner)
             decide_weaker_tests(owner, feedback)
+            return _move(owner, RunEvent.REJECT)
+        if position.stop in _CHILD_STOPS:
+            _settle_decision(owner)
+            _settle_approval(owner)
+            try:
+                refuse_commit(_context(owner, ADAPTERS, None), feedback)
+            except (ApprovalInvalidError, RunBlockedError) as error:
+                raise RunControlError(str(error)) from error
             return _move(owner, RunEvent.REJECT)
         # A change is not known while an approval is still open.
         _settle_approval(owner)
@@ -291,11 +308,14 @@ def approve_run(store: RunStore, run_id: str, approval: Approval) -> RunPosition
         return _move(owner, RunEvent.APPROVE)
 
 
-def accept_run(store: RunStore, run_id: str) -> RunPosition:
+def accept_run(
+    store: RunStore, run_id: str, by: str = "", terminal: str = ""
+) -> RunPosition:
     """Permit what the run waits for.
 
-    That is the commit of the drafts, a criterion that stays without a test, or a
-    weaker test than the locked one.
+    That is a commit, a criterion that stays without a test, a weaker test than the
+    locked one, or a change of sensitive files. The last one amends the approval, and
+    ``by`` and ``terminal`` say who did that and where.
     """
     _refuse_inside_session()
     with store.own(run_id) as owner:
@@ -309,8 +329,14 @@ def accept_run(store: RunStore, run_id: str) -> RunPosition:
             _settle_decision(owner)
             decide_weaker_tests(owner)
             return _move(owner, RunEvent.ACCEPT)
-        if position.stop is not StopReason.DRAFTS_COMMIT:
-            raise RunControlError(f"{position.stop} cannot be accepted yet")
+        if position.stop in _CHILD_STOPS:
+            _settle_decision(owner)
+            _settle_approval(owner)
+            try:
+                permit_commit(owner, by, terminal)
+            except ApprovalInvalidError as error:
+                raise RunControlError(str(error)) from error
+            return _move(owner, RunEvent.ACCEPT)
         _settle_approval(owner)
         # A changed record is no reason to refuse; the next step leads to a new one.
         with suppress(ApprovalInvalidError):
@@ -597,6 +623,9 @@ def _settle(context: RunContext) -> None:
         return
     if pending.step == "session":
         _require_reverted(context)
+    elif pending.step == CHILD_COMMIT:
+        settle_child_commit(context)
+        return
     elif pending.step == _COMMIT:
         data = {"commit": _interrupted_commit(context)}
     owner.record_result(pending.step, data)
@@ -772,25 +801,13 @@ def _commit_drafts(context: RunContext) -> None:
         owner.save_position(advance(position, RunEvent.PERSON_NEEDED, facts, stop=stop))
         return
     _require_committable(workspace, approval)
-    owner.record_intent(_COMMIT)
+    message = (
+        f"chore: add approved manifests of run {owner.run_id}\n\n{approval.plan.goal}\n"
+    )
     try:
-        commit = commit_paths(
-            workspace,
-            _draft_paths(approval),
-            f"chore: add approved manifests of run {owner.run_id}\n\n"
-            f"{approval.plan.goal}\n",
-            timeout=context.driver.command_minutes * 60,
-            should_stop=context.should_stop,
-        )
-    except (CommitRefusedError, SupervisionUnavailableError) as error:
-        owner.record_result(_COMMIT, {"commit": None, "error": str(error)})
-        if context.should_stop is not None and context.should_stop():
-            raise RunStoppedError("stopped during the commit of the drafts") from error
+        commit_step(context, _COMMIT, {}, _draft_paths(approval), message)
+    except CommitRefusedError as error:
         raise RunBlockedError(BlockReason.COMMIT_FAILED, str(error)) from error
-    except (GitError, WorkspaceError) as error:
-        # The step stays open, because nobody knows what is left.
-        raise RunBlockedError(BlockReason.RECOVERY_AMBIGUOUS, str(error)) from error
-    owner.record_result(_COMMIT, {"commit": commit})
 
 
 def _approved(context: RunContext) -> Approval:
@@ -847,6 +864,8 @@ def _establish(
             # An interrupted commit can turn out to be made.
             if drafts_commit(context.owner.store, context.owner.run_id) is None:
                 _require_committable(context.workspace, _approved(context))
+            elif _staged(context.workspace):
+                raise RunControlError(f"{context.workspace.path}: something is staged")
     except ApprovalInvalidError:
         return  # The next step notices this and leads to a new approval.
     except (

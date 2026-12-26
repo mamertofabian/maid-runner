@@ -386,7 +386,11 @@ before each one and cannot continue without it.
 12. **Commit** the exact changed paths on the run branch, with no AI attribution. The
     driver never uses `--no-verify`, and allows hooks a configurable time. If a hook
     fails or changes files, the driver unstages everything, and the child returns to
-    step 8 and gets a new Outcome.
+    step 8 and gets a new Outcome. The implementer reads why a hook failed. A test that a
+    hook changes goes to step 10. If a hook only formats the manifest or the lock, the
+    final verify runs again and the commit is tried once more. The person is asked first
+    for changed files that the approval does not acknowledge and `maid assess` treats as
+    sensitive, also if their name cannot be judged, for example because of a backslash.
 
 Gates run as subprocesses in the run worktree and its own environment, so a change to
 MAID Runner itself is checked by the changed code.
@@ -647,7 +651,6 @@ the smaller ones.
 
 | Point | Child |
 |---|---|
-| Include changed files with a backslash in the critical-change stop, and reuse the step 8 results in step 11 when only `outcome` changed | 136-14 |
 | Count additional attempts from the history | 136-15 |
 | Mark the epic of a run as consumed when the run is ready | 136-16 |
 | Recover from leftover temporary files, a stale `index.lock`, half-created worktrees and files left staged | 136-18 |

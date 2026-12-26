@@ -1,0 +1,792 @@
+{
+  "manifest_path": "manifests/136-14a-commit-a-child.manifest.yaml",
+  "manifest_hash": "sha256-contract:0d63d32a5594ed7138379ba05a5461dd63231df01f90dc85ee722efcf44e1fa8",
+  "test_hashes": {
+    "tests/orchestration/test_run_control.py": "sha256-pyast:v2:5aa1cac739b01e9db3802114158752eb7f683e83126ba7673dffc1fafb899be5",
+    "tests/orchestration/test_child_commit.py": "sha256-pyast:v2:206defb3ba7778097a96fd08bd112b9519622263916abc882d44a79a8d5bfff2"
+  },
+  "created_at": "2026-12-26T02:26:43.426560+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:29edeb3abd9a9a75a1ff49ba855f049f763132a0a87266cabfb23aaa065109c9",
+      "prior_test_hashes": {
+        "tests/orchestration/test_run_control.py": "sha256-pyast:v2:5aa1cac739b01e9db3802114158752eb7f683e83126ba7673dffc1fafb899be5",
+        "tests/orchestration/test_child_commit.py": "sha256-pyast:v2:206defb3ba7778097a96fd08bd112b9519622263916abc882d44a79a8d5bfff2"
+      },
+      "revised_at": "2026-12-26T02:29:18.344443+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/136-14a-commit-a-child.manifest.yaml -> manifests/136-14a-commit-a-child.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run maid validate manifests/136-14a-commit-a-child.manifest.yaml --mode behavioral --quiet"
+        ],
+        "validate_commands_removed": [
+          "uv run maid validate manifests/drafts/136-14a-commit-a-child.manifest.yaml --mode behavioral --quiet"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T02:32:09.740470+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/orchestration/test_child_commit.py tests/orchestration/test_run_control.py -q",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/orchestration/test_child_commit.py::test_steps_of_others_are_left_alone\nFAILED tests/orchestration/test_child_commit.py::test_unknown_result_keeps_the_step_open\nFAILED tests/orchestration/test_child_commit.py::test_damaged_record_and_missing_question_are_errors\nFAILED tests/orchestration/test_run_control.py::test_commit_without_supervision_blocks\nERROR tests/orchestration/test_child_commit.py::test_nothing_is_committed_without_permission\nERROR tests/orchestration/test_child_commit.py::test_permission_holds_only_for_the_files_that_the_person_saw\nERROR tests/orchestration/test_child_commit.py::test_refused_commit_goes_to_the_implementer_without_the_outcome\nERROR tests/orchestration/test_child_commit.py::test_sensitive_file_waits_until_the_person_accepts_it\nERROR tests/orchestration/test_child_commit.py::test_sensitive_file_is_no_permission_to_commit\nERROR tests/orchestration/test_child_commit.py::test_refused_sensitive_file_is_a_gap_in_the_contract[False]\nERROR tests/orchestration/test_child_commit.py::test_refused_sensitive_file_is_a_gap_in_the_contract[True]\nERROR tests/orchestration/test_child_commit.py::test_person_reads_what_would_be_committed[commit]\nERROR tests/orchestration/test_child_commit.py::test_accepting_lets_the_run_commit[commit]\nERROR tests/orchestration/test_child_commit.py::test_accepting_lets_the_run_commit[critical]\nERROR tests/orchestration/test_child_commit.py::test_each_rejection_follows_the_state_table[commit]\nERROR tests/orchestration/test_child_commit.py::test_each_rejection_follows_the_state_table[critical]\nERROR tests/orchestration/test_child_commit.py::test_interrupted_commit_is_settled_when_the_run_is_resumed[commit]\nERROR tests/orchestration/test_child_commit.py::test_failed_commit_is_tried_again_only_if_nothing_is_staged[commit]\nERROR tests/orchestration/test_child_commit.py::test_schema_of_the_questions\n35 failed, 73 passed, 15 errors in 163.09s (0:02:43)",
+        "classification": "red"
+      },
+      {
+        "command": "uv run maid validate manifests/136-14a-commit-a-child.manifest.yaml --mode behavioral --quiet",
+        "exit_code": 0,
+        "output_tail": "",
+        "classification": "not_red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "136-09a-control-a-run",
+      "path": "tests/orchestration/test_run_control.py",
+      "predecessor_hash": "sha256-pyast:v2:5e70fe229236d760073baecfbccb54d0e05502705a51ca62c91896c980fc27fe",
+      "replacement_hash": "sha256-pyast:v2:5aa1cac739b01e9db3802114158752eb7f683e83126ba7673dffc1fafb899be5"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/orchestration/child_commit.py:attribute:CHILD_COMMIT",
+      "maid_runner/orchestration/child_commit.py:attribute:CHILD_COMMIT:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CHILD_COMMIT:type=str",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.accepted",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.accepted:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.accepted:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.accepted:type=str",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.asked",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.asked:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.asked:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.asked:type=str",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.critical",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.critical:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.critical:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.critical:type=tuple[str, ...]",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.hidden",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.hidden:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.hidden:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.hidden:type=str",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.new",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.new:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.new:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.new:type=tuple[str, ...]",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.paths",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.paths:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.paths:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.paths:type=tuple[str, ...]",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.slug",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.slug:kind=attribute",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.slug:of=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:attribute:CommitRecord.slug:type=str",
+      "maid_runner/orchestration/child_commit.py:class:CommitRecord",
+      "maid_runner/orchestration/child_commit.py:class:CommitRecord:kind=class",
+      "maid_runner/orchestration/child_commit.py:function:child_commits",
+      "maid_runner/orchestration/child_commit.py:function:child_commits:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:child_commits:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:child_commits:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/child_commit.py:function:child_commits:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:child_commits:returns=tuple[str, ...]",
+      "maid_runner/orchestration/child_commit.py:function:commit_step",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:arg=data:type=Mapping[str, Any]:default=None",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:arg=message:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:arg=paths:type=Iterable[str]:default=None",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:arg=step:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:commit_step:returns=str",
+      "maid_runner/orchestration/child_commit.py:function:finish_child",
+      "maid_runner/orchestration/child_commit.py:function:finish_child:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_commit.py:function:finish_child:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:finish_child:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:finish_child:returns=RunPosition",
+      "maid_runner/orchestration/child_commit.py:function:load_commit",
+      "maid_runner/orchestration/child_commit.py:function:load_commit:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:load_commit:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:load_commit:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/child_commit.py:function:load_commit:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:load_commit:returns=CommitRecord",
+      "maid_runner/orchestration/child_commit.py:function:permit_commit",
+      "maid_runner/orchestration/child_commit.py:function:permit_commit:arg=by:type=str:default=''",
+      "maid_runner/orchestration/child_commit.py:function:permit_commit:arg=owner:type=RunOwner:default=None",
+      "maid_runner/orchestration/child_commit.py:function:permit_commit:arg=terminal:type=str:default=''",
+      "maid_runner/orchestration/child_commit.py:function:permit_commit:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:permit_commit:returns=None",
+      "maid_runner/orchestration/child_commit.py:function:refuse_commit",
+      "maid_runner/orchestration/child_commit.py:function:refuse_commit:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_commit.py:function:refuse_commit:arg=feedback:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:refuse_commit:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:refuse_commit:returns=None",
+      "maid_runner/orchestration/child_commit.py:function:settle_child_commit",
+      "maid_runner/orchestration/child_commit.py:function:settle_child_commit:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/child_commit.py:function:settle_child_commit:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:settle_child_commit:returns=None",
+      "maid_runner/orchestration/child_commit.py:function:waiting_commit",
+      "maid_runner/orchestration/child_commit.py:function:waiting_commit:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/child_commit.py:function:waiting_commit:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/child_commit.py:function:waiting_commit:kind=function",
+      "maid_runner/orchestration/child_commit.py:function:waiting_commit:returns=CommitRecord",
+      "maid_runner/orchestration/lock_revision.py:function:remember_format",
+      "maid_runner/orchestration/lock_revision.py:function:remember_format:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:remember_format:arg=slug:type=str:default=None",
+      "maid_runner/orchestration/lock_revision.py:function:remember_format:kind=function",
+      "maid_runner/orchestration/lock_revision.py:function:remember_format:returns=None",
+      "maid_runner/orchestration/run_control.py:function:accept_run",
+      "maid_runner/orchestration/run_control.py:function:accept_run:arg=by:type=str:default=''",
+      "maid_runner/orchestration/run_control.py:function:accept_run:arg=run_id:type=str:default=None",
+      "maid_runner/orchestration/run_control.py:function:accept_run:arg=store:type=RunStore:default=None",
+      "maid_runner/orchestration/run_control.py:function:accept_run:arg=terminal:type=str:default=''",
+      "maid_runner/orchestration/run_control.py:function:accept_run:kind=function",
+      "maid_runner/orchestration/run_control.py:function:accept_run:returns=RunPosition",
+      "maid_runner/orchestration/run_session.py:function:stop_if_asked",
+      "maid_runner/orchestration/run_session.py:function:stop_if_asked:arg=context:type=RunContext:default=None",
+      "maid_runner/orchestration/run_session.py:function:stop_if_asked:kind=function",
+      "maid_runner/orchestration/run_session.py:function:stop_if_asked:returns=None",
+      "maid_runner/orchestration/workspace.py:attribute:CommitRefusedError.by_hook",
+      "maid_runner/orchestration/workspace.py:attribute:CommitRefusedError.by_hook:kind=attribute",
+      "maid_runner/orchestration/workspace.py:attribute:CommitRefusedError.by_hook:of=CommitRefusedError",
+      "maid_runner/orchestration/workspace.py:attribute:CommitRefusedError.by_hook:type=bool",
+      "maid_runner/orchestration/workspace.py:class:CommitRefusedError",
+      "maid_runner/orchestration/workspace.py:class:CommitRefusedError:base=WorkspaceError",
+      "maid_runner/orchestration/workspace.py:class:CommitRefusedError:kind=class",
+      "tests/orchestration/test_child_commit.py:test_accepting_lets_the_run_commit",
+      "tests/orchestration/test_child_commit.py:test_accepting_lets_the_run_commit:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_approved_later_draft_is_committed_too",
+      "tests/orchestration/test_child_commit.py:test_approved_later_draft_is_committed_too:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_child_with_a_formatted_lock_can_go_back_to_its_tests",
+      "tests/orchestration/test_child_commit.py:test_child_with_a_formatted_lock_can_go_back_to_its_tests:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_commit_holds_exactly_the_changed_files",
+      "tests/orchestration/test_child_commit.py:test_commit_holds_exactly_the_changed_files:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_commit_that_nobody_can_classify_blocks",
+      "tests/orchestration/test_child_commit.py:test_commit_that_nobody_can_classify_blocks:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_damaged_record_and_missing_question_are_errors",
+      "tests/orchestration/test_child_commit.py:test_damaged_record_and_missing_question_are_errors:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_each_rejection_follows_the_state_table",
+      "tests/orchestration/test_child_commit.py:test_each_rejection_follows_the_state_table:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_failed_commit_is_tried_again_only_if_nothing_is_staged",
+      "tests/orchestration/test_child_commit.py:test_failed_commit_is_tried_again_only_if_nothing_is_staged:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_failing_hook_leaves_nothing_staged_and_repeats_everything",
+      "tests/orchestration/test_child_commit.py:test_failing_hook_leaves_nothing_staged_and_repeats_everything:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_failing_verify_leads_back_to_work",
+      "tests/orchestration/test_child_commit.py:test_failing_verify_leads_back_to_work:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_git_that_refuses_for_another_reason_needs_the_person",
+      "tests/orchestration/test_child_commit.py:test_git_that_refuses_for_another_reason_needs_the_person:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_hook_that_changes_a_test_leads_to_its_author",
+      "tests/orchestration/test_child_commit.py:test_hook_that_changes_a_test_leads_to_its_author:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_hook_that_changes_what_the_manifest_says_blocks",
+      "tests/orchestration/test_child_commit.py:test_hook_that_changes_what_the_manifest_says_blocks:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_hook_that_formats_code_is_judged_by_the_gates_first",
+      "tests/orchestration/test_child_commit.py:test_hook_that_formats_code_is_judged_by_the_gates_first:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_hook_that_never_leaves_the_manifest_alone_ends_at_the_limit",
+      "tests/orchestration/test_child_commit.py:test_hook_that_never_leaves_the_manifest_alone_ends_at_the_limit:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_interrupted_commit_is_made_once",
+      "tests/orchestration/test_child_commit.py:test_interrupted_commit_is_made_once:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_interrupted_commit_is_settled_when_the_run_is_resumed",
+      "tests/orchestration/test_child_commit.py:test_interrupted_commit_is_settled_when_the_run_is_resumed:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_killed_commit_that_a_hook_changed_was_never_judged",
+      "tests/orchestration/test_child_commit.py:test_killed_commit_that_a_hook_changed_was_never_judged:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_lock_in_another_format_comes_back_if_the_child_does",
+      "tests/orchestration/test_child_commit.py:test_lock_in_another_format_comes_back_if_the_child_does:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_long_goal_is_in_the_body",
+      "tests/orchestration/test_child_commit.py:test_long_goal_is_in_the_body:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_message_names_the_manifest_and_no_agent",
+      "tests/orchestration/test_child_commit.py:test_message_names_the_manifest_and_no_agent:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_nothing_is_committed_without_permission",
+      "tests/orchestration/test_child_commit.py:test_nothing_is_committed_without_permission:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_nothing_new_begins_after_a_stop_was_asked_for",
+      "tests/orchestration/test_child_commit.py:test_nothing_new_begins_after_a_stop_was_asked_for:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_only_a_running_run_ends_a_child",
+      "tests/orchestration/test_child_commit.py:test_only_a_running_run_ends_a_child:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_other_format_of_manifest_and_lock_is_verified_and_committed",
+      "tests/orchestration/test_child_commit.py:test_other_format_of_manifest_and_lock_is_verified_and_committed:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_permission_holds_only_for_the_files_that_the_person_saw",
+      "tests/orchestration/test_child_commit.py:test_permission_holds_only_for_the_files_that_the_person_saw:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_person_reads_what_would_be_committed",
+      "tests/orchestration/test_child_commit.py:test_person_reads_what_would_be_committed:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_plan_lock_that_git_ignores_is_named",
+      "tests/orchestration/test_child_commit.py:test_plan_lock_that_git_ignores_is_named:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_refusal_says_whether_a_hook_caused_it",
+      "tests/orchestration/test_child_commit.py:test_refusal_says_whether_a_hook_caused_it:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_refused_commit_goes_to_the_implementer_without_the_outcome",
+      "tests/orchestration/test_child_commit.py:test_refused_commit_goes_to_the_implementer_without_the_outcome:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_refused_sensitive_file_is_a_gap_in_the_contract",
+      "tests/orchestration/test_child_commit.py:test_refused_sensitive_file_is_a_gap_in_the_contract:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_schema_of_the_questions",
+      "tests/orchestration/test_child_commit.py:test_schema_of_the_questions:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_sensitive_file_is_no_permission_to_commit",
+      "tests/orchestration/test_child_commit.py:test_sensitive_file_is_no_permission_to_commit:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_sensitive_file_waits_until_the_person_accepts_it",
+      "tests/orchestration/test_child_commit.py:test_sensitive_file_waits_until_the_person_accepts_it:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_sensitive_files_come_before_the_permission_to_commit",
+      "tests/orchestration/test_child_commit.py:test_sensitive_files_come_before_the_permission_to_commit:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_steps_of_others_are_left_alone",
+      "tests/orchestration/test_child_commit.py:test_steps_of_others_are_left_alone:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_stop_during_the_commit_leaves_the_child_ready_for_it",
+      "tests/orchestration/test_child_commit.py:test_stop_during_the_commit_leaves_the_child_ready_for_it:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_unknown_result_keeps_the_step_open",
+      "tests/orchestration/test_child_commit.py:test_unknown_result_keeps_the_step_open:kind=test_function",
+      "tests/orchestration/test_child_commit.py:test_unreviewed_code_is_not_committed",
+      "tests/orchestration/test_child_commit.py:test_unreviewed_code_is_not_committed:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/orchestration/child_commit.py",
+        "tests/orchestration/test_child_commit.py"
+      ],
+      "edit": [
+        "maid_runner/orchestration/lock_revision.py",
+        "maid_runner/orchestration/run_control.py",
+        "maid_runner/orchestration/run_session.py",
+        "maid_runner/orchestration/workspace.py"
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_store.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "tests/orchestration/test_run_control.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/run.py",
+        "maid_runner/orchestration/run_view.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/orchestration/test_child_commit.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_commit_holds_exactly_the_changed_files"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_message_names_the_manifest_and_no_agent"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_long_goal_is_in_the_body"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_approved_later_draft_is_committed_too"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_lock_that_git_ignores_is_named"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_verify_leads_back_to_work"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreviewed_code_is_not_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_is_committed_without_permission"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_permission_holds_only_for_the_files_that_the_person_saw"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_commit_goes_to_the_implementer_without_the_outcome"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sensitive_file_waits_until_the_person_accepts_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sensitive_file_is_no_permission_to_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sensitive_files_come_before_the_permission_to_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refused_sensitive_file_is_a_gap_in_the_contract"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_hook_leaves_nothing_staged_and_repeats_everything"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_formats_code_is_judged_by_the_gates_first"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_other_format_of_manifest_and_lock_is_verified_and_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_child_with_a_formatted_lock_can_go_back_to_its_tests"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_changes_what_the_manifest_says_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_never_leaves_the_manifest_alone_ends_at_the_limit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_in_another_format_comes_back_if_the_child_does"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hook_that_changes_a_test_leads_to_its_author"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_git_that_refuses_for_another_reason_needs_the_person"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refusal_says_whether_a_hook_caused_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stop_during_the_commit_leaves_the_child_ready_for_it"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nothing_new_begins_after_a_stop_was_asked_for"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_commit_is_made_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commit_that_nobody_can_classify_blocks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_killed_commit_that_a_hook_changed_was_never_judged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_only_a_running_run_ends_a_child"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_steps_of_others_are_left_alone"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_result_keeps_the_step_open"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_damaged_record_and_missing_question_are_errors"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_person_reads_what_would_be_committed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_accepting_lets_the_run_commit"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_each_rejection_follows_the_state_table"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_interrupted_commit_is_settled_when_the_run_is_resumed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_commit_is_tried_again_only_if_nothing_is_staged"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_of_the_questions"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/child_commit.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "CHILD_COMMIT",
+              "description": "The name of the step in the history of a run.",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "CommitRecord",
+              "description": "What the person must decide, or decided, before the commit of one child."
+            },
+            {
+              "kind": "attribute",
+              "name": "slug",
+              "description": "The child.",
+              "of": "CommitRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "critical",
+              "description": "Sensitive paths that the approval does not cover.",
+              "of": "CommitRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "asked",
+              "description": "Identifies the files that the person was asked about.",
+              "of": "CommitRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "paths",
+              "description": "Names these files.",
+              "of": "CommitRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "new",
+              "description": "Names the ones that git does not know yet, because git diff does not show them.",
+              "of": "CommitRecord",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "accepted",
+              "description": "Identifies the files that may be committed.",
+              "of": "CommitRecord",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "hidden",
+              "description": "The plan lock, if git ignores it.",
+              "of": "CommitRecord",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "load_commit",
+              "description": "The stored record, or a new one. RunStoreError if it cannot be read.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "CommitRecord"
+            },
+            {
+              "kind": "function",
+              "name": "waiting_commit",
+              "description": "The child that waits for the person. ValueError if none does.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                }
+              ],
+              "returns": "CommitRecord"
+            },
+            {
+              "kind": "function",
+              "name": "child_commits",
+              "description": "The commits of a child, the oldest first.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "finish_child",
+              "description": "Verifies a reviewed child with its Outcome and commits it.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "RunPosition"
+            },
+            {
+              "kind": "function",
+              "name": "settle_child_commit",
+              "description": "Closes a commit that a dead driver left open.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "permit_commit",
+              "description": "Records that the person accepts what the run waits for.",
+              "args": [
+                {
+                  "name": "owner",
+                  "type": "RunOwner"
+                },
+                {
+                  "name": "by",
+                  "type": "str",
+                  "default": "''"
+                },
+                {
+                  "name": "terminal",
+                  "type": "str",
+                  "default": "''"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "refuse_commit",
+              "description": "Records why the person does not accept it.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "feedback",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "commit_step",
+              "description": "Commits exactly these paths as a recorded step.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "step",
+                  "type": "str"
+                },
+                {
+                  "name": "data",
+                  "type": "Mapping[str, Any]"
+                },
+                {
+                  "name": "paths",
+                  "type": "Iterable[str]"
+                },
+                {
+                  "name": "message",
+                  "type": "str"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/orchestration/lock_revision.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "remember_format",
+              "description": "Knows a lock that was only written in another format as the last one.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                },
+                {
+                  "name": "slug",
+                  "type": "str"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/run_control.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "accept_run",
+              "description": "Permits what the run waits for.",
+              "args": [
+                {
+                  "name": "store",
+                  "type": "RunStore"
+                },
+                {
+                  "name": "run_id",
+                  "type": "str"
+                },
+                {
+                  "name": "by",
+                  "type": "str",
+                  "default": "''"
+                },
+                {
+                  "name": "terminal",
+                  "type": "str",
+                  "default": "''"
+                }
+              ],
+              "returns": "RunPosition"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/run_session.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "stop_if_asked",
+              "description": "Raises RunStoppedError if the driver was asked to stop.",
+              "args": [
+                {
+                  "name": "context",
+                  "type": "RunContext"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/orchestration/workspace.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "CommitRefusedError",
+              "description": "Git or a hook refused the commit.",
+              "bases": [
+                "WorkspaceError"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "by_hook",
+              "description": "Whether a hook failed or changed something.",
+              "of": "CommitRefusedError",
+              "type": "bool"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/plans/orchestrated-maid-runs.md",
+        "tests/orchestration/test_run_control.py",
+        "tests/orchestration/run_child.py",
+        "tests/orchestration/run_harness.py",
+        "maid_runner/orchestration/approval.py",
+        "maid_runner/orchestration/child_contract.py",
+        "maid_runner/orchestration/child_lock.py",
+        "maid_runner/orchestration/child_outcome.py",
+        "maid_runner/orchestration/git_commands.py",
+        "maid_runner/orchestration/implementation.py",
+        "maid_runner/orchestration/run_model.py",
+        "maid_runner/orchestration/run_store.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Help texts of accept and reject."
+        },
+        {
+          "path": "maid_runner/cli/commands/run.py",
+          "reason": "accept says who typed it and where."
+        },
+        {
+          "path": "maid_runner/orchestration/run_view.py",
+          "reason": "The status shows both questions. No signature changes."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "136-09a-control-a-run",
+        "path": "tests/orchestration/test_run_control.py"
+      }
+    ],
+    "test_files": [
+      "tests/orchestration/test_child_commit.py",
+      "tests/orchestration/test_run_control.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/orchestration/test_child_commit.py tests/orchestration/test_run_control.py -q",
+      "uv run maid validate manifests/136-14a-commit-a-child.manifest.yaml --mode behavioral --quiet"
+    ],
+    "acceptance_commands": []
+  }
+}

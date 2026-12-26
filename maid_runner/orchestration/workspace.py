@@ -34,7 +34,14 @@ class WorkspaceError(Exception):
 
 
 class CommitRefusedError(WorkspaceError):
-    """Git or a hook refused the commit. Nothing was committed or left staged."""
+    """Git or a hook refused the commit. Nothing was committed or left staged.
+
+    ``by_hook`` says that a hook ended with an error or changed something.
+    """
+
+    def __init__(self, message: str, by_hook: bool = False) -> None:
+        super().__init__(message)
+        self.by_hook = by_hook
 
 
 @dataclass(frozen=True)
@@ -212,16 +219,18 @@ def commit_paths(
             # A hook that was ended can leave files in another state than before.
             if proven and left != (now := _others(workspace, wanted)):
                 detail += f"\nfiles were changed meanwhile: {_differing(left, now)}"
-            raise CommitRefusedError(detail)
+            # Git itself ends with other codes, for example without an identity.
+            raise CommitRefusedError(detail, by_hook=result.exit_code == 1)
         after = head_commit(workspace)
         parents = run_git(workspace.path, "rev-list", "--parents", "-1", after).split()
         committed = run_git(workspace.path, "rev-parse", f"{after}^{{tree}}")
         if parents[1:] != [before.encode()] or committed != tree:
-            raise CommitRefusedError("a hook changed what was committed")
+            raise CommitRefusedError("a hook changed what was committed", True)
         if left != (now := _others(workspace, set())):
-            raise CommitRefusedError(f"a hook changed files: {_differing(left, now)}")
+            changed = f"a hook changed files: {_differing(left, now)}"
+            raise CommitRefusedError(changed, True)
         if more := _staged(workspace):
-            raise CommitRefusedError(f"a hook left files staged: {sorted(more)}")
+            raise CommitRefusedError(f"a hook left files staged: {sorted(more)}", True)
     except Exception as error:
         if not proven:  # Git or a hook may still be at work here.
             raise WorkspaceError(f"nothing was undone: {error}") from error

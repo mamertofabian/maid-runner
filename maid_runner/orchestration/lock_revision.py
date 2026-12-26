@@ -108,6 +108,24 @@ def locked_child(context: RunContext, slug: str) -> LockedChild:
         raise RunStoreError(problem) from error
 
 
+def remember_format(context: RunContext, slug: str) -> None:
+    """Know a lock that was only written in another format as the last one.
+
+    The tests and the manifest that belong to it stay as they were locked. A lock that
+    says something else stays unknown.
+    """
+    owner, kept = context.owner, locked_child(context, slug)
+    path = context.workspace.path / child_files(slug).lock
+    try:
+        now = _text(path)
+        same = json.loads(now) == json.loads(kept.lock)
+    except (OSError, ValueError):
+        return
+    if same and now != kept.lock:
+        known = asdict(replace(kept, lock=now))
+        owner.save_file(_file(slug), json.dumps(known).encode())
+
+
 def restore_locked(context: RunContext, slug: str) -> None:
     """Write the manifest and the tests back as they were locked last.
 

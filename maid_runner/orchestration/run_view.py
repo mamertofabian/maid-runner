@@ -18,6 +18,7 @@ from typing import Any
 import yaml
 
 from maid_runner.orchestration.approval import Approval, plan_to_data
+from maid_runner.orchestration.child_commit import waiting_commit
 from maid_runner.orchestration.contract_change import (
     ContractChangeRecord,
     open_change,
@@ -270,6 +271,8 @@ def describe_run(store: RunStore, run_id: str) -> dict[str, Any]:
         data["detail"] = _unproven(store, run_id)
     if position.stop is StopReason.WEAKER_TEST:
         data["detail"] = _weaker(store, run_id)
+    if position.stop in (StopReason.CHILD_COMMIT, StopReason.CRITICAL_CHANGE):
+        data["detail"] = _commit_question(store, run_id, data)
     waits = position.state in (RunState.DRAFTING, RunState.AWAITING_APPROVAL)
     if waits and (change := open_change(store, run_id)):
         # One line for each, so that it cannot look like another part.
@@ -563,6 +566,33 @@ def _weaker(store: RunStore, run_id: str) -> str:
             *lines,
         ]
     )
+
+
+def _commit_question(store: RunStore, run_id: str, data: Mapping[str, Any]) -> str:
+    child = waiting_commit(store, run_id)
+    if child.critical:
+        head = (
+            f"{child.slug} changes sensitive files that the approval does not cover. "
+            "Accepting adds them to the approval. Rejecting with feedback changes the "
+            "contract."
+        )
+    else:
+        head = (
+            f"MAID may not commit without asking. {child.slug} passed every check and "
+            f"its review. Accepting permits one commit of these files on the branch "
+            f"{data['branch']}. Rejecting with feedback sends them back to the "
+            "implementer."
+        )
+    see = (
+        f"See the changes with: git -C {data['worktree']} diff HEAD. It does not show "
+        "new files, so read those there."
+    )
+    # One line for each, so that a name cannot look like another part.
+    names = [
+        " ".join(path.split()) + (" (new)" if path in child.new else "")
+        for path in child.critical or child.paths
+    ]
+    return "\n".join([head, see, *(f"- {name}" for name in names)])
 
 
 def _criteria(child: Mapping[str, Any]) -> list[str]:

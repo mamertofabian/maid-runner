@@ -1393,12 +1393,12 @@ def _register_run_parser(sub: argparse._SubParsersAction) -> None:
         action="store_true",
         help="Let the run commit on its own branch without asking again",
     )
-    reject = action("reject", "Send the plan back to the planner")
+    reject = action("reject", "Refuse what the run waits for, and say why")
     reject.add_argument("--feedback", required=True, help="What must change")
     status = action("status", "Show one run, or list all runs", run_id=False)
     status.add_argument("run_id", nargs="?", help="ID of the run")
     status.add_argument("--json", action="store_true", help="Print JSON")
-    action("accept", "Permit the commit that the run waits for, in your own terminal")
+    action("accept", "Permit what the run waits for, in your own terminal")
     resume = action("resume", "Continue a stopped or blocked run")
     resume.add_argument("--feedback", help="Tell the planner what to do differently")
     limits(resume)

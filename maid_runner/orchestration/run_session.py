@@ -90,6 +90,16 @@ class SessionTask:
     active_manifest: str | None = None
 
 
+def stop_if_asked(context: RunContext) -> None:
+    """Raise RunStoppedError if the driver was asked to stop.
+
+    A process that ends before it notices the request keeps its result. Whatever starts
+    something new asks here first.
+    """
+    if context.should_stop is not None and context.should_stop():
+        raise RunStoppedError("stopped between two steps")
+
+
 def run_session(context: RunContext, task: SessionTask) -> AgentSession:
     """Run a session and return it completed, with only allowed changes.
 
@@ -106,6 +116,7 @@ def run_session(context: RunContext, task: SessionTask) -> AgentSession:
     corrected: set[str] = set()
     current = task
     while True:
+        stop_if_asked(context)
         _check_limits(context)
         session, changes = _run_once(context, current, before)
         kind, problem = _judge(session, changes)
@@ -130,6 +141,7 @@ def run_command(
     Raises RunBlockedError if it could not run to its end. If its processes may still
     run, the step stays open as for a session.
     """
+    stop_if_asked(context)
     _check_limits(context)
     intent = context.owner.record_intent(
         _COMMAND, {"purpose": purpose, "command": list(command)}
