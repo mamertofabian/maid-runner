@@ -5,7 +5,7 @@ const { Worker, isMainThread, workerData, parentPort, resourceLimits } = require
 const { createHash } = require("node:crypto");
 const vm = require("node:vm");
 const fs = require("node:fs");
-const BATCH = 512;
+const BATCH = 64;
 const RSS_LIMIT = 1536 * 1024 * 1024;
 const HEAP_MB = 224;
 

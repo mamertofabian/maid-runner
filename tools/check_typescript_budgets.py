@@ -889,7 +889,7 @@ class _Controls:
     def deadline(self):
         timeout = round(min(_DEADLINE, max(3.0, 3 * self.baseline)), 3)
         batch = "rows:rows.slice(start,start+BATCH)});"
-        # The first batch completes. The other one never starts its cases.
+        # The first batch completes. The others never start their cases.
         row, lines, launches = self.run(
             ("let next=0;", _SPAWN + "let next=0;"),
             ("next+=BATCH;", f"next+=BATCH; if (start > 0) {{ {_HANG} }}"),
@@ -897,7 +897,7 @@ class _Controls:
             timeout=timeout,
         )
         done = lines.count(["progress"])
-        total = -(-len(self.project.cases()) // 512)
+        total = -(-len(self.project.cases()) // 64)
         expired = (
             1 <= done < total
             and launches[-1]["exit"] == _TIMED_OUT
@@ -1322,7 +1322,7 @@ def _shipped_limits():
     for line in (
         _RSS_LIMIT,
         _REQUEST,
-        "const BATCH = 512;",
+        "const BATCH = 64;",
         "const HEAP_MB = 224;",
         "Math.min(8,",
         _ANSWER,
@@ -1339,7 +1339,7 @@ def _shipped_limits():
         "worker_rss_bytes": 1536 * _MIB,
         "old_heap_mib": 224,
         "case_workers": 8,
-        "cases_per_batch": 512,
+        "cases_per_batch": 64,
         "request_bytes": 40 * _MIB,
         "response_bytes": 4 * _MIB,
         "diagnostic_bytes": _DIAGNOSTICS,

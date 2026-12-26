@@ -278,10 +278,11 @@ def test_probe_observes_real_supervised_cases_and_independent_results(tmp_path):
 
     controls = _named(report["controls"])
     fresh = controls["case-isolation"]
-    # Two full batches of 512 and one more case need a third fresh worker.
+    # Sixteen full batches of 64 and one more case need another fresh worker.
     assert fresh["checked"] == 1025 and fresh["contaminated"] == 0
     batches = controls["batch-structure"]
-    assert batches["batch_sizes"] == {"512": 2}
+    assert batches["batch_sizes"] == {"64": 16}
+    assert report["limits"]["cases_per_batch"] == 64
     assert 1 <= batches["peak_case_workers"] <= report["limits"]["case_workers"] == 8
     assert batches["old_heap_mib"] == [report["limits"]["old_heap_mib"]] == [224]
 
@@ -520,7 +521,7 @@ def test_failures_leave_no_descendants_or_reusable_partial_output(tmp_path):
     assert generated["surviving_descendants"] == generated["leftover_files"] == 0
     controls = _named(report["controls"])
     deadline = controls["deadline-expiry"]
-    assert 1 <= deadline["completed_batches"] < deadline["total_batches"] == 2
+    assert (deadline["completed_batches"], deadline["total_batches"]) == (1, 16)
     assert deadline["observed"] == "deadline"
     for name in ("deadline-expiry", "failed-exit", "frame-order", "frame-nonce"):
         row = controls[name]
