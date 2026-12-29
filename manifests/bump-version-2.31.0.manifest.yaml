@@ -1,0 +1,154 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Release MAID Runner 2.31.0 with shared skills, planning reviews and macOS verification
+type: feature
+created: '2026-12-29T05:48:26Z'
+description: |
+  Set the project version and editable uv lock entry to 2.31.0. Check installed
+  metadata and CLI consistency. Publish dated December 29 notes for new shared
+  installs, explicit legacy migration, stale skill warnings, mandatory independent
+  planning reviews, and macOS strict evidence and opt-in parallel execution.
+  Preserve historical comparisons and update the roadmap. Keep the existing
+  2026.12.29.2 instruction stamp since skills already changed since v2.30.1.
+  The 2.30.1 test path and symbols remain active through multiple pin owners.
+  Retain historical assertions, version consistency and install coverage there,
+  moving exact current-version expectations to the new test. Use an add-on
+  so earlier pin replacements remain valid. No release tag, push or publish.
+  Expected red is old package metadata, roadmap, and missing notes and links.
+temptations:
+- risk: Only the source version advances.
+  instead: Regenerate uv.lock, sync and verify CLI and both built distributions.
+- risk: Retiring the old test breaks active sibling commands.
+  instead: Replace its current pin and run both release files in full.
+replaces_test_pins:
+- owner: shared-skills-defaults
+  path: tests/integration/test_release_2_30_1.py
+files:
+  create:
+  - path: tests/integration/test_release_2_31_0.py
+    artifacts:
+    - kind: test_function
+      name: test_release_version
+      args: []
+      returns: None
+      description: Check exact project, editable lock, installed package and CLI versions.
+    - kind: test_function
+      name: test_release_notes
+      args: []
+      returns: None
+      description: Verify the date, feature coverage and release comparison boundaries.
+    - kind: test_function
+      name: test_release_roadmap
+      args: []
+      returns: None
+      description: Require the release date and CLI example in the current roadmap.
+    - kind: test_function
+      name: test_release_skill_installation
+      args: []
+      returns: None
+      description: Check all three freshly installed tool stamps and the common skills.
+  scope:
+  - path: tests/integration/test_release_2_30_1.py
+    reason: Preserve the historical contract and current consistency checks across releases.
+  - path: pyproject.toml
+    reason: Set distribution version.
+  - path: uv.lock
+    reason: Regenerate editable project entry.
+  - path: CHANGELOG.md
+    reason: Document user-facing changes since v2.30.1 and advance comparisons.
+  - path: docs/ROADMAP.md
+    reason: Advance date, current version and CLI example.
+validate:
+- uv run python -m pytest -q tests/integration/test_release_2_31_0.py tests/integration/test_release_2_30_1.py tests/integration/test_library_api.py --tb=short
+outcome:
+  status: completed
+  summary: Advanced the package, CLI, editable lock, roadmap and dated changelog to 2.31.0. Each tool
+    installed from v2.30.1 warned after upgrade and passed the explicit migration and current status
+    checks.
+  lessons:
+  - lesson_type: release-version-consistency
+    summary: Use the active pin owner when release tests remain in other commands. Keep historical
+      checks runnable and put exact current version assertions in the new test. Run environment-sensitive
+      snapshot suites separately from builds.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Independent review found no blockers and confirmed the replacement pin, historical checks,
+      promotion history and red evidence.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/integration/test_release_2_31_0.py
+    - tests/integration/test_release_2_30_1.py
+    - tests/integration/test_library_api.py
+    - --tb=short
+    status: passed
+    summary: All 38 release and library tests passed.
+  - command:
+    - uv
+    - lock
+    - --check
+    status: passed
+    summary: The editable version changed to 2.31.0 with no dependency or lock format changes.
+  - command:
+    - python
+    - -m
+    - build
+    status: passed
+    summary: Built both distributions in an isolated source tree after strict skill sync. Each installed
+      on Python 3.12 and reported 2.31.0 with ten shared skills for three tools.
+  - command:
+    - python
+    - -m
+    - twine
+    - check
+    - --strict
+    - dist/*
+    status: passed
+    summary: The wheel and source archive passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 405 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: Standalone rerun passed 343 of 344 commands. Three process cleanup failures reproduced
+      on e34b3b5a. Two snapshot failures from a concurrent run cleared in isolation and on the standalone
+      rerun.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - e34b3b5a
+    status: passed
+    summary: All eleven stages passed with one advisory E307 on the existing CJS resolver.

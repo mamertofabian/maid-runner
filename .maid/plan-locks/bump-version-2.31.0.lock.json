@@ -1,0 +1,156 @@
+{
+  "manifest_path": "manifests/bump-version-2.31.0.manifest.yaml",
+  "manifest_hash": "sha256-contract:8400859f9048c04c3e5967f70b22ca5baf75b6e9302a33ac2f467e6b55c33745",
+  "test_hashes": {
+    "tests/integration/test_release_2_31_0.py": "sha256-pyast:v2:f70b6a3b4c14b17d32de2372886d9981e3a195fca18e632ac540edde95fe5496",
+    "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:a9a2e54f7e454a958eafc274711ae7104e6c373929d01ae1757507aab7401a17",
+    "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0"
+  },
+  "created_at": "2026-12-29T05:48:22.535877+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:215702f41fb1a809695d3dcbc4a0031fbd88e0090e83ab8475515a8d7c5b6607",
+      "prior_test_hashes": {
+        "tests/integration/test_release_2_31_0.py": "sha256-pyast:v2:f70b6a3b4c14b17d32de2372886d9981e3a195fca18e632ac540edde95fe5496",
+        "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:a9a2e54f7e454a958eafc274711ae7104e6c373929d01ae1757507aab7401a17",
+        "tests/integration/test_library_api.py": "sha256-pyast:v2:afd9ea020575cd6aecfe8ba433c05196578fdb978f9c0102608ce850b669feb0"
+      },
+      "revised_at": "2026-12-29T05:48:26.460296+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/bump-version-2.31.0.manifest.yaml -> manifests/bump-version-2.31.0.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T05:48:26.206729+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/integration/test_release_2_31_0.py tests/integration/test_release_2_30_1.py tests/integration/test_library_api.py --tb=short",
+        "exit_code": 1,
+        "output_tail": "    pending, releases = notes.split(\"## [Unreleased]\", 1)[1].split(\n    ^^^^^^^^^^^^^^^^^\nE   ValueError: not enough values to unpack (expected 2, got 1)\n_____________________________ test_release_roadmap _____________________________\ntests/integration/test_release_2_31_0.py:62: in test_release_roadmap\n    assert \"**Current Version:** 2.31.0\" in roadmap\nE   AssertionError: assert '**Current Version:** 2.31.0' in ['# MAID Runner Roadmap', '', '**Project:** MAID Runner - validation framework for Manifest-driven AI Development', '**Status:** Active v2 development', '**Current Version:** 2.30.1', '**Last Updated:** 2026-12-21', ...]\n_______________________ test_release_skill_installation ________________________\ntests/integration/test_release_2_31_0.py:88: in test_release_skill_installation\n    assert result[\"maid_runner_version\"] == \"2.31.0\"\nE   AssertionError: assert '2.30.1' == '2.31.0'\nE     \nE     - 2.31.0\nE     + 2.30.1\n=========================== short test summary info ============================\nFAILED tests/integration/test_release_2_31_0.py::test_release_version - Asser...\nFAILED tests/integration/test_release_2_31_0.py::test_release_notes - ValueEr...\nFAILED tests/integration/test_release_2_31_0.py::test_release_roadmap - Asser...\nFAILED tests/integration/test_release_2_31_0.py::test_release_skill_installation\n4 failed, 34 passed in 3.46s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "shared-skills-defaults",
+      "path": "tests/integration/test_release_2_30_1.py",
+      "predecessor_hash": "sha256-pyast:v2:73ee0b50067785911ef6c2411d165f66daf41708065201905976840ccdaeda25",
+      "replacement_hash": "sha256-pyast:v2:a9a2e54f7e454a958eafc274711ae7104e6c373929d01ae1757507aab7401a17"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_release_2_31_0.py:test_release_notes",
+      "tests/integration/test_release_2_31_0.py:test_release_notes:kind=test_function",
+      "tests/integration/test_release_2_31_0.py:test_release_notes:returns=None",
+      "tests/integration/test_release_2_31_0.py:test_release_roadmap",
+      "tests/integration/test_release_2_31_0.py:test_release_roadmap:kind=test_function",
+      "tests/integration/test_release_2_31_0.py:test_release_roadmap:returns=None",
+      "tests/integration/test_release_2_31_0.py:test_release_skill_installation",
+      "tests/integration/test_release_2_31_0.py:test_release_skill_installation:kind=test_function",
+      "tests/integration/test_release_2_31_0.py:test_release_skill_installation:returns=None",
+      "tests/integration/test_release_2_31_0.py:test_release_version",
+      "tests/integration/test_release_2_31_0.py:test_release_version:kind=test_function",
+      "tests/integration/test_release_2_31_0.py:test_release_version:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_release_2_31_0.py"
+      ],
+      "edit": [],
+      "read": [],
+      "scope": [
+        "CHANGELOG.md",
+        "docs/ROADMAP.md",
+        "pyproject.toml",
+        "tests/integration/test_release_2_30_1.py",
+        "uv.lock"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_release_2_31_0.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_release_version",
+              "description": "Check exact project, editable lock, installed package and CLI versions.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_release_notes",
+              "description": "Verify the date, feature coverage and release comparison boundaries.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_release_roadmap",
+              "description": "Require the release date and CLI example in the current roadmap.",
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_release_skill_installation",
+              "description": "Check all three freshly installed tool stamps and the common skills.",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "scope": [
+        {
+          "path": "tests/integration/test_release_2_30_1.py",
+          "reason": "Preserve the historical contract and current consistency checks across releases."
+        },
+        {
+          "path": "pyproject.toml",
+          "reason": "Set distribution version."
+        },
+        {
+          "path": "uv.lock",
+          "reason": "Regenerate editable project entry."
+        },
+        {
+          "path": "CHANGELOG.md",
+          "reason": "Document user-facing changes since v2.30.1 and advance comparisons."
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Advance date, current version and CLI example."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "shared-skills-defaults",
+        "path": "tests/integration/test_release_2_30_1.py"
+      }
+    ],
+    "test_files": [
+      "tests/integration/test_library_api.py",
+      "tests/integration/test_release_2_30_1.py",
+      "tests/integration/test_release_2_31_0.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/integration/test_release_2_31_0.py tests/integration/test_release_2_30_1.py tests/integration/test_library_api.py --tb=short"
+    ],
+    "acceptance_commands": []
+  }
+}

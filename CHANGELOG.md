@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.31.0] - 2026-12-29
+
+### Added
+- Install multiple integrations in one command with `maid init --tool claude --tool codex --tool antigravity`. Uninstalling one tool keeps the skills used by the others.
+- Common project commands now warn when installed skills are outdated. Run `maid init --check` from the project root and follow the [refresh instructions](docs/agent-skills.md#after-upgrading-maid-runner). The warning leaves project files and command exit codes unchanged.
+- On macOS, MAID now supports single-process Python coverage and knockout checks when the sandbox probe succeeds. Set `test_execution.macos_parallel` to `true` in `.maidrc.yaml` to [run independent test commands and strict verification workers in parallel](docs/plans/macos-parallel-testing.md).
+
+### Changed
+- Fresh installations share one set of skills in `.agents/skills`. Codex and Antigravity read them directly. Claude Code uses relative links or managed copies when linking is unavailable. Existing projects keep their layout. Preview migration with `maid init --migrate-skills --dry-run`, then run `maid init --migrate-skills` after reviewing the changes.
+- `maid-planner` and `maid-plan-review` now require an independent reviewer subagent for draft handoffs and a fresh review before locking an implementation plan. If a reviewer is unavailable, approval remains pending.
+
 ## [2.30.1] - 2026-12-21
 
 ### Fixed
@@ -1458,7 +1469,8 @@ This is the first public release of MAID Runner, implementing the core Manifest-
 - black >= 25.1.0 (for code formatting)
 - ruff >= 0.13.0 (for linting)
 
-[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.30.1...HEAD
+[Unreleased]: https://github.com/mamertofabian/maid-runner/compare/v2.31.0...HEAD
+[2.31.0]: https://github.com/mamertofabian/maid-runner/compare/v2.30.1...v2.31.0
 [2.30.1]: https://github.com/mamertofabian/maid-runner/compare/v2.30.0...v2.30.1
 [2.30.0]: https://github.com/mamertofabian/maid-runner/compare/v2.29.5...v2.30.0
 [2.29.5]: https://github.com/mamertofabian/maid-runner/compare/v2.29.4...v2.29.5
