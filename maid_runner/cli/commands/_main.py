@@ -2022,6 +2022,25 @@ def main(argv: list[str] | None = None) -> int:
 
     handler = handlers[handler_name]
     try:
+        if (
+            args.command
+            in {
+                "validate",
+                "test",
+                "verify",
+                "assess",
+                "task",
+                "plan",
+                "learn",
+                "recall",
+                "insights",
+            }
+            and not getattr(args, "quiet", False)
+            and not getattr(args, "json", False)
+        ):
+            from maid_runner.cli.commands._shared_skills import _warn_outdated_skills
+
+            _warn_outdated_skills(getattr(args, "project_root", "."))
         directory_wide = (
             args.command == "verify"
             or (args.command == "validate" and args.manifest_path is None)

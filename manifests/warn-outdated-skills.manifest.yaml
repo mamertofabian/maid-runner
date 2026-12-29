@@ -1,0 +1,127 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Warn about outdated installed project skills during ordinary MAID workflows
+type: feature
+created: '2026-12-29T05:16:47Z'
+metadata:
+  tags: [agent-skills, init, cli]
+description: |
+  Before dispatch of validate, test, verify, assess, task, plan, learn, recall
+  and insights, emit at most one nonblocking stderr warning per invocation for
+  older installed skills. Use explicit project_root where supplied, else cwd.
+  Compare numeric instruction payload versions, since runner releases can share
+  skills. Inspect the shared record and per-tool manifest stamps for Claude,
+  Codex and Antigravity including legacy installs. Include runner and payload
+  versions, affected tools and maid init --check from the project root. Document safe opt-in refresh.
+  Keep stdout and return codes unchanged. Skip quiet, JSON, init, hooks and
+  other commands. Ignore absent, invalid, newer and unstamped inputs. Never
+  echo arbitrary metadata, traverse redirected files or mutate project state
+  during the advisory. Do not read skill bodies or perform network checks.
+  Expected red is no warning for an older valid stamp.
+temptations:
+- risk: Comparing package versions alone triggers false alarms.
+  instead: Compare the four numeric components of the payload stamp.
+- risk: Refreshing while running validation changes the working tree.
+  instead: Leave updates to explicit init and explain previews and local conflicts.
+files:
+  create:
+  - path: tests/cli/test_outdated_skill_warning.py
+    artifacts:
+    - kind: test_function
+      name: test_shared_skill_warning
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Check shared metadata, one actionable warning, unchanged results and explicit refresh.
+    - kind: test_function
+      name: test_legacy_skill_warning
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Check all legacy tools and explicit project root with malformed siblings.
+    - kind: test_function
+      name: test_quiet_skill_checks
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Check missing, newer, current, invalid, redirected and quiet or machine modes.
+  scope:
+  - path: maid_runner/cli/commands/_main.py
+    reason: Invoke a private advisory before project command dispatch.
+  - path: maid_runner/cli/commands/_shared_skills.py
+    reason: Read local version stamps through guarded paths and format a bounded warning.
+  - path: docs/agent-skills.md
+    reason: Document automatic warnings and safe refresh after upgrades.
+validate:
+- uv run python -m pytest tests/cli/test_outdated_skill_warning.py -q --tb=short
+outcome:
+  status: completed
+  summary: Ordinary project commands warn on older shared and legacy skill stamps. An installed wheel
+    detected the legacy Codex payload from v2.30.1 and stopped warning after migration. A shared refresh
+    updated all three tools together and refused local edits.
+  lessons:
+  - lesson_type: integration-compatibility
+    summary: Compare instruction versions numerically. Wheels with identical runner versions shipped
+      different skills. Keep writes explicit because init can also change hooks and guidance.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Review caught unavailable stderr and malformed schema types. Manual checks confirmed
+      missing and failing streams preserve command results and invalid metadata is ignored. Fresh
+      review found no blockers.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_outdated_skill_warning.py
+    - -q
+    - --tb=short
+    status: passed
+    summary: Three focused warning tests passed. The related CLI suite passed 138 tests.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 404 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 343 of 344 commands passed. Three process cleanup failures and a file mode test reproduced
+      at baseline 1a5a48b6. The mode test passed with umask 022.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 1a5a48b6
+    status: passed
+    summary: All eleven stages passed. The existing CJS resolver has no validator and produced advisory
+      E307.

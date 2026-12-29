@@ -160,9 +160,31 @@ needs its tracked links restored with symlink support enabled.
 Commit the generated `.maid/installation.json` ownership record with the skill
 tree, links and participating tool manifests. Keep this record intact. Use
 `maid init --tool codex --uninstall` to remove Codex while retaining the other
-integrations. The last uninstall retains local edits. To update an existing
-shared set, run `maid init --tool codex --force` with an already installed tool,
-then `maid init --check`. A plain `maid init` selects Claude by default.
+integrations. The last uninstall retains local edits.
+
+### After upgrading MAID Runner
+
+Run `maid init --check` from the project root to check the installed skills.
+MAID also warns on stderr during `validate`, `test`, `verify`, `assess`, `plan`,
+`task`, `learn`, `recall` and `insights` when the installed instruction version
+is older than the one bundled with the runner. Several runner releases can
+ship the same skills. The warning reads local version stamps only, skips
+quiet and JSON output, and leaves files and exit codes alone. Missing or
+unreadable stamps need an explicit check.
+
+For a shared installation, select **one already installed tool** to preview
+and refresh all owners together. This example assumes Codex is installed.
+
+```bash
+maid init --tool codex --force --dry-run
+maid init --tool codex --force
+maid init --check
+```
+
+Review the preview before applying it. Refresh can also update hooks and
+managed guidance. If MAID reports a conflict, save local edits separately
+and reconcile them before retrying. A plain `maid init` selects Claude by
+default.
 
 Legacy projects can reinstall their current tools with `--force`. To share
 their skills, first run `maid init --migrate-skills --dry-run`. Inspect the

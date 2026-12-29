@@ -1,0 +1,138 @@
+{
+  "manifest_path": "manifests/warn-outdated-skills.manifest.yaml",
+  "manifest_hash": "sha256-contract:a33eb78bc91213c475e2daf9c207c143050a98444cbdf8de66a4e963624d24fb",
+  "test_hashes": {
+    "tests/cli/test_outdated_skill_warning.py": "sha256-pyast:v2:b9767de108ea5953bca727e91dd13813149f874fa7da980061baa03092995f60"
+  },
+  "created_at": "2026-12-29T05:16:46.743395+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:78a6169f648678498da5b18266941a5b4dbd6427bc864cfceb73cde3288c99a2",
+      "prior_test_hashes": {
+        "tests/cli/test_outdated_skill_warning.py": "sha256-pyast:v2:b9767de108ea5953bca727e91dd13813149f874fa7da980061baa03092995f60"
+      },
+      "revised_at": "2026-12-29T05:16:47.368301+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/warn-outdated-skills.manifest.yaml -> manifests/warn-outdated-skills.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T05:16:47.140550+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/cli/test_outdated_skill_warning.py -q --tb=short",
+        "exit_code": 1,
+        "output_tail": "FF.                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________ test_shared_skill_warning ___________________________\ntests/cli/test_outdated_skill_warning.py:43: in test_shared_skill_warning\n    assert _OLD in _run(tmp_path, \"task\", \"status\")[2]\nE   AssertionError: assert '2026.12.21.10' in ''\n__________________________ test_legacy_skill_warning ___________________________\ntests/cli/test_outdated_skill_warning.py:83: in test_legacy_skill_warning\n    assert tool in err and _OLD in err and \"maid init --check\" in err\nE   AssertionError: assert ('claude' in '')\n=========================== short test summary info ============================\nFAILED tests/cli/test_outdated_skill_warning.py::test_shared_skill_warning - ...\nFAILED tests/cli/test_outdated_skill_warning.py::test_legacy_skill_warning - ...\n2 failed, 1 passed in 0.18s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_outdated_skill_warning.py:test_legacy_skill_warning",
+      "tests/cli/test_outdated_skill_warning.py:test_legacy_skill_warning:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_outdated_skill_warning.py:test_legacy_skill_warning:kind=test_function",
+      "tests/cli/test_outdated_skill_warning.py:test_legacy_skill_warning:returns=None",
+      "tests/cli/test_outdated_skill_warning.py:test_quiet_skill_checks",
+      "tests/cli/test_outdated_skill_warning.py:test_quiet_skill_checks:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_outdated_skill_warning.py:test_quiet_skill_checks:kind=test_function",
+      "tests/cli/test_outdated_skill_warning.py:test_quiet_skill_checks:returns=None",
+      "tests/cli/test_outdated_skill_warning.py:test_shared_skill_warning",
+      "tests/cli/test_outdated_skill_warning.py:test_shared_skill_warning:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_outdated_skill_warning.py:test_shared_skill_warning:kind=test_function",
+      "tests/cli/test_outdated_skill_warning.py:test_shared_skill_warning:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_outdated_skill_warning.py"
+      ],
+      "edit": [],
+      "read": [],
+      "scope": [
+        "docs/agent-skills.md",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/_shared_skills.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_outdated_skill_warning.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_shared_skill_warning",
+              "description": "Check shared metadata, one actionable warning, unchanged results and explicit refresh.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_skill_warning",
+              "description": "Check all legacy tools and explicit project root with malformed siblings.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_quiet_skill_checks",
+              "description": "Check missing, newer, current, invalid, redirected and quiet or machine modes.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Invoke a private advisory before project command dispatch."
+        },
+        {
+          "path": "maid_runner/cli/commands/_shared_skills.py",
+          "reason": "Read local version stamps through guarded paths and format a bounded warning."
+        },
+        {
+          "path": "docs/agent-skills.md",
+          "reason": "Document automatic warnings and safe refresh after upgrades."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_outdated_skill_warning.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/cli/test_outdated_skill_warning.py -q --tb=short"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import stat
+import sys
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -51,6 +52,78 @@ def _safe(root, path):
         parent = parent / part
         if os.path.lexists(parent) and _is_link_or_reparse_point(parent):
             raise ValueError(f"Unsafe symlink boundary at {parent}")
+
+
+def _advisory_metadata(root, path):
+    """Only inspect small, local metadata files on the command hot path."""
+    try:
+        _safe(root, path)
+        source = root / path
+        if not stat.S_ISREG(source.lstat().st_mode) or _is_link_or_reparse_point(
+            source
+        ):
+            return {}
+        with source.open("rb") as stream:
+            data = stream.read(262145)
+        if len(data) <= 262144:
+            info = json.loads(data)
+            if isinstance(info, dict):
+                return info
+    except (OSError, ValueError, RecursionError):
+        pass
+    return {}
+
+
+def _warn_outdated_skills(project_root):
+    from datetime import date
+    from maid_runner.__version__ import __version__
+
+    if sys.stderr is None:
+        return
+    root = Path(project_root or ".")
+    current = tuple(map(int, INSTRUCTION_PAYLOAD_VERSION.split(".")))
+    older = {}
+
+    def consider(tool, stamp):
+        if not isinstance(stamp, str) or not re.fullmatch(
+            r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]{1,6}", stamp
+        ):
+            return
+        parts = tuple(map(int, stamp.split(".")))
+        try:
+            date(*parts[:3])
+        except ValueError:
+            return
+        if parts < current:
+            older[tool] = stamp
+
+    record = _advisory_metadata(root, _RECORD)
+    owners = record.get("owners")
+    if (
+        type(record.get("schema")) is not int
+        or record["schema"] != 1
+        or not isinstance(owners, list)
+        or not all(isinstance(tool, str) and tool in _ROOTS for tool in owners)
+        or owners != sorted(set(owners))
+        or not isinstance(record.get("entries"), list)
+    ):
+        owners = []
+    for tool in _ROOTS:
+        if tool in owners:
+            consider(tool, record.get("version"))
+        metadata = _advisory_metadata(root, _manifest(tool)).get("metadata")
+        if isinstance(metadata, dict):
+            consider(tool, metadata.get("instruction_payload_version"))
+    if older:
+        installed = ", ".join(f"{tool} {stamp}" for tool, stamp in older.items())
+        try:
+            sys.stderr.write(
+                f"Warning: outdated MAID skills ({installed}). MAID Runner {__version__} "
+                f"includes {INSTRUCTION_PAYLOAD_VERSION}. Run 'maid init --check' from the project root.\n"
+            )
+        except (OSError, ValueError):
+            # An unavailable diagnostic stream must not prevent dispatch.
+            pass
 
 
 def _state(root, path, directory=False):
