@@ -1,0 +1,71 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: '2'
+goal: Share project skills across Claude Code, Codex and Antigravity
+type: feature
+created: '2026-12-29T04:09:18Z'
+metadata:
+  status: planning
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory only. Split before promotion. At 2dc3927d the three
+  project payloads distribute the same ten names. Nine bodies match exactly.
+  Only maid-implementation-review varies by runtime. Codex also carries agent
+  metadata. The goal is one installed body per skill with preserved reviewer
+  behavior, regardless of tool order. Claude copies are a disclosed exception
+  on filesystems without directory symlink support.
+
+  Codex and Antigravity discover .agents/skills directly. Claude uses relative
+  links. A tool can discover skills without owning hooks. Keep per-tool config
+  and manifests distinct from the shared .maid/installation.json record.
+  Exclude global onboarding, internal repo skills, unrelated integrations and
+  conversion of this repository's authoring trees. Keep legacy build assets
+  for compatibility. Deduplication is measured in installed projects.
+
+  Implement in order. Each child names its planned tests and expected red.
+  1. shared-skills-payload — Build one portable project skill set with runtime-specific reviewer instructions.
+  2. shared-skills-ownership — Track shared skill ownership and preview safe filesystem changes.
+  3. shared-skills-install — Install shared skills for sequential and repeated tool selections.
+  4. shared-skills-migration — Preview and migrate verified legacy project skills without losing edits.
+  5. shared-skills-defaults — Make shared skills the default for fresh projects and document compatibility.
+
+  Outcome evidence from 066-04 and 069-03 calls for isolated sync comparisons
+  and dedicated tests. The 050-02 lesson adds exact recovery command checks.
+  The repo-specific skills.json arrangement depends on source checkout paths
+  and cannot supply a portable wheel installation. See the Outcome workflow
+  in docs/manifest-outcome-records.md.
+
+  For each child run recall --for-manifest with --plan-packet, resolve pinned
+  tests and generated asset scope, then use maid-implement-draft. Require
+  genuine red evidence, behavioral validation, review, lock and promotion.
+  Finish each implementation with focused and repository checks, assessed
+  verification, independent review and Outcome. Archive this epic after all
+  children land and update its pointers to the promoted paths.
+
+  Exit criteria include wheel-based fresh and migrated installs, all six tool
+  orders, independent removal in every order, no duplicate discovered MAID
+  names per tool, preserved custom content and no writes on failed preflight.
+  Smoke-test actual selectors and reviewer selection where clients are
+  available. Record untested runtime or platform combinations explicitly.
+temptations:
+- risk: Promoting the roadmap would combine unrelated risks.
+  instead: Promote each child only after its prerequisite and behavioral evidence.
+- risk: Counting directories alone hides duplicate skill names.
+  instead: Check resolved paths, frontmatter names and tool-specific search roots.
+- risk: Updating legacy files during ordinary initialization loses edits.
+  instead: Keep migration explicit with verified provenance and rollback.
+files:
+  scope:
+  - path: manifests/drafts/shared-agent-skills.epic.yaml
+    reason: Maintain the planning order and child pointers.
+  read:
+  - manifests/drafts/shared-skills-payload.manifest.yaml
+  - manifests/drafts/shared-skills-ownership.manifest.yaml
+  - manifests/drafts/shared-skills-install.manifest.yaml
+  - manifests/drafts/shared-skills-migration.manifest.yaml
+  - manifests/drafts/shared-skills-defaults.manifest.yaml
+validate:
+- uv run maid validate manifests/drafts/shared-agent-skills.epic.yaml --mode schema --quiet

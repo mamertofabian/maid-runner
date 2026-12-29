@@ -1,0 +1,106 @@
+# manifest-kind: implementation
+schema: '2'
+goal: Install shared skills for sequential and repeated tool selections
+type: feature
+created: '2026-12-29T04:09:18Z'
+metadata:
+  status: planning
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: shared-skills-ownership.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Introduce maid init --shared-skills as an explicit rollout path for new
+  projects. Accept repeated --tool for claude, codex and antigravity and opt
+  such batches into sharing. Normalize duplicate selections. Reject mixing
+  auto, generic, cursor or windsurf with explicit shared batches before writes.
+  Limit repeated selections to installation and targeted uninstall. Reject
+  repeated --tool with --check before mutation. A single --tool must select
+  an existing shared layout even without the rollout flag.
+  Keep ordinary single-tool legacy behavior until the defaults child. Preserve
+  cmd_init(args: argparse.Namespace) -> int for existing scalar callers.
+
+  Install one real directory per skill in .agents/skills. Codex and Antigravity
+  use it directly. Add Codex sidecars when selected. Claude uses one relative
+  directory symlink per skill under .claude/skills. If directory symlinks are
+  unsupported or privilege is unavailable, report and track managed copies.
+  Do not hide conflicts or arbitrary I/O errors behind fallback. Detect Git
+  checkouts that materialize links as plain text. Report a repair action
+  without overwriting unverified content. Preview must state when link
+  capability is unknown and show the conditional copy fallback.
+
+  Allow adding tools to a shared project without --force. Apply the union once,
+  including pre-commit setup, guidance, per-tool hooks and launcher rewrites.
+  Keep user text and unrelated files. Repeating a current selection succeeds
+  without changes. Reject legacy mixtures with migration guidance. Preview
+  the same actions without writes and preserve existing JSON conventions.
+  Check actual owned files and links in --check, distinguishing stale, damaged
+  and absent integrations. Upgrade all owners together with --force, refusing
+  local conflicts and rolling back partial application.
+
+  Expected red: the explicit flag is unknown and repeated --tool currently
+  selects only the last tool. A second init currently returns 2.
+temptations:
+- risk: Calling init in a loop overwrites configuration.
+  instead: Build one preflight plan and merge all owners before writing.
+- risk: A directory-wide link shadows user skills.
+  instead: Link individual names and reject occupied unmanaged destinations.
+- risk: A current version stamp masks missing resources.
+  instead: Verify owned payload bytes, metadata and exact link targets.
+files:
+  create:
+  - path: tests/cli/test_shared_skills_install.py
+    artifacts:
+    - kind: test_function
+      name: test_install_order_independence
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Compare all six sequential orders with a single batch and duplicate selections.
+        Count ten real bodies on link-capable systems and verify resolved Claude links after
+        project relocation.
+    - kind: test_function
+      name: test_preview_and_add_tool
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Compare preview paths with applied changes, then repeat with a custom skill,
+        user hooks and edited guidance outside owned markers. Invalid combinations leave no
+        writes.
+    - kind: test_function
+      name: test_fallback_and_upgrade
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Simulate unsupported links and ordinary I/O errors separately. Verify diagnosed
+        copies, refresh, rollback, conflict refusal and uninstall.
+    - kind: test_function
+      name: test_check_shared_inventory
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Break a link, alter a body, remove a sidecar and change versions independently.
+        Check text, JSON, exit status and absence of phantom tools.
+  scope:
+  - path: maid_runner/cli/commands/init.py
+    reason: Connect the existing cmd_init entry point to the shared layout.
+  - path: maid_runner/cli/commands/_main.py
+    reason: Expose and validate init options.
+  - path: maid_runner/cli/commands/_shared_skills.py
+    reason: Extend private shared filesystem operations.
+  read:
+  - manifests/drafts/shared-agent-skills.epic.yaml
+  - scripts/sync_claude_files.py
+  - tests/cli/test_init_hook_payloads.py
+  - tests/cli/test_init_instruction_payload_version.py
+  - tests/cli/test_init_windows_portability.py
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_install.py -q

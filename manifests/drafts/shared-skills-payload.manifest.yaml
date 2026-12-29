@@ -1,0 +1,89 @@
+# manifest-kind: implementation
+schema: '2'
+goal: Build one portable project skill set with runtime-specific reviewer instructions
+type: feature
+created: '2026-12-29T04:09:18Z'
+metadata:
+  status: planning
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: none.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Use the ten project skills common to the three distributable lists. Generate
+  maid_runner/shared_skills/<name>/ from .claude/skills with Codex agents/openai.yaml
+  sidecars from .codex/skills. Fail on unexpected body drift, missing assets or
+  divergent allowlists. Keep legacy payload generation available for existing
+  installs and the repository's own Antigravity configuration.
+
+  Derive a single review SKILL.md from the common prose and replace exactly one
+  known runtime paragraph with explicit runtime selection. Bundle the three
+  original invocation sections under references/{claude,codex,antigravity}.md.
+  Preserve reviewer isolation, packet contents, inherited model, cleanup and
+  the fallback when subagents are unavailable. Unknown runtimes must never
+  guess another tool's API. No installer changes here.
+
+  Expected red: current sync lacks the shared generator and the built wheel
+  has no shared review references. Check the actual wheel after sync.
+temptations:
+- risk: Hand-maintained fourth source tree drifts.
+  instead: Generate from the existing sources during the normal sync entry point.
+- risk: Checkout resources mask missing wheel data.
+  instead: Inspect a clean wheel built outside the tracked package tree.
+- risk: A global text substitution changes unrelated review rules.
+  instead: Check section cardinality and compare untouched prose byte for byte.
+files:
+  create:
+  - path: tests/cli/test_shared_skills_payload.py
+    artifacts:
+    - kind: test_function
+      name: test_shared_wheel_inventory
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Sync twice in isolation and compare every shared wheel member and byte to
+        expected source content. Exclude maid-onboard and internal skills.
+    - kind: test_function
+      name: test_review_runtime_selection
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Resolve all three bundled references from the installed body and verify the
+        exact independent reviewer calls and safeguards for each.
+    - kind: test_function
+      name: test_sync_rejects_drift
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Introduce a mismatched ordinary skill and an unrecognized reviewer section
+        separately. Both must block publication.
+  scope:
+  - path: pyproject.toml
+    reason: Include shared bodies, reviewer references and agent YAML in wheels.
+  - path: .gitignore
+    reason: Keep reproducible shared build outputs out of source control.
+  read:
+  - manifests/drafts/shared-agent-skills.epic.yaml
+  - .claude/skills/maid-implementation-review/SKILL.md
+  - .codex/skills/maid-implementation-review/SKILL.md
+  - maid_runner/antigravity/skills/maid-implementation-review/SKILL.md
+  - tests/test_agent_payload_distribution.py
+  - Makefile
+  edit:
+  - path: scripts/sync_claude_files.py
+    artifacts:
+    - kind: function
+      name: sync_shared_skills
+      args: []
+      returns: None
+      description: Generate the complete shared project payload deterministically from the release
+        allowlist. Exercise directly in an isolated source checkout.
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_payload.py -q

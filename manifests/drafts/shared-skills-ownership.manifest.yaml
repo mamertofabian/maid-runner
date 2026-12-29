@@ -1,0 +1,94 @@
+# manifest-kind: implementation
+schema: '2'
+goal: Track shared skill ownership and preview safe filesystem changes
+type: feature
+created: '2026-12-29T04:09:18Z'
+metadata:
+  status: planning
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: shared-skills-payload.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Introduce private filesystem planning and application behind the existing
+  uninstall_init_payload(project_root: Path, tools: tuple[str, ...], dry_run: bool)
+  -> UninstallReport API. Exercise via installed-layout fixtures before init
+  starts emitting this layout. Legacy installations keep their existing path.
+
+  Define .maid/installation.json schema version 1 with a sorted unique list of
+  tool owners, payload version, and per-entry project-relative path, role,
+  owners and installed SHA-256 for regular files or exact relative link target.
+  Track Claude copies separately and Codex metadata only while Codex owns it.
+  Keep tool manifests for non-skill files and preserve AGENTS.md co-ownership.
+  Never infer Antigravity installation from .agents/skills alone. Mark each
+  participating tool manifest with the layout version. If the shared record
+  disappears, fail closed instead of falling back to legacy pruning.
+
+  Preflight every selected tool together. Reject malformed or future records,
+  duplicate paths, impossible owners, non-allowlisted entries, path traversal,
+  symlink ancestors and switched targets. Recheck identity and content before
+  mutation. Unlink only owned links. On last removal preserve modified files
+  and report them as retained, drop only released ownership and prune empty
+  owned directories. Roll back partial writes on failure, including metadata.
+
+  Expected red: existing uninstall ignores the shared record and cannot release
+  the last owner's shared files or protect a surviving owner using that record.
+temptations:
+- risk: A writable record can nominate arbitrary deletion targets.
+  instead: Intersect normalized records with allowed skill paths and roles before reading or
+    deleting.
+- risk: Legacy pruning can remove a shared tree.
+  instead: Exclude shared paths from legacy operations for every participating tool.
+- risk: Removing Claude follows a directory link.
+  instead: Compare link text and unlink the entry without traversing it.
+files:
+  create:
+  - path: tests/cli/test_shared_skills_ownership.py
+    artifacts:
+    - kind: test_function
+      name: test_release_shared_owners
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Test every removal order, partial and all-tool uninstall, no-op repeat and
+        dry-run parity. Assert exact remaining files, owners, hooks and guidance.
+    - kind: test_function
+      name: test_preserve_local_content
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Retain modified copies, added files and unrelated user skills, including
+        a custom sibling under a managed skill.
+    - kind: test_function
+      name: test_reject_unsafe_records
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Verify unchanged project and external sentinel for traversal, forged entries,
+        invalid version, redirected links and malformed owner lists.
+    - kind: test_function
+      name: test_rollback_shared_uninstall
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Inject an I/O failure after one change and verify original bytes, links and
+        ownership are restored.
+  scope:
+  - path: maid_runner/cli/commands/_shared_skills.py
+    reason: Private shared ownership, preflight, apply and rollback routines.
+  - path: maid_runner/cli/commands/init.py
+    reason: Integrate shared operations into existing uninstall preflight and reporting.
+  read:
+  - manifests/drafts/shared-agent-skills.epic.yaml
+  - tests/cli/test_init_antigravity_payload.py
+  - manifests/antigravity-init-payload.manifest.yaml
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_ownership.py -q
