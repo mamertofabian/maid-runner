@@ -1,0 +1,783 @@
+{
+  "manifest_path": "manifests/shared-skills-defaults.manifest.yaml",
+  "manifest_hash": "sha256-contract:fbab22a6b66e09b72092f8f5f5ae2244b444ad916b40d282c81709264bd6f2e9",
+  "test_hashes": {
+    "tests/cli/test_shared_skills_defaults.py": "sha256-pyast:v2:e45d10c408275b1fa96687d2f20cb34983fa340ec9ede254bbf50b673a55dae2",
+    "tests/cli/test_fix_init_guidance_project_launcher.py": "sha256-pyast:v2:3a6e830474d8c6ac4a84368f9538badf5ffd151b467577a86a947fabf7830daa",
+    "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:5021fbd3d8771964693cdc37eeb608b6695328314019ade978407f54b84638b1",
+    "tests/cli/test_init_cmd.py": "sha256-pyast:v2:982371336c935061f2965c54f304a56ee24affbd2107aae1c30a7320d4c44595",
+    "tests/cli/test_init_codex_distributable_scope.py": "sha256-pyast:v2:afa4e1d40f7360a514734f4070d47b4b3e1d87f2f284de3592376fe90861effe",
+    "tests/cli/test_init_contract_revision_coverage_guidance.py": "sha256-pyast:v2:4de38fa2e8caf211cedf067807e107f17f779439a431af12d968919433980e6f",
+    "tests/cli/test_init_portable_contract_lifecycle.py": "sha256-pyast:v2:cfa4ef28162ada095707bd6afd81dc162ae3d4efb3234b1e0df389214a8c9a73",
+    "tests/cli/test_init_stash_revise_guidance.py": "sha256-pyast:v2:69863fc021851f698a6e2b8c7ba0ebabd5296e81f2baaa4f914335f2f90eaa51",
+    "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004",
+    "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:87b4e49661b387b76a5aa7ffed4570f7534471b75d70367c4c0db5e43d8d1c63",
+    "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:73ee0b50067785911ef6c2411d165f66daf41708065201905976840ccdaeda25",
+    "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:364ef16471e5dd304b619268a38331047d65abc2b0ba29bbd1425c814424e9f5",
+    "tests/test_insights_skill_guidance.py": "sha256-pyast:v2:c2ddb7ed7b393eaec703d04838804512044b455eed32b5c8df8ff9605d32525b",
+    "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:c2fa26a43384238e5d53b58f33a5d6036644c00bb26f3fdc2435829016a71c0b",
+    "tests/test_outcome_enrich_skill_guidance.py": "sha256-pyast:v2:448d29ce1f1e72849255c4b3f0080075d9c4bb91e1728c1b585455f4e6c6df48"
+  },
+  "created_at": "2026-12-29T04:41:51.227450+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:cf6d3f8bcfb2bcd4fa97daf884d35541faa35c30e17f3956b7fa109b0c44c51d",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_defaults.py": "sha256-pyast:v2:da54313106f0ec5e16587170f186d0d4a05980e06dff35e9b4850ec9bb1850ab",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:5021fbd3d8771964693cdc37eeb608b6695328314019ade978407f54b84638b1",
+        "tests/cli/test_init_cmd.py": "sha256-pyast:v2:982371336c935061f2965c54f304a56ee24affbd2107aae1c30a7320d4c44595",
+        "tests/cli/test_init_codex_distributable_scope.py": "sha256-pyast:v2:afa4e1d40f7360a514734f4070d47b4b3e1d87f2f284de3592376fe90861effe",
+        "tests/cli/test_init_contract_revision_coverage_guidance.py": "sha256-pyast:v2:4de38fa2e8caf211cedf067807e107f17f779439a431af12d968919433980e6f",
+        "tests/cli/test_init_portable_contract_lifecycle.py": "sha256-pyast:v2:cfa4ef28162ada095707bd6afd81dc162ae3d4efb3234b1e0df389214a8c9a73",
+        "tests/cli/test_init_stash_revise_guidance.py": "sha256-pyast:v2:69863fc021851f698a6e2b8c7ba0ebabd5296e81f2baaa4f914335f2f90eaa51",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004",
+        "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:87b4e49661b387b76a5aa7ffed4570f7534471b75d70367c4c0db5e43d8d1c63",
+        "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:73ee0b50067785911ef6c2411d165f66daf41708065201905976840ccdaeda25",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:364ef16471e5dd304b619268a38331047d65abc2b0ba29bbd1425c814424e9f5",
+        "tests/test_insights_skill_guidance.py": "sha256-pyast:v2:c2ddb7ed7b393eaec703d04838804512044b455eed32b5c8df8ff9605d32525b",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:c2fa26a43384238e5d53b58f33a5d6036644c00bb26f3fdc2435829016a71c0b",
+        "tests/test_outcome_enrich_skill_guidance.py": "sha256-pyast:v2:448d29ce1f1e72849255c4b3f0080075d9c4bb91e1728c1b585455f4e6c6df48"
+      },
+      "revised_at": "2026-12-29T04:41:54.987290+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/shared-skills-defaults.manifest.yaml -> manifests/shared-skills-defaults.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:959b329bb1b46d53789d77c8f5bde864e1863a1ce27c8cf876ac699e4e50c69b",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_defaults.py": "sha256-pyast:v2:da54313106f0ec5e16587170f186d0d4a05980e06dff35e9b4850ec9bb1850ab",
+        "tests/cli/test_init_antigravity_payload.py": "sha256-pyast:v2:5021fbd3d8771964693cdc37eeb608b6695328314019ade978407f54b84638b1",
+        "tests/cli/test_init_cmd.py": "sha256-pyast:v2:982371336c935061f2965c54f304a56ee24affbd2107aae1c30a7320d4c44595",
+        "tests/cli/test_init_codex_distributable_scope.py": "sha256-pyast:v2:afa4e1d40f7360a514734f4070d47b4b3e1d87f2f284de3592376fe90861effe",
+        "tests/cli/test_init_contract_revision_coverage_guidance.py": "sha256-pyast:v2:4de38fa2e8caf211cedf067807e107f17f779439a431af12d968919433980e6f",
+        "tests/cli/test_init_portable_contract_lifecycle.py": "sha256-pyast:v2:cfa4ef28162ada095707bd6afd81dc162ae3d4efb3234b1e0df389214a8c9a73",
+        "tests/cli/test_init_stash_revise_guidance.py": "sha256-pyast:v2:69863fc021851f698a6e2b8c7ba0ebabd5296e81f2baaa4f914335f2f90eaa51",
+        "tests/cli/test_uninstall_cmd.py": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004",
+        "tests/cli/test_uninstall_windows_portability.py": "sha256-pyast:v2:87b4e49661b387b76a5aa7ffed4570f7534471b75d70367c4c0db5e43d8d1c63",
+        "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:73ee0b50067785911ef6c2411d165f66daf41708065201905976840ccdaeda25",
+        "tests/test_implement_draft_skill_guidance.py": "sha256-pyast:v2:364ef16471e5dd304b619268a38331047d65abc2b0ba29bbd1425c814424e9f5",
+        "tests/test_insights_skill_guidance.py": "sha256-pyast:v2:c2ddb7ed7b393eaec703d04838804512044b455eed32b5c8df8ff9605d32525b",
+        "tests/test_learning_loop_init_payload.py": "sha256-pyast:v2:c2fa26a43384238e5d53b58f33a5d6036644c00bb26f3fdc2435829016a71c0b",
+        "tests/test_outcome_enrich_skill_guidance.py": "sha256-pyast:v2:448d29ce1f1e72849255c4b3f0080075d9c4bb91e1728c1b585455f4e6c6df48"
+      },
+      "revised_at": "2026-12-29T04:49:07.573145+00:00",
+      "reason": "Cover the installed planner in the launcher fixture and verify fallback discovery, guidance markers and hook integrity",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters",
+          "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters:arg=tmp_path:type=Path:default=None",
+          "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters:kind=test_function",
+          "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters:returns=None",
+          "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity",
+          "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity:arg=tmp_path:type=Path:default=None",
+          "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity:kind=test_function",
+          "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:tests/cli/test_fix_init_guidance_project_launcher.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/cli/test_fix_init_guidance_project_launcher.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_cmd.py tests/cli/test_init_codex_distributable_scope.py tests/cli/test_init_contract_revision_coverage_guidance.py tests/cli/test_init_portable_contract_lifecycle.py tests/cli/test_init_stash_revise_guidance.py tests/cli/test_uninstall_cmd.py tests/cli/test_uninstall_windows_portability.py tests/integration/test_release_2_30_1.py tests/test_implement_draft_skill_guidance.py tests/test_insights_skill_guidance.py tests/test_learning_loop_init_payload.py tests/test_outcome_enrich_skill_guidance.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/cli/test_init_antigravity_payload.py tests/cli/test_init_cmd.py tests/cli/test_init_codex_distributable_scope.py tests/cli/test_init_contract_revision_coverage_guidance.py tests/cli/test_init_portable_contract_lifecycle.py tests/cli/test_init_stash_revise_guidance.py tests/cli/test_uninstall_cmd.py tests/cli/test_uninstall_windows_portability.py tests/integration/test_release_2_30_1.py tests/test_implement_draft_skill_guidance.py tests/test_insights_skill_guidance.py tests/test_learning_loop_init_payload.py tests/test_outcome_enrich_skill_guidance.py"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T04:49:14.176953+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/cli/test_shared_skills_defaults.py -q",
+        "exit_code": 1,
+        "output_tail": "  Created: docs/draft-manifest-workflow.md\n  Created: docs/manifest-outcome-records.md\n  Created: manifests/drafts/README.md\n  Created: .pre-commit-config.yaml\n  Created: .gitignore\n  Updated: .agents/\n  Updated: AGENTS.md\n  Ensure your Git hook runner invokes .pre-commit-config.yaml (standard setup: pre-commit install).\n  If core.hooksPath is configured, keep its dispatcher and have it run the project pre-commit configuration.\n\nNext steps:\n  maid howto quickstart\n=========================== short test summary info ============================\nFAILED tests/cli/test_shared_skills_defaults.py::test_default_shared_wheel_install\nFAILED tests/cli/test_shared_skills_defaults.py::test_legacy_upgrade_requires_migration\nFAILED tests/cli/test_shared_skills_defaults.py::test_shared_integrity_and_local_aliases\nFAILED tests/cli/test_shared_skills_defaults.py::test_legacy_missing_hook_cannot_migrate\nFAILED tests/cli/test_shared_skills_defaults.py::test_copy_fallback_respects_discovery_filters\nFAILED tests/cli/test_shared_skills_defaults.py::test_protect_guidance_and_hook_integrity\n6 failed, 1 passed in 1.44s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_fix_init_guidance_project_launcher.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_cmd.py tests/cli/test_init_codex_distributable_scope.py tests/cli/test_init_contract_revision_coverage_guidance.py tests/cli/test_init_portable_contract_lifecycle.py tests/cli/test_init_stash_revise_guidance.py tests/cli/test_uninstall_cmd.py tests/cli/test_uninstall_windows_portability.py tests/integration/test_release_2_30_1.py tests/test_implement_draft_skill_guidance.py tests/test_insights_skill_guidance.py tests/test_learning_loop_init_payload.py tests/test_outcome_enrich_skill_guidance.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/cli/test_init_cmd.py::TestCmdInit::test_init_codex_dry_run_reports_assets_without_creating_them\nFAILED tests/cli/test_init_codex_distributable_scope.py::test_codex_init_installs_only_distributable_skills\nFAILED tests/cli/test_init_contract_revision_coverage_guidance.py::test_codex_init_guides_pre_durable_revision_and_touched_file_coverage\nFAILED tests/cli/test_init_portable_contract_lifecycle.py::test_installed_policy_uses_shared_acceptance_instead_of_branch_name[codex-AGENTS.md]\nFAILED tests/cli/test_init_portable_contract_lifecycle.py::test_installed_policy_uses_shared_acceptance_instead_of_branch_name[claude-CLAUDE.md]\nFAILED tests/cli/test_init_portable_contract_lifecycle.py::test_installed_policy_routes_committed_implementation_evidence[codex-AGENTS.md]\nFAILED tests/cli/test_init_portable_contract_lifecycle.py::test_installed_policy_routes_committed_implementation_evidence[claude-CLAUDE.md]\nFAILED tests/cli/test_init_portable_contract_lifecycle.py::test_codex_evolver_prompt_retains_portable_lifecycle_decisions\nFAILED tests/cli/test_init_stash_revise_guidance.py::test_codex_init_installs_stash_revise_guidance\nFAILED tests/cli/test_uninstall_cmd.py::test_init_uninstall_rejects_malformed_markers_before_any_removal\nFAILED tests/cli/test_uninstall_cmd.py::test_init_uninstall_rejects_unsafe_installed_manifests_without_mutation\nFAILED tests/cli/test_uninstall_cmd.py::test_init_uninstall_rejects_symlinked_agent_boundaries_without_mutation\nFAILED tests/cli/test_uninstall_windows_portability.py::test_codex_uninstall_uses_portable_shared_root\nFAILED tests/integration/test_release_2_30_1.py::test_init_detects_outdated_supersession_guidance\nFAILED tests/test_implement_draft_skill_guidance.py::test_init_guidance_names_implement_draft_for_draft_resume\nFAILED tests/test_insights_skill_guidance.py::test_codex_init_installs_auditor_insights_skill\nFAILED tests/test_learning_loop_init_payload.py::test_init_installs_learning_digest_workflow_skills\nFAILED tests/test_learning_loop_init_payload.py::test_init_learning_digest_guidance_stays_advisory\nFAILED tests/test_outcome_enrich_skill_guidance.py::test_codex_init_installs_outcome_enrich_skill\n25 failed, 65 passed, 9 skipped in 1.88s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".claude/skills/maid-plan-review/SKILL.md",
+      ".claude/skills/maid-planner/SKILL.md",
+      ".codex/skills/maid-plan-review/SKILL.md",
+      ".codex/skills/maid-planner/SKILL.md",
+      ".github/workflows/publish.yml",
+      ".gitignore",
+      ".maid/plan-locks/require-independent-plan-review.lock.json",
+      ".maid/plan-locks/shared-skills-install.lock.json",
+      ".maid/plan-locks/shared-skills-migration.lock.json",
+      ".maid/plan-locks/shared-skills-ownership.lock.json",
+      ".maid/plan-locks/shared-skills-payload.lock.json",
+      "Makefile",
+      "maid_runner/antigravity/skills/maid-plan-review/SKILL.md",
+      "maid_runner/antigravity/skills/maid-planner/SKILL.md",
+      "maid_runner/codex/skills/maid-plan-review/SKILL.md",
+      "maid_runner/codex/skills/maid-planner/SKILL.md",
+      "maid_runner/instruction_payload.py",
+      "maid_runner/legacy_skill_digests.json",
+      "manifests/drafts/shared-skills-install.manifest.yaml",
+      "manifests/drafts/shared-skills-migration.manifest.yaml",
+      "manifests/drafts/shared-skills-ownership.manifest.yaml",
+      "manifests/drafts/shared-skills-payload.manifest.yaml",
+      "manifests/require-independent-plan-review.manifest.yaml",
+      "manifests/shared-skills-install.manifest.yaml",
+      "manifests/shared-skills-migration.manifest.yaml",
+      "manifests/shared-skills-ownership.manifest.yaml",
+      "manifests/shared-skills-payload.manifest.yaml",
+      "pyproject.toml",
+      "scripts/sync_claude_files.py",
+      "tests/cli/_shared_project.py",
+      "tests/cli/_shared_wheel.py",
+      "tests/cli/test_shared_skills_install.py",
+      "tests/cli/test_shared_skills_migration.py",
+      "tests/cli/test_shared_skills_ownership.py",
+      "tests/cli/test_shared_skills_payload.py",
+      "tests/fixtures/legacy-skills-2.30.1.zip",
+      "tests/test_independent_plan_review_guidance.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_fix_init_guidance_project_launcher.py",
+      "predecessor_hash": "sha256-pyast:v2:9235ec584603834584f8b1deee3faa63c6ac3a6be955a84ced9cfbd869582d60",
+      "replacement_hash": "sha256-pyast:v2:3a6e830474d8c6ac4a84368f9538badf5ffd151b467577a86a947fabf7830daa"
+    },
+    {
+      "owner": "fix-init-guidance-project-launcher",
+      "path": "tests/cli/test_fix_init_guidance_project_launcher.py",
+      "predecessor_hash": "sha256-pyast:v2:9235ec584603834584f8b1deee3faa63c6ac3a6be955a84ced9cfbd869582d60",
+      "replacement_hash": "sha256-pyast:v2:3a6e830474d8c6ac4a84368f9538badf5ffd151b467577a86a947fabf7830daa"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_init_antigravity_payload.py",
+      "predecessor_hash": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+      "replacement_hash": "sha256-pyast:v2:5021fbd3d8771964693cdc37eeb608b6695328314019ade978407f54b84638b1"
+    },
+    {
+      "owner": "antigravity-init-payload",
+      "path": "tests/cli/test_init_antigravity_payload.py",
+      "predecessor_hash": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+      "replacement_hash": "sha256-pyast:v2:5021fbd3d8771964693cdc37eeb608b6695328314019ade978407f54b84638b1"
+    },
+    {
+      "owner": "fix-harness-hook-permission-contracts",
+      "path": "tests/cli/test_init_antigravity_payload.py",
+      "predecessor_hash": "sha256-pyast:v2:73845cfa2217cd670636b24a3ce873dddd095b1d49b67d155e3a05a81d521212",
+      "replacement_hash": "sha256-pyast:v2:5021fbd3d8771964693cdc37eeb608b6695328314019ade978407f54b84638b1"
+    },
+    {
+      "owner": "fix-init-pre-commit-brownfield-file-tracking",
+      "path": "tests/cli/test_init_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:b5dd22dc7087908b789c52c60bdfd5f0e027487dfcb5b7ca910cbe5e3ad8801e",
+      "replacement_hash": "sha256-pyast:v2:982371336c935061f2965c54f304a56ee24affbd2107aae1c30a7320d4c44595"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_init_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:b5dd22dc7087908b789c52c60bdfd5f0e027487dfcb5b7ca910cbe5e3ad8801e",
+      "replacement_hash": "sha256-pyast:v2:982371336c935061f2965c54f304a56ee24affbd2107aae1c30a7320d4c44595"
+    },
+    {
+      "owner": "fix-init-guidance-project-launcher",
+      "path": "tests/cli/test_init_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:b5dd22dc7087908b789c52c60bdfd5f0e027487dfcb5b7ca910cbe5e3ad8801e",
+      "replacement_hash": "sha256-pyast:v2:982371336c935061f2965c54f304a56ee24affbd2107aae1c30a7320d4c44595"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_init_codex_distributable_scope.py",
+      "predecessor_hash": "sha256-pyast:v2:005fde26f5a6c09ecab22631164d10bbe770087139881d059e3a4e66582f8310",
+      "replacement_hash": "sha256-pyast:v2:afa4e1d40f7360a514734f4070d47b4b3e1d87f2f284de3592376fe90861effe"
+    },
+    {
+      "owner": "add-maid-implement-draft-skill",
+      "path": "tests/cli/test_init_codex_distributable_scope.py",
+      "predecessor_hash": "sha256-pyast:v2:005fde26f5a6c09ecab22631164d10bbe770087139881d059e3a4e66582f8310",
+      "replacement_hash": "sha256-pyast:v2:afa4e1d40f7360a514734f4070d47b4b3e1d87f2f284de3592376fe90861effe"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_init_contract_revision_coverage_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:eb922158793a8a379e387fac55683f95be75919ce71b1de53d37dad9f88882d5",
+      "replacement_hash": "sha256-pyast:v2:4de38fa2e8caf211cedf067807e107f17f779439a431af12d968919433980e6f"
+    },
+    {
+      "owner": "clarify-distributed-contract-revision-and-touched-file-coverage",
+      "path": "tests/cli/test_init_contract_revision_coverage_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:eb922158793a8a379e387fac55683f95be75919ce71b1de53d37dad9f88882d5",
+      "replacement_hash": "sha256-pyast:v2:4de38fa2e8caf211cedf067807e107f17f779439a431af12d968919433980e6f"
+    },
+    {
+      "owner": "portable-contract-lifecycle-guidance",
+      "path": "tests/cli/test_init_contract_revision_coverage_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:eb922158793a8a379e387fac55683f95be75919ce71b1de53d37dad9f88882d5",
+      "replacement_hash": "sha256-pyast:v2:4de38fa2e8caf211cedf067807e107f17f779439a431af12d968919433980e6f"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_init_portable_contract_lifecycle.py",
+      "predecessor_hash": "sha256-pyast:v2:ac522c8546115934b27233b920b96ec632ea2e30c4d2d1b83eeaaf8abf3ecf0b",
+      "replacement_hash": "sha256-pyast:v2:cfa4ef28162ada095707bd6afd81dc162ae3d4efb3234b1e0df389214a8c9a73"
+    },
+    {
+      "owner": "portable-contract-lifecycle-guidance",
+      "path": "tests/cli/test_init_portable_contract_lifecycle.py",
+      "predecessor_hash": "sha256-pyast:v2:ac522c8546115934b27233b920b96ec632ea2e30c4d2d1b83eeaaf8abf3ecf0b",
+      "replacement_hash": "sha256-pyast:v2:cfa4ef28162ada095707bd6afd81dc162ae3d4efb3234b1e0df389214a8c9a73"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_init_stash_revise_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:bd0a62bc47233af2dbe64b010b1d6cc3c58a7b4ad404c0a3303210cd6e5a570c",
+      "replacement_hash": "sha256-pyast:v2:69863fc021851f698a6e2b8c7ba0ebabd5296e81f2baaa4f914335f2f90eaa51"
+    },
+    {
+      "owner": "fix-init-guidance-project-launcher",
+      "path": "tests/cli/test_init_stash_revise_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:bd0a62bc47233af2dbe64b010b1d6cc3c58a7b4ad404c0a3303210cd6e5a570c",
+      "replacement_hash": "sha256-pyast:v2:69863fc021851f698a6e2b8c7ba0ebabd5296e81f2baaa4f914335f2f90eaa51"
+    },
+    {
+      "owner": "fix-init-uninstall-legacy-precommit-markers",
+      "path": "tests/cli/test_uninstall_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+      "replacement_hash": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_uninstall_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+      "replacement_hash": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004"
+    },
+    {
+      "owner": "fix-publish-environment-isolation",
+      "path": "tests/cli/test_uninstall_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+      "replacement_hash": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004"
+    },
+    {
+      "owner": "fix-harness-hook-permission-contracts",
+      "path": "tests/cli/test_uninstall_cmd.py",
+      "predecessor_hash": "sha256-pyast:v2:1371c36e179cee18ef3df5ae08aeb48d495c333d334723dd6d3dc62ff3660c10",
+      "replacement_hash": "sha256-pyast:v2:593f609b86a934eb6d1be9b1b4210b3260f977212330d0464f4ccd99db9c2004"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/cli/test_uninstall_windows_portability.py",
+      "predecessor_hash": "sha256-pyast:v2:9201960074589cd41cbb1d3d8bd82f68ba93664e7cd56239183ca100e58eea15",
+      "replacement_hash": "sha256-pyast:v2:87b4e49661b387b76a5aa7ffed4570f7534471b75d70367c4c0db5e43d8d1c63"
+    },
+    {
+      "owner": "fix-publish-environment-isolation",
+      "path": "tests/cli/test_uninstall_windows_portability.py",
+      "predecessor_hash": "sha256-pyast:v2:9201960074589cd41cbb1d3d8bd82f68ba93664e7cd56239183ca100e58eea15",
+      "replacement_hash": "sha256-pyast:v2:87b4e49661b387b76a5aa7ffed4570f7534471b75d70367c4c0db5e43d8d1c63"
+    },
+    {
+      "owner": "require-independent-plan-review",
+      "path": "tests/integration/test_release_2_30_1.py",
+      "predecessor_hash": "sha256-pyast:v2:90d45142cc8359e730bc5413682a1b82bb911531f35700d5c3ec5b31d40fdcff",
+      "replacement_hash": "sha256-pyast:v2:73ee0b50067785911ef6c2411d165f66daf41708065201905976840ccdaeda25"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/test_implement_draft_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+      "replacement_hash": "sha256-pyast:v2:364ef16471e5dd304b619268a38331047d65abc2b0ba29bbd1425c814424e9f5"
+    },
+    {
+      "owner": "add-maid-implement-draft-skill",
+      "path": "tests/test_implement_draft_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+      "replacement_hash": "sha256-pyast:v2:364ef16471e5dd304b619268a38331047d65abc2b0ba29bbd1425c814424e9f5"
+    },
+    {
+      "owner": "fix-harness-hook-permission-contracts",
+      "path": "tests/test_implement_draft_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:88e2da22a49a4e3611ed1692cc8a4bb09ea82e140f2e173896ddc633c63d8ced",
+      "replacement_hash": "sha256-pyast:v2:364ef16471e5dd304b619268a38331047d65abc2b0ba29bbd1425c814424e9f5"
+    },
+    {
+      "owner": "081-06-planner-prefers-theme-map-insights",
+      "path": "tests/test_insights_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:adf9eeb1752fedbcac1f16be2438df4c77d797168de273b720d4b9d541521d0d",
+      "replacement_hash": "sha256-pyast:v2:c2ddb7ed7b393eaec703d04838804512044b455eed32b5c8df8ff9605d32525b"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/test_insights_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:adf9eeb1752fedbcac1f16be2438df4c77d797168de273b720d4b9d541521d0d",
+      "replacement_hash": "sha256-pyast:v2:c2ddb7ed7b393eaec703d04838804512044b455eed32b5c8df8ff9605d32525b"
+    },
+    {
+      "owner": "add-maid-implement-draft-skill",
+      "path": "tests/test_insights_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:adf9eeb1752fedbcac1f16be2438df4c77d797168de273b720d4b9d541521d0d",
+      "replacement_hash": "sha256-pyast:v2:c2ddb7ed7b393eaec703d04838804512044b455eed32b5c8df8ff9605d32525b"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/test_learning_loop_init_payload.py",
+      "predecessor_hash": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+      "replacement_hash": "sha256-pyast:v2:c2fa26a43384238e5d53b58f33a5d6036644c00bb26f3fdc2435829016a71c0b"
+    },
+    {
+      "owner": "add-maid-implement-draft-skill",
+      "path": "tests/test_learning_loop_init_payload.py",
+      "predecessor_hash": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+      "replacement_hash": "sha256-pyast:v2:c2fa26a43384238e5d53b58f33a5d6036644c00bb26f3fdc2435829016a71c0b"
+    },
+    {
+      "owner": "fix-harness-hook-permission-contracts",
+      "path": "tests/test_learning_loop_init_payload.py",
+      "predecessor_hash": "sha256-pyast:v2:21db2fcc6dce988b9d46d2f8a9f34c50ddabacb92f5abc25a0e5390b482c449f",
+      "replacement_hash": "sha256-pyast:v2:c2fa26a43384238e5d53b58f33a5d6036644c00bb26f3fdc2435829016a71c0b"
+    },
+    {
+      "owner": "081-06-planner-prefers-theme-map-insights",
+      "path": "tests/test_outcome_enrich_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:17936960109de62ae90479a678ec0b6402f7bd8a19b2e34a680529b0fdd60881",
+      "replacement_hash": "sha256-pyast:v2:448d29ce1f1e72849255c4b3f0080075d9c4bb91e1728c1b585455f4e6c6df48"
+    },
+    {
+      "owner": "085-01-fix-agent-skill-scope-install-guidance",
+      "path": "tests/test_outcome_enrich_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:17936960109de62ae90479a678ec0b6402f7bd8a19b2e34a680529b0fdd60881",
+      "replacement_hash": "sha256-pyast:v2:448d29ce1f1e72849255c4b3f0080075d9c4bb91e1728c1b585455f4e6c6df48"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/test_outcome_enrich_skill_guidance.py",
+      "predecessor_hash": "sha256-pyast:v2:17936960109de62ae90479a678ec0b6402f7bd8a19b2e34a680529b0fdd60881",
+      "replacement_hash": "sha256-pyast:v2:448d29ce1f1e72849255c4b3f0080075d9c4bb91e1728c1b585455f4e6c6df48"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters",
+      "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_copy_fallback_respects_discovery_filters:returns=None",
+      "tests/cli/test_shared_skills_defaults.py:test_default_shared_wheel_install",
+      "tests/cli/test_shared_skills_defaults.py:test_default_shared_wheel_install:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_default_shared_wheel_install:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_default_shared_wheel_install:returns=None",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_missing_hook_cannot_migrate",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_missing_hook_cannot_migrate:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_missing_hook_cannot_migrate:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_missing_hook_cannot_migrate:returns=None",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_upgrade_requires_migration",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_upgrade_requires_migration:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_upgrade_requires_migration:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_legacy_upgrade_requires_migration:returns=None",
+      "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity",
+      "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_protect_guidance_and_hook_integrity:returns=None",
+      "tests/cli/test_shared_skills_defaults.py:test_shared_integrity_and_local_aliases",
+      "tests/cli/test_shared_skills_defaults.py:test_shared_integrity_and_local_aliases:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_shared_integrity_and_local_aliases:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_shared_integrity_and_local_aliases:returns=None",
+      "tests/cli/test_shared_skills_defaults.py:test_unrelated_install_modes",
+      "tests/cli/test_shared_skills_defaults.py:test_unrelated_install_modes:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_defaults.py:test_unrelated_install_modes:kind=test_function",
+      "tests/cli/test_shared_skills_defaults.py:test_unrelated_install_modes:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_shared_skills_defaults.py"
+      ],
+      "edit": [],
+      "read": [],
+      "scope": [
+        "README.md",
+        "docs/agent-skills.md",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/_shared_skills.py",
+        "maid_runner/cli/commands/init.py",
+        "manifests/drafts/shared-agent-skills.epic.yaml",
+        "tests/cli/test_fix_init_guidance_project_launcher.py",
+        "tests/cli/test_init_antigravity_payload.py",
+        "tests/cli/test_init_cmd.py",
+        "tests/cli/test_init_codex_distributable_scope.py",
+        "tests/cli/test_init_contract_revision_coverage_guidance.py",
+        "tests/cli/test_init_portable_contract_lifecycle.py",
+        "tests/cli/test_init_stash_revise_guidance.py",
+        "tests/cli/test_uninstall_cmd.py",
+        "tests/cli/test_uninstall_windows_portability.py",
+        "tests/integration/test_release_2_30_1.py",
+        "tests/test_implement_draft_skill_guidance.py",
+        "tests/test_insights_skill_guidance.py",
+        "tests/test_learning_loop_init_payload.py",
+        "tests/test_outcome_enrich_skill_guidance.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_shared_skills_defaults.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_default_shared_wheel_install",
+              "description": "Run default, auto and each supported tool independently from the wheel. Verify canonical paths and no unrequested hooks, then add the other tools without force.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_upgrade_requires_migration",
+              "description": "Exercise legacy check, force reinstall, second-tool refusal and uninstall without implicit conversion. Assert exact actionable migration guidance.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unrelated_install_modes",
+              "description": "Confirm no shared ownership record for generic, Cursor, Windsurf or user-only onboarding and preserve their established outputs.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shared_integrity_and_local_aliases",
+              "description": "Reject damaged markers, unexpected digest changes and broken hooks without rejecting safe local aliases. Return JSON for invalid metadata.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_missing_hook_cannot_migrate",
+              "description": "Reject missing legacy hooks in preview and apply before writing current metadata.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_copy_fallback_respects_discovery_filters",
+              "description": "Refuse duplicate discovery when directory links fail for migration or fresh installs, honoring explicit include filters and reporting later conflicts at check.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_protect_guidance_and_hook_integrity",
+              "description": "Check matcher and command type for both hooks and reject malformed guidance markers before any writes.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "scope": [
+        {
+          "path": "tests/cli/test_fix_init_guidance_project_launcher.py",
+          "reason": "Read the installed planner from the shared path while retaining exact launcher and source-byte assertions."
+        },
+        {
+          "path": "tests/cli/test_init_antigravity_payload.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_init_cmd.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_init_codex_distributable_scope.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_init_contract_revision_coverage_guidance.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_init_portable_contract_lifecycle.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_init_stash_revise_guidance.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_uninstall_cmd.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/cli/test_uninstall_windows_portability.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/integration/test_release_2_30_1.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/test_implement_draft_skill_guidance.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/test_insights_skill_guidance.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/test_learning_loop_init_payload.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "tests/test_outcome_enrich_skill_guidance.py",
+          "reason": "Exercise shared project paths and retain legacy lifecycle coverage."
+        },
+        {
+          "path": "maid_runner/cli/commands/_shared_skills.py",
+          "reason": "Integrate default discovery and integrity diagnostics."
+        },
+        {
+          "path": "maid_runner/cli/commands/init.py",
+          "reason": "Select defaults by detected project layout."
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Align help and default option handling."
+        },
+        {
+          "path": "README.md",
+          "reason": "Describe fresh and existing project commands."
+        },
+        {
+          "path": "docs/agent-skills.md",
+          "reason": "Document discovery, ownership and migration."
+        },
+        {
+          "path": "manifests/drafts/shared-agent-skills.epic.yaml",
+          "reason": "Archive consumed plan and point to promoted contracts."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_fix_init_guidance_project_launcher.py"
+      },
+      {
+        "owner": "fix-init-guidance-project-launcher",
+        "path": "tests/cli/test_fix_init_guidance_project_launcher.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_init_antigravity_payload.py"
+      },
+      {
+        "owner": "antigravity-init-payload",
+        "path": "tests/cli/test_init_antigravity_payload.py"
+      },
+      {
+        "owner": "fix-harness-hook-permission-contracts",
+        "path": "tests/cli/test_init_antigravity_payload.py"
+      },
+      {
+        "owner": "fix-init-pre-commit-brownfield-file-tracking",
+        "path": "tests/cli/test_init_cmd.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_init_cmd.py"
+      },
+      {
+        "owner": "fix-init-guidance-project-launcher",
+        "path": "tests/cli/test_init_cmd.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_init_codex_distributable_scope.py"
+      },
+      {
+        "owner": "add-maid-implement-draft-skill",
+        "path": "tests/cli/test_init_codex_distributable_scope.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_init_contract_revision_coverage_guidance.py"
+      },
+      {
+        "owner": "clarify-distributed-contract-revision-and-touched-file-coverage",
+        "path": "tests/cli/test_init_contract_revision_coverage_guidance.py"
+      },
+      {
+        "owner": "portable-contract-lifecycle-guidance",
+        "path": "tests/cli/test_init_contract_revision_coverage_guidance.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_init_portable_contract_lifecycle.py"
+      },
+      {
+        "owner": "portable-contract-lifecycle-guidance",
+        "path": "tests/cli/test_init_portable_contract_lifecycle.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_init_stash_revise_guidance.py"
+      },
+      {
+        "owner": "fix-init-guidance-project-launcher",
+        "path": "tests/cli/test_init_stash_revise_guidance.py"
+      },
+      {
+        "owner": "fix-init-uninstall-legacy-precommit-markers",
+        "path": "tests/cli/test_uninstall_cmd.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_uninstall_cmd.py"
+      },
+      {
+        "owner": "fix-publish-environment-isolation",
+        "path": "tests/cli/test_uninstall_cmd.py"
+      },
+      {
+        "owner": "fix-harness-hook-permission-contracts",
+        "path": "tests/cli/test_uninstall_cmd.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/cli/test_uninstall_windows_portability.py"
+      },
+      {
+        "owner": "fix-publish-environment-isolation",
+        "path": "tests/cli/test_uninstall_windows_portability.py"
+      },
+      {
+        "owner": "require-independent-plan-review",
+        "path": "tests/integration/test_release_2_30_1.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/test_implement_draft_skill_guidance.py"
+      },
+      {
+        "owner": "add-maid-implement-draft-skill",
+        "path": "tests/test_implement_draft_skill_guidance.py"
+      },
+      {
+        "owner": "fix-harness-hook-permission-contracts",
+        "path": "tests/test_implement_draft_skill_guidance.py"
+      },
+      {
+        "owner": "081-06-planner-prefers-theme-map-insights",
+        "path": "tests/test_insights_skill_guidance.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/test_insights_skill_guidance.py"
+      },
+      {
+        "owner": "add-maid-implement-draft-skill",
+        "path": "tests/test_insights_skill_guidance.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/test_learning_loop_init_payload.py"
+      },
+      {
+        "owner": "add-maid-implement-draft-skill",
+        "path": "tests/test_learning_loop_init_payload.py"
+      },
+      {
+        "owner": "fix-harness-hook-permission-contracts",
+        "path": "tests/test_learning_loop_init_payload.py"
+      },
+      {
+        "owner": "081-06-planner-prefers-theme-map-insights",
+        "path": "tests/test_outcome_enrich_skill_guidance.py"
+      },
+      {
+        "owner": "085-01-fix-agent-skill-scope-install-guidance",
+        "path": "tests/test_outcome_enrich_skill_guidance.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/test_outcome_enrich_skill_guidance.py"
+      }
+    ],
+    "test_files": [
+      "tests/cli/test_fix_init_guidance_project_launcher.py",
+      "tests/cli/test_init_antigravity_payload.py",
+      "tests/cli/test_init_cmd.py",
+      "tests/cli/test_init_codex_distributable_scope.py",
+      "tests/cli/test_init_contract_revision_coverage_guidance.py",
+      "tests/cli/test_init_portable_contract_lifecycle.py",
+      "tests/cli/test_init_stash_revise_guidance.py",
+      "tests/cli/test_shared_skills_defaults.py",
+      "tests/cli/test_uninstall_cmd.py",
+      "tests/cli/test_uninstall_windows_portability.py",
+      "tests/integration/test_release_2_30_1.py",
+      "tests/test_implement_draft_skill_guidance.py",
+      "tests/test_insights_skill_guidance.py",
+      "tests/test_learning_loop_init_payload.py",
+      "tests/test_outcome_enrich_skill_guidance.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/cli/test_shared_skills_defaults.py -q",
+      "uv run python -m pytest -q tests/cli/test_fix_init_guidance_project_launcher.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_cmd.py tests/cli/test_init_codex_distributable_scope.py tests/cli/test_init_contract_revision_coverage_guidance.py tests/cli/test_init_portable_contract_lifecycle.py tests/cli/test_init_stash_revise_guidance.py tests/cli/test_uninstall_cmd.py tests/cli/test_uninstall_windows_portability.py tests/integration/test_release_2_30_1.py tests/test_implement_draft_skill_guidance.py tests/test_insights_skill_guidance.py tests/test_learning_loop_init_payload.py tests/test_outcome_enrich_skill_guidance.py"
+    ],
+    "acceptance_commands": []
+  }
+}

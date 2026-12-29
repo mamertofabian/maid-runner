@@ -1,17 +1,17 @@
-# manifest-kind: epic
+# archive-kind: consumed-draft-epic
 # promotion: split-before-promote
 schema: '2'
 goal: Share project skills across Claude Code, Codex and Antigravity
 type: feature
 created: '2026-12-29T04:09:18Z'
 metadata:
-  status: planning
+  status: archived
   tags:
   - init
   - agent-skills
   - multi-tool
 description: |
-  Planning inventory only. Split before promotion. At 2dc3927d the three
+  Consumed roadmap. The five child contracts are active. At 2dc3927d the three
   project payloads distribute the same ten names. Nine bodies match exactly.
   Only maid-implementation-review varies by runtime. Codex also carries agent
   metadata. The goal is one installed body per skill with preserved reviewer
@@ -38,18 +38,6 @@ description: |
   and cannot supply a portable wheel installation. See the Outcome workflow
   in docs/manifest-outcome-records.md.
 
-  For each child run recall --for-manifest with --plan-packet, resolve pinned
-  tests and generated asset scope, then use maid-implement-draft. Require
-  genuine red evidence and behavioral validation. Use a fresh read-only
-  reviewer subagent for plan review before lock and promotion. Use another
-  independent reviewer subagent for implementation review before Outcome.
-  Give each reviewer a self-contained packet without prior verdicts or
-  coordinator history. Fix confirmed findings, rerun checks and obtain a
-  fresh review. Record any unavailable reviewer explicitly at handoff.
-  Finish each implementation with focused and repository checks, assessed
-  verification, independent review and Outcome. Archive this epic after all
-  children land and update its pointers to the promoted paths.
-
   Exit criteria include wheel-based fresh and migrated installs, all six tool
   orders, independent removal in every order, no duplicate discovered MAID
   names per tool, preserved custom content and no writes on failed preflight.
@@ -67,10 +55,10 @@ files:
   - path: manifests/drafts/shared-agent-skills.epic.yaml
     reason: Maintain the planning order and child pointers.
   read:
-  - manifests/drafts/shared-skills-payload.manifest.yaml
-  - manifests/drafts/shared-skills-ownership.manifest.yaml
-  - manifests/drafts/shared-skills-install.manifest.yaml
-  - manifests/drafts/shared-skills-migration.manifest.yaml
-  - manifests/drafts/shared-skills-defaults.manifest.yaml
+  - manifests/shared-skills-payload.manifest.yaml
+  - manifests/shared-skills-ownership.manifest.yaml
+  - manifests/shared-skills-install.manifest.yaml
+  - manifests/shared-skills-migration.manifest.yaml
+  - manifests/shared-skills-defaults.manifest.yaml
 validate:
 - uv run maid validate manifests/drafts/shared-agent-skills.epic.yaml --mode schema --quiet

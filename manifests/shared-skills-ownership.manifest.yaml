@@ -1,10 +1,13 @@
 # manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
 schema: '2'
 goal: Track shared skill ownership and preview safe filesystem changes
 type: feature
-created: '2026-12-29T04:09:18Z'
+created: '2026-12-29T04:26:45Z'
 metadata:
-  status: planning
   tags:
   - init
   - agent-skills
@@ -44,8 +47,7 @@ description: |
   the last owner's shared files or protect a surviving owner using that record.
 temptations:
 - risk: A writable record can nominate arbitrary deletion targets.
-  instead: Intersect normalized records with allowed skill paths and roles before reading or
-    deleting.
+  instead: Intersect normalized records with allowed skill paths and roles before reading or deleting.
 - risk: Legacy pruning can remove a shared tree.
   instead: Exclude shared paths from legacy operations for every participating tool.
 - risk: Removing Claude follows a directory link.
@@ -60,42 +62,99 @@ files:
       - name: tmp_path
         type: Path
       returns: None
-      description: Test every removal order, partial and all-tool uninstall, no-op repeat and
-        dry-run parity. Assert exact remaining files, owners, hooks and guidance.
+      description: Test every removal order, partial and all-tool uninstall, no-op repeat and dry-run parity. Assert exact remaining files, owners, hooks and guidance.
     - kind: test_function
       name: test_preserve_local_content
       args:
       - name: tmp_path
         type: Path
       returns: None
-      description: Retain modified copies, added files and unrelated user skills, including
-        a custom sibling under a managed skill.
+      description: Retain modified copies, added files and unrelated user skills, including a custom sibling under a managed skill.
     - kind: test_function
       name: test_reject_unsafe_records
       args:
       - name: tmp_path
         type: Path
       returns: None
-      description: Verify unchanged project and external sentinel for traversal, forged entries,
-        invalid version, redirected links and malformed owner lists. Tamper separately with
-        each tool manifest, including an injected root.distributable skill path, and assert
-        surviving owners and custom files remain intact in preview and apply.
+      description: Verify unchanged project and external sentinel for traversal, forged entries, invalid version, redirected links and malformed owner lists. Tamper separately with each tool manifest, including an injected root.distributable skill path, and assert surviving owners and custom files remain intact in preview and apply.
     - kind: test_function
       name: test_rollback_shared_uninstall
       args:
       - name: tmp_path
         type: Path
       returns: None
-      description: Inject an I/O failure after one change and verify original bytes, links and
-        ownership are restored.
+      description: Inject an I/O failure after one change and verify original bytes, links and ownership are restored.
   scope:
+  - path: tests/cli/_shared_project.py
+    reason: Shared fixture and project snapshots for lifecycle tests.
   - path: maid_runner/cli/commands/_shared_skills.py
     reason: Private shared ownership, preflight, apply and rollback routines.
   - path: maid_runner/cli/commands/init.py
     reason: Integrate shared operations into existing uninstall preflight and reporting.
   read:
   - manifests/drafts/shared-agent-skills.epic.yaml
-  - tests/cli/test_init_antigravity_payload.py
   - manifests/antigravity-init-payload.manifest.yaml
 validate:
 - uv run python -m pytest tests/cli/test_shared_skills_ownership.py -q
+outcome:
+  status: completed
+  summary: Added a shared ownership record with path, role, owner and content checks. Uninstall releases
+    selected tools, preserves modified files and rolls back interrupted changes.
+  lessons:
+  - lesson_type: ownership-safety
+    summary: Test all removal orders and inject a failure after a real managed path changes. A temporary
+      staging file alone does not exercise restoration.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Review found missing marker combinations, unsafe path changes and incomplete preflight.
+      Preview and apply now check participating manifests and shared entries before mutation. Anchored
+      operations verify originals and preserve recovery files if rollback fails.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_shared_skills_ownership.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 403 active manifests passed. Another 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 342 of 343 commands passed. Three process cleanup timeout failures reproduced independently
+      at baseline 15ce45fd.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 15ce45fd
+    status: passed
+    summary: All eleven assessed stages passed. The CJS resolver lacks a validator and produced an
+      advisory E307.

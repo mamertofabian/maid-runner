@@ -425,7 +425,7 @@ def test_init_uninstall_rejects_malformed_markers_before_any_removal(
         assert main(["init", "--tool", "codex", "--force"]) == 0
         marker_path = project / relative_path
         marker_path.write_text(marker_path.read_text().replace(end_marker, "", 1))
-        codex_skill = project / ".codex" / "skills" / "maid-planner" / "SKILL.md"
+        codex_skill = project / ".agents" / "skills" / "maid-planner" / "SKILL.md"
 
         assert main(["init", "--uninstall"]) == 1
 
@@ -451,7 +451,7 @@ def test_init_uninstall_rejects_unsafe_installed_manifests_without_mutation(
         project.mkdir()
         monkeypatch.chdir(project)
         assert main(["init", "--tool", "codex"]) == 0
-        skill = project / ".codex" / "skills" / "maid-planner" / "SKILL.md"
+        skill = project / ".agents" / "skills" / "maid-planner" / "SKILL.md"
         manifest_path = project / ".codex" / "manifest.json"
         if manifest_data == "{not json":
             manifest_path.write_text(str(manifest_data))
@@ -486,13 +486,13 @@ def test_init_uninstall_rejects_symlinked_agent_boundaries_without_mutation(
         monkeypatch.chdir(project)
         assert main(["init", "--tool", "codex"]) == 0
         if boundary == "skills":
-            linked_path = project / ".codex" / "skills"
+            linked_path = project / ".agents" / "skills"
             outside = project / "outside-skills"
             owned = outside / "maid-planner" / "SKILL.md"
         else:
             linked_path = project / ".codex"
             outside = project / "outside-codex"
-            owned = outside / "skills" / "maid-planner" / "SKILL.md"
+            owned = outside / "manifest.json"
         linked_path.rename(outside)
         linked_path.symlink_to(outside, target_is_directory=True)
 
@@ -503,13 +503,21 @@ def test_init_uninstall_rejects_symlinked_agent_boundaries_without_mutation(
         assert "symlink" in capsys.readouterr().err.lower()
 
 
+def _legacy_codex_project():
+    Path(".codex").mkdir()
+    Path(".codex/manifest.json").write_text('{"skills":{"distributable":[]}}')
+    assert main(["init", "--tool", "codex", "--force"]) == 0
+    assert Path(".codex/skills/maid-planner/SKILL.md").is_file()
+
+
 def test_init_uninstall_revalidates_plan_before_applying_mutations(
     tmp_path: Path, monkeypatch, capsys
 ) -> None:
     if not _platform_supports_symlinks(tmp_path):
         pytest.skip("platform does not support symbolic links")
     monkeypatch.chdir(tmp_path)
-    assert main(["init", "--tool", "codex"]) == 0
+    # Exercise legacy directory-level race protection as well as shared file ownership.
+    _legacy_codex_project()
     config = tmp_path / ".maidrc.yaml"
     outside = tmp_path / "outside-skills"
     outside_skill = outside / "maid-planner" / "SKILL.md"
@@ -605,7 +613,7 @@ def test_init_uninstall_revalidates_plan_before_applying_mutations(
     apply_race = tmp_path / "apply-race"
     apply_race.mkdir()
     monkeypatch.chdir(apply_race)
-    assert main(["init", "--tool", "codex"]) == 0
+    _legacy_codex_project()
     original_apply = init_module._apply_uninstall_operation
     changed = False
 
@@ -627,7 +635,7 @@ def test_init_uninstall_revalidates_plan_before_applying_mutations(
     fallback = tmp_path / "fallback"
     fallback.mkdir()
     monkeypatch.chdir(fallback)
-    assert main(["init", "--tool", "codex"]) == 0
+    _legacy_codex_project()
     monkeypatch.setattr(init_module, "_apply_uninstall_operation", original_apply)
     monkeypatch.setattr(
         init_module, "_supports_descriptor_relative_mutation", lambda: False

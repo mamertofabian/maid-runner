@@ -9,6 +9,7 @@ wheels/
 
 # Generated files for package distribution
 maid_runner/claude/
+maid_runner/shared_skills/
 
 # Virtual environments
 .venv

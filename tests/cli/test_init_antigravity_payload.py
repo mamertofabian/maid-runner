@@ -204,6 +204,10 @@ def test_init_antigravity_installs_agents_skills_hooks_and_shared_agents_md(
     review_skill = (
         tmp_path / ".agents" / "skills" / "maid-implementation-review" / "SKILL.md"
     ).read_text(encoding="utf-8")
+    assert "references/antigravity.md" in review_skill
+    review_skill = (
+        tmp_path / ".agents/skills/maid-implementation-review/references/antigravity.md"
+    ).read_text()
     assert "invoke_subagent" in review_skill
     assert 'TypeName: "research"' in review_skill
     assert 'subagent_type: "maid-implementation-reviewer"' not in review_skill
@@ -427,8 +431,10 @@ def test_init_check_reports_antigravity_current_and_stale(
         stale["installed"]["antigravity"]["instruction_payload_version"] == "1900.01.01"
     )
 
-    # Current codex + stale antigravity still reports overall stale.
+    # Force upgrades all owners. A subsequent stale owner affects overall status.
     assert main(["init", "--tool", "codex", "--force"]) == 0
+    assert main(["init", "--check"]) == 0
+    manifest_path.write_text(json.dumps(data), encoding="utf-8")
     capsys.readouterr()
     assert main(["init", "--check", "--json"]) == 1
     mixed = json.loads(capsys.readouterr().out)

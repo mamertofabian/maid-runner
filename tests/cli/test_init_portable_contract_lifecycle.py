@@ -25,7 +25,7 @@ def test_installed_policy_uses_shared_acceptance_instead_of_branch_name(
     assert "clarify uncertain acceptance before rewriting" in guidance
     for skill in ("maid-planner", "maid-evolver"):
         installed = " ".join(
-            (tmp_path / f".{tool}/skills/{skill}/SKILL.md").read_text().split()
+            (tmp_path / f".agents/skills/{skill}/SKILL.md").read_text().split()
         )
         assert "main/master" not in installed
         assert "shared project history" in installed
@@ -61,7 +61,7 @@ def test_installed_policy_routes_committed_implementation_evidence(
         in workflow
     )
     for skill in ("maid-planner", "maid-evolver"):
-        installed = (tmp_path / f".{tool}/skills/{skill}/SKILL.md").read_text()
+        installed = (tmp_path / f".agents/skills/{skill}/SKILL.md").read_text()
         assert "Revision Evidence After Implementation" in installed
 
 
@@ -72,7 +72,7 @@ def test_codex_evolver_prompt_retains_portable_lifecycle_decisions(
 
     assert main(["init", "--tool", "codex"]) == 0
 
-    prompt = (tmp_path / ".codex/skills/maid-evolver/agents/openai.yaml").read_text()
+    prompt = (tmp_path / ".agents/skills/maid-evolver/agents/openai.yaml").read_text()
     assert "shared project history on any branch" in prompt
     assert "committed implementation when choosing revision evidence" in prompt
     assert "main/master" not in prompt

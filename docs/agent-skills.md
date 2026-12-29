@@ -138,27 +138,45 @@ The skill payload is:
 
 ### Current MAID Skill Distribution
 
-The current MAID skill distribution installed by `maid init --tool claude`
-places the MAID-only skill set into a target repository under `.claude/skills/`:
-`maid-planner`, `maid-plan-review`, `maid-implement-draft`, `maid-implementer`,
-`maid-implementation-review`, `maid-evolver`, `maid-auditor`, and
-`maid-incident-logger`. The Claude repo-level payload is generated from
-`.claude/skills/` into `maid_runner/claude/` by `scripts/sync_claude_files.py`.
+The current MAID skill distribution uses `.agents/skills/` for ten reusable skills. Run
+`maid init --tool claude`, `maid init --tool codex` and
+`maid init --tool antigravity` in any order, or combine them.
 
-The Codex distribution installed by `maid init --tool codex` places the same
-generic MAID workflow and audit skills into `.codex/skills/`: `maid-planner`,
-`maid-plan-review`, `maid-implement-draft`, `maid-implementer`,
-`maid-implementation-review`, `maid-evolver`, `maid-auditor`,
-`maid-incident-logger`, `maid-outcome-enrich`, and `maid-run-review`. The
-Antigravity distribution installed by `maid init --tool antigravity` places the
-same generic skill set into `.agents/skills/` (generated from canonical
-`.claude/skills/` with an Antigravity `invoke_subagent` overlay for
-`maid-implementation-review`) plus a merged `.agents/hooks.json` PreToolUse
-scope-check hook and shared `AGENTS.md` guidance. The Claude
-and Codex distributions ship the same skill set with the same skill bodies; the
-only intended differences are tool-specific reviewer-subagent mechanics and the
-pre-edit scope-check guidance that Claude receives through `.claude/settings.json`
-hooks instead of prose. Repo-internal maid-runner skills remain packaged for this
+```bash
+maid init --tool claude --tool codex --tool antigravity --dry-run
+maid init --tool claude --tool codex --tool antigravity
+maid init --check --json
+```
+
+Codex reads the shared skills directly and adds `agents/openai.yaml` files.
+Antigravity also reads them directly and uses `.agents/hooks.json` for scope
+checks. Both tools share the managed section of `AGENTS.md`. A visible skill
+does not imply the corresponding hooks have been installed. Claude Code uses
+`CLAUDE.md`, `.claude/settings.json` and a relative link for each skill in
+`.claude/skills/`. When link creation is unsupported, MAID reports and tracks
+ten additional Claude copies. A checkout that materializes a link as text
+needs its tracked links restored with symlink support enabled.
+
+Commit the generated `.maid/installation.json` ownership record with the skill
+tree, links and participating tool manifests. Keep this record intact. Use
+`maid init --tool codex --uninstall` to remove Codex while retaining the other
+integrations. The last uninstall retains local edits. To update an existing
+shared set, run `maid init --tool codex --force` with an already installed tool,
+then `maid init --check`. A plain `maid init` selects Claude by default.
+
+Legacy projects can reinstall their current tools with `--force`. To share
+their skills, first run `maid init --migrate-skills --dry-run`. Inspect the
+listed paths, back up customizations separately and restore verified originals
+before running `maid init --migrate-skills`. Migration accepts the packaged
+legacy assets and known 2.30.1 files. Reconcile unknown versions, aliases,
+changed hooks or unexpected files before retrying. Keep user skills under
+separate names and directories. Check the resulting installation again.
+
+`make sync-agent-payloads` generates the shared distribution from matching
+Claude and Codex sources. The implementation review skill loads the relevant
+runtime reference, including Antigravity's `invoke_subagent` procedure.
+
+Repo-internal maid-runner skills remain packaged for this
 repository's own tooling but are excluded from the distributable list. Skill-local
 agent metadata under `agents/` is copied with distributable skills and listed in
 the generated `maid_runner/codex/manifest.json` for stale-file pruning.
@@ -198,6 +216,12 @@ downstream `maid init --check` reports stale guidance.
 ## Skills
 
 ### maid-planner
+
+Both planning handoffs and direct `maid-plan-review` calls require a fresh,
+read-only reviewer subagent. Inventory approval covers the draft only.
+Review hardened plans again with tests and red evidence before locking.
+If delegation is disabled, unavailable or inconclusive, report why review
+is pending. Self-review cannot authorize handoff or promotion.
 
 **Location:** `.claude/skills/maid-planner/SKILL.md`
 

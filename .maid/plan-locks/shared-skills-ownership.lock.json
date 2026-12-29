@@ -1,0 +1,161 @@
+{
+  "manifest_path": "manifests/shared-skills-ownership.manifest.yaml",
+  "manifest_hash": "sha256-contract:c1103f111e0524325b8830eed37581e69bebf79a13d7d294e1b6f407636652a1",
+  "test_hashes": {
+    "tests/cli/test_shared_skills_ownership.py": "sha256-pyast:v2:a01e43c1616d8c03886fb38d2dcdcee522649647d86957cfdc3ff52837d54dd9"
+  },
+  "created_at": "2026-12-29T04:26:45.239490+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:0b6e755fb038acce501b96d34ac8966c0126729de131eed7a10e43688d1446f1",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_ownership.py": "sha256-pyast:v2:a01e43c1616d8c03886fb38d2dcdcee522649647d86957cfdc3ff52837d54dd9"
+      },
+      "revised_at": "2026-12-29T04:26:45.851770+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/shared-skills-ownership.manifest.yaml -> manifests/shared-skills-ownership.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T04:26:45.625896+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/cli/test_shared_skills_ownership.py -q",
+        "exit_code": 1,
+        "output_tail": "    \n        def fail_once(src, dst, *args, **kwargs):\n            if not failed and any(\n                not (root / e[\"path\"]).is_symlink() for e in entries if e[\"role\"] == \"link\"\n            ):\n                failed.append(True)\n                raise OSError(\"injected\")\n            return replace(src, dst, *args, **kwargs)\n    \n>       with patch(\"os.replace\", fail_once), pytest.raises(OSError, match=\"injected\"):\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'OSError'>\n\ntests/cli/test_shared_skills_ownership.py:226: Failed\n=========================== short test summary info ============================\nFAILED tests/cli/test_shared_skills_ownership.py::test_release_shared_owners\nFAILED tests/cli/test_shared_skills_ownership.py::test_preserve_local_content\nFAILED tests/cli/test_shared_skills_ownership.py::test_reject_unsafe_records\nFAILED tests/cli/test_shared_skills_ownership.py::test_rollback_shared_uninstall\n4 failed in 0.18s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_shared_skills_ownership.py:test_preserve_local_content",
+      "tests/cli/test_shared_skills_ownership.py:test_preserve_local_content:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_ownership.py:test_preserve_local_content:kind=test_function",
+      "tests/cli/test_shared_skills_ownership.py:test_preserve_local_content:returns=None",
+      "tests/cli/test_shared_skills_ownership.py:test_reject_unsafe_records",
+      "tests/cli/test_shared_skills_ownership.py:test_reject_unsafe_records:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_ownership.py:test_reject_unsafe_records:kind=test_function",
+      "tests/cli/test_shared_skills_ownership.py:test_reject_unsafe_records:returns=None",
+      "tests/cli/test_shared_skills_ownership.py:test_release_shared_owners",
+      "tests/cli/test_shared_skills_ownership.py:test_release_shared_owners:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_ownership.py:test_release_shared_owners:kind=test_function",
+      "tests/cli/test_shared_skills_ownership.py:test_release_shared_owners:returns=None",
+      "tests/cli/test_shared_skills_ownership.py:test_rollback_shared_uninstall",
+      "tests/cli/test_shared_skills_ownership.py:test_rollback_shared_uninstall:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_ownership.py:test_rollback_shared_uninstall:kind=test_function",
+      "tests/cli/test_shared_skills_ownership.py:test_rollback_shared_uninstall:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_shared_skills_ownership.py"
+      ],
+      "edit": [],
+      "read": [
+        "manifests/antigravity-init-payload.manifest.yaml",
+        "manifests/drafts/shared-agent-skills.epic.yaml"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_shared_skills.py",
+        "maid_runner/cli/commands/init.py",
+        "tests/cli/_shared_project.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_shared_skills_ownership.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_release_shared_owners",
+              "description": "Test every removal order, partial and all-tool uninstall, no-op repeat and dry-run parity. Assert exact remaining files, owners, hooks and guidance.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_preserve_local_content",
+              "description": "Retain modified copies, added files and unrelated user skills, including a custom sibling under a managed skill.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reject_unsafe_records",
+              "description": "Verify unchanged project and external sentinel for traversal, forged entries, invalid version, redirected links and malformed owner lists. Tamper separately with each tool manifest, including an injected root.distributable skill path, and assert surviving owners and custom files remain intact in preview and apply.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_rollback_shared_uninstall",
+              "description": "Inject an I/O failure after one change and verify original bytes, links and ownership are restored.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/shared-agent-skills.epic.yaml",
+        "manifests/antigravity-init-payload.manifest.yaml"
+      ],
+      "scope": [
+        {
+          "path": "tests/cli/_shared_project.py",
+          "reason": "Shared fixture and project snapshots for lifecycle tests."
+        },
+        {
+          "path": "maid_runner/cli/commands/_shared_skills.py",
+          "reason": "Private shared ownership, preflight, apply and rollback routines."
+        },
+        {
+          "path": "maid_runner/cli/commands/init.py",
+          "reason": "Integrate shared operations into existing uninstall preflight and reporting."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_shared_skills_ownership.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/cli/test_shared_skills_ownership.py -q"
+    ],
+    "acceptance_commands": []
+  }
+}

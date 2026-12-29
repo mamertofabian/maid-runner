@@ -113,7 +113,7 @@ def test_init_installs_learning_digest_workflow_skills(
             claude_repo / ".claude" / "skills" / skill_name / "SKILL.md"
         ).read_text(encoding="utf-8")
         codex_text = (
-            codex_repo / ".codex" / "skills" / skill_name / "SKILL.md"
+            codex_repo / ".agents" / "skills" / skill_name / "SKILL.md"
         ).read_text(encoding="utf-8")
 
         _assert_workflow_learning_loop(claude_text)
@@ -235,7 +235,7 @@ def test_init_learning_digest_guidance_stays_advisory(
 ) -> None:
     repo = _init_repo(tmp_path, monkeypatch, "codex")
     manifest = json.loads((repo / ".codex" / "manifest.json").read_text())
-    skills_dir = repo / ".codex" / "skills"
+    skills_dir = repo / ".agents" / "skills"
     agents_md = (repo / "AGENTS.md").read_text(encoding="utf-8")
     all_guidance = "\n".join(
         [

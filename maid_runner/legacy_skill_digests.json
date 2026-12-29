@@ -1,0 +1,52 @@
+{
+  "2.30.1": {
+    "2026.12.21.1": {
+      "antigravity": {
+        "skills/maid-auditor/SKILL.md": "963a80826c4884b022a4f288a98457e0b7e9dbfd6ad2d9eea079f7f15473e678",
+        "skills/maid-evolver/SKILL.md": "524814d2f8919d53d9c8cced82f78218dfec771527143d2c85aa8a57effb7f03",
+        "skills/maid-implement-draft/SKILL.md": "c3a544cfd9a2a17595dbf45887e95f2d7ca06495579186b95a0d828c9145e230",
+        "skills/maid-implementation-review/SKILL.md": "e0af80fe5c2cf07ad6eabeeb702b4ff45fcf57d907f430389b0bb88f3503c886",
+        "skills/maid-implementer/SKILL.md": "f038d89f81a39d8bc610d242d4d17c18cf4ade67a302dea81c3a042caa9dc74f",
+        "skills/maid-incident-logger/SKILL.md": "be8633e9167545e7bfe9f6ee2cdaadb082e8acffc42547b9e2fc4bc05469aabd",
+        "skills/maid-outcome-enrich/SKILL.md": "c321dc9f347f09698cd23a81856cfa7463cbe564e158f8b380a899b7ed7dbc28",
+        "skills/maid-plan-review/SKILL.md": "65a7bbace8f272f687007e6f7041328c3d48e7d94c469b8cd380c61f00241bba",
+        "skills/maid-planner/SKILL.md": "bcc08c81dccc8b94e017f235311401a54fa5077f8fedb722be0a75c28d0f3fa2",
+        "skills/maid-run-review/SKILL.md": "074f230dc3d7f24788fd3762cd735af11f6775b7cc52ee16b6b8af15b12ed023"
+      },
+      "claude": {
+        "skills/maid-auditor/SKILL.md": "963a80826c4884b022a4f288a98457e0b7e9dbfd6ad2d9eea079f7f15473e678",
+        "skills/maid-evolver/SKILL.md": "524814d2f8919d53d9c8cced82f78218dfec771527143d2c85aa8a57effb7f03",
+        "skills/maid-implement-draft/SKILL.md": "c3a544cfd9a2a17595dbf45887e95f2d7ca06495579186b95a0d828c9145e230",
+        "skills/maid-implementation-review/SKILL.md": "b58b4adb17446339a4e35937c1aa933139ecfffa4b65f874db7fdedac5ca91ee",
+        "skills/maid-implementer/SKILL.md": "f038d89f81a39d8bc610d242d4d17c18cf4ade67a302dea81c3a042caa9dc74f",
+        "skills/maid-incident-logger/SKILL.md": "be8633e9167545e7bfe9f6ee2cdaadb082e8acffc42547b9e2fc4bc05469aabd",
+        "skills/maid-outcome-enrich/SKILL.md": "c321dc9f347f09698cd23a81856cfa7463cbe564e158f8b380a899b7ed7dbc28",
+        "skills/maid-plan-review/SKILL.md": "65a7bbace8f272f687007e6f7041328c3d48e7d94c469b8cd380c61f00241bba",
+        "skills/maid-planner/SKILL.md": "bcc08c81dccc8b94e017f235311401a54fa5077f8fedb722be0a75c28d0f3fa2",
+        "skills/maid-run-review/SKILL.md": "074f230dc3d7f24788fd3762cd735af11f6775b7cc52ee16b6b8af15b12ed023"
+      },
+      "codex": {
+        "skills/maid-auditor/SKILL.md": "963a80826c4884b022a4f288a98457e0b7e9dbfd6ad2d9eea079f7f15473e678",
+        "skills/maid-auditor/agents/openai.yaml": "c3f893f6af3e00319e84e00ddf4ef5e551abf4355d3f05c53444d08474a8008a",
+        "skills/maid-evolver/SKILL.md": "524814d2f8919d53d9c8cced82f78218dfec771527143d2c85aa8a57effb7f03",
+        "skills/maid-evolver/agents/openai.yaml": "2d828c2f641b8ee0e2f426c07668ad34ca570061199011df4d53edac2f16a3de",
+        "skills/maid-implement-draft/SKILL.md": "c3a544cfd9a2a17595dbf45887e95f2d7ca06495579186b95a0d828c9145e230",
+        "skills/maid-implement-draft/agents/openai.yaml": "6905aa503a229604a1c1eba65e8546c79528db4626f85981004927ca7e6e63eb",
+        "skills/maid-implementation-review/SKILL.md": "5b1171b6a5f3246f752cc4adca46d4326d95e0144c42efe3a43212c812b00a9b",
+        "skills/maid-implementation-review/agents/openai.yaml": "451e23e56b2c85f6677ffbf47b93c372521b1794761f1388253736c6cd88433c",
+        "skills/maid-implementer/SKILL.md": "f038d89f81a39d8bc610d242d4d17c18cf4ade67a302dea81c3a042caa9dc74f",
+        "skills/maid-implementer/agents/openai.yaml": "ac0497b297700a6607a16e775aebafbf551dc40e240e49bbbadb4125230551be",
+        "skills/maid-incident-logger/SKILL.md": "be8633e9167545e7bfe9f6ee2cdaadb082e8acffc42547b9e2fc4bc05469aabd",
+        "skills/maid-incident-logger/agents/openai.yaml": "5a3a2cb616af9028650a4eb9c33a1b57d23eace25b67968fcedb6a755d87bc71",
+        "skills/maid-outcome-enrich/SKILL.md": "c321dc9f347f09698cd23a81856cfa7463cbe564e158f8b380a899b7ed7dbc28",
+        "skills/maid-outcome-enrich/agents/openai.yaml": "bfaedb60aef541b7a2bb44cad60e2e8612c74e60d08b61f20e43ff12362af956",
+        "skills/maid-plan-review/SKILL.md": "65a7bbace8f272f687007e6f7041328c3d48e7d94c469b8cd380c61f00241bba",
+        "skills/maid-plan-review/agents/openai.yaml": "ce7d2e772a826672fe25c472c63470161c1c50e6c9385922d2ce37f1709fadb4",
+        "skills/maid-planner/SKILL.md": "bcc08c81dccc8b94e017f235311401a54fa5077f8fedb722be0a75c28d0f3fa2",
+        "skills/maid-planner/agents/openai.yaml": "7e73a972fc54ca05a85b4eefd09bce40a01568cb4bc71b2e990027dd0d23c7ee",
+        "skills/maid-run-review/SKILL.md": "074f230dc3d7f24788fd3762cd735af11f6775b7cc52ee16b6b8af15b12ed023",
+        "skills/maid-run-review/agents/openai.yaml": "30e3cf54c55315ab16875c95237f976d4755218977ca5538fc4e045589c844f7"
+      }
+    }
+  }
+}

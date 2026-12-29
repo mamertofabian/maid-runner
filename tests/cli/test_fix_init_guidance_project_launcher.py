@@ -73,7 +73,7 @@ def test_wrapper_is_used_for_all_runnable_owned_maid_commands(
     monkeypatch.chdir(root)
     assert cmd_init(_arguments(tool)) == 0
     guidance = _owned(root / file)
-    installed = root / f".{tool}" / "skills/maid-planner/SKILL.md"
+    installed = root / ".agents" / "skills/maid-planner/SKILL.md"
     assert (
         installed.read_bytes()
         == (_real_payload / tool / "skills/maid-planner/SKILL.md").read_bytes()

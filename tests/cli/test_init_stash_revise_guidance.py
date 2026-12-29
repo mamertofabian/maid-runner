@@ -61,7 +61,7 @@ def test_codex_init_installs_stash_revise_guidance(tmp_path: Path, monkeypatch) 
     assert exit_code == 0
     _assert_stash_revise_guidance((tmp_path / "AGENTS.md").read_text())
     _assert_stash_revise_guidance(
-        (tmp_path / ".codex" / "skills" / "maid-implementer" / "SKILL.md").read_text()
+        (tmp_path / ".agents" / "skills" / "maid-implementer" / "SKILL.md").read_text()
     )
 
 

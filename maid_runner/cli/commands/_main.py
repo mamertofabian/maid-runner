@@ -1654,10 +1654,22 @@ def _register_files_parser(sub: argparse._SubParsersAction) -> None:
     )
 
 
+class _InitTool(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        namespace.tools = (*getattr(namespace, "tools", ()), values)
+        namespace.tool = values
+
+
 def _register_init_parser(sub: argparse._SubParsersAction) -> None:
     p = sub.add_parser("init", help="Initialize MAID in a project")
     p.add_argument(
+        "--migrate-skills",
+        action="store_true",
+        help="Convert verified legacy project skills together. Preview with --dry-run.",
+    )
+    p.add_argument(
         "--tool",
+        action=_InitTool,
         default="auto",
         choices=[
             "claude",
@@ -1668,7 +1680,12 @@ def _register_init_parser(sub: argparse._SubParsersAction) -> None:
             "generic",
             "auto",
         ],
-        help="Agent tool payload to initialize",
+        help="Choose an integration (default Claude). Repeat --tool for Claude, Codex and Antigravity.",
+    )
+    p.add_argument(
+        "--shared-skills",
+        action="store_true",
+        help="Explicitly require the shared skill layout (default for new projects)",
     )
     p.add_argument(
         "--check",

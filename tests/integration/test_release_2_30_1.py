@@ -76,7 +76,7 @@ def test_init_detects_outdated_supersession_guidance() -> None:
         with tempfile.TemporaryDirectory() as root:
             subprocess.run(["maid", "init", "--tool", tool], cwd=root, check=True)
             agent = Path(root) / folder
-            skill = (agent / "skills/maid-evolver/SKILL.md").read_text()
+            skill = (Path(root) / ".agents/skills/maid-evolver/SKILL.md").read_text()
             assert "`replaces`" in skill and "`replaces_test_pins`" in skill
             check = ["maid", "init", "--check", "--json"]
             current = subprocess.run(check, cwd=root, capture_output=True, check=True)
@@ -92,4 +92,9 @@ def test_init_detects_outdated_supersession_guidance() -> None:
             stale = subprocess.run(check, cwd=root, capture_output=True)
             assert stale.returncode == 1
             assert json.loads(stale.stdout)["installed"][tool]["status"] == "stale"
-    assert INSTRUCTION_PAYLOAD_VERSION == "2026.12.21.1"
+            data["metadata"]["instruction_payload_version"] = "2026.12.21.1"
+            manifest.write_text(json.dumps(data))
+            stale = subprocess.run(check, cwd=root, capture_output=True)
+            assert stale.returncode == 1
+            assert json.loads(stale.stdout)["installed"][tool]["status"] == "stale"
+    assert tuple(map(int, INSTRUCTION_PAYLOAD_VERSION.split("."))) >= (2026, 12, 29, 1)
