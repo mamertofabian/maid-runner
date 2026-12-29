@@ -20,6 +20,13 @@ description: |
   divergent allowlists. Keep legacy payload generation available for existing
   installs and the repository's own Antigravity configuration.
 
+  Keep main() and unflagged partial sync compatible with the Claude-only
+  fixture in tests/ci/test_claude_sync.py. Add --require-shared for the
+  Makefile sync target and publish workflow sync steps. This mode must run
+  sync_shared_skills() after legacy generation and fail the build on missing
+  inputs even when stale generated output exists. Unflagged complete trees
+  should also generate shared assets. Never publish from partial sync.
+
   Derive a single review SKILL.md from the common prose and replace exactly one
   known runtime paragraph with explicit runtime selection. Bundle the three
   original invocation sections under references/{claude,codex,antigravity}.md.
@@ -63,8 +70,13 @@ files:
         type: Path
       returns: None
       description: Introduce a mismatched ordinary skill and an unrecognized reviewer section
-        separately. Both must block publication.
+        separately. Both must block publication. Exercise a missing Codex tree under
+        strict sync with stale output and verify unflagged Claude-only sync still succeeds.
   scope:
+  - path: Makefile
+    reason: Require complete shared assets in the distribution build.
+  - path: .github/workflows/publish.yml
+    reason: Require strict shared sync for release packaging.
   - path: pyproject.toml
     reason: Include shared bodies, reviewer references and agent YAML in wheels.
   - path: .gitignore
@@ -75,7 +87,7 @@ files:
   - .codex/skills/maid-implementation-review/SKILL.md
   - maid_runner/antigravity/skills/maid-implementation-review/SKILL.md
   - tests/test_agent_payload_distribution.py
-  - Makefile
+  - tests/ci/test_claude_sync.py
   edit:
   - path: scripts/sync_claude_files.py
     artifacts:

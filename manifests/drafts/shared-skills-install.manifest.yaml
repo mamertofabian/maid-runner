@@ -33,9 +33,23 @@ description: |
   without overwriting unverified content. Preview must state when link
   capability is unknown and show the conditional copy fallback.
 
+  Preflight managed names across project skill roots used by these tools,
+  including frontmatter aliases in unrelated directories and enabled local
+  .agents/skills.json entries with their filters. Ignore unrelated names.
+  Treat a second exposure of a managed name as a conflict unless it resolves
+  to the same owned skill within that tool. Report unresolved external paths
+  without traversing outside the project. Never rewrite user discovery config.
+
+  Bump INSTRUCTION_PAYLOAD_VERSION at this first installable rollout. Stamp
+  new installs with current metadata. Preserve legacy check status and exit
+  codes. Report a previous stamp as stale and distinguish malformed metadata
+  from a version mismatch in diagnostics. Only shared records support
+  per-file integrity checks. Never infer legacy integrity from a stamp.
+
   Allow adding tools to a shared project without --force. Apply the union once,
   including pre-commit setup, guidance, per-tool hooks and launcher rewrites.
-  Keep user text and unrelated files. Repeating a current selection succeeds
+  Preserve customized .maidrc.yaml, workflow docs, manifests/drafts/README.md
+  and unrelated user text during repeat and add-tool operations. Repeating a current selection succeeds
   without changes. Reject legacy mixtures with migration guidance. Preview
   the same actions without writes and preserve existing JSON conventions.
   Check actual owned files and links in --check, distinguishing stale, damaged
@@ -71,8 +85,8 @@ files:
         type: Path
       returns: None
       description: Compare preview paths with applied changes, then repeat with a custom skill,
-        user hooks and edited guidance outside owned markers. Invalid combinations leave no
-        writes.
+        user hooks, edited guidance, config, workflow docs and draft README. Compare full
+        project snapshots after invalid combinations and injected mid-apply failures.
     - kind: test_function
       name: test_fallback_and_upgrade
       args:
@@ -88,8 +102,19 @@ files:
         type: Path
       returns: None
       description: Break a link, alter a body, remove a sidecar and change versions independently.
-        Check text, JSON, exit status and absence of phantom tools.
+        Check text, JSON, exit status and absence of phantom tools. Compare legacy
+        2026.12.21.1, malformed metadata and newly stamped installations.
+    - kind: test_function
+      name: test_discovery_conflicts
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Reject a different directory advertising a managed name and an enabled
+        duplicate in skills.json before writes. Accept filtered-out and unrelated entries.
   scope:
+  - path: maid_runner/instruction_payload.py
+    reason: Bump the distributed instruction version when shared init becomes available.
   - path: maid_runner/cli/commands/init.py
     reason: Connect the existing cmd_init entry point to the shared layout.
   - path: maid_runner/cli/commands/_main.py

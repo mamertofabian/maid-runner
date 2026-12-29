@@ -40,7 +40,12 @@ description: |
 
   For each child run recall --for-manifest with --plan-packet, resolve pinned
   tests and generated asset scope, then use maid-implement-draft. Require
-  genuine red evidence, behavioral validation, review, lock and promotion.
+  genuine red evidence and behavioral validation. Use a fresh read-only
+  reviewer subagent for plan review before lock and promotion. Use another
+  independent reviewer subagent for implementation review before Outcome.
+  Give each reviewer a self-contained packet without prior verdicts or
+  coordinator history. Fix confirmed findings, rerun checks and obtain a
+  fresh review. Record any unavailable reviewer explicitly at handoff.
   Finish each implementation with focused and repository checks, assessed
   verification, independent review and Outcome. Archive this epic after all
   children land and update its pointers to the promoted paths.

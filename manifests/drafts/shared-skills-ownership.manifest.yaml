@@ -28,6 +28,11 @@ description: |
   participating tool manifest with the layout version. If the shared record
   disappears, fail closed instead of falling back to legacy pruning.
 
+  Cross-check participating tool manifests against trusted per-tool path
+  and role allowlists and the shared record before any legacy cleanup.
+  Reject injected root.distributable paths into skills or custom content,
+  forged ownership and missing or inconsistent layout markers.
+
   Preflight every selected tool together. Reject malformed or future records,
   duplicate paths, impossible owners, non-allowlisted entries, path traversal,
   symlink ancestors and switched targets. Recheck identity and content before
@@ -72,7 +77,9 @@ files:
         type: Path
       returns: None
       description: Verify unchanged project and external sentinel for traversal, forged entries,
-        invalid version, redirected links and malformed owner lists.
+        invalid version, redirected links and malformed owner lists. Tamper separately with
+        each tool manifest, including an injected root.distributable skill path, and assert
+        surviving owners and custom files remain intact in preview and apply.
     - kind: test_function
       name: test_rollback_shared_uninstall
       args:
