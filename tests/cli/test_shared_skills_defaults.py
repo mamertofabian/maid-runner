@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import _shared_project
 from _shared_project import _BODY, _RECORD, _ROOTS, _snapshot, _read, _write
 from _shared_wheel import _sources, _wheel
 from maid_runner.cli.commands._main import main
@@ -128,11 +129,10 @@ def test_legacy_missing_hook_cannot_migrate(tmp_path: Path) -> None:
 
 def test_copy_fallback_respects_discovery_filters(tmp_path: Path) -> None:
     import errno
-    from unittest.mock import patch
 
     with (
         pytest.MonkeyPatch.context() as mp,
-        patch("os.symlink", side_effect=OSError(errno.EPERM, "unsupported")),
+        _shared_project._symlink_error(errno.EPERM),
     ):
         for legacy in (False, True):
             root = tmp_path / str(legacy)

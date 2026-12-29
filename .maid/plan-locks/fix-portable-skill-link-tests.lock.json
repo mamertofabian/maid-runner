@@ -1,0 +1,107 @@
+{
+  "manifest_path": "manifests/fix-portable-skill-link-tests.manifest.yaml",
+  "manifest_hash": "sha256-contract:31a20b5e2295dfc659154976aec397525c3d056ed28711dfe521d5b193d009bc",
+  "test_hashes": {
+    "tests/cli/test_shared_skills_defaults.py": "sha256-pyast:v2:c30464dc03aca230241ccc8798e2b1c75e4849c55798f9024179dfe5406f7485",
+    "tests/cli/test_shared_skills_install.py": "sha256-pyast:v2:ce517205930eca4c496a55f75e2d25438888074969fb23a222480583dde1f2d6"
+  },
+  "created_at": "2026-12-29T06:17:33.720088+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:adfabcd80ceee3b912c66afc70900c0d09f2ffe39d684e2bf0b46848c8ea11b8",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_defaults.py": "sha256-pyast:v2:c30464dc03aca230241ccc8798e2b1c75e4849c55798f9024179dfe5406f7485",
+        "tests/cli/test_shared_skills_install.py": "sha256-pyast:v2:ce517205930eca4c496a55f75e2d25438888074969fb23a222480583dde1f2d6"
+      },
+      "revised_at": "2026-12-29T06:17:40.690314+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-portable-skill-link-tests.manifest.yaml -> manifests/fix-portable-skill-link-tests.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T06:17:40.441546+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_shared_skills_defaults.py tests/cli/test_shared_skills_install.py --tb=short",
+        "exit_code": 1,
+        "output_tail": ".....F...F..                                                             [100%]\n=================================== FAILURES ===================================\n________________ test_copy_fallback_respects_discovery_filters _________________\ntests/cli/test_shared_skills_defaults.py:135: in test_copy_fallback_respects_discovery_filters\n    _shared_project._symlink_error(errno.EPERM),\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module '_shared_project' has no attribute '_symlink_error'\n__________________________ test_fallback_and_upgrade ___________________________\ntests/cli/test_shared_skills_install.py:120: in test_fallback_and_upgrade\n    with _shared_project._symlink_error(errno.EIO):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module '_shared_project' has no attribute '_symlink_error'\n=========================== short test summary info ============================\nFAILED tests/cli/test_shared_skills_defaults.py::test_copy_fallback_respects_discovery_filters\nFAILED tests/cli/test_shared_skills_install.py::test_fallback_and_upgrade - A...\n2 failed, 10 passed in 6.50s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "shared-skills-defaults",
+      "path": "tests/cli/test_shared_skills_defaults.py",
+      "predecessor_hash": "sha256-pyast:v2:e45d10c408275b1fa96687d2f20cb34983fa340ec9ede254bbf50b673a55dae2",
+      "replacement_hash": "sha256-pyast:v2:c30464dc03aca230241ccc8798e2b1c75e4849c55798f9024179dfe5406f7485"
+    },
+    {
+      "owner": "shared-skills-install",
+      "path": "tests/cli/test_shared_skills_install.py",
+      "predecessor_hash": "sha256-pyast:v2:abb168b0c29d6321834337709949b16c700587bdffdd8a6e015da4a64bb0a725",
+      "replacement_hash": "sha256-pyast:v2:ce517205930eca4c496a55f75e2d25438888074969fb23a222480583dde1f2d6"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [],
+    "files": {
+      "create": [],
+      "edit": [],
+      "read": [],
+      "scope": [
+        "tests/cli/_shared_project.py",
+        "tests/cli/test_shared_skills_defaults.py",
+        "tests/cli/test_shared_skills_install.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "scope": [
+        {
+          "path": "tests/cli/test_shared_skills_defaults.py",
+          "reason": "Exercise discovery conflicts with portable permission failure injection."
+        },
+        {
+          "path": "tests/cli/test_shared_skills_install.py",
+          "reason": "Keep I/O errors distinct from unavailable link privileges."
+        },
+        {
+          "path": "tests/cli/_shared_project.py",
+          "reason": "Provide a private scoped link failure helper for both suites."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "shared-skills-defaults",
+        "path": "tests/cli/test_shared_skills_defaults.py"
+      },
+      {
+        "owner": "shared-skills-install",
+        "path": "tests/cli/test_shared_skills_install.py"
+      }
+    ],
+    "test_files": [
+      "tests/cli/test_shared_skills_defaults.py",
+      "tests/cli/test_shared_skills_install.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_shared_skills_defaults.py tests/cli/test_shared_skills_install.py --tb=short"
+    ],
+    "acceptance_commands": []
+  }
+}

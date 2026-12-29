@@ -1,0 +1,91 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Exercise shared skill link failures consistently on Python 3.10 through 3.12
+type: fix
+created: '2026-12-29T06:17:40Z'
+description: |
+  PR 171 reproduced two failures on Python 3.10 because pathlib can retain
+  its own reference to os.symlink. Inject errors at Path.symlink_to in one
+  private context manager in the shared project test helpers. Use it for
+  generic I/O failure, permission fallback, and discovery during fresh init
+  and migration. Preserve all existing CLI calls, assertions, and test
+  signatures. Leave production and package metadata unchanged.
+  Before implementation the updated tests should fail at the missing shared
+  helper. The original two fallback failures were also reproduced on 3.10.
+temptations:
+- risk: Skipping 3.10 masks loss of fallback coverage.
+  instead: Run both complete files on all three CI versions.
+- risk: Simulating installer results bypasses the fallback decision.
+  instead: Raise OSError only at the filesystem link operation.
+replaces_test_pins:
+- owner: shared-skills-defaults
+  path: tests/cli/test_shared_skills_defaults.py
+- owner: shared-skills-install
+  path: tests/cli/test_shared_skills_install.py
+files:
+  scope:
+  - path: tests/cli/test_shared_skills_defaults.py
+    reason: Exercise discovery conflicts with portable permission failure injection.
+  - path: tests/cli/test_shared_skills_install.py
+    reason: Keep I/O errors distinct from unavailable link privileges.
+  - path: tests/cli/_shared_project.py
+    reason: Provide a private scoped link failure helper for both suites.
+validate:
+- uv run python -m pytest -q tests/cli/test_shared_skills_defaults.py tests/cli/test_shared_skills_install.py --tb=short
+outcome:
+  status: completed
+  summary: Reproduced both Python 3.10 fallback test failures and switched both suites to a shared
+    Path.symlink_to error injection helper. Production files remain unchanged.
+  lessons:
+  - lesson_type: integration-compatibility
+    summary: Patch the pathlib operation the installer calls. Python 3.10 can cache os.symlink before
+      a test patches it.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: The reviewer confirmed that the helper exercises the actual link boundary and preserves
+      all assertions. No findings.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_shared_skills_defaults.py
+    - tests/cli/test_shared_skills_install.py
+    - --tb=short
+    status: passed
+    summary: All 12 tests passed on Linux under Python 3.10.22, 3.11.18 and 3.12.16.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 406 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 343 of 344 commands passed. Three pre-existing process cleanup timeout failures remained.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - handoff
+    - --manifest-dir
+    - manifests
+    - --since
+    - 436473c4
+    status: passed
+    summary: All nine stages passed with one existing CJS validator advisory.

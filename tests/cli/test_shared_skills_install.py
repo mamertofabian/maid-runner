@@ -9,6 +9,7 @@ from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
+import _shared_project
 from _shared_project import _BODY, _RECORD, _ROOTS, _read, _snapshot, _write
 from maid_runner.cli.commands._main import main
 from maid_runner.instruction_payload import INSTRUCTION_PAYLOAD_VERSION
@@ -116,10 +117,10 @@ def test_fallback_and_upgrade(tmp_path: Path) -> None:
     args = ("--shared-skills", "--tool", "claude")
     preview = _run(tmp_path, *args, "--dry-run").lower()
     assert "link" in preview and "cop" in preview and not list(tmp_path.iterdir())
-    with patch("os.symlink", side_effect=OSError(errno.EIO, "io")):
+    with _shared_project._symlink_error(errno.EIO):
         _run(tmp_path, *args, ok=False)
     assert not list(tmp_path.iterdir())
-    with patch("os.symlink", side_effect=OSError(errno.EPERM, "unsupported")):
+    with _shared_project._symlink_error(errno.EPERM):
         assert "cop" in _run(tmp_path, *args).lower()
     copy = tmp_path / ".claude/skills/maid-planner/SKILL.md"
     assert (

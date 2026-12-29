@@ -1,11 +1,19 @@
 import json
 import os
 from pathlib import Path
+from unittest.mock import patch
 
 _PACKAGE = Path(__file__).resolve().parents[2] / "maid_runner"
 _ROOTS = {"claude": ".claude", "codex": ".codex", "antigravity": ".agents"}
 _RECORD = Path(".maid/installation.json")
 _BODY = Path(".agents/skills/maid-planner/SKILL.md")
+
+
+def _symlink_error(code: int):
+    # Python 3.10's pathlib can retain its own reference to os.symlink.
+    return patch.object(
+        Path, "symlink_to", side_effect=OSError(code, os.strerror(code))
+    )
 
 
 def _write(path: Path, data):
