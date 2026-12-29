@@ -15,6 +15,7 @@ Usage:
 
 import json
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -573,6 +574,92 @@ def sync_init_workflow_payloads() -> None:
     print(f"✓ Synced {copied} init workflow payload files")
 
 
+_CODEX_REVIEWER_BLOCK = """- prefer `agent_type=explorer`
+- use a fresh agent with `fork_context=false`; never set `fork_context=true` for
+  an independent reviewer
+- leave the model unset unless the user or local project instructions require a
+  specific model
+- pass the review packet explicitly
+- instruct the subagent not to edit files and not to spawn further subagents
+- wait for the subagent verdict before final handoff
+- close the subagent thread after consuming the verdict"""
+
+
+def sync_shared_skills() -> None:
+    """Build the portable project skills only from verified release sources."""
+    project = _project_root()
+    package = project / "maid_runner"
+    dest = package / "shared_skills"
+    tools = ("claude", "codex", "antigravity")
+    names = CODEX_DISTRIBUTABLE_SKILLS
+    declared = json.loads((project / ".claude/manifest.json").read_text())
+    if sorted(declared["skills"]["distributable"]) != sorted(names):
+        raise ValueError("Divergent source project skill list")
+    for tool in tools:
+        manifest = json.loads((package / tool / "manifest.json").read_text())
+        if sorted(manifest["skills"]["distributable"]) != sorted(names):
+            raise ValueError(f"Divergent {tool} project skill list")
+
+    blocks = dict(
+        zip(
+            tools,
+            (
+                _CLAUDE_REVIEWER_SUBAGENT_BLOCK,
+                _CODEX_REVIEWER_BLOCK,
+                _ANTIGRAVITY_REVIEWER_SUBAGENT_BLOCK,
+            ),
+        )
+    )
+    files: dict[Path, bytes] = {}
+    for name in names:
+        body = Path(name) / "SKILL.md"
+        sidecar = Path(name) / "agents/openai.yaml"
+        files[sidecar] = (project / ".codex/skills" / sidecar).read_bytes()
+        if not files[sidecar].strip():
+            raise ValueError(f"Empty {sidecar}")
+        source = (project / ".claude/skills" / body).read_bytes()
+        if not source.strip():
+            raise ValueError(f"Empty {body}")
+        review = name == "maid-implementation-review"
+        crlf = b"\r\n" in source
+        if review:
+            source = source.replace(b"\r\n", b"\n")
+        if review and source.count(_CLAUDE_REVIEWER_SUBAGENT_BLOCK.encode()) != 1:
+            raise ValueError("Expected exactly one reviewer block")
+        for tool, block in blocks.items():
+            expected = source
+            if review:
+                expected = source.replace(
+                    _CLAUDE_REVIEWER_SUBAGENT_BLOCK.encode(), block.encode()
+                )
+                files[Path(name) / f"references/{tool}.md"] = (block + "\n").encode()
+            actual = (package / tool / "skills" / body).read_bytes()
+            if review:
+                actual = actual.replace(b"\r\n", b"\n")
+            if actual != expected:
+                raise ValueError(f"Unexpected skill drift in {tool}/{body}")
+        if review:
+            selection = (
+                "Load only the reference for the active runtime and follow its instructions.\n"
+                "Claude Code (claude loads `references/claude.md`), "
+                "codex loads `references/codex.md`, and "
+                "antigravity loads `references/antigravity.md`.\n"
+                "Unknown runtimes must never guess another tool's API. "
+                "Use an equivalent isolated reviewer if supported."
+            )
+            source = source.replace(
+                _CLAUDE_REVIEWER_SUBAGENT_BLOCK.encode(), selection.encode()
+            )
+            if crlf:
+                source = source.replace(b"\n", b"\r\n")
+        files[body] = source
+
+    _replace_directory(dest)
+    for relative, data in files.items():
+        (dest / relative).parent.mkdir(parents=True, exist_ok=True)
+        (dest / relative).write_bytes(data)
+
+
 def main() -> None:
     """Main entry point - orchestrate the full sync process."""
     print("=" * 60)
@@ -592,6 +679,12 @@ def main() -> None:
     sync_antigravity_payload()
     sync_user_skills()
     sync_init_workflow_payloads()
+    if "--require-shared" in sys.argv or all(
+        (Path(tool) / "skills" / name / "SKILL.md").is_file()
+        for tool in (".claude", ".codex")
+        for name in CODEX_DISTRIBUTABLE_SKILLS
+    ):
+        sync_shared_skills()
 
     print()
     print("=" * 60)

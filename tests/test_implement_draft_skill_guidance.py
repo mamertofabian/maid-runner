@@ -149,7 +149,7 @@ def test_init_guidance_names_implement_draft_for_draft_resume(
     )
     assert resume in (tmp_path / "AGENTS.md").read_text()
     assert resume in (tmp_path / "CLAUDE.md").read_text()
-    assert (tmp_path / ".codex" / "skills" / SKILL_NAME / "SKILL.md").exists()
+    assert (tmp_path / ".agents" / "skills" / SKILL_NAME / "SKILL.md").exists()
     assert (tmp_path / ".claude" / "skills" / SKILL_NAME / "SKILL.md").exists()
 
 

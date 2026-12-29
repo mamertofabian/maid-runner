@@ -183,7 +183,7 @@ def test_codex_init_installs_auditor_insights_skill(
     exit_code = main(["init", "--tool", "codex"])
 
     assert exit_code == 0
-    skills_dir = tmp_path / ".codex" / "skills"
+    skills_dir = tmp_path / ".agents" / "skills"
     installed = sorted(path.name for path in skills_dir.iterdir())
     assert installed == sorted(CODEX_DISTRIBUTABLE_SKILLS)
     assert AUDITOR_ANCHOR in (skills_dir / "maid-auditor" / "SKILL.md").read_text()

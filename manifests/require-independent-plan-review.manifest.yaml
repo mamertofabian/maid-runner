@@ -1,0 +1,252 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Require independent reviewer subagents for MAID planning handoffs and plan reviews
+type: feature
+created: '2026-12-29T04:21:10Z'
+metadata:
+  tags: [agent-skills, plan-review, planning, subagents]
+description: |
+  Planning inventory. Tests, red evidence, behavioral validation, approval,
+  lock and promotion remain pending. This change governs distributed skill
+  instructions. It introduces no CLI enforcement or public Python API.
+
+  Today maid-planner permits a Phase 3 handoff after adversarial self-review.
+  Direct maid-plan-review also permits the author to decide the verdict.
+  Make the requirement explicit in both skills so a consuming repository
+  need not repeat it in AGENTS.md. Apply it to single-agent planning too.
+  Keep both skill bodies portable and identical across the three tools.
+
+  In maid-planner retain self-review as preparation. Before presenting any
+  epic or draft inventory, including early handoff, delegate to maid-plan-review
+  in inventory mode. One packet may cover an epic and its full child set.
+  Before presenting an implementation-ready plan or locking it, require a
+  separate review of the hardened contract with tests, intended red failure
+  and passing behavioral validation. Prior inventory approval and user
+  preapproval cannot satisfy this check. Do not change user approval rules.
+
+  In maid-plan-review make the coordinator responsible for spawning a fresh
+  read-only reviewer even on direct invocation. A planner uses this same
+  coordinator path once per review round. An explicitly assigned reviewer
+  applies the checklist locally, edits nothing, spawns no further agents and
+  returns a verdict scoped to inventory or implementation readiness. Keep
+  the existing Approved, Needs revision and Rejected vocabulary. Inventory
+  approval never authorizes promotion. Missing planned tests are acceptable
+  for inventory only. Do not ask a read-only reviewer to create evidence.
+
+  Specify runtime instructions in both distributions through a common
+  maid-plan-review section. Select a fresh Codex explorer with fork_context
+  false or an equivalent isolated read-only agent, a Claude Code read-only
+  Explore agent or Antigravity research via invoke_subagent with inherited
+  model. Avoid the implementation-only reviewer persona. Inherit defaults
+  unless explicitly overridden. Wait for the verdict and release the reviewer
+  when supported. Never inherit the coordinator transcript.
+
+  Pass the review mode, goal, constraints, baseline, complete current diff,
+  changed paths including new files, full proposed contracts and file and
+  artifact scope, applicable tests and commands, factual validation results,
+  expected or observed red evidence, limitations and relevant recall lessons.
+  Omit desired verdicts, previous reviews and coordinator follow-up notes.
+  For standalone unchanged plans include the complete plan and state that
+  there is no diff. The reviewer assesses supplied evidence and may perform
+  read-only checks. The coordinator runs commands that could write files.
+
+  Report the review mode, actual verdict and findings. Resolve valid issues,
+  rerun affected checks and submit a complete fresh packet to a new reviewer
+  after changes. Disclose unresolved disagreements and stop on nonapproval.
+  When spawning is unavailable, forbidden, explicitly disabled or fails to
+  yield a verdict, report the exact limitation and pending independent review.
+  A local critique may be advisory only. Never claim approval, complete the
+  reviewed handoff, lock or promote on a missing verdict. Preserve any
+  explicit user instruction to skip delegation without implying it ran.
+
+  Follow the isolated sync lessons from 047-06 and 066-03. Check both source
+  trees, then sync a temporary workspace and compare all generated bodies.
+  Refresh tracked payloads and bump INSTRUCTION_PAYLOAD_VERSION so existing
+  installations detect the change. Leave user-level onboarding, unrelated
+  skills, implementation review and installer layout unchanged. The recalled
+  user-level copy concern does not apply to these two project skills.
+
+  At hardening rerun maid plan dependents tests/integration/test_release_2_30_1.py
+  and reconcile both owner/path pairs with the then-current locks. This is a
+  value change to an existing str constant. Keep its identity and type.
+  Transfer only the changed test pins. Preserve historical locks, sibling
+  tests and validation commands. If another task has advanced the stamp,
+  refresh the baseline and minimum below before lock.
+
+  In test_init_detects_outdated_supersession_guidance preserve the original
+  2026.09.18.1 stale case and current checks across all three tools. Also
+  inject 2026.12.21.1 and require stale JSON and exit 1. Replace the frozen
+  equality with a four-component numeric floor of 2026.12.29.1 so later
+  payloads remain valid. Require fresh red from this file on the old stamp
+  and a direct INSTRUCTION_PAYLOAD_VERSION assertion in the focused test.
+
+  Expected red: present handoff instructions allow stopping after self-review
+  and the current plan-review coordinator has no independent delegation gate.
+  Confirm those omissions on otherwise successful sync before implementation.
+temptations:
+- risk: Requiring a reviewer only at Phase 7 leaves the early handoff bypass open.
+  instead: Exercise inventory handoff, full planning and direct review separately.
+- risk: A reviewer following the same skill recursively spawns another reviewer.
+  instead: Separate coordinator duties from the explicitly assigned reviewer role.
+- risk: A missing reviewer or an inventory verdict gets treated as approval to lock.
+  instead: Require a returned approval for the current mode and current contract.
+- risk: Keyword checks pass even when an old self-review exit remains.
+  instead: Assert the ordered instructions and reject contradictory fallback language in each affected section.
+replaces_test_pins:
+- owner: bump-version-2.30.1
+  path: tests/integration/test_release_2_30_1.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/integration/test_release_2_30_1.py
+files:
+  edit:
+  - path: maid_runner/instruction_payload.py
+    artifacts:
+    - kind: attribute
+      name: INSTRUCTION_PAYLOAD_VERSION
+      type: str
+      description: Identify the independent plan review payload with a new version at least 2026.12.29.1.
+  - path: tests/integration/test_release_2_30_1.py
+    artifacts:
+    - kind: test_function
+      name: test_init_detects_outdated_supersession_guidance
+      args: []
+      returns: None
+      description: Keep the release checks and verify the previous plan guidance is stale for all three tools.
+  create:
+  - path: tests/test_independent_plan_review_guidance.py
+    artifacts:
+    - kind: test_function
+      name: test_planner_requires_review_before_both_handoffs
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Verify Phase 3 inventory review before handoff and hardened review before approval and lock, including preapproval and the inventory evidence boundary.
+    - kind: test_function
+      name: test_direct_review_delegates_without_recursion
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Check the direct coordinator path, each runtime's isolation instructions, verdict-neutral packet contents, reviewer-only role, wait and cleanup duties.
+    - kind: test_function
+      name: test_missing_or_stale_plan_review_cannot_approve
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Assert both skills preserve the gate on disabled or unavailable delegation, missing verdict, unresolved findings and a changed contract requiring fresh review.
+    - kind: test_function
+      name: test_plan_review_guidance_reaches_project_payloads
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Run real isolated sync and compare both skills across Claude, Codex and Antigravity against tracked sources and tracked outputs. Verify an older instruction stamp is stale via maid init --check.
+  scope:
+  - path: .claude/skills/maid-planner/SKILL.md
+    reason: Require independent review in early handoff and full planning.
+  - path: .codex/skills/maid-planner/SKILL.md
+    reason: Keep Codex planning duties identical.
+  - path: .claude/skills/maid-plan-review/SKILL.md
+    reason: Define coordination, isolated reviewer duties and evidence boundaries.
+  - path: .codex/skills/maid-plan-review/SKILL.md
+    reason: Keep direct Codex review behavior identical.
+  - path: maid_runner/codex/skills/maid-planner/SKILL.md
+    reason: Refresh the tracked Codex planning payload via sync.
+  - path: maid_runner/codex/skills/maid-plan-review/SKILL.md
+    reason: Refresh the tracked Codex review payload via sync.
+  - path: maid_runner/antigravity/skills/maid-planner/SKILL.md
+    reason: Refresh the tracked Antigravity planning payload via sync.
+  - path: maid_runner/antigravity/skills/maid-plan-review/SKILL.md
+    reason: Refresh the tracked Antigravity review payload via sync.
+  - path: docs/agent-skills.md
+    reason: Document independent review in both modes and blocked review handling.
+  read:
+  - manifests/bump-version-2.30.1.manifest.yaml
+  - manifests/snapshot-cli-commands--main-2.manifest.yaml
+  - scripts/sync_claude_files.py
+  - .codex/skills/maid-implement-draft/SKILL.md
+  - .codex/skills/maid-implementation-review/SKILL.md
+  - docs/draft-manifest-workflow.md
+  - docs/manifest-outcome-records.md
+validate:
+- uv run python -m pytest tests/test_independent_plan_review_guidance.py -q
+- uv run python -m pytest tests/integration/test_release_2_30_1.py -q
+outcome:
+  status: completed
+  summary: Both planning skills require a fresh reviewer for draft handoffs and hardened plans. The
+    generated Claude, Codex and Antigravity skills share one procedure and tell reviewer agents to
+    avoid recursive delegation.
+  lessons:
+  - lesson_type: review-independence
+    summary: Test the decision point in each skill. A keyword anywhere in the document cannot establish
+      that delegation is mandatory.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Plan review caught wording that would have accepted optional delegation. Tests now check
+      the required action at each handoff. The synced skill checks cover role separation and stale
+      payload detection.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/test_independent_plan_review_guidance.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/integration/test_release_2_30_1.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 403 active manifests passed. Another 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 342 of 343 commands passed. Three process cleanup timeout failures reproduced independently
+      at baseline 15ce45fd.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 15ce45fd
+    status: passed
+    summary: All eleven assessed stages passed. The CJS resolver lacks a validator and produced an
+      advisory E307.

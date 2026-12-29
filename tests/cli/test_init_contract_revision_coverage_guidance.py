@@ -54,12 +54,12 @@ def test_codex_init_guides_pre_durable_revision_and_touched_file_coverage(
 
     _assert_installed_guidance(
         (tmp_path / "AGENTS.md").read_text(encoding="utf-8"),
-        (tmp_path / ".codex/skills/maid-evolver/SKILL.md").read_text(encoding="utf-8"),
+        (tmp_path / ".agents/skills/maid-evolver/SKILL.md").read_text(encoding="utf-8"),
         (tmp_path / "docs/draft-manifest-workflow.md").read_text(encoding="utf-8"),
-        (tmp_path / ".codex/skills/maid-planner/SKILL.md").read_text(encoding="utf-8"),
+        (tmp_path / ".agents/skills/maid-planner/SKILL.md").read_text(encoding="utf-8"),
     )
     agent_prompt = (
-        tmp_path / ".codex/skills/maid-evolver/agents/openai.yaml"
+        tmp_path / ".agents/skills/maid-evolver/agents/openai.yaml"
     ).read_text(encoding="utf-8")
     assert "unmerged" in agent_prompt
     assert "maid plan revise" in agent_prompt

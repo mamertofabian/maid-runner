@@ -212,7 +212,11 @@ def _strict_validation_test_environment(
         with _strict_validation_process_lock:
             _strict_validation_process_depth += 1
     try:
-        yield
+        if process_wide:
+            yield
+        else:
+            with _darwin_worker_scope():
+                yield
     finally:
         if enabled and process_wide:
             with _strict_validation_process_lock:
@@ -229,6 +233,240 @@ def _inherited_strict_validation() -> bool:
 
 def _strict_validation_test_active() -> bool:
     return _inherited_strict_validation()
+
+
+_DARWIN_SANDBOX = (
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "(version 1)(allow default)(deny process-fork (with send-signal SIGKILL))",
+)
+# Only the main thread receives process signals. Share pending cancellation
+# with its workers until the enclosing pool has joined.
+_darwin_scope_active = False
+_darwin_cancelled: int | None = None
+
+
+@contextmanager
+def _darwin_worker_scope() -> Iterator[None]:
+    global _darwin_scope_active, _darwin_cancelled
+    if (
+        sys.platform != "darwin"
+        or threading.current_thread() is not threading.main_thread()
+        or _darwin_scope_active
+    ):
+        yield
+        return
+
+    previous = {}
+
+    def cancel(signum, frame):
+        # Raising here can interrupt Popen between spawning the child and
+        # returning the handle. Let the owner reap before propagating.
+        global _darwin_cancelled
+        _darwin_cancelled = signum
+
+    try:
+        _darwin_scope_active = True
+        for sig, default in (
+            (signal.SIGINT, signal.default_int_handler),
+            (signal.SIGTERM, signal.SIG_DFL),
+        ):
+            if signal.getsignal(sig) == default:
+                previous[sig] = signal.signal(sig, cancel)
+        yield
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+        _darwin_scope_active = False
+        pending = _darwin_cancelled
+        _darwin_cancelled = None
+        if pending == signal.SIGTERM:
+            raise SystemExit(128 + pending)
+        if pending == signal.SIGINT:
+            raise KeyboardInterrupt
+
+
+def _sandbox_process(
+    argv: tuple[str, ...],
+    *,
+    cwd: str,
+    env: dict[str, str],
+    timeout: float,
+    pass_fds: tuple[int, ...] = (),
+) -> subprocess.CompletedProcess[str]:
+    if _darwin_cancelled:
+        raise RuntimeError("batch cancelled")
+    # Keep ownership in MAID even during interpreter startup or execv.
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(
+        argv,
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        pass_fds=pass_fds,
+    ) as proc:
+        try:
+            while not _darwin_cancelled:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise subprocess.TimeoutExpired(argv, timeout)
+                try:
+                    stdout, stderr = proc.communicate(timeout=min(remaining, 0.1))
+                except subprocess.TimeoutExpired:
+                    continue
+                return subprocess.CompletedProcess(
+                    argv, proc.returncode, stdout, stderr
+                )
+            raise RuntimeError("batch cancelled")
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
+
+_DARWIN_BOOTSTRAP = r"""
+import os, runpy, sys
+import pytest
+
+status_fd = int(sys.argv[1])
+os.set_inheritable(status_fd, False)
+module = sys.argv[2]
+sys.argv = sys.argv[2:]
+
+# Observe pytest itself without changing the caller's plugin environment.
+# Interpreter and plugin startup failures can also return exit 1.
+class Outcomes:
+    failed = False
+
+    def pytest_runtest_logreport(self, report):
+        if report.failed:
+            self.failed = True
+
+outcomes = Outcomes()
+original_main = pytest.main
+original_console = pytest.console_main
+
+def observed_main(args=None, plugins=None):
+    pytest.main = original_main
+    pytest.console_main = original_console
+    status = original_main(args, plugins=[outcomes, *(plugins or ())])
+    if status == pytest.ExitCode.OK:
+        os.write(status_fd, b"pass")
+    elif status == pytest.ExitCode.TESTS_FAILED and outcomes.failed:
+        os.write(status_fd, b"failed")
+    return status
+
+if module == "coverage":
+    # The generated runner calls main, while coverage run -m pytest uses console_main.
+    pytest.main = pytest.console_main = observed_main
+    runpy.run_module("coverage", run_name="__main__", alter_sys=True)
+else:
+    sys.exit(observed_main(sys.argv[1:]))
+"""
+
+
+def _check_darwin_sandbox() -> None:
+    """Reject policy parse errors, catchable denials and death before startup."""
+    for action, expected in (
+        ("pass", 0),
+        ("if os.fork() == 0: os._exit(0)\nos.wait()", -signal.SIGKILL),
+        (
+            "os.waitpid(os.posix_spawn('/usr/bin/true', ['true'], {}), 0)",
+            -signal.SIGKILL,
+        ),
+    ):
+        probe = _sandbox_process(
+            (
+                *_DARWIN_SANDBOX,
+                sys.executable,
+                "-IS",
+                "-c",
+                "import os\nprint('ready', flush=True)\n" + action,
+            ),
+            cwd="/",
+            env={},
+            timeout=5,
+        )
+        if probe.returncode != expected or probe.stdout != "ready\n":
+            raise RuntimeError("could not verify process-fork SIGKILL enforcement")
+
+
+@_darwin_worker_scope()
+def _run_darwin_evidence(
+    command: tuple[str, ...],
+    *,
+    cwd: Union[str, Path],
+    timeout: int,
+    manifest_slug: str,
+    stream: TestStream,
+    env: dict[str, str],
+    start: float,
+) -> TestRunResult:
+    """A single sandboxed process lets MAID reap the entire workload."""
+    import shutil
+
+    result = TestRunResult(
+        manifest_slug=manifest_slug,
+        command=command,
+        exit_code=-2,
+        stdout="",
+        stderr="",
+        duration_ms=0,
+        stream=stream,
+    )
+    try:
+        if len(command) < 3 or command[1:3] not in (
+            ("-m", "pytest"),
+            ("-m", "coverage"),
+        ):
+            raise RuntimeError("use direct python -m pytest without wrappers")
+        executable = shutil.which(command[0], path=env.get("PATH", os.defpath))
+        if (
+            not executable
+            or not os.path.isabs(executable)
+            or not os.path.samefile(executable, sys.executable)
+        ):
+            raise RuntimeError(
+                "use the MAID Python interpreter for single-process pytest"
+            )
+        _check_darwin_sandbox()
+        # Never mix worker status with pytest output. Python startup and
+        # atexit handlers may write diagnostics before or after pytest runs.
+        with tempfile.TemporaryFile() as status:
+            worker = _sandbox_process(
+                (
+                    *_DARWIN_SANDBOX,
+                    executable,
+                    "-c",
+                    _DARWIN_BOOTSTRAP,
+                    str(status.fileno()),
+                    *command[2:],
+                ),
+                cwd=str(cwd),
+                env=env,
+                timeout=timeout,
+                pass_fds=(status.fileno(),),
+            )
+            status.seek(0)
+            proof = status.read(7)
+        result.stdout = worker.stdout
+        result.stderr = worker.stderr
+        if worker.returncode < 0:
+            result.stderr += "\nmacOS sandbox worker did not complete. Use single-process pytest without subprocesses."
+        elif (worker.returncode, proof) not in ((0, b"pass"), (1, b"failed")):
+            raise RuntimeError(
+                f"worker startup or pytest infrastructure failure (exit {worker.returncode}): {worker.stderr}"
+            )
+        result.exit_code = worker.returncode
+    except subprocess.TimeoutExpired:
+        result.exit_code = -1
+        result.stderr = f"macOS sandbox command timed out after {timeout}s"
+    except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as exc:
+        result.stderr = f"macOS sandbox could not establish descendant ownership: {exc}"
+    result.duration_ms = (time.monotonic() - start) * 1000
+    return result
 
 
 def _run_test_command(
@@ -248,6 +486,16 @@ def _run_test_command(
     if environment_overrides:
         env.update(environment_overrides)
     start = time.monotonic()
+    if require_descendant_ownership and sys.platform == "darwin":
+        return _run_darwin_evidence(
+            command,
+            cwd=cwd,
+            timeout=timeout,
+            manifest_slug=manifest_slug,
+            stream=stream,
+            env=env,
+            start=start,
+        )
     if not _descendant_ownership_supported():
         if require_descendant_ownership:
             return TestRunResult(

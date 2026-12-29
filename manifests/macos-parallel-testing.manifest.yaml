@@ -1,0 +1,119 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Schedule independent pytest commands and strict evidence workers concurrently on macOS
+type: feature
+created: '2026-12-24T07:41:17Z'
+description: |
+  Enable test_execution.macos_parallel as a boolean opt-in on Darwin. Default
+  command, exact fallback and knockout jobs to available CPUs capped by
+  max_processes (default ceiling eight). Respect explicit stage settings,
+  serial defaults and other platforms. Keep compatible pytest commands separate
+  for parallel maid test after normal deduplication. Preserve fail-fast behavior.
+  Keep strict workers single process. Avoid automatic xdist injection on Darwin.
+  Replace Linux inotify there with portable snapshot comparisons. Escalate
+  material changes and observation errors to deterministic serial replay.
+  Use previous successful batch durations as advisory scheduling hints for
+  unchanged inputs. Verify ordered results against serial runs and provide
+  an opt-in 1/2/4/8-worker coverage benchmark.
+temptations:
+- risk: Splitting one pytest invocation can change fixture lifetimes.
+  instead: Keep declared invocations atomic and distribute independent commands.
+- risk: A passing report can hide serial replay.
+  instead: Check isolation counts and actual overlap along with coverage findings.
+files:
+  edit:
+  - path: maid_runner/core/config.py
+    artifacts:
+    - kind: function
+      name: load_config
+      args:
+      - {name: project_root, type: 'Union[str, Path]'}
+      returns: MaidConfig
+    - kind: attribute
+      name: macos_parallel
+      of: TestExecutionConfig
+      type: bool
+  - path: maid_runner/core/_artifact_coverage_fallback_worker.py
+    artifacts:
+    - kind: function
+      name: run_isolated_artifact_coverage_fallbacks
+      args:
+      - {name: identities, type: 'Sequence[RuntimeCommandIdentity]'}
+      - {name: project_root, type: Path}
+      - {name: target_files, type: 'Mapping[RuntimeCommandIdentity, set[str]]'}
+      - {name: snapshot_backend, type: ProjectSnapshotBackend}
+      - {name: executor, type: RuntimeCommandExecutor}
+      - {name: jobs, type: int}
+      - {name: max_processes, type: int}
+      returns: ArtifactCoverageFallbackRun
+  scope:
+  - path: maid_runner/core/test_runner.py
+    reason: Keep independent pytest commands available to the bounded scheduler.
+  - path: docs/plans/macos-parallel-testing.md
+    reason: Document configuration, measurements and limits.
+  read:
+  - tests/core/test_macos_parallel_testing.py
+  - maid_runner/core/_pytest_parallelism.py
+validate:
+- python -m pytest -q tests/core/test_macos_parallel_testing.py
+outcome:
+  status: completed
+  completed_at: '2026-12-24T07:52:18Z'
+  summary: |
+    Opt-in macOS scheduling distributes independent pytest commands across
+    bounded workers. Strict coverage uses portable snapshot comparisons and
+    duration hints. Linux with a simulated external sandbox exercised the
+    Darwin paths. The user subsequently ran the focused bundle on Darwin
+    arm64. All ten checks passed, including the native coverage benchmark.
+  lessons:
+  - lesson_type: validation-trust
+    summary: |
+      Successful coverage can hide serial replay. Check isolation counts
+      and worker overlap. Track the snapshot root mode alongside its contents.
+    tags: [macos, coverage, performance]
+    paths: [maid_runner/core/_artifact_coverage_fallback_worker.py]
+  review_notes:
+  - source: independent-implementation-review
+    severity: warning
+    summary: |
+      Added snapshot root permission tracking after review. A temporary
+      chmod probe confirmed serial replay on a root-only change.
+  - source: independent-implementation-review
+    severity: ready
+    summary: |
+      No blockers. Native timings were pending at review. An additional
+      two-command rendezvous confirmed ordinary test overlap on simulated
+      Darwin. The permanent ordinary test checks command separation only.
+  validation:
+  - command: [uv, run, maid, validate]
+    status: passed
+    summary: All 397 active contracts passed. Behavioral and implementation checks passed.
+  - command: [uv, run, maid, test, --manifest, manifests/macos-parallel-testing.manifest.yaml]
+    status: passed
+    summary: One command passed. Red evidence was recaptured after correcting fixture inventory.
+  - command: [sh, check.sh]
+    status: passed
+    summary: |
+      Extracted test bundle on Linux ARM64 with simulated Darwin launcher.
+      All ten checks passed. Eight commands took 2.815, 2.857, 1.547 and
+      1.510 seconds with 1, 2, 4 and 8 workers in a single idle run.
+  - command: [sh, check.sh]
+    status: passed
+    summary: |
+      User-reported native Darwin arm64 bundle run. All ten checks passed in
+      12.89 seconds. Eight independent coverage commands took 2.209, 2.908,
+      1.651 and 1.136 seconds with 1, 2, 4 and 8 workers respectively.
+      Parallel results matched serial findings with zero serial replays.
+  - command: [uv, run, maid, test]
+    status: failed
+    summary: |
+      Before the root mode adjustment 342 of 343 commands passed. All three
+      Linux timeout cleanup failures reproduced on a c228241a archive.
+      This kernel lacks the proc task children file.
+  - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, c228241a]
+    status: passed
+    summary: All 11 assessed stages passed. E307 disclosed missing JavaScript validator support.

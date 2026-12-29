@@ -1,0 +1,162 @@
+{
+  "manifest_path": "manifests/shared-skills-migration.manifest.yaml",
+  "manifest_hash": "sha256-contract:a278a22902d16def2bffe1703b2837465d5d216029813fb0590fdb9251aefb9b",
+  "test_hashes": {
+    "tests/cli/test_shared_skills_migration.py": "sha256-pyast:v2:cc78bee529ff73372e5f8965501a30e768313e4118787e5cbaf93ae717a4a7c8"
+  },
+  "created_at": "2026-12-29T04:35:57.445958+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:ffe667aba42a7ecd564c7e4f0d5ea22cbf733a400195d22b809fd0579f0d69d6",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_migration.py": "sha256-pyast:v2:cc78bee529ff73372e5f8965501a30e768313e4118787e5cbaf93ae717a4a7c8"
+      },
+      "revised_at": "2026-12-29T04:35:59.241650+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/shared-skills-migration.manifest.yaml -> manifests/shared-skills-migration.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T04:35:59.013629+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/cli/test_shared_skills_migration.py -q",
+        "exit_code": 1,
+        "output_tail": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = _NoAbbrevArgumentParser(prog='maid', usage=None, description=\"MAID Runner - Manifest-driven AI Development validator\\n...st-win path.\", formatter_class=<class 'argparse.RawDescriptionHelpFormatter'>, conflict_handler='error', add_help=True)\nstatus = 2, message = 'maid: error: unrecognized arguments: --migrate-skills\\n'\n\n    def exit(self, status=0, message=None):\n        if message:\n            self._print_message(message, _sys.stderr)\n>       _sys.exit(status)\nE       SystemExit: 2\n\n/usr/local/lib/python3.12/argparse.py:2637: SystemExit\n----------------------------- Captured stderr call -----------------------------\nusage: maid [-h] [--version] <command> ...\nmaid: error: unrecognized arguments: --migrate-skills\n=========================== short test summary info ============================\nFAILED tests/cli/test_shared_skills_migration.py::test_migrate_legacy_combinations\nFAILED tests/cli/test_shared_skills_migration.py::test_refuse_ambiguous_migration\nFAILED tests/cli/test_shared_skills_migration.py::test_restore_interrupted_migration\n3 failed in 1.34s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_shared_skills_migration.py:test_migrate_legacy_combinations",
+      "tests/cli/test_shared_skills_migration.py:test_migrate_legacy_combinations:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_migration.py:test_migrate_legacy_combinations:kind=test_function",
+      "tests/cli/test_shared_skills_migration.py:test_migrate_legacy_combinations:returns=None",
+      "tests/cli/test_shared_skills_migration.py:test_refuse_ambiguous_migration",
+      "tests/cli/test_shared_skills_migration.py:test_refuse_ambiguous_migration:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_migration.py:test_refuse_ambiguous_migration:kind=test_function",
+      "tests/cli/test_shared_skills_migration.py:test_refuse_ambiguous_migration:returns=None",
+      "tests/cli/test_shared_skills_migration.py:test_restore_interrupted_migration",
+      "tests/cli/test_shared_skills_migration.py:test_restore_interrupted_migration:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_migration.py:test_restore_interrupted_migration:kind=test_function",
+      "tests/cli/test_shared_skills_migration.py:test_restore_interrupted_migration:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_shared_skills_migration.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/antigravity/manifest.json",
+        "maid_runner/codex/manifest.json",
+        "manifests/drafts/shared-agent-skills.epic.yaml"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/_shared_skills.py",
+        "maid_runner/cli/commands/init.py",
+        "maid_runner/legacy_skill_digests.json",
+        "pyproject.toml",
+        "tests/fixtures/legacy-skills-2.30.1.zip"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_shared_skills_migration.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_migrate_legacy_combinations",
+              "description": "Exercise all seven nonempty tool subsets using baseline fixtures. Compare preview to actual operations and assert stable repeat, check and partial uninstall. Run from an installed release-mode wheel outside the checkout with no source tree on the import path. Assert packaged digest lookup, stale-to-current status and updated per-tool stamps using independent original 2.30.1 payload fixtures.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_refuse_ambiguous_migration",
+              "description": "Assert zero changes for edited review instructions, added files inside a link destination, unverified versions, missing manifests and redirected roots even with force.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_restore_interrupted_migration",
+              "description": "Fail after the first legacy removal and verify full restoration including Antigravity source bytes and original tool manifests.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/shared-agent-skills.epic.yaml",
+        "maid_runner/codex/manifest.json",
+        "maid_runner/antigravity/manifest.json"
+      ],
+      "scope": [
+        {
+          "path": "tests/fixtures/legacy-skills-2.30.1.zip",
+          "reason": "Tagged v2.30.1 sync assets with installed metadata, excluding internal Codex skills."
+        },
+        {
+          "path": "maid_runner/cli/commands/init.py",
+          "reason": "Connect the existing cmd_init entry point to the shared layout."
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Expose and validate init options."
+        },
+        {
+          "path": "maid_runner/cli/commands/_shared_skills.py",
+          "reason": "Extend private shared filesystem operations."
+        },
+        {
+          "path": "maid_runner/legacy_skill_digests.json",
+          "reason": "Bound accepted legacy bytes to verified release contents."
+        },
+        {
+          "path": "pyproject.toml",
+          "reason": "Ship the migration inventory in the wheel."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_shared_skills_migration.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/cli/test_shared_skills_migration.py -q"
+    ],
+    "acceptance_commands": []
+  }
+}

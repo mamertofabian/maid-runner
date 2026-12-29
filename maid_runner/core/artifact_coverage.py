@@ -17,6 +17,7 @@ from maid_runner.core._runtime_command_executor import (
     SubprocessRuntimeCommandExecutor,
 )
 from maid_runner.core._knockout_snapshot import ProjectSnapshotBackend
+from maid_runner.core._test_command_execution import _darwin_worker_scope
 from maid_runner.core.config import load_config
 from maid_runner.core.diagnostic_policy import no_validator_severity
 from maid_runner.core.module_paths import file_to_module_path, resolve_reexport
@@ -472,6 +473,7 @@ def run_artifact_coverage_batch(
     return reports
 
 
+@_darwin_worker_scope()
 def _run_coverage_commands_isolated(
     target_files_by_command: Mapping[tuple[str, ...], set[str]],
     command_by_pytest_args: Mapping[tuple[str, ...], tuple[str, ...]],

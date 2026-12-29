@@ -1,0 +1,186 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Install shared skills for sequential and repeated tool selections
+type: feature
+created: '2026-12-29T04:30:54Z'
+metadata:
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: shared-skills-ownership.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Introduce maid init --shared-skills as an explicit rollout path for new
+  projects. Accept repeated --tool for claude, codex and antigravity and opt
+  such batches into sharing. Normalize duplicate selections. Reject mixing
+  auto, generic, cursor or windsurf with explicit shared batches before writes.
+  Limit repeated selections to installation and targeted uninstall. Reject
+  repeated --tool with --check before mutation. A single --tool must select
+  an existing shared layout even without the rollout flag.
+  Keep ordinary single-tool legacy behavior until the defaults child. Preserve
+  cmd_init(args: argparse.Namespace) -> int for existing scalar callers.
+
+  Install one real directory per skill in .agents/skills. Codex and Antigravity
+  use it directly. Add Codex sidecars when selected. Claude uses one relative
+  directory symlink per skill under .claude/skills. If directory symlinks are
+  unsupported or privilege is unavailable, report and track managed copies.
+  Do not hide conflicts or arbitrary I/O errors behind fallback. Detect Git
+  checkouts that materialize links as plain text. Report a repair action
+  without overwriting unverified content. Preview must state when link
+  capability is unknown and show the conditional copy fallback.
+
+  Preflight managed names across project skill roots used by these tools,
+  including frontmatter aliases in unrelated directories and enabled local
+  .agents/skills.json entries with their filters. Ignore unrelated names.
+  Treat a second exposure of a managed name as a conflict unless it resolves
+  to the same owned skill within that tool. Report unresolved external paths
+  without traversing outside the project. Never rewrite user discovery config.
+
+  Bump INSTRUCTION_PAYLOAD_VERSION at this first installable rollout. Stamp
+  new installs with current metadata. Preserve legacy check status and exit
+  codes. Report a previous stamp as stale and distinguish malformed metadata
+  from a version mismatch in diagnostics. Only shared records support
+  per-file integrity checks. Never infer legacy integrity from a stamp.
+
+  Allow adding tools to a shared project without --force. Apply the union once,
+  including pre-commit setup, guidance, per-tool hooks and launcher rewrites.
+  Preserve customized .maidrc.yaml, workflow docs, manifests/drafts/README.md
+  and unrelated user text during repeat and add-tool operations. Repeating a current selection succeeds
+  without changes. Reject legacy mixtures with migration guidance. Preview
+  the same actions without writes and preserve existing JSON conventions.
+  Check actual owned files and links in --check, distinguishing stale, damaged
+  and absent integrations. Upgrade all owners together with --force, refusing
+  local conflicts and rolling back partial application.
+
+  Expected red: the explicit flag is unknown and repeated --tool currently
+  selects only the last tool. A second init currently returns 2.
+temptations:
+- risk: Calling init in a loop overwrites configuration.
+  instead: Build one preflight plan and merge all owners before writing.
+- risk: A directory-wide link shadows user skills.
+  instead: Link individual names and reject occupied unmanaged destinations.
+- risk: A current version stamp masks missing resources.
+  instead: Verify owned payload bytes, metadata and exact link targets.
+files:
+  create:
+  - path: tests/cli/test_shared_skills_install.py
+    artifacts:
+    - kind: test_function
+      name: test_install_order_independence
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Compare all six sequential orders with a single batch and duplicate selections. Count ten real bodies on link-capable systems and verify resolved Claude links after project relocation.
+    - kind: test_function
+      name: test_preview_and_add_tool
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Compare preview paths with applied changes, then repeat with a custom skill, user hooks, edited guidance, config, workflow docs and draft README. Compare full project snapshots after invalid combinations and injected mid-apply failures.
+    - kind: test_function
+      name: test_fallback_and_upgrade
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Simulate unsupported links and ordinary I/O errors separately. Verify diagnosed copies, refresh, rollback, conflict refusal and uninstall.
+    - kind: test_function
+      name: test_check_shared_inventory
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Break a link, alter a body, remove a sidecar and change versions independently. Check text, JSON, exit status and absence of phantom tools. Compare legacy 2026.12.21.1, malformed metadata and newly stamped installations.
+    - kind: test_function
+      name: test_discovery_conflicts
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Reject a different directory advertising a managed name and an enabled duplicate in skills.json before writes. Accept filtered-out and unrelated entries.
+  scope:
+  - path: maid_runner/instruction_payload.py
+    reason: Bump the distributed instruction version when shared init becomes available.
+  - path: maid_runner/cli/commands/init.py
+    reason: Connect the existing cmd_init entry point to the shared layout.
+  - path: maid_runner/cli/commands/_main.py
+    reason: Expose and validate init options.
+  - path: maid_runner/cli/commands/_shared_skills.py
+    reason: Extend private shared filesystem operations.
+  read:
+  - manifests/drafts/shared-agent-skills.epic.yaml
+  - scripts/sync_claude_files.py
+  - maid_runner/cli/commands/hook.py
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_install.py -q
+outcome:
+  status: completed
+  summary: Sequential and repeated tool selections converge on the same project files. Codex and Antigravity
+    discover canonical skills directly. Claude uses relative links or managed copies where directory
+    links are unavailable.
+  lessons:
+  - lesson_type: installation-idempotence
+    summary: Compare complete projects across all six install orders. Test permission failures separately
+      from generic filesystem errors.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Review identified missing integration checks and a risk of treating damaged shared installations
+      as legacy. Checks now cover hooks, per-tool markers and the owned reviewer file.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_shared_skills_install.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 403 active manifests passed. Another 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 342 of 343 commands passed. Three process cleanup timeout failures reproduced independently
+      at baseline 15ce45fd.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 15ce45fd
+    status: passed
+    summary: All eleven assessed stages passed. The CJS resolver lacks a validator and produced an
+      advisory E307.

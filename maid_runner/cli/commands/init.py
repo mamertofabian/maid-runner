@@ -19,6 +19,7 @@ from pathlib import Path, PurePosixPath
 import yaml
 from yaml.nodes import MappingNode, SequenceNode
 
+from maid_runner.cli.commands import _shared_skills as shared
 from maid_runner.instruction_payload import (
     INSTRUCTION_PAYLOAD_VERSION,
     instruction_payload_metadata,
@@ -101,12 +102,213 @@ class _UninstallOperation:
     expected_file_hash: str | None = None
 
 
+def _shared_integrations(tx, owners):
+    """Render owned blocks using existing merge rules in an isolated directory."""
+    root = tx.root
+    for path, prepare in (
+        (_PRE_COMMIT_CONFIG, _prepare_pre_commit_config),
+        (_GITIGNORE_PATH, _prepare_gitignore),
+    ):
+        tx.file(path)
+        _, content = prepare(root / path)
+        tx.put(path, content)
+    config = Path(".maidrc.yaml")
+    if tx.file(config) is None:
+        tx.put(config, _INIT_CONFIG_CONTENT)
+    for source, path in _INIT_WORKFLOW_PAYLOADS:
+        if tx.file(path) is None:
+            tx.put(path, _maid_runner_resource(source).read_bytes())
+
+    with tempfile.TemporaryDirectory() as folder:
+
+        def seed(path):
+            dest = Path(folder) / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            original = tx.file(path)
+            if original is not None:
+                dest.write_bytes(original)
+            return dest
+
+        guidance = {}
+        for tool in sorted(owners):
+            base = _AGENT_TARGETS[tool][0]
+            manifest = _stamp_instruction_payload_metadata(_agent_manifest(tool))
+            manifest["shared_skills"] = 1
+            tx.put(base / "manifest.json", shared._json(manifest))
+            for source, rel in _installable_payload_files(tool, manifest):
+                if rel.parts[0] in {"manifest.json", "skills"}:
+                    continue
+                path = base / rel
+                dest = seed(path)
+                if tool == "claude" and rel == Path("settings.json"):
+                    _merge_claude_settings(
+                        dest,
+                        _settings_for_project_launcher(
+                            json.loads(source.read_text()), root
+                        ),
+                    )
+                elif tool == "antigravity" and rel == Path("hooks.json"):
+                    _merge_antigravity_hooks(
+                        dest,
+                        _antigravity_hooks_for_project_launcher(
+                            json.loads(source.read_text()), root
+                        ),
+                    )
+                else:
+                    if dest.exists() and dest.read_bytes() != source.read_bytes():
+                        raise ValueError(f"Local conflict at {path}")
+                    dest.write_bytes(source.read_bytes())
+                tx.put(path, dest.read_bytes())
+            if tool == "claude":
+                guidance[Path("CLAUDE.md")] = _for_project_launcher(
+                    _render_claude_md_section(manifest), root
+                )
+        combined = [owner for owner in _AGENTS_MD_OWNERS if owner in owners]
+        if combined:
+            guidance[Path("AGENTS.md")] = _render_agents_md_guidance(root, combined)
+        for path, section in guidance.items():
+            original = tx.file(path) or b""
+            text = original.decode("utf-8")
+            starts = _standalone_marker_matches(text, _MAID_SECTION_START)
+            ends = _standalone_marker_matches(text, _MAID_SECTION_END)
+            if starts or ends:
+                if (
+                    len(starts) != 1
+                    or len(ends) != 1
+                    or starts[0].start() >= ends[0].start()
+                ):
+                    raise ValueError(f"{path} has malformed MAID managed markers")
+                start, end = _managed_marker_span(text, starts[0], ends[0])
+                text = text[:start] + section + text[end:]
+            else:
+                separator = (
+                    ""
+                    if not text or text.endswith("\n\n")
+                    else "\n" if text.endswith("\n") else "\n\n"
+                )
+                text += separator + section
+            tx.put(path, text.encode("utf-8"))
+
+
+def _shared_init(args, tools, copies=False):
+    tx = shared._Transaction(Path.cwd())
+    record = shared._load(tx)
+    if not record and any(
+        tx.file(shared._manifest(tool)) is not None for tool in shared._ROOTS
+    ):
+        raise ValueError(
+            "Legacy layout detected. Run maid init --migrate-skills --dry-run"
+        )
+    previous = set(record["owners"]) if record else set()
+    owners = previous | set(tools)
+    entries = record["entries"] if record else []
+    copies = copies or any(e["role"] == "copy" for e in entries)
+    owned = {Path(e["path"]) for e in entries}
+    if record:
+        for issue in shared._issues(tx, record):
+            # Hook merges remove only the known MAID command, preserving siblings.
+            if not args.force or not issue.startswith(("Outdated ", "Damaged hook ")):
+                raise ValueError(issue)
+    shared._discover(tx, owned, copies=copies)
+    _shared_integrations(tx, owners)
+    shared._plan_skills(tx, owners, copies, owned)
+    actions = []
+    for path, value in tx.changes.items():
+        verb = (
+            "link"
+            if isinstance(value, str)
+            else (
+                "update"
+                if tx.read(path) is not None
+                or path in (Path("AGENTS.md"), Path("CLAUDE.md"))
+                else "create"
+            )
+        )
+        actions.append(f"Would {verb}: {path.as_posix()}")
+    if args.dry_run and "claude" in owners and not copies:
+        actions.append(
+            "Link capability unknown. Unsupported links will use managed copies."
+        )
+    if not args.dry_run:
+        try:
+            tx.apply()
+        except shared._LinksUnavailable:
+            return _shared_init(args, tools, True)
+    if getattr(args, "json", False):
+        print(
+            json.dumps(
+                dict(
+                    owners=sorted(owners),
+                    copies=copies,
+                    dry_run=args.dry_run,
+                    actions=actions,
+                )
+            )
+        )
+    elif args.dry_run:
+        print("\n".join(actions) or "Already current")
+    else:
+        print("Initialized MAID with shared skills for " + ", ".join(sorted(owners)))
+        if copies:
+            print("Claude uses managed copies instead of directory links.")
+    return 0
+
+
 def cmd_init(args: argparse.Namespace) -> int:
+    tools = getattr(args, "tools", ()) or (args.tool,)
+    explicit = getattr(args, "shared_skills", False)
+    if getattr(args, "migrate_skills", False):
+        if getattr(args, "tools", ()) or args.check or args.uninstall or explicit:
+            print("Use --migrate-skills alone or with --dry-run", file=sys.stderr)
+            return 2
+        try:
+            shared._migrate(Path.cwd(), args.dry_run)
+        except (OSError, ValueError, TypeError) as exc:
+            print(
+                f"Migration stopped: {exc}. Back up your work and reconcile the reported files before retrying.",
+                file=sys.stderr,
+            )
+            return 1
+        return 0
+    repeated = len(tools) > 1
+    if (repeated or explicit) and (
+        args.check
+        or not set(tools) <= shared._ROOTS.keys()
+        and not (explicit and not repeated and args.tool == "auto")
+    ):
+        print(
+            "Shared installation requires Claude, Codex or Antigravity and cannot be combined with --check",
+            file=sys.stderr,
+        )
+        return 2
     if getattr(args, "uninstall", False):
         return _cmd_init_uninstall(args)
     if args.check:
         return _cmd_init_check(args)
+    if args.tool in {*shared._ROOTS, "auto"}:
+        try:
+            tx = shared._Transaction(Path.cwd())
+            shared_record = shared._load(tx)
+            selected = tuple("claude" if t == "auto" else t for t in tools)
+            legacy = {
+                tool
+                for tool in shared._ROOTS
+                if tx.file(shared._manifest(tool)) is not None
+            }
+            if not shared_record and legacy:
+                if explicit or repeated or not set(selected) <= legacy:
+                    raise ValueError(
+                        "Existing legacy skills. Run maid init --migrate-skills --dry-run before adding a tool."
+                    )
+                return _legacy_init(args)
+            return _shared_init(args, selected)
+        except (ValueError, OSError, TypeError) as exc:
+            print(f"MAID init failed: {exc}", file=sys.stderr)
+            return 1
+    return _legacy_init(args)
 
+
+def _legacy_init(args):
     manifest_dir = Path("manifests")
     drafts_dir = manifest_dir / "drafts"
     config_file = Path(".maidrc.yaml")
@@ -239,7 +441,7 @@ def _cmd_init_uninstall(args: argparse.Namespace) -> int:
     tools = (
         ("claude", "codex", "antigravity", "cursor", "generic")
         if tool == "auto"
-        else (tool,)
+        else tuple(dict.fromkeys(getattr(args, "tools", ()) or (tool,)))
     )
     try:
         report = uninstall_init_payload(Path.cwd(), tools, bool(args.dry_run))
@@ -273,6 +475,14 @@ def uninstall_init_payload(
     missing: list[str] = []
 
     selected_tools = set(tools)
+    tx = shared._Transaction(project_root)
+    record = (
+        shared._load(tx, selected_tools)
+        if selected_tools.intersection(shared._ROOTS)
+        else None
+    )
+    if record:
+        shared._release(tx, record, selected_tools, removed, preserved, missing)
     for tool in tools:
         if tool in _AGENT_TARGETS:
             _plan_agent_uninstall(
@@ -292,14 +502,23 @@ def uninstall_init_payload(
         preserved=sorted(set(preserved)),
         missing=sorted(set(missing)),
     )
-    if dry_run:
+    if dry_run and not record:
         return report
 
     planned = _deduplicate_operations(operations)
     for operation in planned:
         _revalidate_uninstall_operation(project_root, operation)
-    for operation in planned:
-        _apply_uninstall_operation(project_root, operation)
+    if record:
+        for operation in planned:
+            relative = operation.path.relative_to(project_root)
+            tx.file(relative)
+            _revalidate_uninstall_operation(project_root, operation)
+            tx.put(relative, operation.replacement)
+        if not dry_run:
+            tx.apply()
+    else:
+        for operation in planned:
+            _apply_uninstall_operation(project_root, operation)
     return report
 
 
@@ -326,6 +545,8 @@ def _plan_agent_uninstall(
         except json.JSONDecodeError as exc:
             raise ValueError(f"{manifest_label} contains invalid JSON: {exc}") from exc
         owned_paths = _validated_manifest_payload_paths(manifest, manifest_label)
+        if manifest.get("shared_skills"):
+            owned_paths = {path for path in owned_paths if path.parts[0] != "skills"}
         for relative in _top_level_owned_paths(owned_paths):
             destination = target_root / relative
             label = destination.relative_to(project_root).as_posix()
@@ -343,7 +564,19 @@ def _plan_agent_uninstall(
                 missing.append(label)
                 continue
             _assert_no_symlink_boundary(target_root, destination, include_leaf=False)
-            operations.append(_new_uninstall_operation(destination))
+            if manifest.get("shared_skills") and relative.parts[0] == "agents":
+                _assert_no_symlink_boundary(target_root, destination, include_leaf=True)
+                expected = (
+                    _agent_payload_root(tool).joinpath(relative.as_posix()).read_bytes()
+                )
+                if destination.read_bytes() != expected:
+                    preserved.append(label)
+                    continue
+                operations.append(
+                    _new_uninstall_operation(destination, expected_source=expected)
+                )
+            else:
+                operations.append(_new_uninstall_operation(destination))
             removed.append(label)
         operations.append(
             _new_uninstall_operation(manifest_path, expected_source=manifest_bytes)
@@ -1829,10 +2062,31 @@ def _render_draft_outcome_guidance() -> str:
 
 def _cmd_init_check(args: argparse.Namespace) -> int:
     status = _instruction_payload_status(Path.cwd())
+    issues = []
+    for info in status["installed"].values():
+        if info["present"] and not info["instruction_payload_version"]:
+            issues.append(f"Malformed metadata at {info['manifest_path']}")
+    try:
+        tx = shared._Transaction(Path.cwd())
+        record = shared._load(tx)
+        if record:
+            issues.extend(shared._issues(tx, record))
+            shared._discover(
+                tx,
+                {Path(e["path"]) for e in record["entries"]},
+                copies=any(e["role"] == "copy" for e in record["entries"]),
+            )
+    except (ValueError, OSError, TypeError) as exc:
+        issues.append(f"Damaged {shared._RECORD}: {exc}")
+    if issues:
+        status["status"] = "stale"
+        status["issues"] = issues
     if args.json:
         print(json.dumps(status))
     else:
         _print_instruction_payload_status(status)
+        for issue in issues:
+            print(issue)
     return 0 if status["status"] == "current" else 1
 
 
@@ -1864,7 +2118,12 @@ def _instruction_payload_status(project_root: Path) -> dict:
 
 def _installed_agent_payload_status(project_root: Path, manifest_path: Path) -> dict:
     path = project_root / manifest_path
-    if not path.exists():
+    try:
+        shared._safe(project_root, manifest_path)
+        redirected = os.path.lexists(path) and _is_link_or_reparse_point(path)
+    except (ValueError, OSError):
+        redirected = True
+    if not redirected and not path.exists():
         return {
             "manifest_path": manifest_path.as_posix(),
             "present": False,
@@ -1872,7 +2131,7 @@ def _installed_agent_payload_status(project_root: Path, manifest_path: Path) -> 
             "status": "absent",
         }
 
-    payload_version = _read_installed_payload_version(path)
+    payload_version = None if redirected else _read_installed_payload_version(path)
     return {
         "manifest_path": manifest_path.as_posix(),
         "present": True,
@@ -1886,7 +2145,9 @@ def _installed_agent_payload_status(project_root: Path, manifest_path: Path) -> 
 def _read_installed_payload_version(path: Path) -> str | None:
     try:
         manifest = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
+        return None
+    if not isinstance(manifest, dict):
         return None
     metadata = manifest.get("metadata")
     if not isinstance(metadata, dict):

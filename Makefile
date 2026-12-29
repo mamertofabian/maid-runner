@@ -125,7 +125,7 @@ dead-code:
 # Sync agent integration files for package distribution
 sync-agent-payloads:
 	@echo "Syncing Claude, Codex, Cursor, and Antigravity integration files..."
-	@uv run python scripts/sync_claude_files.py
+	@uv run python scripts/sync_claude_files.py --require-shared
 
 sync-claude: sync-agent-payloads
 

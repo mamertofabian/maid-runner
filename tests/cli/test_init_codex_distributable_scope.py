@@ -43,7 +43,7 @@ def test_codex_init_installs_only_distributable_skills(tmp_path, monkeypatch) ->
     exit_code = main(["init", "--tool", "codex"])
 
     assert exit_code == 0
-    skills_dir = tmp_path / ".codex" / "skills"
+    skills_dir = tmp_path / ".agents" / "skills"
     installed = sorted(path.name for path in skills_dir.iterdir())
     assert installed == GENERIC_CODEX_SKILLS
     for internal in REPO_INTERNAL_CODEX_SKILLS:

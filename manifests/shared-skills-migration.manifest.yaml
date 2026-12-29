@@ -1,0 +1,164 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Preview and migrate verified legacy project skills without losing edits
+type: feature
+created: '2026-12-29T04:35:59Z'
+metadata:
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: shared-skills-install.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Add maid init --migrate-skills [--dry-run] for all detected legacy Claude,
+  Codex and Antigravity installations together. Reject combinations with
+  --tool, --check or --uninstall. A shared-only rerun is a clean no-op.
+  Keep legacy check, reinstall and uninstall usable until explicit migration.
+  Report mixed or ambiguous layouts with paths and recovery guidance.
+
+  Match installed tool manifests and exact bytes against known released
+  payloads, including the three distinct reviewer variants and Codex YAML.
+  Include a versioned digest inventory for the 2.30.1 baseline derived from
+  verified distribution assets. Also accept the exact current packaged
+  legacy payload for projects initialized during opt-in rollout. Test both
+  origins independently. For unknown versions or unverifiable files,
+  stop safely and explain how to back up and reconcile them. Never treat a
+  matching basename, timestamp or claimed version alone as ownership.
+
+  Build the replacement owner record and mark participating manifests in
+  the same transaction. Replace the verified 2.30.1 stamp 2026.12.21.1 with
+  current instruction_payload_metadata() for every migrated tool after
+  verifying the replacement, and restore prior stamps on rollback.
+  Apply the same discovery conflict checks as fresh installation, excluding
+  only verified entries scheduled for retirement. Check discovery and validate a subsequent
+  removal without traversing any retired link.
+
+  Preview kept, replaced, linked, copied, removed and conflicting paths. Stage
+  and verify the shared destination before retiring originals. Handle the
+  Antigravity source already occupying .agents/skills in place. Preserve
+  custom siblings, unrelated settings, user skills and existing guidance.
+  Block on extra files inside a directory that would be replaced by a link.
+  Revalidate before mutation and roll back on failure even with --force.
+
+  Expected red: the current parser rejects --migrate-skills and no legacy
+  layout can be converted by a dry-run/apply pair.
+temptations:
+- risk: Comparing old reviewers to the new unified body flags legitimate installs.
+  instead: Verify against the source tool and release before conversion.
+- risk: Deleting legacy trees first loses originals.
+  instead: Stage replacements and keep rollback data until ownership commits.
+- risk: Treating every .agents directory as Antigravity misclassifies Codex.
+  instead: Require explicit tool evidence and reject contradictory inventories.
+files:
+  create:
+  - path: tests/cli/test_shared_skills_migration.py
+    artifacts:
+    - kind: test_function
+      name: test_migrate_legacy_combinations
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Exercise all seven nonempty tool subsets using baseline fixtures. Compare preview to actual operations and assert stable repeat, check and partial uninstall. Run from an installed release-mode wheel outside the checkout with no source tree on the import path. Assert packaged digest lookup, stale-to-current status and updated per-tool stamps using independent original 2.30.1 payload fixtures.
+    - kind: test_function
+      name: test_refuse_ambiguous_migration
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Assert zero changes for edited review instructions, added files inside a link destination, unverified versions, missing manifests and redirected roots even with force.
+    - kind: test_function
+      name: test_restore_interrupted_migration
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Fail after the first legacy removal and verify full restoration including Antigravity source bytes and original tool manifests.
+  scope:
+  - path: tests/fixtures/legacy-skills-2.30.1.zip
+    reason: Tagged v2.30.1 sync assets with installed metadata, excluding internal Codex skills.
+  - path: maid_runner/cli/commands/init.py
+    reason: Connect the existing cmd_init entry point to the shared layout.
+  - path: maid_runner/cli/commands/_main.py
+    reason: Expose and validate init options.
+  - path: maid_runner/cli/commands/_shared_skills.py
+    reason: Extend private shared filesystem operations.
+  - path: maid_runner/legacy_skill_digests.json
+    reason: Bound accepted legacy bytes to verified release contents.
+  - path: pyproject.toml
+    reason: Ship the migration inventory in the wheel.
+  read:
+  - manifests/drafts/shared-agent-skills.epic.yaml
+  - maid_runner/codex/manifest.json
+  - maid_runner/antigravity/manifest.json
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_migration.py -q
+outcome:
+  status: completed
+  summary: Explicit migration verifies historical or current legacy assets before converting all installed
+    tools together. Wheel-based tests exercised all seven nonempty subsets of the three integrations.
+  lessons:
+  - lesson_type: migration-provenance
+    summary: Verify release-specific bytes before replacing a directory with a link. Include the original
+      Antigravity destination in rollback tests.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Review required source-independent migration fixtures and meaningful previews. Tests
+      use a tagged release fixture and an isolated wheel, and check conflict refusal and restoration
+      after an interrupted migration.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_shared_skills_migration.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 403 active manifests passed. Another 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 342 of 343 commands passed. Three process cleanup timeout failures reproduced independently
+      at baseline 15ce45fd.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 15ce45fd
+    status: passed
+    summary: All eleven assessed stages passed. The CJS resolver lacks a validator and produced an
+      advisory E307.

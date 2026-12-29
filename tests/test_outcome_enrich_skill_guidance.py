@@ -169,7 +169,7 @@ def test_codex_init_installs_outcome_enrich_skill(
     exit_code = main(["init", "--tool", "codex"])
 
     assert exit_code == 0
-    skills_dir = tmp_path / ".codex" / "skills"
+    skills_dir = tmp_path / ".agents" / "skills"
     assert (skills_dir / SKILL_NAME / "SKILL.md").exists()
     assert (skills_dir / SKILL_NAME / "agents/openai.yaml").exists()
     assert not (skills_dir / "maid-runner-self-improvement").exists()

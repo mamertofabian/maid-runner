@@ -14,6 +14,38 @@ to promote or implement yet; it is not automatically a defect in inventory
 planning. Apply the behavioral-test and red-phase gates only when reviewing a
 manifest for approval, promotion, or immediate implementation.
 
+## Independent review
+
+For every review, including direct invocation, the coordinator must spawn a
+fresh read-only reviewer subagent. A planner delegates through this step once
+per round. If explicitly assigned as that reviewer, apply the checklist
+locally, make no edits, do not spawn another reviewer and return the scoped
+verdict. Use supplied evidence for commands that could write files. The
+coordinator runs those commands and obtains the evidence.
+
+Use an isolated Codex explorer with `fork_context=false`, Claude Code Explore
+or Antigravity `invoke_subagent` with type `research` and inherited model.
+Use equivalent isolated read-only roles where available. Inherit defaults
+unless explicitly overridden. Start without the coordinator transcript.
+
+Supply a neutral packet without prior verdicts or coordinator follow-up notes.
+Include review mode, goal, constraints, baseline, complete diff including
+untracked files, changed paths, full contracts, artifacts, file scope, tests,
+commands, factual results, red evidence or expected failures, relevant recall
+lessons and limitations. For unchanged standalone contracts supply the full
+plan and state that there is no diff. Always wait for the verdict and release
+the reviewer when supported.
+
+Label each verdict with its mode. An inventory approval cannot authorize
+promotion. Require fresh implementation-readiness review with actual tests,
+red evidence and passing behavioral validation before lock or promotion.
+
+If independent review is unavailable, disabled or missing a verdict,
+report the specific limitation and block handoff, approval, lock and promotion.
+Any local critique is advisory only. Report the mode, verdict and unresolved findings.
+Stop on nonapproval, resolve valid issues, rerun affected checks and send the
+complete updated packet to a new reviewer after changes.
+
 ## Rules
 
 - NEVER modify the manifest or tests during review.

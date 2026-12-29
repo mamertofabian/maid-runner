@@ -1,0 +1,184 @@
+{
+  "manifest_path": "manifests/shared-skills-install.manifest.yaml",
+  "manifest_hash": "sha256-contract:d3e0837a27e625126a1343871eec28c60f2e76086da3b0d9a2a02d997ed1a70f",
+  "test_hashes": {
+    "tests/cli/test_shared_skills_install.py": "sha256-pyast:v2:abb168b0c29d6321834337709949b16c700587bdffdd8a6e015da4a64bb0a725"
+  },
+  "created_at": "2026-12-29T04:30:53.651239+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:485c728028984b5a246bdf27b7de6fd660b78a9c0971a6378d67b7d4075a6664",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_install.py": "sha256-pyast:v2:abb168b0c29d6321834337709949b16c700587bdffdd8a6e015da4a64bb0a725"
+      },
+      "revised_at": "2026-12-29T04:30:54.301038+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/shared-skills-install.manifest.yaml -> manifests/shared-skills-install.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T04:30:54.068451+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/cli/test_shared_skills_install.py -q",
+        "exit_code": 1,
+        "output_tail": "            os.chdir(root)\n            with redirect_stdout(output), redirect_stderr(output):\n                try:\n                    result = main([\"init\", *args])\n                except SystemExit as e:\n                    result = e.code\n>           assert (result == 0) == ok, output.getvalue()\nE           AssertionError: usage: maid [-h] [--version] <command> ...\nE             maid: error: unrecognized arguments: --shared-skills\nE             \nE           assert (2 == 0) == True\n\ntests/cli/test_shared_skills_install.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_shared_skills_install.py::test_install_order_independence\nFAILED tests/cli/test_shared_skills_install.py::test_preview_and_add_tool - A...\nFAILED tests/cli/test_shared_skills_install.py::test_fallback_and_upgrade - A...\nFAILED tests/cli/test_shared_skills_install.py::test_check_shared_inventory\nFAILED tests/cli/test_shared_skills_install.py::test_discovery_conflicts - As...\n5 failed in 0.20s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_shared_skills_install.py:test_check_shared_inventory",
+      "tests/cli/test_shared_skills_install.py:test_check_shared_inventory:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_install.py:test_check_shared_inventory:kind=test_function",
+      "tests/cli/test_shared_skills_install.py:test_check_shared_inventory:returns=None",
+      "tests/cli/test_shared_skills_install.py:test_discovery_conflicts",
+      "tests/cli/test_shared_skills_install.py:test_discovery_conflicts:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_install.py:test_discovery_conflicts:kind=test_function",
+      "tests/cli/test_shared_skills_install.py:test_discovery_conflicts:returns=None",
+      "tests/cli/test_shared_skills_install.py:test_fallback_and_upgrade",
+      "tests/cli/test_shared_skills_install.py:test_fallback_and_upgrade:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_install.py:test_fallback_and_upgrade:kind=test_function",
+      "tests/cli/test_shared_skills_install.py:test_fallback_and_upgrade:returns=None",
+      "tests/cli/test_shared_skills_install.py:test_install_order_independence",
+      "tests/cli/test_shared_skills_install.py:test_install_order_independence:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_install.py:test_install_order_independence:kind=test_function",
+      "tests/cli/test_shared_skills_install.py:test_install_order_independence:returns=None",
+      "tests/cli/test_shared_skills_install.py:test_preview_and_add_tool",
+      "tests/cli/test_shared_skills_install.py:test_preview_and_add_tool:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_install.py:test_preview_and_add_tool:kind=test_function",
+      "tests/cli/test_shared_skills_install.py:test_preview_and_add_tool:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_shared_skills_install.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/hook.py",
+        "manifests/drafts/shared-agent-skills.epic.yaml",
+        "scripts/sync_claude_files.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/_shared_skills.py",
+        "maid_runner/cli/commands/init.py",
+        "maid_runner/instruction_payload.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_shared_skills_install.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_install_order_independence",
+              "description": "Compare all six sequential orders with a single batch and duplicate selections. Count ten real bodies on link-capable systems and verify resolved Claude links after project relocation.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_preview_and_add_tool",
+              "description": "Compare preview paths with applied changes, then repeat with a custom skill, user hooks, edited guidance, config, workflow docs and draft README. Compare full project snapshots after invalid combinations and injected mid-apply failures.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fallback_and_upgrade",
+              "description": "Simulate unsupported links and ordinary I/O errors separately. Verify diagnosed copies, refresh, rollback, conflict refusal and uninstall.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_check_shared_inventory",
+              "description": "Break a link, alter a body, remove a sidecar and change versions independently. Check text, JSON, exit status and absence of phantom tools. Compare legacy 2026.12.21.1, malformed metadata and newly stamped installations.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_discovery_conflicts",
+              "description": "Reject a different directory advertising a managed name and an enabled duplicate in skills.json before writes. Accept filtered-out and unrelated entries.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/shared-agent-skills.epic.yaml",
+        "scripts/sync_claude_files.py",
+        "maid_runner/cli/commands/hook.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/instruction_payload.py",
+          "reason": "Bump the distributed instruction version when shared init becomes available."
+        },
+        {
+          "path": "maid_runner/cli/commands/init.py",
+          "reason": "Connect the existing cmd_init entry point to the shared layout."
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Expose and validate init options."
+        },
+        {
+          "path": "maid_runner/cli/commands/_shared_skills.py",
+          "reason": "Extend private shared filesystem operations."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_shared_skills_install.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/cli/test_shared_skills_install.py -q"
+    ],
+    "acceptance_commands": []
+  }
+}

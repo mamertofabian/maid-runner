@@ -6,6 +6,7 @@ import ast
 import hashlib
 import inspect
 import json
+import sys
 import time
 from collections.abc import Mapping, Sequence
 from contextlib import contextmanager, nullcontext
@@ -20,7 +21,10 @@ from maid_runner.core._knockout_snapshot import (
     _repository_identity,
 )
 from maid_runner.core._pytest_command_normalization import _normalize_pytest_command
-from maid_runner.core._test_command_execution import _run_test_command
+from maid_runner.core._test_command_execution import (
+    _darwin_worker_scope,
+    _run_test_command,
+)
 from maid_runner.core.module_paths import file_to_module_path, resolve_reexport
 from maid_runner.core.result import (
     ErrorCode,
@@ -589,6 +593,9 @@ def _load_knockout_spec_cache(
     spec: KnockoutMutationSpec,
     context: _KnockoutCacheKeyContext | None = None,
 ):
+    if sys.platform == "darwin":
+        # Require a fresh sandbox capability check and execution.
+        return None
     cache_key = _knockout_spec_cache_key(root, spec, context)
     if cache_key is None:
         return None
@@ -608,6 +615,9 @@ def _store_knockout_spec_cache(
     worker,
     context: _KnockoutCacheKeyContext | None = None,
 ) -> None:
+    if sys.platform == "darwin":
+        # Require a fresh sandbox capability check and execution.
+        return
     cache_key = _knockout_spec_cache_key(root, spec, context)
     if cache_key is None:
         return
@@ -832,6 +842,7 @@ def run_knockout_for_file(
     )
 
 
+@_darwin_worker_scope()
 def _run_knockout_batch(
     manifests: Sequence[Manifest],
     project_root: Path,

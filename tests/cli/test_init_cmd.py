@@ -35,8 +35,10 @@ class TestCmdInit:
         from maid_runner.cli.commands._main import main
 
         os.chdir(tmp_path)
-        # Initialize first
-        main(["init"])
+        # A legacy project still requires --force for a repeat.
+        Path(".claude").mkdir()
+        Path(".claude/manifest.json").write_text("{}")
+        assert main(["init", "--force"]) == 0
         # Try again without --force
         exit_code = main(["init"])
         assert exit_code == 2
@@ -125,7 +127,7 @@ class TestCmdInit:
         assert not (tmp_path / ".claude").exists()
         assert not (tmp_path / "CLAUDE.md").exists()
         captured = capsys.readouterr()
-        assert "Would create: .claude/skills/maid-planner/SKILL.md" in captured.out
+        assert "Would link: .claude/skills/maid-planner" in captured.out
         assert (
             "Would create: .claude/agents/maid-implementation-reviewer.md"
             in captured.out
@@ -146,7 +148,7 @@ class TestCmdInit:
             f"{MAID_SECTION_END}\n\n"
             "Project footer\n"
         )
-        main(["init", "--tool", "claude"])
+        Path(".claude/agents").mkdir(parents=True)
         Path(".claude/manifest.json").write_text(
             """
 {
@@ -214,19 +216,21 @@ class TestCmdInit:
         assert (tmp_path / "manifests").is_dir()
         assert (tmp_path / ".maidrc.yaml").is_file()
         assert (tmp_path / ".codex" / "manifest.json").is_file()
-        assert (tmp_path / ".codex" / "skills" / "maid-planner" / "SKILL.md").is_file()
+        assert (tmp_path / ".agents" / "skills" / "maid-planner" / "SKILL.md").is_file()
         assert (
             tmp_path
-            / ".codex"
+            / ".agents"
             / "skills"
             / "maid-plan-review"
             / "agents"
             / "openai.yaml"
         ).is_file()
         assert not (
-            tmp_path / ".codex" / "skills" / "maid-runner-draft-implement"
+            tmp_path / ".agents" / "skills" / "maid-runner-draft-implement"
         ).exists()
-        assert not (tmp_path / ".codex" / "skills" / "maid-validate-hardening").exists()
+        assert not (
+            tmp_path / ".agents" / "skills" / "maid-validate-hardening"
+        ).exists()
         assert not (tmp_path / ".claude").exists()
         assert not (tmp_path / "CLAUDE.md").exists()
 
@@ -269,9 +273,9 @@ class TestCmdInit:
         assert not (tmp_path / ".codex").exists()
         assert not (tmp_path / "AGENTS.md").exists()
         captured = capsys.readouterr()
-        assert "Would create: .codex/skills/maid-planner/SKILL.md" in captured.out
+        assert "Would create: .agents/skills/maid-planner/SKILL.md" in captured.out
         assert (
-            "Would create: .codex/skills/maid-plan-review/agents/openai.yaml"
+            "Would create: .agents/skills/maid-plan-review/agents/openai.yaml"
             in captured.out
         )
         assert "maid-runner-draft-implement" not in captured.out
@@ -291,7 +295,7 @@ class TestCmdInit:
             f"{MAID_SECTION_END}\n\n"
             "Project footer\n"
         )
-        main(["init", "--tool", "codex"])
+        Path(".codex").mkdir()
         Path(".codex/manifest.json").write_text(
             """
 {

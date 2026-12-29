@@ -1,0 +1,311 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Make shared skills the default for fresh projects and document compatibility
+type: feature
+created: '2026-12-29T04:41:54Z'
+metadata:
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: shared-skills-migration.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Route fresh maid init, auto and each supported single --tool to the shared
+  installer. Retain --shared-skills for explicit selection. Keep legacy layouts
+  on their existing lifecycle until explicit migration. Explain the migration
+  command when adding a tool would duplicate legacy skills. Keep generic,
+  Cursor, Windsurf and user-level maid skills install behavior unchanged.
+
+  Document repeated and sequential examples, shared discovery even for tools
+  without hooks, fallback copy counts, ownership tracking in version control,
+  upgrade, check, dry run, conflict recovery and removal. Verify a built wheel
+  in a clean repository with no access to local skill sources.
+
+  Retain legacy fixtures for prior commands and update installed paths including
+  tests/cli/test_init_cmd.py and test_init_codex_distributable_scope.py.
+  Run maid plan dependents for each changed test path. Add exact edit scope,
+  executing commands and replaces_test_pins for every current owner/path
+  pair during hardening. Keep old path checks against legacy fixtures and
+  exercise new paths separately. Reconcile any durable command retirement
+  through full supersession. Do not edit historical locks.
+
+  Validate required hooks before migration and guard metadata reads before parsing.
+  Also cover hook loss, forged current hashes, related and unrelated local
+  aliases, damaged shared markers, and correct fallback when adding a tool.
+  Keep the implementation contract for the existing CLI signatures unchanged.
+  Archive the epic and refresh its child pointers once all children pass.
+
+  Expected red: after the opt-in child, plain fresh Codex still writes its
+  own skill tree and default Claude lacks the shared owner record.
+temptations:
+- risk: Rewriting historical assertions hides legacy regressions.
+  instead: Keep legacy fixtures and explicitly transfer only affected pins.
+- risk: Changing defaults silently converts user files.
+  instead: Detect legacy state before choosing the fresh installation path.
+- risk: Documentation implies all tools are enabled by discovery.
+  instead: Explain the distinction between visible skills and configured integrations.
+replaces_test_pins:
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_fix_init_guidance_project_launcher.py
+- owner: fix-init-guidance-project-launcher
+  path: tests/cli/test_fix_init_guidance_project_launcher.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_init_antigravity_payload.py
+- owner: antigravity-init-payload
+  path: tests/cli/test_init_antigravity_payload.py
+- owner: fix-harness-hook-permission-contracts
+  path: tests/cli/test_init_antigravity_payload.py
+- owner: fix-init-pre-commit-brownfield-file-tracking
+  path: tests/cli/test_init_cmd.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_init_cmd.py
+- owner: fix-init-guidance-project-launcher
+  path: tests/cli/test_init_cmd.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_init_codex_distributable_scope.py
+- owner: add-maid-implement-draft-skill
+  path: tests/cli/test_init_codex_distributable_scope.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_init_contract_revision_coverage_guidance.py
+- owner: clarify-distributed-contract-revision-and-touched-file-coverage
+  path: tests/cli/test_init_contract_revision_coverage_guidance.py
+- owner: portable-contract-lifecycle-guidance
+  path: tests/cli/test_init_contract_revision_coverage_guidance.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_init_portable_contract_lifecycle.py
+- owner: portable-contract-lifecycle-guidance
+  path: tests/cli/test_init_portable_contract_lifecycle.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_init_stash_revise_guidance.py
+- owner: fix-init-guidance-project-launcher
+  path: tests/cli/test_init_stash_revise_guidance.py
+- owner: fix-init-uninstall-legacy-precommit-markers
+  path: tests/cli/test_uninstall_cmd.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_uninstall_cmd.py
+- owner: fix-publish-environment-isolation
+  path: tests/cli/test_uninstall_cmd.py
+- owner: fix-harness-hook-permission-contracts
+  path: tests/cli/test_uninstall_cmd.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/cli/test_uninstall_windows_portability.py
+- owner: fix-publish-environment-isolation
+  path: tests/cli/test_uninstall_windows_portability.py
+- owner: require-independent-plan-review
+  path: tests/integration/test_release_2_30_1.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/test_implement_draft_skill_guidance.py
+- owner: add-maid-implement-draft-skill
+  path: tests/test_implement_draft_skill_guidance.py
+- owner: fix-harness-hook-permission-contracts
+  path: tests/test_implement_draft_skill_guidance.py
+- owner: 081-06-planner-prefers-theme-map-insights
+  path: tests/test_insights_skill_guidance.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/test_insights_skill_guidance.py
+- owner: add-maid-implement-draft-skill
+  path: tests/test_insights_skill_guidance.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/test_learning_loop_init_payload.py
+- owner: add-maid-implement-draft-skill
+  path: tests/test_learning_loop_init_payload.py
+- owner: fix-harness-hook-permission-contracts
+  path: tests/test_learning_loop_init_payload.py
+- owner: 081-06-planner-prefers-theme-map-insights
+  path: tests/test_outcome_enrich_skill_guidance.py
+- owner: 085-01-fix-agent-skill-scope-install-guidance
+  path: tests/test_outcome_enrich_skill_guidance.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/test_outcome_enrich_skill_guidance.py
+files:
+  create:
+  - path: tests/cli/test_shared_skills_defaults.py
+    artifacts:
+    - kind: test_function
+      name: test_default_shared_wheel_install
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Run default, auto and each supported tool independently from the wheel. Verify canonical paths and no unrequested hooks, then add the other tools without force.
+    - kind: test_function
+      name: test_legacy_upgrade_requires_migration
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Exercise legacy check, force reinstall, second-tool refusal and uninstall without implicit conversion. Assert exact actionable migration guidance.
+    - kind: test_function
+      name: test_unrelated_install_modes
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Confirm no shared ownership record for generic, Cursor, Windsurf or user-only onboarding and preserve their established outputs.
+    - kind: test_function
+      name: test_shared_integrity_and_local_aliases
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Reject damaged markers, unexpected digest changes and broken hooks without rejecting safe local aliases. Return JSON for invalid metadata.
+    - kind: test_function
+      name: test_legacy_missing_hook_cannot_migrate
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Reject missing legacy hooks in preview and apply before writing current metadata.
+    - kind: test_function
+      name: test_copy_fallback_respects_discovery_filters
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Refuse duplicate discovery when directory links fail for migration or fresh installs, honoring explicit include filters and reporting later conflicts at check.
+    - kind: test_function
+      name: test_protect_guidance_and_hook_integrity
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Check matcher and command type for both hooks and reject malformed guidance markers before any writes.
+  scope:
+  - path: tests/cli/test_fix_init_guidance_project_launcher.py
+    reason: Read the installed planner from the shared path while retaining exact launcher and source-byte assertions.
+  - path: tests/cli/test_init_antigravity_payload.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_init_cmd.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_init_codex_distributable_scope.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_init_contract_revision_coverage_guidance.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_init_portable_contract_lifecycle.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_init_stash_revise_guidance.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_uninstall_cmd.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/cli/test_uninstall_windows_portability.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/integration/test_release_2_30_1.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/test_implement_draft_skill_guidance.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/test_insights_skill_guidance.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/test_learning_loop_init_payload.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: tests/test_outcome_enrich_skill_guidance.py
+    reason: Exercise shared project paths and retain legacy lifecycle coverage.
+  - path: maid_runner/cli/commands/_shared_skills.py
+    reason: Integrate default discovery and integrity diagnostics.
+  - path: maid_runner/cli/commands/init.py
+    reason: Select defaults by detected project layout.
+  - path: maid_runner/cli/commands/_main.py
+    reason: Align help and default option handling.
+  - path: README.md
+    reason: Describe fresh and existing project commands.
+  - path: docs/agent-skills.md
+    reason: Document discovery, ownership and migration.
+  - path: manifests/drafts/shared-agent-skills.epic.yaml
+    reason: Archive consumed plan and point to promoted contracts.
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_defaults.py -q
+- uv run python -m pytest -q tests/cli/test_fix_init_guidance_project_launcher.py tests/cli/test_init_antigravity_payload.py tests/cli/test_init_cmd.py tests/cli/test_init_codex_distributable_scope.py tests/cli/test_init_contract_revision_coverage_guidance.py tests/cli/test_init_portable_contract_lifecycle.py tests/cli/test_init_stash_revise_guidance.py tests/cli/test_uninstall_cmd.py tests/cli/test_uninstall_windows_portability.py tests/integration/test_release_2_30_1.py tests/test_implement_draft_skill_guidance.py tests/test_insights_skill_guidance.py tests/test_learning_loop_init_payload.py tests/test_outcome_enrich_skill_guidance.py
+outcome:
+  status: completed
+  summary: Fresh installations share project skills by default. Existing legacy projects keep their
+    layout and receive migration instructions before adding another tool. Updated documentation, archived
+    the epic and transferred affected test pins.
+  lessons:
+  - lesson_type: integration-compatibility
+    summary: Combine discovery settings with simulated link restrictions. Checking each separately
+      can miss duplicate names exposed by fallback copies.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Review found missing coverage for discovery filters during copy fallback, hook matcher
+      drift, malformed guidance and the launcher fixture. Revision 3 captures the expanded tests and
+      both launcher pin owners. Six manual alias checks covered fresh and installed copies, reverse
+      links, same-target aliases and custom filters. A reviewer identified rooted and drive-relative
+      Windows paths. PureWindowsPath probes confirmed that the guard rejects both.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_shared_skills_defaults.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_fix_init_guidance_project_launcher.py
+    - tests/cli/test_init_antigravity_payload.py
+    - tests/cli/test_init_cmd.py
+    - tests/cli/test_init_codex_distributable_scope.py
+    - tests/cli/test_init_contract_revision_coverage_guidance.py
+    - tests/cli/test_init_portable_contract_lifecycle.py
+    - tests/cli/test_init_stash_revise_guidance.py
+    - tests/cli/test_uninstall_cmd.py
+    - tests/cli/test_uninstall_windows_portability.py
+    - tests/integration/test_release_2_30_1.py
+    - tests/test_implement_draft_skill_guidance.py
+    - tests/test_insights_skill_guidance.py
+    - tests/test_learning_loop_init_payload.py
+    - tests/test_outcome_enrich_skill_guidance.py
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 403 active manifests passed. Another 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 342 of 343 commands passed. Three process cleanup timeout failures reproduced independently
+      at baseline 15ce45fd.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 15ce45fd
+    status: passed
+    summary: All eleven assessed stages passed. The CJS resolver lacks a validator and produced an
+      advisory E307.

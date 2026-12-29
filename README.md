@@ -126,6 +126,33 @@ maid init --tool windsurf        # Windsurf IDE
 maid init --tool generic         # Generic MAID.md
 ```
 
+Fresh Claude Code, Codex and Antigravity installs share ten project skills
+under `.agents/skills/`. Add tools one at a time using the commands above
+or install all three together. Repeating an installation is safe.
+
+```bash
+maid init --tool claude --tool codex --tool antigravity
+maid init --check
+maid init --uninstall --tool codex --dry-run
+```
+
+Commit `.maid/installation.json` alongside the tool manifests, skills and
+relative links. Codex and Antigravity may discover the shared skills before
+you enable their integrations. Each tool keeps its own hooks and guidance.
+Removing one integration keeps skills needed by the others.
+
+Existing per-tool installs retain their layout. Before adding another tool,
+back up local edits and preview migration. MAID verifies all participating
+tools together and stops on unknown or edited inputs.
+
+```bash
+maid init --migrate-skills --dry-run
+maid init --migrate-skills
+```
+
+See [project skill management](docs/agent-skills.md#current-maid-skill-distribution)
+for upgrades, link compatibility and conflict recovery.
+
 ### Commit-Time MAID Verification
 
 `maid init` creates or safely updates a MAID-managed block in
@@ -155,7 +182,7 @@ the global hook.
 
 Use `maid init --tool claude` inside shared repositories as a repo-level Claude install
 for the MAID-only Claude skills, implementation-review agent, and marked
-`CLAUDE.md` guidance. The `.claude/skills` source payload includes the
+`CLAUDE.md` guidance. Relative directory links under `.claude/skills` expose the
 current MAID workflow skills for planning, plan review, implementation,
 implementation review, evolution, auditing, and incident logging.
 
@@ -163,7 +190,7 @@ implementation review, evolution, auditing, and incident logging.
 
 Use `maid init --tool codex` inside repositories that should receive the
 repo-owned Codex MAID skills. It installs `.codex/manifest.json`, the
-distributed `.codex/skills` payload, skill-local agent metadata, and a marked
+shared `.agents/skills` payload with skill-local agent metadata, and a marked
 MAID Runner section in `AGENTS.md`.
 
 ### Repo-Level Antigravity Install

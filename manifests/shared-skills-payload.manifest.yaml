@@ -1,0 +1,160 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Build one portable project skill set with runtime-specific reviewer instructions
+type: feature
+created: '2026-12-29T04:24:02Z'
+metadata:
+  tags:
+  - init
+  - agent-skills
+  - multi-tool
+description: |
+  Planning inventory for shared-agent-skills. Prerequisite: none.
+  Tests are planned. Confirm the specified red failure, validate behavior,
+  review, lock and promote this child separately before implementation.
+
+  Use the ten project skills common to the three distributable lists. Generate
+  maid_runner/shared_skills/<name>/ from .claude/skills with Codex agents/openai.yaml
+  sidecars from .codex/skills. Fail on unexpected body drift, missing assets or
+  divergent allowlists. Keep legacy payload generation available for existing
+  installs and the repository's own Antigravity configuration.
+
+  Keep main() and unflagged partial sync compatible with the Claude-only
+  fixture in tests/ci/test_claude_sync.py. Add --require-shared for the
+  Makefile sync target and publish workflow sync steps. This mode must run
+  sync_shared_skills() after legacy generation and fail the build on missing
+  inputs even when stale generated output exists. Unflagged complete trees
+  should also generate shared assets. Never publish from partial sync.
+
+  Derive a single review SKILL.md from the common prose and replace exactly one
+  known runtime paragraph with explicit runtime selection. Bundle the three
+  original invocation sections under references/{claude,codex,antigravity}.md.
+  Preserve reviewer isolation, packet contents, inherited model, cleanup and
+  the fallback when subagents are unavailable. Unknown runtimes must never
+  guess another tool's API. No installer changes here.
+
+  Expected red: current sync lacks the shared generator and the built wheel
+  has no shared review references. Check the actual wheel after sync.
+temptations:
+- risk: Hand-maintained fourth source tree drifts.
+  instead: Generate from the existing sources during the normal sync entry point.
+- risk: Checkout resources mask missing wheel data.
+  instead: Inspect a clean wheel built outside the tracked package tree.
+- risk: A global text substitution changes unrelated review rules.
+  instead: Check section cardinality and compare untouched prose byte for byte.
+files:
+  create:
+  - path: tests/cli/test_shared_skills_payload.py
+    artifacts:
+    - kind: test_function
+      name: test_shared_wheel_inventory
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Sync twice in isolation and compare every shared wheel member and byte to expected source content. Exclude maid-onboard and internal skills.
+    - kind: test_function
+      name: test_review_runtime_selection
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Resolve all three bundled references from the installed body and verify the exact independent reviewer calls and safeguards for each.
+    - kind: test_function
+      name: test_sync_rejects_drift
+      args:
+      - name: tmp_path
+        type: Path
+      returns: None
+      description: Introduce a mismatched ordinary skill and an unrecognized reviewer section separately. Both must block publication. Exercise a missing Codex tree under strict sync with stale output and verify unflagged Claude-only sync still succeeds.
+  scope:
+  - path: tests/cli/_shared_wheel.py
+    reason: Isolated source and wheel fixtures for packaging and downstream installation tests.
+  - path: Makefile
+    reason: Require complete shared assets in the distribution build.
+  - path: .github/workflows/publish.yml
+    reason: Require strict shared sync for release packaging.
+  - path: pyproject.toml
+    reason: Include shared bodies, reviewer references and agent YAML in wheels.
+  - path: .gitignore
+    reason: Keep reproducible shared build outputs out of source control.
+  read:
+  - manifests/drafts/shared-agent-skills.epic.yaml
+  - .claude/skills/maid-implementation-review/SKILL.md
+  - .codex/skills/maid-implementation-review/SKILL.md
+  - maid_runner/antigravity/skills/maid-implementation-review/SKILL.md
+  edit:
+  - path: scripts/sync_claude_files.py
+    artifacts:
+    - kind: function
+      name: sync_shared_skills
+      args: []
+      returns: None
+      description: Generate the complete shared project payload deterministically from the release allowlist. Exercise directly in an isolated source checkout.
+validate:
+- uv run python -m pytest tests/cli/test_shared_skills_payload.py -q
+outcome:
+  status: completed
+  summary: Strict release sync produces ten shared skill bodies, ten Codex metadata files and three
+    runtime references. The isolated wheel test checks their content and inventory.
+  lessons:
+  - lesson_type: distribution-parity
+    summary: Delete generated output before exercising a public generator and inspect the built wheel
+      separately from source sync.
+  review_notes:
+  - source: independent-implementation-review
+    severity: ready
+    summary: Review identified stale generated manifests and platform line endings. Strict sync now
+      reads the original allowlist and compares reviewer sections across LF and CRLF inputs.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - tests/cli/test_shared_skills_payload.py
+    - -q
+    status: passed
+    summary: The manifest command passed on Linux.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: All 403 active manifests passed. Another 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: failed
+    summary: 342 of 343 commands passed. Three process cleanup timeout failures reproduced independently
+      at baseline 15ce45fd.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 15ce45fd
+    status: passed
+    summary: All eleven assessed stages passed. The CJS resolver lacks a validator and produced an
+      advisory E307.

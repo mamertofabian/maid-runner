@@ -104,7 +104,7 @@ jobs:
           uv sync --frozen --group dev
           echo "PYTHONPYCACHEPREFIX=$RUNNER_TEMP/maid-python-cache" >> "$GITHUB_ENV"
           npm ci
-          uv run python scripts/sync_claude_files.py
+          uv run python scripts/sync_claude_files.py --require-shared
           uv run playwright install --with-deps chromium
       - name: Check generated benchmark and agent pages
         run: |
@@ -175,7 +175,7 @@ jobs:
     - name: Install Chromium for website browser tests
       run: uv run playwright install --with-deps chromium
     - name: Sync Claude Code files for validation
-      run: uv run python scripts/sync_claude_files.py
+      run: uv run python scripts/sync_claude_files.py --require-shared
     - name: Run MAID validation
       run: uv run maid validate
     - name: Run MAID tests
@@ -199,7 +199,7 @@ jobs:
       run: >-
         python3 -m pip install build
     - name: Sync Claude Code files for distribution
-      run: python3 scripts/sync_claude_files.py
+      run: python3 scripts/sync_claude_files.py --require-shared
     - name: Build a binary wheel and a source tarball
       run: python3 -m build
     - name: Store the distribution packages

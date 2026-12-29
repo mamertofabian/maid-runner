@@ -51,13 +51,24 @@ def test_skills_uninstall_completes_on_windows_and_preserves_custom_skills(
     assert not (home / ".codex" / "skills" / "maid-onboard").exists()
 
 
+def test_codex_uninstall_uses_portable_shared_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    assert main(["init", "--tool", "codex"]) == 0
+    body = tmp_path / ".agents/skills/maid-planner/SKILL.md"
+    assert body.is_file()
+    assert main(["init", "--uninstall", "--tool", "codex"]) == 0
+    assert not body.exists()
+
+
 @WINDOWS_ONLY
 def test_init_uninstall_rejects_windows_junction_boundaries(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
     assert main(["init", "--tool", "codex"]) == 0
-    skills = tmp_path / ".codex" / "skills"
+    skills = tmp_path / ".agents" / "skills"
     outside = tmp_path / "outside-skills"
     skills.rename(outside)
     result = subprocess.run(

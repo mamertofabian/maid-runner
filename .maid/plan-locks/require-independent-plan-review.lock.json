@@ -1,0 +1,268 @@
+{
+  "manifest_path": "manifests/require-independent-plan-review.manifest.yaml",
+  "manifest_hash": "sha256-contract:3602217eaf16d8960ab539c9328953a9f4a7e6208120372a0259d628e3a94cca",
+  "test_hashes": {
+    "tests/test_independent_plan_review_guidance.py": "sha256-pyast:v2:a84cd2dd32252cae7b67bee84e350dbe137b236cd89eabfa5338dd7ab89e07f7",
+    "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:90d45142cc8359e730bc5413682a1b82bb911531f35700d5c3ec5b31d40fdcff"
+  },
+  "created_at": "2026-12-29T04:21:08.309908+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d4e9a6f12a0d9047b05d2713cf4ec2c4a256ddfb47e966682adc65768ff0da95",
+      "prior_test_hashes": {
+        "tests/test_independent_plan_review_guidance.py": "sha256-pyast:v2:a84cd2dd32252cae7b67bee84e350dbe137b236cd89eabfa5338dd7ab89e07f7",
+        "tests/integration/test_release_2_30_1.py": "sha256-pyast:v2:90d45142cc8359e730bc5413682a1b82bb911531f35700d5c3ec5b31d40fdcff"
+      },
+      "revised_at": "2026-12-29T04:21:10.160362+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/require-independent-plan-review.manifest.yaml -> manifests/require-independent-plan-review.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T04:21:09.911185+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/test_independent_plan_review_guidance.py -q",
+        "exit_code": 1,
+        "output_tail": "\u2713 Synced 10 skill directories to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/claude/skills\n\u2713 Synced 15 Codex skill directories to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/codex/skills\n\u2713 Synced Codex manifest.json to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/codex/manifest.json\n\u26a0\ufe0f  Warning: Source Cursor hooks not found: <pytest-tmp>/test_plan_review_guidance_reac0/.cursor/hooks.json. Skipping Cursor sync.\n\u2713 Synced 10 Antigravity skill directories to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/antigravity/skills\n\u2713 Synced Antigravity hooks.json to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/antigravity/hooks.json\n\u2713 Synced Antigravity manifest.json to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/antigravity/manifest.json\n\u2713 Synced 3 user skill directories to <pytest-tmp>/test_plan_review_guidance_reac0/maid_runner/user_skills\n\u26a0\ufe0f  Warning: Source file not found: <pytest-tmp>/test_plan_review_guidance_reac0/manifests/drafts/README.md. Skipping.\n\u2713 Synced 2 init workflow payload files\n\n============================================================\n\u2713 Sync complete!\n============================================================\n=========================== short test summary info ============================\nFAILED tests/test_independent_plan_review_guidance.py::test_planner_requires_review_before_both_handoffs\nFAILED tests/test_independent_plan_review_guidance.py::test_direct_review_delegates_without_recursion\nFAILED tests/test_independent_plan_review_guidance.py::test_missing_or_stale_plan_review_cannot_approve\nFAILED tests/test_independent_plan_review_guidance.py::test_plan_review_guidance_reaches_project_payloads\n4 failed in 0.12s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest tests/integration/test_release_2_30_1.py -q",
+        "exit_code": 1,
+        "output_tail": "----------------------------- Captured stdout call -----------------------------\nInitialized MAID in <temporary-project>\n  Created: manifests/\n  Created: manifests/drafts/\n  Created: .maidrc.yaml\n  Created: docs/draft-manifest-workflow.md\n  Created: docs/manifest-outcome-records.md\n  Created: manifests/drafts/README.md\n  Created: .pre-commit-config.yaml\n  Created: .gitignore\n  Updated: .claude/\n  Updated: CLAUDE.md\n  Ensure your Git hook runner invokes .pre-commit-config.yaml (standard setup: pre-commit install).\n  If core.hooksPath is configured, keep its dispatcher and have it run the project pre-commit configuration.\n\nNext steps:\n  maid howto quickstart\n=========================== short test summary info ============================\nFAILED tests/integration/test_release_2_30_1.py::test_init_detects_outdated_supersession_guidance\n1 failed, 4 passed in 1.06s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "bump-version-2.30.1",
+      "path": "tests/integration/test_release_2_30_1.py",
+      "predecessor_hash": "sha256-pyast:v2:36d94eda9764a1f03b2de6785a04d2e43e2a8715df0c36fea209670a335f663f",
+      "replacement_hash": "sha256-pyast:v2:90d45142cc8359e730bc5413682a1b82bb911531f35700d5c3ec5b31d40fdcff"
+    },
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/integration/test_release_2_30_1.py",
+      "predecessor_hash": "sha256-pyast:v2:36d94eda9764a1f03b2de6785a04d2e43e2a8715df0c36fea209670a335f663f",
+      "replacement_hash": "sha256-pyast:v2:90d45142cc8359e730bc5413682a1b82bb911531f35700d5c3ec5b31d40fdcff"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/instruction_payload.py:attribute:INSTRUCTION_PAYLOAD_VERSION",
+      "maid_runner/instruction_payload.py:attribute:INSTRUCTION_PAYLOAD_VERSION:kind=attribute",
+      "maid_runner/instruction_payload.py:attribute:INSTRUCTION_PAYLOAD_VERSION:type=str",
+      "tests/integration/test_release_2_30_1.py:test_init_detects_outdated_supersession_guidance",
+      "tests/integration/test_release_2_30_1.py:test_init_detects_outdated_supersession_guidance:kind=test_function",
+      "tests/integration/test_release_2_30_1.py:test_init_detects_outdated_supersession_guidance:returns=None",
+      "tests/test_independent_plan_review_guidance.py:test_direct_review_delegates_without_recursion",
+      "tests/test_independent_plan_review_guidance.py:test_direct_review_delegates_without_recursion:arg=tmp_path:type=Path:default=None",
+      "tests/test_independent_plan_review_guidance.py:test_direct_review_delegates_without_recursion:kind=test_function",
+      "tests/test_independent_plan_review_guidance.py:test_direct_review_delegates_without_recursion:returns=None",
+      "tests/test_independent_plan_review_guidance.py:test_missing_or_stale_plan_review_cannot_approve",
+      "tests/test_independent_plan_review_guidance.py:test_missing_or_stale_plan_review_cannot_approve:arg=tmp_path:type=Path:default=None",
+      "tests/test_independent_plan_review_guidance.py:test_missing_or_stale_plan_review_cannot_approve:kind=test_function",
+      "tests/test_independent_plan_review_guidance.py:test_missing_or_stale_plan_review_cannot_approve:returns=None",
+      "tests/test_independent_plan_review_guidance.py:test_plan_review_guidance_reaches_project_payloads",
+      "tests/test_independent_plan_review_guidance.py:test_plan_review_guidance_reaches_project_payloads:arg=tmp_path:type=Path:default=None",
+      "tests/test_independent_plan_review_guidance.py:test_plan_review_guidance_reaches_project_payloads:kind=test_function",
+      "tests/test_independent_plan_review_guidance.py:test_plan_review_guidance_reaches_project_payloads:returns=None",
+      "tests/test_independent_plan_review_guidance.py:test_planner_requires_review_before_both_handoffs",
+      "tests/test_independent_plan_review_guidance.py:test_planner_requires_review_before_both_handoffs:arg=tmp_path:type=Path:default=None",
+      "tests/test_independent_plan_review_guidance.py:test_planner_requires_review_before_both_handoffs:kind=test_function",
+      "tests/test_independent_plan_review_guidance.py:test_planner_requires_review_before_both_handoffs:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_independent_plan_review_guidance.py"
+      ],
+      "edit": [
+        "maid_runner/instruction_payload.py",
+        "tests/integration/test_release_2_30_1.py"
+      ],
+      "read": [
+        ".codex/skills/maid-implement-draft/SKILL.md",
+        ".codex/skills/maid-implementation-review/SKILL.md",
+        "docs/draft-manifest-workflow.md",
+        "docs/manifest-outcome-records.md",
+        "manifests/bump-version-2.30.1.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml",
+        "scripts/sync_claude_files.py"
+      ],
+      "scope": [
+        ".claude/skills/maid-plan-review/SKILL.md",
+        ".claude/skills/maid-planner/SKILL.md",
+        ".codex/skills/maid-plan-review/SKILL.md",
+        ".codex/skills/maid-planner/SKILL.md",
+        "docs/agent-skills.md",
+        "maid_runner/antigravity/skills/maid-plan-review/SKILL.md",
+        "maid_runner/antigravity/skills/maid-planner/SKILL.md",
+        "maid_runner/codex/skills/maid-plan-review/SKILL.md",
+        "maid_runner/codex/skills/maid-planner/SKILL.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_independent_plan_review_guidance.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_planner_requires_review_before_both_handoffs",
+              "description": "Verify Phase 3 inventory review before handoff and hardened review before approval and lock, including preapproval and the inventory evidence boundary.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_direct_review_delegates_without_recursion",
+              "description": "Check the direct coordinator path, each runtime's isolation instructions, verdict-neutral packet contents, reviewer-only role, wait and cleanup duties.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_or_stale_plan_review_cannot_approve",
+              "description": "Assert both skills preserve the gate on disabled or unavailable delegation, missing verdict, unresolved findings and a changed contract requiring fresh review.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_review_guidance_reaches_project_payloads",
+              "description": "Run real isolated sync and compare both skills across Claude, Codex and Antigravity against tracked sources and tracked outputs. Verify an older instruction stamp is stale via maid init --check.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/instruction_payload.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "INSTRUCTION_PAYLOAD_VERSION",
+              "description": "Identify the independent plan review payload with a new version at least 2026.12.29.1.",
+              "type": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/integration/test_release_2_30_1.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_init_detects_outdated_supersession_guidance",
+              "description": "Keep the release checks and verify the previous plan guidance is stale for all three tools.",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/bump-version-2.30.1.manifest.yaml",
+        "manifests/snapshot-cli-commands--main-2.manifest.yaml",
+        "scripts/sync_claude_files.py",
+        ".codex/skills/maid-implement-draft/SKILL.md",
+        ".codex/skills/maid-implementation-review/SKILL.md",
+        "docs/draft-manifest-workflow.md",
+        "docs/manifest-outcome-records.md"
+      ],
+      "scope": [
+        {
+          "path": ".claude/skills/maid-planner/SKILL.md",
+          "reason": "Require independent review in early handoff and full planning."
+        },
+        {
+          "path": ".codex/skills/maid-planner/SKILL.md",
+          "reason": "Keep Codex planning duties identical."
+        },
+        {
+          "path": ".claude/skills/maid-plan-review/SKILL.md",
+          "reason": "Define coordination, isolated reviewer duties and evidence boundaries."
+        },
+        {
+          "path": ".codex/skills/maid-plan-review/SKILL.md",
+          "reason": "Keep direct Codex review behavior identical."
+        },
+        {
+          "path": "maid_runner/codex/skills/maid-planner/SKILL.md",
+          "reason": "Refresh the tracked Codex planning payload via sync."
+        },
+        {
+          "path": "maid_runner/codex/skills/maid-plan-review/SKILL.md",
+          "reason": "Refresh the tracked Codex review payload via sync."
+        },
+        {
+          "path": "maid_runner/antigravity/skills/maid-planner/SKILL.md",
+          "reason": "Refresh the tracked Antigravity planning payload via sync."
+        },
+        {
+          "path": "maid_runner/antigravity/skills/maid-plan-review/SKILL.md",
+          "reason": "Refresh the tracked Antigravity review payload via sync."
+        },
+        {
+          "path": "docs/agent-skills.md",
+          "reason": "Document independent review in both modes and blocked review handling."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "bump-version-2.30.1",
+        "path": "tests/integration/test_release_2_30_1.py"
+      },
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/integration/test_release_2_30_1.py"
+      }
+    ],
+    "test_files": [
+      "tests/integration/test_release_2_30_1.py",
+      "tests/test_independent_plan_review_guidance.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/test_independent_plan_review_guidance.py -q",
+      "uv run python -m pytest tests/integration/test_release_2_30_1.py -q"
+    ],
+    "acceptance_commands": []
+  }
+}

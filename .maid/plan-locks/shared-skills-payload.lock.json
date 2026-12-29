@@ -1,0 +1,177 @@
+{
+  "manifest_path": "manifests/shared-skills-payload.manifest.yaml",
+  "manifest_hash": "sha256-contract:aad30a3235e4e3a42400f199b730a1f5d8b898167647e1fd9c870c435df40d44",
+  "test_hashes": {
+    "tests/cli/test_shared_skills_payload.py": "sha256-pyast:v2:b7f2fe8f153d26e2c95eb8cfb90e000689b74da0f29299461be7b531aaf32435"
+  },
+  "created_at": "2026-12-29T04:24:01.867083+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:c382517c435690a5eb77bf917199a123162272506174a27ea8131cd631b9d7cd",
+      "prior_test_hashes": {
+        "tests/cli/test_shared_skills_payload.py": "sha256-pyast:v2:b7f2fe8f153d26e2c95eb8cfb90e000689b74da0f29299461be7b531aaf32435"
+      },
+      "revised_at": "2026-12-29T04:24:02.436703+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/shared-skills-payload.manifest.yaml -> manifests/shared-skills-payload.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-29T04:24:02.208977+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest tests/cli/test_shared_skills_payload.py -q",
+        "exit_code": 1,
+        "output_tail": "\ntmp_path = PosixPath('<pytest-tmp>/test_sync_rejects_drift0')\n\n    def test_sync_rejects_drift(tmp_path: Path) -> None:\n        root = _sources(tmp_path / \"src\")\n        _sync(root, \"--require-shared\")\n        output = root / \"maid_runner/shared_skills\"\n        shutil.rmtree(output, ignore_errors=True)\n        _sync(root)\n>       assert (output / \"maid-planner/SKILL.md\").exists()\nE       AssertionError: assert False\nE        +  where False = exists()\nE        +    where exists = (PosixPath('<pytest-tmp>/test_sync_rejects_drift0/src/maid_runner/shared_skills') / 'maid-planner/SKILL.md').exists\n\ntests/cli/test_shared_skills_payload.py:69: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_shared_skills_payload.py::test_shared_wheel_inventory\nFAILED tests/cli/test_shared_skills_payload.py::test_review_runtime_selection\nFAILED tests/cli/test_shared_skills_payload.py::test_sync_rejects_drift - Ass...\n3 failed in 0.14s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "scripts/sync_claude_files.py:function:sync_shared_skills",
+      "scripts/sync_claude_files.py:function:sync_shared_skills:kind=function",
+      "scripts/sync_claude_files.py:function:sync_shared_skills:returns=None",
+      "tests/cli/test_shared_skills_payload.py:test_review_runtime_selection",
+      "tests/cli/test_shared_skills_payload.py:test_review_runtime_selection:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_payload.py:test_review_runtime_selection:kind=test_function",
+      "tests/cli/test_shared_skills_payload.py:test_review_runtime_selection:returns=None",
+      "tests/cli/test_shared_skills_payload.py:test_shared_wheel_inventory",
+      "tests/cli/test_shared_skills_payload.py:test_shared_wheel_inventory:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_payload.py:test_shared_wheel_inventory:kind=test_function",
+      "tests/cli/test_shared_skills_payload.py:test_shared_wheel_inventory:returns=None",
+      "tests/cli/test_shared_skills_payload.py:test_sync_rejects_drift",
+      "tests/cli/test_shared_skills_payload.py:test_sync_rejects_drift:arg=tmp_path:type=Path:default=None",
+      "tests/cli/test_shared_skills_payload.py:test_sync_rejects_drift:kind=test_function",
+      "tests/cli/test_shared_skills_payload.py:test_sync_rejects_drift:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_shared_skills_payload.py"
+      ],
+      "edit": [
+        "scripts/sync_claude_files.py"
+      ],
+      "read": [
+        ".claude/skills/maid-implementation-review/SKILL.md",
+        ".codex/skills/maid-implementation-review/SKILL.md",
+        "maid_runner/antigravity/skills/maid-implementation-review/SKILL.md",
+        "manifests/drafts/shared-agent-skills.epic.yaml"
+      ],
+      "scope": [
+        ".github/workflows/publish.yml",
+        ".gitignore",
+        "Makefile",
+        "pyproject.toml",
+        "tests/cli/_shared_wheel.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_shared_skills_payload.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_shared_wheel_inventory",
+              "description": "Sync twice in isolation and compare every shared wheel member and byte to expected source content. Exclude maid-onboard and internal skills.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_review_runtime_selection",
+              "description": "Resolve all three bundled references from the installed body and verify the exact independent reviewer calls and safeguards for each.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sync_rejects_drift",
+              "description": "Introduce a mismatched ordinary skill and an unrecognized reviewer section separately. Both must block publication. Exercise a missing Codex tree under strict sync with stale output and verify unflagged Claude-only sync still succeeds.",
+              "args": [
+                {
+                  "name": "tmp_path",
+                  "type": "Path"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "scripts/sync_claude_files.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "sync_shared_skills",
+              "description": "Generate the complete shared project payload deterministically from the release allowlist. Exercise directly in an isolated source checkout.",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/shared-agent-skills.epic.yaml",
+        ".claude/skills/maid-implementation-review/SKILL.md",
+        ".codex/skills/maid-implementation-review/SKILL.md",
+        "maid_runner/antigravity/skills/maid-implementation-review/SKILL.md"
+      ],
+      "scope": [
+        {
+          "path": "tests/cli/_shared_wheel.py",
+          "reason": "Isolated source and wheel fixtures for packaging and downstream installation tests."
+        },
+        {
+          "path": "Makefile",
+          "reason": "Require complete shared assets in the distribution build."
+        },
+        {
+          "path": ".github/workflows/publish.yml",
+          "reason": "Require strict shared sync for release packaging."
+        },
+        {
+          "path": "pyproject.toml",
+          "reason": "Include shared bodies, reviewer references and agent YAML in wheels."
+        },
+        {
+          "path": ".gitignore",
+          "reason": "Keep reproducible shared build outputs out of source control."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_shared_skills_payload.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest tests/cli/test_shared_skills_payload.py -q"
+    ],
+    "acceptance_commands": []
+  }
+}

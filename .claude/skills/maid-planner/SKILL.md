@@ -35,9 +35,19 @@ instead split planning — one agent owns strategy and the draft, another harden
 the contract (behavioral tests, red phase, plan lock) and implements. This skill
 supports either; the split is a choice, and any tool can play either role.
 
-In handoff mode the planning agent stops after Phase 3 and the adversarial
-self-review, and emits a handoff packet instead of writing behavioral tests or
-locking the plan:
+After Phase 3, perform adversarial self-review, then use `maid-plan-review`
+in inventory mode. Require an independent reviewer subagent to review the
+whole epic and its children or the individual draft, even for solo planning.
+Only after approval may you emit the handoff packet. This is an inventory
+decision only. An inventory approval cannot authorize promotion.
+
+If independent review is unavailable, disabled or missing a verdict,
+report the specific limitation and block handoff, approval, lock and promotion.
+Any local critique is advisory only. Report the mode, verdict and unresolved findings.
+Stop on nonapproval, resolve valid issues, rerun affected checks and send the
+complete updated packet to a new reviewer after changes.
+
+Include the following in the handoff packet.
 
 - draft manifest path under the repo's draft convention
 - scope boundaries and explicit out-of-scope notes
@@ -307,7 +317,10 @@ Revise the manifest, tests, or `temptations` until the clean path is explicit.
 
 ## Phase 7 — Review the Plan
 
-Before presenting the manifest, run a read-only MAID plan review using the `maid-plan-review` skill when available. The reviewer must confirm:
+For the hardened contract, you must use a fresh independent reviewer subagent
+through `maid-plan-review` before approval, lock or promotion, even with user
+preapproval or earlier inventory approval. Follow the same blocking and
+re-review rules as for inventory. The reviewer must confirm:
 
 - behavioral validation passes
 - every declared artifact is exercised
