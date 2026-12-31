@@ -1,0 +1,33 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Return project-relative paths matching manifest and Git separators on Windows (#168)
+type: fix
+files:
+  create:
+    - path: tests/core/test_windows_discovery_paths.py
+      artifacts:
+        - kind: test_function
+          name: test_nested_paths_match_manifest_and_git
+          args: []
+          returns: None
+  scope:
+    - path: maid_runner/core/_file_discovery.py
+      reason: Normalize discovered paths before matching Git output without changing the public signature.
+validate:
+  - python -m pytest -q tests/core/test_windows_discovery_paths.py
+created: '2026-12-31T01:09:09Z'
+outcome:
+  status: completed
+  summary: Windows discovery now returns manifest-relative paths and excludes nested Git-ignored files.
+  rationale: Convert the relative Path once at the comparison boundary, preserving native paths for filesystem access.
+  validation:
+    - command: [python, -m, pytest, -q, tests/core/test_windows_discovery_paths.py, tests/core/test_file_discovery.py, tests/core/validation/test_file_scope_gates.py]
+      status: passed
+      summary: The new regression failed before the change. All 45 focused tests passed on Windows after the fix.
+    - command: [maid, files, --fail-on, undeclared]
+      status: passed
+      summary: In the issue fixture with a validate command, greet.ts was tracked and generated.ts ignored. Adding an undeclared extra.ts still triggered exit 1.

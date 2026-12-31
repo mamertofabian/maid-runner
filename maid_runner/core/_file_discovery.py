@@ -71,7 +71,7 @@ def discover_source_files(
             continue
         if path.suffix not in exts:
             continue
-        rel = str(path.relative_to(root))
+        rel = path.relative_to(root).as_posix()
         # Skip excluded directories
         parts = path.relative_to(root).parts
         if any(part in _EXCLUDE_DIRS for part in parts):
