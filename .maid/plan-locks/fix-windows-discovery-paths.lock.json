@@ -1,0 +1,70 @@
+{
+  "manifest_path": "manifests/fix-windows-discovery-paths.manifest.yaml",
+  "manifest_hash": "sha256-contract:4e5310b216f74bfe14e301359f7ed2dc208440094fca6975baba4fd7168ccba3",
+  "test_hashes": {
+    "tests/core/test_windows_discovery_paths.py": "sha256-pyast:v2:81da330f532268d58aea4bf85cb387aca721a4a635d2feb26372e1690393fbb4"
+  },
+  "created_at": "2026-12-31T01:10:52.613542+00:00",
+  "revision": 1,
+  "revisions": [],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-31T01:10:53.703576+00:00",
+    "commands": [
+      {
+        "command": "python -m pytest -q tests/core/test_windows_discovery_paths.py",
+        "exit_code": 1,
+        "output_tail": "        subprocess.run([\"git\", \"init\", \"-q\"], cwd=tmp_path, check=True)\n        (tmp_path / \".gitignore\").write_text(\"src/lib/generated.ts\\n\")\n        lib = tmp_path / \"src\" / \"lib\"\n        lib.mkdir(parents=True)\n        (lib / \"greet.ts\").touch()\n        (lib / \"generated.ts\").touch()\n    \n>       assert discover_source_files(tmp_path, respect_gitignore=True) == [\n            \"src/lib/greet.ts\"\n        ]\nE       AssertionError: assert ['src\\\\lib\\\\g...ib\\\\greet.ts'] == ['src/lib/greet.ts']\nE         \nE         At index 0 diff: 'src\\\\lib\\\\generated.ts' != 'src/lib/greet.ts'\nE         Left contains one more item: 'src\\\\lib\\\\greet.ts'\nE         Use -v to get more diff\n\ntests\\core\\test_windows_discovery_paths.py:17: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/core/test_windows_discovery_paths.py::test_nested_paths_match_manifest_and_git\n1 failed in 0.65s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/test_windows_discovery_paths.py:test_nested_paths_match_manifest_and_git",
+      "tests/core/test_windows_discovery_paths.py:test_nested_paths_match_manifest_and_git:kind=test_function",
+      "tests/core/test_windows_discovery_paths.py:test_nested_paths_match_manifest_and_git:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_windows_discovery_paths.py"
+      ],
+      "edit": [],
+      "read": [],
+      "scope": [
+        "maid_runner/core/_file_discovery.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_windows_discovery_paths.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_nested_paths_match_manifest_and_git",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_file_discovery.py",
+          "reason": "Normalize discovered paths before matching Git output without changing the public signature."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_windows_discovery_paths.py"
+    ],
+    "validate_commands": [
+      "python -m pytest -q tests/core/test_windows_discovery_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}
