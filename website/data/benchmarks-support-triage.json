@@ -13,7 +13,7 @@
     "baselineCommit": "eb037df0db7b8b6a4a6f3372c1c44c80035d1c06",
     "timeLimitSeconds": 3600,
     "videoUrl": "https://www.youtube.com/watch?v=VjzbP7k4qcM",
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2027-01-01",
     "latestRepeatFrom": "2026-12-10"
   },
   "checks": [
@@ -4475,7 +4475,7 @@
       "model": "GPT-6.3 Astra",
       "effort": "low",
       "attempt": "rerun",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T01:03:20Z",
       "status": "completed",
       "review": "ready",
@@ -4518,7 +4518,7 @@
       "model": "GPT-6.3 Astra",
       "effort": "medium",
       "attempt": "rerun",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T01:08:05Z",
       "status": "completed",
       "review": "ready",
@@ -4561,7 +4561,7 @@
       "model": "GPT-6.3 Astra",
       "effort": "high",
       "attempt": "rerun",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T01:13:20Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -4604,7 +4604,7 @@
       "model": "GPT-6.3 Astra",
       "effort": "xhigh",
       "attempt": "rerun",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T01:24:50Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -4647,7 +4647,7 @@
       "model": "GPT-6.3 Astra",
       "effort": "max",
       "attempt": "rerun",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T01:46:31Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -5374,6 +5374,221 @@
       "notes": [],
       "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20261222T092720Z",
       "publishedOn": "2026-12-22"
+    },
+    {
+      "id": "gpt-6-3-astra-low-20270101t143940z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.3 Astra",
+      "effort": "low",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T14:39:40Z",
+      "status": "completed",
+      "review": "ready",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 270.434,
+      "freshTokens": 39688,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20270101T143940Z",
+      "publishedOn": "2027-01-01"
+    },
+    {
+      "id": "gpt-6-3-astra-medium-20270101t144427z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.3 Astra",
+      "effort": "medium",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T14:44:27Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 429.91,
+      "freshTokens": 55456,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20270101T144427Z",
+      "publishedOn": "2027-01-01"
+    },
+    {
+      "id": "gpt-6-3-astra-high-20270101t154218z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.3 Astra",
+      "effort": "high",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T15:42:18Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 838.863,
+      "freshTokens": 117011,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20270101T154218Z",
+      "publishedOn": "2027-01-01"
+    },
+    {
+      "id": "gpt-6-3-astra-xhigh-20270101t145153z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.3 Astra",
+      "effort": "xhigh",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T14:51:53Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1383.363,
+      "freshTokens": 174134,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20270101T145153Z",
+      "publishedOn": "2027-01-01"
+    },
+    {
+      "id": "gpt-6-3-astra-max-20270101t155921z",
+      "family": "gpt",
+      "client": "Codex CLI",
+      "model": "GPT-6.3 Astra",
+      "effort": "max",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T15:59:21Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "failed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1973.955,
+      "freshTokens": 245775,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": null,
+        "source": null
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20270101T155921Z",
+      "publishedOn": "2027-01-01"
     }
   ],
   "publishedComparison": [
@@ -5786,6 +6001,27 @@
           "claude-opus-5-5-xhigh-20261222t051923z": "The run timed out and received no score. Checks matched the previous attempt but the review outcome was changes requested.",
           "claude-sonnet-5-5-high-20261222t061938z": "Quality dropped 6.85 points. It newly missed escalating a VIP account-takeover report, falling to 6 of 7 on acceptance.",
           "claude-sonnet-5-5-xhigh-20261222t063526z": "Quality slipped 1.13 points. All checks held steady but the run took significantly longer, pulling the score down."
+        },
+        "model": "qwen4-35b-a3b-daily"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "runIds": [
+        "gpt-6-3-astra-low-20270101t143940z",
+        "gpt-6-3-astra-medium-20270101t144427z",
+        "gpt-6-3-astra-high-20270101t154218z",
+        "gpt-6-3-astra-xhigh-20270101t145153z",
+        "gpt-6-3-astra-max-20270101t155921z"
+      ],
+      "assessment": {
+        "summary": "Four of five runs declined this round while one improved. GPT-6.3 Astra at Max effort posted the largest gain of 2.64 points after passing a robustness check it previously missed. GPT-6.3 Astra at Medium effort saw the largest drop of 2.45 points, hurt by a worse review outcome and higher resource use.",
+        "runs": {
+          "gpt-6-3-astra-low-20270101t143940z": "Quality dipped 0.10 points. All checks held steady and the verdict stayed ready but token use rose noticeably.",
+          "gpt-6-3-astra-medium-20270101t144427z": "Quality dropped 2.45 points. Check totals were unchanged but the review outcome worsened to needing a fix after final review and time and tokens climbed sharply.",
+          "gpt-6-3-astra-high-20270101t154218z": "Quality fell 0.50 points. Checks and review outcome held steady but the run took longer and used more tokens.",
+          "gpt-6-3-astra-xhigh-20270101t145153z": "Quality slipped 0.31 points. All checks and the review verdict were unchanged while time and tokens increased.",
+          "gpt-6-3-astra-max-20270101t155921z": "Quality improved 2.64 points. The run newly passed a robustness check for escalating a report of publicly disclosed records and finished faster despite higher token use."
         },
         "model": "qwen4-35b-a3b-daily"
       }

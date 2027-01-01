@@ -1,0 +1,60 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Publish the January 1 GPT-6.3 Astra Support Triage reruns at all five efforts.
+type: feature
+created: "2027-01-01T16:48:02Z"
+metadata:
+  maid_task_base: 1f43b5b4153753025871361c4b456f5a61d2175e
+  tags: [website, benchmarks]
+description: |
+  Import five completed recordings into the January 1 round. Preserve previous
+  rounds, assess changes against December 22 and regenerate the site summaries.
+temptations:
+  - risk: Splitting Max into a separate round after midnight in Manila.
+    instead: Use January 1 UTC for all five recordings and retain source timestamps.
+  - risk: Reusing previous scores or reviews.
+    instead: Check recording IDs, passed checks and review results for each effort.
+files:
+  create:
+    - path: tests/test_benchmarks_january_1.py
+      artifacts:
+        - {kind: test_function, name: test_january_1_astra_reruns, args: [], returns: None}
+  scope:
+    - {path: website/data/benchmarks-support-triage.json, reason: Selected recordings and their assessed round.}
+    - {path: website/benchmarks/index.html, reason: Generated leaderboard.}
+    - {path: website/benchmarks.md, reason: Generated summary.}
+    - {path: website/agents/benchmarks.json, reason: Generated agent data.}
+    - {path: website/llms.txt, reason: Generated rankings.}
+  read:
+    - scripts/import_benchmark_run.py
+    - scripts/render_benchmarks_page.py
+    - scripts/assess_benchmark_week.py
+    - website/README.md
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_january_1.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot
+outcome:
+  status: completed
+  completed_at: "2027-01-01T16:56:17Z"
+  summary: Added all five GPT-6.3 Astra recordings to the January 1 round. Low led at 96.39 and Max gained 2.64 points to reach 90.00.
+  lessons:
+    - lesson_type: testing
+      summary: Run make sync-agent-payloads after updating to 2.31.0 so installation tests use the shared skills.
+      tags: [website, benchmarks]
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: The reviewer matched all five recordings to their checks, reviews, durations and tokens and verified prior rounds and scope. No blocking findings.
+  validation:
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 407 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 344 commands passed after syncing missing agent payloads. The focused website and benchmark suite passed 483 tests.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 1f43b5b4]
+      status: passed
+      summary: All 11 stages passed with the existing E307 warning for the TypeScript compiler resolver.
