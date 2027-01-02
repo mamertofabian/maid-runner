@@ -1,0 +1,454 @@
+{
+  "manifest_path": "manifests/131-01-generate-typescript-property-evidence.manifest.yaml",
+  "manifest_hash": "sha256-contract:621ec0c3aa70b91d977cd55ea25d9ec285a43dcdc5142cef43fde573008e7672",
+  "test_hashes": {
+    "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+    "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792"
+  },
+  "created_at": "2026-12-22T16:46:40.436414+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:aba1e00c22aee1af5a6850f218631142434b70778d0ccb0e273bd7c4966edb24",
+      "prior_test_hashes": {
+        "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:1a066597b048ff388fb29104affe9c6801712c38adcd6a6d5efaa5f0184a4306"
+      },
+      "revised_at": "2026-12-22T16:48:59.656811+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/131-01-generate-typescript-property-evidence.manifest.yaml -> manifests/131-01-generate-typescript-property-evidence.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:621ec0c3aa70b91d977cd55ea25d9ec285a43dcdc5142cef43fde573008e7672",
+      "prior_test_hashes": {
+        "tests/core/test_generate_bounded_property_evidence.py": "sha256-pyast:v2:96a828a82cd0e55710e70bca79c1a7303f211e0f35b8121cab32c3319b00ac8f",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:1a066597b048ff388fb29104affe9c6801712c38adcd6a6d5efaa5f0184a4306"
+      },
+      "revised_at": "2026-12-22T16:56:59.195889+00:00",
+      "reason": "Validate sampled prefix consistency, bound error provenance and preserve violations before a later exception",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-22T16:59:17.904718+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_generate_typescript_property_evidence.py tests/core/test_generate_bounded_property_evidence.py tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py",
+        "exit_code": 1,
+        "output_tail": "tmp_path = PosixPath('/tmp/pytest-of-atomrem/pytest-5724/test_python_only_and_existing_0')\n\n    def test_python_only_and_existing_exhaustive_contracts_preserve_behavior(tmp_path):\n        from tools.semantic_parity import python_parity_project\n>       from maid_runner.core.typescript_generation import (\n            validate_typescript_generated_evidence,\n        )\nE       ModuleNotFoundError: No module named 'maid_runner.core.typescript_generation'\n\ntests/core/test_generate_typescript_property_evidence.py:441: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_generated_policy_round_trips_and_changes_invalidate_approval\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_large_safe_domains_are_lazy_and_exhaustive_limit_remains\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_lower_corner_seed_and_multiple_failed_rules_are_deterministic\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_duplicate_draws_filters_and_early_exhaustion_never_inflate_coverage\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_missing_generator_and_interrupted_batches_block_required_checks\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_sampled_success_cannot_discharge_exhaustive_maximum\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_mixed_v9_reports_check_generator_policy_identity_and_freshness\nFAILED tests/core/test_generate_typescript_property_evidence.py::test_python_only_and_existing_exhaustive_contracts_preserve_behavior\n8 failed, 29 passed in 138.48s (0:02:18)",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": []
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.compiler_version",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.compiler_version:kind=attribute",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.compiler_version:of=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.compiler_version:type=str | None",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.emit_digest",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.emit_digest:kind=attribute",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.emit_digest:of=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.emit_digest:type=str | None",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.execution_digest",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.execution_digest:kind=attribute",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.execution_digest:of=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.execution_digest:type=str | None",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.input_digests",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.input_digests:kind=attribute",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.input_digests:of=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.input_digests:type=tuple[tuple[str, str], ...]",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.protocol_version",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.protocol_version:kind=attribute",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.protocol_version:of=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.protocol_version:type=str",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.runtime_version",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.runtime_version:kind=attribute",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.runtime_version:of=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:attribute:TypeScriptGeneratedEvidence.runtime_version:type=str | None",
+      "maid_runner/core/typescript_generation.py:class:TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:class:TypeScriptGeneratedEvidence:base=GeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:class:TypeScriptGeneratedEvidence:kind=class",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:kind=function",
+      "maid_runner/core/typescript_generation.py:function:run_typescript_generated_check:returns=TypeScriptGeneratedEvidence",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current:arg=evidence:type=TypeScriptGeneratedEvidence:default=None",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current:kind=function",
+      "maid_runner/core/typescript_generation.py:function:typescript_generated_evidence_is_current:returns=bool",
+      "maid_runner/core/typescript_generation.py:function:validate_typescript_generated_evidence",
+      "maid_runner/core/typescript_generation.py:function:validate_typescript_generated_evidence:arg=evidence:type=TypeScriptGeneratedEvidence:default=None",
+      "maid_runner/core/typescript_generation.py:function:validate_typescript_generated_evidence:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/typescript_generation.py:function:validate_typescript_generated_evidence:kind=function",
+      "maid_runner/core/typescript_generation.py:function:validate_typescript_generated_evidence:returns=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_duplicate_draws_filters_and_early_exhaustion_never_inflate_coverage",
+      "tests/core/test_generate_typescript_property_evidence.py:test_duplicate_draws_filters_and_early_exhaustion_never_inflate_coverage:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_duplicate_draws_filters_and_early_exhaustion_never_inflate_coverage:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_generated_policy_round_trips_and_changes_invalidate_approval",
+      "tests/core/test_generate_typescript_property_evidence.py:test_generated_policy_round_trips_and_changes_invalidate_approval:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_generated_policy_round_trips_and_changes_invalidate_approval:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_large_safe_domains_are_lazy_and_exhaustive_limit_remains",
+      "tests/core/test_generate_typescript_property_evidence.py:test_large_safe_domains_are_lazy_and_exhaustive_limit_remains:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_large_safe_domains_are_lazy_and_exhaustive_limit_remains:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_lower_corner_seed_and_multiple_failed_rules_are_deterministic",
+      "tests/core/test_generate_typescript_property_evidence.py:test_lower_corner_seed_and_multiple_failed_rules_are_deterministic:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_lower_corner_seed_and_multiple_failed_rules_are_deterministic:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_missing_generator_and_interrupted_batches_block_required_checks",
+      "tests/core/test_generate_typescript_property_evidence.py:test_missing_generator_and_interrupted_batches_block_required_checks:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_missing_generator_and_interrupted_batches_block_required_checks:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_mixed_v9_reports_check_generator_policy_identity_and_freshness",
+      "tests/core/test_generate_typescript_property_evidence.py:test_mixed_v9_reports_check_generator_policy_identity_and_freshness:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_mixed_v9_reports_check_generator_policy_identity_and_freshness:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_python_only_and_existing_exhaustive_contracts_preserve_behavior",
+      "tests/core/test_generate_typescript_property_evidence.py:test_python_only_and_existing_exhaustive_contracts_preserve_behavior:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_python_only_and_existing_exhaustive_contracts_preserve_behavior:kind=test_function",
+      "tests/core/test_generate_typescript_property_evidence.py:test_sampled_success_cannot_discharge_exhaustive_maximum",
+      "tests/core/test_generate_typescript_property_evidence.py:test_sampled_success_cannot_discharge_exhaustive_maximum:arg=tmp_path:type=None:default=None",
+      "tests/core/test_generate_typescript_property_evidence.py:test_sampled_success_cannot_discharge_exhaustive_maximum:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_generation.py",
+        "tests/core/test_generate_typescript_property_evidence.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "pyproject.toml",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/core/test_evaluate_typescript_properties.py",
+        "tests/core/test_generate_bounded_property_evidence.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_generation.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TypeScriptGeneratedEvidence",
+              "bases": [
+                "GeneratedEvidence"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "execution_digest",
+              "of": "TypeScriptGeneratedEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "emit_digest",
+              "of": "TypeScriptGeneratedEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "runtime_version",
+              "of": "TypeScriptGeneratedEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "compiler_version",
+              "of": "TypeScriptGeneratedEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "input_digests",
+              "of": "TypeScriptGeneratedEvidence",
+              "type": "tuple[tuple[str, str], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "protocol_version",
+              "of": "TypeScriptGeneratedEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "run_typescript_generated_check",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TypeScriptGeneratedEvidence"
+            },
+            {
+              "kind": "function",
+              "name": "validate_typescript_generated_evidence",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "evidence",
+                  "type": "TypeScriptGeneratedEvidence"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "typescript_generated_evidence_is_current",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "evidence",
+                  "type": "TypeScriptGeneratedEvidence"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_generate_typescript_property_evidence.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_generated_policy_round_trips_and_changes_invalidate_approval",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_large_safe_domains_are_lazy_and_exhaustive_limit_remains",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lower_corner_seed_and_multiple_failed_rules_are_deterministic",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_duplicate_draws_filters_and_early_exhaustion_never_inflate_coverage",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_generator_and_interrupted_batches_block_required_checks",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_sampled_success_cannot_discharge_exhaustive_maximum",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mixed_v9_reports_check_generator_policy_identity_and_freshness",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_python_only_and_existing_exhaustive_contracts_preserve_behavior",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/requirement_verdict.py",
+        "pyproject.toml",
+        "tools/semantic_parity.py",
+        "maid_runner/core/_test_command_execution.py",
+        "tests/core/test_generate_bounded_property_evidence.py",
+        "tests/core/test_evaluate_typescript_properties.py",
+        "tests/cli/test_enforce_typescript_verification.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Permit the existing generated policy for TypeScript scalars while retaining the disclosure guard."
+        },
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "reason": "Validate the native strategy and retain strict strategy-separated approval identities."
+        },
+        {
+          "path": "maid_runner/core/generated_evidence.py",
+          "reason": "Share supervised draw ordering, eligibility and sampling accounting while retaining Python execution."
+        },
+        {
+          "path": "maid_runner/core/typescript_evidence.py",
+          "reason": "Fail closed for generated plans on exhaustive paths and reuse private fingerprint construction."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Select generated TS checks, including final freshness and stale handling, before the exhaustive branch."
+        },
+        {
+          "path": "maid_runner/core/semantic_reconciliation.py",
+          "reason": "Dispatch only matching plan and evidence families and validate every generated property."
+        },
+        {
+          "path": "maid_runner/core/typescript_freshness.py",
+          "reason": "Factor private current-input reconstruction without weakening the exhaustive API."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Select and validate v9 generated TS envelopes and mixed impact views passively."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Distinguish sampled evidence and sample budgets in summaries, text and JSON."
+        },
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Keep Python worker guards strict and expose shared private supervision plumbing if needed for the isolated sampler."
+        },
+        {
+          "path": "maid_runner/core/semantic_invocation.py",
+          "reason": "Reuse typed observation judgement across search and reduction, retaining the Python-only public callback boundary."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/core/test_evaluate_typescript_properties.py",
+      "tests/core/test_generate_bounded_property_evidence.py",
+      "tests/core/test_generate_typescript_property_evidence.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_generate_typescript_property_evidence.py tests/core/test_generate_bounded_property_evidence.py tests/core/test_evaluate_typescript_properties.py tests/cli/test_enforce_typescript_verification.py"
+    ],
+    "acceptance_commands": []
+  }
+}

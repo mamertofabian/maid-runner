@@ -1,0 +1,812 @@
+{
+  "manifest_path": "manifests/134-02-separate-svelte-import-evidence.manifest.yaml",
+  "manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+  "test_hashes": {
+    "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+    "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+    "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+    "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+    "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+    "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+    "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+    "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+    "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:3d0f6cf6b2c47914ffba4e2d936bd8c95429828fbf3d8d2fdf7771c61130bde6"
+  },
+  "created_at": "2026-12-23T15:12:38.285507+00:00",
+  "revision": 23,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:24c8d6c8fd324b394c4676e1e30c75d4f0c9ec279b53696a0d62ec9344688cdb",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:7f39701afe6cbd912733e7aa274758cf7a7cf8dfe123a66b1727c89a1ef0907f"
+      },
+      "revised_at": "2026-12-23T15:13:47.372070+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/134-02-separate-svelte-import-evidence.manifest.yaml -> manifests/134-02-separate-svelte-import-evidence.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:7f39701afe6cbd912733e7aa274758cf7a7cf8dfe123a66b1727c89a1ef0907f"
+      },
+      "revised_at": "2026-12-23T15:19:27.691651+00:00",
+      "reason": "Cover sibling barrels and unique star exports, component props and unrelated malformed or external lookups",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:efab128cb4b08eb77e2eea648c888ae84cfd38e602aeae1a985b3fa830bf7dba"
+      },
+      "revised_at": "2026-12-23T15:23:01.209815+00:00",
+      "reason": "Normalize planned inputs and handle explicit export precedence, sibling reexports and alias selection outside the project cwd",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:6c650a31946b2a4d7ae93c835ee62a4baca231667daabcc98f8bdf1198cc40f1"
+      },
+      "revised_at": "2026-12-23T15:27:39.757663+00:00",
+      "reason": "Resolve a namespace export only through its original module and distinguish explicit default and named exports from wildcard fallback",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:b0e7e827acfa388726c3d2a1ff7421ce328f37cebc84c7b370bbc52f139c5715"
+      },
+      "revised_at": "2026-12-23T15:31:18.965465+00:00",
+      "reason": "Drop synthetic nested paths from ambiguous namespaces while retaining unique star exports alongside unrelated named declarations",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:8ed3da12dc0d1224d8f021a024d0f4652df0312716fd95967d6cb6d82d69c26c"
+      },
+      "revised_at": "2026-12-23T15:33:45.969113+00:00",
+      "reason": "Retain receiver identity across named namespace aliases and distinguish unrelated default expressions from wildcard shadowing",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:551f4e07b6184f98d1992106752299fc2671f1007df95809fb59546bcd2fabe0"
+      },
+      "revised_at": "2026-12-23T15:37:38.441150+00:00",
+      "reason": "Bind TypeScript reference collection to the validation root despite conflicting caller aliases",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:7ab78d9b78bad0c53ce99ba873aee14c4479799006c513ab913049211d686781"
+      },
+      "revised_at": "2026-12-23T15:41:51.302041+00:00",
+      "reason": "Normalize both slash forms on planned creates before attribution and preserve diagnostic locations",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:452d49e4435f19bdc115c00610a16fba792352bfed7553679668c77dd6738ba1"
+      },
+      "revised_at": "2026-12-23T15:45:16.231622+00:00",
+      "reason": "Bind default imports to component or explicit export origins before matching same-name local symbols",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:e96578c0d076e1ccdc2b9543cb039cdf9c1063a531a42a1caa0b2652a32fbfae"
+      },
+      "revised_at": "2026-12-23T15:49:23.482675+00:00",
+      "reason": "Separate type-only barrel statements and export specifiers from value matches",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:13308b535ce618a42e88130cf9dd07d14ecec0ee55f4b58e5472ffe6ac6f836d"
+      },
+      "revised_at": "2026-12-23T15:52:21.807929+00:00",
+      "reason": "Reject incomplete import spellings and retain quoted aliases and class ownership in physical matching",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:b078dc81e2db1e081e5131696fff75f0c08755c161fedde7920b15b696f29c0c"
+      },
+      "revised_at": "2026-12-23T15:56:14.437558+00:00",
+      "reason": "Reject unclassified export spellings, disambiguate direct star providers and apply planned alias ordering consistently",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:35c9a8e03c020dba4f637af0b7473564f5b00c5aff1b206d14d4dc1866583f5f"
+      },
+      "revised_at": "2026-12-23T16:00:14.474488+00:00",
+      "reason": "Deduplicate identical physical wildcard origins and distinguish unrelated default and named export clauses",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:c2fe2fe941ad0d5c617e7152e4bc650808a960a88762d52485769f5827277e99"
+      },
+      "revised_at": "2026-12-23T16:02:55.031951+00:00",
+      "reason": "Preserve baseUrl fallback after all paths alias candidates are absent",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:aeeed42a5c4017c0c1b8e2a0af69b250487190fd400ad367dfbe9cebfc64293f"
+      },
+      "revised_at": "2026-12-23T16:05:55.975420+00:00",
+      "reason": "Continue ordered mappings past provably absent external candidates without credit for external or uncertain targets",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:263865c21557c34ef1adc0d485ec7550bf21a68e3dbc7d4e4a2fb4ba1f402457"
+      },
+      "revised_at": "2026-12-23T16:08:41.096042+00:00",
+      "reason": "Apply the requested module suffix to both local and external alias candidates",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:928ff25b95e7df7a46d7cc9d715620ae59616b82be9f9c19e06d5bbde980f16f"
+      },
+      "revised_at": "2026-12-23T16:12:12.081670+00:00",
+      "reason": "Use the same physical spelling for ordinary alias lookup and collision-aware matching even with only the fallback declared",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:c5530d7af9986b93072c96a3f7f7476a29a139994e1101c2a27261e224922db5"
+      },
+      "revised_at": "2026-12-23T17:05:46.507941+00:00",
+      "reason": "Resolve re-exported named and star bindings separately from a direct local default with the same spelling",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:c279c63ab752f9e593ee28d4d548277d15a11ba9d75bef65ab9dd60860c60f47"
+      },
+      "revised_at": "2026-12-23T17:08:53.939037+00:00",
+      "reason": "Require positive direct named evidence for existing TS siblings when re-export resolution is inconclusive",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:c35128c87ffda04fdfd47294ca46ab1d5774e8932dc521e2dd97d0dddd1d36dd"
+      },
+      "revised_at": "2026-12-23T17:11:38.693267+00:00",
+      "reason": "Preserve explicit local named exports of a named default declaration in direct and namespace references",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:ca2efbfed42794649ce4026a6521f0c161c90a0465bbdd3e25a51aa00b577cd2"
+      },
+      "revised_at": "2026-12-23T17:14:51.172148+00:00",
+      "reason": "Resolve class and function export ownership through one binding rule and exclude erased types from runtime evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ffa601224b305fad3a6dd35de016fe5f69353cd9aa310aa0f28a9a8ffd951348",
+      "prior_test_hashes": {
+        "tests/core/validation/test_path_backed_e200_identities.py": "sha256-pyast:v2:59830a0fabf85819975ffc92a5549a8103b1a30826e521c0cceed839b14bab2a",
+        "tests/core/validation/test_behavioral_coverage.py": "sha256-pyast:v2:947ef5a68bc824910f74a46bfbbcb8b4dc20b548ac880ca34c95529aa9719683",
+        "tests/core/validation/test_artifact_collection_cache.py": "sha256-pyast:v2:5432dd04463defbe610669c808bc5b94e89d4152290a1ec5e0bcbacbaba1c165",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_identity_matching.py": "sha256-pyast:v2:0f7d57bb346f2f76b4b4478bdd7183860eb4536e9d666e1038675a846292611f",
+        "tests/validators/test_typescript_identity.py": "sha256-pyast:v2:ffca3172e21b1d8376711a9a0177f634f4adfd40e36e64cc28c85957db8fe273",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/core/validation/test_separate_svelte_import_evidence.py": "sha256-pyast:v2:2b476eda43392a723ab06c838d88ddadfd8c42342f3a624a498f266e719f4037"
+      },
+      "revised_at": "2026-12-23T17:18:17.946343+00:00",
+      "reason": "Attribute named Svelte imports to module scripts only and preserve default component and prop evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T17:18:22.912475+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/validation/test_separate_svelte_import_evidence.py tests/core/validation/test_path_backed_e200_identities.py tests/core/validation/test_behavioral_coverage.py tests/core/validation/test_artifact_collection_cache.py tests/core/test_ts_module_paths.py tests/core/test_tsconfig_paths.py tests/core/test_identity_matching.py tests/validators/test_typescript_identity.py tests/validators/test_svelte.py",
+        "exit_code": 1,
+        "output_tail": "                ):\n>                   assert _check(\n                        project,\n                        [PLAIN, COMP],\n                        [_use(SPEC + \".svelte\", binding, call)],\n                        mode,\n                        edit=True,\n                    ) == {COMP}\nE                   AssertionError: assert {'src/math.ts'} == {'src/math.svelte'}\nE                     \nE                     Extra items in the left set:\nE                     'src/math.ts'\nE                     Extra items in the right set:\nE                     'src/math.svelte'\nE                     Use -v to get more diff\n\ntests/core/validation/test_separate_svelte_import_evidence.py:103: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/validation/test_separate_svelte_import_evidence.py::test_component_and_state_imports_do_not_cover_the_plain_typescript_sibling\n1 failed, 275 passed in 3.23s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_a_single_ambiguous_reference_cannot_cover_two_declared_creates",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_a_single_ambiguous_reference_cannot_cover_two_declared_creates:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_a_single_ambiguous_reference_cannot_cover_two_declared_creates:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_alias_namespace_and_barrel_collisions_require_the_actual_target",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_alias_namespace_and_barrel_collisions_require_the_actual_target:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_alias_namespace_and_barrel_collisions_require_the_actual_target:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_component_and_state_imports_do_not_cover_the_plain_typescript_sibling",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_component_and_state_imports_do_not_cover_the_plain_typescript_sibling:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_component_and_state_imports_do_not_cover_the_plain_typescript_sibling:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_implementation_coverage_and_behavioral_validation_agree_on_the_missing_owner",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_implementation_coverage_and_behavioral_validation_agree_on_the_missing_owner:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_implementation_coverage_and_behavioral_validation_agree_on_the_missing_owner:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_name_only_fallback_cannot_repair_a_wrong_import_but_a_correct_reference_can",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_name_only_fallback_cannot_repair_a_wrong_import_but_a_correct_reference_can:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_name_only_fallback_cannot_repair_a_wrong_import_but_a_correct_reference_can:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_typescript_import_does_not_cover_a_svelte_component_or_state_module",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_typescript_import_does_not_cover_a_svelte_component_or_state_module:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_typescript_import_does_not_cover_a_svelte_component_or_state_module:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_unique_component_and_state_imports_preserve_public_module_identity",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_unique_component_and_state_imports_preserve_public_module_identity:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_unique_component_and_state_imports_preserve_public_module_identity:kind=test_function",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_warm_validation_rechecks_siblings_retargets_and_project_roots",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_warm_validation_rechecks_siblings_retargets_and_project_roots:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_separate_svelte_import_evidence.py:test_warm_validation_rechecks_siblings_retargets_and_project_roots:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/validation/test_separate_svelte_import_evidence.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_artifact_collection_cache.py",
+        "maid_runner/core/_implementation_runner.py",
+        "maid_runner/core/_js_ts_imports.py",
+        "maid_runner/core/identity.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/validate.py",
+        "maid_runner/validators/_typescript_parse.py",
+        "maid_runner/validators/base.py",
+        "maid_runner/validators/registry.py",
+        "maid_runner/validators/svelte.py",
+        "maid_runner/validators/typescript.py",
+        "manifests/086-01-fix-path-backed-e200-identities.manifest.yaml",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "manifests/fix-svelte5-props-artifact-collection.manifest.yaml",
+        "pyproject.toml",
+        "tests/core/test_identity_matching.py",
+        "tests/core/test_ts_module_paths.py",
+        "tests/core/test_tsconfig_paths.py",
+        "tests/core/validation/test_artifact_collection_cache.py",
+        "tests/core/validation/test_behavioral_coverage.py",
+        "tests/core/validation/test_path_backed_e200_identities.py",
+        "tests/validators/test_svelte.py",
+        "tests/validators/test_typescript_identity.py"
+      ],
+      "scope": [
+        "maid_runner/core/_behavioral_validation.py",
+        "maid_runner/core/_implementation_coverage.py",
+        "maid_runner/core/_ts_export_scanner.py",
+        "maid_runner/core/_tsconfig_paths.py",
+        "maid_runner/core/_validation_test_artifacts.py",
+        "maid_runner/core/ts_module_paths.py",
+        "maid_runner/validators/_typescript_behavioral.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/validation/test_separate_svelte_import_evidence.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_component_and_state_imports_do_not_cover_the_plain_typescript_sibling",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_typescript_import_does_not_cover_a_svelte_component_or_state_module",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unique_component_and_state_imports_preserve_public_module_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_a_single_ambiguous_reference_cannot_cover_two_declared_creates",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_alias_namespace_and_barrel_collisions_require_the_actual_target",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_name_only_fallback_cannot_repair_a_wrong_import_but_a_correct_reference_can",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_warm_validation_rechecks_siblings_retargets_and_project_roots",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_implementation_coverage_and_behavioral_validation_agree_on_the_missing_owner",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/result.py",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "manifests/086-01-fix-path-backed-e200-identities.manifest.yaml",
+        "manifests/fix-svelte5-props-artifact-collection.manifest.yaml",
+        "maid_runner/core/identity.py",
+        "maid_runner/core/validate.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/_artifact_collection_cache.py",
+        "maid_runner/core/_js_ts_imports.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/_implementation_runner.py",
+        "maid_runner/validators/_typescript_parse.py",
+        "maid_runner/validators/base.py",
+        "maid_runner/validators/typescript.py",
+        "maid_runner/validators/svelte.py",
+        "maid_runner/validators/registry.py",
+        "pyproject.toml",
+        "tests/core/validation/test_path_backed_e200_identities.py",
+        "tests/core/validation/test_behavioral_coverage.py",
+        "tests/core/validation/test_artifact_collection_cache.py",
+        "tests/core/test_ts_module_paths.py",
+        "tests/core/test_tsconfig_paths.py",
+        "tests/core/test_identity_matching.py",
+        "tests/validators/test_typescript_identity.py",
+        "tests/validators/test_svelte.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_behavioral_validation.py",
+          "reason": "Use path-specific reference evidence for collision-sensitive E200 decisions."
+        },
+        {
+          "path": "maid_runner/core/_implementation_coverage.py",
+          "reason": "Apply the same matching rule in implementation coverage without changing its exemptions."
+        },
+        {
+          "path": "maid_runner/core/_validation_test_artifacts.py",
+          "reason": "Share private collision context across the two validation paths, retaining the test file and importer."
+        },
+        {
+          "path": "maid_runner/validators/_typescript_behavioral.py",
+          "reason": "Preserve source-specifier and binding evidence from the existing import collector before suffix normalization."
+        },
+        {
+          "path": "maid_runner/core/ts_module_paths.py",
+          "reason": "Distinguish colliding physical candidates internally using current module selection and cache boundaries."
+        },
+        {
+          "path": "maid_runner/core/_tsconfig_paths.py",
+          "reason": "Retain actual alias candidates before conversion to public module IDs."
+        },
+        {
+          "path": "maid_runner/core/_ts_export_scanner.py",
+          "reason": "Keep the physical re-export target available to the private collision check."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_identity_matching.py",
+      "tests/core/test_ts_module_paths.py",
+      "tests/core/test_tsconfig_paths.py",
+      "tests/core/validation/test_artifact_collection_cache.py",
+      "tests/core/validation/test_behavioral_coverage.py",
+      "tests/core/validation/test_path_backed_e200_identities.py",
+      "tests/core/validation/test_separate_svelte_import_evidence.py",
+      "tests/validators/test_svelte.py",
+      "tests/validators/test_typescript_identity.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/validation/test_separate_svelte_import_evidence.py tests/core/validation/test_path_backed_e200_identities.py tests/core/validation/test_behavioral_coverage.py tests/core/validation/test_artifact_collection_cache.py tests/core/test_ts_module_paths.py tests/core/test_tsconfig_paths.py tests/core/test_identity_matching.py tests/validators/test_typescript_identity.py tests/validators/test_svelte.py"
+    ],
+    "acceptance_commands": []
+  }
+}

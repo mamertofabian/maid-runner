@@ -1,0 +1,371 @@
+{
+  "manifest_path": "manifests/133-08-verify-typescript-impact-reuse.manifest.yaml",
+  "manifest_hash": "sha256-contract:2c4de99c9d6e9f219f53110fbf3b66f5d18ed8fe7011bd812f03d87067a4fddc",
+  "test_hashes": {
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+    "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+    "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+    "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+    "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+    "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+    "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+    "tests/core/test_knockout_evidence_cache.py": "sha256-pyast:v2:38f037907646cecc43ba146e0e93e9d81a3f5d3ff3086f17a68cffec90432d03",
+    "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b"
+  },
+  "created_at": "2026-12-23T08:35:20.633291+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7138f24a2f7bda38ddd4a8a2da58483340b5744c693cc9feb23db90bbf710071",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+        "tests/core/test_knockout_evidence_cache.py": "sha256-pyast:v2:38f037907646cecc43ba146e0e93e9d81a3f5d3ff3086f17a68cffec90432d03",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:2b63b569fff61b52398c43c30d381f6f1cd8c49637807caf641db7caf2b7f8d8"
+      },
+      "revised_at": "2026-12-23T08:38:39.782078+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/133-08-verify-typescript-impact-reuse.manifest.yaml -> manifests/133-08-verify-typescript-impact-reuse.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:2c4de99c9d6e9f219f53110fbf3b66f5d18ed8fe7011bd812f03d87067a4fddc",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+        "tests/core/test_knockout_evidence_cache.py": "sha256-pyast:v2:38f037907646cecc43ba146e0e93e9d81a3f5d3ff3086f17a68cffec90432d03",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:2b63b569fff61b52398c43c30d381f6f1cd8c49637807caf641db7caf2b7f8d8"
+      },
+      "revised_at": "2026-12-23T08:47:55.729239+00:00",
+      "reason": "Recheck the effective baseline and toolchain after final inventory reads, guard widened runs and reuse complete large snapshot pairs by content identity",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:2c4de99c9d6e9f219f53110fbf3b66f5d18ed8fe7011bd812f03d87067a4fddc",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/core/test_trace_typescript_contract_impact.py": "sha256-pyast:v2:ff15c52f5a5c6f6fbed1fb601796f1f3fb0dd66ed24a3ce39e4dbec98305c3a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+        "tests/core/test_knockout_evidence_cache.py": "sha256-pyast:v2:38f037907646cecc43ba146e0e93e9d81a3f5d3ff3086f17a68cffec90432d03",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:638cf1e7e1a9bc5e0dc775b0df784730e7d57654c8ed893bcdf26d68f9e66c6f"
+      },
+      "revised_at": "2026-12-23T08:56:29.277976+00:00",
+      "reason": "Bind command launcher and runner bytes across precise and widened runs and compare requested ref tip separately from the effective merge base",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T08:57:52.705273+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_compare_semantic_contracts.py tests/cli/test_enforce_typescript_contract_impact.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/cli/test_verify_typescript_impact_reuse.py tests/cli/test_enforce_contract_impact.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_artifact_coverage_evidence_cache.py tests/core/test_knockout_evidence_cache.py",
+        "exit_code": 1,
+        "output_tail": "E                 \"nodes\": [\nE                   \"src/p.ts\",\nE                   \"src/bridge.ts\",\nE                   \"src/a.ts\",\nE                   \"manifests/a.manifest.yaml\"\nE                 ],\nE                 \"edge_kinds\": [\nE                   \"import\",\nE                   \"import\",\nE                   \"owner\"\nE                 ],\nE                 \"sna\nE       assert 0 == 1\n\ntests/cli/test_enforce_typescript_contract_impact.py:35: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_byte_and_negative_lookup_changes_invalidate_warm_graphs\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_stale_aggregate_evidence_and_whole_project_drift_remain_blocking\nFAILED tests/cli/test_verify_typescript_impact_reuse.py::test_moving_baseline_and_unrelated_worktree_edits_cannot_reuse_prior_impact\n3 failed, 97 passed in 82.98s (0:01:22)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_byte_and_negative_lookup_changes_invalidate_warm_graphs",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_byte_and_negative_lookup_changes_invalidate_warm_graphs:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_byte_and_negative_lookup_changes_invalidate_warm_graphs:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_failed_and_concurrent_runs_cannot_exchange_partial_inputs",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_failed_and_concurrent_runs_cannot_exchange_partial_inputs:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_failed_and_concurrent_runs_cannot_exchange_partial_inputs:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_installed_bridge_and_missing_tools_have_explicit_distinct_outcomes",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_installed_bridge_and_missing_tools_have_explicit_distinct_outcomes:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_installed_bridge_and_missing_tools_have_explicit_distinct_outcomes:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_moving_baseline_and_unrelated_worktree_edits_cannot_reuse_prior_impact",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_moving_baseline_and_unrelated_worktree_edits_cannot_reuse_prior_impact:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_moving_baseline_and_unrelated_worktree_edits_cannot_reuse_prior_impact:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_published_requirement_edit_revalidates_unchanged_consumers_and_blocks_on_failure",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_published_requirement_edit_revalidates_unchanged_consumers_and_blocks_on_failure:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_published_requirement_edit_revalidates_unchanged_consumers_and_blocks_on_failure:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_python_only_and_no_contract_runs_avoid_typescript_graph_startup",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_python_only_and_no_contract_runs_avoid_typescript_graph_startup:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_python_only_and_no_contract_runs_avoid_typescript_graph_startup:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_removed_imports_still_reach_unchanged_owners_after_cache_warmup",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_removed_imports_still_reach_unchanged_owners_after_cache_warmup:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_removed_imports_still_reach_unchanged_owners_after_cache_warmup:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_same_bytes_in_distinct_roots_or_histories_keep_independent_identity",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_same_bytes_in_distinct_roots_or_histories_keep_independent_identity:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_same_bytes_in_distinct_roots_or_histories_keep_independent_identity:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_stale_aggregate_evidence_and_whole_project_drift_remain_blocking",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_stale_aggregate_evidence_and_whole_project_drift_remain_blocking:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_stale_aggregate_evidence_and_whole_project_drift_remain_blocking:kind=test_function",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_unchanged_final_check_reuses_each_snapshot_without_waiving_freshness",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_unchanged_final_check_reuses_each_snapshot_without_waiving_freshness:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_verify_typescript_impact_reuse.py:test_unchanged_final_check_reuses_each_snapshot_without_waiving_freshness:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_verify_typescript_impact_reuse.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/reference/index.rst",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/_dependency_index.py",
+        "maid_runner/core/_maid_validate_command_cache.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/verify_profiles.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_artifact_coverage_evidence_cache.py",
+        "tests/cli/test_enforce_contract_impact.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "tests/core/test_knockout_evidence_cache.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py",
+        "tests/core/test_trace_typescript_contract_impact.py"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/change_assessment.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/typescript_impact_resolution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_verify_typescript_impact_reuse.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_published_requirement_edit_revalidates_unchanged_consumers_and_blocks_on_failure",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_removed_imports_still_reach_unchanged_owners_after_cache_warmup",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unchanged_final_check_reuses_each_snapshot_without_waiving_freshness",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_byte_and_negative_lookup_changes_invalidate_warm_graphs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_bytes_in_distinct_roots_or_histories_keep_independent_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_and_concurrent_runs_cannot_exchange_partial_inputs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_aggregate_evidence_and_whole_project_drift_remain_blocking",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_python_only_and_no_contract_runs_avoid_typescript_graph_startup",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_installed_bridge_and_missing_tools_have_explicit_distinct_outcomes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_moving_baseline_and_unrelated_worktree_edits_cannot_reuse_prior_impact",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/core/test_trace_typescript_contract_impact.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/typescript_impact_owners.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/_dependency_index.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/_maid_validate_command_cache.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/obligations.py",
+        "docs/reference/index.rst",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/cli/test_enforce_contract_impact.py",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py",
+        "tests/cli/test_artifact_coverage_evidence_cache.py",
+        "tests/core/test_knockout_evidence_cache.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/contract_impact.py",
+          "reason": "Bound exact graph reuse to one invocation and guard final verification with a fresh comparison of live inputs."
+        },
+        {
+          "path": "maid_runner/core/typescript_impact_resolution.py",
+          "reason": "Reuse complete immutable resolution only by exact tool, profile, source and lookup identities."
+        },
+        {
+          "path": "maid_runner/core/change_assessment.py",
+          "reason": "Thread the same bounded per-run context through the two independent impact computations."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Own and discard per-verification reuse state without altering cache or task permissions."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Publish the tested isolated consumer workflow, exclusions and fallback example."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Link the runnable dependency example and document scope, freshness and execution boundaries."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_artifact_coverage_evidence_cache.py",
+      "tests/cli/test_enforce_contract_impact.py",
+      "tests/cli/test_enforce_typescript_contract_impact.py",
+      "tests/cli/test_verify_typescript_impact_reuse.py",
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_inventory_typescript_impact_inputs.py",
+      "tests/core/test_knockout_evidence_cache.py",
+      "tests/core/test_resolve_typescript_impact_imports.py",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py",
+      "tests/core/test_trace_typescript_contract_impact.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_compare_semantic_contracts.py tests/cli/test_enforce_typescript_contract_impact.py tests/core/test_trace_typescript_contract_impact.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/cli/test_verify_typescript_impact_reuse.py tests/cli/test_enforce_contract_impact.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_artifact_coverage_evidence_cache.py tests/core/test_knockout_evidence_cache.py"
+    ],
+    "acceptance_commands": []
+  }
+}

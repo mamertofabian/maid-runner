@@ -35,7 +35,9 @@ def test_publish_workflow_installs_npm_dependencies_before_maid_tests() -> None:
     runs = _run_steps_for_job(Path(".github/workflows/publish.yml"), "test")
 
     npm_install_index = runs.index("npm ci")
-    maid_test_index = runs.index("uv run maid test --jobs 1 --pytest-workers 4")
+    maid_test_index = runs.index(
+        "uv run maid test --jobs 1 --pytest-workers 4 --command-timeout 2400"
+    )
     full_pytest_index = runs.index("uv run python -m pytest tests/ -v")
 
     assert npm_install_index < maid_test_index
@@ -48,7 +50,10 @@ def test_publish_workflow_bounds_maid_test_workers_on_hosted_matrix() -> None:
     test_job = workflow["jobs"]["test"]
     maid_test_step = _named_step_for_job(workflow_path, "test", "Run MAID tests")
 
-    assert maid_test_step["run"] == "uv run maid test --jobs 1 --pytest-workers 4"
+    assert (
+        maid_test_step["run"]
+        == "uv run maid test --jobs 1 --pytest-workers 4 --command-timeout 2400"
+    )
     assert "if" not in maid_test_step
     assert test_job["strategy"]["matrix"]["python-version"] == [
         "3.10",

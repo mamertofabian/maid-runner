@@ -17,6 +17,7 @@ from maid_runner.core._test_assertions import (
 )
 from maid_runner.core._validation_test_artifacts import (
     collect_test_artifacts,
+    _coverage_references,
     find_test_files,
     get_validator_for_test,
 )
@@ -91,6 +92,9 @@ def _validate_artifacts_used_in_tests(
                 file_to_module_path(fs.path, project_root) if fs.path else None
             )
             resolver = None
+        coverage, resolver = _coverage_references(
+            manifest, fs, test_artifacts, project_root, registry, resolver
+        )
         for artifact in fs.artifacts:
             if artifact.is_private:
                 continue
@@ -104,7 +108,7 @@ def _validate_artifacts_used_in_tests(
                 signature=artifact.signature,
             )
             used = False
-            for refs in test_artifacts.values():
+            for refs in coverage.values():
                 if match_artifact_to_references(
                     identity,
                     refs,

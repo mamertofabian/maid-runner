@@ -1,0 +1,268 @@
+{
+  "manifest_path": "manifests/135-06-demonstrate-semantic-evidence-freshness.manifest.yaml",
+  "manifest_hash": "sha256-contract:91edb1f1f81a7138db89c05f0c1eb7a760daa44b60badd29bb504a9e4f7bb650",
+  "test_hashes": {
+    "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+    "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+    "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+    "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+    "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+    "tests/integration/test_semantic_evidence_freshness.py": "sha256-pyast:v2:491d91a95d7812c1d37d37e31ded40588080261ad207035a68cfd35b5711b11f"
+  },
+  "created_at": "2026-12-24T00:47:59.816358+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:2bdec383b17b010665d3b384d8632e52f01821867cd75ad12a1b56aedb21e1db",
+      "prior_test_hashes": {
+        "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/integration/test_semantic_evidence_freshness.py": "sha256-pyast:v2:5c9c21d472c6c0fe4026a35bbe252ae75959f7eefa43fdb7aedd54511690462c"
+      },
+      "revised_at": "2026-12-24T00:50:15.811005+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-06-demonstrate-semantic-evidence-freshness.manifest.yaml -> manifests/135-06-demonstrate-semantic-evidence-freshness.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:91edb1f1f81a7138db89c05f0c1eb7a760daa44b60badd29bb504a9e4f7bb650",
+      "prior_test_hashes": {
+        "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/integration/test_semantic_evidence_freshness.py": "sha256-pyast:v2:5c9c21d472c6c0fe4026a35bbe252ae75959f7eefa43fdb7aedd54511690462c"
+      },
+      "revised_at": "2026-12-24T00:55:56.161823+00:00",
+      "reason": "Bind passive report evidence and required plan-lock rows to the actual obligations projection",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:91edb1f1f81a7138db89c05f0c1eb7a760daa44b60badd29bb504a9e4f7bb650",
+      "prior_test_hashes": {
+        "tests/cli/test_artifact_coverage_evidence_cache.py": "sha256-pyast:v2:72a79e016b163edbea0e4d208d8a9e13ded2b816745fe5bf451073edc9a219d3",
+        "tests/cli/test_enforce_contract_impact.py": "sha256-pyast:v2:faee146a6c6b50a99364f53523e4a512445883b675dc4fe1ffeeee08bb456e12",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990",
+        "tests/cli/test_verify_typescript_impact_reuse.py": "sha256-pyast:v2:279705c4d189147ca102ba6e55381ea2fe21eb53b03027b1eca94560dd08540b",
+        "tests/cli/test_enforce_typescript_contract_impact.py": "sha256-pyast:v2:7b5769ecca9e10e99263049548d85f5b3fe2a005f7757fe81da0998afdec7f23",
+        "tests/integration/test_semantic_evidence_freshness.py": "sha256-pyast:v2:b51f89fd35b004acf3a6341fc5d88569862dd33c8fc4496b021a3fcef38359ec"
+      },
+      "revised_at": "2026-12-24T01:05:50.643801+00:00",
+      "reason": "Require cache exercise commands and compare individual live launches, fresh verdict and simultaneous selective disclosure",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T01:08:36.534447+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_semantic_evidence_freshness.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_verify_typescript_impact_reuse.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_artifact_coverage_evidence_cache.py",
+        "exit_code": 1,
+        "output_tail": "            \"historical-unverified\",\n            \"failed\",\n            \"satisfied\",\n        ]\n        guide = (\n            (ROOT / \"docs/agent-retry-protocol.md\")\n            .read_text()\n            .split(\"## Retry a mixed verification\")[1]\n        )\n>       assert (\n            \"test_artifact_coverage_evidence_cache.py\" in guide\n            and \"test_warm_coverage_knockout_and_test_caches_cannot_hide_changed_provider\"\n            in guide\n        )\nE       assert ('test_artifact_coverage_evidence_cache.py' in ' after input drift\\n\\nRun the following with `uv run python` in a trusted, provisioned checkout\\nafter `npm ci`. This...1\", \"!== 42\"))\\n        show(verify(root, 1))\\n        target.write_text(before)\\n        show(verify(root, 0))\\n~~~\\n')\n\ntests/integration/test_semantic_evidence_freshness.py:76: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_semantic_evidence_freshness.py::test_published_retry_steps_warm_and_restore_a_known_good_project\n1 failed, 58 passed in 165.70s (0:02:45)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_semantic_evidence_freshness.py:test_compiler_byte_change_and_new_shadow_cannot_reuse_the_warm_verdict",
+      "tests/integration/test_semantic_evidence_freshness.py:test_compiler_byte_change_and_new_shadow_cannot_reuse_the_warm_verdict:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_evidence_freshness.py:test_compiler_byte_change_and_new_shadow_cannot_reuse_the_warm_verdict:kind=test_function",
+      "tests/integration/test_semantic_evidence_freshness.py:test_consumer_checks_follow_historical_edges_across_invocations",
+      "tests/integration/test_semantic_evidence_freshness.py:test_consumer_checks_follow_historical_edges_across_invocations:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_evidence_freshness.py:test_consumer_checks_follow_historical_edges_across_invocations:kind=test_function",
+      "tests/integration/test_semantic_evidence_freshness.py:test_passive_report_and_approved_replay_cannot_replace_live_validation",
+      "tests/integration/test_semantic_evidence_freshness.py:test_passive_report_and_approved_replay_cannot_replace_live_validation:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_evidence_freshness.py:test_passive_report_and_approved_replay_cannot_replace_live_validation:kind=test_function",
+      "tests/integration/test_semantic_evidence_freshness.py:test_pin_and_config_changes_have_distinct_blocking_evidence",
+      "tests/integration/test_semantic_evidence_freshness.py:test_pin_and_config_changes_have_distinct_blocking_evidence:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_evidence_freshness.py:test_pin_and_config_changes_have_distinct_blocking_evidence:kind=test_function",
+      "tests/integration/test_semantic_evidence_freshness.py:test_published_retry_steps_warm_and_restore_a_known_good_project",
+      "tests/integration/test_semantic_evidence_freshness.py:test_published_retry_steps_warm_and_restore_a_known_good_project:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_evidence_freshness.py:test_published_retry_steps_warm_and_restore_a_known_good_project:kind=test_function",
+      "tests/integration/test_semantic_evidence_freshness.py:test_same_size_source_change_invalidates_old_observations_with_preserved_mtime",
+      "tests/integration/test_semantic_evidence_freshness.py:test_same_size_source_change_invalidates_old_observations_with_preserved_mtime:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_semantic_evidence_freshness.py:test_same_size_source_change_invalidates_old_observations_with_preserved_mtime:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_semantic_evidence_freshness.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/_maid_validate_command_cache.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_replay.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "tests/cli/test_artifact_coverage_evidence_cache.py",
+        "tests/cli/test_enforce_contract_impact.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py",
+        "tests/cli/test_verify_typescript_impact_reuse.py",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "docs/agent-retry-protocol.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_semantic_evidence_freshness.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_published_retry_steps_warm_and_restore_a_known_good_project",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_size_source_change_invalidates_old_observations_with_preserved_mtime",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pin_and_config_changes_have_distinct_blocking_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_compiler_byte_change_and_new_shadow_cannot_reuse_the_warm_verdict",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_consumer_checks_follow_historical_edges_across_invocations",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passive_report_and_approved_replay_cannot_replace_live_validation",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/cli/test_artifact_coverage_evidence_cache.py",
+        "tests/cli/test_enforce_contract_impact.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "tools/semantic_parity.py",
+        "docs/semantic-verification.md",
+        "docs/reference/examples.rst",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/_artifact_coverage_cache.py",
+        "maid_runner/core/_maid_validate_command_cache.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/replay.py",
+        "package.json",
+        "package-lock.json",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py",
+        "tests/cli/test_verify_typescript_impact_reuse.py",
+        "tests/cli/test_enforce_typescript_contract_impact.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/agent-retry-protocol.md",
+          "reason": "Add a tested example of warm verification, passive inspection and the correct action for source, pin or dependency drift."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_artifact_coverage_evidence_cache.py",
+      "tests/cli/test_enforce_contract_impact.py",
+      "tests/cli/test_enforce_typescript_contract_impact.py",
+      "tests/cli/test_verify_typescript_impact_reuse.py",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py",
+      "tests/integration/test_semantic_evidence_freshness.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_semantic_evidence_freshness.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_verify_typescript_impact_reuse.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_artifact_coverage_evidence_cache.py"
+    ],
+    "acceptance_commands": []
+  }
+}

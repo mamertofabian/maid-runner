@@ -1,0 +1,520 @@
+{
+  "manifest_path": "manifests/130-02-resolve-typescript-programs.manifest.yaml",
+  "manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+  "test_hashes": {
+    "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+    "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+    "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4de87a3bed4b6a91688624645dd6d57415063e49f0c1f3cc0b73f4be3298ed29"
+  },
+  "created_at": "2026-12-21T12:16:39.366248+00:00",
+  "revision": 10,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:04107b2ac5e0a6255d2976bf99bbf4764dc3f5d15292a4e33b212338bbc44b73",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:35855d83dc38e65ef2c82295f6c9e9163640f908bbbb188892875d338da7e6e1"
+      },
+      "revised_at": "2026-12-21T12:16:44.684505+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/130-02-resolve-typescript-programs.manifest.yaml -> manifests/130-02-resolve-typescript-programs.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:35855d83dc38e65ef2c82295f6c9e9163640f908bbbb188892875d338da7e6e1"
+      },
+      "revised_at": "2026-12-21T12:20:38.612887+00:00",
+      "reason": "Pin runtime signature and replacement-library insertion before execution",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:c76e154a259d4c864f11eb3e0f20d00b80d5bb4fc77227175f0925a965b2e971"
+      },
+      "revised_at": "2026-12-21T12:22:56.763228+00:00",
+      "reason": "Exercise project CLI byte equality and PATH-sensitive program identity",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:7b6356c37a4d6f50b208482e48e35c215c9f2478ebb498ba8d321c8e226739e8"
+      },
+      "revised_at": "2026-12-21T12:25:29.613718+00:00",
+      "reason": "Check emitted dependency profile even on byte agreement and reject nested compiler boundaries",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:53d015ca0fb2425a0f96d68d27dc92c55ea674f47067750ceafc4fb697301efc"
+      },
+      "revised_at": "2026-12-21T12:28:13.552142+00:00",
+      "reason": "Require package metadata to be valid UTF-8 JSON for Node",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:bbb39f3a7f64a44383fa2036855db2da930a7093d995e675e237c90a2ea01a8b"
+      },
+      "revised_at": "2026-12-21T12:30:39.961916+00:00",
+      "reason": "Verify canonical compiler API and package CLI entry mappings",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:55e4cc1393462389e629d713a2878545d246b50b9690aa7708a83a26d7046c6d"
+      },
+      "revised_at": "2026-12-21T12:33:08.995594+00:00",
+      "reason": "Require unambiguous Node package type metadata",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:4ab742fcf397b19039dcea54b7596bea51c72bf8ea2c9d655efb97d03c50267b"
+      },
+      "revised_at": "2026-12-21T12:35:29.664267+00:00",
+      "reason": "Validate the compiler response before native invocation and guard supported runtimes",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7343a7d4afd58a457703da2866bf430e269249b7ca303f1e82e11701e44500a5",
+      "prior_test_hashes": {
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_programs.py": "sha256-pyast:v2:2c8c2c76dabc3ccce7edae0c334070c3f218b0bc46cf625d8c6620e9ce60c7c5"
+      },
+      "revised_at": "2026-12-21T12:38:01.253071+00:00",
+      "reason": "Prove native CLI disables the shared Node compilation cache",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T12:38:06.219742+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_resolve_typescript_programs.py tests/core/test_ts_compiler_resolver.py tests/core/test_ts_module_paths.py",
+        "exit_code": 1,
+        "output_tail": "\ntests/core/test_resolve_typescript_programs.py:392: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nroot = PosixPath('/tmp/pytest-of-atomrem/pytest-5079/test_compiler_timeout_output_l0')\ntimeout = 0.001\n\n    def _resolve(root, timeout=15):\n>       from maid_runner.core.typescript_program import resolve_typescript_program\nE       ModuleNotFoundError: No module named 'maid_runner.core.typescript_program'\n\ntests/core/test_resolve_typescript_programs.py:98: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_resolve_typescript_programs.py::test_native_build_and_isolated_emit_agree_on_entry_bytes_and_identity\nFAILED tests/core/test_resolve_typescript_programs.py::test_compiler_rejects_mismatched_exports_and_nonprimitive_signatures\nFAILED tests/core/test_resolve_typescript_programs.py::test_imports_reexports_transforms_and_ambiguous_package_scopes_are_rejected\nFAILED tests/core/test_resolve_typescript_programs.py::test_local_compiler_is_required_and_stale_output_cannot_shadow_source\nFAILED tests/core/test_resolve_typescript_programs.py::test_same_size_source_config_and_resolution_changes_invalidate_programs\nFAILED tests/core/test_resolve_typescript_programs.py::test_compiler_timeout_output_limits_and_preloads_fail_without_project_writes\n6 failed, 78 passed in 4.78s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/130-01-declare-typescript-contracts.lock.json",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/semantic_contract.py",
+      "maid_runner/core/semantic_execution.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/typescript_contract.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/130-01-declare-typescript-contracts.manifest.yaml",
+      "manifests/drafts/130-01-declare-typescript-contracts.manifest.yaml",
+      "tests/core/test_declare_typescript_contracts.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.compiler_version",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.compiler_version:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.compiler_version:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.compiler_version:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emit_digest",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emit_digest:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emit_digest:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emit_digest:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emitted_js",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emitted_js:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emitted_js:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.emitted_js:type=bytes",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.execution_digest",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.execution_digest:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.execution_digest:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.execution_digest:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.export_name",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.export_name:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.export_name:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.export_name:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.file_path",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.file_path:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.file_path:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.file_path:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.input_digests",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.input_digests:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.input_digests:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.input_digests:type=tuple[tuple[str, str], ...]",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.parameter_types",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.parameter_types:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.parameter_types:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.parameter_types:type=tuple[str, ...]",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.return_type",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.return_type:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.return_type:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.return_type:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_path",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_path:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_path:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_path:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_version",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_version:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_version:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.runtime_version:type=str",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.source_digest",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.source_digest:kind=attribute",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.source_digest:of=TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:attribute:TypeScriptProgram.source_digest:type=str",
+      "maid_runner/core/typescript_program.py:class:TypeScriptProgram",
+      "maid_runner/core/typescript_program.py:class:TypeScriptProgram:kind=class",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:kind=function",
+      "maid_runner/core/typescript_program.py:function:resolve_typescript_program:returns=TypeScriptProgram",
+      "tests/core/test_resolve_typescript_programs.py:test_compiler_rejects_mismatched_exports_and_nonprimitive_signatures",
+      "tests/core/test_resolve_typescript_programs.py:test_compiler_rejects_mismatched_exports_and_nonprimitive_signatures:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_programs.py:test_compiler_rejects_mismatched_exports_and_nonprimitive_signatures:kind=test_function",
+      "tests/core/test_resolve_typescript_programs.py:test_compiler_timeout_output_limits_and_preloads_fail_without_project_writes",
+      "tests/core/test_resolve_typescript_programs.py:test_compiler_timeout_output_limits_and_preloads_fail_without_project_writes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_programs.py:test_compiler_timeout_output_limits_and_preloads_fail_without_project_writes:kind=test_function",
+      "tests/core/test_resolve_typescript_programs.py:test_imports_reexports_transforms_and_ambiguous_package_scopes_are_rejected",
+      "tests/core/test_resolve_typescript_programs.py:test_imports_reexports_transforms_and_ambiguous_package_scopes_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_programs.py:test_imports_reexports_transforms_and_ambiguous_package_scopes_are_rejected:kind=test_function",
+      "tests/core/test_resolve_typescript_programs.py:test_local_compiler_is_required_and_stale_output_cannot_shadow_source",
+      "tests/core/test_resolve_typescript_programs.py:test_local_compiler_is_required_and_stale_output_cannot_shadow_source:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_programs.py:test_local_compiler_is_required_and_stale_output_cannot_shadow_source:kind=test_function",
+      "tests/core/test_resolve_typescript_programs.py:test_native_build_and_isolated_emit_agree_on_entry_bytes_and_identity",
+      "tests/core/test_resolve_typescript_programs.py:test_native_build_and_isolated_emit_agree_on_entry_bytes_and_identity:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_programs.py:test_native_build_and_isolated_emit_agree_on_entry_bytes_and_identity:kind=test_function",
+      "tests/core/test_resolve_typescript_programs.py:test_same_size_source_config_and_resolution_changes_invalidate_programs",
+      "tests/core/test_resolve_typescript_programs.py:test_same_size_source_config_and_resolution_changes_invalidate_programs:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_programs.py:test_same_size_source_config_and_resolution_changes_invalidate_programs:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_program.py",
+        "tests/core/test_resolve_typescript_programs.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_js_ts_imports.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/_tsconfig_paths.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_module_paths.py",
+        "maid_runner/core/typescript_contract.py",
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/core/test_ts_compiler_resolver.py",
+        "tests/core/test_ts_module_paths.py"
+      ],
+      "scope": [
+        "maid_runner/core/ts_semantic_compiler.cjs"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_program.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TypeScriptProgram"
+            },
+            {
+              "kind": "attribute",
+              "name": "file_path",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "export_name",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "source_digest",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "emitted_js",
+              "of": "TypeScriptProgram",
+              "type": "bytes"
+            },
+            {
+              "kind": "attribute",
+              "name": "emit_digest",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "runtime_path",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "runtime_version",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "compiler_version",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "input_digests",
+              "of": "TypeScriptProgram",
+              "type": "tuple[tuple[str, str], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "execution_digest",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "parameter_types",
+              "of": "TypeScriptProgram",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "return_type",
+              "of": "TypeScriptProgram",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "resolve_typescript_program",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TypeScriptProgram"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_resolve_typescript_programs.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_native_build_and_isolated_emit_agree_on_entry_bytes_and_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_compiler_rejects_mismatched_exports_and_nonprimitive_signatures",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_imports_reexports_transforms_and_ambiguous_package_scopes_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_local_compiler_is_required_and_stale_output_cannot_shadow_source",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_size_source_config_and_resolution_changes_invalidate_programs",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_compiler_timeout_output_limits_and_preloads_fail_without_project_writes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/ts_module_paths.py",
+        "maid_runner/core/_tsconfig_paths.py",
+        "maid_runner/core/_js_ts_imports.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/semantic_contract.py",
+        "pyproject.toml",
+        "package.json",
+        "package-lock.json",
+        "tests/core/test_ts_compiler_resolver.py",
+        "tests/core/test_ts_module_paths.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/ts_semantic_compiler.cjs",
+          "reason": "Create the private compiler entry point and test its protocol through resolve_typescript_program. No public JS exports."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_resolve_typescript_programs.py",
+      "tests/core/test_ts_compiler_resolver.py",
+      "tests/core/test_ts_module_paths.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_resolve_typescript_programs.py tests/core/test_ts_compiler_resolver.py tests/core/test_ts_module_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,100 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Recycle TypeScript case workers after 64 cases instead of 512
+type: fix
+created: '2026-12-26T10:40:18Z'
+metadata:
+  priority: high
+  tags: [typescript, verification, performance, ci]
+description: |
+  A TypeScript check runs every case in a context and module of its own. Worker
+  threads own batches of 512 cases, so V8 can release the module graphs only
+  when a thread ends. The largest state contract, 65,536 cases with 16 fields,
+  therefore missed the 30 second limit on a hosted runner with four cores, even
+  when nothing else ran there.
+
+  Recycle a thread after 64 cases. On four cores that check then used 26 to 29
+  seconds of processor time instead of 35 to 49, and 10.6 to 12.0 seconds of
+  wall time instead of 13.1 to 17.7. Each case keeps its fresh context
+  and module. The order of the answers, the protocol, the eight slots, the heap,
+  memory and message limits and the 30 second deadline do not change.
+
+  The budget probe refuses to run when a shipped limit differs from the one it
+  knows. Update its expected batch size, its reported limit and its count of
+  batches. Its own test then expects 16 batches of 64 for 1,024 cases. The
+  isolation control keeps 1,025 cases, which now cross 16 full batches.
+  Batches are private. No manifest, evidence or packet records their size. The
+  worker file is part of the runtime identity, so saved TypeScript evidence is
+  checked again once after this change, as after any change of the worker.
+
+  Checks of 65 to 512 cases now use two to eight threads instead of one. The
+  worker alone then took 0.10 instead of 0.34 seconds for 512 cases and 0.28
+  instead of 0.53 seconds of processor time. Checks of up to 64 cases do not change.
+replaces_test_pins:
+- {owner: run-full-domain-checks-in-one-ci-job, path: tests/performance/test_typescript_verification_budgets.py}
+temptations:
+- risk: Raise the 30 second limit or shrink the largest contract in its test.
+  instead: Keep both and spend less processor time per case.
+- risk: Reuse a context or module for several cases to save more time.
+  instead: Keep one fresh context and one fresh module per case. Only the lifetime of the thread changes.
+- risk: Let the probe accept any batch size.
+  instead: Pin the new size, so that later drift still stops the probe.
+files:
+  scope:
+  - path: maid_runner/core/ts_semantic_worker.cjs
+    reason: Set the number of cases that one worker thread runs.
+  - path: tools/check_typescript_budgets.py
+    reason: Expect the new batch size and count its batches.
+  edit:
+  - path: tests/performance/test_typescript_verification_budgets.py
+    artifacts:
+    - {kind: test_function, name: test_probe_observes_real_supervised_cases_and_independent_results, args: [name: tmp_path]}
+    - {kind: test_function, name: test_failures_leave_no_descendants_or_reusable_partial_output, args: [name: tmp_path]}
+  read:
+  - maid_runner/core/typescript_worker.py
+  - tests/core/test_supervise_typescript_cases.py
+  - tests/core/test_execute_typescript_transitions.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/core/test_supervise_typescript_cases.py tests/core/test_execute_typescript_transitions.py
+outcome:
+  status: completed
+  summary: A TypeScript case worker thread now ends after 64 cases instead of 512. The largest state check
+    uses about a quarter less processor time. Every case keeps its own context and module, and no limit changed.
+  lessons:
+  - lesson_type: implementation-pattern
+    summary: Many live vm contexts in one thread cost more garbage collection than starting threads more often.
+      Measured with the worker alone, 64 cases per thread were also faster for checks of 256 cases and more.
+    paths: [maid_runner/core/ts_semantic_worker.cjs]
+  - lesson_type: validation-gap
+    summary: A limit that holds on a fast local machine can still be missed on a hosted runner with the same
+      number of cores. Run the largest contract there before calling the limit safe.
+    paths: [tests/core/test_execute_typescript_transitions.py]
+  review_notes:
+  - source: maid-plan-review
+    severity: resolved
+    summary: Ready. The description then named the effect on saved evidence and on checks of 65 to 512 cases.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Two fresh rounds without blockers. After the first, plan revision 3 made the deadline test
+      require exactly one completed batch again.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: The output tail of the red evidence of revision 3 also shows one monitor failure caused by load.
+      The two tests that failed are the changed ones.
+  - source: implementation
+    severity: limitation
+    summary: Hosted CI had not run when this was written. The deep profile was not run, at the request of
+      the maintainer.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD]
+    status: passed
+    summary: All 9 stages passed without blocking findings, including the validation command of this manifest.
+  - command: [uv, run, python, -m, pytest, -v, '--durations=0', '@tests/support/full_domain_tests.txt']
+    status: passed
+    summary: On four cores with Python 3.12 all 24 listed tests passed in 529 seconds, among them the
+      largest state contract and the seven budget tests.
+  completed_at: '2026-12-26T11:12:00+00:00'

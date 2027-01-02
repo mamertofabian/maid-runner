@@ -1,0 +1,115 @@
+{
+  "manifest_path": "manifests/run-full-size-checks-with-node-26.manifest.yaml",
+  "manifest_hash": "sha256-contract:16b19f02ec8d3d9d5e60b1da4b8f4a189b69f22200f8a61bf85e499f4144e078",
+  "test_hashes": {
+    "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:65549b1124a785442992f10cac9a6a5b12a876af544baab4cc51fbf0a0c959ce",
+    "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a"
+  },
+  "created_at": "2026-12-26T11:48:04.265254+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:6a52d27ffd0abb11fed2a5a9626cedc97a3657743da598aa6db271ad51076744",
+      "prior_test_hashes": {
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:65549b1124a785442992f10cac9a6a5b12a876af544baab4cc51fbf0a0c959ce",
+        "tests/ci/test_github_actions_templates.py": "sha256-pyast:v2:c05d32cf56faeac9831979edb1921534a32261e8bb5d2a10bf1b8bb1c8c2ff6a"
+      },
+      "revised_at": "2026-12-26T11:48:09.569214+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/run-full-size-checks-with-node-26.manifest.yaml -> manifests/run-full-size-checks-with-node-26.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T11:48:08.891627+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/ci/test_full_domain_checks.py tests/ci/test_github_actions_templates.py",
+        "exit_code": 1,
+        "output_tail": "\n    def test_one_required_job_runs_the_checks_that_the_other_jobs_skip():\n        job = _job(\"maid-test.yml\", \"full-domain-checks\")\n    \n        assert job[\"if\"] == REPOSITORY\n        assert job[\"runs-on\"] == \"ubuntu-latest\"\n        assert \"continue-on-error\" not in job and SWITCH not in str(job)\n        assert SWITCH not in str(_workflow(\"maid-test.yml\").get(\"env\"))\n        assert job[\"env\"] == {\"UV_LINK_MODE\": \"copy\", \"UV_PYTHON\": \"3.12\"}\n        [python] = [s for s in job[\"steps\"] if \"setup-python\" in s.get(\"uses\", \"\")]\n        assert python[\"with\"][\"python-version\"] == \"3.12\"\n        # The runner's own Node 24 needs far more processor time for each case.\n>       [node] = [s for s in job[\"steps\"] if \"setup-node\" in s.get(\"uses\", \"\")]\n        ^^^^^^\nE       ValueError: not enough values to unpack (expected 1, got 0)\n\ntests/ci/test_full_domain_checks.py:184: ValueError\n=========================== short test summary info ============================\nFAILED tests/ci/test_full_domain_checks.py::test_one_required_job_runs_the_checks_that_the_other_jobs_skip\n1 failed, 13 passed in 3.84s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "fit-repository-test-batches-on-hosted-runners",
+      "path": "tests/ci/test_full_domain_checks.py",
+      "predecessor_hash": "sha256-pyast:v2:8501798f605bdb208824538ad9a68ef9b138b21cef80ee435a8f9f07317a8203",
+      "replacement_hash": "sha256-pyast:v2:65549b1124a785442992f10cac9a6a5b12a876af544baab4cc51fbf0a0c959ce"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/ci/test_full_domain_checks.py:test_one_required_job_runs_the_checks_that_the_other_jobs_skip",
+      "tests/ci/test_full_domain_checks.py:test_one_required_job_runs_the_checks_that_the_other_jobs_skip:kind=test_function"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "tests/ci/test_full_domain_checks.py"
+      ],
+      "read": [
+        "docs/semantic-verification.md",
+        "maid_runner/core/ts_semantic_worker.cjs"
+      ],
+      "scope": [
+        ".github/workflows/maid-test.yml",
+        "docs/github-actions.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "tests/ci/test_full_domain_checks.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_one_required_job_runs_the_checks_that_the_other_jobs_skip"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "docs/semantic-verification.md",
+        "maid_runner/core/ts_semantic_worker.cjs"
+      ],
+      "scope": [
+        {
+          "path": ".github/workflows/maid-test.yml",
+          "reason": "Install Node 26 in the full-domain-checks job."
+        },
+        {
+          "path": "docs/github-actions.md",
+          "reason": "Name the Node version of the separate job."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "fit-repository-test-batches-on-hosted-runners",
+        "path": "tests/ci/test_full_domain_checks.py"
+      }
+    ],
+    "test_files": [
+      "tests/ci/test_full_domain_checks.py",
+      "tests/ci/test_github_actions_templates.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/ci/test_full_domain_checks.py tests/ci/test_github_actions_templates.py"
+    ],
+    "acceptance_commands": []
+  }
+}

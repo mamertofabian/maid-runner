@@ -1,0 +1,334 @@
+{
+  "manifest_path": "manifests/133-04-map-typescript-impact-owners.manifest.yaml",
+  "manifest_hash": "sha256-contract:86971a33bfcf268dfefacbb27900674f9bdcf56c8fceb37e65d46c6de3c4c004",
+  "test_hashes": {
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+    "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+    "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+    "tests/core/test_acceptance_command_integrity.py": "sha256-pyast:v2:71dafdbc5b39565a17d82b8e94fdfe5abae966f7b61acb81eadcf18738f53b12",
+    "tests/core/test_grouped_command_failure_projection.py": "sha256-pyast:v2:449c34aa426bdac48c3ab36835b0e78c71385139fe3d32bed5f73cfb2127b530",
+    "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a",
+    "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:e0fa7dd0594af45f68c8a7860291702a94f18339b187f9627c58582ab2b7296f"
+  },
+  "created_at": "2026-12-23T06:16:02.772939+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:38bdd1059855de1d6e824069e8bfadab904d99243c58a1daf810482b5ad3a595",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_acceptance_command_integrity.py": "sha256-pyast:v2:71dafdbc5b39565a17d82b8e94fdfe5abae966f7b61acb81eadcf18738f53b12",
+        "tests/core/test_grouped_command_failure_projection.py": "sha256-pyast:v2:449c34aa426bdac48c3ab36835b0e78c71385139fe3d32bed5f73cfb2127b530",
+        "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:c47a1f6a3550f9299d969982c761bf25620f7e7715f6b3f27a2fbb3d141c0ab3"
+      },
+      "revised_at": "2026-12-23T06:16:26.677781+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/133-04-map-typescript-impact-owners.manifest.yaml -> manifests/133-04-map-typescript-impact-owners.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:86971a33bfcf268dfefacbb27900674f9bdcf56c8fceb37e65d46c6de3c4c004",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_acceptance_command_integrity.py": "sha256-pyast:v2:71dafdbc5b39565a17d82b8e94fdfe5abae966f7b61acb81eadcf18738f53b12",
+        "tests/core/test_grouped_command_failure_projection.py": "sha256-pyast:v2:449c34aa426bdac48c3ab36835b0e78c71385139fe3d32bed5f73cfb2127b530",
+        "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:c47a1f6a3550f9299d969982c761bf25620f7e7715f6b3f27a2fbb3d141c0ab3"
+      },
+      "revised_at": "2026-12-23T06:20:22.820548+00:00",
+      "reason": "Respect runner-visible hidden test files, unsupported Vitest extensions and directory separators",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:86971a33bfcf268dfefacbb27900674f9bdcf56c8fceb37e65d46c6de3c4c004",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_trace_contract_dependents.py": "sha256-pyast:v2:c3bc06701afc3f09de960353ecd84a336a0441fe310b0717432f576a45d47c1e",
+        "tests/core/test_acceptance_command_integrity.py": "sha256-pyast:v2:71dafdbc5b39565a17d82b8e94fdfe5abae966f7b61acb81eadcf18738f53b12",
+        "tests/core/test_grouped_command_failure_projection.py": "sha256-pyast:v2:449c34aa426bdac48c3ab36835b0e78c71385139fe3d32bed5f73cfb2127b530",
+        "tests/core/test_test_runner.py": "sha256-pyast:v2:2a46dba2a774564ad767b932024b33dee078631aa5e13903fe70bd0736e38a0a",
+        "tests/core/test_map_typescript_impact_owners.py": "sha256-pyast:v2:30405579d488b9bc3531de33028990b478f6e5711eefe24d33aafd86b4850738"
+      },
+      "revised_at": "2026-12-23T06:24:12.687269+00:00",
+      "reason": "Keep independent reads and tests while dropping ownership edges for fully retired declarations",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T06:24:39.487682+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_map_typescript_impact_owners.py tests/core/test_trace_contract_dependents.py tests/core/test_acceptance_command_integrity.py tests/core/test_grouped_command_failure_projection.py tests/core/test_test_runner.py",
+        "exit_code": 1,
+        "output_tail": "        )\n        expected = {\n            (A, new.source_path, \"owner\"),\n            (new.source_path, A, \"provides\"),\n            (P, OWNER, \"read\"),\n            (TEST, OWNER, \"test\"),\n            (TEST, new.source_path, \"test\"),\n        }\n>       assert set(_edges(s, previous, new)) == expected\nE       AssertionError: assert {('plans/a.ma... 'test'), ...} == {('plans/new....aml', 'test')}\nE         \nE         Extra items in the left set:\nE         ('src/a.ts', 'plans/a.manifest.yaml', 'owner')\nE         ('plans/a.manifest.yaml', 'src/a.ts', 'provides')\nE         Use -v to get more diff\n\ntests/core/test_map_typescript_impact_owners.py:271: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_map_typescript_impact_owners.py::test_retired_absent_and_scope_only_paths_do_not_create_owners\n1 failed, 142 passed in 26.50s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_impact_owners.py:function:typescript_impact_owner_edges",
+      "maid_runner/core/typescript_impact_owners.py:function:typescript_impact_owner_edges:arg=manifests:type=tuple[Manifest, ...]:default=None",
+      "maid_runner/core/typescript_impact_owners.py:function:typescript_impact_owner_edges:arg=snapshot:type=TypeScriptImpactSnapshot:default=None",
+      "maid_runner/core/typescript_impact_owners.py:function:typescript_impact_owner_edges:kind=function",
+      "maid_runner/core/typescript_impact_owners.py:function:typescript_impact_owner_edges:returns=tuple[tuple[str, str, str], ...]",
+      "tests/core/test_map_typescript_impact_owners.py:test_acceptance_only_edge_selects_the_owner_without_authorizing_execution",
+      "tests/core/test_map_typescript_impact_owners.py:test_acceptance_only_edge_selects_the_owner_without_authorizing_execution:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_acceptance_only_edge_selects_the_owner_without_authorizing_execution:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_declared_reads_and_test_imports_compose_without_inventing_call_evidence",
+      "tests/core/test_map_typescript_impact_owners.py:test_declared_reads_and_test_imports_compose_without_inventing_call_evidence:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_declared_reads_and_test_imports_compose_without_inventing_call_evidence:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_historical_directory_members_do_not_come_from_the_checkout",
+      "tests/core/test_map_typescript_impact_owners.py:test_historical_directory_members_do_not_come_from_the_checkout:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_historical_directory_members_do_not_come_from_the_checkout:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_implicit_discovery_wrappers_and_nonexecuting_modes_cannot_certify_edges",
+      "tests/core/test_map_typescript_impact_owners.py:test_implicit_discovery_wrappers_and_nonexecuting_modes_cannot_certify_edges:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_implicit_discovery_wrappers_and_nonexecuting_modes_cannot_certify_edges:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_missing_linked_or_ambiguous_inputs_prevent_partial_edges",
+      "tests/core/test_map_typescript_impact_owners.py:test_missing_linked_or_ambiguous_inputs_prevent_partial_edges:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_missing_linked_or_ambiguous_inputs_prevent_partial_edges:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_overlapping_vitest_filters_cover_all_matches_or_widen",
+      "tests/core/test_map_typescript_impact_owners.py:test_overlapping_vitest_filters_cover_all_matches_or_widen:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_overlapping_vitest_filters_cover_all_matches_or_widen:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_present_sources_shared_owners_and_multiple_outputs_are_bidirectional",
+      "tests/core/test_map_typescript_impact_owners.py:test_present_sources_shared_owners_and_multiple_outputs_are_bidirectional:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_present_sources_shared_owners_and_multiple_outputs_are_bidirectional:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_retired_absent_and_scope_only_paths_do_not_create_owners",
+      "tests/core/test_map_typescript_impact_owners.py:test_retired_absent_and_scope_only_paths_do_not_create_owners:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_retired_absent_and_scope_only_paths_do_not_create_owners:kind=test_function",
+      "tests/core/test_map_typescript_impact_owners.py:test_validate_and_acceptance_targets_preserve_distinct_owners",
+      "tests/core/test_map_typescript_impact_owners.py:test_validate_and_acceptance_targets_preserve_distinct_owners:arg=tmp_path:type=None:default=None",
+      "tests/core/test_map_typescript_impact_owners.py:test_validate_and_acceptance_targets_preserve_distinct_owners:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_impact_owners.py",
+        "tests/core/test_map_typescript_impact_owners.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/_test_command_targets.py",
+        "maid_runner/core/_test_runner_invocation.py",
+        "maid_runner/core/_vitest_command_normalization.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "tests/core/test_acceptance_command_integrity.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_grouped_command_failure_projection.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_test_runner.py",
+        "tests/core/test_trace_contract_dependents.py"
+      ],
+      "scope": [
+        "maid_runner/core/typescript_impact_snapshot.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_impact_owners.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "typescript_impact_owner_edges",
+              "args": [
+                {
+                  "name": "snapshot",
+                  "type": "TypeScriptImpactSnapshot"
+                },
+                {
+                  "name": "manifests",
+                  "type": "tuple[Manifest, ...]"
+                }
+              ],
+              "returns": "tuple[tuple[str, str, str], ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_map_typescript_impact_owners.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_present_sources_shared_owners_and_multiple_outputs_are_bidirectional",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declared_reads_and_test_imports_compose_without_inventing_call_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_historical_directory_members_do_not_come_from_the_checkout",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_validate_and_acceptance_targets_preserve_distinct_owners",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_overlapping_vitest_filters_cover_all_matches_or_widen",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_implicit_discovery_wrappers_and_nonexecuting_modes_cannot_certify_edges",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_retired_absent_and_scope_only_paths_do_not_create_owners",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_linked_or_ambiguous_inputs_prevent_partial_edges",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_acceptance_only_edge_selects_the_owner_without_authorizing_execution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/core/_test_command_targets.py",
+        "maid_runner/core/_test_runner_invocation.py",
+        "maid_runner/core/_vitest_command_normalization.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/plan_lock.py",
+        "package.json",
+        "package-lock.json",
+        "tests/core/test_trace_contract_dependents.py",
+        "tests/core/test_acceptance_command_integrity.py",
+        "tests/core/test_grouped_command_failure_projection.py",
+        "tests/core/test_test_runner.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/typescript_impact_snapshot.py",
+          "reason": "Expose private root-independent integrity checks for offline edge construction while retaining distinct snapshot identities."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_acceptance_command_integrity.py",
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_grouped_command_failure_projection.py",
+      "tests/core/test_inventory_typescript_impact_inputs.py",
+      "tests/core/test_map_typescript_impact_owners.py",
+      "tests/core/test_resolve_typescript_impact_imports.py",
+      "tests/core/test_test_runner.py",
+      "tests/core/test_trace_contract_dependents.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_map_typescript_impact_owners.py tests/core/test_trace_contract_dependents.py tests/core/test_acceptance_command_integrity.py tests/core/test_grouped_command_failure_projection.py tests/core/test_test_runner.py"
+    ],
+    "acceptance_commands": []
+  }
+}

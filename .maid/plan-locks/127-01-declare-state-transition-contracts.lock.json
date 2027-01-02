@@ -1,0 +1,552 @@
+{
+  "manifest_path": "manifests/127-01-declare-state-transition-contracts.manifest.yaml",
+  "manifest_hash": "sha256-contract:d3500b210300bf73bd58627afd5b3f0a2992f3290ab2c9d86c5e5752b1f681d9",
+  "test_hashes": {
+    "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae"
+  },
+  "created_at": "2026-12-20T04:10:12.197049+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a6de97e68a2e62d260fb422d2dc0c51039df65c77e7d8d257987c356313e28e5",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae"
+      },
+      "revised_at": "2026-12-20T04:10:13.125445+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/127-01-declare-state-transition-contracts.manifest.yaml -> manifests/127-01-declare-state-transition-contracts.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T04:10:12.837058+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_state_transition_contracts.py",
+        "exit_code": 1,
+        "output_tail": "        )\nE       ModuleNotFoundError: No module named 'maid_runner.core.transition_contract'\n\ntests/core/test_declare_state_transition_contracts.py:368: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_declare_state_transition_contracts.py::test_dictionary_and_dataclass_declarations_round_trip_in_order\nFAILED tests/core/test_declare_state_transition_contracts.py::test_strict_schema_rejects_ambiguous_shapes_duplicates_and_aliases\nFAILED tests/core/test_declare_state_transition_contracts.py::test_preservation_paths_and_ids_share_the_postcondition_namespace\nFAILED tests/core/test_declare_state_transition_contracts.py::test_old_is_postcondition_only_and_paths_bind_to_declared_slots\nFAILED tests/core/test_declare_state_transition_contracts.py::test_unapproved_calls_and_nested_access_fail_without_import\nFAILED tests/core/test_declare_state_transition_contracts.py::test_combined_slot_rule_and_product_budgets_are_enforced\nFAILED tests/core/test_declare_state_transition_contracts.py::test_invalid_programmatic_saves_leave_the_destination_unchanged\nFAILED tests/core/test_declare_state_transition_contracts.py::test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse\nFAILED tests/core/test_declare_state_transition_contracts.py::test_pure_and_generated_contracts_preserve_legacy_digests\nFAILED tests/core/test_declare_state_transition_contracts.py::test_transition_contracts_cannot_run_as_scalar_checks\nFAILED tests/core/test_declare_state_transition_contracts.py::test_owner_mutation_blocks_even_without_explicit_property_policy\nFAILED tests/core/test_declare_state_transition_contracts.py::test_shape_rule_ids_are_reserved_without_reducing_authored_budget\nFAILED tests/core/test_declare_state_transition_contracts.py::test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies\nFAILED tests/core/test_declare_state_transition_contracts.py::test_missing_return_fails_return_shape_and_only_result_dependent_predicates\n14 failed in 0.34s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.artifact",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.artifact:kind=attribute",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.artifact:of=PreparedTransition",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.artifact:type=ArtifactSpec",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.candidate_count",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.candidate_count:kind=attribute",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.candidate_count:of=PreparedTransition",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.candidate_count:type=int",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.slot_names",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.slot_names:kind=attribute",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.slot_names:of=PreparedTransition",
+      "maid_runner/core/transition_contract.py:attribute:PreparedTransition.slot_names:type=tuple[str, ...]",
+      "maid_runner/core/transition_contract.py:class:PreparedTransition",
+      "maid_runner/core/transition_contract.py:class:PreparedTransition:kind=class",
+      "maid_runner/core/transition_contract.py:function:accepts_transition_inputs",
+      "maid_runner/core/transition_contract.py:function:accepts_transition_inputs:arg=arguments:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/transition_contract.py:function:accepts_transition_inputs:arg=initial:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/transition_contract.py:function:accepts_transition_inputs:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/transition_contract.py:function:accepts_transition_inputs:kind=function",
+      "maid_runner/core/transition_contract.py:function:accepts_transition_inputs:returns=bool",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:arg=arguments:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:arg=final:type=tuple[int | bool | None, ...]:default=None",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:arg=initial:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:arg=result:type=int | bool | None:default=None",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:kind=function",
+      "maid_runner/core/transition_contract.py:function:failed_transition_rules:returns=tuple[str, ...]",
+      "maid_runner/core/transition_contract.py:function:prepare_transition",
+      "maid_runner/core/transition_contract.py:function:prepare_transition:arg=artifact:type=ArtifactSpec:default=None",
+      "maid_runner/core/transition_contract.py:function:prepare_transition:kind=function",
+      "maid_runner/core/transition_contract.py:function:prepare_transition:returns=PreparedTransition",
+      "maid_runner/core/types.py:attribute:PreservationRule.id",
+      "maid_runner/core/types.py:attribute:PreservationRule.id:kind=attribute",
+      "maid_runner/core/types.py:attribute:PreservationRule.id:of=PreservationRule",
+      "maid_runner/core/types.py:attribute:PreservationRule.id:type=str",
+      "maid_runner/core/types.py:attribute:PreservationRule.path",
+      "maid_runner/core/types.py:attribute:PreservationRule.path:kind=attribute",
+      "maid_runner/core/types.py:attribute:PreservationRule.path:of=PreservationRule",
+      "maid_runner/core/types.py:attribute:PreservationRule.path:type=str",
+      "maid_runner/core/types.py:attribute:SemanticContract.mode",
+      "maid_runner/core/types.py:attribute:SemanticContract.mode:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.mode:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.mode:type=str",
+      "maid_runner/core/types.py:attribute:SemanticContract.preserves",
+      "maid_runner/core/types.py:attribute:SemanticContract.preserves:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.preserves:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.preserves:type=tuple[PreservationRule, ...]",
+      "maid_runner/core/types.py:attribute:SemanticContract.state",
+      "maid_runner/core/types.py:attribute:SemanticContract.state:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.state:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.state:type=StateFixture | None",
+      "maid_runner/core/types.py:attribute:StateField.maximum",
+      "maid_runner/core/types.py:attribute:StateField.maximum:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateField.maximum:of=StateField",
+      "maid_runner/core/types.py:attribute:StateField.maximum:type=int | None",
+      "maid_runner/core/types.py:attribute:StateField.minimum",
+      "maid_runner/core/types.py:attribute:StateField.minimum:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateField.minimum:of=StateField",
+      "maid_runner/core/types.py:attribute:StateField.minimum:type=int | None",
+      "maid_runner/core/types.py:attribute:StateField.name",
+      "maid_runner/core/types.py:attribute:StateField.name:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateField.name:of=StateField",
+      "maid_runner/core/types.py:attribute:StateField.name:type=str",
+      "maid_runner/core/types.py:attribute:StateField.type",
+      "maid_runner/core/types.py:attribute:StateField.type:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateField.type:of=StateField",
+      "maid_runner/core/types.py:attribute:StateField.type:type=str",
+      "maid_runner/core/types.py:attribute:StateFixture.fields",
+      "maid_runner/core/types.py:attribute:StateFixture.fields:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateFixture.fields:of=StateFixture",
+      "maid_runner/core/types.py:attribute:StateFixture.fields:type=tuple[StateField, ...]",
+      "maid_runner/core/types.py:attribute:StateFixture.parameter",
+      "maid_runner/core/types.py:attribute:StateFixture.parameter:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateFixture.parameter:of=StateFixture",
+      "maid_runner/core/types.py:attribute:StateFixture.parameter:type=str",
+      "maid_runner/core/types.py:attribute:StateFixture.shape",
+      "maid_runner/core/types.py:attribute:StateFixture.shape:kind=attribute",
+      "maid_runner/core/types.py:attribute:StateFixture.shape:of=StateFixture",
+      "maid_runner/core/types.py:attribute:StateFixture.shape:type=str",
+      "maid_runner/core/types.py:class:PreservationRule",
+      "maid_runner/core/types.py:class:PreservationRule:kind=class",
+      "maid_runner/core/types.py:class:StateField",
+      "maid_runner/core/types.py:class:StateField:kind=class",
+      "maid_runner/core/types.py:class:StateFixture",
+      "maid_runner/core/types.py:class:StateFixture:kind=class",
+      "tests/core/test_declare_state_transition_contracts.py:test_combined_slot_rule_and_product_budgets_are_enforced",
+      "tests/core/test_declare_state_transition_contracts.py:test_combined_slot_rule_and_product_budgets_are_enforced:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_dictionary_and_dataclass_declarations_round_trip_in_order",
+      "tests/core/test_declare_state_transition_contracts.py:test_dictionary_and_dataclass_declarations_round_trip_in_order:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_dictionary_and_dataclass_declarations_round_trip_in_order:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse",
+      "tests/core/test_declare_state_transition_contracts.py:test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_invalid_programmatic_saves_leave_the_destination_unchanged",
+      "tests/core/test_declare_state_transition_contracts.py:test_invalid_programmatic_saves_leave_the_destination_unchanged:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_invalid_programmatic_saves_leave_the_destination_unchanged:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies",
+      "tests/core/test_declare_state_transition_contracts.py:test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_missing_return_fails_return_shape_and_only_result_dependent_predicates",
+      "tests/core/test_declare_state_transition_contracts.py:test_missing_return_fails_return_shape_and_only_result_dependent_predicates:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_missing_return_fails_return_shape_and_only_result_dependent_predicates:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_old_is_postcondition_only_and_paths_bind_to_declared_slots",
+      "tests/core/test_declare_state_transition_contracts.py:test_old_is_postcondition_only_and_paths_bind_to_declared_slots:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_old_is_postcondition_only_and_paths_bind_to_declared_slots:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_owner_mutation_blocks_even_without_explicit_property_policy",
+      "tests/core/test_declare_state_transition_contracts.py:test_owner_mutation_blocks_even_without_explicit_property_policy:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_owner_mutation_blocks_even_without_explicit_property_policy:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_owner_mutation_blocks_even_without_explicit_property_policy:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_preservation_paths_and_ids_share_the_postcondition_namespace",
+      "tests/core/test_declare_state_transition_contracts.py:test_preservation_paths_and_ids_share_the_postcondition_namespace:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_pure_and_generated_contracts_preserve_legacy_digests",
+      "tests/core/test_declare_state_transition_contracts.py:test_pure_and_generated_contracts_preserve_legacy_digests:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_pure_and_generated_contracts_preserve_legacy_digests:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_shape_rule_ids_are_reserved_without_reducing_authored_budget",
+      "tests/core/test_declare_state_transition_contracts.py:test_shape_rule_ids_are_reserved_without_reducing_authored_budget:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_strict_schema_rejects_ambiguous_shapes_duplicates_and_aliases",
+      "tests/core/test_declare_state_transition_contracts.py:test_strict_schema_rejects_ambiguous_shapes_duplicates_and_aliases:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_transition_contracts_cannot_run_as_scalar_checks",
+      "tests/core/test_declare_state_transition_contracts.py:test_transition_contracts_cannot_run_as_scalar_checks:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_transition_contracts_cannot_run_as_scalar_checks:kind=test_function",
+      "tests/core/test_declare_state_transition_contracts.py:test_unapproved_calls_and_nested_access_fail_without_import",
+      "tests/core/test_declare_state_transition_contracts.py:test_unapproved_calls_and_nested_access_fail_without_import:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_unapproved_calls_and_nested_access_fail_without_import:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_state_transition_contracts.py:test_unapproved_calls_and_nested_access_fail_without_import:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/transition_contract.py",
+        "tests/core/test_declare_state_transition_contracts.py"
+      ],
+      "edit": [
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/verification_obligation.py",
+        "manifests/drafts/127-00-state-transition-contracts.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/transition_contract.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "PreparedTransition"
+            },
+            {
+              "kind": "attribute",
+              "name": "artifact",
+              "of": "PreparedTransition",
+              "type": "ArtifactSpec"
+            },
+            {
+              "kind": "attribute",
+              "name": "slot_names",
+              "of": "PreparedTransition",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "candidate_count",
+              "of": "PreparedTransition",
+              "type": "int"
+            },
+            {
+              "kind": "function",
+              "name": "prepare_transition",
+              "args": [
+                {
+                  "name": "artifact",
+                  "type": "ArtifactSpec"
+                }
+              ],
+              "returns": "PreparedTransition"
+            },
+            {
+              "kind": "function",
+              "name": "accepts_transition_inputs",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "initial",
+                  "type": "tuple[int | bool, ...]"
+                },
+                {
+                  "name": "arguments",
+                  "type": "tuple[int | bool, ...]"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "failed_transition_rules",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "initial",
+                  "type": "tuple[int | bool, ...]"
+                },
+                {
+                  "name": "arguments",
+                  "type": "tuple[int | bool, ...]"
+                },
+                {
+                  "name": "final",
+                  "type": "tuple[int | bool | None, ...]"
+                },
+                {
+                  "name": "result",
+                  "type": "int | bool | None"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_declare_state_transition_contracts.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_dictionary_and_dataclass_declarations_round_trip_in_order",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_strict_schema_rejects_ambiguous_shapes_duplicates_and_aliases"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_preservation_paths_and_ids_share_the_postcondition_namespace"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_old_is_postcondition_only_and_paths_bind_to_declared_slots",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unapproved_calls_and_nested_access_fail_without_import",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_combined_slot_rule_and_product_budgets_are_enforced"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_programmatic_saves_leave_the_destination_unchanged",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fixture_and_preservation_edits_invalidate_lock_and_red_reuse",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pure_and_generated_contracts_preserve_legacy_digests",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_transition_contracts_cannot_run_as_scalar_checks",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_owner_mutation_blocks_even_without_explicit_property_policy",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shape_rule_ids_are_reserved_without_reducing_authored_budget"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_final_preserves_old_reads_and_blocks_short_circuited_dependencies",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_return_fails_return_shape_and_only_result_dependent_predicates",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "StateField"
+            },
+            {
+              "kind": "attribute",
+              "name": "name",
+              "of": "StateField",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "type",
+              "of": "StateField",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "minimum",
+              "of": "StateField",
+              "type": "int | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "maximum",
+              "of": "StateField",
+              "type": "int | None"
+            },
+            {
+              "kind": "class",
+              "name": "StateFixture"
+            },
+            {
+              "kind": "attribute",
+              "name": "parameter",
+              "of": "StateFixture",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "shape",
+              "of": "StateFixture",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "fields",
+              "of": "StateFixture",
+              "type": "tuple[StateField, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "PreservationRule"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "PreservationRule",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "path",
+              "of": "PreservationRule",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "mode",
+              "of": "SemanticContract",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "state",
+              "of": "SemanticContract",
+              "type": "StateFixture | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "preserves",
+              "of": "SemanticContract",
+              "type": "tuple[PreservationRule, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/127-00-state-transition-contracts.epic.yaml",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/result.py",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/cli/commands/verify.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Define strict transition-only fields and conditional constraints."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Load and serialize fixtures and reject invalid bindings before writes."
+        },
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "reason": "Extend binding and digest logic while preserving the pure encoding."
+        },
+        {
+          "path": "maid_runner/core/semantic_expressions.py",
+          "reason": "Reuse the bounded typed interpreter with declared scalar slots and retain pure grammar limits."
+        },
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Refuse transitions at the exhaustive scalar boundary."
+        },
+        {
+          "path": "maid_runner/core/generated_evidence.py",
+          "reason": "Refuse transition contracts at the generated boundary."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Prevent implicit scalar scheduling and expose a blocking transitional verdict."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Explain declaration shape, binding rules and compatibility."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_state_transition_contracts.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_state_transition_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

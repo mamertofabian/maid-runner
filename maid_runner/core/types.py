@@ -161,6 +161,71 @@ class ArgSpec:
 
 
 @dataclass(frozen=True)
+class Assumption:
+    """A local author declaration, independent of verification evidence."""
+
+    id: str
+    dependency: str
+    guarantee: str
+    evidence: str
+
+
+@dataclass(frozen=True)
+class IntegerDomain:
+    parameter: str
+    minimum: int
+    maximum: int
+
+
+@dataclass(frozen=True)
+class Postcondition:
+    id: str
+    expression: str
+
+
+@dataclass(frozen=True)
+class GenerationPolicy:
+    seed: int
+    examples: int
+    max_attempts: int
+    shrink_steps: int
+
+
+@dataclass(frozen=True)
+class StateField:
+    name: str
+    type: str
+    minimum: int | None = None
+    maximum: int | None = None
+
+
+@dataclass(frozen=True)
+class StateFixture:
+    parameter: str
+    shape: str
+    fields: tuple[StateField, ...]
+
+
+@dataclass(frozen=True)
+class PreservationRule:
+    id: str
+    path: str
+
+
+@dataclass(frozen=True)
+class SemanticContract:
+    domains: tuple[IntegerDomain, ...]
+    requires: tuple[str, ...]
+    ensures: tuple[Postcondition, ...]
+    strategy: str = "exhaustive"
+    generation: GenerationPolicy | None = None
+    counterexample_inputs: bool = False
+    mode: str = "pure"
+    state: StateFixture | None = None
+    preserves: tuple[PreservationRule, ...] = ()
+
+
+@dataclass(frozen=True)
 class ArtifactSpec:
     kind: ArtifactKind
     name: str
@@ -177,6 +242,9 @@ class ArtifactSpec:
     default_hook: bool = False
     signature: Optional[str] = None
     replaces: Optional[str] = None
+    verification_require: tuple[str, ...] = ()
+    assumption_ids: tuple[str, ...] = ()
+    contract: SemanticContract | None = None
 
     def __post_init__(self) -> None:
         _validate_artifact_signature(self.kind, self.signature)
@@ -279,6 +347,8 @@ class Manifest:
     removed_artifacts: tuple[RemovedArtifactSpec, ...] = ()
     outcome: Optional[OutcomeRecord] = None
     replaces_test_pins: tuple[TestPinReplacement, ...] = ()
+    verification_require: tuple[str, ...] = ()
+    assumptions: tuple[Assumption, ...] = ()
 
     @property
     def all_file_specs(self) -> list[FileSpec]:

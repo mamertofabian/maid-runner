@@ -1,0 +1,334 @@
+{
+  "manifest_path": "manifests/122-02-reconcile-verification-obligations.manifest.yaml",
+  "manifest_hash": "sha256-contract:9efacaeba5152817df235d76ca654fb5ed7750d16ccaa35d03ae9d2b4882b583",
+  "test_hashes": {
+    "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:b48c27c52b6dfb1de6d08950cf42cebbc0f180cadf2e8d269a0893c4d9765aac"
+  },
+  "created_at": "2026-12-19T20:19:36.485967+00:00",
+  "revision": 7,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:932a2cf8a1ca6ee09d3ee0b6cc0134abac07340aacf6b108993c928c3b4e8dae",
+      "prior_test_hashes": {
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:203c00c6135e266d4cba8de01475faff531896ef9417cb115850b730ed0e8f21"
+      },
+      "revised_at": "2026-12-19T20:19:37.023020+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/122-02-reconcile-verification-obligations.manifest.yaml -> manifests/122-02-reconcile-verification-obligations.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:063292053508b79acc4b33f795ee68394c0921832eedcb0d1fb88f489824b854",
+      "prior_test_hashes": {
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:203c00c6135e266d4cba8de01475faff531896ef9417cb115850b730ed0e8f21"
+      },
+      "revised_at": "2026-12-19T20:20:26.262471+00:00",
+      "reason": "Avoid duplicate creation time across sibling plans",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77a5c5ea3f828b7b6a0d0a83f001221e3ee26258f299d0b4f50e13e7700a613a",
+      "prior_test_hashes": {
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:203c00c6135e266d4cba8de01475faff531896ef9417cb115850b730ed0e8f21"
+      },
+      "revised_at": "2026-12-19T20:26:43.420808+00:00",
+      "reason": "Exercise partial and unsupported evidence, environment drift, safe errors, batch failures and task selection",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77a5c5ea3f828b7b6a0d0a83f001221e3ee26258f299d0b4f50e13e7700a613a",
+      "prior_test_hashes": {
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:a57cf872040399ed4bb7643f9411b6225ae9d7e70730630a2da95a088a2245c6"
+      },
+      "revised_at": "2026-12-19T20:35:05.769653+00:00",
+      "reason": "Reject contradictory proof diagnostics, preserve failed delivery gates and bind wrapped tools",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77a5c5ea3f828b7b6a0d0a83f001221e3ee26258f299d0b4f50e13e7700a613a",
+      "prior_test_hashes": {
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:0ee96084cfdae0c8a6fc0b812042eb9f534bbc26ec13f8541490a7f84530d80c"
+      },
+      "revised_at": "2026-12-19T20:37:58.625338+00:00",
+      "reason": "Cover worker scheduling attribution and contradictory miss diagnostics",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77a5c5ea3f828b7b6a0d0a83f001221e3ee26258f299d0b4f50e13e7700a613a",
+      "prior_test_hashes": {
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:1a44b13cef6ed24a343ded0e9f68f39d98a2e27c085093aa1ab856b75adaf7da"
+      },
+      "revised_at": "2026-12-19T20:41:17.572681+00:00",
+      "reason": "Distinguish completed command batches from fail-fast and reject empty report input",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=tests_completed:type=bool:default=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T20:41:17.902340+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_reconcile_verification_obligations.py",
+        "exit_code": 1,
+        "output_tail": "_____ test_attribution_preserves_overloads_and_fail_fast_command_identity ______\n\n    def test_attribution_preserves_overloads_and_fail_fast_command_identity():\n>       from maid_runner.core.obligation_evidence import (\n            expected_obligations,\n            reconcile_obligations,\n        )\nE       ModuleNotFoundError: No module named 'maid_runner.core.obligation_evidence'\n\ntests/core/test_reconcile_verification_obligations.py:241: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_reconcile_verification_obligations.py::test_partial_verification_preserves_all_six_states_and_ids\nFAILED tests/core/test_reconcile_verification_obligations.py::test_command_success_never_satisfies_artifact_checks\nFAILED tests/core/test_reconcile_verification_obligations.py::test_stale_ambiguous_and_limited_evidence_remains_inconclusive\nFAILED tests/core/test_reconcile_verification_obligations.py::test_fresh_coverage_and_knockout_distinguish_hits_from_violations\nFAILED tests/core/test_reconcile_verification_obligations.py::test_fail_fast_retains_unrun_stages_and_stream_specific_commands\nFAILED tests/core/test_reconcile_verification_obligations.py::test_command_selection_handles_batch_rewrites_acceptance_and_task_exclusions\nFAILED tests/core/test_reconcile_verification_obligations.py::test_negative_findings_with_harness_or_execution_errors_are_inconclusive\nFAILED tests/core/test_reconcile_verification_obligations.py::test_attribution_preserves_overloads_and_fail_fast_command_identity\n8 failed in 0.16s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/122-01-verification-obligation-identity.lock.json",
+      ".maid/plan-locks/122-03-inspect-verification-obligations.lock.json",
+      "docs/ROADMAP.md",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/_main.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/cli/commands/verify.py",
+      "maid_runner/core/verification_obligation.py",
+      "maid_runner/core/verify_summary.py",
+      "manifests/122-01-verification-obligation-identity.manifest.yaml",
+      "manifests/122-03-inspect-verification-obligations.manifest.yaml",
+      "manifests/drafts/122-01-verification-obligation-identity.manifest.yaml",
+      "manifests/drafts/122-03-inspect-verification-obligations.manifest.yaml",
+      "tests/cli/test_inspect_verification_obligations.py",
+      "tests/core/test_verification_obligation_identity.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/obligation_evidence.py:function:expected_obligations",
+      "maid_runner/core/obligation_evidence.py:function:expected_obligations:arg=in_test_scope:type=bool:default=None",
+      "maid_runner/core/obligation_evidence.py:function:expected_obligations:arg=manifest:type=Manifest:default=None",
+      "maid_runner/core/obligation_evidence.py:function:expected_obligations:arg=stages:type=tuple[str, ...]:default=None",
+      "maid_runner/core/obligation_evidence.py:function:expected_obligations:kind=function",
+      "maid_runner/core/obligation_evidence.py:function:expected_obligations:returns=tuple[VerificationObligation, ...]",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=command_origins:type=tuple[tuple[tuple[str, ...], ...], ...]:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=coverage:type=ArtifactCoverageReport | None:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=expected:type=tuple[VerificationObligation, ...]:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=knockout:type=KnockoutReport | None:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=knockout_current:type=bool:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=manifest:type=Manifest:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=result:type=VerificationResult:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=runtime_current:type=bool:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:arg=tests_completed:type=bool:default=None",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:kind=function",
+      "maid_runner/core/obligation_evidence.py:function:reconcile_obligations:returns=tuple[VerificationObligation, ...]",
+      "tests/core/test_reconcile_verification_obligations.py:test_attribution_preserves_overloads_and_fail_fast_command_identity",
+      "tests/core/test_reconcile_verification_obligations.py:test_attribution_preserves_overloads_and_fail_fast_command_identity:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_command_selection_handles_batch_rewrites_acceptance_and_task_exclusions",
+      "tests/core/test_reconcile_verification_obligations.py:test_command_selection_handles_batch_rewrites_acceptance_and_task_exclusions:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_command_success_never_satisfies_artifact_checks",
+      "tests/core/test_reconcile_verification_obligations.py:test_command_success_never_satisfies_artifact_checks:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_fail_fast_retains_unrun_stages_and_stream_specific_commands",
+      "tests/core/test_reconcile_verification_obligations.py:test_fail_fast_retains_unrun_stages_and_stream_specific_commands:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_fresh_coverage_and_knockout_distinguish_hits_from_violations",
+      "tests/core/test_reconcile_verification_obligations.py:test_fresh_coverage_and_knockout_distinguish_hits_from_violations:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_negative_findings_with_harness_or_execution_errors_are_inconclusive",
+      "tests/core/test_reconcile_verification_obligations.py:test_negative_findings_with_harness_or_execution_errors_are_inconclusive:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_partial_verification_preserves_all_six_states_and_ids",
+      "tests/core/test_reconcile_verification_obligations.py:test_partial_verification_preserves_all_six_states_and_ids:kind=test_function",
+      "tests/core/test_reconcile_verification_obligations.py:test_stale_ambiguous_and_limited_evidence_remains_inconclusive",
+      "tests/core/test_reconcile_verification_obligations.py:test_stale_ambiguous_and_limited_evidence_remains_inconclusive:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/obligation_evidence.py",
+        "tests/core/test_reconcile_verification_obligations.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/validate.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verify_profiles.py",
+        "manifests/drafts/122-00-verification-obligations.epic.yaml"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/obligation_evidence.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "expected_obligations",
+              "args": [
+                {
+                  "name": "manifest",
+                  "type": "Manifest"
+                },
+                {
+                  "name": "stages",
+                  "type": "tuple[str, ...]"
+                },
+                {
+                  "name": "in_test_scope",
+                  "type": "bool"
+                }
+              ],
+              "returns": "tuple[VerificationObligation, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "reconcile_obligations",
+              "args": [
+                {
+                  "name": "expected",
+                  "type": "tuple[VerificationObligation, ...]"
+                },
+                {
+                  "name": "manifest",
+                  "type": "Manifest"
+                },
+                {
+                  "name": "result",
+                  "type": "VerificationResult"
+                },
+                {
+                  "name": "coverage",
+                  "type": "ArtifactCoverageReport | None"
+                },
+                {
+                  "name": "knockout",
+                  "type": "KnockoutReport | None"
+                },
+                {
+                  "name": "runtime_current",
+                  "type": "bool"
+                },
+                {
+                  "name": "knockout_current",
+                  "type": "bool"
+                },
+                {
+                  "name": "command_origins",
+                  "type": "tuple[tuple[tuple[str, ...], ...], ...]"
+                },
+                {
+                  "name": "tests_completed",
+                  "type": "bool"
+                }
+              ],
+              "returns": "tuple[VerificationObligation, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_reconcile_verification_obligations.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_partial_verification_preserves_all_six_states_and_ids"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_success_never_satisfies_artifact_checks"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_stale_ambiguous_and_limited_evidence_remains_inconclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fresh_coverage_and_knockout_distinguish_hits_from_violations"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fail_fast_retains_unrun_stages_and_stream_specific_commands"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_command_selection_handles_batch_rewrites_acceptance_and_task_exclusions"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_negative_findings_with_harness_or_execution_errors_are_inconclusive"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_attribution_preserves_overloads_and_fail_fast_command_identity"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/122-00-verification-obligations.epic.yaml",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/artifact_coverage.py",
+        "maid_runner/core/knockout.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/cli/commands/validate.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/test_reconcile_verification_obligations.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_reconcile_verification_obligations.py"
+    ],
+    "acceptance_commands": []
+  }
+}

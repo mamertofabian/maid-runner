@@ -380,6 +380,7 @@ def _run_artifact_coverage_by_manifest(
     strict_context: bool = False,
     evidence: RuntimeEvidenceBundle | None = None,
     manifest_paths: Sequence[str] | None = None,
+    targets=None,
 ) -> dict[str, ArtifactCoverageReport]:
     from maid_runner.core.chain import get_cached_manifest_chain
     from maid_runner.core.artifact_coverage import (
@@ -404,6 +405,10 @@ def _run_artifact_coverage_by_manifest(
             for manifest in active
             if manifest.source_path in wanted
             or Path(manifest.source_path).as_posix() in wanted
+        )
+    if targets is not None:
+        selected = tuple(
+            targets[m.source_path] for m in selected if m.source_path in targets
         )
     config = load_config(project_root)
     with _strict_validation_test_environment(strict_context):

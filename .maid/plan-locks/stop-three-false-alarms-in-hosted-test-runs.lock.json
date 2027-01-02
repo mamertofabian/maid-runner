@@ -1,0 +1,259 @@
+{
+  "manifest_path": "manifests/stop-three-false-alarms-in-hosted-test-runs.manifest.yaml",
+  "manifest_hash": "sha256-contract:9565ffd314df0222e08083c0e16308ce4963e1e64c8aa44b433af79c3e13dfb1",
+  "test_hashes": {
+    "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:917f73a183871019038cff012b955a3c4ec5018c5721b69f8c5fcaa3eb2b5d85",
+    "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:d03ee534928643125a3653f420b69690d2131aa6e171180f8cf31b311c0cfb1e",
+    "tests/integration/test_typescript_parity_projects.py": "sha256-pyast:v2:bdd4051ce82f26902c236b1ed2535121c03160a79bcef90d80d7fac474ed4fad",
+    "tests/cli/test_keep_typescript_assessment_passive.py": "sha256-pyast:v2:aead414cc9daa67ad3d305e8b682979c6b6880187b131beb30a438d1d11ff64f"
+  },
+  "created_at": "2026-12-26T15:08:26.378580+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:e12b9bb4e86dbc1d36d85f6ed48825b7ebcd73e87cf57fd848605472ad52ae13",
+      "prior_test_hashes": {
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:661444393a2a1d18072c0e5ed3918f28e4a9a5ba2eb8d1a1d7f1392bdbdb003c",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:d03ee534928643125a3653f420b69690d2131aa6e171180f8cf31b311c0cfb1e",
+        "tests/integration/test_typescript_parity_projects.py": "sha256-pyast:v2:df2501ce66a3cd2459cde46839275343e9c7764dfbdd83bb94800fc362c83f5c",
+        "tests/cli/test_keep_typescript_assessment_passive.py": "sha256-pyast:v2:aead414cc9daa67ad3d305e8b682979c6b6880187b131beb30a438d1d11ff64f"
+      },
+      "revised_at": "2026-12-26T15:12:27.461463+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/stop-three-false-alarms-in-hosted-test-runs.manifest.yaml -> manifests/stop-three-false-alarms-in-hosted-test-runs.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8959c39e820d7d8a1177d787d196e09c15bf676664e9d03addc74136d5097567",
+      "prior_test_hashes": {
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:661444393a2a1d18072c0e5ed3918f28e4a9a5ba2eb8d1a1d7f1392bdbdb003c",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:d03ee534928643125a3653f420b69690d2131aa6e171180f8cf31b311c0cfb1e",
+        "tests/integration/test_typescript_parity_projects.py": "sha256-pyast:v2:df2501ce66a3cd2459cde46839275343e9c7764dfbdd83bb94800fc362c83f5c",
+        "tests/cli/test_keep_typescript_assessment_passive.py": "sha256-pyast:v2:aead414cc9daa67ad3d305e8b682979c6b6880187b131beb30a438d1d11ff64f"
+      },
+      "revised_at": "2026-12-26T15:17:17.491603+00:00",
+      "reason": "Plan review: cover launches that start after or return before the reading, pin the limit and -B, and correct two descriptions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T15:21:18.943090+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 3 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/integration/test_typescript_parity_projects.py tests/cli/test_keep_typescript_assessment_passive.py tests/ci/test_full_domain_checks.py",
+        "exit_code": 1,
+        "output_tail": "        \"\"\"Notice now that a worker ended whose last reading is a second old.\"\"\"\n        now = time.monotonic()\n        rows = [\n            {\n                \"worker\": worker,\n                \"started\": now + started,\n                \"ended\": None if ended is None else now + ended,\n            }\n            for worker, started, ended in launches\n        ]\n>       sampler = probe._Sampler(launches=rows)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: _Sampler.__init__() got an unexpected keyword argument 'launches'\n\ntests/performance/test_typescript_verification_budgets.py:488: TypeError\n=========================== short test summary info ============================\nFAILED tests/ci/test_full_domain_checks.py::test_every_listed_check_exists_once\nFAILED tests/performance/test_typescript_verification_budgets.py::test_a_late_monitor_does_not_lengthen_the_unseen_time\nFAILED tests/performance/test_typescript_verification_budgets.py::test_the_unseen_time_of_every_worker_counts\n3 failed, 25 passed in 237.65s (0:03:57)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "recycle-typescript-case-workers-after-64-cases",
+      "path": "tests/performance/test_typescript_verification_budgets.py",
+      "predecessor_hash": "sha256-pyast:v2:5dab5b340bad13be2cd9036ed7519cb54e2312ce3073ce41b59e586198da167a",
+      "replacement_hash": "sha256-pyast:v2:917f73a183871019038cff012b955a3c4ec5018c5721b69f8c5fcaa3eb2b5d85"
+    },
+    {
+      "owner": "135-01-prepare-typescript-parity-projects",
+      "path": "tests/integration/test_typescript_parity_projects.py",
+      "predecessor_hash": "sha256-pyast:v2:5d271480fb5a6e6952919f83daf445dfcb7bb1271d609a3972f8054b90984fe0",
+      "replacement_hash": "sha256-pyast:v2:bdd4051ce82f26902c236b1ed2535121c03160a79bcef90d80d7fac474ed4fad"
+    },
+    {
+      "owner": "133-06-keep-typescript-assessment-passive",
+      "path": "tests/cli/test_keep_typescript_assessment_passive.py",
+      "predecessor_hash": "sha256-pyast:v2:9cd6566db71e303e9c32265c755d71791aeadec736a766e63747deae18f3d7f0",
+      "replacement_hash": "sha256-pyast:v2:aead414cc9daa67ad3d305e8b682979c6b6880187b131beb30a438d1d11ff64f"
+    },
+    {
+      "owner": "134-05-enforce-sveltekit-consumer-handoff",
+      "path": "tests/cli/test_keep_typescript_assessment_passive.py",
+      "predecessor_hash": "sha256-pyast:v2:9cd6566db71e303e9c32265c755d71791aeadec736a766e63747deae18f3d7f0",
+      "replacement_hash": "sha256-pyast:v2:aead414cc9daa67ad3d305e8b682979c6b6880187b131beb30a438d1d11ff64f"
+    },
+    {
+      "owner": "run-full-size-checks-with-node-26",
+      "path": "tests/ci/test_full_domain_checks.py",
+      "predecessor_hash": "sha256-pyast:v2:65549b1124a785442992f10cac9a6a5b12a876af544baab4cc51fbf0a0c959ce",
+      "replacement_hash": "sha256-pyast:v2:d03ee534928643125a3653f420b69690d2131aa6e171180f8cf31b311c0cfb1e"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once",
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once:kind=test_function",
+      "tests/cli/test_keep_typescript_assessment_passive.py:test_git_monitor_filter_and_diff_markers_stay_untouched",
+      "tests/cli/test_keep_typescript_assessment_passive.py:test_git_monitor_filter_and_diff_markers_stay_untouched:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_keep_typescript_assessment_passive.py:test_git_monitor_filter_and_diff_markers_stay_untouched:kind=test_function",
+      "tests/integration/test_typescript_parity_projects.py:test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly",
+      "tests/integration/test_typescript_parity_projects.py:test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_typescript_parity_projects.py:test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_a_late_monitor_does_not_lengthen_the_unseen_time",
+      "tests/performance/test_typescript_verification_budgets.py:test_a_late_monitor_does_not_lengthen_the_unseen_time:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_a_late_monitor_does_not_lengthen_the_unseen_time:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_the_unseen_time_of_every_worker_counts",
+      "tests/performance/test_typescript_verification_budgets.py:test_the_unseen_time_of_every_worker_counts:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_the_unseen_time_of_every_worker_counts:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_worker_and_process_tree_memory_are_distinct_observations",
+      "tests/performance/test_typescript_verification_budgets.py:test_worker_and_process_tree_memory_are_distinct_observations:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_worker_and_process_tree_memory_are_distinct_observations:kind=test_function"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "tests/ci/test_full_domain_checks.py",
+        "tests/cli/test_keep_typescript_assessment_passive.py",
+        "tests/integration/test_typescript_parity_projects.py",
+        "tests/performance/test_typescript_verification_budgets.py"
+      ],
+      "read": [
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py"
+      ],
+      "scope": [
+        "tests/support/full_domain_tests.txt",
+        "tools/check_typescript_budgets.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "tests/performance/test_typescript_verification_budgets.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_worker_and_process_tree_memory_are_distinct_observations",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_a_late_monitor_does_not_lengthen_the_unseen_time",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_the_unseen_time_of_every_worker_counts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "tests/ci/test_full_domain_checks.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_every_listed_check_exists_once"
+            }
+          ]
+        },
+        {
+          "path": "tests/integration/test_typescript_parity_projects.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_keep_typescript_assessment_passive.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_git_monitor_filter_and_diff_markers_stay_untouched",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_worker.py"
+      ],
+      "scope": [
+        {
+          "path": "tools/check_typescript_budgets.py",
+          "reason": "Record when a launch runs and bound the unseen time with it."
+        },
+        {
+          "path": "tests/support/full_domain_tests.txt",
+          "reason": "List the two new tests for the separate job."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "recycle-typescript-case-workers-after-64-cases",
+        "path": "tests/performance/test_typescript_verification_budgets.py"
+      },
+      {
+        "owner": "135-01-prepare-typescript-parity-projects",
+        "path": "tests/integration/test_typescript_parity_projects.py"
+      },
+      {
+        "owner": "133-06-keep-typescript-assessment-passive",
+        "path": "tests/cli/test_keep_typescript_assessment_passive.py"
+      },
+      {
+        "owner": "134-05-enforce-sveltekit-consumer-handoff",
+        "path": "tests/cli/test_keep_typescript_assessment_passive.py"
+      },
+      {
+        "owner": "run-full-size-checks-with-node-26",
+        "path": "tests/ci/test_full_domain_checks.py"
+      }
+    ],
+    "test_files": [
+      "tests/ci/test_full_domain_checks.py",
+      "tests/cli/test_keep_typescript_assessment_passive.py",
+      "tests/integration/test_typescript_parity_projects.py",
+      "tests/performance/test_typescript_verification_budgets.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 3 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/integration/test_typescript_parity_projects.py tests/cli/test_keep_typescript_assessment_passive.py tests/ci/test_full_domain_checks.py"
+    ],
+    "acceptance_commands": []
+  }
+}

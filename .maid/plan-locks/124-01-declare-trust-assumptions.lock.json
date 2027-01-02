@@ -1,0 +1,300 @@
+{
+  "manifest_path": "manifests/124-01-declare-trust-assumptions.manifest.yaml",
+  "manifest_hash": "sha256-contract:14bd0c40d0e3d7b9d736944c1cb00610f0233708907305dbdf484803efbda448",
+  "test_hashes": {
+    "tests/core/test_declare_trust_assumptions.py": "sha256-pyast:v2:7097b564c625890dbf342ccde0e56358079e2026854e3f9e36e5addaa2f550c6"
+  },
+  "created_at": "2026-12-19T22:17:23.229105+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:42f60fadf7596681637f11235711f9028a8a2939e7917cc702f7405f9197563c",
+      "prior_test_hashes": {
+        "tests/core/test_declare_trust_assumptions.py": "sha256-pyast:v2:7097b564c625890dbf342ccde0e56358079e2026854e3f9e36e5addaa2f550c6"
+      },
+      "revised_at": "2026-12-19T22:17:24.059055+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/124-01-declare-trust-assumptions.manifest.yaml -> manifests/124-01-declare-trust-assumptions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T22:17:23.778113+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_trust_assumptions.py",
+        "exit_code": 1,
+        "output_tail": "        path = _write(root, d)\n        Path(\"test_pay.py\").write_text(\"def test_payment():\\n    assert 0 == 1\\n\")\n>       assert main([\"plan\", \"lock\", str(path)]) == 0\nE       AssertionError: assert 2 == 0\nE        +  where 2 = main(['plan', 'lock', '/tmp/pytest-of-atomrem/pytest-2247/test_outcome_only_revisions_pr0/manifests/pay.manifest.yaml'])\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/core/test_declare_trust_assumptions.py:233: AssertionError\n----------------------------- Captured stderr call -----------------------------\nError: Schema validation failed for /tmp/pytest-of-atomrem/pytest-2247/test_outcome_only_revisions_pr0/manifests/pay.manifest.yaml: files.create.0.artifacts.0: Additional properties are not allowed ('assumption_ids' was unexpected); Additional properties are not allowed ('assumptions' was unexpected)\n=========================== short test summary info ============================\nFAILED tests/core/test_declare_trust_assumptions.py::test_yaml_and_json_preserve_assumptions_and_local_references\nFAILED tests/core/test_declare_trust_assumptions.py::test_schema_cli_and_reference_describe_strict_trust_fields\nFAILED tests/core/test_declare_trust_assumptions.py::test_blank_oversized_unknown_and_duplicate_assumptions_are_rejected\nFAILED tests/core/test_declare_trust_assumptions.py::test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup\nFAILED tests/core/test_declare_trust_assumptions.py::test_invalid_programmatic_assumptions_leave_destination_unchanged\nFAILED tests/core/test_declare_trust_assumptions.py::test_legacy_inputs_keep_omitted_fields_and_existing_policy\nFAILED tests/core/test_declare_trust_assumptions.py::test_lock_status_detects_changed_guarantees_and_evidence\nFAILED tests/core/test_declare_trust_assumptions.py::test_red_preservation_rejects_link_moves_between_overloads\nFAILED tests/core/test_declare_trust_assumptions.py::test_outcome_only_revisions_preserve_assumption_locks\n9 failed in 0.28s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/types.py:attribute:ArtifactSpec.assumption_ids",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.assumption_ids:kind=attribute",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.assumption_ids:of=ArtifactSpec",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.assumption_ids:type=tuple[str, ...]",
+      "maid_runner/core/types.py:attribute:Assumption.dependency",
+      "maid_runner/core/types.py:attribute:Assumption.dependency:kind=attribute",
+      "maid_runner/core/types.py:attribute:Assumption.dependency:of=Assumption",
+      "maid_runner/core/types.py:attribute:Assumption.dependency:type=str",
+      "maid_runner/core/types.py:attribute:Assumption.evidence",
+      "maid_runner/core/types.py:attribute:Assumption.evidence:kind=attribute",
+      "maid_runner/core/types.py:attribute:Assumption.evidence:of=Assumption",
+      "maid_runner/core/types.py:attribute:Assumption.evidence:type=str",
+      "maid_runner/core/types.py:attribute:Assumption.guarantee",
+      "maid_runner/core/types.py:attribute:Assumption.guarantee:kind=attribute",
+      "maid_runner/core/types.py:attribute:Assumption.guarantee:of=Assumption",
+      "maid_runner/core/types.py:attribute:Assumption.guarantee:type=str",
+      "maid_runner/core/types.py:attribute:Assumption.id",
+      "maid_runner/core/types.py:attribute:Assumption.id:kind=attribute",
+      "maid_runner/core/types.py:attribute:Assumption.id:of=Assumption",
+      "maid_runner/core/types.py:attribute:Assumption.id:type=str",
+      "maid_runner/core/types.py:attribute:Manifest.assumptions",
+      "maid_runner/core/types.py:attribute:Manifest.assumptions:kind=attribute",
+      "maid_runner/core/types.py:attribute:Manifest.assumptions:of=Manifest",
+      "maid_runner/core/types.py:attribute:Manifest.assumptions:type=tuple[Assumption, ...]",
+      "maid_runner/core/types.py:class:Assumption",
+      "maid_runner/core/types.py:class:Assumption:kind=class",
+      "tests/core/test_declare_trust_assumptions.py:test_blank_oversized_unknown_and_duplicate_assumptions_are_rejected",
+      "tests/core/test_declare_trust_assumptions.py:test_blank_oversized_unknown_and_duplicate_assumptions_are_rejected:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_invalid_programmatic_assumptions_leave_destination_unchanged",
+      "tests/core/test_declare_trust_assumptions.py:test_invalid_programmatic_assumptions_leave_destination_unchanged:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_invalid_programmatic_assumptions_leave_destination_unchanged:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_legacy_inputs_keep_omitted_fields_and_existing_policy",
+      "tests/core/test_declare_trust_assumptions.py:test_legacy_inputs_keep_omitted_fields_and_existing_policy:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_legacy_inputs_keep_omitted_fields_and_existing_policy:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_lock_status_detects_changed_guarantees_and_evidence",
+      "tests/core/test_declare_trust_assumptions.py:test_lock_status_detects_changed_guarantees_and_evidence:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_lock_status_detects_changed_guarantees_and_evidence:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_lock_status_detects_changed_guarantees_and_evidence:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_outcome_only_revisions_preserve_assumption_locks",
+      "tests/core/test_declare_trust_assumptions.py:test_outcome_only_revisions_preserve_assumption_locks:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_outcome_only_revisions_preserve_assumption_locks:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_outcome_only_revisions_preserve_assumption_locks:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_red_preservation_rejects_link_moves_between_overloads",
+      "tests/core/test_declare_trust_assumptions.py:test_red_preservation_rejects_link_moves_between_overloads:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_red_preservation_rejects_link_moves_between_overloads:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_red_preservation_rejects_link_moves_between_overloads:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup",
+      "tests/core/test_declare_trust_assumptions.py:test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_schema_cli_and_reference_describe_strict_trust_fields",
+      "tests/core/test_declare_trust_assumptions.py:test_schema_cli_and_reference_describe_strict_trust_fields:arg=capsys:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_schema_cli_and_reference_describe_strict_trust_fields:kind=test_function",
+      "tests/core/test_declare_trust_assumptions.py:test_yaml_and_json_preserve_assumptions_and_local_references",
+      "tests/core/test_declare_trust_assumptions.py:test_yaml_and_json_preserve_assumptions_and_local_references:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_trust_assumptions.py:test_yaml_and_json_preserve_assumptions_and_local_references:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_declare_trust_assumptions.py"
+      ],
+      "edit": [
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "docs/reference/api.rst",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/compat/v1_loader.py",
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_declare_trust_assumptions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_yaml_and_json_preserve_assumptions_and_local_references",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_cli_and_reference_describe_strict_trust_fields",
+              "args": [
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_blank_oversized_unknown_and_duplicate_assumptions_are_rejected"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_references_reject_duplicates_dangling_ids_and_cross_manifest_lookup",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_programmatic_assumptions_leave_destination_unchanged",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_inputs_keep_omitted_fields_and_existing_policy",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_status_detects_changed_guarantees_and_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_red_preservation_rejects_link_moves_between_overloads",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_outcome_only_revisions_preserve_assumption_locks",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "Assumption"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "Assumption",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "dependency",
+              "of": "Assumption",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "guarantee",
+              "of": "Assumption",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "evidence",
+              "of": "Assumption",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "assumptions",
+              "of": "Manifest",
+              "type": "tuple[Assumption, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "assumption_ids",
+              "of": "ArtifactSpec",
+              "type": "tuple[str, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/compat/v1_loader.py",
+        "docs/reference/api.rst"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Add strict declarations and artifact reference arrays without opening existing objects."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Check local identity and reference integrity and round-trip declarations through load and save."
+        },
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "reason": "Bind normalized assumption declarations and artifact links to contract snapshots and red preservation."
+        },
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "reason": "Reject explicit red preservation across assumption edits before rewriting the lock."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Document v2 declaration syntax, scope defaults, limits and compatibility."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_trust_assumptions.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_trust_assumptions.py"
+    ],
+    "acceptance_commands": []
+  }
+}

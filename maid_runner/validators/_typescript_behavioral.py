@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Optional, Union
 
@@ -428,6 +429,20 @@ def _first_string_argument(call_node, source: bytes) -> Optional[str]:
     return None
 
 
+# Only the collision-aware coverage check requests the original spelling.
+# This also applies to Svelte scripts delegated to the TS collector.
+_validation_root: ContextVar[Path | None] = ContextVar(
+    "ts_validation_root", default=None
+)
+_raw_imports: ContextVar[bool] = ContextVar("raw_ts_imports", default=False)
+
+
+def _reference_source(specifier, importer, root):
+    if _raw_imports.get():
+        return specifier
+    return resolve_ts_import(specifier, importer, root)
+
+
 def _scan_imports(
     root,
     source: bytes,
@@ -456,9 +471,9 @@ def _scan_imports(
             spec_node = _child_by_type(require_clause, "string")
             frag = _child_by_type(spec_node, "string_fragment") if spec_node else None
             bound = _child_text(require_clause, "identifier", source)
-            if frag is not None and bound:
+            if frag is not None and bound and spec_node.named_child_count == 1:
                 raw_specifier = _text(frag, source)
-                resolved = resolve_ts_import(
+                resolved = _reference_source(
                     raw_specifier,
                     importer_module,
                     project_root,
@@ -476,10 +491,11 @@ def _scan_imports(
         if spec_node is None:
             continue
         frag = _child_by_type(spec_node, "string_fragment")
-        if frag is None:
+        if frag is None or spec_node.named_child_count != 1:
+            # An escape splits the literal. A prefix is never a module ID.
             continue
         raw_specifier = _text(frag, source)
-        resolved = resolve_ts_import(raw_specifier, importer_module, project_root)
+        resolved = _reference_source(raw_specifier, importer_module, project_root)
         statement_type_only = any(c.type == "type" for c in child.children)
 
         clause = _child_by_type(child, "import_clause")
@@ -492,19 +508,23 @@ def _scan_imports(
                 for spec in cc.children:
                     if spec.type != "import_specifier":
                         continue
-                    idents = [c for c in spec.children if c.type == "identifier"]
-                    if not idents:
+                    original_node = spec.child_by_field_name("name")
+                    alias = spec.child_by_field_name("alias")
+                    if original_node is None:
                         continue
+                    original = _text(original_node, source)
+                    if original_node.type == "string":
+                        if (
+                            original_node.named_child_count != 1
+                            or original_node.named_children[0].type != "string_fragment"
+                        ):
+                            continue
+                        original = original[1:-1]
+                    bound = _text(alias, source) if alias else original
+                    alias_of = original if alias else None
                     specifier_type_only = statement_type_only or any(
                         c.type == "type" for c in spec.children
                     )
-                    if len(idents) >= 2:
-                        original = _text(idents[0], source)
-                        bound = _text(idents[1], source)
-                        alias_of: Optional[str] = original
-                    else:
-                        bound = _text(idents[0], source)
-                        alias_of = None
                     _record_import(
                         bound,
                         resolved,
@@ -535,7 +555,7 @@ def _scan_imports(
                 _record_import(
                     bound,
                     resolved,
-                    None,
+                    "default" if _raw_imports.get() else None,
                     import_map,
                     artifacts,
                     seen,
@@ -625,7 +645,9 @@ def _resolve_member_chain(
     leaf = attrs[-1]
     middle = attrs[:-1]
     if middle:
-        source_path = "/".join([namespace, *middle])
+        # A namespace member is an export, never an extra path component.
+        # Keep it separate until collision-aware matching inspects the barrel.
+        source_path = ("\0" if _raw_imports.get() else "/").join([namespace, *middle])
     else:
         source_path = namespace
     return leaf, source_path
@@ -971,7 +993,7 @@ class BehavioralReferenceCollector:
         self._type_shadow_scopes: list[set[str]] = []
 
     def collect(self) -> list[FoundArtifact]:
-        project_root = _ts_project_root_for(self._file_path)
+        project_root = _validation_root.get() or _ts_project_root_for(self._file_path)
         importer_module = ts_file_to_module_path(self._file_path, project_root) or ""
         self._import_map, self._namespace_imports = _scan_imports(
             self._root,
@@ -1072,7 +1094,16 @@ class BehavioralReferenceCollector:
                         FoundArtifact(
                             kind=ArtifactKind.FUNCTION,
                             name=property_name,
-                            import_source=import_info["source"] or None,
+                            import_source=(
+                                "\0".join(
+                                    (
+                                        import_info["source"],
+                                        import_info["alias_of"] or direct_object_name,
+                                    )
+                                )
+                                if _raw_imports.get()
+                                else import_info["source"] or None
+                            ),
                             reference_context="access",
                         )
                     )
@@ -1138,6 +1169,9 @@ class BehavioralReferenceCollector:
             return
         if self._is_local_value(name):
             self._record_local_reference(name)
+            return
+        if _raw_imports.get() and name in self._namespace_imports:
+            # The namespace object itself is not an exported symbol.
             return
         import_info = self._import_map.get(name)
         if import_info is not None:

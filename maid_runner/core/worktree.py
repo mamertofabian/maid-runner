@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
+import os
 import subprocess
 from pathlib import Path
 from typing import Optional, Union
@@ -11,6 +14,109 @@ from maid_runner.core._file_discovery import is_test_file
 from maid_runner.core.chain import ManifestChain
 from maid_runner.core.result import ErrorCode, Location, Severity, ValidationError
 from maid_runner.core.types import Manifest
+
+# Scope the passive discovery policy to one assessment or report read.
+# Ordinary verification still uses the caller's configured Git behavior.
+_passive: ContextVar[set[str] | None] = ContextVar("passive_discovery", default=None)
+
+
+def _git_run(argv, **kwargs):
+    if _passive.get() is not None:
+        _, command, *args = argv
+        env = {
+            key: value
+            for key, value in os.environ.items()
+            if not key.startswith("GIT_")
+        }
+        env.update(
+            GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0"
+        )
+        kwargs["env"] = env
+        if command == "log":
+            # History metrics are keyed relative to the selected project.
+            args.insert(0, "--relative")
+        if command in {"diff", "status"}:
+            args.insert(0, "--ignore-submodules=dirty")
+        if command in {"diff", "log", "show"}:
+            args[:0] = ["--no-ext-diff", "--no-textconv"]
+        argv = [
+            "git",
+            "--no-replace-objects",
+            "--literal-pathspecs",
+            "-c",
+            "core.fsmonitor=false",
+            "-c",
+            "core.quotePath=false",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "submodule.recurse=false",
+            "-c",
+            "log.showSignature=false",
+            command,
+            *args,
+        ]
+    return subprocess.run(argv, **kwargs)
+
+
+def _check_passive_index(root):
+    # Even a name-only diff can invoke nested Git or run a clean filter.
+    # Inspect the index and attribute names without refreshing the index.
+    def read(*args, data=None):
+        return _git_run(
+            ["git", *args], cwd=root, input=data, capture_output=True, timeout=10
+        )
+
+    index = read("ls-files", "--stage", "-z")
+    if index.returncode:
+        raise RuntimeError("Cannot read Git index for passive comparison")
+    paths = []
+    for record in index.stdout.split(b"\0"):
+        if record.startswith(b"160000 "):
+            raise RuntimeError("Passive Git comparison unavailable for submodules")
+        if record:
+            paths.append(record.split(b"\t", 1)[1])
+    configured = read(
+        "config",
+        "--null",
+        "--name-only",
+        "--get-regexp",
+        r"^filter\..*\.(clean|process)$",
+    )
+    if configured.returncode == 1 or not paths:
+        return
+    drivers = {
+        name[7:].rsplit(b".", 1)[0] for name in configured.stdout.split(b"\0") if name
+    }
+    attrs = read(
+        "check-attr", "-z", "--stdin", "filter", data=b"\0".join(paths) + b"\0"
+    )
+    values = attrs.stdout.split(b"\0")
+    if (
+        configured.returncode
+        or attrs.returncode
+        or len(values) != 3 * len(paths) + 1
+        or drivers.intersection(values[2::3])
+    ):
+        raise RuntimeError("Cannot compare active Git filters passively")
+
+
+@contextmanager
+def _passive_discovery(root):
+    existing = _passive.get()
+    if existing is not None:
+        yield existing
+        return
+    signals: set[str] = set()
+    token = _passive.set(signals)
+    try:
+        _check_passive_index(root)
+        yield signals
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("Passive Git discovery timed out") from exc
+    finally:
+        _passive.reset(token)
+
 
 _SOURCE_EXTENSIONS = {
     ".cs",
@@ -80,7 +186,7 @@ def changed_files(project_root: Union[str, Path]) -> "tuple[str, ...]":
         return merge_resolution_paths
     prefix = _git_prefix(root)
     try:
-        result = subprocess.run(
+        result = _git_run(
             [
                 "git",
                 "status",
@@ -121,7 +227,7 @@ def _merge_resolution_changed_files(root: Path) -> tuple[str, ...] | None:
     ):
         return None
     try:
-        result = subprocess.run(
+        result = _git_run(
             [
                 "git",
                 "diff",
@@ -151,7 +257,7 @@ def _merge_resolution_changed_files(root: Path) -> tuple[str, ...] | None:
 
 def _git_object_exists(root: Path, revision: str) -> bool:
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", "rev-parse", "--verify", "--quiet", revision],
             cwd=root,
             capture_output=True,
@@ -291,7 +397,7 @@ def changed_files_since(
 
 def _single_merge_head_exists(root: Path) -> bool:
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", "rev-parse", "--git-path", "MERGE_HEAD"],
             cwd=root,
             capture_output=True,
@@ -435,7 +541,7 @@ def _baseline_commitish(root: Path, baseline: ChangedScopeBaseline) -> str:
         return baseline.commitish
 
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", "merge-base", baseline.commitish, "HEAD"],
             cwd=root,
             capture_output=True,
@@ -465,7 +571,7 @@ def _baseline_commitish(root: Path, baseline: ChangedScopeBaseline) -> str:
 
 def _changed_tracked_paths_since(root: Path, commitish: str) -> tuple[str, ...]:
     try:
-        result = subprocess.run(
+        result = _git_run(
             [
                 "git",
                 "diff",
@@ -504,7 +610,7 @@ def _changed_tracked_paths_since(root: Path, commitish: str) -> tuple[str, ...]:
 
 def _untracked_paths(root: Path) -> tuple[str, ...]:
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "."],
             cwd=root,
             capture_output=True,
@@ -583,7 +689,7 @@ def _parse_porcelain_z(output: str) -> tuple[str, ...]:
 
 def _git_prefix(root: Path) -> str:
     try:
-        result = subprocess.run(
+        result = _git_run(
             ["git", "rev-parse", "--show-prefix"],
             cwd=root,
             capture_output=True,

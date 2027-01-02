@@ -1,0 +1,65 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Generate, minimize and replay approved TypeScript counterexamples"
+type: feature
+created: "2026-12-21T18:00:00+08:00"
+metadata:
+  status: completed
+  priority: medium
+  tags: [verification, rattle, typescript-counterexample-repair]
+description: |
+  Prerequisite epics: 130.
+  Split each numbered step into a child draft after parent approval.
+
+  Reuse the optional Python Hypothesis producer and bounded reducer so sampling
+  policy stays comparable across languages. Defer fast-check, which would
+  introduce another seed, shrink path and dependency. Exclude transition sampling
+  and automatic edits.
+
+  131-01 Adapt the existing generated strategy to supervised scalar calls. Pin
+  generator version, seed, examples, attempt and shrink budgets and backend
+  fingerprint. Preserve lower corner and distinct eligible accounting. Missing
+  dependency is unsupported and budget shortfall inconclusive. Never satisfy
+  exhaustive requirements with samples. Sample a 65,537-value safe domain without
+  materializing it and reject the identical exhaustive request.
+  131-02 Preserve original and reduced witnesses per failed property. Reproduce
+  under a fresh worker before publication, preserve eligibility and property
+  identity, bound work and reject unstable observations. Redact raw inputs by
+  default across reports, packets, logs and errors. Require locked
+  counterexample_inputs opt-in for disclosure.
+  131-03 Bind replay to trusted packet, case ID, current owner, rule, approved
+  contract, test pins and red evidence. Allow an intended target repair as a fresh
+  observation, never reuse stale success. Reject altered context, forged records
+  and stale pins. Keep replay read-only with respect to verification state.
+  131-04 Publish a runnable agent repair example with redacted and opted-in paths,
+  partial and complete repairs and renewed planning for regression test changes.
+
+  Acceptance evidence includes repeated fixed-version seeds with equal counts and
+  minimized cases, tampered metadata, missing extras, changed dependencies, a
+  passing sample missing a known defect and the 256 to 255 to zero exhaustive
+  progression on the 130 maximum fixture.
+temptations:
+  - risk: "Accept a passing replay as repair evidence for the domain."
+    instead: "Rerun the entire approved verification command."
+files:
+  create:
+    - path: manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: typescript_counterexample_repair_roadmap
+          of: manifest
+          type: draft epic
+          description: "Generate, minimize and replay approved TypeScript counterexamples"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+    - maid_runner/core/generated_evidence.py
+    - maid_runner/core/counterexamples.py
+    - maid_runner/core/counterexample_replay.py
+    - maid_runner/core/semantic_execution.py
+    - maid_runner/core/plan_lock.py
+    - docs/agent-retry-protocol.md
+    - maid_runner/cli/commands/replay.py
+validate:
+  - uv run maid validate manifests/drafts/131-00-typescript-counterexample-repair.epic.yaml --mode schema --quiet

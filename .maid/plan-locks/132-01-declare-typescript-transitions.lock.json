@@ -1,0 +1,295 @@
+{
+  "manifest_path": "manifests/132-01-declare-typescript-transitions.manifest.yaml",
+  "manifest_hash": "sha256-contract:5ed224bba8f53b5a90c281d57f1cd18d7204d294363eca61bafd9826d2eb4a26",
+  "test_hashes": {
+    "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+    "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+    "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522"
+  },
+  "created_at": "2026-12-23T00:38:28.082593+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:4ab5e1b573a2918c24e765641d972f9f3e5f92b283e313027ef6a4570e3adf8d",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:b2239d8bfff357d75f1d93ab07f4a0aadc5a65db6e25d28b13ed5e16ed5060d2"
+      },
+      "revised_at": "2026-12-23T00:38:30.056481+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/132-01-declare-typescript-transitions.manifest.yaml -> manifests/132-01-declare-typescript-transitions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5ed224bba8f53b5a90c281d57f1cd18d7204d294363eca61bafd9826d2eb4a26",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:b2239d8bfff357d75f1d93ab07f4a0aadc5a65db6e25d28b13ed5e16ed5060d2"
+      },
+      "revised_at": "2026-12-23T00:41:33.304388+00:00",
+      "reason": "Reject reserved TypeScript binding names and state roots while retaining contextual aliases",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5ed224bba8f53b5a90c281d57f1cd18d7204d294363eca61bafd9826d2eb4a26",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_declare_typescript_contracts.py": "sha256-pyast:v2:83d8241f6312bb14fbb9580ad587128c7e935db006c374b07ff68d99f1955c02",
+        "tests/core/test_resolve_semantic_capabilities.py": "sha256-pyast:v2:67584a793884255587676eee80cfd2ad587276af32f453adf68a2a7df223e479",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:199299431584ad9f1ab99866b6cd7123eea4ff7ad1f2c6813eb36a701e97e892"
+      },
+      "revised_at": "2026-12-23T00:43:33.105039+00:00",
+      "reason": "Check strict TypeScript function and parameter bindings independently of field and alias names",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T00:43:34.767829+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_declare_state_transition_contracts.py tests/core/test_declare_typescript_contracts.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_compare_semantic_contracts.py",
+        "exit_code": 1,
+        "output_tail": "            \"../x.ts\",\n            \"/x.ts\",\n            \"x.ts/\",\n        ):\n            with pytest.raises(ValueError):\n                prepare_typescript_transition(path, art)\n            d = _data()\n            d[\"files\"][\"create\"][0][\"path\"] = path\n            assert validate_manifest_schema(d)\n        for name in (\"default\", \"arguments\", \"eval\", \"const\", \"enum\"):\n            d = _data()\n            _artifact(d)[\"name\"] = name\n>           assert validate_manifest_schema(d)\nE           AssertionError: assert []\nE            +  where [] = validate_manifest_schema({'files': {'create': [{'artifacts': [{'args': [...], 'contract': {...}, 'kind': 'function', 'name': 'default', ...}], ...ank.ts'}], 'read': ['tests/bank.test.ts']}, 'goal': 'Withdraw from one account', 'schema': '2', 'type': 'feature', ...})\n\ntests/core/test_declare_typescript_transitions.py:239: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_declare_typescript_transitions.py::test_unsupported_shapes_paths_and_mixed_languages_are_rejected\n1 failed, 44 passed in 1.44s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_transition",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_transition:arg=artifact:type=ArtifactSpec:default=None",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_transition:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_transition:kind=function",
+      "maid_runner/core/typescript_contract.py:function:prepare_typescript_transition:returns=PreparedTransition",
+      "tests/core/test_declare_typescript_transitions.py:test_combined_product_is_capped_before_requires",
+      "tests/core/test_declare_typescript_transitions.py:test_combined_product_is_capped_before_requires:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_combined_product_is_capped_before_requires:kind=test_function",
+      "tests/core/test_declare_typescript_transitions.py:test_contract_and_lock_drift_preserve_unrelated_identities",
+      "tests/core/test_declare_typescript_transitions.py:test_contract_and_lock_drift_preserve_unrelated_identities:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_contract_and_lock_drift_preserve_unrelated_identities:kind=test_function",
+      "tests/core/test_declare_typescript_transitions.py:test_declaration_alone_cannot_satisfy_a_required_transition",
+      "tests/core/test_declare_typescript_transitions.py:test_declaration_alone_cannot_satisfy_a_required_transition:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_declaration_alone_cannot_satisfy_a_required_transition:kind=test_function",
+      "tests/core/test_declare_typescript_transitions.py:test_native_fields_and_nonleading_state_preserve_slot_order",
+      "tests/core/test_declare_typescript_transitions.py:test_native_fields_and_nonleading_state_preserve_slot_order:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_native_fields_and_nonleading_state_preserve_slot_order:kind=test_function",
+      "tests/core/test_declare_typescript_transitions.py:test_safe_limits_old_paths_and_short_circuits_are_checked",
+      "tests/core/test_declare_typescript_transitions.py:test_safe_limits_old_paths_and_short_circuits_are_checked:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_safe_limits_old_paths_and_short_circuits_are_checked:kind=test_function",
+      "tests/core/test_declare_typescript_transitions.py:test_unsupported_shapes_paths_and_mixed_languages_are_rejected",
+      "tests/core/test_declare_typescript_transitions.py:test_unsupported_shapes_paths_and_mixed_languages_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_unsupported_shapes_paths_and_mixed_languages_are_rejected:kind=test_function",
+      "tests/core/test_declare_typescript_transitions.py:test_withdrawal_round_trip_has_forty_candidates_and_five_rule_ids",
+      "tests/core/test_declare_typescript_transitions.py:test_withdrawal_round_trip_has_forty_candidates_and_five_rule_ids:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_typescript_transitions.py:test_withdrawal_round_trip_has_forty_candidates_and_five_rule_ids:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_declare_typescript_transitions.py"
+      ],
+      "edit": [
+        "maid_runner/core/typescript_contract.py"
+      ],
+      "read": [
+        "docs/draft-manifest-workflow.md",
+        "maid_runner/core/_file_discovery.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_declare_state_transition_contracts.py",
+        "tests/core/test_declare_typescript_contracts.py",
+        "tests/core/test_resolve_semantic_capabilities.py"
+      ],
+      "scope": [
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_declare_typescript_transitions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_withdrawal_round_trip_has_forty_candidates_and_five_rule_ids",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_native_fields_and_nonleading_state_preserve_slot_order",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_safe_limits_old_paths_and_short_circuits_are_checked",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_combined_product_is_capped_before_requires",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsupported_shapes_paths_and_mixed_languages_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_contract_and_lock_drift_preserve_unrelated_identities",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_declaration_alone_cannot_satisfy_a_required_transition",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/typescript_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "prepare_typescript_transition",
+              "args": [
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "artifact",
+                  "type": "ArtifactSpec"
+                }
+              ],
+              "returns": "PreparedTransition"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/transition_execution.py",
+        "docs/draft-manifest-workflow.md",
+        "tests/core/test_declare_state_transition_contracts.py",
+        "tests/core/test_declare_typescript_contracts.py",
+        "tests/core/test_resolve_semantic_capabilities.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "maid_runner/core/_file_discovery.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Discriminate native TS transition fields and returns from Python fixtures and pure scalar constraints."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Route validated TS transitions to their passive binder and preserve ordered native round trips."
+        },
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "reason": "Permit only the new TS object mode and retain native contract identities."
+        },
+        {
+          "path": "maid_runner/core/transition_contract.py",
+          "reason": "Normalize TS slot types and limits in shared validation, predicate compilation and scalar judgement."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_declare_state_transition_contracts.py",
+      "tests/core/test_declare_typescript_contracts.py",
+      "tests/core/test_declare_typescript_transitions.py",
+      "tests/core/test_resolve_semantic_capabilities.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_declare_state_transition_contracts.py tests/core/test_declare_typescript_contracts.py tests/core/test_resolve_semantic_capabilities.py tests/core/test_compare_semantic_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

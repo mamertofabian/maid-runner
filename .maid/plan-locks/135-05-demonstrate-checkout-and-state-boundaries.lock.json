@@ -1,0 +1,249 @@
+{
+  "manifest_path": "manifests/135-05-demonstrate-checkout-and-state-boundaries.manifest.yaml",
+  "manifest_hash": "sha256-contract:a6c3996b250a91fc416adf92bf0248137b12e0da298b13103703eacba118442a",
+  "test_hashes": {
+    "tests/core/test_bound_svelte_semantic_targets.py": "sha256-pyast:v2:29406ce78fd3d649fa959ce3dbd6dee28cd794b5f91bcd7baedf4bed1dcde960",
+    "tests/cli/test_replay_typescript_transitions.py": "sha256-pyast:v2:71a70755468d1f3f6f1d4bed797b31ba86c5f2b7654c05c284e17572c67d1854",
+    "tests/docs/test_document_sveltekit_verification_boundaries.py": "sha256-pyast:v2:ab608c00c8238ab7c3ee84d0c7751cf769d8a1e41a2eba088a5bc858675ba415",
+    "tests/docs/test_checkout_and_state_boundaries.py": "sha256-pyast:v2:bf9b8547a2ecfd5ab7144c3d8a0b75013bc1bb998deac6617e5d17b4420eb3bc"
+  },
+  "created_at": "2026-12-24T00:43:22.722107+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:6b49884ad84bcc6ef2b20be42c5b6028e4ca519bbd20ac80cd679192710c78c6",
+      "prior_test_hashes": {
+        "tests/core/test_bound_svelte_semantic_targets.py": "sha256-pyast:v2:29406ce78fd3d649fa959ce3dbd6dee28cd794b5f91bcd7baedf4bed1dcde960",
+        "tests/cli/test_replay_typescript_transitions.py": "sha256-pyast:v2:71a70755468d1f3f6f1d4bed797b31ba86c5f2b7654c05c284e17572c67d1854",
+        "tests/docs/test_document_sveltekit_verification_boundaries.py": "sha256-pyast:v2:ab608c00c8238ab7c3ee84d0c7751cf769d8a1e41a2eba088a5bc858675ba415",
+        "tests/docs/test_checkout_and_state_boundaries.py": "sha256-pyast:v2:129e1aba99df73a1cb1768e46c6b8e21e3ecc835620190c0afa430bd347242ef"
+      },
+      "revised_at": "2026-12-24T00:45:52.335053+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-05-demonstrate-checkout-and-state-boundaries.manifest.yaml -> manifests/135-05-demonstrate-checkout-and-state-boundaries.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5b38c71dfc8665bafa54d92d4f3af75384d8857566daf6983c59e9b140bac312",
+      "prior_test_hashes": {
+        "tests/core/test_bound_svelte_semantic_targets.py": "sha256-pyast:v2:29406ce78fd3d649fa959ce3dbd6dee28cd794b5f91bcd7baedf4bed1dcde960",
+        "tests/cli/test_replay_typescript_transitions.py": "sha256-pyast:v2:71a70755468d1f3f6f1d4bed797b31ba86c5f2b7654c05c284e17572c67d1854",
+        "tests/docs/test_document_sveltekit_verification_boundaries.py": "sha256-pyast:v2:ab608c00c8238ab7c3ee84d0c7751cf769d8a1e41a2eba088a5bc858675ba415",
+        "tests/docs/test_checkout_and_state_boundaries.py": "sha256-pyast:v2:129e1aba99df73a1cb1768e46c6b8e21e3ecc835620190c0afa430bd347242ef"
+      },
+      "revised_at": "2026-12-24T00:49:07.286338+00:00",
+      "reason": "Match exact Vitest signed zero diagnostics and include the canonical header helper to preserve plan bytes",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "read:maid_runner/core/manifest.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T00:51:12.011657+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_checkout_and_state_boundaries.py tests/cli/test_replay_typescript_transitions.py tests/docs/test_document_sveltekit_verification_boundaries.py tests/core/test_bound_svelte_semantic_targets.py",
+        "exit_code": 1,
+        "output_tail": "    def test_published_checkout_runs_without_repinning_the_ordinary_tests(tmp_path):\n        from tools.semantic_parity import discount_project\n    \n        first, last = _recipe()\n        assert first[\"pins\"] == last[\"pins\"]\n        plan, test, lock = first[\"pins\"]\n>       assert (plan, test) == (\n            discount_project(\"correct\")[M],\n            discount_project(\"correct\")[TEST],\n        )\nE       assert ('# MAID mani...e(0);\\n});\\n') == (\"schema: '2'...e(0);\\n});\\n')\nE         \nE         At index 0 diff: \"# MAID manifest - a machine-checked contract for one change.\\n# Declares the intent, the files it may touch, and the commands that verify it.\\n# Nothing here is needed to build or run this project; safe to ignore.\\n# What it is: https://github.com/mamertofabian/maid-runner\\nschema: '2'\\ntype: feature\\ngoal: Apply the member discount from 100 inclusive\\nfiles:\\n  create:\\n  - path: discount.ts\\n    artifacts:\\n    - kind: function\\n      name: discount\\n      args:\\n      - name: subtotal\\n        type: number\\n      - name: member\\n        type: boolea...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\ntests/docs/test_checkout_and_state_boundaries.py:208: AssertionError\n=========================== short test summary info ============================\nFAILED tests/docs/test_checkout_and_state_boundaries.py::test_published_checkout_runs_without_repinning_the_ordinary_tests\n1 failed, 23 passed in 119.15s (0:01:59)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/docs/test_checkout_and_state_boundaries.py:test_all_302_repaired_amounts_match_the_oracle_and_complement_the_price",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_all_302_repaired_amounts_match_the_oracle_and_complement_the_price:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_all_302_repaired_amounts_match_the_oracle_and_complement_the_price:kind=test_function",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_discount_project_returns_fresh_bounded_inputs_and_rejects_unknown_scenarios",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_discount_project_returns_fresh_bounded_inputs_and_rejects_unknown_scenarios:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_discount_project_returns_fresh_bounded_inputs_and_rejects_unknown_scenarios:kind=test_function",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_ordinary_examples_pass_but_exclusive_threshold_fails_only_for_member_100",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_ordinary_examples_pass_but_exclusive_threshold_fails_only_for_member_100:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_ordinary_examples_pass_but_exclusive_threshold_fails_only_for_member_100:kind=test_function",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_published_checkout_runs_without_repinning_the_ordinary_tests",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_published_checkout_runs_without_repinning_the_ordinary_tests:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_published_checkout_runs_without_repinning_the_ordinary_tests:kind=test_function",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_withdrawal_preservation_and_kit_consumer_have_independent_negative_controls",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_withdrawal_preservation_and_kit_consumer_have_independent_negative_controls:arg=tmp_path:type=None:default=None",
+      "tests/docs/test_checkout_and_state_boundaries.py:test_withdrawal_preservation_and_kit_consumer_have_independent_negative_controls:kind=test_function",
+      "tools/semantic_parity.py:function:discount_project",
+      "tools/semantic_parity.py:function:discount_project:arg=scenario:type=str:default=None",
+      "tools/semantic_parity.py:function:discount_project:kind=function",
+      "tools/semantic_parity.py:function:discount_project:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/docs/test_checkout_and_state_boundaries.py"
+      ],
+      "edit": [
+        "tools/semantic_parity.py"
+      ],
+      "read": [
+        "docs/reference/conf.py",
+        "docs/reference/index.rst",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "manifests/132-06-replay-typescript-transitions.manifest.yaml",
+        "manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml",
+        "manifests/134-06-document-sveltekit-verification-boundaries.manifest.yaml",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_replay_typescript_transitions.py",
+        "tests/core/test_bound_svelte_semantic_targets.py",
+        "tests/docs/test_document_sveltekit_verification_boundaries.py",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tools/sveltekit_pricing.py"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/docs/test_checkout_and_state_boundaries.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_discount_project_returns_fresh_bounded_inputs_and_rejects_unknown_scenarios",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ordinary_examples_pass_but_exclusive_threshold_fails_only_for_member_100",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_all_302_repaired_amounts_match_the_oracle_and_complement_the_price",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_published_checkout_runs_without_repinning_the_ordinary_tests",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_withdrawal_preservation_and_kit_consumer_have_independent_negative_controls",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tools/semantic_parity.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "discount_project",
+              "args": [
+                {
+                  "name": "scenario",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, str]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/manifest.py",
+        "tests/core/test_bound_svelte_semantic_targets.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "tools/sveltekit_pricing.py",
+        "manifests/132-06-replay-typescript-transitions.manifest.yaml",
+        "manifests/134-03-verify-sveltekit-pricing-leaf.manifest.yaml",
+        "manifests/134-06-document-sveltekit-verification-boundaries.manifest.yaml",
+        "docs/reference/index.rst",
+        "docs/reference/conf.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/replay.py",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/cli/test_replay_typescript_transitions.py",
+        "tests/docs/test_document_sveltekit_verification_boundaries.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Publish the runnable discount and links to the distinct withdrawal and Kit verification steps."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Explain the evidence boundaries and link the executable examples."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_replay_typescript_transitions.py",
+      "tests/core/test_bound_svelte_semantic_targets.py",
+      "tests/docs/test_checkout_and_state_boundaries.py",
+      "tests/docs/test_document_sveltekit_verification_boundaries.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/docs/test_checkout_and_state_boundaries.py tests/cli/test_replay_typescript_transitions.py tests/docs/test_document_sveltekit_verification_boundaries.py tests/core/test_bound_svelte_semantic_targets.py"
+    ],
+    "acceptance_commands": []
+  }
+}

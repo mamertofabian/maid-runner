@@ -1,0 +1,301 @@
+{
+  "manifest_path": "manifests/fix-descendant-cleanup-without-proc-children.manifest.yaml",
+  "manifest_hash": "sha256-contract:45b6b991d044369605d6b0fbdb3ceab9f9aa12667f73fec809393cf972f489d6",
+  "test_hashes": {
+    "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+    "tests/core/test_deep_verification_cache_and_timeout_hardening.py": "sha256-pyast:v2:a41d26158a04b7a715f8b175cc7fbe6452edf951fa2ed399268c1a4f3d56f57f",
+    "tests/core/validation/test_cleanup_without_proc_children.py": "sha256-pyast:v2:cd3e00a500b58a8ec0be50ff22e1a1370d4ffd7d3e18ce2ebe75689e20333ea9"
+  },
+  "created_at": "2026-12-24T08:36:19.626830+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:2c36a1b1973868a10f86a7f3686b232230576cf42b3e1d16c04b9d89af3c3311",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/test_deep_verification_cache_and_timeout_hardening.py": "sha256-pyast:v2:a41d26158a04b7a715f8b175cc7fbe6452edf951fa2ed399268c1a4f3d56f57f",
+        "tests/core/validation/test_cleanup_without_proc_children.py": "sha256-pyast:v2:13cea04003b1176f28e138d01dd209ebce17b2de840373ae8db6d258e06f5e54"
+      },
+      "revised_at": "2026-12-24T08:36:29.179204+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-descendant-cleanup-without-proc-children.manifest.yaml -> manifests/fix-descendant-cleanup-without-proc-children.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:0ac3700ee89dd0f9b378e6b30d7810519d547856a0ce0efa6af8155f574d07b0",
+      "prior_test_hashes": {
+        "tests/core/validation/test_test_command_execution.py": "sha256-pyast:v2:ee67eef82160778a6404e3a9316673fc70f491b829a132cada8f88ecffc9bdc3",
+        "tests/core/test_deep_verification_cache_and_timeout_hardening.py": "sha256-pyast:v2:a41d26158a04b7a715f8b175cc7fbe6452edf951fa2ed399268c1a4f3d56f57f",
+        "tests/core/validation/test_cleanup_without_proc_children.py": "sha256-pyast:v2:13cea04003b1176f28e138d01dd209ebce17b2de840373ae8db6d258e06f5e54"
+      },
+      "revised_at": "2026-12-24T08:52:37.814618+00:00",
+      "reason": "Cover omitted children and bounded output, and require the target to stop when descendants cannot be listed",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children:arg=kernel:type=None:default=None",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children:arg=tmp_path:type=None:default=None",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children:kind=test_function",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit:arg=monkeypatch:type=None:default=None",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit:arg=tmp_path:type=None:default=None",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit:kind=test_function",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed:arg=monkeypatch:type=None:default=None",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed:arg=tmp_path:type=None:default=None",
+          "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T08:52:50.759246+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 tests/core/validation/test_cleanup_without_proc_children.py tests/core/validation/test_test_command_execution.py tests/core/test_deep_verification_cache_and_timeout_hardening.py",
+        "exit_code": 1,
+        "output_tail": "        monkeypatch, tmp_path\n    ):\n        _supervise(monkeypatch, _HIDE + _DENY)\n        body = (\n            \"import signal; signal.signal(signal.SIGTERM, signal.SIG_IGN)\\n\"\n            \"open('pids','w').write(str(os.getpid()))\\n\"\n            \"print('x' * 5000, flush=True)\\ntime.sleep(60)\\n\"\n        )\n        for limit in (None, 1024):\n            result = _run(tmp_path, body, timeout=2, limit=limit)\n>           assert _survivors(tmp_path, 1) == []\nE           assert [1702869] == []\nE             \nE             Left contains one more item: 1702869\nE             Use -v to get more diff\n\ntests/core/validation/test_cleanup_without_proc_children.py:189: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/validation/test_cleanup_without_proc_children.py::test_target_is_stopped_even_when_descendants_cannot_be_listed\n1 failed, 32 passed in 12.66s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/_test_command_execution.py:attribute:_COMMAND_SUPERVISOR_SOURCE",
+      "maid_runner/core/_test_command_execution.py:attribute:_COMMAND_SUPERVISOR_SOURCE:kind=attribute",
+      "maid_runner/core/_test_command_execution.py:attribute:_COMMAND_SUPERVISOR_SOURCE:type=str",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children:arg=kernel:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_bounded_output_commands_also_reap_children:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit:arg=monkeypatch:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_children_missing_from_the_listing_are_not_a_clean_exit:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_clean_exit_reaps_every_background_child",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_clean_exit_reaps_every_background_child:arg=kernel:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_clean_exit_reaps_every_background_child:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_clean_exit_reaps_every_background_child:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_commands_without_leftovers_never_enumerate_all_processes",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_commands_without_leftovers_never_enumerate_all_processes:arg=monkeypatch:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_commands_without_leftovers_never_enumerate_all_processes:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_commands_without_leftovers_never_enumerate_all_processes:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_failed_exit_keeps_its_code_and_reaps_children",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_failed_exit_keeps_its_code_and_reaps_children:arg=kernel:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_failed_exit_keeps_its_code_and_reaps_children:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_failed_exit_keeps_its_code_and_reaps_children:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_orphaned_grandchildren_are_adopted_and_reaped",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_orphaned_grandchildren_are_adopted_and_reaped:arg=kernel:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_orphaned_grandchildren_are_adopted_and_reaped:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_orphaned_grandchildren_are_adopted_and_reaped:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed:arg=monkeypatch:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_target_is_stopped_even_when_descendants_cannot_be_listed:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_timeout_reaps_children_of_other_threads",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_timeout_reaps_children_of_other_threads:arg=kernel:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_timeout_reaps_children_of_other_threads:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_timeout_reaps_children_of_other_threads:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_undiscoverable_children_never_count_as_a_clean_exit",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_undiscoverable_children_never_count_as_a_clean_exit:arg=monkeypatch:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_undiscoverable_children_never_count_as_a_clean_exit:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_undiscoverable_children_never_count_as_a_clean_exit:kind=test_function",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_unrelated_processes_are_left_running",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_unrelated_processes_are_left_running:arg=kernel:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_unrelated_processes_are_left_running:arg=tmp_path:type=None:default=None",
+      "tests/core/validation/test_cleanup_without_proc_children.py:test_unrelated_processes_are_left_running:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/validation/test_cleanup_without_proc_children.py"
+      ],
+      "edit": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "read": [
+        "manifests/121-14-run-isolated-knockouts-with-bounded-workers.manifest.yaml",
+        "manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml",
+        "manifests/135-07-check-typescript-verification-budgets.manifest.yaml",
+        "tests/core/test_deep_verification_cache_and_timeout_hardening.py",
+        "tests/core/validation/test_test_command_execution.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/validation/test_cleanup_without_proc_children.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_clean_exit_reaps_every_background_child",
+              "args": [
+                {
+                  "name": "kernel"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_exit_keeps_its_code_and_reaps_children",
+              "args": [
+                {
+                  "name": "kernel"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeout_reaps_children_of_other_threads",
+              "args": [
+                {
+                  "name": "kernel"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_orphaned_grandchildren_are_adopted_and_reaped",
+              "args": [
+                {
+                  "name": "kernel"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unrelated_processes_are_left_running",
+              "args": [
+                {
+                  "name": "kernel"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_commands_without_leftovers_never_enumerate_all_processes",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_undiscoverable_children_never_count_as_a_clean_exit",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_children_missing_from_the_listing_are_not_a_clean_exit",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_bounded_output_commands_also_reap_children",
+              "args": [
+                {
+                  "name": "kernel"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_target_is_stopped_even_when_descendants_cannot_be_listed",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/_test_command_execution.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "_COMMAND_SUPERVISOR_SOURCE",
+              "description": "Self-contained Linux subreaper supervisor that proves cleanup with or without per-task children files.",
+              "type": "str"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/121-43-bound-command-supervisor-procfs-traversal.manifest.yaml",
+        "manifests/121-14-run-isolated-knockouts-with-bounded-workers.manifest.yaml",
+        "manifests/135-07-check-typescript-verification-budgets.manifest.yaml",
+        "tests/core/validation/test_test_command_execution.py",
+        "tests/core/test_deep_verification_cache_and_timeout_hardening.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/test_deep_verification_cache_and_timeout_hardening.py",
+      "tests/core/validation/test_cleanup_without_proc_children.py",
+      "tests/core/validation/test_test_command_execution.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 tests/core/validation/test_cleanup_without_proc_children.py tests/core/validation/test_test_command_execution.py tests/core/test_deep_verification_cache_and_timeout_hardening.py"
+    ],
+    "acceptance_commands": []
+  }
+}

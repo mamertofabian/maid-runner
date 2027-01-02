@@ -34,6 +34,7 @@ Issues = "https://github.com/mamertofabian/maid-runner/issues"
 Documentation = "https://maid-runner.readthedocs.io/en/latest/"
 
 [project.optional-dependencies]
+generated = ["hypothesis>=6.130,<7"]
 typescript = [
     "tree-sitter>=0.23.2",
     "tree-sitter-typescript>=0.23.2",
@@ -47,6 +48,7 @@ quality = [
     "coverage>=7.0",
 ]
 all = [
+    "hypothesis>=6.130,<7",
     "tree-sitter>=0.23.2",
     "tree-sitter-typescript>=0.23.2",
     "tree-sitter-svelte>=1.0.2",
@@ -62,6 +64,7 @@ docs = [
     "furo>=2024.8.6",
 ]
 dev = [
+    "hypothesis>=6.130,<7",
     "pytest>=8.4.2",
     "black>=25.1.0",
     "ruff>=0.13.0",

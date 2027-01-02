@@ -378,6 +378,26 @@ def _match_ts_path_pattern(pattern: str, specifier: str) -> Optional[str]:
     return specifier[len(prefix) : end]
 
 
+def _physical_candidates(path):
+    """Each group is one precedence level. Multiple matches are ambiguous."""
+    if path.endswith(".svelte"):
+        yield (path, path + ".ts", path + ".js")
+    elif path.endswith(".js"):
+        yield (path, path[:-3] + ".ts")
+        yield (path[:-3] + ".tsx", path[:-3] + ".jsx")
+    elif path.endswith((".mjs", ".cjs")):
+        yield (path, path[:-2] + "ts")
+    elif path.endswith(".jsx"):
+        yield (path, path[:-4] + ".tsx")
+    elif path.endswith(_TS_PATH_SUFFIXES):
+        yield (path,)
+    else:
+        for suffix in _TS_MODULE_ENTRY_EXTENSIONS:
+            yield (path + suffix,)
+        for index in _INDEX_CANDIDATES:
+            yield (path + "/" + index,)
+
+
 def _project_module_from_existing_path(
     path: Path,
     project_root: Path,
@@ -386,23 +406,18 @@ def _project_module_from_existing_path(
         return _ts_file_to_module_path(path, project_root)
     if path.is_dir() and _existing_index_file(path) is not None:
         return _ts_file_to_module_path(path, project_root)
-    module = _ts_file_to_module_path(path, project_root)
-    if _existing_module_file(project_root, module):
-        return module
+    # Do not erase a compound suffix before selecting an alias target.
+    # A plain file earlier in a paths list cannot provide ./name.svelte.
+    for group in _physical_candidates(path.as_posix()):
+        for name in group:
+            candidate = Path(name)
+            if candidate.is_file():
+                return _ts_file_to_module_path(candidate, project_root)
     return None
 
 
 def _project_module_from_path(path: Path, project_root: Path) -> str:
     return _ts_file_to_module_path(path, project_root)
-
-
-def _existing_module_file(project_root: Path, module: str) -> Optional[Path]:
-    base = project_root / module
-    for extension in _TS_MODULE_ENTRY_EXTENSIONS:
-        candidate = Path(f"{base}{extension}")
-        if candidate.exists():
-            return candidate
-    return None
 
 
 def _existing_index_file(directory: Path) -> Optional[Path]:

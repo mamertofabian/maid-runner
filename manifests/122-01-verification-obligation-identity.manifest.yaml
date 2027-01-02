@@ -1,0 +1,202 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Give verification obligations stable scoped identities and explicit evidence states
+type: feature
+created: '2026-12-19T20:19:36Z'
+metadata:
+  status: implementation-ready
+  priority: high
+  epic: 122-00-verification-obligations
+  tags:
+  - verify
+  - obligations
+description: |
+  First child of 122. Define a frozen VerificationObligation value and a pure
+  canonicalization boundary. Do not change verify, manifests or gate policy.
+  Keep requiredness and observations separate from identity so the same
+  requirement can be compared between runs and across profiles.
+
+  Compute obligation_id internally (init=False) as v1: plus the lowercase SHA-256 of a compact UTF-8
+  JSON array (ensure_ascii=False) in this order: manifest_path, scope, rule,
+  file_path, artifact_kind, qualified_name, signature, command, property_id.
+  Encode absent context with null and argv with a JSON array. Accept only
+  normalized project-relative POSIX paths after stripping leading ./ and
+  collapsing duplicate separators. Reject absolute, empty and traversing
+  paths. Callers relativize against their own checkout. Preserve case, owner,
+  overload, argument boundaries and property identity. No checkout, run ID,
+  declaration index, required flag, wording or observation enters the key.
+
+  Use stage, command or artifact scope. Stage rules identify the verification
+  stage in the selected manifest view. Commands require nonempty argv and
+  stream-specific rules. Artifacts require file, kind and qualified name,
+  plus signature where declared. Reject unrelated context, blank requirements
+  or rules and invalid states. Evidence kinds are stage, command, runtime and
+  knockout. Status is one of pending, satisfied, failed, skipped, unsupported
+  or inconclusive. Require a source label for observed results and diagnostic
+  for non-pending adverse states. Do not include raw command output.
+
+  order_obligations returns an immutable sequence sorted by ID and raises
+  ValueError on duplicate IDs including exact repeats. Tests must read every
+  field, compare a fixed canonical vector, reorder overloads and two classes
+  with the same method in relocated checkouts, and vary only observation
+  fields. Red starts with missing public definitions in the new module.
+temptations:
+- risk: Use simple method names or list indices.
+  instead: Include owner, declared signature and rule in canonical identity.
+- risk: Join command tokens with spaces.
+  instead: Encode the token sequence and distinguish stream rules.
+- risk: Overwrite duplicate entries.
+  instead: Reject duplicates before returning ordered records.
+files:
+  create:
+  - path: maid_runner/core/verification_obligation.py
+    artifacts:
+    - kind: class
+      name: VerificationObligation
+    - kind: attribute
+      name: manifest_path
+      of: VerificationObligation
+      type: str
+    - kind: attribute
+      name: scope
+      of: VerificationObligation
+      type: str
+    - kind: attribute
+      name: rule
+      of: VerificationObligation
+      type: str
+    - kind: attribute
+      name: file_path
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: artifact_kind
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: qualified_name
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: signature
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: command
+      of: VerificationObligation
+      type: tuple[str, ...] | None
+    - kind: attribute
+      name: property_id
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: requirement
+      of: VerificationObligation
+      type: str
+    - kind: attribute
+      name: required
+      of: VerificationObligation
+      type: bool
+    - kind: attribute
+      name: evidence_kind
+      of: VerificationObligation
+      type: str
+    - kind: attribute
+      name: source
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: status
+      of: VerificationObligation
+      type: str
+    - kind: attribute
+      name: diagnostic
+      of: VerificationObligation
+      type: str | None
+    - kind: attribute
+      name: obligation_id
+      of: VerificationObligation
+      type: str
+    - kind: function
+      name: order_obligations
+      args:
+      - name: records
+        type: tuple[VerificationObligation, ...]
+      returns: tuple[VerificationObligation, ...]
+  - path: tests/core/test_verification_obligation_identity.py
+    artifacts:
+    - kind: test_function
+      name: test_obligation_identity_survives_relocation_reordering_and_new_evidence
+      args: []
+    - kind: test_function
+      name: test_obligation_keys_distinguish_owners_overloads_commands_and_properties
+      args: []
+    - kind: test_function
+      name: test_obligation_records_reject_invalid_scope_paths_and_states
+      args: []
+    - kind: test_function
+      name: test_obligation_order_is_stable_and_rejects_duplicate_ids
+      args: []
+  read:
+  - manifests/drafts/122-00-verification-obligations.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/result.py
+validate:
+- uv run python -m pytest -q tests/core/test_verification_obligation_identity.py
+outcome:
+  status: completed
+  summary: Added immutable verification obligations with normalized versioned identities and deterministic
+    ordering.
+  lessons:
+  - lesson_type: test-design
+    summary: Keep paths project-relative and encode argv as a sequence so relocation and token boundaries
+      remain testable.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed stable identity, observation independence, and duplicate rejection. Independent
+      implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_verification_obligation_identity.py
+    status: passed
+    summary: 4 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 397 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - be8acc4d
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T04:50:12+08:00'

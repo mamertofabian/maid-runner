@@ -1,0 +1,286 @@
+{
+  "manifest_path": "manifests/134-04-compare-sveltekit-pricing-builds.manifest.yaml",
+  "manifest_hash": "sha256-contract:5c0a63dbf4d37ce20c72616745c80fb78ea5744d3ca82d482fb60d514b377c9f",
+  "test_hashes": {
+    "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+    "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+    "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:d200a65ccd5a9fa246c8ae782e267cb2b19b66c4e075cdde749dd32249139a38"
+  },
+  "created_at": "2026-12-23T15:18:47.894347+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d0236d2dc40b650805d4b9430e114e32a8ff46f262562179627fc00bdd0ab1a3",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:0fa90e2d5018c3eac7e4d930c01c3fcea5885cbd757748fec4c4d31108a80252"
+      },
+      "revised_at": "2026-12-23T15:20:31.303778+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/134-04-compare-sveltekit-pricing-builds.manifest.yaml -> manifests/134-04-compare-sveltekit-pricing-builds.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5c0a63dbf4d37ce20c72616745c80fb78ea5744d3ca82d482fb60d514b377c9f",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:0fa90e2d5018c3eac7e4d930c01c3fcea5885cbd757748fec4c4d31108a80252"
+      },
+      "revised_at": "2026-12-23T15:27:47.975908+00:00",
+      "reason": "Require actual server output membership for both pricing modules even with a decoy route import",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5c0a63dbf4d37ce20c72616745c80fb78ea5744d3ca82d482fb60d514b377c9f",
+      "prior_test_hashes": {
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py": "sha256-pyast:v2:4bd53db7fe248ba7ae41bada077e6ed545866f75a37033683fec9ce4bce4a7a5",
+        "tests/validators/test_svelte.py": "sha256-pyast:v2:885c6877910376b59a7df81bf206a90de6e54c3ffe5f804f7e8d9a7e4a5343ca",
+        "tests/integration/test_compare_sveltekit_pricing_builds.py": "sha256-pyast:v2:6e1255c3c284695821af01a57ee8ab41af22666b8382a74af616bdf5707b218c"
+      },
+      "revised_at": "2026-12-23T15:33:22.488100+00:00",
+      "reason": "Check dynamic and component decoys, canonical compiler inputs and actual application stage assertions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T15:34:39.394775+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_compare_sveltekit_pricing_builds.py tests/cli/test_verify_sveltekit_pricing_leaf.py tests/validators/test_svelte.py",
+        "exit_code": 1,
+        "output_tail": "E         \nE          \u2713 tests/kit.test.ts > compare the standalone price to Kit prerender 2981ms\nE         \nE          Test Files  1 passed (1)\nE               Tests  1 passed (1)\nE            Start at  23:34:01\nE            Duration  3.13s (transform 23ms, setup 0ms, import 34ms, tests 2.98s, environment 0ms)\nE         \nE         11:34:01 PM [vite] (ssr) warning: [TSCONFIG_ERROR] Failed to load tsconfig '.svelte-kit/tsconfig.json': Tsconfig not found\nE         \nE           Plugin: vite:oxc\nE           File: /tmp/pytest-of-atomrem/pytest-6884/popen-gw0/test_identical_decoy_and_chang0/app/tests/kit.test.ts\nE         \nE       assert (0 == 0) == False\nE        +  where 0 = CompletedProcess(args=['node', 'node_modules/vitest/vitest.mjs', 'run', 'tests/kit.test.ts'], returncode=0, stdout='\\n...ite:oxc\\n  File: /tmp/pytest-of-atomrem/pytest-6884/popen-gw0/test_identical_decoy_and_chang0/app/tests/kit.test.ts\\n\").returncode\n\ntests/integration/test_compare_sveltekit_pricing_builds.py:63: AssertionError\n=========================== short test summary info ============================\nFAILED tests/integration/test_compare_sveltekit_pricing_builds.py::test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf\n1 failed, 41 passed in 76.71s (0:01:16)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_absent_framework_tools_or_a_failed_build_cannot_reuse_previous_output",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_absent_framework_tools_or_a_failed_build_cannot_reuse_previous_output:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_absent_framework_tools_or_a_failed_build_cannot_reuse_previous_output:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_exclusive_threshold_fails_even_when_both_builds_agree",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_exclusive_threshold_fails_even_when_both_builds_agree:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_exclusive_threshold_fails_even_when_both_builds_agree:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_kit_build_consumes_the_declared_source_through_the_server_route",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_kit_build_consumes_the_declared_source_through_the_server_route:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_kit_build_consumes_the_declared_source_through_the_server_route:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_kit_only_divergence_fails_despite_a_green_leaf",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_kit_only_divergence_fails_despite_a_green_leaf:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_kit_only_divergence_fails_despite_a_green_leaf:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_malformed_missing_and_duplicate_pricing_rows_never_pass",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_malformed_missing_and_duplicate_pricing_rows_never_pass:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_malformed_missing_and_duplicate_pricing_rows_never_pass:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_node_and_prerender_match_all_302_prices_and_the_oracle",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_node_and_prerender_match_all_302_prices_and_the_oracle:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_node_and_prerender_match_all_302_prices_and_the_oracle:kind=test_function",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_sveltekit_pricing_project_preserves_the_leaf_and_uses_isolated_locked_tooling",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_sveltekit_pricing_project_preserves_the_leaf_and_uses_isolated_locked_tooling:arg=tmp_path:type=None:default=None",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py:test_sveltekit_pricing_project_preserves_the_leaf_and_uses_isolated_locked_tooling:kind=test_function",
+      "tools/sveltekit_pricing.py:function:sveltekit_pricing_project",
+      "tools/sveltekit_pricing.py:function:sveltekit_pricing_project:arg=scenario:type=str:default=None",
+      "tools/sveltekit_pricing.py:function:sveltekit_pricing_project:kind=function",
+      "tools/sveltekit_pricing.py:function:sveltekit_pricing_project:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/integration/test_compare_sveltekit_pricing_builds.py"
+      ],
+      "edit": [
+        "tools/sveltekit_pricing.py"
+      ],
+      "read": [
+        ".gitignore",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_file_tracking.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/validators/svelte.py",
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tests/validators/test_svelte.py"
+      ],
+      "scope": [
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/integration/test_compare_sveltekit_pricing_builds.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_sveltekit_pricing_project_preserves_the_leaf_and_uses_isolated_locked_tooling",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_kit_build_consumes_the_declared_source_through_the_server_route",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_node_and_prerender_match_all_302_prices_and_the_oracle",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_exclusive_threshold_fails_even_when_both_builds_agree",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_kit_only_divergence_fails_despite_a_green_leaf",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_identical_decoy_and_changed_build_inputs_cannot_stand_in_for_the_leaf",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_missing_and_duplicate_pricing_rows_never_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_absent_framework_tools_or_a_failed_build_cannot_reuse_previous_output",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tools/sveltekit_pricing.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "sveltekit_pricing_project",
+              "args": [
+                {
+                  "name": "scenario",
+                  "type": "str"
+                }
+              ],
+              "returns": "dict[str, str]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml",
+        "maid_runner/core/_file_tracking.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/validators/svelte.py",
+        ".gitignore",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+        "tests/validators/test_svelte.py"
+      ],
+      "scope": [
+        {
+          "path": "tests/fixtures/sveltekit-pricing/package.json",
+          "reason": "Create private development metadata for the single optional Kit acceptance fixture."
+        },
+        {
+          "path": "tests/fixtures/sveltekit-pricing/package-lock.json",
+          "reason": "Lock the fixture toolchain independently of the repository's existing TypeScript installation."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_verify_sveltekit_pricing_leaf.py",
+      "tests/integration/test_compare_sveltekit_pricing_builds.py",
+      "tests/validators/test_svelte.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_compare_sveltekit_pricing_builds.py tests/cli/test_verify_sveltekit_pricing_leaf.py tests/validators/test_svelte.py"
+    ],
+    "acceptance_commands": []
+  }
+}

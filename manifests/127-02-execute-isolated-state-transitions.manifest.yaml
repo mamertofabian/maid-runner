@@ -1,0 +1,364 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Check one mutation per eligible input with fresh state and immutable snapshots
+type: feature
+created: '2026-12-20T04:11:13Z'
+metadata:
+  status: implementation-ready
+  priority: low
+  epic: 127-00-state-transition-contracts
+  tags:
+  - verification
+  - evidence
+  - state-transition-contracts
+description: |
+  Requires 127-01. Implement supervised execution for trusted local Python
+  only. Keep automatic verify dispatch blocked until 127-03. Reuse the
+  existing process supervisor, bounded transport, fresh source loading,
+  deadlines, output limits and descendant cleanup. Missing supervision is
+  unsupported. A worker is not a security sandbox.
+
+  Flatten inputs in parameter order, expanding the state parameter into
+  declared field order. Enumerate integers ascending and False before True,
+  last slot fastest. Record scalar arguments separately in parameter order
+  with the state parameter removed. Filter on initial scalars before calling
+  the function. Allocate a new state object for every eligible tuple and
+  invoke the function exactly once. Never retain a reference to mutable state
+  as a snapshot. No automatic retries on ordinary function exceptions.
+
+  Accept an exact built-in dict or a plain locally defined dataclass with
+  ordinary instance storage and only the declared scalar fields. Validate
+  the runtime shape in the isolated worker before constructing a fixture.
+  Reject subclasses, inherited fields, slots, frozen records, custom metaclasses,
+  custom construction or access hooks, properties, descriptors, post-init
+  hooks and factories. Avoid annotation evaluation, general traversal,
+  getattr on target fields, deepcopy and user-defined serialization. Build
+  only the approved storage, validate it and read stored scalars directly.
+  Use inert sentinel fixtures that record any forbidden getter or hook call.
+  Reject non-scalar values and aliases. Validate pre-state again before use.
+
+  Report return conditions, transition predicates and each preservation rule
+  independently. A missing or invalid post-state field fails every rule that
+  needs that field. Preserve independent results on valid fields. Check scalar
+  types exactly, including bool versus int. Domain bounds constrain initial
+  values only. An exception on an eligible tuple fails all rules with a fixed
+  reason. Never echo exception messages. Missing pre-state, empty eligibility,
+  arithmetic overflow or interrupted execution cannot produce satisfaction.
+  Represent unavailable observations with explicit reason codes. Retain the
+  first failing witness per rule with immutable pre-state, arguments, return
+  and observed post-state values or missing markers in field order.
+
+  Apply the 127-01 evaluator to normalized slots in execution and passive
+  validation. Reject unexpected storage or undeclared fields as unsupported
+  without exposing their contents. Deleting a field used only in requires
+  fails state-shape even if every authored predicate passes. For a missing
+  currency and wrong debit together expect exactly currency-fixed, debit and
+  state-shape for one violating tuple. Keep all affected field names in
+  declaration order from the missing slots. Reject inconsistent failed IDs.
+
+  Use the exhaustive accounting rules from 125, with distinct violating tuples
+  separate from per-rule totals. Validate candidate count, eligibility over the
+  classified prefix, exact type and arity, sorted unique rule IDs, witness
+  ordering, residual union bounds and source/contract binding in the parent.
+  Recompute every decidable failing rule from the saved scalars without project
+  imports. Never deserialize executable objects. A single-case API for 127-03
+  must take only validated initial inputs and rebuild the same fresh fixture.
+
+  For both shapes the 127-01 example has 80 candidates, 24 eligible and 56
+  excluded. Require 24 passes for the correct withdrawal, zero calls on
+  overdrafts and zero amount, exact withdrawal to zero, and 24 distinct
+  violations when debit is always wrong. Exercise isolated owner mutation,
+  deleted currency, exceptions, simultaneous violations and order independence
+  across repeated forward and reverse single-case runs. Red: neither transition
+  execution API nor its passive evidence validator exists.
+temptations:
+- risk: Reuse a fixture or alias the old value to a mutated object.
+  instead: Allocate fresh storage per eligible tuple and compare immutable scalar snapshots in both case orders.
+- risk: Run a custom constructor, descriptor or getter while inspecting state.
+  instead: Reject unsupported runtime shapes statically in the worker and prove hooks stay uncalled.
+- risk: Count one invocation for each violated rule.
+  instead: Check all properties against the same invocation and validate union counts separately.
+- risk: Treat missing fields as default values.
+  instead: Mark missing observations explicitly and fail dependent rules without masking unrelated results.
+files:
+  create:
+  - path: maid_runner/core/transition_execution.py
+    artifacts:
+    - kind: class
+      name: TransitionObservation
+    - kind: attribute
+      name: initial
+      of: TransitionObservation
+      type: tuple[int | bool, ...]
+    - kind: attribute
+      name: arguments
+      of: TransitionObservation
+      type: tuple[int | bool, ...]
+    - kind: attribute
+      name: final
+      of: TransitionObservation
+      type: tuple[int | bool | None, ...]
+    - kind: attribute
+      name: result
+      of: TransitionObservation
+      type: int | bool | None
+    - kind: attribute
+      name: reason
+      of: TransitionObservation
+      type: str
+    - kind: attribute
+      name: failed_ids
+      of: TransitionObservation
+      type: tuple[str, ...]
+    - kind: class
+      name: TransitionProperty
+    - kind: attribute
+      name: property_id
+      of: TransitionProperty
+      type: str
+    - kind: attribute
+      name: violations
+      of: TransitionProperty
+      type: int
+    - kind: attribute
+      name: first_failure
+      of: TransitionProperty
+      type: TransitionObservation | None
+    - kind: attribute
+      name: affected_fields
+      of: TransitionProperty
+      type: tuple[str, ...]
+    - kind: class
+      name: TransitionEvidence
+    - kind: attribute
+      name: file_path
+      of: TransitionEvidence
+      type: str
+    - kind: attribute
+      name: function_name
+      of: TransitionEvidence
+      type: str
+    - kind: attribute
+      name: contract_digest
+      of: TransitionEvidence
+      type: str
+    - kind: attribute
+      name: source_digest
+      of: TransitionEvidence
+      type: str
+    - kind: attribute
+      name: candidates
+      of: TransitionEvidence
+      type: int
+    - kind: attribute
+      name: eligible
+      of: TransitionEvidence
+      type: int
+    - kind: attribute
+      name: excluded
+      of: TransitionEvidence
+      type: int
+    - kind: attribute
+      name: checked
+      of: TransitionEvidence
+      type: int
+    - kind: attribute
+      name: passed
+      of: TransitionEvidence
+      type: int
+    - kind: attribute
+      name: violating
+      of: TransitionEvidence
+      type: int
+    - kind: attribute
+      name: complete
+      of: TransitionEvidence
+      type: bool
+    - kind: attribute
+      name: status
+      of: TransitionEvidence
+      type: str
+    - kind: attribute
+      name: diagnostic
+      of: TransitionEvidence
+      type: str | None
+    - kind: attribute
+      name: properties
+      of: TransitionEvidence
+      type: tuple[TransitionProperty, ...]
+    - kind: function
+      name: run_transition_check
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedTransition
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: TransitionEvidence
+    - kind: function
+      name: run_transition_case
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedTransition
+      - name: initial
+        type: tuple[int | bool, ...]
+      - name: arguments
+        type: tuple[int | bool, ...]
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: TransitionObservation
+    - kind: function
+      name: validate_transition_evidence
+      args:
+      - name: plan
+        type: PreparedTransition
+      - name: evidence
+        type: TransitionEvidence
+      returns: None
+  - path: tests/core/test_execute_isolated_state_transitions.py
+    artifacts:
+    - kind: test_function
+      name: test_both_shapes_enumerate_exact_counts_and_filter_before_invocation
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_exact_withdrawal_reaches_zero_and_excluded_amounts_never_execute
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_independent_return_and_debit_rules_identify_only_the_fault
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_owner_mutation_and_currency_deletion_name_the_affected_rule
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_multiple_failed_rules_count_one_violating_tuple
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_reverse_case_order_and_repeat_calls_do_not_share_state
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsafe_runtime_shapes_are_rejected_without_side_effects
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_prestate_and_empty_domains_never_satisfy
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_exceptions_wrong_scalar_types_and_overflow_are_distinguished
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_timeout_output_and_protocol_failures_leave_no_green_evidence
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_passive_validator_rejects_bad_snapshots_counts_and_witness_order
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_single_case_revalidates_initial_inputs_and_calls_once
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_deleting_requires_only_field_blocks_both_fixture_shapes
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_currency_and_wrong_debit_survive_passive_validation_together
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/semantic_execution.py
+    reason: Share validated descriptors, target loading and process supervision with a distinct transition worker mode.
+  read:
+  - tests/core/test_declare_state_transition_contracts.py
+  - manifests/drafts/127-00-state-transition-contracts.epic.yaml
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/types.py
+  - maid_runner/core/_test_command_execution.py
+  - maid_runner/core/runtime_evidence.py
+validate:
+- uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py tests/core/test_declare_state_transition_contracts.py
+outcome:
+  status: completed
+  summary: Added supervised single-step execution and passive validation with fresh fixtures and independent
+    shape, return and field failures.
+  lessons:
+  - lesson_type: test-design
+    summary: Check storage and metadata descriptors before allocating a record. Read actual function
+      slots to avoid evaluating deferred annotations on Python 3.14.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review accepted the descriptor guards, overflow handling, exact shape checks
+      and annotation-free parameter validation. Execution tests passed on Python 3.12 and 3.14.3.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_execute_isolated_state_transitions.py
+    - tests/core/test_declare_state_transition_contracts.py
+    status: passed
+    summary: 28 behavioral tests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 414 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - a2c9f6e7
+    status: passed
+    summary: Deep verification passed including coverage, knockout, plan lock and red evidence.
+  completed_at: '2026-12-20T12:40:44+08:00'

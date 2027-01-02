@@ -1,0 +1,595 @@
+{
+  "manifest_path": "manifests/125-04-enforce-semantic-verification.manifest.yaml",
+  "manifest_hash": "sha256-contract:c2e7fb431de110b67cf8a3b9cc55f0f5eace4393211274a4b1243681ac92b7f4",
+  "test_hashes": {
+    "tests/cli/test_enforce_semantic_verification.py": "sha256-pyast:v2:618f187a272c8035acc272097ed7cbebf24119db9366dad9f56759a4926ee966"
+  },
+  "created_at": "2026-12-19T23:46:13.055120+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:f213b5b14e14628d9e4e58fd0b4358270dc8aca96766a9d7b6fd4c62e22a7283",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_semantic_verification.py": "sha256-pyast:v2:9d549a970327e55510b05e23605819983991f3191b1b709b8df3070738d27e87"
+      },
+      "revised_at": "2026-12-19T23:46:20.689778+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/125-04-enforce-semantic-verification.manifest.yaml -> manifests/125-04-enforce-semantic-verification.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e7e54ea44c2a79b3abc5bb4d8f7a56f78464fca62525f8a336ea451c83843c3a",
+      "prior_test_hashes": {
+        "tests/cli/test_enforce_semantic_verification.py": "sha256-pyast:v2:9d549a970327e55510b05e23605819983991f3191b1b709b8df3070738d27e87"
+      },
+      "revised_at": "2026-12-19T23:58:57.462226+00:00",
+      "reason": "Bind ignored target sources to pre-gate and final worker evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence",
+          "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:arg=capsys:type=None:default=None",
+          "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:kind=test_function",
+          "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently",
+          "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:arg=capsys:type=None:default=None",
+          "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T23:59:05.299621+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_enforce_semantic_verification.py",
+        "exit_code": 1,
+        "output_tail": "E         \nE       assert 0 == 1\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/cli/test_enforce_semantic_verification.py:69: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_enforce_semantic_verification.py::test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it\nFAILED tests/cli/test_enforce_semantic_verification.py::test_each_property_has_one_stable_required_id_and_independent_status\nFAILED tests/cli/test_enforce_semantic_verification.py::test_uncontracted_property_requests_remain_unsupported\nFAILED tests/cli/test_enforce_semantic_verification.py::test_profiles_and_task_scope_run_each_selected_contract_once\nFAILED tests/cli/test_enforce_semantic_verification.py::test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations\nFAILED tests/cli/test_enforce_semantic_verification.py::test_missing_stale_and_incomplete_semantic_evidence_cannot_pass\nFAILED tests/cli/test_enforce_semantic_verification.py::test_semantic_success_cannot_override_a_failing_test_or_sibling\nFAILED tests/cli/test_enforce_semantic_verification.py::test_text_json_summary_api_and_failure_packets_agree\nFAILED tests/cli/test_enforce_semantic_verification.py::test_property_rows_preserve_shared_and_external_trust_links\nFAILED tests/cli/test_enforce_semantic_verification.py::test_passive_inspection_never_imports_or_executes_targets\nFAILED tests/cli/test_enforce_semantic_verification.py::test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence\nFAILED tests/cli/test_enforce_semantic_verification.py::test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses\nFAILED tests/cli/test_enforce_semantic_verification.py::test_ignored_target_changed_by_green_test_invalidates_semantic_evidence\nFAILED tests/cli/test_enforce_semantic_verification.py::test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently\n14 failed, 1 passed in 7.59s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/125-01-declare-bounded-semantic-contracts.lock.json",
+      ".maid/plan-locks/125-02-validate-semantic-expressions.lock.json",
+      ".maid/plan-locks/125-03-run-exhaustive-semantic-checks.lock.json",
+      "maid_runner/cli/commands/plan.py",
+      "maid_runner/core/_test_command_execution.py",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/semantic_contract.py",
+      "maid_runner/core/semantic_execution.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/types.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "manifests/125-02-validate-semantic-expressions.manifest.yaml",
+      "manifests/125-03-run-exhaustive-semantic-checks.manifest.yaml",
+      "manifests/drafts/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "manifests/drafts/125-02-validate-semantic-expressions.manifest.yaml",
+      "manifests/drafts/125-03-run-exhaustive-semantic-checks.manifest.yaml",
+      "tests/core/test_declare_bounded_semantic_contracts.py",
+      "tests/core/test_run_exhaustive_semantic_checks.py",
+      "tests/core/test_validate_semantic_expressions.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/result.py:attribute:SemanticCheck.domains",
+      "maid_runner/core/result.py:attribute:SemanticCheck.domains:kind=attribute",
+      "maid_runner/core/result.py:attribute:SemanticCheck.domains:of=SemanticCheck",
+      "maid_runner/core/result.py:attribute:SemanticCheck.domains:type=tuple[tuple[str, int | bool, int | bool], ...]",
+      "maid_runner/core/result.py:attribute:SemanticCheck.evidence",
+      "maid_runner/core/result.py:attribute:SemanticCheck.evidence:kind=attribute",
+      "maid_runner/core/result.py:attribute:SemanticCheck.evidence:of=SemanticCheck",
+      "maid_runner/core/result.py:attribute:SemanticCheck.evidence:type=ExhaustiveEvidence",
+      "maid_runner/core/result.py:attribute:SemanticCheck.manifest_path",
+      "maid_runner/core/result.py:attribute:SemanticCheck.manifest_path:kind=attribute",
+      "maid_runner/core/result.py:attribute:SemanticCheck.manifest_path:of=SemanticCheck",
+      "maid_runner/core/result.py:attribute:SemanticCheck.manifest_path:type=str",
+      "maid_runner/core/result.py:attribute:SemanticCheck.method",
+      "maid_runner/core/result.py:attribute:SemanticCheck.method:kind=attribute",
+      "maid_runner/core/result.py:attribute:SemanticCheck.method:of=SemanticCheck",
+      "maid_runner/core/result.py:attribute:SemanticCheck.method:type=str",
+      "maid_runner/core/result.py:attribute:SemanticCheck.obligation_ids",
+      "maid_runner/core/result.py:attribute:SemanticCheck.obligation_ids:kind=attribute",
+      "maid_runner/core/result.py:attribute:SemanticCheck.obligation_ids:of=SemanticCheck",
+      "maid_runner/core/result.py:attribute:SemanticCheck.obligation_ids:type=tuple[str, ...]",
+      "maid_runner/core/result.py:attribute:SemanticCheck.qualified_name",
+      "maid_runner/core/result.py:attribute:SemanticCheck.qualified_name:kind=attribute",
+      "maid_runner/core/result.py:attribute:SemanticCheck.qualified_name:of=SemanticCheck",
+      "maid_runner/core/result.py:attribute:SemanticCheck.qualified_name:type=str",
+      "maid_runner/core/result.py:attribute:VerificationResult.semantic_checks",
+      "maid_runner/core/result.py:attribute:VerificationResult.semantic_checks:kind=attribute",
+      "maid_runner/core/result.py:attribute:VerificationResult.semantic_checks:of=VerificationResult",
+      "maid_runner/core/result.py:attribute:VerificationResult.semantic_checks:type=tuple[SemanticCheck, ...]",
+      "maid_runner/core/result.py:class:SemanticCheck",
+      "maid_runner/core/result.py:class:SemanticCheck:kind=class",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.semantic_checks",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.semantic_checks:kind=attribute",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.semantic_checks:of=VerifySummary",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.semantic_checks:type=tuple[SemanticCheck, ...]",
+      "tests/cli/test_enforce_semantic_verification.py:test_each_property_has_one_stable_required_id_and_independent_status",
+      "tests/cli/test_enforce_semantic_verification.py:test_each_property_has_one_stable_required_id_and_independent_status:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_each_property_has_one_stable_required_id_and_independent_status:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_each_property_has_one_stable_required_id_and_independent_status:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_each_property_has_one_stable_required_id_and_independent_status:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations",
+      "tests/cli/test_enforce_semantic_verification.py:test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence",
+      "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_ignored_target_changed_by_green_test_invalidates_semantic_evidence:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently",
+      "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility",
+      "tests/cli/test_enforce_semantic_verification.py:test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it",
+      "tests/cli/test_enforce_semantic_verification.py:test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_missing_stale_and_incomplete_semantic_evidence_cannot_pass",
+      "tests/cli/test_enforce_semantic_verification.py:test_missing_stale_and_incomplete_semantic_evidence_cannot_pass:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_missing_stale_and_incomplete_semantic_evidence_cannot_pass:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_missing_stale_and_incomplete_semantic_evidence_cannot_pass:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_missing_stale_and_incomplete_semantic_evidence_cannot_pass:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_passive_inspection_never_imports_or_executes_targets",
+      "tests/cli/test_enforce_semantic_verification.py:test_passive_inspection_never_imports_or_executes_targets:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_passive_inspection_never_imports_or_executes_targets:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_passive_inspection_never_imports_or_executes_targets:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_passive_inspection_never_imports_or_executes_targets:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_profiles_and_task_scope_run_each_selected_contract_once",
+      "tests/cli/test_enforce_semantic_verification.py:test_profiles_and_task_scope_run_each_selected_contract_once:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_profiles_and_task_scope_run_each_selected_contract_once:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_profiles_and_task_scope_run_each_selected_contract_once:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_profiles_and_task_scope_run_each_selected_contract_once:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_property_rows_preserve_shared_and_external_trust_links",
+      "tests/cli/test_enforce_semantic_verification.py:test_property_rows_preserve_shared_and_external_trust_links:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_property_rows_preserve_shared_and_external_trust_links:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_property_rows_preserve_shared_and_external_trust_links:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_property_rows_preserve_shared_and_external_trust_links:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses",
+      "tests/cli/test_enforce_semantic_verification.py:test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_semantic_success_cannot_override_a_failing_test_or_sibling",
+      "tests/cli/test_enforce_semantic_verification.py:test_semantic_success_cannot_override_a_failing_test_or_sibling:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_semantic_success_cannot_override_a_failing_test_or_sibling:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_semantic_success_cannot_override_a_failing_test_or_sibling:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_semantic_success_cannot_override_a_failing_test_or_sibling:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_text_json_summary_api_and_failure_packets_agree",
+      "tests/cli/test_enforce_semantic_verification.py:test_text_json_summary_api_and_failure_packets_agree:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_text_json_summary_api_and_failure_packets_agree:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_text_json_summary_api_and_failure_packets_agree:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_text_json_summary_api_and_failure_packets_agree:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_uncontracted_property_requests_remain_unsupported",
+      "tests/cli/test_enforce_semantic_verification.py:test_uncontracted_property_requests_remain_unsupported:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_uncontracted_property_requests_remain_unsupported:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_uncontracted_property_requests_remain_unsupported:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_uncontracted_property_requests_remain_unsupported:kind=test_function",
+      "tests/cli/test_enforce_semantic_verification.py:test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence",
+      "tests/cli/test_enforce_semantic_verification.py:test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence:arg=capsys:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_semantic_verification.py:test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_enforce_semantic_verification.py"
+      ],
+      "edit": [
+        "maid_runner/core/result.py",
+        "maid_runner/core/verify_summary.py"
+      ],
+      "read": [
+        "maid_runner/core/chain.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verify_profiles.py",
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/verification_requirements.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_enforce_semantic_verification.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_maximum_semantics_alone_flip_the_full_verdict_and_repair_restores_it",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_each_property_has_one_stable_required_id_and_independent_status",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_uncontracted_property_requests_remain_unsupported",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_profiles_and_task_scope_run_each_selected_contract_once",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failed_prerequisites_and_fail_fast_preserve_unrun_obligations",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_stale_and_incomplete_semantic_evidence_cannot_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_semantic_success_cannot_override_a_failing_test_or_sibling",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_json_summary_api_and_failure_packets_agree",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_property_rows_preserve_shared_and_external_trust_links",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passive_inspection_never_imports_or_executes_targets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_v4_replay_rejects_swapped_downgraded_and_inconsistent_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_profiles_and_v1_to_v3_reports_retain_compatibility",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_saved_semantic_evidence_rejects_impossible_counts_and_invalid_witnesses",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ignored_target_changed_by_green_test_invalidates_semantic_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_later_worker_cannot_invalidate_an_earlier_ignored_target_silently",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/result.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "SemanticCheck"
+            },
+            {
+              "kind": "attribute",
+              "name": "manifest_path",
+              "of": "SemanticCheck",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "qualified_name",
+              "of": "SemanticCheck",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "method",
+              "of": "SemanticCheck",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "domains",
+              "of": "SemanticCheck",
+              "type": "tuple[tuple[str, int | bool, int | bool], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "obligation_ids",
+              "of": "SemanticCheck",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "evidence",
+              "of": "SemanticCheck",
+              "type": "ExhaustiveEvidence"
+            },
+            {
+              "kind": "attribute",
+              "name": "semantic_checks",
+              "of": "VerificationResult",
+              "type": "tuple[SemanticCheck, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/verify_summary.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "semantic_checks",
+              "of": "VerifySummary",
+              "type": "tuple[SemanticCheck, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/chain.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Plan per-ID requirements and schedule selected compatible targets without generic duplicates."
+        },
+        {
+          "path": "maid_runner/core/obligation_evidence.py",
+          "reason": "Reconcile semantic rows separately from coverage and knockout observations."
+        },
+        {
+          "path": "maid_runner/core/requirement_verdict.py",
+          "reason": "Keep semantic failures and incomplete evidence in the existing shared verdict."
+        },
+        {
+          "path": "maid_runner/core/trust_boundaries.py",
+          "reason": "Bind the new property IDs to the effective trust scope without changing assumption counts."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Execute the semantic stage in verification only and preserve the full inventory on every return."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Render finite-domain totals, property witnesses and partial diagnostics consistently."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Build and passively verify v4 envelopes including policy and trust data."
+        },
+        {
+          "path": "maid_runner/core/failure_packet.py",
+          "reason": "Carry scoped unmet IDs and bounded repair guidance within existing ownership and clearing rules."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Document the verified maximum scenario, limitations and exit behavior."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_semantic_verification.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_enforce_semantic_verification.py"
+    ],
+    "acceptance_commands": []
+  }
+}

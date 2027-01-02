@@ -8,6 +8,12 @@ from enum import Enum
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .contract_impact import ContractImpact
+    from .semantic_execution import ExhaustiveEvidence
+    from .generated_evidence import GeneratedEvidence
+    from .transition_execution import TransitionEvidence
+    from .trust_boundaries import TrustBoundary
+    from maid_runner.core.verification_requirements import VerificationRequirement
     from maid_runner.core._pytest_worker_execution import TestSchedulingNotice
 
 from maid_runner.core.types import TestStream, ValidationMode
@@ -351,8 +357,23 @@ class VerificationStageResult:
 
 
 @dataclass(frozen=True)
+class SemanticCheck:
+    manifest_path: str
+    qualified_name: str
+    method: str
+    domains: tuple[tuple[str, int | bool, int | bool], ...]
+    obligation_ids: tuple[str, ...]
+    evidence: ExhaustiveEvidence | GeneratedEvidence | TransitionEvidence
+
+
+@dataclass(frozen=True)
 class VerificationResult:
     """Aggregate result from the combined verify gate."""
 
     stages: tuple[VerificationStageResult, ...]
     duration_ms: Optional[float] = None
+    expected_requirements: tuple[VerificationRequirement, ...] = ()
+    requirements: tuple[VerificationRequirement, ...] = ()
+    trust_boundaries: tuple[TrustBoundary, ...] = ()
+    semantic_checks: tuple[SemanticCheck, ...] = ()
+    contract_impact: ContractImpact | None = None

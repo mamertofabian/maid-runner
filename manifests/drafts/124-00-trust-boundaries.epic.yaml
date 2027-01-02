@@ -1,0 +1,57 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Separate declared assumptions from verified guarantees"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: completed
+  priority: high
+  tags: [verification, rattle, trust-boundaries]
+description: |
+  Rattle verification roadmap, phase 1. Prerequisite epics: 122.
+  Split each numbered step into a child draft before implementation.
+
+  Consumers need to see which dependencies remain outside the evidence.
+
+  124-01 Add strict optional manifest assumptions with unique scoped id,
+  dependency, guarantee and evidence category (mocked, external or unverified).
+  Support artifact references by ID. Reject blanks, duplicates and dangling
+  references. Cover schema, round-trip, generated reference and plan lock.
+  Unreferenced declarations apply manifest-wide.
+  124-02 Link assumption IDs to affected obligations. Show verified facts,
+  test observations and declared assumptions separately in text and versioned
+  JSON. Label absence as none declared. No automatic inference of mock fidelity.
+  124-03 Include boundaries in failure packets. Escape and bound diagnostics,
+  use non-sensitive labels and document a mocked settlement scenario.
+
+  Acceptance: two artifacts share a mocked gateway and one assumes external
+  rollback. Report one mocked and one external assumption with exact scopes.
+  Passing gateway tests leave real settlement assumed. Editing the guarantee
+  invalidates the lock. Legacy inputs add no required checks.
+temptations:
+  - risk: "Infer real settlement from a mock."
+    instead: "Keep author declarations visible throughout reporting."
+  - risk: "Double count shared IDs."
+    instead: "Aggregate by manifest and assumption ID."
+  - risk: "Waive missing evidence."
+    instead: "Exclude assumptions from satisfaction calculations."
+files:
+  create:
+    - path: manifests/drafts/124-00-trust-boundaries.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: trust_boundaries_roadmap
+          of: manifest
+          type: draft epic
+          description: "Separate declared assumptions from verified guarantees"
+  read:
+    - docs/draft-manifest-workflow.md
+    - manifests/drafts/122-00-verification-obligations.epic.yaml
+    - maid_runner/core/manifest.py
+    - maid_runner/core/plan_lock.py
+    - maid_runner/core/verify_summary.py
+    - maid_runner/core/failure_packet.py
+    - maid_runner/schemas/manifest.v2.schema.json
+validate:
+  - uv run maid validate manifests/drafts/124-00-trust-boundaries.epic.yaml --mode schema --quiet

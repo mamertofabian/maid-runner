@@ -1,0 +1,201 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Prevent same-stem TypeScript and Svelte imports from satisfying each other's test obligations
+type: fix
+created: '2026-12-23T15:13:47Z'
+metadata:
+  priority: high
+  epic: 134-00-svelte-semantic-boundaries
+  tags:
+  - verification
+  - typescript
+  - svelte
+  - sveltekit
+description: |
+  Completes the identity part of parent 134-01. Requires 134-01. Preserve
+  086-01's public extensionless identities, ordinary TypeScript module-entry
+  precedence and unambiguous Svelte state-module aliases and barrels. Fix
+  the loss of file identity where it actually changes behavioral evidence.
+
+  Reproduce the defect with src/math.ts, src/math.svelte and
+  src/math.svelte.ts exporting the same function. A test importing it only
+  from ../src/math.svelte or ../src/math.svelte.ts currently satisfies the
+  ordinary math.ts artifact. Prove that wrong-source evidence produces E200
+  at the exact declared path in behavioral validation and in the applicable
+  implementation test-coverage gate. Check the opposite direction as well,
+  including .svelte.js and a component module script. An import is structural
+  reference evidence only. It grants no property verdict.
+
+  Use the original specifier, importer, project root and path-backed
+  candidate identity at the shared matching boundary. Preserve the
+  unambiguous .svelte spelling for a lone state module and a lone component.
+  When a real component and a state module compete, never credit both with
+  one ambiguous import. Require a demonstrably unique match or leave the
+  ambiguous reference unsatisfied. Exercise exact .ts, .js mapping to .ts
+  when uniquely supported, extensionless lookup, $lib via explicit tsconfig
+  paths, aliases, named and namespace references and a one-level re-export.
+  Only a reference proven to reach the requested sibling can discharge it.
+  Reject ambiguous indirect paths without falling back to matching names,
+  including a later unqualified call or a second test file. A separate
+  correct reference must still work.
+
+  Do not change public resolver strings, signatures, artifact data types or
+  the shared Python matcher contract. Keep additional evidence local to
+  JS/TS and Svelte test matching. Reuse existing parsers and resolvers.
+  Check candidate presence on the working tree and declarations for files
+  planned but not created. Do not assume an absent sibling cannot be an
+  approved create. Never start a new compiler per reference. Avoid repository
+  scans on unrelated paths. Warm collection and resolution first, then add
+  and remove a sibling, change an alias or barrel without changing test
+  bytes and switch project roots. Normal validation must see the difference
+  without the caller clearing process-wide caches.
+
+  Use validator and ValidationEngine outcomes, with both positive and
+  negative controls. Preserve props, default component references, script
+  extraction, ordinary TS precedence and Python identity regressions.
+  No runtime loading, graph expansion, custom control-flow analysis or
+  changes to existing pinned tests. Red requires the reproduced false pass,
+  not a new spelling of the extensionless identifier.
+temptations:
+- risk: Give all Svelte modules a different public suffix.
+  instead: Keep 086-01 canonical strings and distinguish physical targets only where collision evidence matters.
+- risk: Let an unqualified call rescue a mismatched import.
+  instead: Test wrong-only, ambiguous and correct references to the very same exported name in both gates.
+- risk: Invalidate by test bytes alone.
+  instead: Exercise a warm run with unchanged tests and a changed sibling, alias or barrel before releasing a match.
+files:
+  create:
+  - path: tests/core/validation/test_separate_svelte_import_evidence.py
+    artifacts:
+    - kind: test_function
+      name: test_component_and_state_imports_do_not_cover_the_plain_typescript_sibling
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_typescript_import_does_not_cover_a_svelte_component_or_state_module
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unique_component_and_state_imports_preserve_public_module_identity
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_a_single_ambiguous_reference_cannot_cover_two_declared_creates
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_alias_namespace_and_barrel_collisions_require_the_actual_target
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_name_only_fallback_cannot_repair_a_wrong_import_but_a_correct_reference_can
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_warm_validation_rechecks_siblings_retargets_and_project_roots
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_implementation_coverage_and_behavioral_validation_agree_on_the_missing_owner
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/_behavioral_validation.py
+    reason: Use path-specific reference evidence for collision-sensitive E200 decisions.
+  - path: maid_runner/core/_implementation_coverage.py
+    reason: Apply the same matching rule in implementation coverage without changing its exemptions.
+  - path: maid_runner/core/_validation_test_artifacts.py
+    reason: Share private collision context across the two validation paths, retaining the test file and importer.
+  - path: maid_runner/validators/_typescript_behavioral.py
+    reason: Preserve source-specifier and binding evidence from the existing import collector before suffix normalization.
+  - path: maid_runner/core/ts_module_paths.py
+    reason: Distinguish colliding physical candidates internally using current module selection and cache boundaries.
+  - path: maid_runner/core/_tsconfig_paths.py
+    reason: Retain actual alias candidates before conversion to public module IDs.
+  - path: maid_runner/core/_ts_export_scanner.py
+    reason: Keep the physical re-export target available to the private collision check.
+  read:
+  - maid_runner/core/result.py
+  - manifests/drafts/134-00-svelte-semantic-boundaries.epic.yaml
+  - manifests/086-01-fix-path-backed-e200-identities.manifest.yaml
+  - manifests/fix-svelte5-props-artifact-collection.manifest.yaml
+  - maid_runner/core/identity.py
+  - maid_runner/core/validate.py
+  - maid_runner/core/types.py
+  - maid_runner/core/manifest.py
+  - maid_runner/core/_artifact_collection_cache.py
+  - maid_runner/core/_js_ts_imports.py
+  - maid_runner/core/ts_compiler_resolver.py
+  - maid_runner/core/ts_compiler_resolver.cjs
+  - maid_runner/core/_implementation_runner.py
+  - maid_runner/validators/_typescript_parse.py
+  - maid_runner/validators/base.py
+  - maid_runner/validators/typescript.py
+  - maid_runner/validators/svelte.py
+  - maid_runner/validators/registry.py
+  - pyproject.toml
+  - tests/core/validation/test_path_backed_e200_identities.py
+  - tests/core/validation/test_behavioral_coverage.py
+  - tests/core/validation/test_artifact_collection_cache.py
+  - tests/core/test_ts_module_paths.py
+  - tests/core/test_tsconfig_paths.py
+  - tests/core/test_identity_matching.py
+  - tests/validators/test_typescript_identity.py
+  - tests/validators/test_svelte.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/validation/test_separate_svelte_import_evidence.py tests/core/validation/test_path_backed_e200_identities.py tests/core/validation/test_behavioral_coverage.py tests/core/validation/test_artifact_collection_cache.py tests/core/test_ts_module_paths.py tests/core/test_tsconfig_paths.py tests/core/test_identity_matching.py tests/validators/test_typescript_identity.py tests/validators/test_svelte.py
+outcome:
+  status: completed
+  summary: Both E200 gates now bind same-stem references to physical sources, including planned
+    creates, aliases and one-level re-exports. Type-only declarations cannot grant value coverage.
+    Component named exports use only the module script. Public module IDs and ordinary entry precedence
+    remain unchanged.
+  lessons:
+  - lesson_type: test-design
+    summary: Pair each wrong-source probe with a positive match. Resolve the exported binding before
+      checking a class member or a same-name default, and check warm lookup order across separate
+      project roots.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Named, aliased, wildcard and namespace module re-exports
+      passed in both modes. Competing component stars and unquoted context=module can still conservatively
+      withhold coverage.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/validation/test_separate_svelte_import_evidence.py
+    - tests/core/validation/test_path_backed_e200_identities.py
+    - tests/core/validation/test_behavioral_coverage.py
+    - tests/core/validation/test_artifact_collection_cache.py
+    - tests/core/test_ts_module_paths.py
+    - tests/core/test_tsconfig_paths.py
+    - tests/core/test_identity_matching.py
+    - tests/validators/test_typescript_identity.py
+    - tests/validators/test_svelte.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/134-02-separate-svelte-import-evidence.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T01:21:38+08:00'

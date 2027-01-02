@@ -1,0 +1,416 @@
+{
+  "manifest_path": "manifests/135-07-check-typescript-verification-budgets.manifest.yaml",
+  "manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+  "test_hashes": {
+    "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+    "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+    "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:c060d42666111f0be814d597323f0801a14b716ab869c902715ec6b2c97e5b63"
+  },
+  "created_at": "2026-12-24T08:12:51.898348+00:00",
+  "revision": 11,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b8b90c57831ac748eedf685933ec4b0790669e12fcad2795326b2baa79bf577f",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:21437e5d5408f65661a3e4649aeca3343cc0c060cdcbbe6ee20bf7fdc50134af"
+      },
+      "revised_at": "2026-12-24T08:19:06.913915+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-07-check-typescript-verification-budgets.manifest.yaml -> manifests/135-07-check-typescript-verification-budgets.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:21437e5d5408f65661a3e4649aeca3343cc0c060cdcbbe6ee20bf7fdc50134af"
+      },
+      "revised_at": "2026-12-24T09:11:37.706694+00:00",
+      "reason": "Require delivered bad frames, tolerate undecodable process names, report setup failures and record the production diagnostic limit",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:7c98afb17a11b37099ab24dba22d8f29079283fda0ed2ef25475453b23e45ed3"
+      },
+      "revised_at": "2026-12-24T09:38:40.020187+00:00",
+      "reason": "Detect orphans that escape the probe's process tree and report interrupted or unstartable runs",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:186a002270d9bbea3d2853a20ec39da03b4792178c3716818cd61372788ea4d8"
+      },
+      "revised_at": "2026-12-24T09:56:53.459864+00:00",
+      "reason": "Require observed worker peaks, real control children, attributed interruptions and partial progress",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:3358a87b0e984b51c0266002a69dc066d9a15f4b2a117dc79326e040cbc09d3b"
+      },
+      "revised_at": "2026-12-24T10:11:00.441233+00:00",
+      "reason": "Correct the expected count: both wide batches carry one altered result",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:69cdf12d06d313ed62a1fcc28457e78bd23d7997c998969162f6cc82ba33f80a"
+      },
+      "revised_at": "2026-12-24T10:36:36.734451+00:00",
+      "reason": "Require the at-limit request to be read, name each failure reason, and cover late timeouts and results that preserve totals",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:171a3102268cb0603a69f37da6aa18d85a75fd93c95fc4a846254d8d20ce3810"
+      },
+      "revised_at": "2026-12-24T10:48:30.352726+00:00",
+      "reason": "Require descendants that escape during the oversized-response control to be reported",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:97b6e7221a8439a0d8523cbd1c6d5912619c39a077c74d4d84a90e88705cfd11"
+      },
+      "revised_at": "2026-12-24T11:33:17.951966+00:00",
+      "reason": "Derive the altered-result count from the observed worker processes instead of a fixed number",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:b599265a7899eca553fe07b88c7f03add19b295895e0f6335721d2b5c19b40de"
+      },
+      "revised_at": "2026-12-24T12:34:06.655172+00:00",
+      "reason": "Run one probe at a time without a helper process, because artifact coverage gives all pytest workers two child process permits and the neighbouring suites timed out waiting for one",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7db28099bdcc9334d9b44d9f9cceb551110436a070ab3353041f9d81f24d3e50",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:f196e73f0c5783f856e9df92ce12c36404b2350a3803a3ba014150016828c663"
+      },
+      "revised_at": "2026-12-24T12:55:07.430422+00:00",
+      "reason": "Cover a hanging memory control and the paired run at the production limit, count altered results in the tamper itself, and drop wall-clock comparisons that the manifest avoids",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-24T12:59:23.459323+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/core/test_supervise_typescript_cases.py tests/core/test_execute_typescript_transitions.py",
+        "exit_code": 1,
+        "output_tail": "    \n            mp.setattr(probe.os, \"readlink\", starved)\n            code, starving = _main(\"--smoke\")\n        assert workers and code == 1\n        assert starving[\"failures\"] == [\n            {\"stage\": \"maximum-faulty:isolated\", \"reason\": \"unobserved-worker\"}\n        ]\n    \n        guard = _named(report[\"controls\"])[\"memory-guard\"]\n        assert guard[\"observed\"] == \"rss-guard\" and guard[\"limit_bytes\"] == 1\n        assert guard[\"checked\"] == 0 and guard[\"status\"] == \"inconclusive\"\n        # The same control completes every case at the production limit.\n>       assert guard[\"production_guard_trips\"] == 0 and guard[\"paired_checked\"] == 1024\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'paired_checked'\n\ntests/performance/test_typescript_verification_budgets.py:392: KeyError\n=========================== short test summary info ============================\nFAILED tests/performance/test_typescript_verification_budgets.py::test_worker_and_process_tree_memory_are_distinct_observations\n1 failed, 25 passed in 255.75s (0:04:15)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/performance/test_typescript_verification_budgets.py:test_diagnostic_limits_do_not_replace_protocol_limits",
+      "tests/performance/test_typescript_verification_budgets.py:test_diagnostic_limits_do_not_replace_protocol_limits:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_diagnostic_limits_do_not_replace_protocol_limits:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_failures_leave_no_descendants_or_reusable_partial_output",
+      "tests/performance/test_typescript_verification_budgets.py:test_failures_leave_no_descendants_or_reusable_partial_output:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_failures_leave_no_descendants_or_reusable_partial_output:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_probe_observes_real_supervised_cases_and_independent_results",
+      "tests/performance/test_typescript_verification_budgets.py:test_probe_observes_real_supervised_cases_and_independent_results:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_probe_observes_real_supervised_cases_and_independent_results:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_seeded_shrink_requires_approved_packet_collection_and_both_roles",
+      "tests/performance/test_typescript_verification_budgets.py:test_seeded_shrink_requires_approved_packet_collection_and_both_roles:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_seeded_shrink_requires_approved_packet_collection_and_both_roles:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_smoke_mode_is_explicit_and_cannot_claim_full_qualification",
+      "tests/performance/test_typescript_verification_budgets.py:test_smoke_mode_is_explicit_and_cannot_claim_full_qualification:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_smoke_mode_is_explicit_and_cannot_claim_full_qualification:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_worker_and_process_tree_memory_are_distinct_observations",
+      "tests/performance/test_typescript_verification_budgets.py:test_worker_and_process_tree_memory_are_distinct_observations:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_worker_and_process_tree_memory_are_distinct_observations:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_wrong_counts_and_incomplete_trials_never_pass",
+      "tests/performance/test_typescript_verification_budgets.py:test_wrong_counts_and_incomplete_trials_never_pass:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_wrong_counts_and_incomplete_trials_never_pass:kind=test_function",
+      "tools/check_typescript_budgets.py:function:main",
+      "tools/check_typescript_budgets.py:function:main:arg=argv:type=Sequence[str] | None:default=None",
+      "tools/check_typescript_budgets.py:function:main:kind=function",
+      "tools/check_typescript_budgets.py:function:main:returns=int"
+    ],
+    "files": {
+      "create": [
+        "tests/performance/test_typescript_verification_budgets.py",
+        "tools/check_typescript_budgets.py"
+      ],
+      "edit": [],
+      "read": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/130-03-supervise-typescript-cases.manifest.yaml",
+        "manifests/130-04-evaluate-typescript-properties.manifest.yaml",
+        "manifests/132-03-execute-typescript-transitions.manifest.yaml",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/core/test_execute_typescript_transitions.py",
+        "tests/core/test_supervise_typescript_cases.py",
+        "tools/semantic_parity.py",
+        "tools/sveltekit_pricing.py",
+        "uv.lock"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tools/check_typescript_budgets.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "main",
+              "args": [
+                {
+                  "name": "argv",
+                  "type": "Sequence[str] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "tests/performance/test_typescript_verification_budgets.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_smoke_mode_is_explicit_and_cannot_claim_full_qualification",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_probe_observes_real_supervised_cases_and_independent_results",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_counts_and_incomplete_trials_never_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_seeded_shrink_requires_approved_packet_collection_and_both_roles",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worker_and_process_tree_memory_are_distinct_observations",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_diagnostic_limits_do_not_replace_protocol_limits",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failures_leave_no_descendants_or_reusable_partial_output",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "tools/semantic_parity.py",
+        "tools/sveltekit_pricing.py",
+        "manifests/130-03-supervise-typescript-cases.manifest.yaml",
+        "manifests/130-04-evaluate-typescript-properties.manifest.yaml",
+        "manifests/132-03-execute-typescript-transitions.manifest.yaml",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/ts_semantic_compiler.cjs",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/verify.py",
+        "docs/reference/examples.rst",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/verification_requirements.py",
+        "package.json",
+        "package-lock.json",
+        "pyproject.toml",
+        "uv.lock",
+        "tests/core/test_supervise_typescript_cases.py",
+        "tests/core/test_execute_typescript_transitions.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/test_execute_typescript_transitions.py",
+      "tests/core/test_supervise_typescript_cases.py",
+      "tests/performance/test_typescript_verification_budgets.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/core/test_supervise_typescript_cases.py tests/core/test_execute_typescript_transitions.py"
+    ],
+    "acceptance_commands": [
+      "uv run python -m tools.check_typescript_budgets --full"
+    ]
+  }
+}

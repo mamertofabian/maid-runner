@@ -347,14 +347,21 @@ PLAN_LOCK_MISSING, E704 RED_PHASE_EVIDENCE_MISSING, and E705
 RED_PHASE_EVIDENCE_INVALID apply to active manifests whose manifest file
 changed in the verify run. E704 also applies when an in-scope manifest has no plan lock
 under `--require-red-evidence`. Integrity errors apply regardless of task window
-scope: E701 BEHAVIORAL_TEST_MODIFIED_AFTER_LOCK and E702 MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK apply to every locked active manifest,
+under the default repository plan-lock scope; an explicit `--plan-lock-scope task`
+limits per-manifest lock checks to the task's manifests, although invalid
+test-pin replacements (E703) are still reported for every active manifest: E701 BEHAVIORAL_TEST_MODIFIED_AFTER_LOCK and E702 MANIFEST_CONTRACT_WEAKENED_AFTER_LOCK apply to every locked active manifest,
 E703 PLAN_LOCK_STALE applies when a lock references a missing manifest,
 E706 PLAN_LOCK_UNREADABLE applies when a lock file exists but is corrupt,
 unreadable, or malformed, and E707 RED_EVIDENCE_COMMAND_MISMATCH applies when
 a lock's red-phase evidence command strings do not match the source-selected
 command snapshots recorded in the lock's manifest contract. E702 applies when declared
-artifacts or behavioral test entries shrink relative to the locked manifest;
-additive manifest changes are legal.
+artifacts or behavioral test entries shrink relative to the locked manifest,
+and when the locked semantic contract, trust assumption or verification
+requirement snapshot differs from the current manifest in any way, including
+additions, substitutions and reordering. A section missing from an older lock
+snapshot counts as empty. Use `maid plan revise` to approve an intentional
+change to those sections. Other additive manifest changes, such as Outcome
+capture, are legal.
 E708 PLAN_LOCK_SCOPE_WIDENED is a warning reporting that enforcement widened beyond the task window.
 This is deliberate fail-closed behavior after changed-scope baseline resolution:
 E708 reports this widening without changing which manifests are enforced, and

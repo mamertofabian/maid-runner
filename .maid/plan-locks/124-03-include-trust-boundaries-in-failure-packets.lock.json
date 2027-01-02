@@ -1,0 +1,588 @@
+{
+  "manifest_path": "manifests/124-03-include-trust-boundaries-in-failure-packets.manifest.yaml",
+  "manifest_hash": "sha256-contract:56f1e887b3a02e4bcb2d37c0c9e7a27bb55a5f6bb73be82b0981e7e7a2f0a8b9",
+  "test_hashes": {
+    "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:f711670acef18764a06effd01ac37c551519076633d289412ef444dcc7207742"
+  },
+  "created_at": "2026-12-19T22:22:49.699906+00:00",
+  "revision": 9,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:141749a97e77fbe549a145f1444bfc2a7e2a42d2b5290d1c80e80d0c232a5a1d",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:128c41601e96ea65b88dac211ae475975553e27e60ebf0b3e2ea0d2e6df8ac04"
+      },
+      "revised_at": "2026-12-19T22:22:51.468973+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/124-03-include-trust-boundaries-in-failure-packets.manifest.yaml -> manifests/124-03-include-trust-boundaries-in-failure-packets.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:23fc4ef0a43225a689ad63655f1f69c87b11faf80c8c039cd72fba4147d80f97",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:128c41601e96ea65b88dac211ae475975553e27e60ebf0b3e2ea0d2e6df8ac04"
+      },
+      "revised_at": "2026-12-19T22:25:37.494955+00:00",
+      "reason": "Declare public packet contracts and verify independently executed example fixtures",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "maid_runner/core/failure_packet.py:function:build_failure_packet",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=command:type=list[str]:default=None",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=exit_code:type=int:default=None",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=project_root:type=Union[str, Path]:default=None",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=test_results:type=BatchTestResult | None:default=None",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=validation:type=BatchValidationResult | ValidationResult | VerificationResult:default=None",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:kind=function",
+          "maid_runner/core/failure_packet.py:function:build_failure_packet:returns=dict",
+          "maid_runner/core/failure_packet.py:function:clear_failure_packet",
+          "maid_runner/core/failure_packet.py:function:clear_failure_packet:arg=path:type=Union[str, Path]:default=None",
+          "maid_runner/core/failure_packet.py:function:clear_failure_packet:kind=function",
+          "maid_runner/core/failure_packet.py:function:clear_failure_packet:returns=bool",
+          "maid_runner/core/failure_packet.py:function:write_failure_packet",
+          "maid_runner/core/failure_packet.py:function:write_failure_packet:arg=packet:type=dict:default=None",
+          "maid_runner/core/failure_packet.py:function:write_failure_packet:arg=path:type=Union[str, Path]:default=None",
+          "maid_runner/core/failure_packet.py:function:write_failure_packet:kind=function",
+          "maid_runner/core/failure_packet.py:function:write_failure_packet:returns=None"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "edit:maid_runner/core/failure_packet.py"
+        ],
+        "files_removed": [
+          "scope:maid_runner/core/failure_packet.py"
+        ],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:5fbf7e5d4c54b86c63b63cc417516b0da1d4d295fd5935c9414389305dff181f",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:af6bc3b27e7b0844ccdd4c0e019b0db84565bbb576cb3dfa52f57d251afdf1ce"
+      },
+      "revised_at": "2026-12-19T22:28:52.156003+00:00",
+      "reason": "Preserve verification and packet writes across path aliases, repeated declarations and invalid scopes",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:2387caeff52b8409dfc062d8dffa22912933c688ff04bec10824459abfea0cc1",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:0004fbcf3f35c9faf18015516d056bababa1ae65f266844eee311e5dcc5f85a2"
+      },
+      "revised_at": "2026-12-19T22:39:33.761748+00:00",
+      "reason": "Cover legacy text and serialized signature privacy in trust reports and packets",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_embedded_paths_in_signatures_are_omitted_as_complete_entries",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_embedded_paths_in_signatures_are_omitted_as_complete_entries:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_embedded_paths_in_signatures_are_omitted_as_complete_entries:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:d061dba58c562ce80d924a38120dd9e9595b9a5d12bedf347842726397f16c2e",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:5a4c53867431ea3547f8b3b822ac6ecb1abab72090ad8ab5c28d08fcc2ce30b1"
+      },
+      "revised_at": "2026-12-19T22:42:18.919010+00:00",
+      "reason": "Test packet identity escaping and assignment privacy for ordinary names",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:fec61ec1a13f3d7842144dfb919d048ce301f322e0e50f52133859f9ee3df43f",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:12badca7881e958e941069dacb6c080b7eacec218768e0a740887f537b74f909"
+      },
+      "revised_at": "2026-12-19T22:46:13.721791+00:00",
+      "reason": "Preserve existing obligation IDs across replacements and restrict packet keys to safe identifiers",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_opaque_commands_in_signatures_and_names",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_opaque_commands_in_signatures_and_names:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_opaque_commands_in_signatures_and_names:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:746829aab901c9a661eead13d7c5364a75fe571bc28012b3bdafe0165c30757c",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:b67e915a7deb9c6e484e4ac72024ae8d2a783ecf4af6acaee6d66fa53d8966af"
+      },
+      "revised_at": "2026-12-19T22:49:08.850089+00:00",
+      "reason": "Require safe packet path labels and retain failed owners from repository-wide checks",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_command_paths_at_both_identity_levels",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_command_paths_at_both_identity_levels:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_command_paths_at_both_identity_levels:kind=test_function",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_repo_failure_retains_owner_outside_task_test_selection",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_repo_failure_retains_owner_outside_task_test_selection:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_repo_failure_retains_owner_outside_task_test_selection:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:04069c93b6a8342544909fd1bd4ea404b96af5b19b95ea54e308dd9bebaba630",
+      "prior_test_hashes": {
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py": "sha256-pyast:v2:80c74d0f6390d4d2c8dc97ff93500ad2c65cfe3ac58f21a55a67fcabfdf0e64f"
+      },
+      "revised_at": "2026-12-19T22:51:27.377745+00:00",
+      "reason": "Track mixed manifest and artifact failures independently for the same owner",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_mixed_owner_retains_independent_scope_without_false_artifact_link",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_mixed_owner_retains_independent_scope_without_false_artifact_link:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_mixed_owner_retains_independent_scope_without_false_artifact_link:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T22:51:28.857448+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_include_trust_boundaries_in_failure_packets.py",
+        "exit_code": 1,
+        "output_tail": "E       KeyError: 'trust_boundaries'\n\ntests/cli/test_include_trust_boundaries_in_failure_packets.py:513: KeyError\n=========================== short test summary info ============================\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_unknown_owner_never_implies_an_artifact_link\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_captured_boundaries_survive_manifest_removal\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_trust_section_omits_sensitive_text_and_escapes_controls\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_oversize_projection_reports_omissions_within_utf8_budget\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_malformed_or_linked_packets_refuse_overwrite_and_clear\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_successful_repair_clears_assumptions_and_requirements_in_place\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_documented_mocked_settlement_example_runs_without_external_calls\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_embedded_paths_in_signatures_are_omitted_as_complete_entries\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_packet_rejects_opaque_commands_in_signatures_and_names\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_packet_rejects_command_paths_at_both_identity_levels\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_repo_failure_retains_owner_outside_task_test_selection\nFAILED tests/cli/test_include_trust_boundaries_in_failure_packets.py::test_mixed_owner_retains_independent_scope_without_false_artifact_link\n15 failed, 1 passed in 1.30s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/124-01-declare-trust-assumptions.lock.json",
+      ".maid/plan-locks/124-02-report-trust-boundaries.lock.json",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/cli/commands/plan.py",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/trust_boundaries.py",
+      "maid_runner/core/types.py",
+      "maid_runner/core/verify_summary.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/124-01-declare-trust-assumptions.manifest.yaml",
+      "manifests/124-02-report-trust-boundaries.manifest.yaml",
+      "manifests/drafts/124-01-declare-trust-assumptions.manifest.yaml",
+      "manifests/drafts/124-02-report-trust-boundaries.manifest.yaml",
+      "tests/cli/test_report_trust_boundaries.py",
+      "tests/core/test_declare_trust_assumptions.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/failure_packet.py:function:build_failure_packet",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=command:type=list[str]:default=None",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=exit_code:type=int:default=None",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=project_root:type=Union[str, Path]:default=None",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=test_results:type=BatchTestResult | None:default=None",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:arg=validation:type=BatchValidationResult | ValidationResult | VerificationResult:default=None",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:kind=function",
+      "maid_runner/core/failure_packet.py:function:build_failure_packet:returns=dict",
+      "maid_runner/core/failure_packet.py:function:clear_failure_packet",
+      "maid_runner/core/failure_packet.py:function:clear_failure_packet:arg=path:type=Union[str, Path]:default=None",
+      "maid_runner/core/failure_packet.py:function:clear_failure_packet:kind=function",
+      "maid_runner/core/failure_packet.py:function:clear_failure_packet:returns=bool",
+      "maid_runner/core/failure_packet.py:function:write_failure_packet",
+      "maid_runner/core/failure_packet.py:function:write_failure_packet:arg=packet:type=dict:default=None",
+      "maid_runner/core/failure_packet.py:function:write_failure_packet:arg=path:type=Union[str, Path]:default=None",
+      "maid_runner/core/failure_packet.py:function:write_failure_packet:kind=function",
+      "maid_runner/core/failure_packet.py:function:write_failure_packet:returns=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_captured_boundaries_survive_manifest_removal",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_captured_boundaries_survive_manifest_removal:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_captured_boundaries_survive_manifest_removal:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_captured_boundaries_survive_manifest_removal:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_documented_mocked_settlement_example_runs_without_external_calls",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_documented_mocked_settlement_example_runs_without_external_calls:arg=capsys:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_documented_mocked_settlement_example_runs_without_external_calls:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_documented_mocked_settlement_example_runs_without_external_calls:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_documented_mocked_settlement_example_runs_without_external_calls:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_embedded_paths_in_signatures_are_omitted_as_complete_entries",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_embedded_paths_in_signatures_are_omitted_as_complete_entries:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_embedded_paths_in_signatures_are_omitted_as_complete_entries:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once:arg=capsys:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_legacy_packets_keep_existing_shapes_and_exit_codes",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_legacy_packets_keep_existing_shapes_and_exit_codes:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_legacy_packets_keep_existing_shapes_and_exit_codes:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_malformed_or_linked_packets_refuse_overwrite_and_clear",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_malformed_or_linked_packets_refuse_overwrite_and_clear:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_malformed_or_linked_packets_refuse_overwrite_and_clear:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_mixed_owner_retains_independent_scope_without_false_artifact_link",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_mixed_owner_retains_independent_scope_without_false_artifact_link:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_mixed_owner_retains_independent_scope_without_false_artifact_link:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_oversize_projection_reports_omissions_within_utf8_budget",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_oversize_projection_reports_omissions_within_utf8_budget:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_oversize_projection_reports_omissions_within_utf8_budget:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_command_paths_at_both_identity_levels",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_command_paths_at_both_identity_levels:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_command_paths_at_both_identity_levels:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_opaque_commands_in_signatures_and_names",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_opaque_commands_in_signatures_and_names:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_packet_rejects_opaque_commands_in_signatures_and_names:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_repo_failure_retains_owner_outside_task_test_selection",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_repo_failure_retains_owner_outside_task_test_selection:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_repo_failure_retains_owner_outside_task_test_selection:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_successful_repair_clears_assumptions_and_requirements_in_place",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_successful_repair_clears_assumptions_and_requirements_in_place:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_successful_repair_clears_assumptions_and_requirements_in_place:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_successful_repair_clears_assumptions_and_requirements_in_place:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_trust_section_omits_sensitive_text_and_escapes_controls",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_trust_section_omits_sensitive_text_and_escapes_controls:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_trust_section_omits_sensitive_text_and_escapes_controls:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unknown_owner_never_implies_an_artifact_link",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unknown_owner_never_implies_an_artifact_link:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unknown_owner_never_implies_an_artifact_link:kind=test_function",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py:test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_include_trust_boundaries_in_failure_packets.py"
+      ],
+      "edit": [
+        "maid_runner/core/failure_packet.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/verify.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_include_trust_boundaries_in_failure_packets.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_failed_settlement_packet_matches_the_report_and_shares_assumptions_once",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_owner_never_implies_an_artifact_link",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_captured_boundaries_survive_manifest_removal",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_trust_section_omits_sensitive_text_and_escapes_controls",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_oversize_projection_reports_omissions_within_utf8_budget",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_or_linked_packets_refuse_overwrite_and_clear",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_successful_repair_clears_assumptions_and_requirements_in_place",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_packets_keep_existing_shapes_and_exit_codes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_documented_mocked_settlement_example_runs_without_external_calls",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsafe_scopes_do_not_break_packet_writes_or_expand_assumptions",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_embedded_paths_in_signatures_are_omitted_as_complete_entries",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_omits_sensitive_ordinary_keys_and_keeps_escaped_owners_distinct",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_rejects_opaque_commands_in_signatures_and_names",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_rejects_command_paths_at_both_identity_levels",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_repo_failure_retains_owner_outside_task_test_selection",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mixed_owner_retains_independent_scope_without_false_artifact_link",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/failure_packet.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "build_failure_packet",
+              "args": [
+                {
+                  "name": "command",
+                  "type": "list[str]"
+                },
+                {
+                  "name": "exit_code",
+                  "type": "int"
+                },
+                {
+                  "name": "project_root",
+                  "type": "Union[str, Path]"
+                },
+                {
+                  "name": "validation",
+                  "type": "BatchValidationResult | ValidationResult | VerificationResult"
+                },
+                {
+                  "name": "test_results",
+                  "type": "BatchTestResult | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "dict"
+            },
+            {
+              "kind": "function",
+              "name": "write_failure_packet",
+              "args": [
+                {
+                  "name": "packet",
+                  "type": "dict"
+                },
+                {
+                  "name": "path",
+                  "type": "Union[str, Path]"
+                }
+              ],
+              "returns": "None"
+            },
+            {
+              "kind": "function",
+              "name": "clear_failure_packet",
+              "args": [
+                {
+                  "name": "path",
+                  "type": "Union[str, Path]"
+                }
+              ],
+              "returns": "bool"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/_format.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Forward captured run context through existing packet finalization without changing the verdict."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Provide the mocked settlement example and bounded diagnostic contract."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_include_trust_boundaries_in_failure_packets.py"
+    ],
+    "acceptance_commands": []
+  }
+}

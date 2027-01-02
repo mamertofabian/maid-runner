@@ -1,0 +1,247 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Apply one required-evidence verdict to verify, summaries, inspection and failure packets
+type: feature
+created: '2026-12-19T21:22:53Z'
+metadata:
+  status: implementation-ready
+  priority: high
+  epic: 123-00-verification-strength
+  tags:
+  - verification
+  - evidence
+  - verification-strength
+description: |
+  Requires 123-02. Replace the temporary unsupported-policy guard only when
+  both public verification paths consume the resolved and reconciled inventory.
+  Use a pure evaluate_verification_requirements function on VerificationResult.
+  Return a frozen verdict with overall success and ordered unmet requirements.
+  For opt-ins success requires the existing gate verdict AND every required
+  obligation satisfied. Missing planned IDs, ambiguous duplicates and incomplete
+  producer output must block. Index result.requirements by obligation ID and
+  iterate result.expected_requirements from 123-02. Take requiredness, scope
+  and origins from the plan. Reject unexpected IDs, conflicting metadata and
+  duplicates. Represent a missing required observation as inconclusive with
+  its original ID in unmet. Test a required ID retained only in the plan,
+  an entirely empty observation tuple and a downgraded required flag. Keep
+  the unsupported property regression from 123-01 green as a test of denial.
+  Failed, pending, skipped, unsupported and inconclusive are all unmet for
+  required rows. Optional omissions alone stay advisory. Preserve original
+  warnings, failures and skip policy for manifests without declarations.
+
+  Use apply_verification_requirements to attach the evaluated verdict and
+  normalized observations to a VerificationResult for all reporting paths.
+  Keep one authoritative row for a missing or inconsistent required check.
+  Expose the result through a deterministic blocking verification stage for unmet
+  policy so existing stage-based consumers cannot report success. Avoid cycles:
+  evaluate once before attaching that stage. Carry rows and origins through
+  fail-fast, task and delivery paths, including aggregation after attestation.
+  The selected --obligations manifest only changes presentation. An unmet
+  requirement elsewhere in the run must still fail verify. Use exit 1 for an
+  unmet gate and retain exit 2 for invalid input or output failures.
+
+  Use the same ordered identities, origins, statuses and sanitized reasons in
+  ordinary and summary text, both JSON modes and failure packets. Include a
+  bounded repair action and owning manifest in packet diagnostics. Preserve packet
+  cleanup on success. Do not copy command output or environment values into
+  policy diagnostics. Keep unrelated legacy payloads and no-policy exit codes
+  unchanged. Show every contributing source when one check serves several requests.
+
+  For opt-in inspection extend the 122 report with a new version that binds
+  origins, required flags, effective plan, declared policy, run verdict and
+  evidence freshness. Reconstruct locally from trusted reports. Reject v1 for
+  policy manifests, stripped rows, stale inputs or altered requirements.
+  Continue supporting v1 for legacy manifests. Without a report show pending
+  required checks or explicit unsupported rows. Never execute checks in
+  inspection or use saved reports as authority for a live gate.
+
+  Red: the transitional block cannot distinguish satisfied from unmet policy.
+  Require runtime globally and knockout on just one function under handoff.
+  Demonstrate success with both forms of evidence, then independently remove
+  each and compare IDs, status and verdict across all outputs. Test a passing
+  synthetic property row alongside a failing test without adding a property
+  backend. Confirm run_verify and CLI agree and old projects retain the
+  same output, stage names and exits across all four profiles.
+temptations:
+- risk: Determine success by filtering only the returned successes.
+  instead: Reconcile every expected ID and require satisfied for each mandatory row.
+- risk: Recompute the verdict separately in each formatter.
+  instead: Expose a single verdict and assert parity across CLI, summary and packet outputs.
+- risk: Accept v1 reports that omit policy.
+  instead: Rebuild the local policy and validate the bound version before inspection.
+- risk: Discard an unrelated failure on an opt-in view.
+  instead: Keep the whole-run verdict intact when filtering rows for presentation.
+files:
+  create:
+  - path: maid_runner/core/requirement_verdict.py
+    artifacts:
+    - kind: class
+      name: RequirementVerdict
+    - kind: attribute
+      name: success
+      of: RequirementVerdict
+      type: bool
+    - kind: attribute
+      name: unmet
+      of: RequirementVerdict
+      type: tuple[VerificationRequirement, ...]
+    - kind: function
+      name: evaluate_verification_requirements
+      args:
+      - name: result
+        type: VerificationResult
+      returns: RequirementVerdict
+    - kind: function
+      name: apply_verification_requirements
+      args:
+      - name: result
+        type: VerificationResult
+      returns: VerificationResult
+  - path: tests/cli/test_enforce_verification_requirements.py
+    artifacts:
+    - kind: test_function
+      name: test_only_satisfied_required_rows_discharge_the_gate
+      args: []
+    - kind: test_function
+      name: test_missing_duplicate_and_optional_rows_have_distinct_verdicts
+      args: []
+    - kind: test_function
+      name: test_handoff_requires_runtime_globally_and_knockout_locally
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_property_success_never_clears_a_failing_test
+      args: []
+    - kind: test_function
+      name: test_public_verify_and_cli_preserve_failures_across_views
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_limits_skips_and_unsupported_kinds_block_required_verification
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_summary_json_and_failure_packets_agree_and_redact_diagnostics
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_inspection_rejects_stale_incomplete_or_downgraded_reports
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_legacy_profiles_and_v1_reports_retain_compatibility
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_explicit_stage_origins_round_trip
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_excluded_policy_is_visible_but_advisory_on_replay
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: capsys
+    - kind: test_function
+      name: test_inconsistent_evidence_has_one_owned_diagnostic_in_every_output
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/cli/commands/verify.py
+    reason: Replace the temporary guard with one whole-run decision in both verification APIs.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Present policy diagnostics and origins in opt-in reports without exposing raw evidence.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Validate versioned policy reports and project the same evidence in read-only inspection.
+  - path: maid_runner/core/failure_packet.py
+    reason: Map unmet requirements into existing failure-packet ownership and repair guidance.
+  - path: maid_runner/core/verify_summary.py
+    reason: Build the summary from the same blocking stages and scoped diagnostics.
+  - path: docs/reference/examples.rst
+    reason: Document effective scope, profile union and exit behavior with a worked manifest.
+  read:
+  - maid_runner/core/result.py
+  - manifests/drafts/123-00-verification-strength.epic.yaml
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/obligation_evidence.py
+  - maid_runner/core/types.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/core/chain.py
+  - tests/cli/test_inspect_verification_obligations.py
+  - tests/core/test_verify_report_failure_packet.py
+validate:
+- uv run python -m pytest -q tests/cli/test_enforce_verification_requirements.py tests/cli/test_inspect_verification_obligations.py tests/core/test_verify_report_failure_packet.py
+outcome:
+  status: completed
+  summary: Enforced independent requirements across verification, summaries, failure packets and versioned
+    read-only inspection.
+  lessons:
+  - lesson_type: test-design
+    summary: Use planned IDs to report missing or inconsistent observations. A selected view must preserve
+      failures elsewhere in the run.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Reviewed whole-run enforcement, packet cleanup, malformed reports and normalized inconclusive
+      diagnostics. Independent implementation review returned Ready to merge.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/cli/test_enforce_verification_requirements.py
+    - tests/cli/test_inspect_verification_obligations.py
+    - tests/core/test_verify_report_failure_packet.py
+    status: passed
+    summary: Declared test targets passed in assessed verification.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 400 active manifests passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - d8f429a0
+    status: passed
+    summary: All 11 assessed stages passed including coverage, knockout, plan locks and red evidence.
+  completed_at: '2026-12-20T05:50:47+08:00'

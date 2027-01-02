@@ -1,0 +1,581 @@
+{
+  "manifest_path": "manifests/132-03-execute-typescript-transitions.manifest.yaml",
+  "manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+  "test_hashes": {
+    "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+    "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+    "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+    "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+    "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+    "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+    "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246"
+  },
+  "created_at": "2026-12-23T00:58:01.792995+00:00",
+  "revision": 8,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b1ee50a24e4a6340e32bf53eb1a32a484d97e3f45d21e9557a245047c3a4130e",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:c6694d0371502502c5e948631ee14d8f82b16892562567220b9951e83a966116"
+      },
+      "revised_at": "2026-12-23T00:58:49.095587+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/132-03-execute-typescript-transitions.manifest.yaml -> manifests/132-03-execute-typescript-transitions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:c6694d0371502502c5e948631ee14d8f82b16892562567220b9951e83a966116"
+      },
+      "revised_at": "2026-12-23T01:07:08.298298+00:00",
+      "reason": "Bind transition responses to actual input bytes and reject inconsistent toolchain and dependent rule evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:1d4bbe53c17d24a87c2cb8b90c79c3b789081263fe690f4e0e4d6df3093c7d7b"
+      },
+      "revised_at": "2026-12-23T01:15:24.386940+00:00",
+      "reason": "Validate required absence records and account for overlap among invalid fields, results and dependent rules",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:cf08b0891a08e14e453f77e48e3b41b51c2ef7f5f5e60a16caa0715a51644e04"
+      },
+      "revised_at": "2026-12-23T01:21:55.594624+00:00",
+      "reason": "Reject contradictory exception order and cross-backend transition evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:fe2f908a2a411a4633e10976d57e23b6077ccd787d9eb0ef8888eba5807e82a1"
+      },
+      "revised_at": "2026-12-23T01:27:58.966684+00:00",
+      "reason": "Account for earlier labeled failures when mixed throws leave dependent rules unlabeled",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:365f995b3cc782203277bc31e115750e029d012a95e45733874d3bdb3dd39ec7"
+      },
+      "revised_at": "2026-12-23T01:34:44.211419+00:00",
+      "reason": "Preserve valid source paths sharing the synthetic lookup prefix",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:db35d5ac816c01be14b5de469a71afe602af98a2477e5e0db449df026ec285d0",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0",
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_evaluate_typescript_properties.py": "sha256-pyast:v2:c78ad4a202911881c7f2574950c2ba69f1a66be45b6703763977579c6692677b",
+        "tests/core/test_separate_semantic_invocation.py": "sha256-pyast:v2:7ee93b63aca225a9c7740346a2bd0a328069e28f8c6b2f8c7789fa5d6efd14ef",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:98ea1e93fa02af501fcf49fd4f1c33166ac5643a5d99c2b8c7c6544c323617ff"
+      },
+      "revised_at": "2026-12-23T01:40:17.804480+00:00",
+      "reason": "Require compiler declaration inventory in native transition provenance",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T01:41:49.025778+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/core/test_execute_typescript_transitions.py tests/core/test_execute_isolated_state_transitions.py tests/core/test_supervise_typescript_cases.py tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py",
+        "exit_code": 1,
+        "output_tail": "                inputs,\n                e.runtime_version,\n                e.compiler_version,\n                e.emit_digest,\n            ]\n            digest = (\n                \"sha256:\"\n                + hashlib.sha256(\n                    json.dumps(payload, separators=(\",\", \":\")).encode()\n                ).hexdigest()\n            )\n            assert digest != e.execution_digest\n>           with pytest.raises(ValueError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE <class 'ValueError'>\n\ntests/core/test_execute_typescript_transitions.py:363: Failed\n=========================== short test summary info ============================\nFAILED tests/core/test_execute_typescript_transitions.py::test_inconsistent_counts_and_wrong_rule_ids_are_rejected\n1 failed, 62 passed in 90.85s (0:01:30)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.backend_version",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.backend_version:kind=attribute",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.backend_version:of=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.backend_version:type=str",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.compiler_version",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.compiler_version:kind=attribute",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.compiler_version:of=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.compiler_version:type=str | None",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.emit_digest",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.emit_digest:kind=attribute",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.emit_digest:of=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.emit_digest:type=str | None",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.execution_digest",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.execution_digest:kind=attribute",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.execution_digest:of=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.execution_digest:type=str | None",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.input_digests",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.input_digests:kind=attribute",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.input_digests:of=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.input_digests:type=tuple[tuple[str, str], ...]",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.runtime_version",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.runtime_version:kind=attribute",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.runtime_version:of=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:attribute:TypeScriptTransitionEvidence.runtime_version:type=str | None",
+      "maid_runner/core/typescript_transition_evidence.py:class:TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:class:TypeScriptTransitionEvidence:base=TransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:class:TypeScriptTransitionEvidence:kind=class",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:arg=project_root:type=Path:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:kind=function",
+      "maid_runner/core/typescript_transition_evidence.py:function:run_typescript_transition_check:returns=TypeScriptTransitionEvidence",
+      "maid_runner/core/typescript_transition_evidence.py:function:validate_typescript_transition_evidence",
+      "maid_runner/core/typescript_transition_evidence.py:function:validate_typescript_transition_evidence:arg=evidence:type=TypeScriptTransitionEvidence:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:validate_typescript_transition_evidence:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/typescript_transition_evidence.py:function:validate_typescript_transition_evidence:kind=function",
+      "maid_runner/core/typescript_transition_evidence.py:function:validate_typescript_transition_evidence:returns=None",
+      "tests/core/test_execute_typescript_transitions.py:test_extra_keys_and_prototype_drift_fail_shape_without_losing_scalars",
+      "tests/core/test_execute_typescript_transitions.py:test_extra_keys_and_prototype_drift_fail_shape_without_losing_scalars:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_extra_keys_and_prototype_drift_fail_shape_without_losing_scalars:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_fresh_realm_and_original_identity_survive_rebinding",
+      "tests/core/test_execute_typescript_transitions.py:test_fresh_realm_and_original_identity_survive_rebinding:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_fresh_realm_and_original_identity_survive_rebinding:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_getters_are_never_invoked_or_serialized",
+      "tests/core/test_execute_typescript_transitions.py:test_getters_are_never_invoked_or_serialized:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_getters_are_never_invoked_or_serialized:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_hidden_and_symbol_additions_fail_only_state_shape_in_real_node",
+      "tests/core/test_execute_typescript_transitions.py:test_hidden_and_symbol_additions_fail_only_state_shape_in_real_node:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_hidden_and_symbol_additions_fail_only_state_shape_in_real_node:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_inconsistent_counts_and_wrong_rule_ids_are_rejected",
+      "tests/core/test_execute_typescript_transitions.py:test_inconsistent_counts_and_wrong_rule_ids_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_inconsistent_counts_and_wrong_rule_ids_are_rejected:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_invalid_fields_and_returns_preserve_independent_rule_counts",
+      "tests/core/test_execute_typescript_transitions.py:test_invalid_fields_and_returns_preserve_independent_rule_counts:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_invalid_fields_and_returns_preserve_independent_rule_counts:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_invalid_scalar_markers_are_distinct_from_broken_protocol",
+      "tests/core/test_execute_typescript_transitions.py:test_invalid_scalar_markers_are_distinct_from_broken_protocol:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_invalid_scalar_markers_are_distinct_from_broken_protocol:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_maximum_product_uses_bounded_ordered_batches",
+      "tests/core/test_execute_typescript_transitions.py:test_maximum_product_uses_bounded_ordered_batches:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_maximum_product_uses_bounded_ordered_batches:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_native_boolean_and_nonleading_state_keep_order",
+      "tests/core/test_execute_typescript_transitions.py:test_native_boolean_and_nonleading_state_keep_order:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_native_boolean_and_nonleading_state_keep_order:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_numeric_results_enforce_safe_integer_boundaries_independently_of_state",
+      "tests/core/test_execute_typescript_transitions.py:test_numeric_results_enforce_safe_integer_boundaries_independently_of_state:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_numeric_results_enforce_safe_integer_boundaries_independently_of_state:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_timeout_drift_empty_domain_and_missing_runtime_block_success",
+      "tests/core/test_execute_typescript_transitions.py:test_timeout_drift_empty_domain_and_missing_runtime_block_success:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_timeout_drift_empty_domain_and_missing_runtime_block_success:kind=test_function",
+      "tests/core/test_execute_typescript_transitions.py:test_withdrawal_filters_40_candidates_and_checks_12_distinct_cases",
+      "tests/core/test_execute_typescript_transitions.py:test_withdrawal_filters_40_candidates_and_checks_12_distinct_cases:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_typescript_transitions.py:test_withdrawal_filters_40_candidates_and_checks_12_distinct_cases:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/typescript_transition_evidence.py",
+        "tests/core/test_execute_typescript_transitions.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_program.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "package.json",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tests/core/test_evaluate_typescript_properties.py",
+        "tests/core/test_execute_isolated_state_transitions.py",
+        "tests/core/test_resolve_typescript_transition_programs.py",
+        "tests/core/test_separate_semantic_invocation.py",
+        "tests/core/test_supervise_typescript_cases.py"
+      ],
+      "scope": [
+        "maid_runner/core/semantic_execution.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_worker.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/typescript_transition_evidence.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TypeScriptTransitionEvidence",
+              "bases": [
+                "TransitionEvidence"
+              ]
+            },
+            {
+              "kind": "attribute",
+              "name": "execution_digest",
+              "of": "TypeScriptTransitionEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "emit_digest",
+              "of": "TypeScriptTransitionEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "backend_version",
+              "of": "TypeScriptTransitionEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "runtime_version",
+              "of": "TypeScriptTransitionEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "compiler_version",
+              "of": "TypeScriptTransitionEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "input_digests",
+              "of": "TypeScriptTransitionEvidence",
+              "type": "tuple[tuple[str, str], ...]"
+            },
+            {
+              "kind": "function",
+              "name": "run_typescript_transition_check",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TypeScriptTransitionEvidence"
+            },
+            {
+              "kind": "function",
+              "name": "validate_typescript_transition_evidence",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "evidence",
+                  "type": "TypeScriptTransitionEvidence"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_execute_typescript_transitions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_withdrawal_filters_40_candidates_and_checks_12_distinct_cases",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fresh_realm_and_original_identity_survive_rebinding",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_fields_and_returns_preserve_independent_rule_counts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_extra_keys_and_prototype_drift_fail_shape_without_losing_scalars",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_getters_are_never_invoked_or_serialized",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_scalar_markers_are_distinct_from_broken_protocol",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_native_boolean_and_nonleading_state_keep_order",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_maximum_product_uses_bounded_ordered_batches",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeout_drift_empty_domain_and_missing_runtime_block_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inconsistent_counts_and_wrong_rule_ids_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_numeric_results_enforce_safe_integer_boundaries_independently_of_state",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_hidden_and_symbol_additions_fail_only_state_shape_in_real_node",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_resolve_typescript_transition_programs.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/_test_command_execution.py",
+        "package.json",
+        "tests/core/test_execute_isolated_state_transitions.py",
+        "tests/core/test_supervise_typescript_cases.py",
+        "tests/core/test_evaluate_typescript_properties.py",
+        "tests/core/test_separate_semantic_invocation.py",
+        "maid_runner/core/typescript_generation.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/typescript_worker.py",
+          "reason": "Extend private request and response handling with bounded transition batches and exact scalar tags."
+        },
+        {
+          "path": "maid_runner/core/ts_semantic_worker.cjs",
+          "reason": "Construct and inspect same-realm state in isolated cases and return only validated wire values."
+        },
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Choose the transition binder in private finite validation for TS state plans."
+        },
+        {
+          "path": "maid_runner/core/semantic_invocation.py",
+          "reason": "Adapt private transition judgement for independent whole-object shape failures while retaining Python behavior."
+        },
+        {
+          "path": "maid_runner/core/transition_execution.py",
+          "reason": "Check TS observation reasons, affected labels and consistency before public redaction."
+        },
+        {
+          "path": "maid_runner/core/transition_contract.py",
+          "reason": "Share private invalid-slot and extra-shape judgement without changing public function signatures."
+        },
+        {
+          "path": "maid_runner/core/typescript_evidence.py",
+          "reason": "Reuse private identity and count checks with the new protocol, preserving exact scalar type checks."
+        },
+        {
+          "path": "maid_runner/core/typescript_freshness.py",
+          "reason": "Derive the transition protocol fingerprint from trusted local inputs without executing the target."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_typescript_transitions.py",
+      "tests/core/test_evaluate_typescript_properties.py",
+      "tests/core/test_execute_isolated_state_transitions.py",
+      "tests/core/test_execute_typescript_transitions.py",
+      "tests/core/test_resolve_typescript_transition_programs.py",
+      "tests/core/test_separate_semantic_invocation.py",
+      "tests/core/test_supervise_typescript_cases.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/core/test_execute_typescript_transitions.py tests/core/test_execute_isolated_state_transitions.py tests/core/test_supervise_typescript_cases.py tests/core/test_evaluate_typescript_properties.py tests/core/test_separate_semantic_invocation.py"
+    ],
+    "acceptance_commands": []
+  }
+}

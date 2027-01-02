@@ -1,0 +1,57 @@
+# manifest-kind: epic
+# promotion: split-before-promote
+schema: "2"
+goal: "Report what each MAID check established for each artifact"
+type: feature
+created: "2026-12-20T04:07:09+08:00"
+metadata:
+  status: completed
+  priority: high
+  tags: [verification, rattle, verification-obligations]
+description: |
+  Rattle verification roadmap, phase 1. Prerequisite epics: none.
+  Split each numbered step into a child draft before implementation.
+
+  Start with existing evidence so gaps become visible before new contract syntax.
+
+  122-01 Define a record with stable ID, scope, requirement, evidence kind,
+  source, status and diagnostic. Key by normalized manifest and file paths,
+  qualified artifact and signature when applicable, rule and property identity.
+  Reject collisions. Keep stage and command records at their actual scope.
+  122-02 Reconcile expected checks with VerificationStageResult, runtime
+  freshness, coverage and knockout evidence. Map positive evidence to satisfied,
+  violations to failed, unrun to pending, unavailable backend to unsupported,
+  deliberate omission to skipped and stale or incomplete to inconclusive.
+  122-03 Render the same ordered records in VerifySummary and a new read-only
+  maid obligations <manifest> view with versioned --json. Allow an explicit
+  saved verify report after checking provenance. Absent evidence stays pending.
+  Inspection exits nonzero for invalid input or unmet required items.
+
+  Acceptance: reorder two same-named methods in different classes and move
+  the checkout. IDs stay distinct and stable. A partial run shows all six
+  states with matching text and JSON totals. Preserve legacy verify exits.
+temptations:
+  - risk: "Infer artifact success from a green command."
+    instead: "Keep command scope unless attribution exists."
+  - risk: "Drop checks after early termination."
+    instead: "Enumerate expected items before reconciling results."
+  - risk: "Trust stale evidence."
+    instead: "Check source, contract, tool and environment identity before reuse."
+files:
+  create:
+    - path: manifests/drafts/122-00-verification-obligations.epic.yaml
+      artifacts:
+        - kind: attribute
+          name: verification_obligations_roadmap
+          of: manifest
+          type: draft epic
+          description: "Report what each MAID check established for each artifact"
+  read:
+    - docs/draft-manifest-workflow.md
+    - maid_runner/core/result.py
+    - maid_runner/core/verify_summary.py
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/core/knockout.py
+    - maid_runner/cli/commands/verify.py
+validate:
+  - uv run maid validate manifests/drafts/122-00-verification-obligations.epic.yaml --mode schema --quiet

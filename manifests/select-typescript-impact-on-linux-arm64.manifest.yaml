@@ -1,0 +1,165 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Select TypeScript contract impact precisely on Linux arm64 GNU hosts
+type: feature
+created: '2026-12-24T14:06:31Z'
+metadata:
+  priority: medium
+  tags: [typescript, contract-impact, platform-support]
+description: |
+  Impact selection trusts one flat installation of typescript 5.9.3 and
+  vitest 4.1.7. Its identities cover the two native Linux x64 packages, so
+  a project that declares Vitest widens to all owners on every arm64 host.
+  32 tests of 133-03, 133-05, 133-07, 133-08 and 135-06 fail there.
+
+  Pin a second closure for Linux arm64 GNU that differs only in the two
+  native packages. Choose the closure from platform.machine() at the time of
+  each resolution. Keep the x64 names and identities unchanged. An unknown
+  machine, missing GNU packages as on musl, a changed native file and a
+  changed native lock row must widen. An unknown machine has no identities but
+  keeps every common package name, because widened runs still watch those
+  files. The Python host decides the machine. Checking that Node was built for
+  the same architecture is out of scope. The runner identity stays part of
+  the graph digest, so a graph from one platform is never reused as current
+  on the other.
+
+  Derive both identities from clean `npm ci` installations of the committed
+  lock, which checks the registry integrity of every package. The same
+  derivation must reproduce the existing x64 identities. Record both
+  derivations in the Outcome, since tests only see the local installation.
+
+  Red is the missing closure function. On arm64 the unchanged tests of
+  133-03 and 133-05 in the validate command are red for imprecise results.
+temptations:
+- risk: Accept any installed native package, or skip the native packages.
+  instead: Pin their exact bytes and lock rows for each supported machine.
+- risk: Take the arm64 identity from an existing working installation.
+  instead: Derive it from a clean install and confirm the method on x64.
+- risk: Skip precise selection tests on arm64.
+  instead: Make them pass unchanged.
+files:
+  create:
+  - path: tests/core/test_select_native_impact_runner.py
+    artifacts:
+    - {kind: test_function, name: test_each_machine_has_its_own_pins_and_differs_only_in_native_packages, args: [name: monkeypatch]}
+    - {kind: test_function, name: test_this_linux_host_resolves_a_vitest_consumer_precisely, args: [name: tmp_path]}
+    - {kind: test_function, name: test_packages_of_another_machine_never_authenticate, args: [name: tmp_path, name: monkeypatch]}
+    - {kind: test_function, name: test_changed_native_packages_widen_in_the_install_and_in_history, args: [name: tmp_path]}
+  edit:
+  - path: maid_runner/core/typescript_impact_resolution.py
+    artifacts:
+    - kind: function
+      name: _runner_closure
+      args: []
+      returns: tuple[tuple[str, ...], str | None, str | None]
+      description: Package names, lock identity and install identity trusted on this machine.
+  scope:
+  - path: docs/semantic-verification.md
+    reason: Name both supported Linux platforms for precise selection.
+  - path: docs/reference/examples.rst
+    reason: Name both supported Linux platforms in the contract impact example.
+  read:
+  - manifests/133-02-resolve-typescript-impact-imports.manifest.yaml
+  - manifests/133-03-resolve-typescript-impact-projects.manifest.yaml
+  - manifests/133-08-verify-typescript-impact-reuse.manifest.yaml
+  - tests/core/test_resolve_typescript_impact_imports.py
+  - tests/core/test_resolve_typescript_impact_projects.py
+  - tests/core/test_trace_typescript_contract_impact.py
+  - tests/cli/test_verify_typescript_impact_reuse.py
+  - package-lock.json
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_select_native_impact_runner.py tests/core/test_resolve_typescript_impact_imports.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_trace_typescript_contract_impact.py tests/cli/test_verify_typescript_impact_reuse.py
+outcome:
+  status: completed
+  summary: TypeScript impact selection is precise on Linux arm64 GNU as well as x64. Each machine has
+    its own lock and install identity, and unknown machines widen.
+  lessons:
+  - lesson_type: implementation-pattern
+    summary: Derive a platform identity from a clean install, and confirm the method by reproducing an
+      identity that is already trusted.
+  review_notes:
+  - source: implementation
+    severity: evidence
+    summary: Both identities came from clean installs of the committed lock with npm ci --ignore-scripts
+      --no-audit --no-fund --os=linux --libc=glibc and --cpu=x64 or --cpu=arm64. The x64 install reproduced
+      the existing lock identity 4b5b85e7 and install identity 89a43cad exactly. The arm64 install gave
+      lock identity cfeedea9 and install identity a4f2182d. With the machine set to x86_64 only the x64
+      install authenticated, with aarch64 only the arm64 install, and with riscv64 neither.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready with no blockers. The reviewer downloaded the four native packages separately and they
+      matched the lock integrity.
+  - source: maid-plan-review
+    severity: ready
+    summary: Ready for lock revision 3. The validate command was extended after promotion with test_resolve_typescript_impact_imports.py,
+      because maid test rejected the manifest with E230.
+  - source: maid-plan-review
+    severity: advisory
+    summary: Red was captured by the sanctioned stash of an already written implementation. The 133-07
+      and 135-06 suites are outside this validate command and passed in the full maid test run.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: x64 was not run on x64 hardware. Tests see only the local installation, so the other install
+      identity rests on the derivation above. Reuse of a graph across platforms has no direct test.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_select_native_impact_runner.py
+    - tests/core/test_resolve_typescript_impact_imports.py
+    - tests/core/test_resolve_typescript_impact_projects.py
+    - tests/core/test_trace_typescript_contract_impact.py
+    - tests/cli/test_verify_typescript_impact_reuse.py
+    status: passed
+    summary: 41 passed. Red evidence was 23 failed and 18 passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/select-typescript-impact-on-linux-arm64.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - fb490b52
+    status: passed
+    summary: Deep verification passed for both follow-up fixes together.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: All 365 commands passed on this Linux arm64 host with both follow-up fixes.
+  completed_at: '2026-12-24T15:06:38+00:00'

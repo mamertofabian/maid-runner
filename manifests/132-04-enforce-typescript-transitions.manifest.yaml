@@ -1,0 +1,205 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Enforce each TypeScript transition obligation and inspect redacted mixed reports
+type: feature
+created: '2026-12-23T01:49:29Z'
+metadata:
+  priority: high
+  epic: 132-00-typescript-state-transitions
+  tags:
+  - verification
+  - typescript
+  - transitions
+description: |
+  Requires 132-03. Before activation confirm a live pass of the 132-02 and 132-03
+  compiler and worker scenarios on supported Linux. Skipped or unavailable cases
+  cannot establish support. Activate only the property capability for supported
+  TS transition declarations. Keep runtime and knockout eligibility unchanged.
+  Use the native binder before scalar dispatch, method transition, the exact
+  flattened domain order and existing sorted property IDs. Preserve scalar TS and
+  Python dispatch and CLI options. Use the existing requirement planner and
+  verdict evaluator. Bind checks to effective owner, target, method, state
+  contract, source, rule and current execution identity. Reconcile against the
+  expected inventory. Test shared-file owners with different bounds and opt-ins,
+  supersession, excluded test scope, keep-going, fail-fast and explicit
+  requirement levels. No skipped, unsupported, stale, missing, duplicate or
+  mismatched check can satisfy a required rule. Do not activate capture or replay
+  here.
+
+  Check current inputs before and after each run and before reconciliation.
+  Include the new subtype in oversize, stale and unsupported paths. Preserve
+  incomplete and empty-domain diagnostics without fallthrough to the scalar
+  producer. Exercise all six obligation statuses using real gate outcomes and
+  planned or excluded rows. For wrong debit, changed owner and false return
+  isolate the failed rule and assert the others remain satisfied when
+  independently measurable. Cover both simultaneous violations and one bad shape
+  with valid siblings. Use the 132-01 withdrawal and a native boolean field.
+  Verify ordinary structural checks and Vitest can pass a faulty case.
+
+  Use obligations report version 10 whenever TS state is present, including mixed
+  policies. Keep prior version selection unchanged otherwise. Derive protocol
+  from plan and path and treat the method alone as insufficient. Do not overwrite
+  the TS transition backend with transition-v1. Preserve policy, context, impact,
+  disclosure and freshness checks across every version branch. Compare expected
+  types, domains including boolean vs integer, obligation IDs, counts, labels,
+  status and local inventory on passive reads. Test re-sealed malformed reports
+  through the CLI as well as passive validation. Reject inconsistent counts,
+  missing rows, mismatched identities, stale configs, compiler or worker bytes,
+  negative lookup changes and malformed mixed reports. Inspection runs no Node,
+  target or generator and updates no verification state. Keep
+  historical-unverified labeling. An internally consistent re-sealed report
+  cannot prove execution. Supply a self-consistent historical success for a
+  faulty target, then prove a live gate executes the target and fails
+  independently of that report.
+
+  Exercise summary, JSON, text, live and saved obligations, failure packet
+  requirements, assessment and handoff. No private snapshots, results, deltas,
+  user-controlled exception text, stdout or stderr in ordinary TS evidence or
+  diagnostics. Expose safe declared affected paths only. Preserve historical
+  Python transition reports, old scalar versions, implicit packets and CLI exits.
+  Red starts with declaration-only unsupported rows instead of live transition
+  results. Run tools in isolated offline projects and keep reports outside
+  inputs.
+
+  Acceptance requires live execution on supported Linux with procfs, Node,
+  project-local TypeScript and the required Python extras. Report tool versions
+  and skips. A skipped live scenario provides no acceptance evidence.
+temptations:
+- risk: Route by method transition alone.
+  instead: Mix Python and TS on one run and reject cross-backend evidence substitutions.
+- risk: Authorize two owners from one evidenced function name.
+  instead: Join by owner and obligation, then alter just one owner and verify the independent verdicts.
+- risk: Infer a pass from aggregate counts.
+  instead: Compare the expected sorted rule inventory with each independent verdict and reject missing rows.
+files:
+  create:
+  - path: tests/cli/test_enforce_typescript_transitions.py
+    artifacts:
+    - kind: test_function
+      name: test_locked_withdrawal_checks_five_properties_and_twelve_cases
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_wrong_debit_owner_and_return_have_separate_verdicts
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_partial_shape_failure_keeps_valid_siblings
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_shared_owners_and_selection_do_not_exchange_evidence
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsupported_pending_skipped_and_stale_never_pass
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_v10_mixed_reports_round_trip_without_execution
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_tampering_and_execution_input_drift_block_inspection
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_private_values_stay_out_of_text_json_logs_and_implicit_packets
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_existing_python_and_scalar_profiles_remain_compatible
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_consistent_historical_success_cannot_discharge_a_live_gate
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/semantic_backend.py
+    reason: Enable TS property eligibility for the new object plan only.
+  - path: maid_runner/core/verification_requirements.py
+    reason: Bind, schedule and invalidate native TS transitions with exact effective ownership.
+  - path: maid_runner/core/semantic_reconciliation.py
+    reason: Validate TS transition evidence before scalar and Python branches.
+  - path: maid_runner/cli/commands/_format.py
+    reason: Retain the TS backend version and print only count evidence and declared labels.
+  - path: maid_runner/cli/commands/obligations.py
+    reason: Select v10 and decode typed evidence including mixed reports and retained freshness rules.
+  read:
+  - tests/core/test_resolve_typescript_transition_programs.py
+  - tests/core/test_declare_typescript_transitions.py
+  - tools/semantic_parity.py
+  - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_transition_evidence.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_generation.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/transition_execution.py
+  - maid_runner/core/result.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/requirement_verdict.py
+  - maid_runner/core/failure_packet.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/cli/commands/verify.py
+  - package.json
+  - tests/cli/test_report_and_replay_state_transitions.py
+  - tests/cli/test_enforce_typescript_verification.py
+  - tests/core/test_generate_typescript_property_evidence.py
+  - tests/core/test_reconcile_verification_obligations.py
+  - tests/cli/test_reconcile_semantic_observations.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/cli/test_enforce_typescript_transitions.py tests/cli/test_report_and_replay_state_transitions.py tests/cli/test_enforce_typescript_verification.py tests/core/test_generate_typescript_property_evidence.py tests/core/test_reconcile_verification_obligations.py tests/cli/test_reconcile_semantic_observations.py
+outcome:
+  status: completed
+  summary: Activated per-owner TypeScript transition checks and v10 passive inspection with explicit
+    evidence types and redaction.
+  lessons:
+  - lesson_type: test-design
+    summary: Recompute provenance on altered mixed reports, test owners independently, use genuine
+      logic defects and keep saved packets outside project inputs.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review confirmed eight re-sealed mutations rejected, including boolean
+      substitutions, private witnesses and wrong owners. Fail-fast and keep-going both preserved
+      attribution.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/core/test_resolve_typescript_transition_programs.py
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/cli/test_enforce_typescript_transitions.py
+    - tests/cli/test_report_and_replay_state_transitions.py
+    - tests/cli/test_enforce_typescript_verification.py
+    - tests/core/test_generate_typescript_property_evidence.py
+    - tests/core/test_reconcile_verification_obligations.py
+    - tests/cli/test_reconcile_semantic_observations.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/132-04-enforce-typescript-transitions.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T10:26:16+08:00'

@@ -1,0 +1,218 @@
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Keep saved obligation reports fresh across shell bookkeeping variables and interpreter symlink spellings
+type: fix
+created: "2026-12-21T05:00:00Z"
+metadata:
+  maid_task_base: 82a41c25f0bd1441d4f95659e01676dbafbc892f
+  tags: [verification, obligations, freshness]
+description: |
+  `maid obligations --report PATH` rejected a report saved by `maid verify`
+  seconds earlier in two situations, both caused by the freshness
+  fingerprint in maid_runner/cli/commands/obligations.py.
+
+  1. Shell bookkeeping variables. The fingerprint hashes the whole test
+  command environment. In the observed reproduction, bash gave the piped
+  command `SHLVL=1` and the unpiped one `SHLVL=2`, and `_` is set per
+  launch, so `maid verify ... > /tmp/r.json` followed by
+  `maid obligations ... --report /tmp/r.json | head` was rejected.
+  This was the rejection first seen during the Rattle review. As an
+  intentional freshness policy, the fingerprint now leaves out exactly
+  `SHLVL`, `_` and `OLDPWD`: they describe the invoking shell and change
+  between equivalent invocations. Tests can still read them, and they are
+  still passed to test commands unchanged; a test that depends on them is
+  not protected by report freshness. A variable that appears, disappears
+  or changes among the three is ignored. Names match exactly, so `shlvl`
+  stays fingerprinted on POSIX. The exclusion applies to the effective test
+  command environment, so variables already removed from it (such as
+  `PYTEST_ADDOPTS`) stay ignored. Every other variable, including `PWD`
+  and other underscore-prefixed names, stays in the fingerprint.
+
+  2. Interpreter symlink spelling. The `maid` console script runs as
+  `.venv/bin/python3`, while `python -m` or `python -c` runs as
+  `.venv/bin/python`; both are symlinks to one binary. The tool map was
+  keyed by the unresolved `sys.executable` string. The fingerprint now
+  records the interpreter as its own entry: `os.path.realpath(sys.executable)`,
+  that file's content hash, and `os.path.realpath(sys.prefix)`. The prefix
+  is required because a virtual environment and its base Python share one
+  binary but import different packages. Validate-command tools keep their
+  existing PATH-resolved keys and content hashes and no longer include the
+  interpreter implicitly. Rationale: canonicalizing every tool key would let
+  two validate-command symlinks swap targets without changing the map, so
+  only the launcher-dependent interpreter identity is canonicalized. An
+  interpreter changed in place, a different interpreter file with identical
+  bytes, an alias retargeted to another file, another environment sharing
+  the binary, or a changed prefix alone still makes the report stale; a
+  symlinked spelling of the same prefix does not.
+
+  Files, manifest hash, version and Python version stay in the fingerprint
+  unchanged. docs/reference/examples.rst gains a short note on the excluded
+  variables and the one-time invalidation. Reports saved before this change become stale once, because
+  the digest layout changes. The behavioral tests save and read inside one
+  pytest phase because pytest rewrites PYTEST_CURRENT_TEST between setup
+  and call.
+temptations:
+  - risk: Drop sys.executable or the tool hashes from the fingerprint to make the report match.
+    instead: Keep content hashes, canonicalize only the interpreter path, include the canonical sys.prefix, and keep the in-place, different-file, retarget and shared-binary tests rejecting.
+  - risk: Canonicalize every validate-command tool path with realpath.
+    instead: Leave validate-tool keys as resolved by PATH so a swap of two tool symlinks still changes the fingerprint.
+  - risk: Remove the environment from the fingerprint, or exclude a broad pattern of variables.
+    instead: Exclude exactly SHLVL, _ and OLDPWD from the fingerprint only; keep the PWD and underscore-prefixed cases rejecting and the child-process availability test passing.
+files:
+  edit:
+    - path: maid_runner/cli/commands/obligations.py
+      artifacts:
+        - kind: function
+          name: cmd_obligations
+          description: Accepts a saved report when only shell bookkeeping variables or the interpreter symlink spelling differ; still rejects real environment, interpreter or tool changes. Signature unchanged.
+          args:
+            - name: args
+              type: argparse.Namespace
+          returns: int
+  create:
+    - path: tests/cli/test_obligations_report_freshness.py
+      artifacts:
+        - kind: test_function
+          name: test_report_stays_fresh_when_shell_bookkeeping_differs
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+            - name: name
+            - name: saved_value
+            - name: read_value
+        - kind: test_function
+          name: test_report_is_stale_when_a_test_visible_variable_changes
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+            - name: name
+        - kind: test_function
+          name: test_report_ignores_variables_removed_from_test_commands
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_shell_bookkeeping_variables_still_reach_test_commands
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_stays_fresh_under_a_symlinked_interpreter_path
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_is_stale_when_an_interpreter_alias_is_retargeted
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_is_stale_for_another_environment_sharing_the_binary
+          args:
+            - name: project
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_stays_fresh_under_a_symlinked_prefix_path
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_is_stale_when_only_the_prefix_changes
+          args:
+            - name: project
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_is_stale_when_the_interpreter_changes_in_place
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_is_stale_for_a_different_interpreter_file
+          args:
+            - name: project
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_is_stale_when_validate_tool_symlinks_swap_targets
+          args:
+            - name: tmp_path
+            - name: monkeypatch
+            - name: capsys
+        - kind: test_function
+          name: test_report_saved_and_read_with_the_same_interpreter_is_fresh
+          args:
+            - name: project
+            - name: capsys
+  scope:
+    - {path: docs/reference/examples.rst, reason: "Note the excluded shell variables and the one-time invalidation of older reports."}
+  read:
+    - maid_runner/cli/commands/verify.py
+    - maid_runner/core/runtime_evidence.py
+    - maid_runner/core/_test_command_execution.py
+validate:
+  - uv run python -m pytest -q tests/cli/test_obligations_report_freshness.py
+outcome:
+  status: completed
+  summary: maid obligations --report now accepts a report saved by maid verify when only the shell
+    bookkeeping variables SHLVL, _ or OLDPWD differ (for example a piped read), or when the same
+    interpreter is reached through python vs python3. Real environment, interpreter, prefix or tool
+    changes still make the report stale.
+  lessons:
+  - lesson_type: debugging
+    summary: The rejection first looked intermittent because only piped reads failed; bash gave the
+      piped command SHLVL=1 and the unpiped one SHLVL=2. Control the launcher and pipe shape before
+      calling a freshness failure unreproducible.
+  - lesson_type: test-design
+    summary: Save and read a report inside one pytest phase. pytest rewrites PYTEST_CURRENT_TEST between
+      setup and call, which an environment-wide fingerprint treats as a change.
+  - lesson_type: implementation
+    summary: Canonicalizing the interpreter path alone collapses a virtual environment and its base
+      Python, which share one binary. Include the resolved sys.prefix, and leave validate-tool keys
+      PATH-resolved so swapped tool symlinks stay detectable.
+  review_notes:
+  - source: maid-plan-review
+    severity: needs-changes
+    summary: Four Codex gpt-6.3-astra xhigh plan reviews required keeping validate-tool keys
+      unnormalized, same-path content and retarget checks, the sys.prefix identity, exact-name and
+      appear or disappear coverage for the excluded variables, and PWD and underscore-prefixed negative
+      cases. The fifth review approved the contract.
+  - source: maid-implementation-review
+    severity: ready
+    summary: First Codex implementation review returned Ready. Its documentation wording note was
+      applied. Its suggestion to keep the executable bit on the byte-identical interpreter copy was not
+      applied because it would change the locked test file for a property the fingerprint does not check.
+  validation:
+  - command: [uv, run, python, -m, pytest, -q, tests/cli/test_obligations_report_freshness.py]
+    status: passed
+    summary: 24 behavioral tests passed; red evidence had 12 failed and 12 passed before implementation.
+  - command: [uv, run, python, -m, pytest, -q, tests/cli/test_inspect_verification_obligations.py]
+    status: passed
+    summary: The existing report inspection suite passed (10 tests).
+  - command: [uv, run, maid, validate]
+    status: passed
+    summary: 419 active manifests passed.
+  - command: [uv, run, maid, test]
+    status: passed
+    summary: 343 commands passed.
+  - command: [uv, run, python, -m, pytest, tests/, -q, -n, auto]
+    status: passed
+    summary: 7615 passed, 20 skipped.
+  - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 82a41c25]
+    status: passed
+    summary: Deep verification passed all 11 stages.
+  completed_at: '2026-12-21T14:30:00+08:00'

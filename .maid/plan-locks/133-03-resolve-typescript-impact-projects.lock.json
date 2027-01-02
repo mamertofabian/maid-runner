@@ -1,0 +1,501 @@
+{
+  "manifest_path": "manifests/133-03-resolve-typescript-impact-projects.manifest.yaml",
+  "manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+  "test_hashes": {
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+    "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+    "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+    "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+    "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+    "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:c07135830dfeb55364aaa019e98b0a96d3c372b60f36cb9e8a91714aabbd7241"
+  },
+  "created_at": "2026-12-23T05:18:40.168158+00:00",
+  "revision": 13,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:04e8ec311e60b47d178c1a1eac04e82018108c7640b0820fd5203513dbc4cdd7",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:d7eb1274d5ef855706a2f37d91862615530151a8d98e798936d6209a5b72fb50"
+      },
+      "revised_at": "2026-12-23T05:19:03.112851+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/133-03-resolve-typescript-impact-projects.manifest.yaml -> manifests/133-03-resolve-typescript-impact-projects.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:d7eb1274d5ef855706a2f37d91862615530151a8d98e798936d6209a5b72fb50"
+      },
+      "revised_at": "2026-12-23T05:24:15.611227+00:00",
+      "reason": "Require runtime export agreement, in-snapshot raw configs and unambiguous workspace and Vitest tools",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:e0626de3d5d32d8bd102d6e4d88df2126ccc066a8ca5436b0b2d7e77b1843dd9"
+      },
+      "revised_at": "2026-12-23T05:28:15.103848+00:00",
+      "reason": "Reject compiler and runner divergence for directory imports, builtins and ambiguous config or alias expansion",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:e9889656e461b0ee77ff4549523cd10d16a36a993963b4c4315f57614c8dadb5"
+      },
+      "revised_at": "2026-12-23T05:33:24.427922+00:00",
+      "reason": "Bind Vite resolver identity and reject partial-component alias substitutions and extensionless runner imports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:acd78729352c314afade5a24e67edf223e258e1e6970ce7765b8d393c2dc4164"
+      },
+      "revised_at": "2026-12-23T05:38:15.454512+00:00",
+      "reason": "Bind required runner and native transform packages and reject indirect redirects and custom test environments",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:80a57ea4b01fb7cac145a1d231653332cf18575b350ec46e9bfc09d9bc5e42f6"
+      },
+      "revised_at": "2026-12-23T05:43:08.803739+00:00",
+      "reason": "Check intermediate scoped installation boundaries and the executable selected by the local Vitest launcher",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:ab410210b77caa48629e37f2ea5e51285603cf409a4e797711b3b698fb7a919e"
+      },
+      "revised_at": "2026-12-23T05:48:12.635330+00:00",
+      "reason": "Exclude configuration path templates that TypeScript expands before applying root checks",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:8c9e30f27820a9584be7d541f44514184f1becc2c7a90a40e9d0d169f313f3d4"
+      },
+      "revised_at": "2026-12-23T05:52:54.863266+00:00",
+      "reason": "Exclude Vite virtual module aliases from package self-reference evidence",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:03c490e529a850ccc4e142a32c28345f1cf01e2a65036f5541e12a18e9e3d412"
+      },
+      "revised_at": "2026-12-23T05:57:37.182254+00:00",
+      "reason": "Require unambiguous package wildcard and workspace imports without installed bare-name collisions",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:f951b8fda10aff43c2399f5e888e19718d9fc13e4c2e9f7c4adecfe4c5651b13"
+      },
+      "revised_at": "2026-12-23T06:02:21.333243+00:00",
+      "reason": "Reject case-insensitive reserved package segments before TypeScript resolves exports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:a3ffee4a135eacc2ee0f52f97c19dc5bf5bea78c28a33f5b38475660ffce381d"
+      },
+      "revised_at": "2026-12-23T06:06:31.189682+00:00",
+      "reason": "Cross-check all compiler-reported bare aliases against declarations, lock rows and installed shadows",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:97eec6d86cb70377bc6029c41d6ef0699ac475240c27e48f9eb0b9e7060a2a45",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_inventory_typescript_impact_inputs.py": "sha256-pyast:v2:85ca8c12c6bd5f31caf6e54414bdb6260623c9a883d2a97d140537c466e520b6",
+        "tests/core/test_tsconfig_paths.py": "sha256-pyast:v2:768088f7f4e49f703b4f0775d5d9e42a677a4f27a438c388ef89518d35b1908b",
+        "tests/core/test_ts_compiler_resolver.py": "sha256-pyast:v2:802164a7033098d17e64a50fdc6c5b750fbdc2551dc2d934df352322925cc35a",
+        "tests/core/test_ts_module_paths.py": "sha256-pyast:v2:6cfbe457d5cf43e7293a80d79312b2f23229bd6dbb4d8a07d04d91ee59031955",
+        "tests/core/test_resolve_typescript_impact_imports.py": "sha256-pyast:v2:13e37d79ddf7e2f0b54867dbc3c0229752c9003ac0c8181ee832795515d57b17",
+        "tests/core/test_resolve_typescript_impact_projects.py": "sha256-pyast:v2:715f4d78b555e80380f10f1296ce9f50fa959e9c4edc578bc643e07da95a218b"
+      },
+      "revised_at": "2026-12-23T06:11:04.912072+00:00",
+      "reason": "Require explicit included configuration files before resolving inherited options",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T06:11:51.388626+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_tsconfig_paths.py tests/core/test_ts_compiler_resolver.py tests/core/test_ts_module_paths.py tests/core/test_resolve_typescript_impact_imports.py",
+        "exit_code": 1,
+        "output_tail": "        hidden = tmp_path / \"hidden\"\n        _alias(hidden)\n        base = (hidden / \"cfg/base.json\").read_text()\n        _put(hidden, \"cfg/base.md\", base)\n        _put(hidden, \"cfg/base.md.json\", base.replace('\"a\"', '\"b\"'))\n        _update(hidden, \"tsconfig.json\", extends=\"./cfg/base.md\")\n        commit = _commit(hidden)\n        output = subprocess.check_output(\n            [NODE, \"node_modules/typescript/bin/tsc\", \"--showConfig\"], cwd=hidden, text=True\n        )\n        assert json.loads(output)[\"compilerOptions\"][\"paths\"][\"@code/*\"][-1] == \"a\"\n>       assert _incomplete(_resolve(hidden))\nE       AssertionError: assert False\nE        +  where False = _incomplete(TypeScriptImpactResolution(snapshot_digest='v1:9195b03e5c2d08e5abb224c32371c5d38365d35487e641e32a4edd300d05c1d0', reso...51a851ad6a26912f28529c3c04959ebe93a73011d3b02939a656844a19537', edges=(('src/b.ts', 'src/i.ts'),), widening_reasons=()))\nE        +    where TypeScriptImpactResolution(snapshot_digest='v1:9195b03e5c2d08e5abb224c32371c5d38365d35487e641e32a4edd300d05c1d0', reso...51a851ad6a26912f28529c3c04959ebe93a73011d3b02939a656844a19537', edges=(('src/b.ts', 'src/i.ts'),), widening_reasons=()) = _resolve(PosixPath('/tmp/pytest-of-atomrem/pytest-6453/test_local_extends_and_ordered0/hidden'))\n\ntests/core/test_resolve_typescript_impact_projects.py:183: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_resolve_typescript_impact_projects.py::test_local_extends_and_ordered_aliases_resolve_against_each_tree\n1 failed, 119 passed in 46.24s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/core/test_resolve_typescript_impact_projects.py:test_ambiguous_ownership_links_and_stale_declarations_widen",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_ambiguous_ownership_links_and_stale_declarations_widen:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_ambiguous_ownership_links_and_stale_declarations_widen:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_local_extends_and_ordered_aliases_resolve_against_each_tree",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_local_extends_and_ordered_aliases_resolve_against_each_tree:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_local_extends_and_ordered_aliases_resolve_against_each_tree:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_missing_configs_and_new_higher_priority_candidates_invalidate_resolution",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_missing_configs_and_new_higher_priority_candidates_invalidate_resolution:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_missing_configs_and_new_higher_priority_candidates_invalidate_resolution:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_package_self_exports_conditions_and_wildcards_select_source",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_package_self_exports_conditions_and_wildcards_select_source:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_package_self_exports_conditions_and_wildcards_select_source:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_pinned_vitest_is_a_narrow_test_only_terminal",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_pinned_vitest_is_a_narrow_test_only_terminal:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_pinned_vitest_is_a_narrow_test_only_terminal:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_project_and_runner_condition_mismatch_widens_without_union_loss",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_project_and_runner_condition_mismatch_widens_without_union_loss:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_project_and_runner_condition_mismatch_widens_without_union_loss:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_referenced_projects_and_local_workspaces_preserve_consumer_edges",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_referenced_projects_and_local_workspaces_preserve_consumer_edges:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_referenced_projects_and_local_workspaces_preserve_consumer_edges:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_reused_sessions_cannot_cross_roots_or_equal_stat_config_edits",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_reused_sessions_cannot_cross_roots_or_equal_stat_config_edits:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_reused_sessions_cannot_cross_roots_or_equal_stat_config_edits:kind=test_function",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_value_and_type_resolution_disagreement_cannot_hide_an_implementation",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_value_and_type_resolution_disagreement_cannot_hide_an_implementation:arg=tmp_path:type=None:default=None",
+      "tests/core/test_resolve_typescript_impact_projects.py:test_value_and_type_resolution_disagreement_cannot_hide_an_implementation:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_resolve_typescript_impact_projects.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_js_ts_imports.py",
+        "maid_runner/core/_test_runner_invocation.py",
+        "maid_runner/core/_tsconfig_paths.py",
+        "maid_runner/core/_vitest_command_normalization.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_module_paths.py",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "manifests/characterize-typescript-workspace-package-boundary.manifest.yaml",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "tests/core/test_resolve_typescript_impact_imports.py",
+        "tests/core/test_ts_compiler_resolver.py",
+        "tests/core/test_ts_module_paths.py",
+        "tests/core/test_tsconfig_paths.py"
+      ],
+      "scope": [
+        "maid_runner/core/ts_compiler_resolver.cjs",
+        "maid_runner/core/typescript_impact_resolution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_resolve_typescript_impact_projects.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_local_extends_and_ordered_aliases_resolve_against_each_tree",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_package_self_exports_conditions_and_wildcards_select_source",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_referenced_projects_and_local_workspaces_preserve_consumer_edges",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ambiguous_ownership_links_and_stale_declarations_widen",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_value_and_type_resolution_disagreement_cannot_hide_an_implementation",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pinned_vitest_is_a_narrow_test_only_terminal",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_configs_and_new_higher_priority_candidates_invalidate_resolution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reused_sessions_cannot_cross_roots_or_equal_stat_config_edits",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_project_and_runner_condition_mismatch_widens_without_union_loss",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_inventory_typescript_impact_inputs.py",
+        "manifests/drafts/133-00-typescript-contract-impact.epic.yaml",
+        "maid_runner/core/typescript_impact_snapshot.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_module_paths.py",
+        "maid_runner/core/_tsconfig_paths.py",
+        "maid_runner/core/_js_ts_imports.py",
+        "maid_runner/core/_vitest_command_normalization.py",
+        "maid_runner/core/_test_runner_invocation.py",
+        "package.json",
+        "package-lock.json",
+        "manifests/characterize-typescript-workspace-package-boundary.manifest.yaml",
+        "tests/core/test_tsconfig_paths.py",
+        "tests/core/test_ts_compiler_resolver.py",
+        "tests/core/test_ts_module_paths.py",
+        "tests/core/test_resolve_typescript_impact_imports.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/typescript_impact_resolution.py",
+          "reason": "Extend private completeness and tool identity validation for configured source projects and test imports."
+        },
+        {
+          "path": "maid_runner/core/ts_compiler_resolver.cjs",
+          "reason": "Read owning projects and package boundaries using the snapshot host, with reference, alias, condition and export checks isolated from live requests."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_inventory_typescript_impact_inputs.py",
+      "tests/core/test_resolve_typescript_impact_imports.py",
+      "tests/core/test_resolve_typescript_impact_projects.py",
+      "tests/core/test_ts_compiler_resolver.py",
+      "tests/core/test_ts_module_paths.py",
+      "tests/core/test_tsconfig_paths.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py tests/core/test_inventory_typescript_impact_inputs.py tests/core/test_resolve_typescript_impact_projects.py tests/core/test_tsconfig_paths.py tests/core/test_ts_compiler_resolver.py tests/core/test_ts_module_paths.py tests/core/test_resolve_typescript_impact_imports.py"
+    ],
+    "acceptance_commands": []
+  }
+}

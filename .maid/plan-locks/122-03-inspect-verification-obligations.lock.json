@@ -1,0 +1,510 @@
+{
+  "manifest_path": "manifests/122-03-inspect-verification-obligations.manifest.yaml",
+  "manifest_hash": "sha256-contract:feb0a84567b1f365a7f22978f8b1467bf44c4fa50d693ff9e33cc1fba3b3746d",
+  "test_hashes": {
+    "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:b4e9e121a8043416517ec9d6c8a9164d18036bc94aac5bed8142848bc8c08398"
+  },
+  "created_at": "2026-12-19T20:21:16.609062+00:00",
+  "revision": 11,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:20ffbd26afa93a88f95520f18ff0f431fc49420dc798645cef0ced67d517baf2",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:df4b97a972d5ba4ce863639fd3e4c7f3ead5654a55885a6498d3b6ca8150ab5d"
+      },
+      "revised_at": "2026-12-19T20:21:17.689771+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/122-03-inspect-verification-obligations.manifest.yaml -> manifests/122-03-inspect-verification-obligations.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e917fba287fe5c43298ba49ae55b61ec8d7ff033182aed9ed07ed1fb341b240b",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:df4b97a972d5ba4ce863639fd3e4c7f3ead5654a55885a6498d3b6ca8150ab5d"
+      },
+      "revised_at": "2026-12-19T20:24:03.112523+00:00",
+      "reason": "Assert invalid-input diagnostics and redacted failure output directly in public CLI tests",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e917fba287fe5c43298ba49ae55b61ec8d7ff033182aed9ed07ed1fb341b240b",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:787549249f66277cf24155ba8fbf2534918491061e0759f50e91b55330aebd4d"
+      },
+      "revised_at": "2026-12-19T20:26:50.697822+00:00",
+      "reason": "Exercise partial and unsupported evidence, environment drift, safe errors, batch failures and task selection",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "read:maid_runner/core/_test_command_batching.py",
+          "read:maid_runner/core/_test_command_execution.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:fe1c1da4bf6e1f83b7d825ab09e4c96b211453c32b3614dae1cd672d41980b7b",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:fa715a139444c7a5be525d96b0bb42eefc35e0fa20cfd843abcc71aad6441735"
+      },
+      "revised_at": "2026-12-19T20:27:30.682075+00:00",
+      "reason": "Cover registered command documentation required by release metadata tests",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:docs/ROADMAP.md"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:02eaf4856214667b3c77f9f05eb483c03a9ed8cba3ea5c77130048ef000ca3c7",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:fa715a139444c7a5be525d96b0bb42eefc35e0fa20cfd843abcc71aad6441735"
+      },
+      "revised_at": "2026-12-19T20:30:48.938515+00:00",
+      "reason": "Bind verify envelope and sibling command executable identities to report freshness",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:02eaf4856214667b3c77f9f05eb483c03a9ed8cba3ea5c77130048ef000ca3c7",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:1104ac2b286d638947e013725f1ca9db2cd59eed066adc3e6e095a1a0d94c802"
+      },
+      "revised_at": "2026-12-19T20:35:16.823013+00:00",
+      "reason": "Reject contradictory proof diagnostics, preserve failed delivery gates and bind wrapped tools",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:02eaf4856214667b3c77f9f05eb483c03a9ed8cba3ea5c77130048ef000ca3c7",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:ff415aadfcce271239e866f0a393e688911c637e7b2a47b1de0f64d499033033"
+      },
+      "revised_at": "2026-12-19T20:38:09.663972+00:00",
+      "reason": "Cover worker scheduling attribution and contradictory miss diagnostics",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:02eaf4856214667b3c77f9f05eb483c03a9ed8cba3ea5c77130048ef000ca3c7",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:b0669eb3200d89c4234b7974daf12d08b7f2ae2a45ba03ccef68948e83c42817"
+      },
+      "revised_at": "2026-12-19T20:41:24.949661+00:00",
+      "reason": "Distinguish completed command batches from fail-fast and reject empty report input",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:02eaf4856214667b3c77f9f05eb483c03a9ed8cba3ea5c77130048ef000ca3c7",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:5b7691e96d0e5cf8746b4e82f3e2caf2cd4051f7d5bf8ae38c7eca4430a9600c"
+      },
+      "revised_at": "2026-12-19T20:44:48.603036+00:00",
+      "reason": "Require live verification and packet output to survive inaccessible freshness inputs",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet",
+          "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:arg=capsys:type=None:default=None",
+          "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:arg=project:type=None:default=None",
+          "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:feb0a84567b1f365a7f22978f8b1467bf44c4fa50d693ff9e33cc1fba3b3746d",
+      "prior_test_hashes": {
+        "tests/cli/test_inspect_verification_obligations.py": "sha256-pyast:v2:f2281aab4a789ee956193a563d8371287227282ab37b238da7458ef51960e9af"
+      },
+      "revised_at": "2026-12-19T20:47:38.563989+00:00",
+      "reason": "Cover disappearance of the selected manifest during a failing run",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T20:47:39.441463+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_inspect_verification_obligations.py",
+        "exit_code": 1,
+        "output_tail": "            self._print_message(message, _sys.stderr)\n>       _sys.exit(status)\nE       SystemExit: 2\n\n/home/atomrem/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/argparse.py:2637: SystemExit\n----------------------------- Captured stderr call -----------------------------\nusage: maid [-h] [--version] <command> ...\nmaid: error: unrecognized arguments: --obligations manifests/gate.manifest.yaml\n=========================== short test summary info ============================\nFAILED tests/cli/test_inspect_verification_obligations.py::test_inspection_without_report_is_read_only_and_pending\nFAILED tests/cli/test_inspect_verification_obligations.py::test_verify_summary_round_trips_ordered_obligations_and_counts\nFAILED tests/cli/test_inspect_verification_obligations.py::test_inspection_rejects_malformed_wrong_scope_and_stale_reports\nFAILED tests/cli/test_inspect_verification_obligations.py::test_obligation_view_preserves_verify_exits_and_default_output\nFAILED tests/cli/test_inspect_verification_obligations.py::test_inspection_distinguishes_required_and_advisory_rows\nFAILED tests/cli/test_inspect_verification_obligations.py::test_inspection_redacts_secrets_and_rejects_untrusted_paths\nFAILED tests/cli/test_inspect_verification_obligations.py::test_live_batch_and_excluded_commands_preserve_attribution\nFAILED tests/cli/test_inspect_verification_obligations.py::test_failing_opt_in_output_redacts_argv_and_captured_output\nFAILED tests/cli/test_inspect_verification_obligations.py::test_report_reads_are_passive_and_reject_live_content_drift\nFAILED tests/cli/test_inspect_verification_obligations.py::test_unreadable_fingerprint_preserves_live_verdict_and_packet\n10 failed in 0.69s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/122-01-verification-obligation-identity.lock.json",
+      ".maid/plan-locks/122-02-reconcile-verification-obligations.lock.json",
+      "maid_runner/core/obligation_evidence.py",
+      "maid_runner/core/verification_obligation.py",
+      "manifests/122-01-verification-obligation-identity.manifest.yaml",
+      "manifests/122-02-reconcile-verification-obligations.manifest.yaml",
+      "manifests/drafts/122-01-verification-obligation-identity.manifest.yaml",
+      "manifests/drafts/122-02-reconcile-verification-obligations.manifest.yaml",
+      "tests/core/test_reconcile_verification_obligations.py",
+      "tests/core/test_verification_obligation_identity.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations",
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations:kind=function",
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations:returns=int",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.obligations",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.obligations:kind=attribute",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.obligations:of=VerifySummary",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.obligations:type=tuple[VerificationObligation, ...]",
+      "tests/cli/test_inspect_verification_obligations.py:test_failing_opt_in_output_redacts_argv_and_captured_output",
+      "tests/cli/test_inspect_verification_obligations.py:test_failing_opt_in_output_redacts_argv_and_captured_output:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_failing_opt_in_output_redacts_argv_and_captured_output:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_failing_opt_in_output_redacts_argv_and_captured_output:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_distinguishes_required_and_advisory_rows",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_distinguishes_required_and_advisory_rows:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_distinguishes_required_and_advisory_rows:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_distinguishes_required_and_advisory_rows:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_redacts_secrets_and_rejects_untrusted_paths",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_redacts_secrets_and_rejects_untrusted_paths:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_redacts_secrets_and_rejects_untrusted_paths:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_redacts_secrets_and_rejects_untrusted_paths:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_rejects_malformed_wrong_scope_and_stale_reports",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_rejects_malformed_wrong_scope_and_stale_reports:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_rejects_malformed_wrong_scope_and_stale_reports:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_rejects_malformed_wrong_scope_and_stale_reports:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_without_report_is_read_only_and_pending",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_without_report_is_read_only_and_pending:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_without_report_is_read_only_and_pending:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_inspection_without_report_is_read_only_and_pending:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_live_batch_and_excluded_commands_preserve_attribution",
+      "tests/cli/test_inspect_verification_obligations.py:test_live_batch_and_excluded_commands_preserve_attribution:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_live_batch_and_excluded_commands_preserve_attribution:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_live_batch_and_excluded_commands_preserve_attribution:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_obligation_view_preserves_verify_exits_and_default_output",
+      "tests/cli/test_inspect_verification_obligations.py:test_obligation_view_preserves_verify_exits_and_default_output:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_obligation_view_preserves_verify_exits_and_default_output:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_obligation_view_preserves_verify_exits_and_default_output:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_report_reads_are_passive_and_reject_live_content_drift",
+      "tests/cli/test_inspect_verification_obligations.py:test_report_reads_are_passive_and_reject_live_content_drift:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_report_reads_are_passive_and_reject_live_content_drift:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_report_reads_are_passive_and_reject_live_content_drift:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_report_reads_are_passive_and_reject_live_content_drift:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet",
+      "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_unreadable_fingerprint_preserves_live_verdict_and_packet:kind=test_function",
+      "tests/cli/test_inspect_verification_obligations.py:test_verify_summary_round_trips_ordered_obligations_and_counts",
+      "tests/cli/test_inspect_verification_obligations.py:test_verify_summary_round_trips_ordered_obligations_and_counts:arg=capsys:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_verify_summary_round_trips_ordered_obligations_and_counts:arg=project:type=None:default=None",
+      "tests/cli/test_inspect_verification_obligations.py:test_verify_summary_round_trips_ordered_obligations_and_counts:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/cli/commands/obligations.py",
+        "tests/cli/test_inspect_verification_obligations.py"
+      ],
+      "edit": [
+        "maid_runner/core/verify_summary.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/validate.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/config.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/worktree.py",
+        "manifests/drafts/122-00-verification-obligations.epic.yaml"
+      ],
+      "scope": [
+        "docs/ROADMAP.md",
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/_main.py",
+        "maid_runner/cli/commands/verify.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_obligations",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_inspect_verification_obligations.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_inspection_without_report_is_read_only_and_pending",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_verify_summary_round_trips_ordered_obligations_and_counts",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inspection_rejects_malformed_wrong_scope_and_stale_reports",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_obligation_view_preserves_verify_exits_and_default_output",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inspection_distinguishes_required_and_advisory_rows",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inspection_redacts_secrets_and_rejects_untrusted_paths",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_live_batch_and_excluded_commands_preserve_attribution",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failing_opt_in_output_redacts_argv_and_captured_output",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_reads_are_passive_and_reject_live_content_drift",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreadable_fingerprint_preserves_live_verdict_and_packet",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/verify_summary.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "obligations",
+              "of": "VerifySummary",
+              "type": "tuple[VerificationObligation, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/122-00-verification-obligations.epic.yaml",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/test_runner.py",
+        "maid_runner/core/_test_command_batching.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/cli/commands/validate.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/core/config.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/ROADMAP.md",
+          "reason": "Register maid obligations with inspection, report freshness and exit examples."
+        },
+        {
+          "path": "maid_runner/cli/commands/_main.py",
+          "reason": "Register the inspection command, dispatch and opt-in verify option."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Capture scoped reports and plan context and attach the projection without changing execution."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Render the opt-in summary through the shared inspection presentation."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_inspect_verification_obligations.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_inspect_verification_obligations.py"
+    ],
+    "acceptance_commands": []
+  }
+}

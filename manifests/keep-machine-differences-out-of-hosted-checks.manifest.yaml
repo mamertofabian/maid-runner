@@ -1,0 +1,153 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Keep differences between machines out of the hosted checks of this repository
+type: fix
+created: '2027-01-02T00:18:50Z'
+metadata:
+  priority: high
+  tags: [ci, typescript, benchmark, tests, reliability]
+description: |
+  On a cold hosted runner, the shared-skills wheel tests on the integration
+  branch use Python -I. It ignores PYTHONPYCACHEPREFIX and can write dependency
+  bytecode into the shared environment while a knockout checks that environment.
+  In this repository only, import jsonschema and yaml in isolated mode after
+  installation and before parallel checks. Keep the normal cache redirection
+  and the knockout environment integrity check. Do not skip or retry tests.
+
+  The comparison of the Python runners counts the processes that maid assess
+  starts. On hosted runners it reports one more than the ceiling of 19. Git LFS
+  is installed there and registers its clean and process filters in the system
+  settings of Git. MAID Runner then asks Git once, with check-attr, whether a
+  file of the project uses such a filter. This question is necessary and stays.
+  Git 2.56.1 with the same system settings reproduces the failure locally, and
+  without them the count is right. All other hosted jobs skip this test, because
+  their checkout has no history.
+
+  Leave out one check-attr start per run when the system settings of the
+  measuring machine have a clean or process filter. Every other start counts,
+  and so does this one on a machine without such filters. The ceiling does not
+  change. The tests use private names of the tool, which are therefore part of
+  the contract: _Context.machine_filters is a bool, and _count reads it. MAID
+  Runner drops all GIT_ variables and runs with an empty home folder, so only
+  the system settings matter. Follow system includes with git config
+  --system --includes from the prepared project with its isolated home, so
+  conditional includes match the measured run. Only the filter lookup qualifies.
+  The documentation says the report leaves this start out.
+
+  The check of 65,536 cases with 16 fields needs 22 to 29 seconds on some hosted
+  processors and 34 to 38 seconds on others. The limit of a verification is 30
+  seconds. The maintainer decided to skip this check on GitHub. List it in
+  tests/support/local_only_tests.txt. Jobs with MAID_FULL_DOMAIN_CHECKS=separate
+  skip this list too, with a reason that does not claim that another job ran it.
+  The separate job no longer names the test. Local runs, forks and callers in
+  other repositories still run it, and its limit does not change. Document that
+  contracts of this size can time out on slower machines with four cores.
+replaces_test_pins:
+- {owner: stop-three-false-alarms-in-hosted-test-runs, path: tests/ci/test_full_domain_checks.py}
+temptations:
+- risk: Raise the ceiling of process starts.
+  instead: Leave out only the start that the machine causes.
+- risk: Remove the filter question from maid assess.
+  instead: Keep it. Without it a comparison could run a filter.
+- risk: Raise the 30 second limit, or skip more checks on GitHub.
+  instead: Skip only the check that the maintainer named.
+files:
+  create:
+  - path: tests/performance/test_adoption_git_filters.py
+    artifacts:
+    - {kind: test_function, name: test_only_the_lookup_that_machine_filters_cause_is_left_out}
+    - {kind: test_function, name: test_machine_filters_come_from_the_system_settings_alone, args: [name: tmp_path, name: monkeypatch, name: setting, name: expected]}
+  scope:
+  - path: tools/measure_semantic_adoption.py
+    reason: Ask for the filters of the machine and leave out the lookup they cause.
+  - path: tests/conftest.py
+    reason: Skip the second list with a reason of its own.
+  - path: tests/support/full_domain_tests.txt
+    reason: Remove the check with 16 fields.
+  - path: tests/support/local_only_tests.txt
+    reason: List the check that no hosted job runs.
+  - path: .github/workflows/maid-test.yml
+    reason: Prepare isolated imports before testing and document the skipped checks.
+  - path: .github/workflows/maid-validation.yml
+    reason: Prepare isolated imports before testing and document the skipped checks.
+  - path: .github/workflows/publish.yml
+    reason: Prepare isolated imports before testing and document the skipped checks.
+  - path: docs/github-actions.md
+    reason: Describe the second list and isolated import preparation.
+  - path: docs/semantic-verification.md
+    reason: State that large contracts can time out, and how filters are counted.
+  - path: docs/epic-135-handoff.md
+    reason: Bring the known limits up to date.
+  edit:
+  - path: tests/ci/test_full_domain_checks.py
+    artifacts:
+    - {kind: test_function, name: test_isolated_imports_are_ready_before_parallel_checks, args: [name: tmp_path]}
+    - {kind: test_function, name: test_checks_that_no_hosted_job_runs_say_so, args: [name: tmp_path]}
+    - {kind: test_function, name: test_the_hook_marks_exactly_the_listed_checks, args: [name: monkeypatch]}
+    - {kind: test_function, name: test_missing_list_hides_nothing, args: [name: tmp_path]}
+    - {kind: test_function, name: test_every_listed_check_exists_once}
+    - {kind: test_function, name: test_one_required_job_runs_the_checks_that_the_other_jobs_skip}
+  read:
+  - maid_runner/core/worktree.py
+validate:
+- uv run python -m pytest -q tests/ci/test_full_domain_checks.py tests/performance/test_adoption_git_filters.py
+outcome:
+  status: completed
+  summary: The comparison of the Python runners no longer counts the filter lookup that Git LFS on the
+    measuring machine causes. Hosted jobs prepare isolated wheel imports before parallel tests and
+    label the 16-field transition as local only.
+  lessons:
+  - lesson_type: test-design
+    summary: A test that fails in one hosted job and seems to pass in the others may be skipped there.
+      Check for skips before calling a failure intermittent.
+    tags: [maid-runner-feedback]
+    paths: [tests/performance/test_python_verification_baseline.py]
+  - lesson_type: implementation-pattern
+    summary: MAID Runner drops all GIT_ variables, so the system settings of Git still apply in an otherwise
+      isolated run. Hosted runners define the Git LFS filters there.
+    paths: [maid_runner/core/worktree.py, tools/measure_semantic_adoption.py]
+  - lesson_type: test-design
+    summary: Reproduce hosted failures in the combined checkout. The base branch introduced isolated
+      wheel imports that wrote bytecode into a cold environment during knockout verification.
+    paths: [.github/workflows/maid-test.yml, .github/workflows/maid-validation.yml, .github/workflows/publish.yml]
+  review_notes:
+  - source: maid-plan-review
+    severity: resolved
+    summary: Asked for the real filter command in the test, for a case with one missing list and for
+      corrected workflow comments. All were applied before implementation.
+  - source: maid-implementation-review
+    severity: resolved
+    summary: The benchmark now follows system includes from the prepared repository with its isolated
+      home. A lookup for another attribute counts even when a system filter exists.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review of revision 6 from ef34d4b4 through the working tree returned Ready to
+      merge with no blockers. Only one successful filter lookup can be excluded and only the 16-field
+      transition moved to the local-only list.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD, --summary]
+    status: passed
+    summary: All 9 stages passed without blocking findings, before this Outcome was added.
+  - command: [uv, run, python, -m, pytest, -q, tests/ci/test_full_domain_checks.py, tests/performance/test_adoption_git_filters.py]
+    status: passed
+    summary: All 16 checks passed, including isolated imports, conditional system includes and unrelated attribute lookups.
+  - command: [uv, run, python, -m, pytest, -q, -rs, tests/performance/test_python_verification_baseline.py, -k, "python_smoke or traced_counts"]
+    status: passed
+    summary: Both live Linux x64 checks passed, including enforcement of the process ceiling.
+  - command: [uv, run, maid, verify, --profile, handoff, --manifest-dir, manifests, --since, HEAD]
+    status: passed
+    summary: All nine stages passed against b6e37332 with the revised lock and fresh red evidence.
+  - command: [uv, run, pytest, -q, -n, '4', --dist, loadscope, --disable-warnings,
+      tests/cli/test_reconcile_semantic_observations.py::test_fail_fast_and_mixed_requirements_keep_trust_and_packet_scope,
+      tests/cli/test_shared_skills_defaults.py::test_default_shared_wheel_install,
+      tests/cli/test_shared_skills_migration.py::test_migrate_legacy_combinations,
+      tests/cli/test_enforce_verification_requirements.py::test_handoff_requires_runtime_globally_and_knockout_locally,
+      tests/daemon/test_server.py, tests/ci/test_full_domain_checks.py, tests/performance/test_adoption_git_filters.py]
+    status: passed
+    summary: In the CI checkout at 91849c86 with local changes and the isolated imports prepared, 57 tests
+      passed on each of Python 3.11 and 3.12. All 63 dependency bytecode timestamps stayed unchanged.
+  completed_at: '2027-01-02T02:29:46Z'

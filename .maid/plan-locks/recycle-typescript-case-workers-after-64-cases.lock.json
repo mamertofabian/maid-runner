@@ -1,0 +1,168 @@
+{
+  "manifest_path": "manifests/recycle-typescript-case-workers-after-64-cases.manifest.yaml",
+  "manifest_hash": "sha256-contract:bbdb0d6dfd6018ae8264666884d925e0b4caf3afade6cbc46790ea73accf86ef",
+  "test_hashes": {
+    "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+    "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+    "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:5dab5b340bad13be2cd9036ed7519cb54e2312ce3073ce41b59e586198da167a"
+  },
+  "created_at": "2026-12-26T10:35:00.426559+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:8502b5f02130bd188e6bf7ecd1136b3abde5be012323920ff15da1902b087e41",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:ca6bb0592074dc8366c9cc8b478a070ba009ebcc4c4b90f5673dbeb85be017f9"
+      },
+      "revised_at": "2026-12-26T10:40:19.042444+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/recycle-typescript-case-workers-after-64-cases.manifest.yaml -> manifests/recycle-typescript-case-workers-after-64-cases.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:bbdb0d6dfd6018ae8264666884d925e0b4caf3afade6cbc46790ea73accf86ef",
+      "prior_test_hashes": {
+        "tests/core/test_supervise_typescript_cases.py": "sha256-pyast:v2:163c054e50b00d4b4a8992f599d6f98212323b91170c073292863989d0deabe7",
+        "tests/core/test_execute_typescript_transitions.py": "sha256-pyast:v2:01494ceacf04ac00e8d5e3a702fd0e37745d39f4e72c9aa37c6e2a6feeb9a246",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:ca6bb0592074dc8366c9cc8b478a070ba009ebcc4c4b90f5673dbeb85be017f9"
+      },
+      "revised_at": "2026-12-26T10:43:43.108027+00:00",
+      "reason": "Require exactly one completed batch before the deadline, as the old total of two batches did.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-26T10:50:00.947222+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/core/test_supervise_typescript_cases.py tests/core/test_execute_typescript_transitions.py",
+        "exit_code": 1,
+        "output_tail": "\n    def _broken(change, stage, reason):\n        from tools.check_typescript_budgets import main\n    \n        assert callable(main)\n        _live()\n        code, report, *_ = _runs()[change]\n        assert code == 1 and report[\"status\"] == \"failed\"\n        assert report[\"qualified\"] is False\n>       assert report[\"failures\"] == [{\"stage\": stage, \"reason\": reason}]\nE       AssertionError: assert [{'reason': '...de:isolated'}] == [{'reason': '...failed-exit'}]\nE         \nE         At index 0 diff: {'stage': 'transition-wide:isolated', 'reason': 'unobserved-worker'} != {'stage': 'failed-exit', 'reason': 'fault-not-seen'}\nE         Use -v to get more diff\n\ntests/performance/test_typescript_verification_budgets.py:177: AssertionError\n=========================== short test summary info ============================\nFAILED tests/performance/test_typescript_verification_budgets.py::test_probe_observes_real_supervised_cases_and_independent_results\nFAILED tests/performance/test_typescript_verification_budgets.py::test_failures_leave_no_descendants_or_reusable_partial_output\n2 failed, 24 passed in 373.96s (0:06:13)",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".github/workflows/maid-test.yml",
+      ".maid/plan-locks/fit-repository-test-batches-on-hosted-runners.lock.json",
+      "docs/epic-135-handoff.md",
+      "docs/github-actions.md",
+      "maid_runner/core/test_runner.py",
+      "manifests/fit-repository-test-batches-on-hosted-runners.manifest.yaml",
+      "tests/ci/test_full_domain_checks.py",
+      "tests/core/test_manifest_test_command_timeout.py",
+      "tests/support/full_domain_tests.txt"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "run-full-domain-checks-in-one-ci-job",
+      "path": "tests/performance/test_typescript_verification_budgets.py",
+      "predecessor_hash": "sha256-pyast:v2:8b145efc4dc94d7a389678db937048b7698ef9ac64329e5028be7b07803ff2ce",
+      "replacement_hash": "sha256-pyast:v2:5dab5b340bad13be2cd9036ed7519cb54e2312ce3073ce41b59e586198da167a"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/performance/test_typescript_verification_budgets.py:test_failures_leave_no_descendants_or_reusable_partial_output",
+      "tests/performance/test_typescript_verification_budgets.py:test_failures_leave_no_descendants_or_reusable_partial_output:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_failures_leave_no_descendants_or_reusable_partial_output:kind=test_function",
+      "tests/performance/test_typescript_verification_budgets.py:test_probe_observes_real_supervised_cases_and_independent_results",
+      "tests/performance/test_typescript_verification_budgets.py:test_probe_observes_real_supervised_cases_and_independent_results:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_budgets.py:test_probe_observes_real_supervised_cases_and_independent_results:kind=test_function"
+    ],
+    "files": {
+      "create": [],
+      "edit": [
+        "tests/performance/test_typescript_verification_budgets.py"
+      ],
+      "read": [
+        "maid_runner/core/typescript_worker.py",
+        "tests/core/test_execute_typescript_transitions.py",
+        "tests/core/test_supervise_typescript_cases.py"
+      ],
+      "scope": [
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "tools/check_typescript_budgets.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "edit": [
+        {
+          "path": "tests/performance/test_typescript_verification_budgets.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_probe_observes_real_supervised_cases_and_independent_results",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_failures_leave_no_descendants_or_reusable_partial_output",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/typescript_worker.py",
+        "tests/core/test_supervise_typescript_cases.py",
+        "tests/core/test_execute_typescript_transitions.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/ts_semantic_worker.cjs",
+          "reason": "Set the number of cases that one worker thread runs."
+        },
+        {
+          "path": "tools/check_typescript_budgets.py",
+          "reason": "Expect the new batch size and count its batches."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "run-full-domain-checks-in-one-ci-job",
+        "path": "tests/performance/test_typescript_verification_budgets.py"
+      }
+    ],
+    "test_files": [
+      "tests/core/test_execute_typescript_transitions.py",
+      "tests/core/test_supervise_typescript_cases.py",
+      "tests/performance/test_typescript_verification_budgets.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/core/test_supervise_typescript_cases.py tests/core/test_execute_typescript_transitions.py"
+    ],
+    "acceptance_commands": []
+  }
+}

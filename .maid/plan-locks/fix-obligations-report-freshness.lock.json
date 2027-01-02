@@ -1,0 +1,394 @@
+{
+  "manifest_path": "manifests/fix-obligations-report-freshness.manifest.yaml",
+  "manifest_hash": "sha256-contract:2ad2f4d23ebed04a41b386dd9346a9cef5e549d69cb8c7a0bc713fdbc50bd025",
+  "test_hashes": {
+    "tests/cli/test_obligations_report_freshness.py": "sha256-pyast:v2:48ca75240d35be5af8170432dfae94118c782f8a4df41e31b34b785b2ef03643"
+  },
+  "created_at": "2026-12-21T04:59:50.802712+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:d200645a48b1437608cd9bb3b17d983b9b5fc7452d3f884f4da8b525adc38d97",
+      "prior_test_hashes": {
+        "tests/cli/test_obligations_report_freshness.py": "sha256-pyast:v2:48ca75240d35be5af8170432dfae94118c782f8a4df41e31b34b785b2ef03643"
+      },
+      "revised_at": "2026-12-21T05:00:00.345063+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-obligations-report-freshness.manifest.yaml -> manifests/fix-obligations-report-freshness.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T05:00:00.064191+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_obligations_report_freshness.py",
+        "exit_code": 1,
+        "output_tail": "        stale = _stale(capsys, report)\n    \n>       assert unchanged and stale\nE       assert (True and False)\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/cli/test_obligations_report_freshness.py:283: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[SHLVL-changed]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[SHLVL-appears]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[SHLVL-disappears]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[_-changed]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[_-appears]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[_-disappears]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[OLDPWD-changed]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[OLDPWD-appears]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_when_shell_bookkeeping_differs[OLDPWD-disappears]\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_stays_fresh_under_a_symlinked_interpreter_path\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_is_stale_when_an_interpreter_alias_is_retargeted\nFAILED tests/cli/test_obligations_report_freshness.py::test_report_is_stale_when_only_the_prefix_changes\n12 failed, 12 passed in 8.98s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations",
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations:arg=args:type=argparse.Namespace:default=None",
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations:kind=function",
+      "maid_runner/cli/commands/obligations.py:function:cmd_obligations:returns=int",
+      "tests/cli/test_obligations_report_freshness.py:test_report_ignores_variables_removed_from_test_commands",
+      "tests/cli/test_obligations_report_freshness.py:test_report_ignores_variables_removed_from_test_commands:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_ignores_variables_removed_from_test_commands:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_ignores_variables_removed_from_test_commands:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_ignores_variables_removed_from_test_commands:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_a_different_interpreter_file",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_a_different_interpreter_file:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_a_different_interpreter_file:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_a_different_interpreter_file:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_a_different_interpreter_file:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_another_environment_sharing_the_binary",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_another_environment_sharing_the_binary:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_another_environment_sharing_the_binary:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_another_environment_sharing_the_binary:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_another_environment_sharing_the_binary:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_for_another_environment_sharing_the_binary:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_a_test_visible_variable_changes",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_a_test_visible_variable_changes:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_a_test_visible_variable_changes:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_a_test_visible_variable_changes:arg=name:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_a_test_visible_variable_changes:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_a_test_visible_variable_changes:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_an_interpreter_alias_is_retargeted",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_an_interpreter_alias_is_retargeted:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_an_interpreter_alias_is_retargeted:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_an_interpreter_alias_is_retargeted:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_an_interpreter_alias_is_retargeted:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_only_the_prefix_changes",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_only_the_prefix_changes:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_only_the_prefix_changes:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_only_the_prefix_changes:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_only_the_prefix_changes:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_only_the_prefix_changes:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_the_interpreter_changes_in_place",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_the_interpreter_changes_in_place:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_the_interpreter_changes_in_place:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_the_interpreter_changes_in_place:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_the_interpreter_changes_in_place:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_validate_tool_symlinks_swap_targets",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_validate_tool_symlinks_swap_targets:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_validate_tool_symlinks_swap_targets:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_validate_tool_symlinks_swap_targets:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_is_stale_when_validate_tool_symlinks_swap_targets:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_saved_and_read_with_the_same_interpreter_is_fresh",
+      "tests/cli/test_obligations_report_freshness.py:test_report_saved_and_read_with_the_same_interpreter_is_fresh:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_saved_and_read_with_the_same_interpreter_is_fresh:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_saved_and_read_with_the_same_interpreter_is_fresh:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_interpreter_path",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_interpreter_path:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_interpreter_path:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_interpreter_path:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_interpreter_path:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_prefix_path",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_prefix_path:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_prefix_path:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_prefix_path:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_under_a_symlinked_prefix_path:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:arg=name:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:arg=project:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:arg=read_value:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:arg=saved_value:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_report_stays_fresh_when_shell_bookkeeping_differs:kind=test_function",
+      "tests/cli/test_obligations_report_freshness.py:test_shell_bookkeeping_variables_still_reach_test_commands",
+      "tests/cli/test_obligations_report_freshness.py:test_shell_bookkeeping_variables_still_reach_test_commands:arg=capsys:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_shell_bookkeeping_variables_still_reach_test_commands:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_shell_bookkeeping_variables_still_reach_test_commands:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_obligations_report_freshness.py:test_shell_bookkeeping_variables_still_reach_test_commands:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_obligations_report_freshness.py"
+      ],
+      "edit": [
+        "maid_runner/cli/commands/obligations.py"
+      ],
+      "read": [
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/runtime_evidence.py"
+      ],
+      "scope": [
+        "docs/reference/examples.rst"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_obligations_report_freshness.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_report_stays_fresh_when_shell_bookkeeping_differs",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                },
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "saved_value"
+                },
+                {
+                  "name": "read_value"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_when_a_test_visible_variable_changes",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                },
+                {
+                  "name": "name"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_ignores_variables_removed_from_test_commands",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shell_bookkeeping_variables_still_reach_test_commands",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_stays_fresh_under_a_symlinked_interpreter_path",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_when_an_interpreter_alias_is_retargeted",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_for_another_environment_sharing_the_binary",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_stays_fresh_under_a_symlinked_prefix_path",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_when_only_the_prefix_changes",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_when_the_interpreter_changes_in_place",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_for_a_different_interpreter_file",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_is_stale_when_validate_tool_symlinks_swap_targets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_report_saved_and_read_with_the_same_interpreter_is_fresh",
+              "args": [
+                {
+                  "name": "project"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "cmd_obligations",
+              "description": "Accepts a saved report when only shell bookkeeping variables or the interpreter symlink spelling differ; still rejects real environment, interpreter or tool changes. Signature unchanged.",
+              "args": [
+                {
+                  "name": "args",
+                  "type": "argparse.Namespace"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Note the excluded shell variables and the one-time invalidation of older reports."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_obligations_report_freshness.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_obligations_report_freshness.py"
+    ],
+    "acceptance_commands": []
+  }
+}

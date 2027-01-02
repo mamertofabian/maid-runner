@@ -1,0 +1,559 @@
+{
+  "manifest_path": "manifests/135-09-measure-typescript-verification-adoption.manifest.yaml",
+  "manifest_hash": "sha256-contract:69b7c1fc322e9ee4ba4ed10ca7197b4bf12040640ff8f547cf7232aff6e7f752",
+  "test_hashes": {
+    "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+    "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:e032aa5380d80ca023b467e4a6851a4c5171063445c69a7edb2564c7908724a1",
+    "tests/performance/test_typescript_adoption_captures.py": "sha256-pyast:v2:130fb667a0760a34d9609c203129f82d24640a497c0c8a5129fca9d8afe89e4a",
+    "tests/performance/test_typescript_adoption_gates.py": "sha256-pyast:v2:20add4a89e454378c290de120a8f2cc0918fb74826fb25f7077faf8c20b23bfe"
+  },
+  "created_at": "2026-12-25T08:39:54.336255+00:00",
+  "revision": 7,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:32b412302f555513153f8633d317ded3928b708168b70560340c5921b46fdeed",
+      "prior_test_hashes": {
+        "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:c060d42666111f0be814d597323f0801a14b716ab869c902715ec6b2c97e5b63",
+        "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:eee6f72f967a2f8ee376d41abd40294d7dedcd6902d06b7f3f208d186bb3b5a7"
+      },
+      "revised_at": "2026-12-25T08:42:51.231066+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/135-09-measure-typescript-verification-adoption.manifest.yaml -> manifests/135-09-measure-typescript-verification-adoption.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:7af1b0b73f71c470503c80c17f499102386d3f18925326f56a54177e716ffdec",
+      "prior_test_hashes": {
+        "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:c060d42666111f0be814d597323f0801a14b716ab869c902715ec6b2c97e5b63",
+        "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:eee6f72f967a2f8ee376d41abd40294d7dedcd6902d06b7f3f208d186bb3b5a7"
+      },
+      "revised_at": "2026-12-25T10:04:07.484980+00:00",
+      "reason": "Calibrate handoff and deep, and reject malformed values and missing reductions in a capture",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3201e373b7373cba8e4a7fcac3c454978eea8c689f9760729e976fd211f02872",
+      "prior_test_hashes": {
+        "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:c060d42666111f0be814d597323f0801a14b716ab869c902715ec6b2c97e5b63",
+        "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:3730a9ff16ab98e5f57087131f92a2da69f7879c5950ce5dfd4c1834c93dc187"
+      },
+      "revised_at": "2026-12-25T11:28:48.419779+00:00",
+      "reason": "Split the new tests into three commands that stay below the 300 second knockout limit on a busy machine",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/performance/test_typescript_verification_adoption.py:test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one",
+          "tests/performance/test_typescript_verification_adoption.py:test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one:kind=test_function"
+        ],
+        "artifacts_removed": [
+          "tests/performance/test_typescript_verification_adoption.py:test_generation_and_replay_never_count_as_exhaustive_trials:arg=monkeypatch:type=None:default=None"
+        ],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'calibration or incomplete or operator'",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'not (calibration or incomplete or operator or ordinary or graph_launch or first_supported)'",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'ordinary or graph_launch or first_supported'"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'calibration or incomplete or ordinary or operator'",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'not (calibration or incomplete or ordinary or operator)'"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:dcb9d6e24daab22b3f2384be74b217913515f4fb2d1283245f23bda80d7da656",
+      "prior_test_hashes": {
+        "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+        "tests/performance/test_typescript_verification_budgets.py": "sha256-pyast:v2:c060d42666111f0be814d597323f0801a14b716ab869c902715ec6b2c97e5b63",
+        "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:b98f117454302addc96b9fb0850c63574083ba90c100e3d4ff7fdaaa86737ecf"
+      },
+      "revised_at": "2026-12-25T12:39:41.117004+00:00",
+      "reason": "Run the new tests as three whole files, because MAID does not count selected parts, and filter traced calls in the kernel",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps",
+          "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=faults:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:kind=test_function",
+          "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons",
+          "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=fault:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:kind=test_function",
+          "tests/performance/test_typescript_adoption_captures.py:test_operator_commands_and_python_suite_stay_usable",
+          "tests/performance/test_typescript_adoption_captures.py:test_operator_commands_and_python_suite_stay_usable:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_adoption_captures.py:test_operator_commands_and_python_suite_stay_usable:kind=test_function",
+          "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools",
+          "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools:kind=test_function",
+          "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands",
+          "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:kind=test_function",
+          "tests/performance/test_typescript_adoption_gates.py:test_ordinary_gates_list_extra_work_below_fixed_limits",
+          "tests/performance/test_typescript_adoption_gates.py:test_ordinary_gates_list_extra_work_below_fixed_limits:kind=test_function"
+        ],
+        "artifacts_removed": [
+          "tests/performance/test_typescript_verification_adoption.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps",
+          "tests/performance/test_typescript_verification_adoption.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=faults:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:kind=test_function",
+          "tests/performance/test_typescript_verification_adoption.py:test_first_supported_baselines_use_matching_approvals_and_tools",
+          "tests/performance/test_typescript_verification_adoption.py:test_first_supported_baselines_use_matching_approvals_and_tools:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_first_supported_baselines_use_matching_approvals_and_tools:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_first_supported_baselines_use_matching_approvals_and_tools:kind=test_function",
+          "tests/performance/test_typescript_verification_adoption.py:test_graph_launch_counts_exclude_supervisors_and_test_commands",
+          "tests/performance/test_typescript_verification_adoption.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:kind=test_function",
+          "tests/performance/test_typescript_verification_adoption.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons",
+          "tests/performance/test_typescript_verification_adoption.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=fault:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=monkeypatch:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:kind=test_function",
+          "tests/performance/test_typescript_verification_adoption.py:test_operator_commands_and_python_suite_stay_usable",
+          "tests/performance/test_typescript_verification_adoption.py:test_operator_commands_and_python_suite_stay_usable:arg=tmp_path:type=None:default=None",
+          "tests/performance/test_typescript_verification_adoption.py:test_operator_commands_and_python_suite_stay_usable:kind=test_function",
+          "tests/performance/test_typescript_verification_adoption.py:test_ordinary_gates_list_extra_work_below_fixed_limits",
+          "tests/performance/test_typescript_verification_adoption.py:test_ordinary_gates_list_extra_work_below_fixed_limits:kind=test_function"
+        ],
+        "files_added": [
+          "create:tests/performance/test_typescript_adoption_captures.py",
+          "create:tests/performance/test_typescript_adoption_gates.py"
+        ],
+        "files_removed": [
+          "read:tests/performance/test_typescript_verification_budgets.py"
+        ],
+        "validate_commands_added": [
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_captures.py",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_gates.py",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'calibration or incomplete or operator'",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'not (calibration or incomplete or operator or ordinary or graph_launch or first_supported)'",
+          "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py -k 'ordinary or graph_launch or first_supported'"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8c2aef136d7718ce30b130192e6b46b26474ceaf0ce6888a1bb444307ee15ca0",
+      "prior_test_hashes": {
+        "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+        "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:acc688861d74999a8d6f9e2f5b44aef89e860c9bf32194befdc262204f9e10c3",
+        "tests/performance/test_typescript_adoption_captures.py": "sha256-pyast:v2:585445e98a7c9d337806dc9d915512659d348059743bc2822f4e9ca7e6023ede",
+        "tests/performance/test_typescript_adoption_gates.py": "sha256-pyast:v2:20add4a89e454378c290de120a8f2cc0918fb74826fb25f7077faf8c20b23bfe"
+      },
+      "revised_at": "2026-12-25T12:56:49.659615+00:00",
+      "reason": "Require that both runners ran equal cases before a comparison",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:69b7c1fc322e9ee4ba4ed10ca7197b4bf12040640ff8f547cf7232aff6e7f752",
+      "prior_test_hashes": {
+        "tests/performance/test_python_verification_baseline.py": "sha256-pyast:v2:0e389f5613d9a9f40e73263b1a32c3da82d602b5628d4549c23b693293e5fc51",
+        "tests/performance/test_typescript_verification_adoption.py": "sha256-pyast:v2:dd2d5798e37ea34e550f3ad5d2c3371e5067dcd79a7278c281ea8cc7ffa242e6",
+        "tests/performance/test_typescript_adoption_captures.py": "sha256-pyast:v2:130fb667a0760a34d9609c203129f82d24640a497c0c8a5129fca9d8afe89e4a",
+        "tests/performance/test_typescript_adoption_gates.py": "sha256-pyast:v2:20add4a89e454378c290de120a8f2cc0918fb74826fb25f7077faf8c20b23bfe"
+      },
+      "revised_at": "2026-12-25T13:02:56.485739+00:00",
+      "reason": "Correct the fault case for unequal draws",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-25T13:06:34.535113+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py",
+        "exit_code": 1,
+        "output_tail": "    ):\n        _live(kit=True)\n        code, report, _ = _smoke(\"kit\", \"mixed\", \"boundary\", \"freshness\")\n>       assert code == 0, report[\"failures\"]\nE       AssertionError: ['invalid-invocation']\nE       assert 2 == 0\n\ntests/performance/test_typescript_verification_adoption.py:476: AssertionError\n=========================== short test summary info ============================\nFAILED tests/performance/test_typescript_verification_adoption.py::test_generation_and_replay_never_count_as_exhaustive_trials\nFAILED tests/performance/test_typescript_verification_adoption.py::test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one\nFAILED tests/performance/test_typescript_verification_adoption.py::test_normal_and_mutating_targets_compare_native_post_state_and_results\nFAILED tests/performance/test_typescript_verification_adoption.py::test_typescript_smoke_runs_a_real_native_and_supervised_comparison\nFAILED tests/performance/test_typescript_verification_adoption.py::test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries\n5 failed in 0.86s\n\n   Building maid-runner @ file:///home/mamertofabian/orca/workspaces/maid-runner/typescript-semantic-verification\n      Built maid-runner @ file:///home/mamertofabian/orca/workspaces/maid-runner/typescript-semantic-verification\nUninstalled 1 package in 2ms\nInstalled 1 package in 0.72ms",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_captures.py",
+        "exit_code": 1,
+        "output_tail": "\ntests/performance/test_typescript_adoption_captures.py:177: AssertionError\n=========================== short test summary info ============================\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[changed-result+crashed-run]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[lost-line+lost-exchange]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[open-launch+lost-case]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[changed-probe+invalid-value]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[none]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[swapped-cases+skipped-id]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[unchanged+other-draw]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[lost-reduction]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[unchanged+lost-end]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps[other-reply+changed-judgement]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons[wrong-counts]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons[wrong-verdict]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_operator_commands_and_python_suite_stay_usable\nFAILED tests/performance/test_typescript_adoption_captures.py::test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons[native-build]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons[cut-trace]\nFAILED tests/performance/test_typescript_adoption_captures.py::test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons[launch]\n16 failed in 0.88s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_gates.py",
+        "exit_code": 1,
+        "output_tail": "[gw1] linux -- Python 3.12.16 /home/mamertofabian/orca/workspaces/maid-runner/typescript-semantic-verification/.venv/bin/python\n\ntmp_path = PosixPath('/tmp/pytest-of-mamertofabian/pytest-9832/popen-gw1/test_graph_launch_counts_exclu0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff9b761ac0>\n\n    def test_graph_launch_counts_exclude_supervisors_and_test_commands(\n        tmp_path, monkeypatch\n    ):\n        _live()\n        code, report, _ = _smoke(\"graph\", \"consumers\")\n>       assert code == 0, report[\"failures\"]\nE       AssertionError: ['invalid-invocation']\nE       assert 2 == 0\n\ntests/performance/test_typescript_adoption_gates.py:155: AssertionError\n=========================== short test summary info ============================\nFAILED tests/performance/test_typescript_adoption_gates.py::test_first_supported_baselines_use_matching_approvals_and_tools\nFAILED tests/performance/test_typescript_adoption_gates.py::test_ordinary_gates_list_extra_work_below_fixed_limits\nFAILED tests/performance/test_typescript_adoption_gates.py::test_graph_launch_counts_exclude_supervisors_and_test_commands\n3 failed in 0.96s",
+        "classification": "red"
+      },
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_python_verification_baseline.py",
+        "exit_code": 0,
+        "output_tail": "bringing up nodes...\nbringing up nodes...\n\n................                                                         [100%]\n16 passed in 212.51s (0:03:32)",
+        "classification": "not_red"
+      }
+    ],
+    "sibling_dirty_paths": []
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps",
+      "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=faults:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps:kind=test_function",
+      "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons",
+      "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=fault:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons:kind=test_function",
+      "tests/performance/test_typescript_adoption_captures.py:test_operator_commands_and_python_suite_stay_usable",
+      "tests/performance/test_typescript_adoption_captures.py:test_operator_commands_and_python_suite_stay_usable:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_adoption_captures.py:test_operator_commands_and_python_suite_stay_usable:kind=test_function",
+      "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools",
+      "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_adoption_gates.py:test_first_supported_baselines_use_matching_approvals_and_tools:kind=test_function",
+      "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands",
+      "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_adoption_gates.py:test_graph_launch_counts_exclude_supervisors_and_test_commands:kind=test_function",
+      "tests/performance/test_typescript_adoption_gates.py:test_ordinary_gates_list_extra_work_below_fixed_limits",
+      "tests/performance/test_typescript_adoption_gates.py:test_ordinary_gates_list_extra_work_below_fixed_limits:kind=test_function",
+      "tests/performance/test_typescript_verification_adoption.py:test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one",
+      "tests/performance/test_typescript_verification_adoption.py:test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_verification_adoption.py:test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one:kind=test_function",
+      "tests/performance/test_typescript_verification_adoption.py:test_generation_and_replay_never_count_as_exhaustive_trials",
+      "tests/performance/test_typescript_verification_adoption.py:test_generation_and_replay_never_count_as_exhaustive_trials:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_adoption.py:test_generation_and_replay_never_count_as_exhaustive_trials:kind=test_function",
+      "tests/performance/test_typescript_verification_adoption.py:test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries",
+      "tests/performance/test_typescript_verification_adoption.py:test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_adoption.py:test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries:kind=test_function",
+      "tests/performance/test_typescript_verification_adoption.py:test_normal_and_mutating_targets_compare_native_post_state_and_results",
+      "tests/performance/test_typescript_verification_adoption.py:test_normal_and_mutating_targets_compare_native_post_state_and_results:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_typescript_verification_adoption.py:test_normal_and_mutating_targets_compare_native_post_state_and_results:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_adoption.py:test_normal_and_mutating_targets_compare_native_post_state_and_results:kind=test_function",
+      "tests/performance/test_typescript_verification_adoption.py:test_typescript_smoke_runs_a_real_native_and_supervised_comparison",
+      "tests/performance/test_typescript_verification_adoption.py:test_typescript_smoke_runs_a_real_native_and_supervised_comparison:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_typescript_verification_adoption.py:test_typescript_smoke_runs_a_real_native_and_supervised_comparison:kind=test_function",
+      "tools/measure_semantic_adoption.py:function:main",
+      "tools/measure_semantic_adoption.py:function:main:arg=argv:type=Sequence[str] | None:default=None",
+      "tools/measure_semantic_adoption.py:function:main:kind=function",
+      "tools/measure_semantic_adoption.py:function:main:returns=int",
+      "tools/typescript_adoption.py:function:typescript_baselines",
+      "tools/typescript_adoption.py:function:typescript_baselines:kind=function",
+      "tools/typescript_adoption.py:function:typescript_baselines:returns=dict[str, str]"
+    ],
+    "files": {
+      "create": [
+        "tests/performance/test_typescript_adoption_captures.py",
+        "tests/performance/test_typescript_adoption_gates.py",
+        "tests/performance/test_typescript_verification_adoption.py",
+        "tools/typescript_adoption.py"
+      ],
+      "edit": [
+        "tools/measure_semantic_adoption.py"
+      ],
+      "read": [
+        "docs/agent-retry-protocol.md",
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/verify_profiles.py",
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "package-lock.json",
+        "package.json",
+        "pyproject.toml",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/performance/test_python_verification_baseline.py",
+        "tools/check_semantic_installation.py",
+        "tools/check_typescript_budgets.py",
+        "tools/semantic_parity.py",
+        "tools/sveltekit_pricing.py",
+        "uv.lock"
+      ],
+      "scope": [
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tools/typescript_adoption.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "typescript_baselines",
+              "returns": "dict[str, str]"
+            }
+          ]
+        },
+        {
+          "path": "tests/performance/test_typescript_verification_adoption.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_typescript_smoke_runs_a_real_native_and_supervised_comparison",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_generation_and_replay_never_count_as_exhaustive_trials",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_an_exhaustive_check_cannot_stand_in_for_a_sampled_one",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_normal_and_mutating_targets_compare_native_post_state_and_results",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mixed_and_kit_controls_preserve_expected_owner_and_fallback_boundaries",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "tests/performance/test_typescript_adoption_captures.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_calibration_preserves_submitted_and_judged_prefixes_and_rejects_gaps",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "faults"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_incomplete_or_non_equivalent_runs_block_publication_of_comparisons",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "fault"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_operator_commands_and_python_suite_stay_usable",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "tests/performance/test_typescript_adoption_gates.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_first_supported_baselines_use_matching_approvals_and_tools",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_graph_launch_counts_exclude_supervisors_and_test_commands",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_ordinary_gates_list_extra_work_below_fixed_limits"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tools/measure_semantic_adoption.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "main",
+              "args": [
+                {
+                  "name": "argv",
+                  "type": "Sequence[str] | None",
+                  "default": "None"
+                }
+              ],
+              "returns": "int"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml",
+        "tools/check_typescript_budgets.py",
+        "tools/check_semantic_installation.py",
+        "tools/semantic_parity.py",
+        "tools/sveltekit_pricing.py",
+        "docs/reference/examples.rst",
+        "docs/agent-retry-protocol.md",
+        "pyproject.toml",
+        "uv.lock",
+        "package.json",
+        "package-lock.json",
+        "tests/fixtures/sveltekit-pricing/package.json",
+        "tests/fixtures/sveltekit-pricing/package-lock.json",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_program.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/ts_compiler_resolver.py",
+        "maid_runner/core/generated_evidence.py",
+        "maid_runner/core/typescript_worker.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_counterexamples.py",
+        "maid_runner/core/semantic_invocation.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/ts_semantic_worker.cjs",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/typescript_replay.py",
+        "maid_runner/core/typescript_impact_resolution.py",
+        "maid_runner/core/contract_impact.py",
+        "maid_runner/core/verify_profiles.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/cli/commands/assess.py",
+        "maid_runner/cli/commands/replay.py",
+        "tests/performance/test_python_verification_baseline.py"
+      ],
+      "scope": [
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Publish setup, baseline mapping, measurement commands, supported interpretations and regression recovery guidance."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/performance/test_python_verification_baseline.py",
+      "tests/performance/test_typescript_adoption_captures.py",
+      "tests/performance/test_typescript_adoption_gates.py",
+      "tests/performance/test_typescript_verification_adoption.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_verification_adoption.py",
+      "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_captures.py",
+      "uv run python -m pytest -q -n 4 --dist load tests/performance/test_typescript_adoption_gates.py",
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_python_verification_baseline.py"
+    ],
+    "acceptance_commands": [
+      "uv run python -m tools.measure_semantic_adoption --suite typescript --repeat 3"
+    ]
+  }
+}

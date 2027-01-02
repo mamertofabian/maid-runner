@@ -1,0 +1,713 @@
+{
+  "manifest_path": "manifests/127-02-execute-isolated-state-transitions.manifest.yaml",
+  "manifest_hash": "sha256-contract:b3cc601f3f020dce9b9e69f6d2d43e7f05fde60b849baedfd2ed6731efa59762",
+  "test_hashes": {
+    "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+    "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:5718cf2fc93efb499d07c047ba99c23956360d3daf894682ec270264e1a62aa0"
+  },
+  "created_at": "2026-12-20T04:11:13.260251+00:00",
+  "revision": 6,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:8fb72e71b3ce894fd2565c867b8963f4a57606164a3863682bb391bfeddd7fed",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:3065db3c80fb6f653ac10269f9ce48320c8d6e171b7f89fcc2a61c8ba5cc2d5b"
+      },
+      "revised_at": "2026-12-20T04:11:13.999756+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/127-02-execute-isolated-state-transitions.manifest.yaml -> manifests/127-02-execute-isolated-state-transitions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3c53c32ecc3ae962cb5f05151f7fe3eaf08ef71c725856e2e9ffa62f8fc7939a",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:3065db3c80fb6f653ac10269f9ce48320c8d6e171b7f89fcc2a61c8ba5cc2d5b"
+      },
+      "revised_at": "2026-12-20T04:20:52.349476+00:00",
+      "reason": "Include both discovered behavioral pins in the command for the shared fixture (E230).",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py tests/core/test_declare_state_transition_contracts.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a1415d45f929673bb8e4739ced40358894a43b2dac6ba95051022b93228ad848",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:3065db3c80fb6f653ac10269f9ce48320c8d6e171b7f89fcc2a61c8ba5cc2d5b"
+      },
+      "revised_at": "2026-12-20T04:23:34.591951+00:00",
+      "reason": "Reject storage and metadata descriptors before use and retain affected names in declaration order.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields",
+          "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields:kind=attribute",
+          "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields:of=TransitionProperty",
+          "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields:type=tuple[str, ...]"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b3cc601f3f020dce9b9e69f6d2d43e7f05fde60b849baedfd2ed6731efa59762",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:b6b98513eb1cacdb322e6c0aa11860fed021e2af6f2309d1f83764d0ba98cb6e"
+      },
+      "revised_at": "2026-12-20T04:27:36.373597+00:00",
+      "reason": "Require passive witness validation to report overflow as invalid evidence.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b3cc601f3f020dce9b9e69f6d2d43e7f05fde60b849baedfd2ed6731efa59762",
+      "prior_test_hashes": {
+        "tests/core/test_declare_state_transition_contracts.py": "sha256-pyast:v2:d5f49421472da877c47961740592f7a376818daf92a4d3adb2faccceeb5947ae",
+        "tests/core/test_execute_isolated_state_transitions.py": "sha256-pyast:v2:b2db716a1b253520c1b0b3c8a3daae24d34ae23a45af6dc279499de1fede9698"
+      },
+      "revised_at": "2026-12-20T04:31:02.905198+00:00",
+      "reason": "Validate the real transition call signature without invoking deferred annotations or trusting __signature__.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T04:31:15.111416+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py tests/core/test_declare_state_transition_contracts.py",
+        "exit_code": 1,
+        "output_tail": "        path.write_text(\n            source.replace(\"amount:int\", \"amount:int=1\")\n            + \"\"\"\n    import inspect\n    withdraw.__signature__=inspect.signature(lambda account,amount:None)\n    \"\"\"\n        )\n>       assert (\n            run_transition_check(tmp_path, \"bank.py\", plan, 6, 65536).status\n            == \"unsupported\"\n        )\nE       AssertionError: assert 'satisfied' == 'unsupported'\nE         \nE         - unsupported\nE         + satisfied\n\ntests/core/test_execute_isolated_state_transitions.py:223: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_execute_isolated_state_transitions.py::test_unsafe_runtime_shapes_are_rejected_without_side_effects\n1 failed, 27 passed in 11.83s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.candidates",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.candidates:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.candidates:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.candidates:type=int",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.checked",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.checked:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.checked:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.checked:type=int",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.complete",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.complete:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.complete:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.complete:type=bool",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.contract_digest",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.contract_digest:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.contract_digest:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.contract_digest:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.diagnostic",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.diagnostic:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.diagnostic:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.diagnostic:type=str | None",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.eligible",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.eligible:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.eligible:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.eligible:type=int",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.excluded",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.excluded:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.excluded:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.excluded:type=int",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.file_path",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.file_path:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.file_path:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.file_path:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.function_name",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.function_name:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.function_name:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.function_name:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.passed",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.passed:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.passed:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.passed:type=int",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.properties",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.properties:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.properties:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.properties:type=tuple[TransitionProperty, ...]",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.source_digest",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.source_digest:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.source_digest:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.source_digest:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.status",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.status:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.status:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.status:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.violating",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.violating:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.violating:of=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:attribute:TransitionEvidence.violating:type=int",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.arguments",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.arguments:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.arguments:of=TransitionObservation",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.arguments:type=tuple[int | bool, ...]",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.failed_ids",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.failed_ids:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.failed_ids:of=TransitionObservation",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.failed_ids:type=tuple[str, ...]",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.final",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.final:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.final:of=TransitionObservation",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.final:type=tuple[int | bool | None, ...]",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.initial",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.initial:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.initial:of=TransitionObservation",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.initial:type=tuple[int | bool, ...]",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.reason",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.reason:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.reason:of=TransitionObservation",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.reason:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.result",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.result:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.result:of=TransitionObservation",
+      "maid_runner/core/transition_execution.py:attribute:TransitionObservation.result:type=int | bool | None",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields:of=TransitionProperty",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.affected_fields:type=tuple[str, ...]",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.first_failure",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.first_failure:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.first_failure:of=TransitionProperty",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.first_failure:type=TransitionObservation | None",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.property_id",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.property_id:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.property_id:of=TransitionProperty",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.property_id:type=str",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.violations",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.violations:kind=attribute",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.violations:of=TransitionProperty",
+      "maid_runner/core/transition_execution.py:attribute:TransitionProperty.violations:type=int",
+      "maid_runner/core/transition_execution.py:class:TransitionEvidence",
+      "maid_runner/core/transition_execution.py:class:TransitionEvidence:kind=class",
+      "maid_runner/core/transition_execution.py:class:TransitionObservation",
+      "maid_runner/core/transition_execution.py:class:TransitionObservation:kind=class",
+      "maid_runner/core/transition_execution.py:class:TransitionProperty",
+      "maid_runner/core/transition_execution.py:class:TransitionProperty:kind=class",
+      "maid_runner/core/transition_execution.py:function:run_transition_case",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=arguments:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=file_path:type=str:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=initial:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=project_root:type=Path:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:kind=function",
+      "maid_runner/core/transition_execution.py:function:run_transition_case:returns=TransitionObservation",
+      "maid_runner/core/transition_execution.py:function:run_transition_check",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:arg=project_root:type=Path:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:kind=function",
+      "maid_runner/core/transition_execution.py:function:run_transition_check:returns=TransitionEvidence",
+      "maid_runner/core/transition_execution.py:function:validate_transition_evidence",
+      "maid_runner/core/transition_execution.py:function:validate_transition_evidence:arg=evidence:type=TransitionEvidence:default=None",
+      "maid_runner/core/transition_execution.py:function:validate_transition_evidence:arg=plan:type=PreparedTransition:default=None",
+      "maid_runner/core/transition_execution.py:function:validate_transition_evidence:kind=function",
+      "maid_runner/core/transition_execution.py:function:validate_transition_evidence:returns=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_both_shapes_enumerate_exact_counts_and_filter_before_invocation",
+      "tests/core/test_execute_isolated_state_transitions.py:test_both_shapes_enumerate_exact_counts_and_filter_before_invocation:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_both_shapes_enumerate_exact_counts_and_filter_before_invocation:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_deleting_requires_only_field_blocks_both_fixture_shapes",
+      "tests/core/test_execute_isolated_state_transitions.py:test_deleting_requires_only_field_blocks_both_fixture_shapes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_deleting_requires_only_field_blocks_both_fixture_shapes:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_exact_withdrawal_reaches_zero_and_excluded_amounts_never_execute",
+      "tests/core/test_execute_isolated_state_transitions.py:test_exact_withdrawal_reaches_zero_and_excluded_amounts_never_execute:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_exact_withdrawal_reaches_zero_and_excluded_amounts_never_execute:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_exceptions_wrong_scalar_types_and_overflow_are_distinguished",
+      "tests/core/test_execute_isolated_state_transitions.py:test_exceptions_wrong_scalar_types_and_overflow_are_distinguished:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_exceptions_wrong_scalar_types_and_overflow_are_distinguished:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_independent_return_and_debit_rules_identify_only_the_fault",
+      "tests/core/test_execute_isolated_state_transitions.py:test_independent_return_and_debit_rules_identify_only_the_fault:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_independent_return_and_debit_rules_identify_only_the_fault:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_invalid_prestate_and_empty_domains_never_satisfy",
+      "tests/core/test_execute_isolated_state_transitions.py:test_invalid_prestate_and_empty_domains_never_satisfy:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_invalid_prestate_and_empty_domains_never_satisfy:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_missing_currency_and_wrong_debit_survive_passive_validation_together",
+      "tests/core/test_execute_isolated_state_transitions.py:test_missing_currency_and_wrong_debit_survive_passive_validation_together:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_missing_currency_and_wrong_debit_survive_passive_validation_together:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_multiple_failed_rules_count_one_violating_tuple",
+      "tests/core/test_execute_isolated_state_transitions.py:test_multiple_failed_rules_count_one_violating_tuple:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_multiple_failed_rules_count_one_violating_tuple:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_owner_mutation_and_currency_deletion_name_the_affected_rule",
+      "tests/core/test_execute_isolated_state_transitions.py:test_owner_mutation_and_currency_deletion_name_the_affected_rule:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_owner_mutation_and_currency_deletion_name_the_affected_rule:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_passive_validator_rejects_bad_snapshots_counts_and_witness_order",
+      "tests/core/test_execute_isolated_state_transitions.py:test_passive_validator_rejects_bad_snapshots_counts_and_witness_order:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_passive_validator_rejects_bad_snapshots_counts_and_witness_order:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_reverse_case_order_and_repeat_calls_do_not_share_state",
+      "tests/core/test_execute_isolated_state_transitions.py:test_reverse_case_order_and_repeat_calls_do_not_share_state:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_reverse_case_order_and_repeat_calls_do_not_share_state:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_single_case_revalidates_initial_inputs_and_calls_once",
+      "tests/core/test_execute_isolated_state_transitions.py:test_single_case_revalidates_initial_inputs_and_calls_once:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_single_case_revalidates_initial_inputs_and_calls_once:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_timeout_output_and_protocol_failures_leave_no_green_evidence",
+      "tests/core/test_execute_isolated_state_transitions.py:test_timeout_output_and_protocol_failures_leave_no_green_evidence:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_timeout_output_and_protocol_failures_leave_no_green_evidence:kind=test_function",
+      "tests/core/test_execute_isolated_state_transitions.py:test_unsafe_runtime_shapes_are_rejected_without_side_effects",
+      "tests/core/test_execute_isolated_state_transitions.py:test_unsafe_runtime_shapes_are_rejected_without_side_effects:arg=tmp_path:type=None:default=None",
+      "tests/core/test_execute_isolated_state_transitions.py:test_unsafe_runtime_shapes_are_rejected_without_side_effects:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/transition_execution.py",
+        "tests/core/test_execute_isolated_state_transitions.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/types.py",
+        "manifests/drafts/127-00-state-transition-contracts.epic.yaml",
+        "tests/core/test_declare_state_transition_contracts.py"
+      ],
+      "scope": [
+        "maid_runner/core/semantic_execution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/transition_execution.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TransitionObservation"
+            },
+            {
+              "kind": "attribute",
+              "name": "initial",
+              "of": "TransitionObservation",
+              "type": "tuple[int | bool, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "arguments",
+              "of": "TransitionObservation",
+              "type": "tuple[int | bool, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "final",
+              "of": "TransitionObservation",
+              "type": "tuple[int | bool | None, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "result",
+              "of": "TransitionObservation",
+              "type": "int | bool | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "TransitionObservation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "failed_ids",
+              "of": "TransitionObservation",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "TransitionProperty"
+            },
+            {
+              "kind": "attribute",
+              "name": "property_id",
+              "of": "TransitionProperty",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "violations",
+              "of": "TransitionProperty",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "first_failure",
+              "of": "TransitionProperty",
+              "type": "TransitionObservation | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "affected_fields",
+              "of": "TransitionProperty",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "class",
+              "name": "TransitionEvidence"
+            },
+            {
+              "kind": "attribute",
+              "name": "file_path",
+              "of": "TransitionEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "function_name",
+              "of": "TransitionEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract_digest",
+              "of": "TransitionEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "source_digest",
+              "of": "TransitionEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "candidates",
+              "of": "TransitionEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "eligible",
+              "of": "TransitionEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "excluded",
+              "of": "TransitionEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "checked",
+              "of": "TransitionEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "TransitionEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "violating",
+              "of": "TransitionEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "complete",
+              "of": "TransitionEvidence",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "TransitionEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "diagnostic",
+              "of": "TransitionEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "properties",
+              "of": "TransitionEvidence",
+              "type": "tuple[TransitionProperty, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "run_transition_check",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TransitionEvidence"
+            },
+            {
+              "kind": "function",
+              "name": "run_transition_case",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "initial",
+                  "type": "tuple[int | bool, ...]"
+                },
+                {
+                  "name": "arguments",
+                  "type": "tuple[int | bool, ...]"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "TransitionObservation"
+            },
+            {
+              "kind": "function",
+              "name": "validate_transition_evidence",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedTransition"
+                },
+                {
+                  "name": "evidence",
+                  "type": "TransitionEvidence"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_execute_isolated_state_transitions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_both_shapes_enumerate_exact_counts_and_filter_before_invocation",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_exact_withdrawal_reaches_zero_and_excluded_amounts_never_execute",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_independent_return_and_debit_rules_identify_only_the_fault",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_owner_mutation_and_currency_deletion_name_the_affected_rule",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_multiple_failed_rules_count_one_violating_tuple",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reverse_case_order_and_repeat_calls_do_not_share_state",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsafe_runtime_shapes_are_rejected_without_side_effects",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_prestate_and_empty_domains_never_satisfy",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_exceptions_wrong_scalar_types_and_overflow_are_distinguished",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_timeout_output_and_protocol_failures_leave_no_green_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passive_validator_rejects_bad_snapshots_counts_and_witness_order",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_single_case_revalidates_initial_inputs_and_calls_once",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_deleting_requires_only_field_blocks_both_fixture_shapes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_currency_and_wrong_debit_survive_passive_validation_together",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_declare_state_transition_contracts.py",
+        "manifests/drafts/127-00-state-transition-contracts.epic.yaml",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/_test_command_execution.py",
+        "maid_runner/core/runtime_evidence.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "reason": "Share validated descriptors, target loading and process supervision with a distinct transition worker mode."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_state_transition_contracts.py",
+      "tests/core/test_execute_isolated_state_transitions.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_execute_isolated_state_transitions.py tests/core/test_declare_state_transition_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

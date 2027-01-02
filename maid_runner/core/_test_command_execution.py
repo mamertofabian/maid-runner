@@ -31,7 +31,15 @@ import time
 
 status_path = sys.argv[1]
 command = sys.argv[2:]
+budget = None
+if sys.flags.isolated and command[0] == '--bounded-output':
+    budget = int(command[1])
+    command = command[2:]
 child = None
+if hasattr(signal, 'SIGCHLD'):
+    # An ignored SIGCHLD survives exec. The kernel would then reap children by
+    # itself, and their exit codes would read as 0.
+    signal.signal(signal.SIGCHLD, signal.SIG_DFL)
 
 def direct_children(parent):
     task_root = '/proc/' + str(parent) + '/task'
@@ -72,7 +80,56 @@ def direct_children(parent):
             children.add(child)
     return children
 
+def has_children():
+    try:
+        os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    except ChildProcessError:
+        return False
+    return True
+
+def scanned_descendants():
+    # Kernels without CONFIG_PROC_CHILDREN have no per-task children files.
+    # Every orphan is adopted by this subreaper, so the kernel's own answer
+    # that it has no child proves that no descendant remains. Nothing else
+    # can reap a direct child while this single thread scans.
+    if not has_children():
+        return set()
+    children = {}
+    try:
+        entries = os.listdir('/proc')
+    except OSError as exc:
+        raise RuntimeError('could not prove descendant ownership') from exc
+    for entry in entries:
+        if not entry.isdigit():
+            continue
+        try:
+            with open('/proc/' + entry + '/stat', 'rb') as stream:
+                payload = stream.read()
+        except OSError:
+            # It exited, or belongs to another user. A hidden descendant
+            # cannot pass as clean: it stays a child in the check above.
+            continue
+        try:
+            parent = int(payload[payload.rindex(b')') + 1:].split()[1])
+        except (ValueError, IndexError) as exc:
+            raise RuntimeError('could not prove descendant ownership') from exc
+        children.setdefault(parent, set()).add(int(entry))
+    found = set()
+    pending = [os.getpid()]
+    while pending:
+        direct = children.get(pending.pop(), set()) - found
+        found.update(direct)
+        pending.extend(direct)
+    if not found:
+        raise RuntimeError('could not find a surviving descendant')
+    return found
+
+own_task = '/proc/' + str(os.getpid()) + '/task/' + str(os.getpid())
+per_task_children = os.path.exists(own_task + '/children')
+
 def descendants(parent):
+    if not per_task_children:
+        return scanned_descendants()
     found = set()
     pending = [parent]
     while pending:
@@ -135,11 +192,39 @@ def cleanup():
         raise RuntimeError('could not prove descendant cleanup')
     reap()
 
+def stop_target():
+    # The target leads its own session and is known without any listing.
+    if child is None or child.returncode is not None:
+        return
+    try:
+        os.killpg(child.pid, signal.SIGKILL)
+    except (OSError, ProcessLookupError):
+        pass
+    deadline = time.monotonic() + 1.0
+    while time.monotonic() < deadline:
+        try:
+            if os.waitpid(child.pid, os.WNOHANG)[0]:
+                return
+        except ChildProcessError:
+            return
+        time.sleep(0.01)
+
+def finish():
+    # A child that cannot be found or stopped must not look like a clean exit.
+    try:
+        cleanup()
+    except Exception as exc:
+        stop_target()
+        with open(status_path, 'w', encoding='utf-8') as stream:
+            json.dump({'error': 'could not prove descendant cleanup: ' + str(exc)}, stream)
+        sys.exit(0)
+
 def terminate(_signum, _frame):
     try:
         cleanup()
         payload = {'returncode': -1}
     except Exception as exc:
+        stop_target()
         payload = {'error': 'could not prove descendant cleanup: ' + str(exc)}
     with open(status_path, 'w', encoding='utf-8') as stream:
         json.dump(payload, stream)
@@ -166,8 +251,8 @@ try:
     creation = {'start_new_session': True} if os.name != 'nt' else {
         'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP
     }
-    stdout_file = tempfile.TemporaryFile()
-    stderr_file = tempfile.TemporaryFile()
+    stdout_file = subprocess.PIPE if budget is not None else tempfile.TemporaryFile()
+    stderr_file = subprocess.STDOUT if budget is not None else tempfile.TemporaryFile()
     child = subprocess.Popen(
         command,
         stdout=stdout_file,
@@ -179,12 +264,34 @@ except Exception as exc:
         json.dump({'error': str(exc)}, stream)
     sys.exit(0)
 
-returncode = child.wait()
-cleanup()
-stdout_file.seek(0)
-stderr_file.seek(0)
-sys.stdout.buffer.write(stdout_file.read())
-sys.stderr.buffer.write(stderr_file.read())
+if budget is not None:
+    # Consume both streams without buffering target output. The caller
+    # receives only a fixed status and an independent evidence file.
+    import select
+    returncode = None
+    while True:
+        ready, _, _ = select.select([child.stdout], [], [], 0.05)
+        if not ready:
+            if child.poll() is not None:
+                break
+            continue
+        chunk = child.stdout.read1(65536)
+        if not chunk:
+            break
+        budget -= len(chunk)
+        if budget < 0:
+            returncode = -3
+            break
+    if returncode is None:
+        returncode = child.wait()
+    finish()
+else:
+    returncode = child.wait()
+    finish()
+    stdout_file.seek(0)
+    stderr_file.seek(0)
+    sys.stdout.buffer.write(stdout_file.read())
+    sys.stderr.buffer.write(stderr_file.read())
 with open(status_path, 'w', encoding='utf-8') as stream:
     json.dump({'returncode': returncode}, stream)
 sys.exit(0)
@@ -479,6 +586,7 @@ def _run_test_command(
     environment_overrides: Mapping[str, str] | None = None,
     environment_removals: Sequence[str] = (),
     require_descendant_ownership: bool = False,
+    output_limit_bytes: int | None = None,
 ) -> TestRunResult:
     env = _test_command_environment()
     for name in environment_removals:
@@ -497,7 +605,7 @@ def _run_test_command(
             start=start,
         )
     if not _descendant_ownership_supported():
-        if require_descendant_ownership:
+        if require_descendant_ownership or output_limit_bytes is not None:
             return TestRunResult(
                 manifest_slug=manifest_slug,
                 command=command,
@@ -532,9 +640,15 @@ def _run_test_command(
             creation["start_new_session"] = True
         supervised_command = (
             sys.executable,
+            *(("-I", "-B") if output_limit_bytes is not None else ()),
             "-c",
             _COMMAND_SUPERVISOR_SOURCE,
             status_path,
+            *(
+                ("--bounded-output", str(output_limit_bytes))
+                if output_limit_bytes is not None
+                else ()
+            ),
             *command,
         )
         proc = subprocess.Popen(

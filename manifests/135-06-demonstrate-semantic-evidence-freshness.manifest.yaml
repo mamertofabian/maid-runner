@@ -1,0 +1,173 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Make stale evidence and independent revalidation visible in a reproducible retry workflow
+type: feature
+created: '2026-12-24T00:50:15Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: high
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - integration
+description: |
+  Covers the cache and freshness part of parent 135-04 after 135-03 and
+  135-04. Add a short runnable decision exercise to the retry protocol.
+  Use the shared, small mixed fixture, a TS graph fixture under the 133
+  profile and an existing Python imports fixture. Work in disposable
+  projects with realistic locks. Keep syntax, report versions, cache
+  implementation and repair permissions unchanged.
+
+  Execute the published steps in tests. Establish a passing live control,
+  warm ordinary command and evidence caches, save a view outside the tree
+  and confirm passive inspection. Independently vary a same-length source
+  with restored timestamps, a test pin, a compiler option or package
+  boundary, installed compiler bytes and an imported dependency. Include
+  a new shadow candidate and a removed edge. Ensure the changed variable
+  is the only relevant difference, including for gitignored inputs that
+  affect resolution. Recheck after restoring the exact inputs. Compare
+  with a fresh run. Observe command launches, owner attribution and
+  verdicts, without assuming semantic evidence has a persistent cache.
+
+  For changed program identity require a new check, conservative widening
+  or a blocking diagnostic as appropriate. No stale property pass. Pin
+  mismatch must block the relevant approval gate. Do not require stale
+  reports to authorize replay. An approved witness may be replayed after
+  a permitted source repair only under existing reproduction, identity
+  and freshness rules. Check selective disclosure, changed failure,
+  redaction, replacement and clearing. The no-longer-current view must
+  not certify a live result. Opening the view must not start Node,
+  Vitest or the application. Unsupported capability cannot disappear
+  behind a skipped or successful command.
+
+  Repeat Git selection through the supported graph fixture. Distinguish
+  a warm unchanged final comparison from a new verification invocation.
+  Require live discovery for a new invocation, a changed consumer verdict
+  despite warm evidence and conservative fallback on uncertainty. Keep
+  the historical v11 label and independent coverage and knockout controls.
+  Preserve Python import, worker-preload and inventory regressions.
+
+  Red begins with the missing executable retry exercise. Ensure that
+  the live scenarios exercise existing public CLI gates and report
+  actual failure stages. Run the regression pins as separate controls.
+  If a new production defect emerges, retain a focused reproducer and
+  return to MAID planning for the exact affected surfaces. Do not edit
+  unrelated cache code or downgrade a failing case to a warning.
+temptations:
+- risk: Start each run with empty caches.
+  instead: Show a working warm control and record observable invalidation after one targeted change.
+- risk: Treat an earlier report as an execution receipt.
+  instead: Open it passively, change inputs and require a separate live verdict.
+- risk: Attribute a failure to stale inputs when installation failed.
+  instead: Check the original passing environment and the precise blocking stage after each mutation.
+files:
+  create:
+  - path: tests/integration/test_semantic_evidence_freshness.py
+    artifacts:
+    - kind: test_function
+      name: test_published_retry_steps_warm_and_restore_a_known_good_project
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_same_size_source_change_invalidates_old_observations_with_preserved_mtime
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_pin_and_config_changes_have_distinct_blocking_evidence
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_compiler_byte_change_and_new_shadow_cannot_reuse_the_warm_verdict
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_consumer_checks_follow_historical_edges_across_invocations
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_passive_report_and_approved_replay_cannot_replace_live_validation
+      args:
+      - name: tmp_path
+  scope:
+  - path: docs/agent-retry-protocol.md
+    reason: Add a tested example of warm verification, passive inspection and the correct action for source, pin or dependency drift.
+  read:
+  - tests/cli/test_artifact_coverage_evidence_cache.py
+  - tests/cli/test_enforce_contract_impact.py
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/semantic_parity.py
+  - docs/semantic-verification.md
+  - docs/reference/examples.rst
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/core/typescript_impact_resolution.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/_artifact_coverage_cache.py
+  - maid_runner/core/_maid_validate_command_cache.py
+  - maid_runner/core/test_runner.py
+  - maid_runner/core/knockout.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/obligations.py
+  - maid_runner/cli/commands/replay.py
+  - package.json
+  - package-lock.json
+  - tests/core/test_semantic_imports_and_inventory_reuse.py
+  - tests/cli/test_verify_typescript_impact_reuse.py
+  - tests/cli/test_enforce_typescript_contract_impact.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/integration/test_semantic_evidence_freshness.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_verify_typescript_impact_reuse.py tests/cli/test_enforce_typescript_contract_impact.py tests/cli/test_enforce_contract_impact.py tests/cli/test_artifact_coverage_evidence_cache.py
+outcome:
+  status: completed
+  summary: Observed fresh CLI and Vitest invocations, invalidated source and compiler evidence,
+    test pin failures, conservative graph selection and scoped replay. Both cache regression suites
+    passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Compare changed observations with a new project. Keep persistent coverage reuse separate
+      from repeated live semantic checks.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. An independent change to compiler settings invalidated the report,
+      blocked the live check with zero observations and recovered after restoration.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/integration/test_semantic_evidence_freshness.py
+    - tests/core/test_semantic_imports_and_inventory_reuse.py
+    - tests/cli/test_verify_typescript_impact_reuse.py
+    - tests/cli/test_enforce_typescript_contract_impact.py
+    - tests/cli/test_enforce_contract_impact.py
+    - tests/cli/test_artifact_coverage_evidence_cache.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-06-demonstrate-semantic-evidence-freshness.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T09:12:13+08:00'

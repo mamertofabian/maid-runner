@@ -63,6 +63,8 @@ def _run_serve_in_process(
 
 @pytest.fixture
 def daemon_runtime(tmp_path):
+    from tests.support.daemon_readiness import wait_for_daemon
+
     socket_path = tmp_path / "serve.sock"
     pidfile_path = tmp_path / "serve.pid"
 
@@ -72,24 +74,62 @@ def daemon_runtime(tmp_path):
     )
     proc.start()
 
-    deadline = time.time() + 5.0
-    while time.time() < deadline:
-        if socket_path.exists() and pidfile_path.exists():
-            break
-        time.sleep(0.05)
-    else:
-        proc.terminate()
-        proc.join(timeout=2.0)
-        pytest.fail("Daemon did not start within 5s")
+    try:
+        wait_for_daemon(socket_path, proc.pid, _send_request)
+        yield {"socket": socket_path, "pidfile": pidfile_path, "proc": proc}
+    finally:
+        if proc.is_alive():
+            proc.terminate()
+            proc.join(timeout=2.0)
+        if proc.is_alive():
+            proc.kill()
+            proc.join(timeout=2.0)
 
-    yield {"socket": socket_path, "pidfile": pidfile_path, "proc": proc}
 
-    if proc.is_alive():
-        proc.terminate()
-        proc.join(timeout=2.0)
-    if proc.is_alive():
-        proc.kill()
-        proc.join(timeout=2.0)
+def test_bound_socket_is_not_a_ready_daemon(tmp_path):
+    from tests.support.daemon_readiness import wait_for_daemon
+
+    path = tmp_path / "bound.sock"
+    with socket_module.socket(socket_module.AF_UNIX) as bound:
+        bound.bind(str(path))
+        with pytest.raises(TimeoutError, match="startup"):
+            wait_for_daemon(path, os.getpid(), _send_request, timeout=0.05)
+
+
+def test_startup_retries_only_missing_or_refused_connections(tmp_path):
+    from tests.support.daemon_readiness import wait_for_daemon
+
+    path = tmp_path / "serve.sock"
+    attempts = iter([FileNotFoundError(), ConnectionRefusedError(), None])
+
+    def request(address, payload, timeout):
+        assert address == path
+        assert payload["method"] == "ping"
+        assert 0 < timeout <= 5.0
+        error = next(attempts)
+        if error:
+            raise error
+        return {"id": payload["id"], "ok": True, "result": {"pid": 42}}
+
+    wait_for_daemon(path, 42, request)
+    assert list(attempts) == []
+
+    def denied(address, payload, timeout):
+        raise PermissionError
+
+    with pytest.raises(PermissionError):
+        wait_for_daemon(path, 42, denied)
+
+
+@pytest.mark.parametrize("reply", [{"ok": False}, {"ok": True, "result": {"pid": 43}}])
+def test_bad_startup_ping_fails_immediately(tmp_path, reply):
+    from tests.support.daemon_readiness import wait_for_daemon
+
+    def request(address, payload, timeout):
+        return {"id": payload["id"], **reply}
+
+    with pytest.raises(RuntimeError, match="ping"):
+        wait_for_daemon(tmp_path / "serve.sock", 42, request)
 
 
 class TestServerLifecycle:
@@ -662,6 +702,8 @@ class TestPidfileSocketIndependence:
         assert unrelated_socket.read_text() == "not this daemon's socket"
 
     def test_serve_with_distinct_socket_and_pidfile_basenames(self, tmp_path):
+        from tests.support.daemon_readiness import wait_for_daemon
+
         runtime_dir = tmp_path / "rt"
         runtime_dir.mkdir(mode=0o700)
         socket_path = runtime_dir / "alpha.sock"
@@ -674,14 +716,8 @@ class TestPidfileSocketIndependence:
         proc.start()
 
         try:
-            deadline = time.time() + 5.0
-            while time.time() < deadline:
-                if socket_path.exists() and pidfile_path.exists():
-                    break
-                time.sleep(0.05)
-            else:
-                pytest.fail("daemon failed to start with custom basenames")
-
+            wait_for_daemon(socket_path, proc.pid, _send_request)
+            assert int(pidfile_path.read_text().strip()) == proc.pid
             response = _send_request(
                 socket_path,
                 {"id": "dist", "method": "ping", "params": {}},

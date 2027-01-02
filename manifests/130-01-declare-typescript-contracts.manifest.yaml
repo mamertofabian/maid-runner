@@ -1,0 +1,210 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Bind native TypeScript scalar declarations to schema v2 and approved identities
+type: feature
+created: '2026-12-21T12:09:29Z'
+metadata:
+  priority: high
+  epic: 130-00-bounded-typescript-contracts
+  tags:
+  - verification
+  - rattle
+  - typescript
+description: |
+  Prerequisite 129-04. Introduce passive declaration support only. Accept production
+  .ts files in create, edit and snapshot. Reject cross-language bindings even when
+  constructed programmatically. Use the existing path safety and test
+  classification. Reject .d.ts, .svelte.ts, .tsx, .mts, .cts, JS, absent and
+  ambiguous targets. Restrict to direct synchronous top-level function declarations,
+  no owner, signature, async, defaults, optional or rest arguments, overloads or
+  generics. Confirm actual export and signature against compiler symbols in 130-02.
+  Do not require source existence for planning a create.
+
+  Use native number and boolean throughout arguments, return, load, save, CLI schema
+  and locks. Validate the whole language family even for nullary or boolean-only
+  functions. Never accept these types in Python contracts or int/bool in TS. Leave
+  nonsemantic artifacts untouched. Accept only pure exhaustive, no state,
+  generation, generated strategy, preserves or disclosure opt-in. Infer from the
+  path and declaration without a backend field. Retain current identifier,
+  predicate, arity and property ID restrictions. Reject malformed declarations with
+  ValueError and a field location without echoing inputs.
+
+  Require domains for exactly the number parameters, in argument order. Require
+  exact integer bounds in [-9007199254740991, 9007199254740991], excluding booleans,
+  floats, lossy YAML conversions, reversed intervals and nonfinite values. Booleans
+  enumerate False then True. Bound the product before requires filtering at 65,536
+  including nullary product one. Preserve native artifact on
+  PreparedSemanticContract and privately map to int/bool for existing typed
+  expressions. Thread the TS range through checked literal, unary, addition,
+  subtraction and multiplication evaluation, including intermediates. Preserve short
+  circuiting, typed equality, overflow blocking and the prohibition on division,
+  remainder and arbitrary execution. Keep Python signed-64 behavior and identities
+  unchanged.
+
+  Use existing semantic_contract_digest signature with domain separation for TS
+  native types and numeric model. Prove approval changes invalidate locks even where
+  normalized predicates coincide. Keep Python execution entry points closed to TS
+  artifacts including directly constructed plans. Until 130-05 property obligations
+  stay required and unsupported without dispatch, even on a green test run. No Node
+  process or project import during metadata checks.
+
+  Red starts with the missing preparation API and rejection of a valid TS manifest.
+  Pin the maximum contract using a and b from 0 through 255, lower-a, lower-b and
+  member with result >= a, result >= b and result == a or result == b. Validate the
+  original npx vitest run tests/math.test.ts command as metadata without downloading
+  a tool.
+temptations:
+- risk: Globally alias number to int.
+  instead: Bind native types to the target language before normalizing expression operands.
+files:
+  create:
+  - path: maid_runner/core/typescript_contract.py
+    artifacts:
+    - kind: function
+      name: prepare_typescript_contract
+      args:
+      - name: file_path
+        type: str
+      - name: artifact
+        type: ArtifactSpec
+      returns: PreparedSemanticContract
+  - path: tests/core/test_declare_typescript_contracts.py
+    artifacts:
+    - kind: test_function
+      name: test_native_number_boolean_and_nullary_contracts_round_trip
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_maximum_accepts_exact_product_before_filtering
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_paths_mixed_languages_and_unsupported_modes_fail_closed
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_predicates_reject_unsafe_literals_and_detect_intermediate_overflow
+      args: []
+    - kind: test_function
+      name: test_lock_rejects_changed_bounds_and_preserves_python_digest_vectors
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_metadata_is_passive_and_no_python_worker_accepts_a_typescript_plan
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/schemas/manifest.v2.schema.json
+    reason: Extend only scalar contract branches. Keep transitions and nonsemantic artifacts compatible.
+  - path: maid_runner/core/manifest.py
+    reason: Bind path and native types on load and serialization, including number domains and nullary targets.
+  - path: maid_runner/core/semantic_contract.py
+    reason: Separate language-specific binding and digest payloads while preserving Python-only execution checks.
+  - path: maid_runner/core/semantic_expressions.py
+    reason: Use the native declaration to select private predicate types, numeric limits, enumeration and input/result checks.
+  - path: maid_runner/core/semantic_execution.py
+    reason: Prevent typed TS plans entering supervised Python execution.
+  read:
+  - manifests/drafts/130-00-bounded-typescript-contracts.epic.yaml
+  - maid_runner/core/types.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/semantic_backend.py
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/validators/typescript.py
+  - docs/semantic-verification.md
+  - tools/semantic_parity.py
+  - tests/core/test_declare_bounded_semantic_contracts.py
+  - tests/core/test_validate_semantic_expressions.py
+  - tests/core/test_resolve_semantic_capabilities.py
+validate:
+- uv run python -m pytest -q tests/core/test_declare_typescript_contracts.py tests/core/test_declare_bounded_semantic_contracts.py tests/core/test_validate_semantic_expressions.py tests/core/test_resolve_semantic_capabilities.py
+outcome:
+  status: completed
+  summary: Bound native TypeScript declarations to safe-integer Python predicates and distinct approval
+    digests. Kept execution disabled during rollout.
+  lessons:
+  - lesson_type: test-design
+    summary: Check nullary declarations and cross-language type name collisions, including Python
+      dataclasses named number.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent reviews caught diagnostic leakage, ambiguous targets, suffix and dataclass
+      issues. Fresh review accepted the fixes and regression tests.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_typescript_contracts.py
+    - tests/core/test_declare_bounded_semantic_contracts.py
+    - tests/core/test_validate_semantic_expressions.py
+    - tests/core/test_resolve_semantic_capabilities.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/130-01-declare-typescript-contracts.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    status: passed
+    summary: 429 active contracts passed and 383 superseded contracts were skipped.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    status: passed
+    summary: 343 commands passed, zero failures.
+  - command:
+    - uv
+    - run
+    - maid
+    - assess
+    - --since
+    - 051788f0
+    status: passed
+    summary: Critical tier selected deep verification with plan locks and red evidence. Human review
+      expected.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 051788f0
+    status: passed
+    summary: 11 stages passed with no skips. The existing E307 compiler bridge warning remained
+      nonblocking.
+  completed_at: '2026-12-22T23:55:53+08:00'

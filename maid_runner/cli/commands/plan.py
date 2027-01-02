@@ -222,6 +222,9 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
         capture_red_phase_evidence,
         revise_plan_lock,
         revision_preserves_red_evidence,
+        _verification_contract,
+        _trust_contract,
+        _semantic_contracts,
         _load_locked_contract,
         _PlanLockLoadError,
     )
@@ -317,6 +320,31 @@ def cmd_plan_revise(args: argparse.Namespace) -> int:
     if preserve_red_evidence:
         try:
             locked_contract = _load_locked_contract(ctx.lock_path)
+            current = load_manifest(ctx.manifest_path)
+            if locked_contract is not None and locked_contract.get(
+                "semantic", []
+            ) != _semantic_contracts(current):
+                print_error(
+                    "Changed semantic contracts need fresh red evidence.",
+                    json_mode=ctx.json_mode,
+                )
+                return 2
+            if locked_contract is not None and locked_contract.get(
+                "trust", []
+            ) != _trust_contract(current):
+                print_error(
+                    "Changed trust assumptions require fresh red evidence.",
+                    json_mode=ctx.json_mode,
+                )
+                return 2
+            if locked_contract is not None and locked_contract.get(
+                "verification", []
+            ) != _verification_contract(current):
+                print_error(
+                    "Changed verification requirements need fresh red evidence. Use --stash-implementation.",
+                    json_mode=ctx.json_mode,
+                )
+                return 2
             preserved_evidence = (
                 existing.legacy_baseline
                 if preserved_evidence_class == "legacy-baseline"

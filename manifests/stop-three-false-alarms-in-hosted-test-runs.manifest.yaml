@@ -1,0 +1,139 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Stop three false alarms in hosted test runs of this repository
+type: fix
+created: '2026-12-26T15:12:27Z'
+metadata:
+  priority: high
+  tags: [ci, typescript, knockout, tests, reliability]
+description: |
+  Three checks fail now and then on hosted runners although nothing is wrong.
+
+  The budget probe reports unobserved-worker when a worker ran for more than
+  0.25 seconds after its last memory reading. The monitor measured up to the
+  moment when it noticed the end. After a worker ends, the main thread parses
+  the answers and can keep the monitor thread waiting. On hosted runners it
+  noticed the end 0.2 to 0.45 seconds late, while the worker had run for only
+  0.01 to 0.03 seconds after its last reading. Record when each launch starts
+  and returns. A worker belongs to a launch that was running at its last
+  reading, and it had ended when that launch returned. Use that moment. If
+  several launches overlapped, the last return counts. A launch that has not
+  returned, or a monitor without known launches as in the deep run, still uses
+  the moment of noticing. So the reported time can only be too long, never too
+  short. The limit of 0.25 seconds does not change.
+
+  The control for that rule starves the monitor. Its worker now ends so soon
+  that one early reading can cover it. Give the monitor exactly one reading of
+  each worker and let every worker run on for one second, so that the control
+  does not depend on the speed of the machine. A direct check pins the limit.
+  A new test starves only a later worker, so that each worker needs its own
+  return. The tests use private names of the probe, which are therefore part of
+  the contract: _Sampler(launches=...) with _retire, verify, alive, workers,
+  samples and tail, and the keys worker, started and ended of a launch, where
+  ended is None until it returns.
+
+  The two new tests start the probe and need a quiet runner like the others in
+  their file. List them for the separate job and raise the expected count to 26.
+
+  A knockout run refuses its result when the shared Python environment changed
+  meanwhile. That is correct. In CI the environment starts without compiled
+  files. One test starts Python with -I, which ignores the configured cache
+  folder, and so writes compiled files of PyYAML into that environment. When a
+  knockout test ran at the same time, it failed. A run of all 7,678 tests of the
+  repository batch in a cold environment found no other writer. Start this Python
+  with -B. Both tests started together in a cold environment failed in one of
+  two attempts before this change. No routine test repeats that race, because it
+  would have to delete compiled files of the shared environment.
+
+  The assessment tests first prove that plain git diff runs a content filter of
+  an embedded repository. Git reports a file of another size as changed without
+  reading it. The test wrote longer content and passed only when the commit fell
+  into the second of the last write, because Git then rereads the unchanged files.
+  Write content of the same length, which Git has to read. With commits delayed by 1.1 seconds the old content fails and the new
+  one passes.
+
+  Only the monitor has checks that fail before this change. The other two are
+  corrections of tests, shown by the reproductions above. The Python test also
+  checks that -B is in effect.
+replaces_test_pins:
+- {owner: recycle-typescript-case-workers-after-64-cases, path: tests/performance/test_typescript_verification_budgets.py}
+- {owner: 135-01-prepare-typescript-parity-projects, path: tests/integration/test_typescript_parity_projects.py}
+- {owner: 133-06-keep-typescript-assessment-passive, path: tests/cli/test_keep_typescript_assessment_passive.py}
+- {owner: 134-05-enforce-sveltekit-consumer-handoff, path: tests/cli/test_keep_typescript_assessment_passive.py}
+- {owner: run-full-size-checks-with-node-26, path: tests/ci/test_full_domain_checks.py}
+temptations:
+- risk: Raise the 0.25 second limit or drop the check of unseen time.
+  instead: Measure the time that the worker really ran and keep the limit.
+- risk: Ignore compiled files when knockout compares the environment.
+  instead: Keep the comparison strict and stop the test from writing.
+- risk: Repeat a failed test.
+  instead: Remove the cause.
+files:
+  scope:
+  - path: tools/check_typescript_budgets.py
+    reason: Record when a launch runs and bound the unseen time with it.
+  - path: tests/support/full_domain_tests.txt
+    reason: List the two new tests for the separate job.
+  edit:
+  - path: tests/performance/test_typescript_verification_budgets.py
+    artifacts:
+    - {kind: test_function, name: test_worker_and_process_tree_memory_are_distinct_observations, args: [name: tmp_path]}
+    - {kind: test_function, name: test_a_late_monitor_does_not_lengthen_the_unseen_time, args: [name: monkeypatch]}
+    - {kind: test_function, name: test_the_unseen_time_of_every_worker_counts, args: [name: tmp_path]}
+  - path: tests/ci/test_full_domain_checks.py
+    artifacts:
+    - {kind: test_function, name: test_every_listed_check_exists_once}
+  - path: tests/integration/test_typescript_parity_projects.py
+    artifacts:
+    - {kind: test_function, name: test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly, args: [name: tmp_path]}
+  - path: tests/cli/test_keep_typescript_assessment_passive.py
+    artifacts:
+    - {kind: test_function, name: test_git_monitor_filter_and_diff_markers_stay_untouched, args: [name: tmp_path]}
+  read:
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+validate:
+- uv run python -m pytest -q -n 3 --dist loadscope tests/performance/test_typescript_verification_budgets.py tests/integration/test_typescript_parity_projects.py tests/cli/test_keep_typescript_assessment_passive.py tests/ci/test_full_domain_checks.py
+outcome:
+  status: completed
+  summary: The memory monitor no longer counts its own delay as unseen time of a worker. A test no longer
+    writes compiled files into the shared Python environment, and a Git test no longer depends on the clock.
+  lessons:
+  - lesson_type: test-design
+    summary: Tests that start Python with -I also need -B. Such a process ignores the configured cache folder,
+      and a knockout test that runs at the same time then finds a changed environment.
+    tags: [maid-runner-feedback]
+    paths: [tests/integration/test_typescript_parity_projects.py, maid_runner/core/_knockout_snapshot.py]
+  - lesson_type: test-design
+    summary: An intermittent hosted failure can depend on a cold environment. Remove the compiled files in a
+      clone before concluding that a failure cannot be reproduced locally.
+    paths: [tests/cli/test_reconcile_semantic_observations.py]
+  - lesson_type: implementation-pattern
+    summary: A monitor thread can notice an event late. Take the time where the event is known, not where it
+      is noticed.
+    paths: [tools/check_typescript_budgets.py]
+  review_notes:
+  - source: maid-plan-review
+    severity: resolved
+    summary: Two rounds. The tests now cover later workers, overlapping, unfinished and unrelated launches and
+      the limit itself, and the new tests run in the separate job.
+  - source: maid-implementation-review
+    severity: ready
+    summary: One fresh round without blockers.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: A launch from another thread could mark the wrong record. The reviewer found no order in which
+      this shortens the reported time.
+  - source: implementation
+    severity: limitation
+    summary: The races of the Python and Git tests were reproduced by hand before the change. No routine test
+      repeats them. Hosted CI had not run these changes when this was written.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD, --summary]
+    status: passed
+    summary: All 9 stages passed without blocking findings, including the validation command of this manifest.
+  completed_at: '2026-12-26T16:00:00+00:00'

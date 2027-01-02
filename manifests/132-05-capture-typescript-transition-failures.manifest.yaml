@@ -1,0 +1,204 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Release only approved and independently reproduced TypeScript transition witnesses
+type: feature
+created: '2026-12-23T02:04:52Z'
+metadata:
+  priority: high
+  epic: 132-00-typescript-state-transitions
+  tags:
+  - verification
+  - typescript
+  - transitions
+description: |
+  Requires 132-04. Reuse the single explicit failed verify --packet session and
+  collector from Epic 131. Keep public evidence count-only, including during
+  capture. Never store values or value-derived tokens in ordinary reports, text,
+  logs, inspection, errors or implicit packets. Retain only the first failing
+  tuple per required failed rule from the matching live run in private memory.
+  Withhold by default. Require counterexample_inputs true and the same current
+  owner, unambiguous effective binding, lock bytes, exact pin inventory and
+  positive red for each executing group before retention and again before
+  release. Reject reconstructed reports, absent or stale approval, unstable
+  observations, mismatched ownership, removed obligations and source, compiler,
+  configuration or worker drift. Keep owners and concurrent runs isolated. Clear
+  private data on all exits.
+
+  Under the shared deadline reproduce the unique original inputs in fresh
+  isolated fixtures through the same transition worker. Confirm exact native
+  argument order, detached initial and observed final tuples, result, invalid
+  markers, shape condition, reason and sorted failed IDs before publication.
+  Compare types as well as values, including true versus 1. Matching counts alone
+  never suffice. Keep the public gate result intact when capture is denied or
+  interrupted. Test mixed Python and TS verification with malformed local
+  configuration before collection and during confirmation. No sensitive YAML,
+  stale witnesses or loss of unrelated authorized records on owner-local denial.
+  Only replace a valid owned destination under existing path checks.
+
+  Reuse TypeScriptCounterexample and its inherited TransitionObservation witness
+  option. Use method transition, backend_version typescript-transition-v1,
+  original role only, null generator version and distinct ce4- canonical IDs.
+  Bind project, owner, obligation, rule, contract, lock, source and emit, full
+  execution and stable context following 131-02. Introduce counterexamples
+  section v4 when the authorized record set includes TS transitions before size
+  truncation. A v4 prefix without ce4 requires a positive omitted count. Exercise
+  enough earlier legacy records to omit every ce4 while keeping valid records in
+  order, with exact total and omitted counts and unchanged IDs. Use the existing
+  version selection if there were no authorized TS transitions before truncation.
+  Keep the outer packet and older IDs and sections stable. Mixed v4 must also
+  read genuine ce1, ce2 and ce3 records. Validate tagged safe numbers and
+  booleans, invalid markers and closed shapes before constructing data-only
+  observations. Validate invalid-structure as a TS-only whole-object defect.
+  Reject duplicate keys, malformed role, fields or reason, cross-language or
+  version transplants, forged IDs, ambiguous records and missing, duplicate or
+  nonfailed requirement rows. Reconstruct TS obligation IDs and correlate with
+  exact owner, target, rule, signature and failed status. Retain deterministic
+  ordering, omission counts, the serialized 32 KiB limit and success clearing.
+  Never split a pair into an orphaned minimized record. Reject TS transition
+  replay until 132-06.
+
+  Red starts with no approved transition record. Exercise real red locks,
+  owner-specific approval, source drift, missing red, invalid pins, changed
+  post-state with the same failure count and exception privacy. Verify debit,
+  owner-fixed and shape originals including affected fields derivable from the
+  approved plan. Keep existing public functions and dataclasses unchanged.
+
+  Acceptance requires live execution on supported Linux with procfs, Node,
+  project-local TypeScript and the required Python extras. Report tool versions
+  and skips. A skipped live scenario provides no acceptance evidence.
+temptations:
+- risk: Let one owner grant access to another owner of the same export.
+  instead: Recheck per-owner locks and failed obligation identities on both sides of confirmation.
+- risk: Reconstruct a private case from a count-only report.
+  instead: Require run-local observations and match both typed snapshots to a fresh execution.
+- risk: Put raw JavaScript object data in the packet.
+  instead: Encode only fixed ordered scalar slots and explicit invalid markers, then enforce the shared size cap.
+files:
+  create:
+  - path: tests/core/test_capture_typescript_transition_failures.py
+    artifacts:
+    - kind: test_function
+      name: test_locked_withdrawal_releases_only_confirmed_failed_rules
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_same_counts_with_changed_final_or_result_are_withheld
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_implicit_runs_and_unapproved_owners_never_disclose_snapshots
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_stale_pins_missing_red_and_malformed_config_replace_old_witnesses
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_distinct_runs_and_dependency_drift_cannot_reuse_approval
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_shape_defects_and_throws_export_no_raw_objects_or_errors
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_typed_v4_records_reject_inconsistent_rules_and_transplants
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_sections_preserve_ids_size_omission_and_success_clearing
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mixed_packet_omitting_every_ce4_keeps_valid_prefix_and_exact_counts
+      args:
+      - name: tmp_path
+  scope:
+  - path: maid_runner/core/typescript_transition_evidence.py
+    reason: Retain authorized private originals before sanitization and share bounded fresh observation for confirmation.
+  - path: maid_runner/core/typescript_counterexamples.py
+    reason: Extend existing session, typed confirmation, provenance and native wire validation for exhaustive state observations.
+  - path: maid_runner/core/counterexamples.py
+    reason: Dispatch ce4 identity, ordering, mixed section parsing and exact failed obligation correlation.
+  - path: maid_runner/core/failure_packet.py
+    reason: Integrate the bounded section with owned packet validation and clearing without changing the outer version.
+  read:
+  - tests/cli/test_enforce_typescript_verification.py
+  - tests/cli/test_enforce_typescript_transitions.py
+  - tests/core/test_execute_typescript_transitions.py
+  - tests/core/test_resolve_typescript_transition_programs.py
+  - tests/core/test_declare_typescript_transitions.py
+  - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+  - maid_runner/core/verification_requirements.py
+  - maid_runner/core/transition_execution.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/verification_obligation.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/typescript_replay.py
+  - maid_runner/cli/commands/verify.py
+  - tools/semantic_parity.py
+  - docs/agent-retry-protocol.md
+  - tests/core/test_capture_typescript_counterexamples.py
+  - tests/core/test_capture_semantic_counterexamples.py
+  - tests/cli/test_report_and_replay_state_transitions.py
+  - maid_runner/core/semantic_invocation.py
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/cli/test_enforce_typescript_verification.py tests/cli/test_enforce_typescript_transitions.py tests/core/test_execute_typescript_transitions.py tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/core/test_capture_typescript_transition_failures.py tests/core/test_capture_typescript_counterexamples.py tests/core/test_capture_semantic_counterexamples.py tests/cli/test_report_and_replay_state_transitions.py
+outcome:
+  status: completed
+  summary: Released typed transition originals only after current authorization and exact fresh
+    reproduction, with v4 mixed packet parsing, size accounting and success clearing.
+  lessons:
+  - lesson_type: test-design
+    summary: Recompute the canonical ID for contradictory group observations. Test configuration
+      drift and invalidated approvals without disclosing private values.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review confirmed owner isolation, combined structural and field failures,
+      matching requirements and replay denial before activation. Resolved mixed record identity
+      and group consistency gaps.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/cli/test_enforce_typescript_verification.py
+    - tests/cli/test_enforce_typescript_transitions.py
+    - tests/core/test_execute_typescript_transitions.py
+    - tests/core/test_resolve_typescript_transition_programs.py
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/core/test_capture_typescript_transition_failures.py
+    - tests/core/test_capture_typescript_counterexamples.py
+    - tests/core/test_capture_semantic_counterexamples.py
+    - tests/cli/test_report_and_replay_state_transitions.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/132-05-capture-typescript-transition-failures.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T10:21:59+08:00'

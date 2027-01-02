@@ -1,0 +1,120 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Verify TypeScript contracts where the environment exports LD_LIBRARY_PATH
+type: fix
+created: '2026-12-26T02:50:41Z'
+metadata:
+  priority: high
+  tags: [typescript, ci, environment, python-311]
+description: |
+  The setup-python action of GitHub exports LD_LIBRARY_PATH to every later
+  step. TypeScript verification refuses to start Node when it is set, so all
+  TypeScript evidence in such a workflow is unsupported. The hosted checks of
+  this repository fail for that reason.
+
+  Refusing protects nothing. The launcher _launch already removes each
+  inherited variable except PATH, LANG, LC_ALL and TZ, so the variable cannot
+  reach the compiler, the case worker or the impact import resolver. Take
+  LD_LIBRARY_PATH out of the rejected names and keep the launcher as it is.
+  NODE_OPTIONS, NODE_COMPILE_CACHE, NODE_EXTRA_CA_CERTS and LD_PRELOAD still
+  block. A Node that needs the variable to start still fails closed, but now
+  with typescript-execution-failed instead of unsupported-node-environment.
+
+  Other Node processes are unchanged. The structural compiler bridge never
+  checked the variable and inherits it. tools/check_typescript_budgets.py uses
+  the same check and now runs when the variable is set. Its plain reference
+  Node and its version query inherit the caller's environment, which is
+  accepted for a local measurement tool.
+
+  The same hosted run failed one pinned test on Python 3.11. Its probe restores
+  sys.monitoring to None where the attribute never existed. Hypothesis, a
+  development dependency since epic 131, then fails to import and ends the
+  session. Let the probe remove the attribute again. The swap, the strict
+  warning filter and all assertions about the coverage runner stay.
+
+  Red comes from the new file. The changed pinned test passes on Python 3.12
+  before and after, because the attribute exists there. Its failure needs an
+  older Python.
+replaces_test_pins:
+- owner: 121-26-bind-coverage-runner-monitoring-disable
+  path: tests/core/test_coverage_runner_monitoring_stability.py
+- owner: snapshot-cli-commands--main-2
+  path: tests/core/test_coverage_runner_monitoring_stability.py
+temptations:
+- risk: Clear the variable only in the workflows of this repository.
+  instead: Accept it in the runner. Other projects use the same action.
+- risk: Pass the variable on to Node so that every installation starts.
+  instead: Keep it out of the workers. It selects the code that Node loads.
+- risk: Accept LD_PRELOAD and the Node settings for the same reason.
+  instead: Leave them rejected. This change covers one variable with a known harmless source.
+- risk: Skip the monitoring test on Python 3.11.
+  instead: Correct its cleanup so that it checks the runner on every version.
+files:
+  create:
+  - path: tests/core/test_inherited_library_path.py
+    artifacts:
+    - {kind: test_function, name: test_inherited_library_path_neither_blocks_nor_reaches_the_compiler, args: [name: tmp_path, name: broken_libraries]}
+    - {kind: test_function, name: test_inherited_library_path_keeps_every_case_and_verdict, args: [name: tmp_path, name: broken_libraries]}
+    - {kind: test_function, name: test_inherited_library_path_keeps_import_resolution_precise, args: [name: tmp_path, name: broken_libraries]}
+    - {kind: test_function, name: test_other_rejected_settings_still_block, args: [name: tmp_path, name: monkeypatch, name: name]}
+  edit:
+  - path: tests/core/test_coverage_runner_monitoring_stability.py
+    artifacts:
+    - {kind: test_function, name: test_swapped_monitoring_midrun_does_not_corrupt_coverage_evidence, args: [{name: tmp_path, type: Path}], returns: None}
+  - path: maid_runner/core/typescript_program.py
+    artifacts:
+    - kind: attribute
+      name: _REJECTED_ENV
+      type: tuple
+      description: Inherited names that block TypeScript verification. LD_LIBRARY_PATH is no longer one of them, because common CI setups export it.
+  read:
+  - manifests/121-26-bind-coverage-runner-monitoring-disable.manifest.yaml
+  - manifests/130-02-resolve-typescript-programs.manifest.yaml
+  - manifests/130-03-supervise-typescript-cases.manifest.yaml
+  - tools/check_typescript_budgets.py
+validate:
+- uv run python -m pytest -q -n 2 tests/core/test_inherited_library_path.py tests/core/test_coverage_runner_monitoring_stability.py
+outcome:
+  status: completed
+  summary: TypeScript verification runs when the environment exports LD_LIBRARY_PATH, as the setup-python
+    action of GitHub does. The variable still never reaches a Node worker. The pinned monitoring test
+    passes on Python 3.11 again.
+  lessons:
+  - lesson_type: validation-gap
+    summary: Local runs miss variables that hosted runners export. Compare the environment block in the
+      job log before looking for differences in tool versions.
+    paths: [maid_runner/core/typescript_program.py]
+  - lesson_type: test-design
+    summary: A test that replaces an attribute missing on older Python versions must delete it afterwards.
+      Restoring None breaks libraries that test for its presence.
+    paths: [tests/core/test_coverage_runner_monitoring_stability.py]
+  - lesson_type: test-design
+    summary: Test modules listed under files.read count as behavioral tests that a validation command must
+      run. Leave out modules that only lend helpers.
+  review_notes:
+  - source: maid-plan-review
+    severity: advisory
+    summary: Nothing blocking. Two statements in the description were corrected before the lock.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready without blockers at lock revision 4. The first round found that the handoff gate failed
+      with E230, fixed in revision 3. Revision 4 replaced a check of 65,536 cases with one of 16, because
+      the large one timed out under load.
+  - source: implementation
+    severity: limitation
+    summary: The deep profile recommended by assessment was not run, at the request of the maintainer. The
+      handoff profile was used. Hosted CI had not run when this was written. One failure there on Python
+      3.11, in test_fail_fast_and_mixed_requirements_keep_trust_and_packet_scope, passed 14 times in a
+      local clone and has no known cause.
+  validation:
+  - command: [uv, run, python, -m, pytest, -q, -n, '2', tests/core/test_inherited_library_path.py, tests/core/test_coverage_runner_monitoring_stability.py]
+    status: passed
+    summary: 8 passed. Red evidence exit 1, first with 7 failed and 1 passed.
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD]
+    status: passed
+    summary: All 9 stages passed without blocking findings.
+  completed_at: '2026-12-26T03:33:08+00:00'

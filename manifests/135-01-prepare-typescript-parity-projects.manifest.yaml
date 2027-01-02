@@ -1,0 +1,152 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Stage the published TypeScript projects for reproducible source and installed verification
+type: feature
+created: '2026-12-24T00:27:26Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - integration
+description: |
+  Starts parent 135-01 after Epics 129 through 134. Reuse the existing
+  checkout-only parity tool and the published inputs from 131 and 132. Do
+  not add a second verification backend or copy the runner into a fixture.
+
+  Add typescript_parity_project(scenario: str) -> dict[str, str]. Return
+  a fresh map of project-relative POSIX filenames to UTF-8 text. Support
+  maximum, generated, withdrawal and plain. Reject other names with
+  ValueError. Resolve the trusted reference file relative to the checkout
+  tool, independently of cwd. Never evaluate documentation, run a command,
+  install tools or write to the project when rendering a map.
+
+  Use the unique marked package, config, manifest, test and faulty source
+  blocks in docs/reference/examples.rst. Fail explicitly on missing,
+  duplicate, malformed or mismatched blocks. Use src/math.ts for maximum
+  and generated, src/bank.ts for withdrawal, and the corresponding real
+  test and manifest names. Keep the native argument order, NodeNext scope,
+  project-local tool versions, ordinary assertions and property IDs.
+  Generated applies the documented seed-11 patch, including its synthetic
+  disclosure setting. Maximum retains the published default redaction.
+  Withdrawal retains the documented state shape and approvals. Plain is
+  the maximum example with its semantic contract and semantic requirements
+  absent. Never supply a lock, packet, expected verdict or build output.
+
+  Exercise input loading from temporary roots and compare with independent
+  expectations for bounds, declarations, exported functions and actual
+  ordinary CLI checks. The two language fixtures must coexist without
+  mutation. Keep all six python_parity_project scenarios and their
+  previous approval identities unchanged. No new package dependency.
+  The factory is a checkout aid. Only rendered inputs travel to an
+  installed runner.
+
+  Red starts with the missing factory imported inside a test. Include
+  a pure metadata case with no Node on PATH. For live cases use a private
+  copy of local TypeScript 5.9.3 and Vitest 4.1.7, offline. Verify that a
+  missing fixture block cannot silently select another scenario.
+temptations:
+- risk: Copy a second maximum that drifts from the guide.
+  instead: Use the named data blocks and compare the results to independent signature and domain expectations.
+- risk: Resolve paths using the invoking application.
+  instead: Run the factory from two unrelated directories, mutate one result and verify fresh output.
+- risk: Let a fixture assert its own success.
+  instead: Materialize real declarations and ordinary tests without any recorded evidence.
+files:
+  create:
+  - path: tests/integration/test_typescript_parity_projects.py
+    artifacts:
+    - kind: test_function
+      name: test_checkout_projects_are_independent_of_cwd_and_prior_calls
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_maximum_and_plain_preserve_the_four_ordinary_assertions
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_generated_and_withdrawal_bind_distinct_native_contracts
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_scenarios_and_ambiguous_reference_blocks_fail_explicitly
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_metadata_needs_no_node_and_contains_no_prebuilt_evidence
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_materialized_projects_pass_real_ordinary_validation_offline
+      args:
+      - name: tmp_path
+  edit:
+  - path: tools/semantic_parity.py
+    artifacts:
+    - kind: function
+      name: typescript_parity_project
+      args:
+      - name: scenario
+        type: str
+      returns: dict[str, str]
+  read:
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - manifests/129-01-python-semantic-parity.manifest.yaml
+  - manifests/131-04-document-typescript-repair-loop.manifest.yaml
+  - manifests/132-06-replay-typescript-transitions.manifest.yaml
+  - docs/reference/examples.rst
+  - docs/semantic-verification.md
+  - maid_runner/core/manifest.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/cli/commands/_main.py
+  - maid_runner/schemas/manifest.v2.schema.json
+  - package.json
+  - package-lock.json
+  - pyproject.toml
+  - tests/cli/test_python_semantic_parity.py
+validate:
+- uv run python -m pytest -q tests/integration/test_typescript_parity_projects.py tests/cli/test_python_semantic_parity.py
+outcome:
+  status: completed
+  summary: Rendered the four documented TypeScript projects from checkout-relative marked inputs,
+    preserving Python scenarios. Real ordinary tests and metadata controls passed.
+  lessons:
+  - lesson_type: test-design
+    summary: Validate whole markers and indentation before normalization. Bind the selected data
+      blocks to reviewed content without executing guide commands.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ready to merge. Four projects rendered and 33 independently damaged
+      examples were rejected.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/integration/test_typescript_parity_projects.py
+    - tests/cli/test_python_semantic_parity.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-01-prepare-typescript-parity-projects.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T08:34:33+08:00'

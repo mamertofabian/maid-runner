@@ -1,0 +1,472 @@
+{
+  "manifest_path": "manifests/128-01-compare-semantic-contracts.manifest.yaml",
+  "manifest_hash": "sha256-contract:6323e297440919ce7c41deda7b6e2cfa2bfd465e301c75099c4ca32a81b54545",
+  "test_hashes": {
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5"
+  },
+  "created_at": "2026-12-20T04:51:38.306447+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b3c24947c8779408d8294850109617bd28e9fdb43a693ff160ef3a0af46d23c1",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:4307024a3de84b3f39dc7192ac29baf65c25fd2bbcb46a035cfde78a48e372fb"
+      },
+      "revised_at": "2026-12-20T04:51:39.146874+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/128-01-compare-semantic-contracts.manifest.yaml -> manifests/128-01-compare-semantic-contracts.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6323e297440919ce7c41deda7b6e2cfa2bfd465e301c75099c4ca32a81b54545",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:4307024a3de84b3f39dc7192ac29baf65c25fd2bbcb46a035cfde78a48e372fb"
+      },
+      "revised_at": "2026-12-20T05:04:01.816733+00:00",
+      "reason": "Widen when circular supersession prevents trustworthy comparison.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:6323e297440919ce7c41deda7b6e2cfa2bfd465e301c75099c4ca32a81b54545",
+      "prior_test_hashes": {
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:30b64bd29d53f3dd9f5a43d62b80cb9541f6b0b6a3fe1bd62e542079b02bb99f"
+      },
+      "revised_at": "2026-12-20T05:16:05.645894+00:00",
+      "reason": "Canonicalize exception declarations as a set.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-20T05:16:06.516299+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py",
+        "exit_code": 1,
+        "output_tail": "\n    def test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops(tmp_path):\n        d = _doc()\n        _art(d)[\"raises\"] = [\"ValueError\", \"TypeError\"]\n        _base(tmp_path, d)\n        _art(d)[\"raises\"].reverse()\n        d[\"outcome\"] = dict(status=\"partial\", summary=\"observed\")\n        _art(d)[\"contract\"].update(mode=\"pure\", strategy=\"exhaustive\")\n        _save(tmp_path, d).write_text(\n            \"# formatted\\n\" + json.dumps(d, sort_keys=True, indent=2)\n        )\n        r = _compare(tmp_path)\n>       assert not r.changes and not r.widening_reasons\nE       AssertionError: assert (not (ContractChange(kind='modified', before=ContractEndpoint(owner='manifests/p.manifest.yaml', file_path='p.py', kind='fu...', qualified_name='p', signature=None, digest='v1:aeef1084f4f7caf78a86b879f71d5d9d329b5212f27ca7e4d2187bd0d06d0553')),))\nE        +  where (ContractChange(kind='modified', before=ContractEndpoint(owner='manifests/p.manifest.yaml', file_path='p.py', kind='fu...', qualified_name='p', signature=None, digest='v1:aeef1084f4f7caf78a86b879f71d5d9d329b5212f27ca7e4d2187bd0d06d0553')),) = ContractComparison(baseline_commit='aa75f4d387e0cc8af058cdd109d8fc9c5cb2a004', current_digest='v1:4d7e5f75c50d3e8f05ce... signature=None, digest='v1:aeef1084f4f7caf78a86b879f71d5d9d329b5212f27ca7e4d2187bd0d06d0553')),), widening_reasons=()).changes\n\ntests/core/test_compare_semantic_contracts.py:196: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_compare_semantic_contracts.py::test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops\n1 failed, 12 passed in 0.59s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.after",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.after:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.after:of=ContractChange",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.after:type=ContractEndpoint | None",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.before",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.before:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.before:of=ContractChange",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.before:type=ContractEndpoint | None",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.kind",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.kind:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.kind:of=ContractChange",
+      "maid_runner/core/contract_changes.py:attribute:ContractChange.kind:type=str",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.baseline_commit",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.baseline_commit:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.baseline_commit:of=ContractComparison",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.baseline_commit:type=str | None",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.changes",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.changes:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.changes:of=ContractComparison",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.changes:type=tuple[ContractChange, ...]",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.current_digest",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.current_digest:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.current_digest:of=ContractComparison",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.current_digest:type=str | None",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.widening_reasons",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.widening_reasons:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.widening_reasons:of=ContractComparison",
+      "maid_runner/core/contract_changes.py:attribute:ContractComparison.widening_reasons:type=tuple[str, ...]",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.digest",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.digest:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.digest:of=ContractEndpoint",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.digest:type=str",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.file_path",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.file_path:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.file_path:of=ContractEndpoint",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.file_path:type=str",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.kind",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.kind:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.kind:of=ContractEndpoint",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.kind:type=str",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.owner",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.owner:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.owner:of=ContractEndpoint",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.owner:type=str",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.qualified_name",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.qualified_name:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.qualified_name:of=ContractEndpoint",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.qualified_name:type=str",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.signature",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.signature:kind=attribute",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.signature:of=ContractEndpoint",
+      "maid_runner/core/contract_changes.py:attribute:ContractEndpoint.signature:type=str | None",
+      "maid_runner/core/contract_changes.py:class:ContractChange",
+      "maid_runner/core/contract_changes.py:class:ContractChange:kind=class",
+      "maid_runner/core/contract_changes.py:class:ContractComparison",
+      "maid_runner/core/contract_changes.py:class:ContractComparison:kind=class",
+      "maid_runner/core/contract_changes.py:class:ContractEndpoint",
+      "maid_runner/core/contract_changes.py:class:ContractEndpoint:kind=class",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:arg=baseline:type=DiffScopeBaseline | None:default=None",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:arg=manifest_dir:type=str:default=None",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:arg=project_root:type=Path:default=None",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:kind=function",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:returns=ContractComparison",
+      "tests/core/test_compare_semantic_contracts.py:test_add_remove_rename_and_supersession_retain_both_provider_paths",
+      "tests/core/test_compare_semantic_contracts.py:test_add_remove_rename_and_supersession_retain_both_provider_paths:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_add_remove_rename_and_supersession_retain_both_provider_paths:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_custom_roots_include_untracked_active_files_and_ignore_inactive_drafts",
+      "tests/core/test_compare_semantic_contracts.py:test_custom_roots_include_untracked_active_files_and_ignore_inactive_drafts:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_custom_roots_include_untracked_active_files_and_ignore_inactive_drafts:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_domain_argument_order_strategy_and_generation_policy_change_identity",
+      "tests/core/test_compare_semantic_contracts.py:test_domain_argument_order_strategy_and_generation_policy_change_identity:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_domain_argument_order_strategy_and_generation_policy_change_identity:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops",
+      "tests/core/test_compare_semantic_contracts.py:test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_linked_assumption_guarantee_and_evidence_edits_reach_their_owners",
+      "tests/core/test_compare_semantic_contracts.py:test_linked_assumption_guarantee_and_evidence_edits_reach_their_owners:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_linked_assumption_guarantee_and_evidence_edits_reach_their_owners:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_manifest_and_artifact_requirements_include_uncontracted_required_properties",
+      "tests/core/test_compare_semantic_contracts.py:test_manifest_and_artifact_requirements_include_uncontracted_required_properties:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_manifest_and_artifact_requirements_include_uncontracted_required_properties:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_metadata_comparison_does_not_import_targets_or_leak_values",
+      "tests/core/test_compare_semantic_contracts.py:test_metadata_comparison_does_not_import_targets_or_leak_values:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_metadata_comparison_does_not_import_targets_or_leak_values:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_missing_baseline_invalid_history_and_unknown_extensions_require_full_verification",
+      "tests/core/test_compare_semantic_contracts.py:test_missing_baseline_invalid_history_and_unknown_extensions_require_full_verification:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_missing_baseline_invalid_history_and_unknown_extensions_require_full_verification:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_overloads_and_shared_owners_remain_distinct",
+      "tests/core/test_compare_semantic_contracts.py:test_overloads_and_shared_owners_remain_distinct:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_overloads_and_shared_owners_remain_distinct:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_provider_precondition_alone_changes_one_endpoint",
+      "tests/core/test_compare_semantic_contracts.py:test_provider_precondition_alone_changes_one_endpoint:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_provider_precondition_alone_changes_one_endpoint:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_since_and_merge_base_pin_distinct_historical_trees_without_checkout",
+      "tests/core/test_compare_semantic_contracts.py:test_since_and_merge_base_pin_distinct_historical_trees_without_checkout:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_since_and_merge_base_pin_distinct_historical_trees_without_checkout:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_transition_fields_preserves_and_disclosure_are_compared",
+      "tests/core/test_compare_semantic_contracts.py:test_transition_fields_preserves_and_disclosure_are_compared:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_transition_fields_preserves_and_disclosure_are_compared:kind=test_function",
+      "tests/core/test_compare_semantic_contracts.py:test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success",
+      "tests/core/test_compare_semantic_contracts.py:test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success:arg=tmp_path:type=None:default=None",
+      "tests/core/test_compare_semantic_contracts.py:test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/contract_changes.py",
+        "tests/core/test_compare_semantic_contracts.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/chain.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/contract_changes.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "ContractEndpoint"
+            },
+            {
+              "kind": "attribute",
+              "name": "owner",
+              "of": "ContractEndpoint",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "file_path",
+              "of": "ContractEndpoint",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "ContractEndpoint",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "qualified_name",
+              "of": "ContractEndpoint",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "signature",
+              "of": "ContractEndpoint",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "digest",
+              "of": "ContractEndpoint",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "ContractChange"
+            },
+            {
+              "kind": "attribute",
+              "name": "kind",
+              "of": "ContractChange",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "before",
+              "of": "ContractChange",
+              "type": "ContractEndpoint | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "after",
+              "of": "ContractChange",
+              "type": "ContractEndpoint | None"
+            },
+            {
+              "kind": "class",
+              "name": "ContractComparison"
+            },
+            {
+              "kind": "attribute",
+              "name": "baseline_commit",
+              "of": "ContractComparison",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "current_digest",
+              "of": "ContractComparison",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "changes",
+              "of": "ContractComparison",
+              "type": "tuple[ContractChange, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "widening_reasons",
+              "of": "ContractComparison",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "compare_semantic_contracts",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "manifest_dir",
+                  "type": "str"
+                },
+                {
+                  "name": "baseline",
+                  "type": "DiffScopeBaseline | None"
+                }
+              ],
+              "returns": "ContractComparison"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_compare_semantic_contracts.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_provider_precondition_alone_changes_one_endpoint",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_manifest_and_artifact_requirements_include_uncontracted_required_properties",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_linked_assumption_guarantee_and_evidence_edits_reach_their_owners",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_domain_argument_order_strategy_and_generation_policy_change_identity",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_transition_fields_preserves_and_disclosure_are_compared",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_formatting_defaults_mapping_order_and_outcome_are_semantic_noops",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_add_remove_rename_and_supersession_retain_both_provider_paths",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_overloads_and_shared_owners_remain_distinct",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_since_and_merge_base_pin_distinct_historical_trees_without_checkout",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_custom_roots_include_untracked_active_files_and_ignore_inactive_drafts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_baseline_invalid_history_and_unknown_extensions_require_full_verification",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsafe_paths_and_mid_read_drift_never_report_an_empty_success",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_metadata_comparison_does_not_import_targets_or_leak_values",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/trust_boundaries.py",
+        "maid_runner/core/diff_scope.py",
+        "maid_runner/core/worktree.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ]
+    },
+    "test_files": [
+      "tests/core/test_compare_semantic_contracts.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_compare_semantic_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

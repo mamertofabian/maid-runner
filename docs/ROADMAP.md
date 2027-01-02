@@ -40,6 +40,19 @@ Core validation surfaces:
   `maid verify` gates for handoff.
 - Supersession auditing for historical artifact preservation.
 
+Use `maid obligations manifests/example.manifest.yaml` to inspect expected
+checks without executing the project. To inspect a completed run, save
+`maid verify --summary --obligations manifests/example.manifest.yaml --json`
+outside the project and pass its path to `maid obligations` with `--report`.
+The manifest selects a view of the run. It does not narrow verification.
+
+Use only trusted local reports. Inspection checks freshness against the project,
+runner and test environment. Its passive file scan can include Git-ignored
+files, so generated output or unresolved symlinks can prevent reuse.
+Inspection returns 0 when every required check is satisfied, 1 for unmet
+requirements and 2 for invalid input or stale evidence. Artifact observations
+and individual command results are advisory. Verify retains its gate verdict.
+
 Current CLI commands:
 
 - `maid validate`
@@ -47,6 +60,8 @@ Current CLI commands:
 - `maid test`
 - `maid pgtap`
 - `maid verify`
+- `maid obligations`
+- `maid replay`
 - `maid assess`
 - `maid plan`
 - `maid task`

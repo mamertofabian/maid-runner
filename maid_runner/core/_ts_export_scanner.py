@@ -497,8 +497,8 @@ def _module_local_declaration_names(root, source: bytes) -> set[str]:
         if child.type == "export_statement":
             if _export_source(child, source) is not None:
                 continue
-            if any(grandchild.type == "default" for grandchild in child.children):
-                continue
+            # A named default declaration introduces a local binding.
+            # Only a separate export clause exposes it under a named key.
             for grandchild in child.children:
                 names.update(_local_declaration_names(grandchild, source))
             continue
@@ -680,3 +680,235 @@ def _child_by_type(node, child_type: str):
 
 def _text(node, source: bytes) -> str:
     return source[node.start_byte : node.end_byte].decode("utf-8")
+
+
+def _erased_export(node) -> bool:
+    """Recognize tree-sitter's type modifier, not an identifier named type."""
+    return any(child.type == "type" for child in node.children)
+
+
+def _export_label(node, source):
+    if not node:
+        return None
+    if node.type == "string" and node.named_child_count == 1:
+        node = node.named_children[0]
+    if node.type not in ("identifier", "type_identifier", "string_fragment"):
+        return None
+    text = _text(node, source)
+    # Do not mistake a raw Unicode escape for a different exported name.
+    return None if "\\" in text else text
+
+
+def _may_export(statement, source, name, type_use):
+    """Can this statement compete for a star binding? Unknown shapes can."""
+    if not type_use and _erased_export(statement):
+        return False
+    if any(child.type == "default" for child in statement.children):
+        return False
+    group = _child_by_type(statement, "namespace_export")
+    if group:
+        labels = [child for child in group.named_children if child.type != "comment"]
+        return len(labels) != 1 or _export_label(labels[0], source) in (None, name)
+    clause = _child_by_type(statement, "export_clause")
+    if clause:
+        for item in clause.named_children:
+            if item.type != "export_specifier" or (
+                not type_use and _erased_export(item)
+            ):
+                continue
+            bound = item.child_by_field_name("alias") or item.child_by_field_name(
+                "name"
+            )
+            if _export_label(bound, source) in (None, name):
+                return True
+        return False
+    declaration = statement.child_by_field_name("declaration")
+    if not declaration:
+        return True
+    if not type_use and declaration.type in (
+        "interface_declaration",
+        "type_alias_declaration",
+    ):
+        return False
+    bindings = [
+        child
+        for child in declaration.named_children
+        if child.type == "variable_declarator"
+    ] or [declaration]
+    return any(
+        _export_label(item.child_by_field_name("name"), source) in (None, name)
+        for item in bindings
+    )
+
+
+def _export_source_bytes(path: Path) -> bytes:
+    """Only a component's module script can supply named ES exports."""
+    if path.suffix != ".svelte":
+        return path.read_bytes()
+    try:
+        from tree_sitter import Language, Parser
+        import tree_sitter_svelte
+        from maid_runner.validators.svelte import _extract_script_blocks
+    except ImportError:
+        return b""
+    parser = Parser(Language(tree_sitter_svelte.language()))
+    scripts = _extract_script_blocks(path.read_text(), parser)
+    modules = [text for text, is_module in scripts if is_module]
+    return modules[0].encode() if len(modules) == 1 else b""
+
+
+def _star_candidate(path, name, type_use):
+    """Only exclude a second source if its direct exports rule it out."""
+    if not path or not path.is_file() or path.suffix == ".svelte":
+        return True
+    parser = _make_ts_barrel_parser(path)
+    if not parser:
+        return True
+    source = _export_source_bytes(path)
+    root = parser.parse(source).root_node
+    return root.has_error or any(
+        _may_export(child, source, name, type_use)
+        for child in root.named_children
+        if child.type == "export_statement"
+    )
+
+
+def _named_export_origin(
+    path: Path, name: str, *, locate, namespace=False, type_use=False
+) -> tuple[str, str] | None:
+    """Resolve a unique one-level binding. Never guess across competing stars."""
+    parser = _make_ts_barrel_parser(path)
+    if not parser:
+        return None
+    source = _export_source_bytes(path)
+    root = parser.parse(source).root_node
+    if root.has_error:
+        return None
+    origins = []
+    stars = []
+    allow_star = name != "default" and not namespace
+    for statement in root.named_children:
+        if statement.type != "export_statement":
+            continue
+        if not type_use and _erased_export(statement):
+            continue
+        literal = statement.child_by_field_name("source")
+        if literal and (
+            literal.named_child_count != 1
+            or literal.named_children[0].type != "string_fragment"
+        ):
+            return None
+        spec = _export_source(statement, source)
+        group = _child_by_type(statement, "namespace_export")
+        if group:
+            labels = [item for item in group.named_children if item.type != "comment"]
+            label = _export_label(labels[0], source) if len(labels) == 1 else None
+            if label is None:
+                return None
+            if label == name:
+                if not namespace or not spec:
+                    return None
+                origins.append((spec, name))
+            continue
+        if spec and _is_star_export(statement):
+            stars.append((spec, name))
+            continue
+        clause = _child_by_type(statement, "export_clause")
+        if not clause:
+            if _may_export(statement, source, name, type_use):
+                allow_star = False
+            continue
+        for item in clause.named_children:
+            if item.type != "export_specifier":
+                continue
+            if not type_use and _erased_export(item):
+                continue
+            local = item.child_by_field_name("name")
+            exported = item.child_by_field_name("alias") or local
+            bound = _export_label(exported, source)
+            if bound is None:
+                return None
+            if bound == name:
+                origin = _export_label(local, source)
+                if not spec or namespace or not origin:
+                    return None
+                origins.append((spec, origin))
+    if not origins and allow_star:
+        if len(stars) == 1:
+            return stars[0]
+        providers = {}
+        for spec, original in stars:
+            provider = locate(spec)
+            if not provider:
+                return None
+            if provider not in providers and _star_candidate(provider, name, type_use):
+                providers[provider] = (spec, original)
+        origins = list(providers.values())
+    return origins[0] if len(origins) == 1 else None
+
+
+def _local_export_name(path: Path, name: str, *, type_use=False) -> str | None:
+    """Map an exported label to its direct declaration, never an importer's alias."""
+    if path.suffix == ".svelte" and name == "default":
+        return path.stem
+    if not path.is_file():
+        return name if name != "default" else None
+    parser = _make_ts_barrel_parser(path)
+    if not parser:
+        return None
+    source = _export_source_bytes(path)
+    root = parser.parse(source).root_node
+    if root.has_error:
+        return None
+    local = set()
+    bindings = set()
+    for node in root.named_children:
+        export = node.type == "export_statement"
+        if export and (
+            _export_source(node, source) is not None
+            or (not type_use and _erased_export(node))
+        ):
+            continue
+        declaration = node.child_by_field_name("declaration") if export else node
+        if declaration and (
+            type_use
+            or declaration.type
+            not in (
+                "interface_declaration",
+                "type_alias_declaration",
+                "ambient_declaration",
+            )
+        ):
+            names = _local_declaration_names(declaration, source)
+            local.update(names)
+        else:
+            names = set()
+        if not export:
+            continue
+        if any(c.type == "default" for c in node.children):
+            if name == "default":
+                bindings.update(names)
+                value = node.child_by_field_name("value")
+                if value and value.type == "identifier":
+                    bindings.add(_text(value, source))
+            continue
+        if name in names:
+            bindings.add(name)
+        clause = _child_by_type(node, "export_clause")
+        if clause:
+            for item in clause.named_children:
+                if item.type != "export_specifier" or (
+                    not type_use and _erased_export(item)
+                ):
+                    continue
+                original = item.child_by_field_name("name")
+                if (
+                    _export_label(item.child_by_field_name("alias") or original, source)
+                    == name
+                ):
+                    bindings.add(_export_label(original, source))
+    if len(bindings) == 1:
+        binding = bindings.pop()
+        if binding in local:
+            return binding
+    return None

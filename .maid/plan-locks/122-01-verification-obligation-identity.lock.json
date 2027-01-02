@@ -1,0 +1,292 @@
+{
+  "manifest_path": "manifests/122-01-verification-obligation-identity.manifest.yaml",
+  "manifest_hash": "sha256-contract:9ddaf5c095c396d741db526a857a96b75519a27e6e4fb97187e56a1017cb1aa5",
+  "test_hashes": {
+    "tests/core/test_verification_obligation_identity.py": "sha256-pyast:v2:f34943e7c4131dead27636a9c6d94bf819cb390a23e77f0d3207d5eb344eada2"
+  },
+  "created_at": "2026-12-19T20:19:35.569338+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:8f7cfc68e6ab8005ac8633a6c4eb25d02a22aa8ef5ae53382ad58e45f29c9019",
+      "prior_test_hashes": {
+        "tests/core/test_verification_obligation_identity.py": "sha256-pyast:v2:f34943e7c4131dead27636a9c6d94bf819cb390a23e77f0d3207d5eb344eada2"
+      },
+      "revised_at": "2026-12-19T20:19:36.108758+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/122-01-verification-obligation-identity.manifest.yaml -> manifests/122-01-verification-obligation-identity.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T20:19:35.852331+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_verification_obligation_identity.py",
+        "exit_code": 1,
+        "output_tail": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def _row():\n>       from maid_runner.core.verification_obligation import VerificationObligation\nE       ModuleNotFoundError: No module named 'maid_runner.core.verification_obligation'\n\ntests/core/test_verification_obligation_identity.py:7: ModuleNotFoundError\n__________ test_obligation_order_is_stable_and_rejects_duplicate_ids ___________\n\n    def test_obligation_order_is_stable_and_rejects_duplicate_ids():\n>       from maid_runner.core.verification_obligation import order_obligations\nE       ModuleNotFoundError: No module named 'maid_runner.core.verification_obligation'\n\ntests/core/test_verification_obligation_identity.py:132: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_verification_obligation_identity.py::test_obligation_identity_survives_relocation_reordering_and_new_evidence\nFAILED tests/core/test_verification_obligation_identity.py::test_obligation_keys_distinguish_owners_overloads_commands_and_properties\nFAILED tests/core/test_verification_obligation_identity.py::test_obligation_records_reject_invalid_scope_paths_and_states\nFAILED tests/core/test_verification_obligation_identity.py::test_obligation_order_is_stable_and_rejects_duplicate_ids\n4 failed in 0.12s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.artifact_kind",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.artifact_kind:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.artifact_kind:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.artifact_kind:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.command",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.command:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.command:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.command:type=tuple[str, ...] | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.diagnostic",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.diagnostic:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.diagnostic:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.diagnostic:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.evidence_kind",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.evidence_kind:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.evidence_kind:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.evidence_kind:type=str",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.file_path",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.file_path:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.file_path:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.file_path:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.manifest_path",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.manifest_path:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.manifest_path:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.manifest_path:type=str",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.obligation_id",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.obligation_id:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.obligation_id:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.obligation_id:type=str",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.property_id",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.property_id:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.property_id:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.property_id:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.qualified_name",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.qualified_name:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.qualified_name:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.qualified_name:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.required",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.required:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.required:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.required:type=bool",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.requirement",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.requirement:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.requirement:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.requirement:type=str",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.rule",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.rule:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.rule:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.rule:type=str",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.scope",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.scope:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.scope:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.scope:type=str",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.signature",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.signature:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.signature:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.signature:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.source",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.source:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.source:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.source:type=str | None",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.status",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.status:kind=attribute",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.status:of=VerificationObligation",
+      "maid_runner/core/verification_obligation.py:attribute:VerificationObligation.status:type=str",
+      "maid_runner/core/verification_obligation.py:class:VerificationObligation",
+      "maid_runner/core/verification_obligation.py:class:VerificationObligation:kind=class",
+      "maid_runner/core/verification_obligation.py:function:order_obligations",
+      "maid_runner/core/verification_obligation.py:function:order_obligations:arg=records:type=tuple[VerificationObligation, ...]:default=None",
+      "maid_runner/core/verification_obligation.py:function:order_obligations:kind=function",
+      "maid_runner/core/verification_obligation.py:function:order_obligations:returns=tuple[VerificationObligation, ...]",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_identity_survives_relocation_reordering_and_new_evidence",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_identity_survives_relocation_reordering_and_new_evidence:kind=test_function",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_keys_distinguish_owners_overloads_commands_and_properties",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_keys_distinguish_owners_overloads_commands_and_properties:kind=test_function",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_order_is_stable_and_rejects_duplicate_ids",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_order_is_stable_and_rejects_duplicate_ids:kind=test_function",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_records_reject_invalid_scope_paths_and_states",
+      "tests/core/test_verification_obligation_identity.py:test_obligation_records_reject_invalid_scope_paths_and_states:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/verification_obligation.py",
+        "tests/core/test_verification_obligation_identity.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/result.py",
+        "maid_runner/core/types.py",
+        "manifests/drafts/122-00-verification-obligations.epic.yaml"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/verification_obligation.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "VerificationObligation"
+            },
+            {
+              "kind": "attribute",
+              "name": "manifest_path",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "scope",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "rule",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "file_path",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "artifact_kind",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "qualified_name",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "signature",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "command",
+              "of": "VerificationObligation",
+              "type": "tuple[str, ...] | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "property_id",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "requirement",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "required",
+              "of": "VerificationObligation",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "evidence_kind",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "source",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "diagnostic",
+              "of": "VerificationObligation",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "obligation_id",
+              "of": "VerificationObligation",
+              "type": "str"
+            },
+            {
+              "kind": "function",
+              "name": "order_obligations",
+              "args": [
+                {
+                  "name": "records",
+                  "type": "tuple[VerificationObligation, ...]"
+                }
+              ],
+              "returns": "tuple[VerificationObligation, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_verification_obligation_identity.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_obligation_identity_survives_relocation_reordering_and_new_evidence"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_obligation_keys_distinguish_owners_overloads_commands_and_properties"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_obligation_records_reject_invalid_scope_paths_and_states"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_obligation_order_is_stable_and_rejects_duplicate_ids"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/122-00-verification-obligations.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/result.py"
+      ]
+    },
+    "test_files": [
+      "tests/core/test_verification_obligation_identity.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_verification_obligation_identity.py"
+    ],
+    "acceptance_commands": []
+  }
+}

@@ -1,0 +1,188 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Verify a local TypeScript record and mutation target against actual project emit
+type: feature
+created: '2026-12-23T00:47:30Z'
+metadata:
+  priority: high
+  epic: 132-00-typescript-state-transitions
+  tags:
+  - verification
+  - typescript
+  - transitions
+description: |
+  Requires 132-01. Complete parent 132-01 by binding the native declaration to
+  the same project and exact source executed later. Return a TypeScriptProgram
+  using the existing resolver pipeline. No target invocation, runtime object, new
+  package or scalar API change. Keep the current NodeNext ESM single-file
+  profile. Reuse toolchain discovery, lookup inventory including absent paths,
+  deadline, compiler API, CLI and isolated emit comparison, output bounds,
+  cleanup, drift checks and diagnostics. Require a consistent source, alias,
+  parameter order, export and field layout across binding and compilation. The
+  program identity must cover the native contract digest and the actual compiler
+  bridge, inputs and emit. Do not trust a type erased from JS or a
+  caller-supplied artifact that differs from the bound plan.
+
+  Admit exactly one private local type alias before one directly exported
+  synchronous named function. For the withdrawal use type Account = { balance:
+  number; owner: number } and withdraw(account: Account, amount: number):
+  boolean. Check source syntax and TypeChecker symbols, including the state
+  parameter reference to that declaration and exactly the declared required
+  mutable fields in order. Reject readonly, optional, duplicate, extra or missing
+  fields, unions, any, assertions, index or call signatures, accessors in the
+  declared type, computed names, imports, alias chains, classes, namespace
+  merging, generics and overloads. Verify that the private alias needs no public
+  artifact in the ordinary structural validator. Check the emitted JS separately
+  after type erasure. Reject aliasing of intrinsics and computed record members.
+  Keep scalar admission unchanged and reject a transition program through scalar
+  worker entry points.
+
+  Use a narrow transition-only syntax profile for direct declared field reads and
+  assignments, arithmetic, conditions, number and boolean returns, throws and
+  local state rebinding to a matching object literal. Exercise the actual
+  mutation, including account.balance = account.balance - amount. Allow a bounded
+  set of explicit shape-changing operations for runtime negative cases, including
+  Object.defineProperty on the state parameter with a literal descriptor
+  including a throwing getter, Reflect.deleteProperty and Object.setPrototypeOf
+  with null. Require unshadowed standard library bindings and restrict these
+  forms in both source and emit. For Object.defineProperty, admit a literal
+  string key or exactly the unshadowed zero-argument Symbol() intrinsic in key
+  position. Include a nonenumerable extra string field and an enumerable symbol
+  field with valid declared fields so both bypass Object.keys. Reject arbitrary
+  key expressions and shadowed Object, Reflect or Symbol bindings. No arbitrary
+  calls, escapes, alias capture, custom interpreter or flow analysis. Include
+  source rejection tests for unsupported forms and compiler-valid runtime
+  negatives for 132-03. Compile number-returning variants at both safe endpoints
+  and with arithmetic yielding negative zero, nonfinite, fractional and unsafe
+  results. Leave runtime scalar checks to 132-03. Preserve the original
+  resolver's failure categories. Red starts with the missing resolver and
+  rejection of a valid local alias by the scalar-only compiler. Run live checks
+  on a supported Linux installation with project-local TypeScript and Node.
+
+  Acceptance requires live compilation on supported Linux with procfs, Node,
+  project-local TypeScript and the required Python extras. Report tool versions
+  and skips. A skipped live scenario provides no acceptance evidence.
+temptations:
+- risk: Trust a structural TypeScript assignment or emitted JS alone.
+  instead: Check both the actual alias symbol and exact field declarations before comparing all emitted bytes.
+- risk: Relax the scalar leaf profile to permit mutation.
+  instead: Gate both syntax walks by the native plan and prove scalar mutation remains unsupported.
+- risk: Assume unchanged output means unchanged evidence.
+  instead: Change the alias, configuration, compiler inputs and adjacent resolution candidates independently.
+files:
+  create:
+  - path: tests/core/test_resolve_typescript_transition_programs.py
+    artifacts:
+    - kind: test_function
+      name: test_withdrawal_alias_resolves_to_the_single_named_export
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_exact_field_order_and_symbol_identity_are_required
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_mutation_rebinding_and_descriptor_fixtures_compile_without_execution
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_invalid_shapes_and_escaped_state_are_unsupported
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_scalar_profile_and_wrong_program_reuse_remain_closed
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_divergent_emit_or_resolution_drift_prevents_binding
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_numeric_return_variants_bind_without_loosening_declared_types
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_hidden_and_symbol_key_fixtures_require_exact_intrinsic_bindings
+      args:
+      - name: tmp_path
+  edit:
+  - path: maid_runner/core/typescript_program.py
+    artifacts:
+    - kind: function
+      name: resolve_typescript_transition_program
+      args:
+      - name: project_root
+        type: Path
+      - name: file_path
+        type: str
+      - name: plan
+        type: PreparedTransition
+      - name: timeout_seconds
+        type: float
+      - name: output_limit_bytes
+        type: int
+      returns: TypeScriptProgram
+  scope:
+  - path: maid_runner/core/ts_semantic_compiler.cjs
+    reason: Check the local alias, supported mutation syntax, resolved symbols and corresponding emitted leaf under a separate request profile.
+  read:
+  - tests/core/test_declare_typescript_transitions.py
+  - manifests/drafts/132-00-typescript-state-transitions.epic.yaml
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/semantic_contract.py
+  - maid_runner/core/transition_contract.py
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_freshness.py
+  - maid_runner/validators/typescript.py
+  - maid_runner/validators/_typescript_implementation.py
+  - package.json
+  - package-lock.json
+  - tests/core/test_resolve_typescript_programs.py
+  - tests/core/test_supervise_typescript_cases.py
+  - maid_runner/core/semantic_expressions.py
+  - maid_runner/core/_test_command_execution.py
+validate:
+- uv run python -m pytest -q tests/core/test_declare_typescript_transitions.py tests/core/test_resolve_typescript_transition_programs.py tests/core/test_resolve_typescript_programs.py tests/core/test_supervise_typescript_cases.py
+outcome:
+  status: completed
+  summary: Resolved native TS transition programs through the existing supervised TypeScript API
+    and project compiler, verifying local alias symbols and exact output.
+  lessons:
+  - lesson_type: test-design
+    summary: Use real structural calls, distinguish symbol from hidden keys and check getter bodies
+      and annotations before type erasure.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review ran 13 additional compiler probes on Node 26 and TS 5.9.3, confirming
+      exact bindings and scalar compatibility. Restricted getter traps to closed throws.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/core/test_declare_typescript_transitions.py
+    - tests/core/test_resolve_typescript_transition_programs.py
+    - tests/core/test_resolve_typescript_programs.py
+    - tests/core/test_supervise_typescript_cases.py
+    status: passed
+    summary: Declared command passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/132-02-resolve-typescript-transition-programs.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-23T08:56:16+08:00'

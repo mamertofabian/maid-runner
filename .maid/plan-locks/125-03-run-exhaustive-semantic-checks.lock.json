@@ -1,0 +1,659 @@
+{
+  "manifest_path": "manifests/125-03-run-exhaustive-semantic-checks.manifest.yaml",
+  "manifest_hash": "sha256-contract:28465fe3fa279f1dd2ab08d56ea3956668e7391e3dadc251a51b79a6105aa1ea",
+  "test_hashes": {
+    "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19"
+  },
+  "created_at": "2026-12-19T23:41:45.225839+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:1d00dc916a22dbd55c60495c8ac11c02978c7d379749ca4c175b80a44b2cdba5",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:b5784605c66a56ad0dd48f4b023c76ba8fefd009a4f526671d3376d7c958ff6b"
+      },
+      "revised_at": "2026-12-19T23:41:45.806588+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/125-03-run-exhaustive-semantic-checks.manifest.yaml -> manifests/125-03-run-exhaustive-semantic-checks.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:9a67f7d03220e7879a6ddcaa5a5325ad0bdb23921cc84f28a9a351334f491ed9",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:b5784605c66a56ad0dd48f4b023c76ba8fefd009a4f526671d3376d7c958ff6b"
+      },
+      "revised_at": "2026-12-19T23:50:45.029582+00:00",
+      "reason": "Reject rounded literals and inconsistent eligibility, witness order or residual counts",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_known_witnesses_constrain_remaining_union_counts_and_order",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_known_witnesses_constrain_remaining_union_counts_and_order:arg=tmp_path:type=None:default=None",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_known_witnesses_constrain_remaining_union_counts_and_order:kind=test_function",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_reported_eligibility_matches_the_declared_filter_and_classified_prefix",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_reported_eligibility_matches_the_declared_filter_and_classified_prefix:arg=tmp_path:type=None:default=None",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_reported_eligibility_matches_the_declared_filter_and_classified_prefix:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:c08390325c4c316a742c1174f91d827767e96154e05222c42241acc6e56a7469",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:27078da45d79f9c80f38408f607722c5a290f70fe8ac7825440bc7f3031b6830"
+      },
+      "revised_at": "2026-12-19T23:54:18.608670+00:00",
+      "reason": "Bound residual violations by eligible positions after the first witnesses",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_residual_union_cannot_assign_violations_before_first_witnesses",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_residual_union_cannot_assign_violations_before_first_witnesses:arg=tmp_path:type=None:default=None",
+          "tests/core/test_run_exhaustive_semantic_checks.py:test_residual_union_cannot_assign_violations_before_first_witnesses:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T23:54:18.986070+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_run_exhaustive_semantic_checks.py",
+        "exit_code": 1,
+        "output_tail": "tests/core/test_run_exhaustive_semantic_checks.py:455: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_maximum_reports_exact_totals_and_first_witnesses\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_singleton_counterexample_and_repaired_domain_are_reproducible\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_eligible_exceptions_and_wrong_result_types_fail_every_rule\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_empty_filters_and_expression_overflow_never_pass\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_nonlocal_paths_and_incompatible_targets_are_rejected\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_fresh_child_uses_current_source_and_keeps_parent_imports_clean\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_deadline_output_and_descendant_limits_terminate_the_worker\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_malformed_transport_and_contradictory_totals_are_rejected\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_partial_results_retain_only_confirmed_observations\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_oversized_target_integers_fail_without_serializing_the_value\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_unavailable_supervision_never_imports_the_target\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_reported_eligibility_matches_the_declared_filter_and_classified_prefix\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_known_witnesses_constrain_remaining_union_counts_and_order\nFAILED tests/core/test_run_exhaustive_semantic_checks.py::test_residual_union_cannot_assign_violations_before_first_witnesses\n17 failed in 0.21s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/125-01-declare-bounded-semantic-contracts.lock.json",
+      ".maid/plan-locks/125-02-validate-semantic-expressions.lock.json",
+      ".maid/plan-locks/125-04-enforce-semantic-verification.lock.json",
+      "docs/reference/examples.rst",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/cli/commands/plan.py",
+      "maid_runner/cli/commands/verify.py",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/obligation_evidence.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/semantic_contract.py",
+      "maid_runner/core/semantic_expressions.py",
+      "maid_runner/core/types.py",
+      "maid_runner/core/verification_requirements.py",
+      "maid_runner/core/verify_summary.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "manifests/125-02-validate-semantic-expressions.manifest.yaml",
+      "manifests/125-04-enforce-semantic-verification.manifest.yaml",
+      "manifests/drafts/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "manifests/drafts/125-02-validate-semantic-expressions.manifest.yaml",
+      "manifests/drafts/125-04-enforce-semantic-verification.manifest.yaml",
+      "tests/cli/test_enforce_semantic_verification.py",
+      "tests/core/test_declare_bounded_semantic_contracts.py",
+      "tests/core/test_validate_semantic_expressions.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.candidates",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.candidates:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.candidates:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.candidates:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.checked",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.checked:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.checked:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.checked:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.complete",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.complete:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.complete:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.complete:type=bool",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.contract_digest",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.contract_digest:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.contract_digest:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.contract_digest:type=str",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.diagnostic",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.diagnostic:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.diagnostic:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.diagnostic:type=str | None",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.eligible",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.eligible:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.eligible:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.eligible:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.excluded",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.excluded:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.excluded:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.excluded:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.file_path",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.file_path:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.file_path:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.file_path:type=str",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.function_name",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.function_name:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.function_name:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.function_name:type=str",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.passed",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.passed:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.passed:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.passed:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.properties",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.properties:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.properties:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.properties:type=tuple[PropertyEvidence, ...]",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.source_digest",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.source_digest:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.source_digest:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.source_digest:type=str",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.status",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.status:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.status:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.status:type=str",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.violating",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.violating:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.violating:of=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:ExhaustiveEvidence.violating:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.first_failure",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.first_failure:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.first_failure:of=PropertyEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.first_failure:type=SemanticWitness | None",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.property_id",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.property_id:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.property_id:of=PropertyEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.property_id:type=str",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.violations",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.violations:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.violations:of=PropertyEvidence",
+      "maid_runner/core/semantic_execution.py:attribute:PropertyEvidence.violations:type=int",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.actual",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.actual:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.actual:of=SemanticWitness",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.actual:type=int | bool | None",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.inputs",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.inputs:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.inputs:of=SemanticWitness",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.inputs:type=tuple[int | bool, ...]",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.reason",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.reason:kind=attribute",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.reason:of=SemanticWitness",
+      "maid_runner/core/semantic_execution.py:attribute:SemanticWitness.reason:type=str",
+      "maid_runner/core/semantic_execution.py:class:ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:class:ExhaustiveEvidence:kind=class",
+      "maid_runner/core/semantic_execution.py:class:PropertyEvidence",
+      "maid_runner/core/semantic_execution.py:class:PropertyEvidence:kind=class",
+      "maid_runner/core/semantic_execution.py:class:SemanticWitness",
+      "maid_runner/core/semantic_execution.py:class:SemanticWitness:kind=class",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=project_root:type=Path:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:kind=function",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:returns=ExhaustiveEvidence",
+      "maid_runner/core/semantic_execution.py:function:validate_exhaustive_evidence",
+      "maid_runner/core/semantic_execution.py:function:validate_exhaustive_evidence:arg=evidence:type=ExhaustiveEvidence:default=None",
+      "maid_runner/core/semantic_execution.py:function:validate_exhaustive_evidence:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/semantic_execution.py:function:validate_exhaustive_evidence:kind=function",
+      "maid_runner/core/semantic_execution.py:function:validate_exhaustive_evidence:returns=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_deadline_output_and_descendant_limits_terminate_the_worker",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_deadline_output_and_descendant_limits_terminate_the_worker:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_deadline_output_and_descendant_limits_terminate_the_worker:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_eligible_exceptions_and_wrong_result_types_fail_every_rule",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_eligible_exceptions_and_wrong_result_types_fail_every_rule:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_eligible_exceptions_and_wrong_result_types_fail_every_rule:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_empty_filters_and_expression_overflow_never_pass",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_empty_filters_and_expression_overflow_never_pass:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_empty_filters_and_expression_overflow_never_pass:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_fresh_child_uses_current_source_and_keeps_parent_imports_clean",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_fresh_child_uses_current_source_and_keeps_parent_imports_clean:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_fresh_child_uses_current_source_and_keeps_parent_imports_clean:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_known_witnesses_constrain_remaining_union_counts_and_order",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_known_witnesses_constrain_remaining_union_counts_and_order:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_known_witnesses_constrain_remaining_union_counts_and_order:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_malformed_transport_and_contradictory_totals_are_rejected",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_malformed_transport_and_contradictory_totals_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_malformed_transport_and_contradictory_totals_are_rejected:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_maximum_reports_exact_totals_and_first_witnesses",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_maximum_reports_exact_totals_and_first_witnesses:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_maximum_reports_exact_totals_and_first_witnesses:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_nonlocal_paths_and_incompatible_targets_are_rejected",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_nonlocal_paths_and_incompatible_targets_are_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_nonlocal_paths_and_incompatible_targets_are_rejected:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_oversized_target_integers_fail_without_serializing_the_value",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_oversized_target_integers_fail_without_serializing_the_value:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_oversized_target_integers_fail_without_serializing_the_value:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_partial_results_retain_only_confirmed_observations",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_partial_results_retain_only_confirmed_observations:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_partial_results_retain_only_confirmed_observations:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_reported_eligibility_matches_the_declared_filter_and_classified_prefix",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_reported_eligibility_matches_the_declared_filter_and_classified_prefix:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_reported_eligibility_matches_the_declared_filter_and_classified_prefix:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_residual_union_cannot_assign_violations_before_first_witnesses",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_residual_union_cannot_assign_violations_before_first_witnesses:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_residual_union_cannot_assign_violations_before_first_witnesses:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_singleton_counterexample_and_repaired_domain_are_reproducible",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_singleton_counterexample_and_repaired_domain_are_reproducible:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_singleton_counterexample_and_repaired_domain_are_reproducible:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_unavailable_supervision_never_imports_the_target",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_unavailable_supervision_never_imports_the_target:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_unavailable_supervision_never_imports_the_target:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_unavailable_supervision_never_imports_the_target:kind=test_function",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses:arg=tmp_path:type=None:default=None",
+      "tests/core/test_run_exhaustive_semantic_checks.py:test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/semantic_execution.py",
+        "tests/core/test_run_exhaustive_semantic_checks.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/_artifact_coverage_fallback_worker.py",
+        "maid_runner/core/_knockout_worker.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/types.py",
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml"
+      ],
+      "scope": [
+        "maid_runner/core/_test_command_execution.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "SemanticWitness"
+            },
+            {
+              "kind": "attribute",
+              "name": "inputs",
+              "of": "SemanticWitness",
+              "type": "tuple[int | bool, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "actual",
+              "of": "SemanticWitness",
+              "type": "int | bool | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "reason",
+              "of": "SemanticWitness",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "PropertyEvidence"
+            },
+            {
+              "kind": "attribute",
+              "name": "property_id",
+              "of": "PropertyEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "violations",
+              "of": "PropertyEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "first_failure",
+              "of": "PropertyEvidence",
+              "type": "SemanticWitness | None"
+            },
+            {
+              "kind": "class",
+              "name": "ExhaustiveEvidence"
+            },
+            {
+              "kind": "attribute",
+              "name": "file_path",
+              "of": "ExhaustiveEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "function_name",
+              "of": "ExhaustiveEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract_digest",
+              "of": "ExhaustiveEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "source_digest",
+              "of": "ExhaustiveEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "candidates",
+              "of": "ExhaustiveEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "eligible",
+              "of": "ExhaustiveEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "excluded",
+              "of": "ExhaustiveEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "checked",
+              "of": "ExhaustiveEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "passed",
+              "of": "ExhaustiveEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "violating",
+              "of": "ExhaustiveEvidence",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "complete",
+              "of": "ExhaustiveEvidence",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "status",
+              "of": "ExhaustiveEvidence",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "diagnostic",
+              "of": "ExhaustiveEvidence",
+              "type": "str | None"
+            },
+            {
+              "kind": "attribute",
+              "name": "properties",
+              "of": "ExhaustiveEvidence",
+              "type": "tuple[PropertyEvidence, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "run_exhaustive_check",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "ExhaustiveEvidence"
+            },
+            {
+              "kind": "function",
+              "name": "validate_exhaustive_evidence",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "evidence",
+                  "type": "ExhaustiveEvidence"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_run_exhaustive_semantic_checks.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_maximum_reports_exact_totals_and_first_witnesses",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_singleton_counterexample_and_repaired_domain_are_reproducible",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_preconditions_exclude_inputs_before_one_call_per_eligible_tuple",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mixed_boolean_integer_and_nullary_enumeration_is_deterministic",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_eligible_exceptions_and_wrong_result_types_fail_every_rule",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_filters_and_expression_overflow_never_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nonlocal_paths_and_incompatible_targets_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_fresh_child_uses_current_source_and_keeps_parent_imports_clean",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_deadline_output_and_descendant_limits_terminate_the_worker",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_malformed_transport_and_contradictory_totals_are_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_partial_results_retain_only_confirmed_observations",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worker_rejects_false_product_impossible_union_and_missing_or_spurious_witnesses",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_oversized_target_integers_fail_without_serializing_the_value",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unavailable_supervision_never_imports_the_target",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reported_eligibility_matches_the_declared_filter_and_classified_prefix",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_known_witnesses_constrain_remaining_union_counts_and_order",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_residual_union_cannot_assign_violations_before_first_witnesses",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/semantic_expressions.py",
+        "maid_runner/core/runtime_evidence.py",
+        "maid_runner/core/_artifact_coverage_fallback_worker.py",
+        "maid_runner/core/_knockout_worker.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/_test_command_execution.py",
+          "reason": "Reuse or extract private bounded process supervision without changing ordinary validation command semantics."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_run_exhaustive_semantic_checks.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_run_exhaustive_semantic_checks.py"
+    ],
+    "acceptance_commands": []
+  }
+}

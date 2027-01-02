@@ -25,10 +25,15 @@ from maid_runner.core._test_runner_invocation import (
 from maid_runner.core.result import ErrorCode, Location, ValidationError
 from maid_runner.core.types import (
     AcceptanceConfig,
+    IntegerDomain,
+    Postcondition,
+    SemanticContract,
+    GenerationPolicy,
     AgentProvenance,
     ArgSpec,
     ArtifactKind,
     ArtifactSpec,
+    Assumption,
     DeleteSpec,
     FileMode,
     FileSpec,
@@ -195,7 +200,10 @@ def validate_manifest_schema(data: dict, schema_version: str = "2") -> list[str]
         schema,
         format_checker=jsonschema.FormatChecker(),
     )
-    errors = [_format_schema_error(e) for e in validator.iter_errors(data)]
+    errors = [_format_schema_error(e, data) for e in validator.iter_errors(data)]
+    if not errors and schema_version == "2":
+        errors.extend(_assumption_errors(data))
+        errors.extend(_semantic_errors(data))
     errors.extend(_validate_outcome_completed_at(data))
     return errors
 
@@ -209,7 +217,90 @@ _REMOVED_TEST_ARTIFACT_HINT = (
 )
 
 
-def _format_schema_error(error: jsonschema.ValidationError) -> str:
+def _semantic_errors(data):
+    from collections import Counter
+    from .typescript_contract import (
+        _check_svelte_boundary,
+        prepare_typescript_contract,
+        prepare_typescript_transition,
+    )
+    from .semantic_contract import _validate_target
+    from .semantic_expressions import prepare_semantic_contract
+
+    sections = ("create", "edit", "snapshot")
+    targets = Counter(
+        (Path(f["path"]), a["name"])
+        for section in sections
+        for f in data.get("files", {}).get(section, ())
+        if f["path"].endswith(".ts")
+        for a in f["artifacts"]
+        if a["kind"] == "function"
+    )
+    for section in sections:
+        for i, spec in enumerate(data.get("files", {}).get(section, ())):
+            for j, art in enumerate(spec["artifacts"]):
+                if "contract" not in art:
+                    continue
+                location = f"files.{section}.{i}.artifacts.{j}.contract"
+                try:
+                    if spec.get("status") == "absent":
+                        raise ValueError("Target must be present")
+                    artifact = _parse_artifact(art)
+                    if spec["path"].endswith(".ts"):
+                        if targets[Path(spec["path"]), art["name"]] != 1:
+                            raise ValueError("Ambiguous TypeScript declaration")
+                        binder = (
+                            prepare_typescript_transition
+                            if artifact.contract.state
+                            else prepare_typescript_contract
+                        )
+                        binder(spec["path"], artifact)
+                        continue
+                    _check_svelte_boundary(spec["path"])
+                    _validate_target(spec["path"])
+                    if artifact.contract.mode == "transition":
+                        from .transition_contract import prepare_transition
+
+                        prepare_transition(artifact)
+                    else:
+                        prepare_semantic_contract(artifact)
+                except (ValueError, TypeError) as exc:
+                    yield f"{location}: {exc}"
+
+
+def _assumption_errors(data: dict) -> list[str]:
+    errors = []
+    ids = set()
+    for index, item in enumerate(data.get("assumptions", ())):
+        if item["id"] in ids:
+            errors.append(f"assumptions.{index}.id: duplicate local ID")
+        ids.add(item["id"])
+    for section in ("create", "edit", "snapshot"):
+        for i, spec in enumerate(data.get("files", {}).get(section, ())):
+            for j, art in enumerate(spec["artifacts"]):
+                for k, ref in enumerate(art.get("assumption_ids", ())):
+                    if ref not in ids:
+                        errors.append(
+                            f"files.{section}.{i}.artifacts.{j}.assumption_ids.{k}: undeclared local ID"
+                        )
+    return errors
+
+
+def _format_schema_error(error: jsonschema.ValidationError, data: dict) -> str:
+    parts = list(error.absolute_path)
+    if len(parts) >= 5 and parts[0] == "files" and parts[3] == "artifacts":
+        art = data["files"][parts[1]][parts[2]]["artifacts"][parts[4]]
+        if isinstance(art, dict) and "contract" in art:
+            if len(parts) == 5:
+                parts.extend(
+                    key for key in ("signature", "of", "type_parameters") if key in art
+                )
+            return ".".join(map(str, parts[:6])) + ": invalid semantic contract"
+    if "contract" in error.absolute_path:
+        return ".".join(map(str, error.absolute_path)) + ": invalid semantic contract"
+    if any(key in error.absolute_path for key in ("assumptions", "assumption_ids")):
+        path = ".".join(map(str, error.absolute_path))
+        return f"{path}: invalid assumption ({error.validator})"
     if not error.absolute_path:
         return error.message
     path = ".".join(str(part) for part in error.absolute_path)
@@ -835,7 +926,41 @@ def save_manifest(manifest: Manifest, path: Union[str, Path]) -> None:
             f"use one of {', '.join(sorted(_SUFFIX_FORMATS))}"
         )
 
+    # An empty tuple alone means no declaration. Reject invalid containers
+    # before serialization can silently omit them or coerce them to lists.
+    declarations = [manifest.verification_require]
+    declarations.extend(
+        a.verification_require for f in manifest.all_file_specs for a in f.artifacts
+    )
+    if any(
+        not isinstance(items, tuple) or not all(isinstance(item, str) for item in items)
+        for items in declarations
+    ):
+        raise ValueError("verification_require must be a tuple of evidence kinds")
+    if not isinstance(manifest.assumptions, tuple) or not all(
+        isinstance(a, Assumption) for a in manifest.assumptions
+    ):
+        raise ValueError("assumptions must be a tuple of Assumption values")
+    references = [
+        a.assumption_ids for f in manifest.all_file_specs for a in f.artifacts
+    ]
+    if any(
+        not isinstance(ids, tuple) or not all(isinstance(i, str) for i in ids)
+        for ids in references
+    ):
+        raise ValueError("assumption_ids must be a tuple of local IDs")
     data = _manifest_to_dict(manifest)
+    if (
+        any(declarations)
+        or manifest.assumptions
+        or any(references)
+        or any(
+            a.contract is not None for f in manifest.all_file_specs for a in f.artifacts
+        )
+    ):
+        errors = validate_manifest_schema(data)
+        if errors:
+            raise ValueError("Invalid manifest: " + "; ".join(errors))
     if output_format == "json":
         # JSON has no comment syntax, so the self-describing banner is omitted.
         path.write_text(json.dumps(data, indent=2))
@@ -881,6 +1006,8 @@ def _parse_manifest(data: dict, path: Path) -> Manifest:
     return Manifest(
         slug=slug,
         source_path=str(path.resolve()),
+        assumptions=tuple(Assumption(**a) for a in data.get("assumptions", ())),
+        verification_require=tuple(data.get("verification", {}).get("require", ())),
         goal=data["goal"],
         validate_commands=validate_commands,
         files_create=files_create,
@@ -1025,8 +1152,45 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
             dependencies=data.get("dependencies", nest.get("dependencies", {})),
         )
 
+    contract = None
+    if "contract" in data:
+        from .types import StateFixture, StateField, PreservationRule
+
+        raw = data["contract"]
+        state = raw.get("state")
+        bounds = raw.get("domains", {})
+        integer = "number" if returns in ("number", "boolean") else "int"
+        names = [arg.name for arg in args if arg.type == integer]
+        if set(names) != set(bounds):
+            raise ValueError("Provide bounds for exactly the integer parameters")
+        contract = SemanticContract(
+            tuple(IntegerDomain(n, bounds[n]["min"], bounds[n]["max"]) for n in names),
+            tuple(raw.get("requires", ())),
+            tuple(Postcondition(**p) for p in raw["ensures"]),
+            mode=raw.get("mode", "pure"),
+            state=(
+                StateFixture(
+                    state["parameter"],
+                    state["shape"],
+                    tuple(
+                        StateField(f["name"], f["type"], f.get("min"), f.get("max"))
+                        for f in state["fields"]
+                    ),
+                )
+                if state
+                else None
+            ),
+            preserves=tuple(PreservationRule(**p) for p in raw.get("preserves", ())),
+            counterexample_inputs=raw.get("counterexample_inputs", False),
+            strategy=raw.get("strategy", "exhaustive"),
+            generation=(
+                GenerationPolicy(**raw["generation"]) if "generation" in raw else None
+            ),
+        )
     return ArtifactSpec(
         kind=kind,
+        contract=contract,
+        assumption_ids=tuple(data.get("assumption_ids", ())),
         name=data["name"],
         description=data.get("description"),
         args=args,
@@ -1041,6 +1205,7 @@ def _parse_artifact(data: dict) -> ArtifactSpec:
         default_hook=data.get("default_hook", False),
         signature=data.get("signature"),
         replaces=data.get("replaces"),
+        verification_require=tuple(data.get("verification", {}).get("require", ())),
     )
 
 
@@ -1067,6 +1232,18 @@ def _manifest_to_dict(manifest: Manifest) -> dict:
         "schema": manifest.schema_version,
         "goal": manifest.goal,
     }
+    if manifest.assumptions:
+        data["assumptions"] = [
+            dict(
+                id=a.id,
+                dependency=a.dependency,
+                guarantee=a.guarantee,
+                evidence=a.evidence,
+            )
+            for a in manifest.assumptions
+        ]
+    if manifest.verification_require:
+        data["verification"] = {"require": list(manifest.verification_require)}
     if manifest.task_type:
         data["type"] = manifest.task_type.value
     if manifest.description:
@@ -1215,11 +1392,62 @@ def _file_spec_to_dict(fs: FileSpec) -> dict:
 
 def _artifact_to_dict(spec: ArtifactSpec) -> dict:
     d: dict = {"kind": spec.kind.value, "name": spec.name}
+    if spec.assumption_ids:
+        d["assumption_ids"] = list(spec.assumption_ids)
+    if spec.verification_require:
+        d["verification"] = {"require": list(spec.verification_require)}
     if spec.description:
         d["description"] = spec.description
     if spec.of:
         d["of"] = spec.of
-    if spec.args:
+    if spec.contract is not None:
+        from .semantic_contract import _validate_binding
+
+        c = _validate_binding(spec)
+        from dataclasses import asdict
+
+        d["contract"] = {
+            **({"counterexample_inputs": True} if c.counterexample_inputs else {}),
+            **(
+                {"strategy": c.strategy, "generation": asdict(c.generation)}
+                if c.generation
+                else {}
+            ),
+            **(
+                {
+                    "domains": {
+                        v.parameter: {"min": v.minimum, "max": v.maximum}
+                        for v in c.domains
+                    }
+                }
+                if c.domains
+                else {}
+            ),
+            "requires": list(c.requires),
+            "ensures": [{"id": v.id, "expression": v.expression} for v in c.ensures],
+        }
+        if c.state:
+            d["contract"].update(
+                mode=c.mode,
+                state=dict(
+                    parameter=c.state.parameter,
+                    shape=c.state.shape,
+                    fields=[
+                        dict(
+                            name=f.name,
+                            type=f.type,
+                            **(
+                                {"min": f.minimum, "max": f.maximum}
+                                if f.type in ("int", "number")
+                                else {}
+                            ),
+                        )
+                        for f in c.state.fields
+                    ],
+                ),
+                preserves=[asdict(p) for p in c.preserves],
+            )
+    if spec.args or spec.contract is not None:
         d["args"] = [
             {
                 "name": a.name,

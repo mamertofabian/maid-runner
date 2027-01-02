@@ -1,0 +1,314 @@
+{
+  "manifest_path": "manifests/132-04-enforce-typescript-transitions.manifest.yaml",
+  "manifest_hash": "sha256-contract:8ff033a7f26aeafed5088b16d62d6a577e67e57e838c49423915b23ac53aff59",
+  "test_hashes": {
+    "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+    "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+    "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+    "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+    "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+    "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:b48c27c52b6dfb1de6d08950cf42cebbc0f180cadf2e8d269a0893c4d9765aac",
+    "tests/cli/test_reconcile_semantic_observations.py": "sha256-pyast:v2:8a0e6ef89f04275673729071220f9be81607ffd69a73ad965a133b8c82004b57",
+    "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:117fb22740b3bf6fdae65153847e31810ea066f4abc7657b79618f53a30a4ac0"
+  },
+  "created_at": "2026-12-23T01:47:49.617381+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:13273c3f18c31cae40af5db2edd685b33f81800ba51e99365dad5077d572bc95",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:b48c27c52b6dfb1de6d08950cf42cebbc0f180cadf2e8d269a0893c4d9765aac",
+        "tests/cli/test_reconcile_semantic_observations.py": "sha256-pyast:v2:8a0e6ef89f04275673729071220f9be81607ffd69a73ad965a133b8c82004b57",
+        "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:24e22b5ddbcfa650724bfe445bf5d755449eb5a1ca4b1ce234a17bd02fe6e9fe"
+      },
+      "revised_at": "2026-12-23T01:49:29.236806+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/132-04-enforce-typescript-transitions.manifest.yaml -> manifests/132-04-enforce-typescript-transitions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:8ff033a7f26aeafed5088b16d62d6a577e67e57e838c49423915b23ac53aff59",
+      "prior_test_hashes": {
+        "tests/core/test_resolve_typescript_transition_programs.py": "sha256-pyast:v2:da553ff51fa9a33fe0a971c23ad996bbab68d32d122cab90a0f7558c9b5f0032",
+        "tests/core/test_declare_typescript_transitions.py": "sha256-pyast:v2:861448fa9a022da6b418ac1c98351c3e42b52d6c0b697bab1df5fb595d018522",
+        "tests/cli/test_report_and_replay_state_transitions.py": "sha256-pyast:v2:edc92d7968f17407553cc16ec48b2b23d4e44b14470fa79544826d252e8678e2",
+        "tests/cli/test_enforce_typescript_verification.py": "sha256-pyast:v2:542b64f8da42c2aa8c82ed137641f5b1ef8412e3a1559fce0796b307e9c2cf2f",
+        "tests/core/test_generate_typescript_property_evidence.py": "sha256-pyast:v2:8451c54d90648db84044dad6186e24a73e052ea0868a07b8191d9ee3389fc792",
+        "tests/core/test_reconcile_verification_obligations.py": "sha256-pyast:v2:b48c27c52b6dfb1de6d08950cf42cebbc0f180cadf2e8d269a0893c4d9765aac",
+        "tests/cli/test_reconcile_semantic_observations.py": "sha256-pyast:v2:8a0e6ef89f04275673729071220f9be81607ffd69a73ad965a133b8c82004b57",
+        "tests/cli/test_enforce_typescript_transitions.py": "sha256-pyast:v2:24e22b5ddbcfa650724bfe445bf5d755449eb5a1ca4b1ce234a17bd02fe6e9fe"
+      },
+      "revised_at": "2026-12-23T01:53:06.297158+00:00",
+      "reason": "Exercise actual credit defect after Vitest and require native protocol and privacy labels in transition text",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-23T01:54:48.668905+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/cli/test_enforce_typescript_transitions.py tests/cli/test_report_and_replay_state_transitions.py tests/cli/test_enforce_typescript_verification.py tests/core/test_generate_typescript_property_evidence.py tests/core/test_reconcile_verification_obligations.py tests/cli/test_reconcile_semantic_observations.py",
+        "exit_code": 1,
+        "output_tail": "        _setup(\n            tmp_path, DEBIT + \"if(amount===1) throw new Error('SECRET'); return true;\", True\n        )\n        report = _verify(tmp_path, 1, [\"--profile\", \"agent-retry\"])\n        assert report[\"semantic_checks\"][0][\"evidence\"][\"violating\"] == 6\n        assert all(\n            row[\"first_failure\"] is None and \"deltas\" not in row\n            for row in report[\"semantic_checks\"][0][\"evidence\"][\"properties\"]\n        )\n        packet = (tmp_path / \".maid/last-failure-packet.json\").read_text()\n        assert \"SECRET\" not in packet and not json.loads(packet).get(\"counterexamples\")\n        text = _cli(tmp_path, VERIFY + [\"--summary\"], 1)\n        assert \"transition\" in text and \"initial=\" not in text\n>       assert \"typescript-transition-v1\" in text and \"inputs withheld\" in text\nE       assert ('typescript-transition-v1' in \"VERIFY: FAIL (1 blocking, 0 warnings unique / 0 raw, 6 passed, 0 skipped)\\n  Duration: 735ms\\nDeclared assumptions: n...y failed 'Check failed' origins=('artifact:src/bank.ts:function:withdraw', 'contract:src/bank.ts:function:withdraw')\\n\")\n\ntests/cli/test_enforce_typescript_transitions.py:320: AssertionError\n=========================== short test summary info ============================\nFAILED tests/cli/test_enforce_typescript_transitions.py::test_private_values_stay_out_of_text_json_logs_and_implicit_packets\n1 failed, 68 passed in 102.18s (0:01:42)",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/cli/test_enforce_typescript_transitions.py:test_consistent_historical_success_cannot_discharge_a_live_gate",
+      "tests/cli/test_enforce_typescript_transitions.py:test_consistent_historical_success_cannot_discharge_a_live_gate:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_consistent_historical_success_cannot_discharge_a_live_gate:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_existing_python_and_scalar_profiles_remain_compatible",
+      "tests/cli/test_enforce_typescript_transitions.py:test_existing_python_and_scalar_profiles_remain_compatible:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_existing_python_and_scalar_profiles_remain_compatible:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_locked_withdrawal_checks_five_properties_and_twelve_cases",
+      "tests/cli/test_enforce_typescript_transitions.py:test_locked_withdrawal_checks_five_properties_and_twelve_cases:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_locked_withdrawal_checks_five_properties_and_twelve_cases:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_partial_shape_failure_keeps_valid_siblings",
+      "tests/cli/test_enforce_typescript_transitions.py:test_partial_shape_failure_keeps_valid_siblings:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_partial_shape_failure_keeps_valid_siblings:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_private_values_stay_out_of_text_json_logs_and_implicit_packets",
+      "tests/cli/test_enforce_typescript_transitions.py:test_private_values_stay_out_of_text_json_logs_and_implicit_packets:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_private_values_stay_out_of_text_json_logs_and_implicit_packets:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_shared_owners_and_selection_do_not_exchange_evidence",
+      "tests/cli/test_enforce_typescript_transitions.py:test_shared_owners_and_selection_do_not_exchange_evidence:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_shared_owners_and_selection_do_not_exchange_evidence:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_tampering_and_execution_input_drift_block_inspection",
+      "tests/cli/test_enforce_typescript_transitions.py:test_tampering_and_execution_input_drift_block_inspection:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_tampering_and_execution_input_drift_block_inspection:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_unsupported_pending_skipped_and_stale_never_pass",
+      "tests/cli/test_enforce_typescript_transitions.py:test_unsupported_pending_skipped_and_stale_never_pass:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_unsupported_pending_skipped_and_stale_never_pass:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_v10_mixed_reports_round_trip_without_execution",
+      "tests/cli/test_enforce_typescript_transitions.py:test_v10_mixed_reports_round_trip_without_execution:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_v10_mixed_reports_round_trip_without_execution:kind=test_function",
+      "tests/cli/test_enforce_typescript_transitions.py:test_wrong_debit_owner_and_return_have_separate_verdicts",
+      "tests/cli/test_enforce_typescript_transitions.py:test_wrong_debit_owner_and_return_have_separate_verdicts:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_enforce_typescript_transitions.py:test_wrong_debit_owner_and_return_have_separate_verdicts:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/cli/test_enforce_typescript_transitions.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/verification_obligation.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "package.json",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/cli/test_reconcile_semantic_observations.py",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tests/core/test_generate_typescript_property_evidence.py",
+        "tests/core/test_reconcile_verification_obligations.py",
+        "tests/core/test_resolve_typescript_transition_programs.py",
+        "tools/semantic_parity.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/core/semantic_backend.py",
+        "maid_runner/core/semantic_reconciliation.py",
+        "maid_runner/core/verification_requirements.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/cli/test_enforce_typescript_transitions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_locked_withdrawal_checks_five_properties_and_twelve_cases",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_wrong_debit_owner_and_return_have_separate_verdicts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_partial_shape_failure_keeps_valid_siblings",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shared_owners_and_selection_do_not_exchange_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsupported_pending_skipped_and_stale_never_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_v10_mixed_reports_round_trip_without_execution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_tampering_and_execution_input_drift_block_inspection",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_private_values_stay_out_of_text_json_logs_and_implicit_packets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_existing_python_and_scalar_profiles_remain_compatible",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_consistent_historical_success_cannot_discharge_a_live_gate",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_resolve_typescript_transition_programs.py",
+        "tests/core/test_declare_typescript_transitions.py",
+        "tools/semantic_parity.py",
+        "manifests/drafts/132-00-typescript-state-transitions.epic.yaml",
+        "maid_runner/core/typescript_contract.py",
+        "maid_runner/core/typescript_transition_evidence.py",
+        "maid_runner/core/typescript_freshness.py",
+        "maid_runner/core/typescript_evidence.py",
+        "maid_runner/core/typescript_generation.py",
+        "maid_runner/core/transition_contract.py",
+        "maid_runner/core/transition_execution.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/cli/commands/verify.py",
+        "package.json",
+        "tests/cli/test_report_and_replay_state_transitions.py",
+        "tests/cli/test_enforce_typescript_verification.py",
+        "tests/core/test_generate_typescript_property_evidence.py",
+        "tests/core/test_reconcile_verification_obligations.py",
+        "tests/cli/test_reconcile_semantic_observations.py"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/semantic_backend.py",
+          "reason": "Enable TS property eligibility for the new object plan only."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Bind, schedule and invalidate native TS transitions with exact effective ownership."
+        },
+        {
+          "path": "maid_runner/core/semantic_reconciliation.py",
+          "reason": "Validate TS transition evidence before scalar and Python branches."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Retain the TS backend version and print only count evidence and declared labels."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Select v10 and decode typed evidence including mixed reports and retained freshness rules."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_enforce_typescript_transitions.py",
+      "tests/cli/test_enforce_typescript_verification.py",
+      "tests/cli/test_reconcile_semantic_observations.py",
+      "tests/cli/test_report_and_replay_state_transitions.py",
+      "tests/core/test_declare_typescript_transitions.py",
+      "tests/core/test_generate_typescript_property_evidence.py",
+      "tests/core/test_reconcile_verification_obligations.py",
+      "tests/core/test_resolve_typescript_transition_programs.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q -n 4 --dist loadscope tests/core/test_resolve_typescript_transition_programs.py tests/core/test_declare_typescript_transitions.py tests/cli/test_enforce_typescript_transitions.py tests/cli/test_report_and_replay_state_transitions.py tests/cli/test_enforce_typescript_verification.py tests/core/test_generate_typescript_property_evidence.py tests/core/test_reconcile_verification_obligations.py tests/cli/test_reconcile_semantic_observations.py"
+    ],
+    "acceptance_commands": []
+  }
+}

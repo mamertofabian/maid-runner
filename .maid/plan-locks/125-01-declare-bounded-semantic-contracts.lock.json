@@ -1,0 +1,431 @@
+{
+  "manifest_path": "manifests/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+  "manifest_hash": "sha256-contract:464f09562f9b41421c4de2c4e56229c013c7964426a899105f2713031e70e673",
+  "test_hashes": {
+    "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:bbe80097894c56f532aba37bf8b237c74a24debb7a788f19dc66649ffaa988b6"
+  },
+  "created_at": "2026-12-19T23:36:11.919427+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7d924ad0fe86b452eb5c17de70238546b4c4246902eb52e7ed974b68acf28abc",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:ea264863148c69ef95aa6d75da4748f4725a12936f296e6b67241f1cf5e55651"
+      },
+      "revised_at": "2026-12-19T23:36:12.750438+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/125-01-declare-bounded-semantic-contracts.manifest.yaml -> manifests/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:464f09562f9b41421c4de2c4e56229c013c7964426a899105f2713031e70e673",
+      "prior_test_hashes": {
+        "tests/core/test_declare_bounded_semantic_contracts.py": "sha256-pyast:v2:ea264863148c69ef95aa6d75da4748f4725a12936f296e6b67241f1cf5e55651"
+      },
+      "revised_at": "2026-12-19T23:39:21.826509+00:00",
+      "reason": "Keep mixed bool and integer round trip exactly at the declared domain budget",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T23:39:22.423809+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_bounded_semantic_contracts.py",
+        "exit_code": 1,
+        "output_tail": "            k: dict(min=v, max=v) for k, v in ((\"a\", 42), (\"b\", 10))\n        }\n        result = _gate(tmp_path, a)\n>       assert any(s.name == \"tests\" and s.success for s in result.stages)\nE       assert False\nE        +  where False = any(<generator object test_faulty_contract_alone_blocks_verify_without_explicit_policy.<locals>.<genexpr> at 0x7ff261813510>)\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/core/test_declare_bounded_semantic_contracts.py:306: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_closed_schema_rejects_unknown_fields_nulls_and_duplicate_property_ids\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_unsupported_kinds_and_ambiguous_parameters_are_rejected\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_programmatic_save_validates_before_replacing_files\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_zero_argument_and_legacy_manifests_keep_their_shapes\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_schema_cli_and_reference_explain_the_compatibility_boundary\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_canonical_digest_separates_stable_ids_from_changed_expressions\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_lock_and_both_revision_paths_detect_semantic_changes\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_metadata_operations_never_import_project_code\nFAILED tests/core/test_declare_bounded_semantic_contracts.py::test_faulty_contract_alone_blocks_verify_without_explicit_policy\n10 failed, 2 passed in 0.42s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/125-02-validate-semantic-expressions.lock.json",
+      "maid_runner/core/semantic_expressions.py",
+      "manifests/125-02-validate-semantic-expressions.manifest.yaml",
+      "manifests/drafts/125-02-validate-semantic-expressions.manifest.yaml",
+      "tests/core/test_validate_semantic_expressions.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/semantic_contract.py:function:semantic_contract_digest",
+      "maid_runner/core/semantic_contract.py:function:semantic_contract_digest:arg=artifact:type=ArtifactSpec:default=None",
+      "maid_runner/core/semantic_contract.py:function:semantic_contract_digest:kind=function",
+      "maid_runner/core/semantic_contract.py:function:semantic_contract_digest:returns=str",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.contract",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.contract:kind=attribute",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.contract:of=ArtifactSpec",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.contract:type=SemanticContract | None",
+      "maid_runner/core/types.py:attribute:IntegerDomain.maximum",
+      "maid_runner/core/types.py:attribute:IntegerDomain.maximum:kind=attribute",
+      "maid_runner/core/types.py:attribute:IntegerDomain.maximum:of=IntegerDomain",
+      "maid_runner/core/types.py:attribute:IntegerDomain.maximum:type=int",
+      "maid_runner/core/types.py:attribute:IntegerDomain.minimum",
+      "maid_runner/core/types.py:attribute:IntegerDomain.minimum:kind=attribute",
+      "maid_runner/core/types.py:attribute:IntegerDomain.minimum:of=IntegerDomain",
+      "maid_runner/core/types.py:attribute:IntegerDomain.minimum:type=int",
+      "maid_runner/core/types.py:attribute:IntegerDomain.parameter",
+      "maid_runner/core/types.py:attribute:IntegerDomain.parameter:kind=attribute",
+      "maid_runner/core/types.py:attribute:IntegerDomain.parameter:of=IntegerDomain",
+      "maid_runner/core/types.py:attribute:IntegerDomain.parameter:type=str",
+      "maid_runner/core/types.py:attribute:Postcondition.expression",
+      "maid_runner/core/types.py:attribute:Postcondition.expression:kind=attribute",
+      "maid_runner/core/types.py:attribute:Postcondition.expression:of=Postcondition",
+      "maid_runner/core/types.py:attribute:Postcondition.expression:type=str",
+      "maid_runner/core/types.py:attribute:Postcondition.id",
+      "maid_runner/core/types.py:attribute:Postcondition.id:kind=attribute",
+      "maid_runner/core/types.py:attribute:Postcondition.id:of=Postcondition",
+      "maid_runner/core/types.py:attribute:Postcondition.id:type=str",
+      "maid_runner/core/types.py:attribute:SemanticContract.domains",
+      "maid_runner/core/types.py:attribute:SemanticContract.domains:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.domains:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.domains:type=tuple[IntegerDomain, ...]",
+      "maid_runner/core/types.py:attribute:SemanticContract.ensures",
+      "maid_runner/core/types.py:attribute:SemanticContract.ensures:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.ensures:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.ensures:type=tuple[Postcondition, ...]",
+      "maid_runner/core/types.py:attribute:SemanticContract.requires",
+      "maid_runner/core/types.py:attribute:SemanticContract.requires:kind=attribute",
+      "maid_runner/core/types.py:attribute:SemanticContract.requires:of=SemanticContract",
+      "maid_runner/core/types.py:attribute:SemanticContract.requires:type=tuple[str, ...]",
+      "maid_runner/core/types.py:class:IntegerDomain",
+      "maid_runner/core/types.py:class:IntegerDomain:kind=class",
+      "maid_runner/core/types.py:class:Postcondition",
+      "maid_runner/core/types.py:class:Postcondition:kind=class",
+      "maid_runner/core/types.py:class:SemanticContract",
+      "maid_runner/core/types.py:class:SemanticContract:kind=class",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_bindings_reject_missing_reversed_extra_and_noninteger_domains",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_bindings_reject_missing_reversed_extra_and_noninteger_domains:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_canonical_digest_separates_stable_ids_from_changed_expressions",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_canonical_digest_separates_stable_ids_from_changed_expressions:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_canonical_digest_separates_stable_ids_from_changed_expressions:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_closed_schema_rejects_unknown_fields_nulls_and_duplicate_property_ids",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_closed_schema_rejects_unknown_fields_nulls_and_duplicate_property_ids:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_faulty_contract_alone_blocks_verify_without_explicit_policy",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_faulty_contract_alone_blocks_verify_without_explicit_policy:arg=capsys:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_faulty_contract_alone_blocks_verify_without_explicit_policy:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_faulty_contract_alone_blocks_verify_without_explicit_policy:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_faulty_contract_alone_blocks_verify_without_explicit_policy:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_lock_and_both_revision_paths_detect_semantic_changes",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_lock_and_both_revision_paths_detect_semantic_changes:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_lock_and_both_revision_paths_detect_semantic_changes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_lock_and_both_revision_paths_detect_semantic_changes:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_metadata_operations_never_import_project_code",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_metadata_operations_never_import_project_code:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_metadata_operations_never_import_project_code:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_metadata_operations_never_import_project_code:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_programmatic_save_validates_before_replacing_files",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_programmatic_save_validates_before_replacing_files:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_programmatic_save_validates_before_replacing_files:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_required_property_without_contract_cannot_pass",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_required_property_without_contract_cannot_pass:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_required_property_without_contract_cannot_pass:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_required_property_without_contract_cannot_pass:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_schema_cli_and_reference_explain_the_compatibility_boundary",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_schema_cli_and_reference_explain_the_compatibility_boundary:arg=capsys:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_schema_cli_and_reference_explain_the_compatibility_boundary:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_unsupported_kinds_and_ambiguous_parameters_are_rejected",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_unsupported_kinds_and_ambiguous_parameters_are_rejected:kind=test_function",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_zero_argument_and_legacy_manifests_keep_their_shapes",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_zero_argument_and_legacy_manifests_keep_their_shapes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_bounded_semantic_contracts.py:test_zero_argument_and_legacy_manifests_keep_their_shapes:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/semantic_contract.py",
+        "tests/core/test_declare_bounded_semantic_contracts.py"
+      ],
+      "edit": [
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "docs/reference/api.rst",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/result.py",
+        "maid_runner/core/verification_obligation.py",
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/semantic_contract.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "semantic_contract_digest",
+              "args": [
+                {
+                  "name": "artifact",
+                  "type": "ArtifactSpec"
+                }
+              ],
+              "returns": "str"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_declare_bounded_semantic_contracts.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_maximum_and_boolean_contracts_round_trip_without_implicit_policy_edits",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_closed_schema_rejects_unknown_fields_nulls_and_duplicate_property_ids"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_bindings_reject_missing_reversed_extra_and_noninteger_domains"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unsupported_kinds_and_ambiguous_parameters_are_rejected"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_programmatic_save_validates_before_replacing_files",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_zero_argument_and_legacy_manifests_keep_their_shapes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_cli_and_reference_explain_the_compatibility_boundary",
+              "args": [
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_canonical_digest_separates_stable_ids_from_changed_expressions",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_and_both_revision_paths_detect_semantic_changes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_metadata_operations_never_import_project_code",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_required_property_without_contract_cannot_pass",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_faulty_contract_alone_blocks_verify_without_explicit_policy",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "IntegerDomain"
+            },
+            {
+              "kind": "attribute",
+              "name": "parameter",
+              "of": "IntegerDomain",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "minimum",
+              "of": "IntegerDomain",
+              "type": "int"
+            },
+            {
+              "kind": "attribute",
+              "name": "maximum",
+              "of": "IntegerDomain",
+              "type": "int"
+            },
+            {
+              "kind": "class",
+              "name": "Postcondition"
+            },
+            {
+              "kind": "attribute",
+              "name": "id",
+              "of": "Postcondition",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "expression",
+              "of": "Postcondition",
+              "type": "str"
+            },
+            {
+              "kind": "class",
+              "name": "SemanticContract"
+            },
+            {
+              "kind": "attribute",
+              "name": "domains",
+              "of": "SemanticContract",
+              "type": "tuple[IntegerDomain, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "requires",
+              "of": "SemanticContract",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "ensures",
+              "of": "SemanticContract",
+              "type": "tuple[Postcondition, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "contract",
+              "of": "ArtifactSpec",
+              "type": "SemanticContract | None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/result.py",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/cli/commands/verify.py",
+        "docs/reference/api.rst"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Define closed contract, integer domain and postcondition shapes on artifacts."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Parse, validate and serialize contracts and retain zero-argument declarations."
+        },
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "reason": "Persist scoped semantic digests and protect automatic red preservation."
+        },
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "reason": "Reject explicit red preservation on changed semantic contracts."
+        },
+        {
+          "path": "maid_runner/core/verification_requirements.py",
+          "reason": "Recognize implicit property requests and block unsupported enforcement during rollout."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Teach the finite domain syntax and initial execution limits."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_bounded_semantic_contracts.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_bounded_semantic_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

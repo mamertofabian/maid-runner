@@ -1,0 +1,72 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Wait for a daemon ping before Unix server tests send their first request
+type: fix
+created: '2027-01-02T01:59:38Z'
+description: |
+  Python 3.12 job 164819783715 failed with ECONNREFUSED. The pidfile and
+  socket exist after bind but before listen. In both process fixtures require
+  a successful ping from the child within the five-second startup budget.
+  Retry only missing or refused startup connections. Fail on a bad ping or
+  wrong PID. Clean up the child even when setup fails.
+replaces_test_pins:
+- {owner: snapshot-cli-commands--main-2, path: tests/daemon/test_server.py}
+temptations:
+- risk: Retry a failed validation request and hide a protocol error.
+  instead: Probe only at startup, then send each tested request once.
+- risk: Use a fixed sleep after bind.
+  instead: Await a matching ping with a monotonic deadline.
+files:
+  create:
+  - path: tests/support/daemon_readiness.py
+    artifacts:
+    - kind: function
+      name: wait_for_daemon
+      args:
+      - {name: socket_path, type: Path}
+      - {name: pid, type: int}
+      - {name: request, type: Callable}
+      - {name: timeout, type: float}
+      returns: None
+  edit:
+  - path: tests/daemon/test_server.py
+    artifacts:
+    - {kind: test_function, name: test_bound_socket_is_not_a_ready_daemon, args: [name: tmp_path]}
+    - {kind: test_function, name: test_startup_retries_only_missing_or_refused_connections, args: [name: tmp_path]}
+    - {kind: test_function, name: test_bad_startup_ping_fails_immediately, args: [name: tmp_path, name: reply]}
+  read:
+  - maid_runner/daemon/server.py
+validate:
+- uv run python -m pytest -q tests/daemon/test_server.py
+outcome:
+  status: completed
+  summary: Both server test setups now wait for a ping from the expected child before sending the tested request.
+  lessons:
+  - lesson_type: test-design
+    summary: A bound Unix socket and a pidfile can both exist before listen. Probe the protocol before using the fixture.
+    paths: [tests/daemon/test_server.py]
+  review_notes:
+  - source: maid-implementation-review
+    severity: resolved
+    summary: The distinct-basename case now checks that the custom pidfile contains the child PID after the ping.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Independent review of revision 3 returned Ready to merge with no blockers.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: The request helper applies the remaining timeout per socket operation. A fragmented response could exceed the startup budget.
+  validation:
+  - command: [uv, run, python, -m, pytest, -q, tests/daemon/test_server.py]
+    status: passed
+    summary: All 37 tests passed on Python 3.12. The failing CI case also passed separately with listen delayed by 250 ms.
+  - command: [uv, run, python, -m, pytest, -q, -n, '4', --dist, loadscope, tests/daemon/test_server.py, --disable-warnings]
+    status: passed
+    summary: All 37 tests passed under four workers.
+  - command: [uv, run, maid, verify, --profile, handoff, --manifest-dir, manifests, --since, HEAD]
+    status: passed
+    summary: All nine stages passed against b6e37332.
+  completed_at: "2027-01-02T02:08:13Z"

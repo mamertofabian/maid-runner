@@ -1,0 +1,76 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Run the full-size TypeScript checks with Node 26 in CI
+type: fix
+created: '2026-12-26T11:48:09Z'
+metadata:
+  priority: high
+  tags: [ci, typescript, node, reliability]
+description: |
+  No CI job selects a Node version, so the full-domain-checks job ran the Node
+  24.24.0 of its runner image. The semantic verification guide and every recorded
+  measurement use Node 26. The largest state contract still missed its 30 second
+  limit there after its worker threads had been changed to end after 64 cases.
+
+  That change helps only with Node 26. For 8,192 cases of this contract on four
+  cores the worker needed 3.2 seconds of processor time with Node 26 and 5.4 to
+  5.6 seconds with Node 24.24.0. With 512 cases per thread both needed
+  4.6 to 5.3 seconds.
+
+  Install Node 26 in this job before npm runs. The other jobs keep the Node of
+  the image and still run the smaller contracts, so both versions stay covered.
+  The limit, the contracts and the list of tests do not change. Say in the CI
+  guide which Node version the job uses and why.
+replaces_test_pins:
+- {owner: fit-repository-test-batches-on-hosted-runners, path: tests/ci/test_full_domain_checks.py}
+temptations:
+- risk: Raise the 30 second limit because one runner is slow.
+  instead: Use the documented Node version and keep the limit.
+- risk: Change Node in every job to make results uniform.
+  instead: Change only the job that needs it, and keep a second Node version covered.
+files:
+  scope:
+  - path: .github/workflows/maid-test.yml
+    reason: Install Node 26 in the full-domain-checks job.
+  - path: docs/github-actions.md
+    reason: Name the Node version of the separate job.
+  edit:
+  - path: tests/ci/test_full_domain_checks.py
+    artifacts:
+    - {kind: test_function, name: test_one_required_job_runs_the_checks_that_the_other_jobs_skip}
+  read:
+  - docs/semantic-verification.md
+  - maid_runner/core/ts_semantic_worker.cjs
+validate:
+- uv run python -m pytest -q tests/ci/test_full_domain_checks.py tests/ci/test_github_actions_templates.py
+outcome:
+  status: completed
+  summary: The CI job for full-size TypeScript checks installs Node 26 before npm. The other jobs keep the
+    Node of the runner image.
+  lessons:
+  - lesson_type: validation-gap
+    summary: A speedup measured with one Node version did not carry over to another. Compare the runtime
+      versions of both machines before predicting a hosted result from local timings.
+    paths: [.github/workflows/maid-test.yml, maid_runner/core/ts_semantic_worker.cjs]
+  review_notes:
+  - source: maid-plan-review
+    severity: ready
+    summary: No blockers. The test then also rejected a conditional or failure tolerant step.
+  - source: maid-implementation-review
+    severity: ready
+    summary: No blockers in one fresh round.
+  - source: implementation
+    severity: limitation
+    summary: Hosted CI had not run this change when this was written, so its effect there is unproven.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD]
+    status: passed
+    summary: All 9 stages passed without blocking findings, including the validation command of this manifest.
+  - command: [uv, run, python, -m, pytest, -q, tests/ci]
+    status: passed
+    summary: All 142 CI tests passed.
+  completed_at: '2026-12-26T11:50:37+00:00'

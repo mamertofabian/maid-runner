@@ -7,7 +7,7 @@ import os
 import platform
 import re
 import stat
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Union
 
 from maid_runner import __version__
@@ -25,7 +25,7 @@ from maid_runner.core.result import (
     Location,
     VerificationResult,
 )
-from maid_runner.core.types import FileSpec, Manifest
+from maid_runner.core.types import ArtifactKind, FileSpec, Manifest
 
 _OUTPUT_TAIL_LINES = 50
 _ARTIFACT_RE = re.compile(r"Artifact '([^']+)'")
@@ -58,6 +58,8 @@ def build_failure_packet(
     ]
     if isinstance(validation, VerificationResult):
         for stage in validation.stages:
+            if stage.name == "requirements":
+                continue
             findings.extend(
                 (error, path, stage.name) for error, path in _stage_diagnostics(stage)
             )
@@ -85,13 +87,59 @@ def build_failure_packet(
         validation, tests, [(e, p) for e, p, _ in findings]
     )
 
+    # Preserve independent validation/command failures before adding the
+    # requirement stage's owner paths. A single owner can have both.
+    manifest_failures = failed_manifest_paths
+    policy = {}
+    unmet_ids = set()
+    diagnostics = _diagnostic_entries(findings)
+    if isinstance(validation, VerificationResult) and validation.requirements:
+        from .verification_requirements import _records
+
+        from .requirement_verdict import _RequirementFailure
+
+        # A corrupt observation can block even when the check was advisory.
+        # Follow the evaluated verdict instead of re-deriving it from flags.
+        unmet_ids = {
+            failure.obligation_id
+            for stage in validation.stages
+            if stage.name == "requirements"
+            for failure in stage._errors
+            if isinstance(failure, _RequirementFailure)
+        }
+        policy["requirements"] = _records(validation.requirements)
+        for item in policy["requirements"]:
+            if item["obligation_id"] not in unmet_ids:
+                continue
+            owner = item["manifest"]
+            failed_manifest_paths = sorted(set(failed_manifest_paths) | {owner})
+            diagnostics.append(
+                dict(
+                    stage="requirements",
+                    file=owner,
+                    code="verification.require",
+                    message=f"{item['rule']} {item['status']} {item['obligation_id']}",
+                    next_action="Check the declaration and rerun its evidence producer.",
+                    suggestion="Inspect maid obligations for the owning manifest.",
+                    line=None,
+                )
+            )
+    if isinstance(validation, VerificationResult) and validation.trust_boundaries:
+        policy["trust_boundaries"] = _trust_section(
+            validation.trust_boundaries,
+            root,
+            manifest_failures,
+            policy.get("requirements", ()),
+            unmet_ids,
+        )
     return {
+        **policy,
         "packet_version": _PACKET_VERSION,
         "command": list(command),
         "exit_code": exit_code,
         "project_root": str(root),
         "manifest": _manifest_entries(failed_manifest_paths, root),
-        "diagnostics": _diagnostic_entries(findings),
+        "diagnostics": diagnostics,
         "test_output": [*_test_output_entries(tests), *failed_commands],
         "environment": {
             "maid_version": __version__,
@@ -130,6 +178,9 @@ def clear_failure_packet(path: Union[str, Path]) -> bool:
             "diagnostics": [],
             "test_output": [],
         }
+        cleared.pop("requirements", None)
+        cleared.pop("counterexamples", None)
+        cleared.pop("trust_boundaries", None)
         _write_packet_to_fd(fd, cleared)
         _require_path_still_matches_fd(packet_path, fd)
         return True
@@ -137,9 +188,11 @@ def clear_failure_packet(path: Union[str, Path]) -> bool:
         os.close(fd)
 
 
-def _open_owned_packet(packet_path: Path, *, create: bool) -> tuple[int, dict] | None:
+def _open_owned_packet(
+    packet_path: Path, *, create: bool, read_only: bool = False
+) -> tuple[int, dict] | None:
     """Open one stable packet inode without following ownership across paths."""
-    flags = os.O_RDWR | getattr(os, "O_BINARY", 0)
+    flags = (os.O_RDONLY if read_only else os.O_RDWR) | getattr(os, "O_BINARY", 0)
     for _attempt in range(3):
         try:
             path_stat = os.lstat(packet_path)
@@ -166,7 +219,17 @@ def _open_owned_packet(packet_path: Path, *, create: bool) -> tuple[int, dict] |
         try:
             _require_path_still_matches_fd(packet_path, fd)
             _require_single_link(packet_path, fd)
-            payload = _read_packet_from_fd(packet_path, fd)
+            if read_only:
+                stat_info = os.fstat(fd)
+                if stat_info.st_size > 4 * 1024 * 1024 or (
+                    hasattr(os, "getuid") and stat_info.st_uid != os.getuid()
+                ):
+                    raise ValueError("Unowned or oversized packet")
+            payload = (
+                _read_packet_from_fd(packet_path, fd, limited=True)
+                if read_only
+                else _read_packet_from_fd(packet_path, fd)
+            )
             return fd, payload
         except Exception:
             os.close(fd)
@@ -218,7 +281,7 @@ def _require_path_still_matches_fd(packet_path: Path, fd: int) -> None:
         )
 
 
-def _read_packet_from_fd(packet_path: Path, fd: int) -> dict:
+def _read_packet_from_fd(packet_path: Path, fd: int, *, limited=False) -> dict:
     os.lseek(fd, 0, os.SEEK_SET)
     chunks: list[bytes] = []
     while True:
@@ -226,8 +289,16 @@ def _read_packet_from_fd(packet_path: Path, fd: int) -> dict:
         if not chunk:
             break
         chunks.append(chunk)
+        if limited and len(chunks) > 64:
+            raise ValueError("Oversized failure packet")
+
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError("Duplicate packet field")
+        return dict(pairs)
+
     try:
-        payload = json.loads(b"".join(chunks).decode("utf-8"))
+        payload = json.loads(b"".join(chunks).decode("utf-8"), object_pairs_hook=unique)
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(
             f"Refusing failure packet destination {packet_path}: existing file "
@@ -242,7 +313,7 @@ def _read_packet_from_fd(packet_path: Path, fd: int) -> dict:
 
 
 def _write_packet_to_fd(fd: int, packet: dict) -> None:
-    data = (json.dumps(packet, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    data = _packet_bytes(packet)
     os.lseek(fd, 0, os.SEEK_SET)
     os.ftruncate(fd, 0)
     offset = 0
@@ -255,11 +326,247 @@ def _write_packet_to_fd(fd: int, packet: dict) -> None:
     os.fsync(fd)
 
 
+_TRUST_BUDGET = 16 * 1024
+_TRUST_FIELDS = {
+    "id",
+    "manifest_path",
+    "evidence",
+    "manifest_wide",
+    "artifact_keys",
+    "obligation_ids",
+    "failed_obligation_ids",
+}
+
+
+def _trust_bytes(section: dict) -> int:
+    # One additional member in a nonempty object, including indentation and
+    # comma. Compare small envelopes using exactly the packet writer's encoding.
+    return len(_packet_bytes({"base": 0, "trust_boundaries": section})) - len(
+        _packet_bytes({"base": 0})
+    )
+
+
+def _label(value: str) -> str:
+    # Escape the introducer as well as controls. Literal escape-like labels
+    # therefore cannot alias another owner when validating the saved packet.
+    return "".join(
+        c if c.isprintable() and c != "%" else f"%{ord(c):06X}" for c in value
+    )
+
+
+def _trust_section(boundaries, root, paths, requirements, unmet_ids):
+    owners = set()
+    for raw in paths:
+        path = Path(raw)
+        if path.is_absolute():
+            try:
+                path = path.relative_to(root)
+            except ValueError:
+                continue
+        owners.add(path.as_posix())
+    failures = {}
+    for item in requirements:
+        if item["obligation_id"] not in unmet_ids:
+            continue
+        if item["scope"] == "artifact":
+            failures.setdefault(item["manifest"], set()).add(item["obligation_id"])
+        elif item["scope"] == "manifest":
+            owners.add(item["manifest"])
+        # A repeated run-wide stage row is not evidence of owner failure.
+    entries = []
+    for b in boundaries:
+        # Selection limits the test stage, not repository-wide validation.
+        # A failed owner remains relevant even if its tests were excluded.
+        ids = failures.get(b.manifest_path, set())
+        matched = sorted(ids.intersection(b.obligation_ids))
+        if b.manifest_path not in owners and not matched:
+            continue
+        entries.append(
+            dict(
+                manifest_path=_label(b.manifest_path),
+                id=b.assumption.id,
+                evidence=b.assumption.evidence,
+                manifest_wide=b.manifest_wide,
+                artifact_keys=sorted(
+                    [_label(p), _label(key)] for p, key in b.artifact_keys
+                ),
+                obligation_ids=list(b.obligation_ids),
+                failed_obligation_ids=matched,
+            )
+        )
+    attribution = "unknown" if not owners else "manifest-only"
+    if failures:
+        attribution = "mixed" if owners else "artifact"
+    section = dict(
+        attribution=attribution,
+        total=len(entries),
+        omitted=len(entries),
+        declarations=[],
+    )
+    for item in sorted(entries, key=lambda v: (v["manifest_path"], v["id"])):
+        # Invalid scopes count as omitted. Never broaden them to the owner.
+        if not _valid_trust_entry(item):
+            continue
+        section["declarations"].append(item)
+        section["omitted"] -= 1
+        if _trust_bytes(section) > _TRUST_BUDGET:
+            section["declarations"].pop()
+            section["omitted"] += 1
+            break
+    return section
+
+
+def _relative_label(value) -> bool:
+    """Allow relative file labels, including spaces, but never shell syntax."""
+    if (
+        not isinstance(value, str)
+        or not value.isprintable()
+        or PureWindowsPath(value).drive
+    ):
+        return False
+    parts = value.split("/")
+    if not re.search(r"\.\w+$", parts[-1]):
+        return False
+    return all(
+        part not in ("", ".", "..")
+        and part == part.strip()
+        and " -" not in part
+        and re.fullmatch(r"(?:[\w. +\-]|%[0-9A-F]{6}|<U\+[0-9A-F]{4,6}>)+", part)
+        for part in parts
+    )
+
+
+def _valid_ids(values) -> bool:
+    return (
+        isinstance(values, list)
+        and all(
+            isinstance(v, str) and re.fullmatch(r"v1:[0-9a-f]{64}", v) for v in values
+        )
+        and sorted(set(values)) == values
+    )
+
+
+def _identifier(name: str) -> bool:
+    # Labels may contain escaped controls. No command syntax, whitespace,
+    # assignments, arbitrary signature text or path components are allowed.
+    token = re.sub(r"%[0-9A-F]{6}", "_", name).replace("$", "_")
+    return all(part.isidentifier() for part in token.split("."))
+
+
+def _safe_artifact_key(key) -> bool:
+    if not isinstance(key, str):
+        return False
+    if key.startswith("exact:"):
+        # contract_key frames both the merge identity and signature by length.
+        # Accept only simple parenthesized type names for packet transport.
+        match = re.fullmatch(r"exact:([1-9][0-9]{0,5}):(.+)", key)
+        if not match:
+            return False
+        n = int(match[1])
+        key, suffix = match[2][:n], match[2][n:]
+        length, _, signature = suffix.partition(":")
+        if (
+            length != str(len(signature))
+            or not signature.startswith("(")
+            or not signature.endswith(")")
+        ):
+            return False
+        if signature != "()" and not all(
+            _identifier(t) for t in signature[1:-1].split(",")
+        ):
+            return False
+        if not key.startswith(("function:", "method:")):
+            return False
+    kind, separator, name = key.partition(":")
+    if not separator:
+        return _identifier(key)
+    return kind in {k.value for k in ArtifactKind} and _identifier(name)
+
+
+def _valid_trust_entry(item) -> bool:
+    if not isinstance(item, dict) or set(item) != _TRUST_FIELDS:
+        return False
+    keys = item["artifact_keys"]
+    return (
+        isinstance(item["id"], str)
+        and re.fullmatch(r"[a-z][a-z0-9-]{0,63}", item["id"]) is not None
+        and _relative_label(item["manifest_path"])
+        and item["manifest_path"].endswith((".yaml", ".yml", ".json"))
+        and item["evidence"] in ("external", "mocked", "unverified")
+        and type(item["manifest_wide"]) is bool
+        and isinstance(keys, list)
+        and bool(keys) != item["manifest_wide"]
+        and all(
+            isinstance(k, list)
+            and len(k) == 2
+            and _relative_label(k[0])
+            and _safe_artifact_key(k[1])
+            for k in keys
+        )
+        and keys == [list(k) for k in sorted(set(map(tuple, keys)))]
+        and _valid_ids(item["obligation_ids"])
+        and _valid_ids(item["failed_obligation_ids"])
+        and set(item["failed_obligation_ids"]) <= set(item["obligation_ids"])
+    )
+
+
+def _valid_trust_section(section) -> bool:
+    if not isinstance(section, dict) or set(section) != {
+        "attribution",
+        "total",
+        "omitted",
+        "declarations",
+    }:
+        return False
+    entries = section["declarations"]
+    if not isinstance(entries, list) or not all(_valid_trust_entry(e) for e in entries):
+        return False
+    identities = [(e["manifest_path"], e["id"]) for e in entries]
+    mode = section["attribution"]
+    return (
+        mode in ("unknown", "manifest-only", "artifact", "mixed")
+        and type(section["omitted"]) is int
+        and section["omitted"] >= 0
+        and type(section["total"]) is int
+        and section["total"] == len(entries) + section["omitted"]
+        and identities == sorted(set(identities))
+        and (mode != "unknown" or section["total"] == 0)
+        and (
+            mode != "manifest-only"
+            or not any(e["failed_obligation_ids"] for e in entries)
+        )
+        and (mode != "artifact" or all(e["failed_obligation_ids"] for e in entries))
+        and _trust_bytes(section) <= _TRUST_BUDGET
+    )
+
+
+def _packet_bytes(packet: dict) -> bytes:
+    return (json.dumps(packet, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
 def _is_failure_packet_payload(payload: object) -> bool:
+    from .counterexamples import _valid_section
+
     return (
         isinstance(payload, dict)
-        and set(payload) == _PACKET_KEYS
         and payload.get("packet_version") == _PACKET_VERSION
+        and set(payload) - {"requirements", "trust_boundaries", "counterexamples"}
+        == _PACKET_KEYS
+        and (
+            "counterexamples" not in payload
+            or (
+                type(payload.get("exit_code")) is int
+                and payload["exit_code"] == 1
+                and _valid_section(
+                    payload["counterexamples"], payload.get("requirements", ())
+                )
+            )
+        )
+        and ("requirements" not in payload or isinstance(payload["requirements"], list))
+        and (
+            "trust_boundaries" not in payload
+            or _valid_trust_section(payload["trust_boundaries"])
+        )
     )
 
 

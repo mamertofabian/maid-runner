@@ -1,0 +1,344 @@
+{
+  "manifest_path": "manifests/fix-semantic-imports-and-inventory-reuse.manifest.yaml",
+  "manifest_hash": "sha256-contract:107c918e6ca99208e8f5275374cb8bec5824d3484b4595cdd01db3b293d365fb",
+  "test_hashes": {
+    "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+    "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+    "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:284b4dc375c5899a11365efe56430ef862d4162338314f2929760ea4a5762990"
+  },
+  "created_at": "2026-12-21T08:46:55.373699+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7b5511d25d350bf589625ca26b134e85be2a46c55941db8840b94fa062726d8c",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:e332676f2e9c7b15bbf24e1a18448d377d9e17d5c2033ff0d73cc64d6b9686ca"
+      },
+      "revised_at": "2026-12-21T08:46:56.661906+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-semantic-imports-and-inventory-reuse.manifest.yaml -> manifests/fix-semantic-imports-and-inventory-reuse.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:1264fe0b66c91253cf5ae8d0bb9340917f79545ed3e72fd08676510eb6ae69f1",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:e332676f2e9c7b15bbf24e1a18448d377d9e17d5c2033ff0d73cc64d6b9686ca"
+      },
+      "revised_at": "2026-12-21T08:49:02.144379+00:00",
+      "reason": "Run both imported fixture test modules alongside new regressions to satisfy E230",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_compare_semantic_contracts.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/core/test_semantic_imports_and_inventory_reuse.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:47398adec9dd4c0f8d4b6affff8245a99d6c8cebd08bfa039ce860d7b89c3143",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:e332676f2e9c7b15bbf24e1a18448d377d9e17d5c2033ff0d73cc64d6b9686ca"
+      },
+      "revised_at": "2026-12-21T08:52:00.424632+00:00",
+      "reason": "Require project imports to win over modules cached during worker startup",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_worker_dependencies_cannot_mask_project_imports",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_worker_dependencies_cannot_mask_project_imports:arg=tmp_path:type=None:default=None",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_worker_dependencies_cannot_mask_project_imports:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:e5399f77c6bf8891bdfc7cb1599559e195bb8db37bbecef1070c6c5138715665",
+      "prior_test_hashes": {
+        "tests/core/test_run_exhaustive_semantic_checks.py": "sha256-pyast:v2:f1ad071d358e559642470efe64517a043c68fa34b8037e5a084eaa93bc870e19",
+        "tests/core/test_compare_semantic_contracts.py": "sha256-pyast:v2:f486a6731c56eeebfd3ed7cb2834346b6a2d67249e9a5c9995d1102a2ef654a5",
+        "tests/core/test_semantic_imports_and_inventory_reuse.py": "sha256-pyast:v2:6d06f3c19867f76ef7e216604c8863ec061fadc30daeaabe97e0b827b0b170c5"
+      },
+      "revised_at": "2026-12-21T08:55:39.006451+00:00",
+      "reason": "Cover symlinked target identity and cached transitive imports",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace:arg=directory_link:type=None:default=None",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace:arg=tmp_path:type=None:default=None",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace:kind=test_function",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_transitive_dependencies_see_project_imports",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_transitive_dependencies_see_project_imports:arg=tmp_path:type=None:default=None",
+          "tests/core/test_semantic_imports_and_inventory_reuse.py:test_transitive_dependencies_see_project_imports:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T08:55:49.923657+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_compare_semantic_contracts.py",
+        "exit_code": 1,
+        "output_tail": "        )\n        plan = _plan(((42, 42), (10, 10)))\n        result = run_exhaustive_check(tmp_path, \"example.py\", plan, 20, 65536)\n>       assert result.status == \"failed\" and result.violating == 1\nE       AssertionError: assert ('satisfied' == 'failed'\nE         \nE         - failed\nE         + satisfied)\n\ntests/core/test_semantic_imports_and_inventory_reuse.py:167: AssertionError\n=========================== short test summary info ============================\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_package_imports_match_project_execution[False]\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_package_imports_match_project_execution[True]\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_identical_inventory_fits_one_snapshot_and_detects_changes\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_shadowed_target_origin_never_passes\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_worker_dependencies_cannot_mask_project_imports\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_linked_package_paths_cannot_verify_the_wrong_namespace[True]\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_linked_package_paths_cannot_verify_the_wrong_namespace[False]\nFAILED tests/core/test_semantic_imports_and_inventory_reuse.py::test_transitive_dependencies_see_project_imports\n8 failed, 31 passed in 10.58s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:arg=baseline:type=DiffScopeBaseline | None:default=None",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:arg=manifest_dir:type=str:default=None",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:arg=project_root:type=Path:default=None",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:kind=function",
+      "maid_runner/core/contract_changes.py:function:compare_semantic_contracts:returns=ContractComparison",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=file_path:type=str:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=project_root:type=Path:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:kind=function",
+      "maid_runner/core/semantic_execution.py:function:run_exhaustive_check:returns=ExhaustiveEvidence",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_invalid_inventory_widens",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_invalid_inventory_widens:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_invalid_inventory_widens:kind=test_function",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_inventory_fits_one_snapshot_and_detects_changes",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_inventory_fits_one_snapshot_and_detects_changes:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_inventory_fits_one_snapshot_and_detects_changes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_identical_inventory_fits_one_snapshot_and_detects_changes:kind=test_function",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace:arg=directory_link:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_linked_package_paths_cannot_verify_the_wrong_namespace:kind=test_function",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_package_imports_match_project_execution",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_package_imports_match_project_execution:arg=relative:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_package_imports_match_project_execution:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_package_imports_match_project_execution:kind=test_function",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_shadowed_target_origin_never_passes",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_shadowed_target_origin_never_passes:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_shadowed_target_origin_never_passes:kind=test_function",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_transitive_dependencies_see_project_imports",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_transitive_dependencies_see_project_imports:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_transitive_dependencies_see_project_imports:kind=test_function",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_worker_dependencies_cannot_mask_project_imports",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_worker_dependencies_cannot_mask_project_imports:arg=tmp_path:type=None:default=None",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py:test_worker_dependencies_cannot_mask_project_imports:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_semantic_imports_and_inventory_reuse.py"
+      ],
+      "edit": [
+        "maid_runner/core/contract_changes.py",
+        "maid_runner/core/semantic_execution.py"
+      ],
+      "read": [
+        "maid_runner/core/contract_impact.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "tests/core/test_run_exhaustive_semantic_checks.py"
+      ],
+      "scope": [
+        "README.md",
+        "docs/semantic-verification.md"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_semantic_imports_and_inventory_reuse.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_package_imports_match_project_execution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "relative"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_identical_inventory_fits_one_snapshot_and_detects_changes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_identical_invalid_inventory_widens",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_shadowed_target_origin_never_passes",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_worker_dependencies_cannot_mask_project_imports",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_linked_package_paths_cannot_verify_the_wrong_namespace",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "directory_link"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_transitive_dependencies_see_project_imports",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/semantic_execution.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "run_exhaustive_check",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "file_path",
+                  "type": "str"
+                },
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "ExhaustiveEvidence"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/contract_changes.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "compare_semantic_contracts",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "manifest_dir",
+                  "type": "str"
+                },
+                {
+                  "name": "baseline",
+                  "type": "DiffScopeBaseline | None"
+                }
+              ],
+              "returns": "ContractComparison"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/core/test_run_exhaustive_semantic_checks.py",
+        "tests/core/test_compare_semantic_contracts.py",
+        "maid_runner/core/contract_impact.py"
+      ],
+      "scope": [
+        {
+          "path": "README.md",
+          "reason": "List obligations and replay and link the verification guide."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "Document requirements, examples, trust and dependency revalidation."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_compare_semantic_contracts.py",
+      "tests/core/test_run_exhaustive_semantic_checks.py",
+      "tests/core/test_semantic_imports_and_inventory_reuse.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_compare_semantic_contracts.py"
+    ],
+    "acceptance_commands": []
+  }
+}

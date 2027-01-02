@@ -1,0 +1,357 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Reproduce the pre-refactor Python workloads with matched cold and warm measurements
+type: feature
+created: '2026-12-25T03:25:08Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: medium
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - performance
+description: |
+  Python control for parent 135-04 after 135-01 and 135-06. Add a
+  checkout-only benchmark entry point main(argv: Sequence[str] | None =
+  None) -> int. Support --suite python --repeat 3 and a distinct --smoke
+  control. Reuse the 129 fixture and measurement protocol. The public
+  maid benchmark command uses different advisory stages. Preserve it and
+  its output unchanged. Do not introduce a second production verifier.
+
+  Run the candidate and the pre-refactor runner from b5b309a9 on the
+  same machine and matched isolated inputs. Resolve that Git object first
+  and record its full ID. Use local immutable snapshots or explicitly
+  provisioned isolated environments. Never check out over the user's
+  tree, fetch missing history implicitly or substitute the current CLI
+  for the baseline. Pin and verify the actual loaded runner, including
+  workers. The candidate includes approved uncommitted changes. Record
+  its base and content identity. Use the candidate checkout's fixture
+  driver for both runners. The baseline predates tools/semantic_parity.py.
+  Exclude setup, installation, locks and instrumentation from timed runs.
+  Published 129-01 and 129-04 numbers are context, not current measurements.
+
+  Run the eight original workloads. Use maid validate on a disposable
+  maximum, maid assess --since HEAD on the same clean Git corpus for
+  both runners, and the handoff and deep profiles with --no-changed-scope
+  on a genuinely red-locked repaired maximum in a non-Git fixture. Run
+  verify --no-changed-scope --json for faulty maximum, faulty seeded
+  generation and passing withdrawal. Replay the approved original lower-a
+  case after repair via replay ID --json. Leave Node off PATH throughout
+  and observe process starts including indirect launches. Require exact
+  verdicts and counts, expected failure exits and valid packet selection.
+  Record any additional current-tree assessment separately from the
+  matched corpus so growth in manifest inventory is visible.
+
+  For each workload collect at least three independent cold recreations
+  and three immediately paired warm runs per runner. Keep host OS caches,
+  interpreter, generator version, fixtures, flags, CPU allocation and
+  environment comparable. Run deep alone. Report each series as median,
+  minimum and maximum wall seconds and peak RSS with units. Count successful
+  process starts, Node launches, manifest opens and full inventory traversals
+  in separate matched traced runs. Distinguish logical reads from actual
+  file opens. Check the old single-snapshot reuse regression directly.
+  Reject extra Python-only Node startup and repeated inventories. Investigate
+  material slowdowns with isolated repeats and retain all valid samples.
+
+  Bounded JSON must carry run identity, flags, observed status and sample
+  counts without private inputs or raw output. Return 0 for complete valid
+  comparisons, 1 for a failed comparison, 2 for missing prerequisites or
+  invalid invocation. Never count a smoke run, skipped stage, truncated
+  trace or mismatched verdict as a valid measurement. Red begins with
+  the absent tool and a small live Python control. No fragile pytest
+  latency threshold. Run the immutable acceptance command separately
+  from maid test. Record commands, exits, host, versions, spread, counts and
+  findings in the Outcome. Keep raw traces outside measured trees.
+
+  Tracing uses strace on Linux. A missing strace, Hypothesis, Git object
+  or other host is a missing prerequisite with exit 2, never a skipped
+  count. Start the runner from a script outside the project, as an
+  installed console script would. The assessed corpus is a MAID Runner
+  checkout itself, and python -c or -m would import that copy. Confirm
+  from the trace which package files each process loaded, and give the
+  smoke corpus a decoy package. Compare the exported baseline with the
+  blobs of its Git tree.
+
+  A full scan opens every active manifest of the inventory again. Report
+  it apart from raw opens and from parsed scratch snapshots of the
+  contract comparison. Attribute manifest opens, scans and snapshots to
+  Python processes only. Git rereads files whose timestamps are close to
+  its index, so its own reads vary between otherwise identical runs. Give
+  corpus files older timestamps than their index as well. A pilot measured
+  known increases since b5b309a9: assessment of an unchanged tree makes one
+  more freshness scan and 19 more git starts, and the non-Git handoff makes four more scans while it
+  binds the fallback owners to one tree. Keep these visible with their
+  reasons and fixed ceilings. Any node start, extra parsed snapshot or
+  increase above a ceiling fails. A candidate series is slower when its
+  median exceeds the baseline's by 10 percent and 0.1 seconds. Repeat such
+  a workload in isolation, retain both sets and report it as a finding.
+  It does not fail by itself. --only selects workloads for smoke runs only.
+  Tests pin the ceilings, which are provisional. The epic forbids repeated
+  scans, so report the increases to the maintainer as an open decision. The
+  maintainer may ask for a fix, which lowers a ceiling under revision.
+
+  Measure peak memory per run. A high-water mark over all earlier children
+  hides a regression. It covers the largest single process. Loaded packages
+  are confirmed in traced runs only, since timed runs are uninstrumented.
+
+  MAID looks up node on PATH before it launches it. With Node off PATH a
+  forbidden launch would end at that lookup, so trace path lookups as well
+  and fail on any lookup or failed launch of node.
+
+  Interfaces the controls rely on: git and strace are looked up on PATH for
+  every call. The baseline is exported by git archive to standard output.
+  Each runner is selected by a PYTHONPATH that is one directory named
+  baseline or candidate under one parent. strace writes one file named by a separate -o
+  argument. Projects come from semantic_parity.python_parity_project at the
+  time of the call, for selected workloads only. Timed runs of a workload finish before its traced runs.
+  Failures read workload:runner:reason. Missing prerequisites are one word.
+  The trace has plain lines that start with the process ID, without
+  timestamps. No untimed warm-up of a project precedes its first sample.
+  strace starts in the project directory. leftovers counts files that an
+  earlier run added to the project, its home or its temporary directory.
+  Handoff is verify --profile handoff --no-changed-scope and deep is verify
+  --profile deep --no-changed-scope, both without further flags. Commands
+  and project identities are reported with placeholders for private paths,
+  runner-specific locks and counterexample IDs. An invalid invocation has
+  the status unavailable, as does a missing prerequisite.
+  Smoke runs default to validate, assess, maximum, generated, withdrawal
+  and replay. Skipped tests are no evidence. Put strace on PATH for the
+  lock and every green run, record a run without skips, and quote the
+  qualification, workload and sample counts of the full run in the Outcome.
+temptations:
+- risk: Time the current executable under two labels.
+  instead: Check the Git object and loaded package location for both interpreters and exercise a wrong-runner control.
+- risk: Compare different assessment corpora or a stale checkout.
+  instead: Freeze the project corpus and vary only the runner. Identify the separate candidate source bytes.
+- risk: Discard slow or failed trials.
+  instead: Expose failures, retain the original series and repeat isolated measurements before interpreting regressions.
+files:
+  create:
+  - path: tools/measure_semantic_adoption.py
+    artifacts:
+    - kind: function
+      name: main
+      args:
+      - name: argv
+        type: Sequence[str] | None
+        default: None
+      returns: int
+  - path: tests/performance/test_python_verification_baseline.py
+    artifacts:
+    - kind: test_function
+      name: test_python_smoke_checks_real_outcomes_without_node
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_matched_runs_disambiguate_runner_identity_and_project_corpus
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_cold_warm_pairs_use_identical_commands_and_distinct_cache_states
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_traced_counts_distinguish_file_opens_from_full_inventory_scans
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_failed_or_missing_measurements_cannot_be_summarized_as_success
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+      - name: fault
+    - kind: test_function
+      name: test_wrong_runner_and_missing_history_are_explicit
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_slower_series_are_repeated_and_reported
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+    - kind: test_function
+      name: test_timing_summary_preserves_spread_units_and_sample_counts
+      args:
+      - name: tmp_path
+      - name: monkeypatch
+  read:
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/semantic_parity.py
+  - tools/check_pytest_parallel_equivalence.py
+  - tools/check_typescript_budgets.py
+  - manifests/129-01-python-semantic-parity.manifest.yaml
+  - manifests/129-04-reconcile-semantic-observations.manifest.yaml
+  - manifests/130-05-enforce-typescript-verification.manifest.yaml
+  - maid_runner/core/benchmark.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/generated_evidence.py
+  - maid_runner/core/transition_execution.py
+  - maid_runner/core/counterexample_replay.py
+  - maid_runner/core/contract_changes.py
+  - maid_runner/core/contract_impact.py
+  - maid_runner/core/plan_lock.py
+  - maid_runner/core/runtime_evidence.py
+  - maid_runner/core/verify_profiles.py
+  - maid_runner/cli/commands/assess.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/cli/commands/replay.py
+  - pyproject.toml
+  - uv.lock
+  - tests/core/test_semantic_imports_and_inventory_reuse.py
+  - tests/cli/test_python_semantic_parity.py
+acceptance:
+  tests:
+  - uv run python -m tools.measure_semantic_adoption --suite python --repeat 3
+  immutable: true
+validate:
+- uv run python -m pytest -q -n 4 --dist loadscope tests/performance/test_python_verification_baseline.py tests/core/test_semantic_imports_and_inventory_reuse.py tests/cli/test_python_semantic_parity.py
+outcome:
+  status: completed
+  summary: Added a checkout-only benchmark that runs eight Python workloads under the pre-refactor and
+    the current runner on matched inputs. All verdicts and counts agree and neither runner starts or looks
+    for Node. Known extra work is capped and reported.
+  lessons:
+  - lesson_type: test-design
+    summary: A check for a forbidden launch must also see the PATH lookup. With the program removed from
+      PATH, callers that look first never reach a launch.
+  - lesson_type: implementation-pattern
+    summary: Start a compared runner from a script outside the project. python -c inside a MAID Runner
+      checkout imports that checkout under either label.
+  - lesson_type: implementation-pattern
+    summary: Attribute file opens to the runner's own processes. Git rereads files with timestamps close
+      to its index, so its reads vary between identical runs.
+  review_notes:
+  - source: maid-plan-review
+    severity: ready
+    summary: Ready for the draft after four rounds of requested changes, and again for lock revisions
+      3 and 4.
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready with no blockers on the final code. An earlier review blocked on Node lookups that
+      the trace did not see. Lock revision 4 added both controls.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: Lock revision 3 moved a test marker into an ignored cache folder, because a new project file
+      makes the verified project stale. Both revisions recaptured red with the tool removed and were reported
+      to the maintainer.
+  - source: maintainer-decision
+    severity: accepted
+    summary: The maintainer accepted the extra work on 2026-12-25 as an exception to the epic's rule
+      against repeated scans. Assessment of a clean tree makes 1 more scan (803 more manifest opens)
+      and 19 more git starts than b5b309a9. The non-Git handoff makes 4 more scans. The ceilings in
+      the tool stay as limits, so anything above them fails.
+  - source: implementation
+    severity: finding
+    summary: Generated verification is consistently about 0.08 s slower (0.77 to 0.85 s) without overlapping
+      ranges in the repeat, just under the 0.1 s limit of the finding rule. The worker now sets an empty
+      bytecode cache before it loads Hypothesis, so stale bytecode cannot affect a check, and compiles
+      Hypothesis from source each time. This is deliberate.
+  - source: maid-implementation-review
+    severity: advisory
+    summary: The tool reuses private process helpers of tools/check_typescript_budgets.py. Runner identity
+      is confirmed in traced runs only. x86_64 was not exercised.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - -n
+    - '4'
+    - --dist
+    - loadscope
+    - tests/performance/test_python_verification_baseline.py
+    - tests/core/test_semantic_imports_and_inventory_reuse.py
+    - tests/cli/test_python_semantic_parity.py
+    status: passed
+    summary: 31 passed without skips. Red evidence was 16 failed and 15 passed.
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - tools.measure_semantic_adoption
+    - --suite
+    - python
+    - --repeat
+    - '3'
+    status: passed
+    summary: Exit 0 in 462 s, qualified. All eight workloads valid.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-08-measure-python-verification-baseline.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  - command:
+    - uv
+    - run
+    - maid
+    - verify
+    - --profile
+    - deep
+    - --manifest-dir
+    - manifests
+    - --file-tracking-scope
+    - task
+    - --plan-lock-scope
+    - task
+    - --test-scope
+    - task
+    - --require-plan-lock
+    - --require-red-evidence
+    - --since
+    - 52d4081a
+    status: passed
+    summary: All 11 stages passed with no blocking findings.
+  - command:
+    - uv
+    - run
+    - maid
+    - test
+    - --pytest-workers
+    - '4'
+    status: failed
+    summary: 363 of 366 commands passed while another project loaded the machine. One batch reached its
+      600 s limit and one existing test reached its 30 s deadline in two commands. All three commands
+      passed when rerun one at a time.
+  completed_at: '2026-12-25T05:54:52+00:00'
+  rationale: 'Linux 6.18.56 aarch64, 7 CPUs, CPython 3.12.16, Hypothesis 6.177.1, pytest 8.4.2, git version
+    2.47.3, strace 6.13. Baseline b5b309a9, candidate package content d7cffd884c77 at 52d4081a without
+    uncommitted runner changes. Report: mode full, status valid, qualified true, 8 workloads, 3 cold and
+    3 warm trials per runner, no node start or lookup. Load average 1.38 before and 6.95 after, partly
+    from another project. Median [min-max] and largest single process. validate: baseline cold 0.23 [0.23-0.26]
+    s, 44 MiB, warm 0.25 [0.23-0.26] s, 44 MiB, starts 1, opens 1, scans 1, snapshots 0; candidate cold
+    0.24 [0.24-0.24] s, 44 MiB, warm 0.25 [0.24-0.25] s, 44 MiB, starts 1, opens 1, scans 1, snapshots
+    0. assess: baseline cold 9.82 [9.37-10.47] s, 458 MiB, warm 10.47 [9.58-12.30] s, 457 MiB, starts
+    18, opens 4829, scans 5, snapshots 1; candidate cold 9.75 [9.31-9.81] s, 470 MiB, warm 9.68 [9.65-10.01]
+    s, 470 MiB, starts 37, opens 5632, scans 6, snapshots 1. handoff: baseline cold 0.84 [0.84-0.85] s,
+    44 MiB, warm 0.83 [0.82-0.84] s, 44 MiB, starts 15, opens 14, scans 13, snapshots 1; candidate cold
+    0.84 [0.84-0.85] s, 44 MiB, warm 0.84 [0.84-0.85] s, 44 MiB, starts 15, opens 18, scans 17, snapshots
+    1. deep: baseline cold 2.00 [1.97-2.07] s, 46 MiB, warm 1.95 [1.92-2.08] s, 46 MiB, starts 37, opens
+    19, scans 16, snapshots 3; candidate cold 2.00 [1.96-2.23] s, 46 MiB, warm 2.02 [1.98-2.13] s, 46
+    MiB, starts 37, opens 19, scans 16, snapshots 3. maximum: baseline cold 0.89 [0.88-0.97] s, 43 MiB,
+    warm 0.98 [0.88-0.99] s, 43 MiB, starts 11, opens 9, scans 9, snapshots 0; candidate cold 0.91 [0.90-0.99]
+    s, 44 MiB, warm 0.90 [0.90-0.96] s, 44 MiB, starts 11, opens 9, scans 9, snapshots 0. generated: baseline
+    cold 0.79 [0.77-0.85] s, 43 MiB, warm 0.77 [0.75-0.80] s, 43 MiB, starts 11, opens 9, scans 9, snapshots
+    0; candidate cold 0.86 [0.85-0.93] s, 44 MiB, warm 0.87 [0.83-0.89] s, 44 MiB, starts 11, opens 9,
+    scans 9, snapshots 0. withdrawal: baseline cold 0.74 [0.72-0.76] s, 43 MiB, warm 0.74 [0.72-0.78]
+    s, 43 MiB, starts 11, opens 9, scans 9, snapshots 0; candidate cold 0.74 [0.71-0.75] s, 44 MiB, warm
+    0.72 [0.72-0.73] s, 44 MiB, starts 11, opens 9, scans 9, snapshots 0. replay: baseline cold 0.44 [0.44-0.45]
+    s, 43 MiB, warm 0.44 [0.44-0.45] s, 43 MiB, starts 3, opens 4, scans 4, snapshots 0; candidate cold
+    0.45 [0.44-0.46] s, 44 MiB, warm 0.44 [0.44-0.45] s, 44 MiB, starts 3, opens 4, scans 4, snapshots
+    0. Separate current tree with 464 active manifests: cold 10.70 [10.60-12.72] s, 517 MiB, warm 10.66
+    [10.64-15.28] s, 517 MiB.'

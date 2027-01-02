@@ -281,3 +281,51 @@ def _start_session_process() -> Optional[subprocess.Popen[str]]:
 
 
 register_atexit(clear_ts_compiler_resolver_session)
+
+
+def _impact_request(node, compiler, library, bridge, files):
+    """A single supervised, non-session batch using verified tool bytes."""
+    import hashlib
+    import secrets
+    import tempfile
+    import time
+    from .typescript_program import _launch, _response
+
+    nonce = secrets.token_hex(16)
+    raw = json.dumps(
+        dict(nonce=nonce, files=list(files.items())),
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode()
+    if len(raw) > 160 * 1024 * 1024:
+        raise ValueError("Oversized TypeScript batch")
+    with tempfile.TemporaryDirectory(prefix="maid-ts-graph-") as tmp:
+        root = Path(tmp)
+        script = root / "bridge.cjs"
+        script.write_bytes(bridge)
+        (root / "compiler.cjs").write_bytes(compiler)
+        (root / "lib.es5.d.ts").write_bytes(library)
+        request = root / "request"
+        reply = root / "reply"
+        request.write_bytes(raw)
+
+        _launch(
+            root,
+            (node, script, "--impact", request, reply),
+            time.monotonic() + 30,
+            65536,
+        )
+        data = _response(reply, 8 * 1024 * 1024)
+    checksum = data.pop("checksum", None)
+    canonical = json.dumps(data, separators=(",", ":"), ensure_ascii=False).encode()
+    if (
+        checksum != hashlib.sha256(canonical).hexdigest()
+        or set(data)
+        != {"version", "nonce", "request", "runtime", "compiler", "covered", "imports"}
+        or type(data["version"]) is not int
+        or data["version"] != 1
+        or data["nonce"] != nonce
+        or data["request"] != hashlib.sha256(raw).hexdigest()
+    ):
+        raise ValueError("Invalid TypeScript inventory response")
+    return data

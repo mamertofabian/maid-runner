@@ -1,0 +1,189 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Prove which semantic tools a release wheel actually installs and which capabilities remain optional
+type: feature
+created: '2026-12-24T00:28:35Z'
+metadata:
+  epic: 135-00-cross-language-verification-adoption
+  priority: high
+  tags:
+  - verification
+  - typescript
+  - adoption
+  - integration
+description: |
+  Continues parent 135-01 after 135-01. Add a checkout probe with
+  main(argv: Sequence[str] | None = None) -> int. Run the probe with
+  --wheel PATH --python PATH --profile NAME. Accept base, typescript and
+  full. Use the given already-provisioned interpreter and its own maid
+  entry point. Emit a single bounded JSON result with profile, distribution
+  and interpreter versions, verified resources, available extras and
+  diagnostics. Return 0 only for a complete match, 1 for an observed
+  mismatch and 2 for invalid input or inability to establish provenance.
+  A matching installation inventory alone gives no verification verdict.
+
+  Build the candidate wheel from a clean disposable copy of the current
+  source including uncommitted approved changes. Use the repository's
+  distribution preparation in that copy. No upload, release or edits to
+  packaging metadata. Set up isolated uv environments outside the checkout
+  with the same interpreter and locked dependencies. Install that exact
+  wheel as a regular distribution. Base includes no optional MAID extras.
+  The typescript environment adds only the TypeScript extra. Full includes
+  typescript, generated, svelte and quality. Provision pytest separately
+  when a fixture needs it. No implicit downloads in probes or tests.
+  Document explicit build and setup steps and an offline test invocation.
+  No Node dependency in the MAID base installation.
+
+  From an unrelated cwd with no editable source, injected PYTHONPATH or
+  checkout scripts on the child search path, compare installed package
+  files byte for byte with the selected wheel and candidate sources.
+  Read the maid console target from the wheel's .dist-info/entry_points.txt
+  and require maid_runner.cli.commands._main:main. The installer generates
+  the launcher. Check its location, interpreter and actual loaded package
+  origin independently. Include a wrong-interpreter launcher control.
+  Check the schema, Python verification modules, ts_semantic_compiler.cjs,
+  ts_semantic_worker.cjs and ts_compiler_resolver.cjs. Detect a missing or
+  changed asset, a different wheel at the same version and a shadowing
+  source checkout. Keep tools, tests and node_modules out of the wheel.
+  Do not load project JavaScript to inspect an installation.
+
+  Pair real CLI controls with the inventory. Run a Python semantic project
+  without Node. Run the TS leaf with the TS extra and project-local tools.
+  Remove the local compiler while leaving a PATH compiler visible. Exercise
+  missing Node, missing TS or Svelte parser, absent Hypothesis, and loss
+  of required process supervision separately. Assert the applicable
+  diagnostic and nonpassing required stage or row, no fabricated checked
+  cases and no unintended install attempts. Use an isolated capability
+  control where an unsupported OS is unavailable. Label it as simulated.
+  Do not equate a missing parser with a missing execution runtime.
+
+  Red comes from the absent checkout probe, imported inside a test. Keep
+  ordinary validation deterministic offline with archive and negative
+  controls. Full acceptance requires clean wheel installations, current
+  source comparison and all live positive and negative lanes. A missing
+  prerequisite, skipped lane or failure before the intended check cannot
+  establish acceptance. Preserve existing production behavior.
+temptations:
+- risk: Accidentally test the editable checkout twice.
+  instead: Verify loaded paths and exact wheel bytes from outside the checkout, including a same-version mismatch.
+- risk: Call a skipped or failed environment a passing negative.
+  instead: Pair each removed prerequisite with a working control and check the specific failing evidence.
+- risk: Install packages during verification.
+  instead: Provision in a separate explicit step and run the actual checks offline with install-attempt markers.
+files:
+  create:
+  - path: tools/check_semantic_installation.py
+    artifacts:
+    - kind: function
+      name: main
+      args:
+      - name: argv
+        type: Sequence[str] | None
+        default: None
+      returns: int
+  - path: tests/integration/test_semantic_installation_profiles.py
+    artifacts:
+    - kind: test_function
+      name: test_wheel_probe_rejects_missing_and_mismatched_resources
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_installed_cli_and_imports_must_come_from_the_selected_interpreter
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_base_python_check_succeeds_without_node_or_parser_extras
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_installed_typescript_uses_local_compiler_and_packaged_worker
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_missing_parser_runtime_and_generator_block_their_own_requirements
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_unsupported_supervision_cannot_produce_a_semantic_pass
+      args:
+      - name: tmp_path
+    - kind: test_function
+      name: test_installation_checks_do_not_download_or_modify_the_checkout
+      args:
+      - name: tmp_path
+  scope:
+  - path: docs/semantic-verification.md
+    reason: Document the wheel setup, optional extras, supported supervision, checkout-only probe and offline checks.
+  read:
+  - maid_runner/core/typescript_evidence.py
+  - maid_runner/core/typescript_contract.py
+  - maid_runner/core/manifest.py
+  - manifests/drafts/135-00-cross-language-verification-adoption.epic.yaml
+  - tools/semantic_parity.py
+  - tools/sveltekit_pricing.py
+  - pyproject.toml
+  - uv.lock
+  - package.json
+  - package-lock.json
+  - .github/workflows/publish.yml
+  - scripts/sync_claude_files.py
+  - maid_runner/__version__.py
+  - maid_runner/cli/commands/_main.py
+  - maid_runner/cli/commands/verify.py
+  - maid_runner/core/semantic_backend.py
+  - maid_runner/core/semantic_execution.py
+  - maid_runner/core/typescript_program.py
+  - maid_runner/core/typescript_generation.py
+  - maid_runner/core/typescript_worker.py
+  - maid_runner/core/_test_command_execution.py
+  - maid_runner/core/ts_compiler_resolver.cjs
+  - maid_runner/core/ts_semantic_compiler.cjs
+  - maid_runner/core/ts_semantic_worker.cjs
+  - maid_runner/validators/registry.py
+  - maid_runner/schemas/manifest.v2.schema.json
+  - tests/ci/test_ci_dependency_link_isolation.py
+validate:
+- uv run python -m pytest -q tests/integration/test_semantic_installation_profiles.py tests/ci/test_ci_dependency_link_isolation.py
+outcome:
+  status: completed
+  summary: Verified regular offline wheel installations with base, TypeScript and full extras. Live
+    controls separated missing parser, compiler, Node, generation and supervision from successful
+    checks.
+  lessons:
+  - lesson_type: test-design
+    summary: Check the installed file set, real launcher search path, callable imports and wheel
+      origin. A matching version alone did not identify the program.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: Ready to merge. Independent uv installs passed under long paths and punctuation. The
+      test-only relocation helper can misquote long space-free paths. Actual uv launchers passed.
+  validation:
+  - command:
+    - uv
+    - run
+    - python
+    - -m
+    - pytest
+    - -q
+    - tests/integration/test_semantic_installation_profiles.py
+    - tests/ci/test_ci_dependency_link_isolation.py
+    status: passed
+    summary: Declared suite passed via maid test --manifest.
+  - command:
+    - uv
+    - run
+    - maid
+    - validate
+    - manifests/135-02-check-semantic-installation-profiles.manifest.yaml
+    - --mode
+    - implementation
+    status: passed
+    summary: Implementation validation passed.
+  completed_at: '2026-12-24T09:36:36+08:00'
+  rationale: The clean distribution was built in a disposable tree. Profile tests were run with
+    MAID_SEMANTIC_INSTALLATIONS configured and npm offline. Unsupported supervision was simulated.

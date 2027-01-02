@@ -1,0 +1,360 @@
+{
+  "manifest_path": "manifests/123-01-declare-verification-requirements.manifest.yaml",
+  "manifest_hash": "sha256-contract:739b962a32c0bdbedfd1232db2b6ab824b7d0a1e19db1ba2862e4e22db95fa13",
+  "test_hashes": {
+    "tests/core/test_plan_lock_red_evidence.py": "sha256-pyast:v2:474ceed3005a7923f0eebf12ed685760a257bead2ebf606b00b08d162881ee57",
+    "tests/core/test_declare_verification_requirements.py": "sha256-pyast:v2:44669578b52fc89c4ee8aa06f2abcf48b9e92aa6a43d920b117b08261b82d889"
+  },
+  "created_at": "2026-12-19T21:16:57.427439+00:00",
+  "revision": 5,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:a8abfea502c5240cd6873adf50ae086f43fe99608477d87e334587fa3754137e",
+      "prior_test_hashes": {
+        "tests/core/test_plan_lock_red_evidence.py": "sha256-pyast:v2:474ceed3005a7923f0eebf12ed685760a257bead2ebf606b00b08d162881ee57",
+        "tests/core/test_declare_verification_requirements.py": "sha256-pyast:v2:c589d240237959562172e664343549846f295a730e05b1c47073345b33dd20d4"
+      },
+      "revised_at": "2026-12-19T21:16:58.063224+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/123-01-declare-verification-requirements.manifest.yaml -> manifests/123-01-declare-verification-requirements.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:f75ba8a7ada9db9a229b438e013b8cc73c534709658e99f6e2773cf045aa5521",
+      "prior_test_hashes": {
+        "tests/core/test_plan_lock_red_evidence.py": "sha256-pyast:v2:474ceed3005a7923f0eebf12ed685760a257bead2ebf606b00b08d162881ee57",
+        "tests/core/test_declare_verification_requirements.py": "sha256-pyast:v2:c589d240237959562172e664343549846f295a730e05b1c47073345b33dd20d4"
+      },
+      "revised_at": "2026-12-19T21:29:19.315857+00:00",
+      "reason": "Run all declared tests, clarify shared result ownership and cover canonical paths, selection and report inputs",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [
+          "read:maid_runner/core/result.py"
+        ],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/core/test_declare_verification_requirements.py tests/core/test_plan_lock_red_evidence.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/core/test_declare_verification_requirements.py"
+        ]
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:ad857ddbb78c9a24563c22d626616d11c510aa4ff6dc3e20c7b5689be09bec30",
+      "prior_test_hashes": {
+        "tests/core/test_plan_lock_red_evidence.py": "sha256-pyast:v2:474ceed3005a7923f0eebf12ed685760a257bead2ebf606b00b08d162881ee57",
+        "tests/core/test_declare_verification_requirements.py": "sha256-pyast:v2:c589d240237959562172e664343549846f295a730e05b1c47073345b33dd20d4"
+      },
+      "revised_at": "2026-12-19T21:34:14.882873+00:00",
+      "reason": "Require fresh evidence across explicit policy revisions, canonical full coverage and repeated command attribution",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock",
+          "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:arg=capsys:type=None:default=None",
+          "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:arg=monkeypatch:type=None:default=None",
+          "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:arg=tmp_path:type=None:default=None",
+          "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:maid_runner/cli/commands/plan.py"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:739b962a32c0bdbedfd1232db2b6ab824b7d0a1e19db1ba2862e4e22db95fa13",
+      "prior_test_hashes": {
+        "tests/core/test_plan_lock_red_evidence.py": "sha256-pyast:v2:474ceed3005a7923f0eebf12ed685760a257bead2ebf606b00b08d162881ee57",
+        "tests/core/test_declare_verification_requirements.py": "sha256-pyast:v2:3e90b156dc29eaa5dcad56f5b19a884ab15f0732980a4b4fc0d445977c4853b1"
+      },
+      "revised_at": "2026-12-19T21:39:49.686298+00:00",
+      "reason": "Require rejected programmatic verification values to leave YAML and JSON files intact",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T21:39:50.408953+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_declare_verification_requirements.py tests/core/test_plan_lock_red_evidence.py",
+        "exit_code": 1,
+        "output_tail": "            )\n        p = _write(root, data)\n        (root / \"test_demo.py\").write_text(\"def test_demo():\\n    assert 1 == 2\\n\")\n>       assert main([\"plan\", \"lock\", str(p)]) == 0\nE       AssertionError: assert 2 == 0\nE        +  where 2 = main(['plan', 'lock', '/tmp/pytest-of-atomrem/pytest-2102/test_explicit_red_preservation0/True/manifests/demo.manifest.yaml'])\n\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/core/test_declare_verification_requirements.py:171: AssertionError\n----------------------------- Captured stderr call -----------------------------\nError: Schema validation failed for /tmp/pytest-of-atomrem/pytest-2102/test_explicit_red_preservation0/True/manifests/demo.manifest.yaml: files.create.0.artifacts.0: Additional properties are not allowed ('verification' was unexpected)\n=========================== short test summary info ============================\nFAILED tests/core/test_declare_verification_requirements.py::test_root_and_artifact_requirements_round_trip_without_inheritance\nFAILED tests/core/test_declare_verification_requirements.py::test_schema_cli_and_generated_reference_expose_the_same_policy\nFAILED tests/core/test_declare_verification_requirements.py::test_legacy_manifests_and_v1_conversion_keep_existing_defaults\nFAILED tests/core/test_declare_verification_requirements.py::test_pre_feature_schema_rejects_both_declaration_locations\nFAILED tests/core/test_declare_verification_requirements.py::test_policy_tampering_breaks_lock_at_each_scope\nFAILED tests/core/test_declare_verification_requirements.py::test_policy_only_revisions_require_new_red_but_outcome_edits_do_not\nFAILED tests/core/test_declare_verification_requirements.py::test_verify_blocks_required_property_without_evidence\nFAILED tests/core/test_declare_verification_requirements.py::test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock\n8 failed, 10 passed in 0.53s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/123-02-resolve-verification-requirements.lock.json",
+      ".maid/plan-locks/123-03-enforce-verification-requirements.lock.json",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/cli/commands/validate.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/obligation_evidence.py",
+      "maid_runner/core/requirement_verdict.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/verification_obligation.py",
+      "maid_runner/core/verification_requirements.py",
+      "manifests/123-02-resolve-verification-requirements.manifest.yaml",
+      "manifests/123-03-enforce-verification-requirements.manifest.yaml",
+      "manifests/drafts/123-02-resolve-verification-requirements.manifest.yaml",
+      "manifests/drafts/123-03-enforce-verification-requirements.manifest.yaml",
+      "tests/cli/test_enforce_verification_requirements.py",
+      "tests/cli/test_resolve_verification_requirements.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/types.py:attribute:ArtifactSpec.verification_require",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.verification_require:kind=attribute",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.verification_require:of=ArtifactSpec",
+      "maid_runner/core/types.py:attribute:ArtifactSpec.verification_require:type=tuple[str, ...]",
+      "maid_runner/core/types.py:attribute:Manifest.verification_require",
+      "maid_runner/core/types.py:attribute:Manifest.verification_require:kind=attribute",
+      "maid_runner/core/types.py:attribute:Manifest.verification_require:of=Manifest",
+      "maid_runner/core/types.py:attribute:Manifest.verification_require:type=tuple[str, ...]",
+      "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock",
+      "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:arg=capsys:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_legacy_manifests_and_v1_conversion_keep_existing_defaults",
+      "tests/core/test_declare_verification_requirements.py:test_legacy_manifests_and_v1_conversion_keep_existing_defaults:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_legacy_manifests_and_v1_conversion_keep_existing_defaults:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_policy_only_revisions_require_new_red_but_outcome_edits_do_not",
+      "tests/core/test_declare_verification_requirements.py:test_policy_only_revisions_require_new_red_but_outcome_edits_do_not:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_policy_only_revisions_require_new_red_but_outcome_edits_do_not:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_policy_only_revisions_require_new_red_but_outcome_edits_do_not:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_policy_tampering_breaks_lock_at_each_scope",
+      "tests/core/test_declare_verification_requirements.py:test_policy_tampering_breaks_lock_at_each_scope:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_policy_tampering_breaks_lock_at_each_scope:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_policy_tampering_breaks_lock_at_each_scope:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_pre_feature_schema_rejects_both_declaration_locations",
+      "tests/core/test_declare_verification_requirements.py:test_pre_feature_schema_rejects_both_declaration_locations:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_root_and_artifact_requirements_round_trip_without_inheritance",
+      "tests/core/test_declare_verification_requirements.py:test_root_and_artifact_requirements_round_trip_without_inheritance:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_root_and_artifact_requirements_round_trip_without_inheritance:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_schema_cli_and_generated_reference_expose_the_same_policy",
+      "tests/core/test_declare_verification_requirements.py:test_schema_cli_and_generated_reference_expose_the_same_policy:arg=capsys:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_schema_cli_and_generated_reference_expose_the_same_policy:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_strict_schema_rejects_empty_duplicate_unknown_and_misplaced_requirements",
+      "tests/core/test_declare_verification_requirements.py:test_strict_schema_rejects_empty_duplicate_unknown_and_misplaced_requirements:kind=test_function",
+      "tests/core/test_declare_verification_requirements.py:test_verify_blocks_required_property_without_evidence",
+      "tests/core/test_declare_verification_requirements.py:test_verify_blocks_required_property_without_evidence:arg=capsys:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_verify_blocks_required_property_without_evidence:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_verify_blocks_required_property_without_evidence:arg=tmp_path:type=None:default=None",
+      "tests/core/test_declare_verification_requirements.py:test_verify_blocks_required_property_without_evidence:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_declare_verification_requirements.py"
+      ],
+      "edit": [
+        "maid_runner/core/types.py"
+      ],
+      "read": [
+        "docs/reference/api.rst",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/compat/v1_loader.py",
+        "maid_runner/core/chain.py",
+        "manifests/drafts/123-00-verification-strength.epic.yaml",
+        "tests/core/test_plan_lock_red_evidence.py"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/plan.py",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/plan_lock.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_declare_verification_requirements.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_root_and_artifact_requirements_round_trip_without_inheritance",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_strict_schema_rejects_empty_duplicate_unknown_and_misplaced_requirements"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_schema_cli_and_generated_reference_expose_the_same_policy",
+              "args": [
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_manifests_and_v1_conversion_keep_existing_defaults",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_pre_feature_schema_rejects_both_declaration_locations"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_policy_tampering_breaks_lock_at_each_scope",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_policy_only_revisions_require_new_red_but_outcome_edits_do_not",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_verify_blocks_required_property_without_evidence",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_explicit_red_preservation_rejects_policy_changes_without_rewriting_lock",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/types.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "verification_require",
+              "of": "Manifest",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "verification_require",
+              "of": "ArtifactSpec",
+              "type": "tuple[str, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/123-00-verification-strength.epic.yaml",
+        "maid_runner/cli/commands/schema.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/compat/v1_loader.py",
+        "tests/core/test_plan_lock_red_evidence.py",
+        "docs/reference/api.rst"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/plan.py",
+          "reason": "Reject explicit red preservation after a policy-only contract change."
+        },
+        {
+          "path": "maid_runner/schemas/manifest.v2.schema.json",
+          "reason": "Define and reference the closed verification object in both v2 locations."
+        },
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Parse, validate and serialize declared requirements through existing APIs."
+        },
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "reason": "Include both scopes in saved contract comparisons and red preservation checks."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Guard both public entry points against silently unenforced opt-ins."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Show both scopes and the runner compatibility boundary in the generated reference."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_declare_verification_requirements.py",
+      "tests/core/test_plan_lock_red_evidence.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_declare_verification_requirements.py tests/core/test_plan_lock_red_evidence.py"
+    ],
+    "acceptance_commands": []
+  }
+}

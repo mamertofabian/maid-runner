@@ -1,0 +1,335 @@
+{
+  "manifest_path": "manifests/125-02-validate-semantic-expressions.manifest.yaml",
+  "manifest_hash": "sha256-contract:54ccc323c4d4f2106eae01327fed73e319ba8da4c53fee8b759dabe970d9add7",
+  "test_hashes": {
+    "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:480293f4c0c28ac55ae6cf2bf065f68c5b7fdac43115a3b4d3737c11405544a6"
+  },
+  "created_at": "2026-12-19T23:37:45.145738+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:c8c629b441bf1d633e9c45c80769e106ab455c96dbb6c8847fa1de9ec4bef8c9",
+      "prior_test_hashes": {
+        "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:2d998aaa7822d8c67c3098262c68277f69f278f2a11c73bad4efc8394bdac0a9"
+      },
+      "revised_at": "2026-12-19T23:37:45.669826+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/125-02-validate-semantic-expressions.manifest.yaml -> manifests/125-02-validate-semantic-expressions.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:b6ee0451e6e5e547b44e1736b022c256123122565c4230a8613ce7333c6d0fb2",
+      "prior_test_hashes": {
+        "tests/core/test_validate_semantic_expressions.py": "sha256-pyast:v2:2d998aaa7822d8c67c3098262c68277f69f278f2a11c73bad4efc8394bdac0a9"
+      },
+      "revised_at": "2026-12-19T23:50:33.960116+00:00",
+      "reason": "Reject rounded literals and inconsistent eligibility, witness order or residual counts",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_validate_semantic_expressions.py:test_scientific_notation_cannot_alias_signed_minimum",
+          "tests/core/test_validate_semantic_expressions.py:test_scientific_notation_cannot_alias_signed_minimum:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T23:50:34.285739+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_validate_semantic_expressions.py",
+        "exit_code": 1,
+        "output_tail": "    def _plan(*args, **kwargs):\n>       from maid_runner.core.semantic_expressions import prepare_semantic_contract\nE       ModuleNotFoundError: No module named 'maid_runner.core.semantic_expressions'\n\ntests/core/test_validate_semantic_expressions.py:36: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED tests/core/test_validate_semantic_expressions.py::test_maximum_accepts_the_exact_product_cap_and_rejects_one_more\nFAILED tests/core/test_validate_semantic_expressions.py::test_boolean_domains_and_nullary_functions_have_exact_cardinality\nFAILED tests/core/test_validate_semantic_expressions.py::test_unknown_names_and_result_in_requires_are_invalid\nFAILED tests/core/test_validate_semantic_expressions.py::test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively\nFAILED tests/core/test_validate_semantic_expressions.py::test_arithmetic_comparisons_and_short_circuiting_are_typed\nFAILED tests/core/test_validate_semantic_expressions.py::test_booleans_and_integers_are_never_interchangeable\nFAILED tests/core/test_validate_semantic_expressions.py::test_predicate_counts_sizes_depth_and_nodes_stop_at_limits\nFAILED tests/core/test_validate_semantic_expressions.py::test_signed_boundaries_and_intermediate_overflow_are_checked\nFAILED tests/core/test_validate_semantic_expressions.py::test_binding_rejects_bad_arity_types_and_ineligible_arguments\nFAILED tests/core/test_validate_semantic_expressions.py::test_all_violated_ids_are_stable_across_repeated_bindings\nFAILED tests/core/test_validate_semantic_expressions.py::test_raw_load_and_save_fail_before_target_import_or_write\nFAILED tests/core/test_validate_semantic_expressions.py::test_oversized_integer_results_are_rejected_before_predicate_evaluation\nFAILED tests/core/test_validate_semantic_expressions.py::test_scientific_notation_cannot_alias_signed_minimum\n13 failed in 0.16s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/active-manifest",
+      ".maid/plan-locks/125-01-declare-bounded-semantic-contracts.lock.json",
+      ".maid/plan-locks/125-03-run-exhaustive-semantic-checks.lock.json",
+      ".maid/plan-locks/125-04-enforce-semantic-verification.lock.json",
+      "maid_runner/cli/commands/_format.py",
+      "maid_runner/cli/commands/obligations.py",
+      "maid_runner/cli/commands/plan.py",
+      "maid_runner/cli/commands/verify.py",
+      "maid_runner/core/_test_command_execution.py",
+      "maid_runner/core/obligation_evidence.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/result.py",
+      "maid_runner/core/semantic_contract.py",
+      "maid_runner/core/semantic_execution.py",
+      "maid_runner/core/types.py",
+      "maid_runner/core/verification_requirements.py",
+      "maid_runner/core/verify_summary.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "manifests/125-03-run-exhaustive-semantic-checks.manifest.yaml",
+      "manifests/125-04-enforce-semantic-verification.manifest.yaml",
+      "manifests/drafts/125-01-declare-bounded-semantic-contracts.manifest.yaml",
+      "manifests/drafts/125-03-run-exhaustive-semantic-checks.manifest.yaml",
+      "manifests/drafts/125-04-enforce-semantic-verification.manifest.yaml",
+      "tests/cli/test_enforce_semantic_verification.py",
+      "tests/core/test_declare_bounded_semantic_contracts.py",
+      "tests/core/test_run_exhaustive_semantic_checks.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.artifact",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.artifact:kind=attribute",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.artifact:of=PreparedSemanticContract",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.artifact:type=ArtifactSpec",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.candidate_count",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.candidate_count:kind=attribute",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.candidate_count:of=PreparedSemanticContract",
+      "maid_runner/core/semantic_expressions.py:attribute:PreparedSemanticContract.candidate_count:type=int",
+      "maid_runner/core/semantic_expressions.py:class:PreparedSemanticContract",
+      "maid_runner/core/semantic_expressions.py:class:PreparedSemanticContract:kind=class",
+      "maid_runner/core/semantic_expressions.py:function:accepts_semantic_inputs",
+      "maid_runner/core/semantic_expressions.py:function:accepts_semantic_inputs:arg=inputs:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/semantic_expressions.py:function:accepts_semantic_inputs:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/semantic_expressions.py:function:accepts_semantic_inputs:kind=function",
+      "maid_runner/core/semantic_expressions.py:function:accepts_semantic_inputs:returns=bool",
+      "maid_runner/core/semantic_expressions.py:function:failed_postconditions",
+      "maid_runner/core/semantic_expressions.py:function:failed_postconditions:arg=inputs:type=tuple[int | bool, ...]:default=None",
+      "maid_runner/core/semantic_expressions.py:function:failed_postconditions:arg=plan:type=PreparedSemanticContract:default=None",
+      "maid_runner/core/semantic_expressions.py:function:failed_postconditions:arg=result:type=int | bool:default=None",
+      "maid_runner/core/semantic_expressions.py:function:failed_postconditions:kind=function",
+      "maid_runner/core/semantic_expressions.py:function:failed_postconditions:returns=tuple[str, ...]",
+      "maid_runner/core/semantic_expressions.py:function:prepare_semantic_contract",
+      "maid_runner/core/semantic_expressions.py:function:prepare_semantic_contract:arg=artifact:type=ArtifactSpec:default=None",
+      "maid_runner/core/semantic_expressions.py:function:prepare_semantic_contract:kind=function",
+      "maid_runner/core/semantic_expressions.py:function:prepare_semantic_contract:returns=PreparedSemanticContract",
+      "tests/core/test_validate_semantic_expressions.py:test_all_violated_ids_are_stable_across_repeated_bindings",
+      "tests/core/test_validate_semantic_expressions.py:test_all_violated_ids_are_stable_across_repeated_bindings:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_arithmetic_comparisons_and_short_circuiting_are_typed",
+      "tests/core/test_validate_semantic_expressions.py:test_arithmetic_comparisons_and_short_circuiting_are_typed:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_binding_rejects_bad_arity_types_and_ineligible_arguments",
+      "tests/core/test_validate_semantic_expressions.py:test_binding_rejects_bad_arity_types_and_ineligible_arguments:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_boolean_domains_and_nullary_functions_have_exact_cardinality",
+      "tests/core/test_validate_semantic_expressions.py:test_boolean_domains_and_nullary_functions_have_exact_cardinality:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_booleans_and_integers_are_never_interchangeable",
+      "tests/core/test_validate_semantic_expressions.py:test_booleans_and_integers_are_never_interchangeable:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively",
+      "tests/core/test_validate_semantic_expressions.py:test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_validate_semantic_expressions.py:test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively:arg=tmp_path:type=None:default=None",
+      "tests/core/test_validate_semantic_expressions.py:test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_maximum_accepts_the_exact_product_cap_and_rejects_one_more",
+      "tests/core/test_validate_semantic_expressions.py:test_maximum_accepts_the_exact_product_cap_and_rejects_one_more:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_oversized_integer_results_are_rejected_before_predicate_evaluation",
+      "tests/core/test_validate_semantic_expressions.py:test_oversized_integer_results_are_rejected_before_predicate_evaluation:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_predicate_counts_sizes_depth_and_nodes_stop_at_limits",
+      "tests/core/test_validate_semantic_expressions.py:test_predicate_counts_sizes_depth_and_nodes_stop_at_limits:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_raw_load_and_save_fail_before_target_import_or_write",
+      "tests/core/test_validate_semantic_expressions.py:test_raw_load_and_save_fail_before_target_import_or_write:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_validate_semantic_expressions.py:test_raw_load_and_save_fail_before_target_import_or_write:arg=tmp_path:type=None:default=None",
+      "tests/core/test_validate_semantic_expressions.py:test_raw_load_and_save_fail_before_target_import_or_write:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_scientific_notation_cannot_alias_signed_minimum",
+      "tests/core/test_validate_semantic_expressions.py:test_scientific_notation_cannot_alias_signed_minimum:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_signed_boundaries_and_intermediate_overflow_are_checked",
+      "tests/core/test_validate_semantic_expressions.py:test_signed_boundaries_and_intermediate_overflow_are_checked:kind=test_function",
+      "tests/core/test_validate_semantic_expressions.py:test_unknown_names_and_result_in_requires_are_invalid",
+      "tests/core/test_validate_semantic_expressions.py:test_unknown_names_and_result_in_requires_are_invalid:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/semantic_expressions.py",
+        "tests/core/test_validate_semantic_expressions.py"
+      ],
+      "edit": [],
+      "read": [
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/core/types.py",
+        "maid_runner/schemas/manifest.v2.schema.json",
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml"
+      ],
+      "scope": [
+        "docs/reference/examples.rst",
+        "maid_runner/core/manifest.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/semantic_expressions.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "PreparedSemanticContract"
+            },
+            {
+              "kind": "attribute",
+              "name": "artifact",
+              "of": "PreparedSemanticContract",
+              "type": "ArtifactSpec"
+            },
+            {
+              "kind": "attribute",
+              "name": "candidate_count",
+              "of": "PreparedSemanticContract",
+              "type": "int"
+            },
+            {
+              "kind": "function",
+              "name": "prepare_semantic_contract",
+              "args": [
+                {
+                  "name": "artifact",
+                  "type": "ArtifactSpec"
+                }
+              ],
+              "returns": "PreparedSemanticContract"
+            },
+            {
+              "kind": "function",
+              "name": "accepts_semantic_inputs",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "inputs",
+                  "type": "tuple[int | bool, ...]"
+                }
+              ],
+              "returns": "bool"
+            },
+            {
+              "kind": "function",
+              "name": "failed_postconditions",
+              "args": [
+                {
+                  "name": "plan",
+                  "type": "PreparedSemanticContract"
+                },
+                {
+                  "name": "inputs",
+                  "type": "tuple[int | bool, ...]"
+                },
+                {
+                  "name": "result",
+                  "type": "int | bool"
+                }
+              ],
+              "returns": "tuple[str, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/core/test_validate_semantic_expressions.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_maximum_accepts_the_exact_product_cap_and_rejects_one_more"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_boolean_domains_and_nullary_functions_have_exact_cardinality"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unknown_names_and_result_in_requires_are_invalid"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_calls_imports_attributes_and_hidden_forbidden_nodes_are_rejected_passively",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_arithmetic_comparisons_and_short_circuiting_are_typed"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_booleans_and_integers_are_never_interchangeable"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_predicate_counts_sizes_depth_and_nodes_stop_at_limits"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_signed_boundaries_and_intermediate_overflow_are_checked"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_binding_rejects_bad_arity_types_and_ineligible_arguments"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_all_violated_ids_are_stable_across_repeated_bindings"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_raw_load_and_save_fail_before_target_import_or_write",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_oversized_integer_results_are_rejected_before_predicate_evaluation"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_scientific_notation_cannot_alias_signed_minimum"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/schemas/manifest.v2.schema.json"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/core/manifest.py",
+          "reason": "Invoke one bounded preparation path for schema checks, typed loading and saving."
+        },
+        {
+          "path": "docs/reference/examples.rst",
+          "reason": "Specify accepted expressions and budget failures."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_validate_semantic_expressions.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_validate_semantic_expressions.py"
+    ],
+    "acceptance_commands": []
+  }
+}

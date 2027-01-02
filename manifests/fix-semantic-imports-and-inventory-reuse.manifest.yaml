@@ -1,0 +1,107 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: '2'
+goal: Preserve Python package imports during semantic execution and reuse validated contract inventories
+type: fix
+metadata:
+  status: implementation-ready
+  priority: high
+  tags: [verification, semantic-contracts, performance]
+description: |
+  Resolve trusted project targets with normal project-root Python module identities,
+  including package initialization, absolute and relative imports. Keep fresh compiled
+  target bytes and code-object checks. Decline uncertain resolution.
+  Compare and trace identical inventories with at most one scratch snapshot.
+  Reuse only validated immutable inputs with bounded retention. Recheck live bytes,
+  preserve stale and malformed widening and detect changed contracts.
+  Publish CLI entries and guidance on evidence, trust and dependency revalidation.
+temptations:
+- risk: Prefer adjacent modules over absolute imports.
+  instead: Resolve from the project root and confirm the target origin.
+- risk: Assume equality alone proves the inventory is valid.
+  instead: Validate effective ownership even on identical malformed inputs.
+files:
+  create:
+  - path: tests/core/test_semantic_imports_and_inventory_reuse.py
+    artifacts:
+    - kind: test_function
+      name: test_package_imports_match_project_execution
+      args: [name: tmp_path, name: relative]
+    - kind: test_function
+      name: test_identical_inventory_fits_one_snapshot_and_detects_changes
+      args: [name: tmp_path, name: monkeypatch]
+    - kind: test_function
+      name: test_identical_invalid_inventory_widens
+      args: [name: tmp_path]
+    - kind: test_function
+      name: test_shadowed_target_origin_never_passes
+      args: [name: tmp_path]
+    - kind: test_function
+      name: test_worker_dependencies_cannot_mask_project_imports
+      args: [{name: tmp_path}]
+    - kind: test_function
+      name: test_linked_package_paths_cannot_verify_the_wrong_namespace
+      args: [{name: tmp_path}, {name: directory_link}]
+    - kind: test_function
+      name: test_transitive_dependencies_see_project_imports
+      args: [{name: tmp_path}]
+  edit:
+  - path: maid_runner/core/semantic_execution.py
+    artifacts:
+    - kind: function
+      name: run_exhaustive_check
+      args: [{name: project_root, type: Path}, {name: file_path, type: str}, {name: plan, type: PreparedSemanticContract}, {name: timeout_seconds, type: float}, {name: output_limit_bytes, type: int}]
+      returns: ExhaustiveEvidence
+  - path: maid_runner/core/contract_changes.py
+    artifacts:
+    - kind: function
+      name: compare_semantic_contracts
+      args: [{name: project_root, type: Path}, {name: manifest_dir, type: str}, {name: baseline, type: DiffScopeBaseline | None}]
+      returns: ContractComparison
+  scope:
+  - path: README.md
+    reason: List obligations and replay and link the verification guide.
+  - path: docs/semantic-verification.md
+    reason: Document requirements, examples, trust and dependency revalidation.
+  read:
+  - tests/core/test_run_exhaustive_semantic_checks.py
+  - tests/core/test_compare_semantic_contracts.py
+  - maid_runner/core/contract_impact.py
+validate:
+- uv run python -m pytest -q tests/core/test_semantic_imports_and_inventory_reuse.py tests/core/test_run_exhaustive_semantic_checks.py tests/core/test_compare_semantic_contracts.py
+created: '2026-12-21T08:46:56Z'
+outcome:
+  status: completed
+  summary: |
+    Verify targets by project module identity, reject ambiguous linked origins and
+    isolate worker import collisions. Reuse validated inventories across comparison
+    and tracing. Document semantic evidence, replay and dependent verification.
+  lessons:
+  - lesson_type: test-design
+    summary: Exercise both direct and transitive imports and check identical malformed snapshots alongside scratch allocation limits.
+  review_notes:
+  - source: maid-implementation-review
+    severity: ready
+    summary: |
+      Addressed cached project dependencies, linked origins and reuse through the
+      128 MiB snapshot limit. Independent final review found no remaining issues.
+  validation:
+  - command: [uv, run, maid, test, --manifest, "manifests/fix-semantic-imports-and-inventory-reuse.manifest.yaml"]
+    status: passed
+    summary: The declared command passed all three test modules.
+  - command: [uv, run, python, -m, pytest]
+    status: passed
+    summary: 7625 passed and 20 skipped.
+  - command: [uv, run, maid, validate]
+    status: passed
+    summary: 420 passed and 383 superseded.
+  - command: [uv, run, maid, test]
+    status: passed
+    summary: 343 commands passed.
+  - command: [uv, run, maid, assess, --since, 733da113]
+    status: passed
+    summary: The recommended deep verification passed all 11 stages in isolation after concurrent knockout input drift.
+  completed_at: '2026-12-21T09:07:06Z'

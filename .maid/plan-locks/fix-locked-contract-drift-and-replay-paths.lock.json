@@ -1,0 +1,876 @@
+{
+  "manifest_path": "manifests/fix-locked-contract-drift-and-replay-paths.manifest.yaml",
+  "manifest_hash": "sha256-contract:4c2d6a0d807e31ce7a93e5237ad480f7ca23964f41decac57839a05182376942",
+  "test_hashes": {
+    "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:e79e2ba613bfb56a4836570fc2702c5dd73b1c66630c93d056a37316e87ad260"
+  },
+  "created_at": "2026-12-21T02:39:02.909151+00:00",
+  "revision": 4,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:7c24653ff7a6b2dfd5313d155d7c134b1cd46f883c0a1723b099669d8cb2e818",
+      "prior_test_hashes": {
+        "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:cfd4ec211cb6ff3e6733875481d6fbbc370473a8c985a8e8feb33eb4477afa0f"
+      },
+      "revised_at": "2026-12-21T02:39:19.988591+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/fix-locked-contract-drift-and-replay-paths.manifest.yaml -> manifests/fix-locked-contract-drift-and-replay-paths.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:daa28ec120cbb7e1d287abfa90c7d80401b211a11b32622744e74a5ce2668dd7",
+      "prior_test_hashes": {
+        "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:cfd4ec211cb6ff3e6733875481d6fbbc370473a8c985a8e8feb33eb4477afa0f"
+      },
+      "revised_at": "2026-12-21T02:59:50.987685+00:00",
+      "reason": "Implementation review found two enforcement bugs: whole-snapshot JSON serialization crashes on YAML dates in test metadata, and an empty _manifest_contract snapshot skipped the missing-section rule. Add regression tests for both.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:arg=declares:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:arg=expected_count:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:arg=tmp_path:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:kind=test_function",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_yaml_dates_in_test_metadata_do_not_break_enforcement",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_yaml_dates_in_test_metadata_do_not_break_enforcement:arg=tmp_path:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_yaml_dates_in_test_metadata_do_not_break_enforcement:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a9b764c713ec446b979b097fead0dd57a2e16d0975ebce9e3aee5b3d00347ff1",
+      "prior_test_hashes": {
+        "tests/core/test_locked_contract_drift_and_replay_paths.py": "sha256-pyast:v2:d614662fd5c856dbbc48499edbb8ddef26b87685153bdeadfd4f9041aea8a9a9"
+      },
+      "revised_at": "2026-12-21T03:17:11.744262+00:00",
+      "reason": "Implementation review found an empty _manifest_contract snapshot still took the legacy manifest-hash fallback when the manifest changed, contradicting the approved contract. Add goal-edit and added-requirement cases for that path.",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:arg=edit:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:arg=expected_count:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:arg=tmp_path:type=None:default=None",
+          "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-21T03:17:29.490772+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/core/test_locked_contract_drift_and_replay_paths.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[manifest-wide trust assumptions-remove]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[manifest-wide trust assumptions-introduce]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[semantic contract-remove]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[semantic contract-introduce]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[trust assumptions-remove]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[trust assumptions-introduce]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[verification requirements-remove]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_each_section_is_enforced_on_its_own[verification requirements-introduce]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_contracted_file_order_is_part_of_the_snapshot\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_empty_contract_snapshot_is_read_as_empty_sections[declared]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_empty_contract_snapshot_skips_the_legacy_hash_fallback[goal-edit]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_empty_contract_snapshot_skips_the_legacy_hash_fallback[added-requirement]\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_replay_accepts_relative_parent_packet_written_by_verify\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_relative_parent_replay_reports_a_repaired_function\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_parent_step_after_a_real_directory_is_accepted\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_absolute_packet_path_with_a_parent_step_is_accepted\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_packet_changed_during_relative_replay_is_rejected\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_packet_below_a_real_parent_directory_is_accepted\nFAILED tests/core/test_locked_contract_drift_and_replay_paths.py::test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function\n37 failed, 21 passed in 17.49s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=counterexample_id:type=str:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=output_limit_bytes:type=int:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=packet_path:type=Path:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=project_root:type=Path:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:arg=timeout_seconds:type=float:default=None",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:kind=function",
+      "maid_runner/core/counterexample_replay.py:function:replay_counterexample:returns=ReplayResult",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:arg=chain:type=ManifestChain:default=None",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:arg=changed_paths:type=Collection[str] | None:default=None",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:arg=plan_lock_scope:type=str:default=repository",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:arg=project_root:type=Path:default=None",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:arg=require_plan_lock:type=bool:default=None",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:arg=require_red_evidence:type=bool:default=None",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:kind=function",
+      "maid_runner/core/plan_lock.py:function:enforce_plan_locks:returns=tuple[ValidationError, ...]",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_absolute_packet_path_with_a_parent_step_is_accepted",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_absolute_packet_path_with_a_parent_step_is_accepted:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_absolute_packet_path_with_a_parent_step_is_accepted:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_absolute_packet_path_with_a_parent_step_is_accepted:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_absolute_packet_path_with_a_parent_step_is_accepted:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_contracted_file_order_is_part_of_the_snapshot",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_contracted_file_order_is_part_of_the_snapshot:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_contracted_file_order_is_part_of_the_snapshot:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_core_replay_refuses_a_cancelled_sibling_symlink",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_core_replay_refuses_a_cancelled_sibling_symlink:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_core_replay_refuses_a_cancelled_sibling_symlink:arg=form:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_core_replay_refuses_a_cancelled_sibling_symlink:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_core_replay_refuses_a_cancelled_sibling_symlink:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_core_replay_refuses_a_cancelled_sibling_symlink:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_directory_symlink_earlier_in_the_path_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_directory_symlink_earlier_in_the_path_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_directory_symlink_earlier_in_the_path_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_directory_symlink_earlier_in_the_path_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_directory_symlink_earlier_in_the_path_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_drift_is_an_integrity_error_outside_the_task_window",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_drift_is_an_integrity_error_outside_the_task_window:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_drift_is_an_integrity_error_outside_the_task_window:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_each_section_is_enforced_on_its_own",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_each_section_is_enforced_on_its_own:arg=direction:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_each_section_is_enforced_on_its_own:arg=form:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_each_section_is_enforced_on_its_own:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_each_section_is_enforced_on_its_own:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:arg=declares:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:arg=expected_count:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_is_read_as_empty_sections:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:arg=edit:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:arg=expected_count:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_empty_contract_snapshot_skips_the_legacy_hash_fallback:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_any_snapshot_keeps_the_manifest_hash_fallback",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_any_snapshot_keeps_the_manifest_hash_fallback:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_any_snapshot_keeps_the_manifest_hash_fallback:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_contract_snapshot_sections_blocks_declared_contracts",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_contract_snapshot_sections_blocks_declared_contracts:arg=declares:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_contract_snapshot_sections_blocks_declared_contracts:arg=expected_count:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_contract_snapshot_sections_blocks_declared_contracts:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_lock_without_contract_snapshot_sections_blocks_declared_contracts:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_metadata_and_formatting_edits_after_lock_stay_legal",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_metadata_and_formatting_edits_after_lock_stay_legal:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_metadata_and_formatting_edits_after_lock_stay_legal:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_nested_sibling_symlink_before_a_parent_step_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_nested_sibling_symlink_before_a_parent_step_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_nested_sibling_symlink_before_a_parent_step_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_nested_sibling_symlink_before_a_parent_step_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_nested_sibling_symlink_before_a_parent_step_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_below_a_real_parent_directory_is_accepted",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_below_a_real_parent_directory_is_accepted:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_below_a_real_parent_directory_is_accepted:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_below_a_real_parent_directory_is_accepted:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_below_a_real_parent_directory_is_accepted:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_changed_during_relative_replay_is_rejected",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_changed_during_relative_replay_is_rejected:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_changed_during_relative_replay_is_rejected:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_changed_during_relative_replay_is_rejected:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_changed_during_relative_replay_is_rejected:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_path_used_as_a_directory_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_path_used_as_a_directory_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_path_used_as_a_directory_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_path_used_as_a_directory_is_refused:arg=suffix:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_path_used_as_a_directory_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_packet_path_used_as_a_directory_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_missing_directory_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_missing_directory_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_missing_directory_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_missing_directory_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_missing_directory_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_real_directory_is_accepted",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_real_directory_is_accepted:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_real_directory_is_accepted:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_real_directory_is_accepted:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_real_directory_is_accepted:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_regular_file_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_regular_file_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_regular_file_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_regular_file_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_a_regular_file_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_an_unsearchable_directory_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_an_unsearchable_directory_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_an_unsearchable_directory_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_an_unsearchable_directory_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_after_an_unsearchable_directory_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_sibling_symlink_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_sibling_symlink_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_sibling_symlink_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_sibling_symlink_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_sibling_symlink_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_symlinked_directory_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_symlinked_directory_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_symlinked_directory_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_symlinked_directory_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_parent_step_through_a_symlinked_directory_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_plan_revise_accepts_an_intentional_contract_change",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_plan_revise_accepts_an_intentional_contract_change:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_plan_revise_accepts_an_intentional_contract_change:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_post_lock_contract_drift_blocks_plan_lock_enforcement",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_post_lock_contract_drift_blocks_plan_lock_enforcement:arg=drift:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_post_lock_contract_drift_blocks_plan_lock_enforcement:arg=section:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_post_lock_contract_drift_blocks_plan_lock_enforcement:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_post_lock_contract_drift_blocks_plan_lock_enforcement:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_hard_linked_packet_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_hard_linked_packet_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_hard_linked_packet_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_hard_linked_packet_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_hard_linked_packet_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_parent_replay_reports_a_repaired_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_parent_replay_reports_a_repaired_function:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_parent_replay_reports_a_repaired_function:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_parent_replay_reports_a_repaired_function:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_parent_replay_reports_a_repaired_function:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_replay_still_refuses_symlinked_packets",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_replay_still_refuses_symlinked_packets:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_replay_still_refuses_symlinked_packets:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_replay_still_refuses_symlinked_packets:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_relative_replay_still_refuses_symlinked_packets:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_reordered_postconditions_keep_the_canonical_contract",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_reordered_postconditions_keep_the_canonical_contract:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_reordered_postconditions_keep_the_canonical_contract:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_replay_accepts_relative_parent_packet_written_by_verify",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_replay_accepts_relative_parent_packet_written_by_verify:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_replay_accepts_relative_parent_packet_written_by_verify:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_replay_accepts_relative_parent_packet_written_by_verify:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_replay_accepts_relative_parent_packet_written_by_verify:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_same_length_requirement_changes_block_plan_lock_enforcement",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_same_length_requirement_changes_block_plan_lock_enforcement:arg=drift:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_same_length_requirement_changes_block_plan_lock_enforcement:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_same_length_requirement_changes_block_plan_lock_enforcement:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_symlinked_directory_after_the_parent_step_is_refused",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_symlinked_directory_after_the_parent_step_is_refused:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_symlinked_directory_after_the_parent_step_is_refused:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_symlinked_directory_after_the_parent_step_is_refused:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_symlinked_directory_after_the_parent_step_is_refused:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function:arg=capsys:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function:arg=monkeypatch:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function:kind=test_function",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_yaml_dates_in_test_metadata_do_not_break_enforcement",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_yaml_dates_in_test_metadata_do_not_break_enforcement:arg=tmp_path:type=None:default=None",
+      "tests/core/test_locked_contract_drift_and_replay_paths.py:test_yaml_dates_in_test_metadata_do_not_break_enforcement:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/core/test_locked_contract_drift_and_replay_paths.py"
+      ],
+      "edit": [
+        "maid_runner/core/counterexample_replay.py",
+        "maid_runner/core/plan_lock.py"
+      ],
+      "read": [
+        "docs/agent-retry-protocol.md",
+        "docs/reference/examples.rst",
+        "maid_runner/cli/commands/verify.py",
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/semantic_contract.py"
+      ],
+      "scope": [
+        ".maid/docs/maid_specs.md",
+        "docs/maid_specs.md",
+        "maid_runner/cli/commands/replay.py",
+        "maid_runner/docs/maid_specs.md",
+        "manifests/drafts/122-00-verification-obligations.epic.yaml",
+        "manifests/drafts/123-00-verification-strength.epic.yaml",
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml",
+        "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml",
+        "manifests/drafts/126-00-counterexample-repair.epic.yaml",
+        "manifests/drafts/127-00-state-transition-contracts.epic.yaml",
+        "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/core/test_locked_contract_drift_and_replay_paths.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_post_lock_contract_drift_blocks_plan_lock_enforcement",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "drift"
+                },
+                {
+                  "name": "section"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_same_length_requirement_changes_block_plan_lock_enforcement",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "drift"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_drift_is_an_integrity_error_outside_the_task_window",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_metadata_and_formatting_edits_after_lock_stay_legal",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_plan_revise_accepts_an_intentional_contract_change",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_without_contract_snapshot_sections_blocks_declared_contracts",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "declares"
+                },
+                {
+                  "name": "expected_count"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_each_section_is_enforced_on_its_own",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "form"
+                },
+                {
+                  "name": "direction"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_contracted_file_order_is_part_of_the_snapshot",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_reordered_postconditions_keep_the_canonical_contract",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_contract_snapshot_is_read_as_empty_sections",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "declares"
+                },
+                {
+                  "name": "expected_count"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_empty_contract_snapshot_skips_the_legacy_hash_fallback",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "edit"
+                },
+                {
+                  "name": "expected_count"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_yaml_dates_in_test_metadata_do_not_break_enforcement",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_lock_without_any_snapshot_keeps_the_manifest_hash_fallback",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_replay_accepts_relative_parent_packet_written_by_verify",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_relative_parent_replay_reports_a_repaired_function",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_relative_replay_still_refuses_symlinked_packets",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_parent_step_through_a_symlinked_directory_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_parent_step_after_a_real_directory_is_accepted",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_parent_step_through_a_sibling_symlink_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_parent_step_after_a_regular_file_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_parent_step_after_a_missing_directory_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_parent_step_after_an_unsearchable_directory_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nested_sibling_symlink_before_a_parent_step_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_absolute_packet_path_with_a_parent_step_is_accepted",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_directory_symlink_earlier_in_the_path_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_path_used_as_a_directory_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                },
+                {
+                  "name": "suffix"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_core_replay_refuses_a_cancelled_sibling_symlink",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                },
+                {
+                  "name": "form"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_relative_hard_linked_packet_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_changed_during_relative_replay_is_rejected",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_packet_below_a_real_parent_directory_is_accepted",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_symlinked_directory_after_the_parent_step_is_refused",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_verify_cli_blocks_a_deleted_contract_with_the_faulty_function",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/plan_lock.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "enforce_plan_locks",
+              "description": "Also reports E702 when the locked semantic, trust or verification snapshot section differs from the current manifest. Signature unchanged.",
+              "args": [
+                {
+                  "name": "chain",
+                  "type": "ManifestChain"
+                },
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "require_plan_lock",
+                  "type": "bool"
+                },
+                {
+                  "name": "require_red_evidence",
+                  "type": "bool"
+                },
+                {
+                  "name": "changed_paths",
+                  "type": "Collection[str] | None",
+                  "default": "None"
+                },
+                {
+                  "name": "plan_lock_scope",
+                  "type": "str",
+                  "default": "repository"
+                }
+              ],
+              "returns": "tuple[ValidationError, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/counterexample_replay.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "replay_counterexample",
+              "description": "Accepts relative packet paths with parent steps by walking each component from the supplied project root with lstat checks; refuses any symlink component or a parent step after a non-directory. Signature unchanged.",
+              "args": [
+                {
+                  "name": "project_root",
+                  "type": "Path"
+                },
+                {
+                  "name": "packet_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "counterexample_id",
+                  "type": "str"
+                },
+                {
+                  "name": "timeout_seconds",
+                  "type": "float"
+                },
+                {
+                  "name": "output_limit_bytes",
+                  "type": "int"
+                }
+              ],
+              "returns": "ReplayResult"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/counterexamples.py",
+        "maid_runner/core/failure_packet.py",
+        "maid_runner/core/semantic_contract.py",
+        "maid_runner/cli/commands/verify.py",
+        "docs/agent-retry-protocol.md",
+        "docs/reference/examples.rst"
+      ],
+      "scope": [
+        {
+          "path": "maid_runner/cli/commands/replay.py",
+          "reason": "Refuse a packet argument ending in / or /. before Path() drops it; cmd_replay signature unchanged."
+        },
+        {
+          "path": "docs/maid_specs.md",
+          "reason": "State that E702 compares the locked semantic, trust and verification sections exactly, and that explicit task plan-lock scope limits integrity errors to task manifests."
+        },
+        {
+          "path": "maid_runner/docs/maid_specs.md",
+          "reason": "Packaged byte-identical copy of docs/maid_specs.md."
+        },
+        {
+          "path": ".maid/docs/maid_specs.md",
+          "reason": "Project byte-identical copy of docs/maid_specs.md."
+        },
+        {
+          "path": "manifests/drafts/122-00-verification-obligations.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        },
+        {
+          "path": "manifests/drafts/123-00-verification-strength.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        },
+        {
+          "path": "manifests/drafts/124-00-trust-boundaries.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        },
+        {
+          "path": "manifests/drafts/125-00-bounded-semantic-contracts.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        },
+        {
+          "path": "manifests/drafts/126-00-counterexample-repair.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        },
+        {
+          "path": "manifests/drafts/127-00-state-transition-contracts.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        },
+        {
+          "path": "manifests/drafts/128-00-contract-dependency-propagation.epic.yaml",
+          "reason": "Set metadata.status to completed."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/core/test_locked_contract_drift_and_replay_paths.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/core/test_locked_contract_drift_and_replay_paths.py"
+    ],
+    "acceptance_commands": []
+  }
+}

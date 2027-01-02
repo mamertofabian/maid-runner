@@ -18,6 +18,8 @@ from maid_runner.core.types import ArtifactSpec
 from maid_runner.core.worktree import (
     ChangedScopeBaseline,
     _baseline_commitish,
+    _git_run,
+    _passive,
     changed_files,
     changed_files_since,
 )
@@ -59,6 +61,17 @@ class DiffScopeResult:
     deltas: tuple[FileArtifactDelta, ...]
 
 
+def _discovery_registry():
+    from maid_runner.validators.registry import auto_register, _validator_entry_points
+
+    signals = _passive.get()
+    if signals is None:
+        return ValidatorRegistry.with_builtin_validators()
+    if _validator_entry_points():
+        signals.add("external validators")
+    return auto_register(ValidatorRegistry())
+
+
 def collect_diff_scope(
     project_root: Union[str, Path],
     baseline: DiffScopeBaseline,
@@ -68,7 +81,7 @@ def collect_diff_scope(
     _validate_baseline(baseline)
     paths = _changed_paths(root, baseline)
     commitish = _resolve_baseline_commitish(root, baseline)
-    registry = ValidatorRegistry.with_builtin_validators()
+    registry = _discovery_registry()
 
     created: list[str] = []
     edited: list[str] = []
@@ -166,8 +179,9 @@ def _resolve_baseline_commitish(root: Path, baseline: DiffScopeBaseline) -> str:
 
 def _baseline_file_content(root: Path, commitish: str, path: str) -> Optional[bytes]:
     try:
-        result = subprocess.run(
-            ["git", "show", f"{commitish}:{path}"],
+        relative = f"./{path}" if _passive.get() is not None else path
+        result = _git_run(
+            ["git", "show", f"{commitish}:{relative}"],
             cwd=root,
             capture_output=True,
             timeout=10,

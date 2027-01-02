@@ -1,0 +1,707 @@
+{
+  "manifest_path": "manifests/124-02-report-trust-boundaries.manifest.yaml",
+  "manifest_hash": "sha256-contract:86295cf1689eac6d8317779c62304c1f8426b627247f18adff65c323dc9a1106",
+  "test_hashes": {
+    "tests/cli/test_verify_summary_cmd.py": "sha256-pyast:v2:9d1990c8a01ebedda7efb622023ce2c3e6d97728dd98cbed3cec06e245cd3ed6",
+    "tests/test_website_hero_refusal.py": "sha256-pyast:v2:a623d65c7b09f80951877866e162fc6d441c14db74812c072431da41608c2912",
+    "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:2113051ef706debc3b5a24c7739b449beddbf2d96096695a6439a1f63497911d"
+  },
+  "created_at": "2026-12-19T22:19:31.191022+00:00",
+  "revision": 8,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:b0951cb61708f691bd8c79792e09ac378017df5485719b18ddca4c91fa185945",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:254abdf6ddc0c04616c1bcb87c837db625773726734bc461d7ad4735c0c724f6"
+      },
+      "revised_at": "2026-12-19T22:19:33.584671+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/124-02-report-trust-boundaries.manifest.yaml -> manifests/124-02-report-trust-boundaries.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:c25d9a2a1cb396a10bf2ceacb5ef261afa7f82eaabbe7959060c56987eab699b",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:254abdf6ddc0c04616c1bcb87c837db625773726734bc461d7ad4735c0c724f6"
+      },
+      "revised_at": "2026-12-19T22:28:42.284582+00:00",
+      "reason": "Preserve verification and packet writes across path aliases, repeated declarations and invalid scopes",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links",
+          "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:arg=capsys:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:kind=test_function",
+          "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors",
+          "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:3dbd95ca35630264fad0fdabab59170fb534a57b00cfffa32506d29bbad3d314",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:7bdc9015d6dab6211fb0a4b9522da8305128e26e89933cc28ff8d392e3c5fe34"
+      },
+      "revised_at": "2026-12-19T22:32:56.753272+00:00",
+      "reason": "Pin manifest-wide planned IDs across early failure and delivery, and tolerate empty acceptance argv in inspection",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery",
+          "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:arg=capsys:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:kind=test_function",
+          "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks",
+          "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:arg=capsys:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:a25d074805b1c0d041560e066af6f878b5979ebfd838f93edcd2b09545432b42",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:a2166e0c58962f53c69f6b3571f080bf593bb0b7e5234dbf06a8120253215e03"
+      },
+      "revised_at": "2026-12-19T22:36:04.067172+00:00",
+      "reason": "Keep live gates and packet behavior intact for owner names that cannot form obligation IDs",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [
+          "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet",
+          "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:arg=capsys:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:arg=monkeypatch:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:arg=tmp_path:type=None:default=None",
+          "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:kind=test_function"
+        ],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77bcf9eeedc716090dd71c5a65b259a03bde144b7c5cdd7922b36af71a54d4a3",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:14c148bfdf8713f225dda7a062a971e2ab56865adcb0ca5767e053713e911ef1"
+      },
+      "revised_at": "2026-12-19T22:39:19.570933+00:00",
+      "reason": "Cover legacy text and serialized signature privacy in trust reports and packets",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77bcf9eeedc716090dd71c5a65b259a03bde144b7c5cdd7922b36af71a54d4a3",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:f43314d0bb448a22dc899f90cd3a60e5568204f58f661b05b092ba88e8f46b07"
+      },
+      "revised_at": "2026-12-19T22:45:52.422544+00:00",
+      "reason": "Preserve existing obligation IDs across replacements and restrict packet keys to safe identifiers",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:77bcf9eeedc716090dd71c5a65b259a03bde144b7c5cdd7922b36af71a54d4a3",
+      "prior_test_hashes": {
+        "tests/cli/test_report_trust_boundaries.py": "sha256-pyast:v2:2113051ef706debc3b5a24c7739b449beddbf2d96096695a6439a1f63497911d"
+      },
+      "revised_at": "2026-12-19T22:59:56.564478+00:00",
+      "reason": "Preserve compact summaries and synchronize the homepage with actual CLI output",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "read:tests/cli/test_verify_summary_cmd.py",
+          "read:tests/test_website_hero_refusal.py",
+          "scope:website/index.html"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [
+          "uv run python -m pytest -q tests/cli/test_report_trust_boundaries.py tests/cli/test_verify_summary_cmd.py tests/test_website_hero_refusal.py"
+        ],
+        "validate_commands_removed": [
+          "uv run python -m pytest -q tests/cli/test_report_trust_boundaries.py"
+        ]
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2026-12-19T23:00:06.130676+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/cli/test_report_trust_boundaries.py tests/cli/test_verify_summary_cmd.py tests/test_website_hero_refusal.py",
+        "exit_code": 1,
+        "output_tail": "\n/home/atomrem/projects/codefrost-dev/maid-runner-rattle-epics/tests/cli/test_report_trust_boundaries.py:563: AttributeError\n=========================== short test summary info ============================\nFAILED tests/cli/test_report_trust_boundaries.py::test_shared_gateway_and_rollback_have_exact_links_and_counts\nFAILED tests/cli/test_report_trust_boundaries.py::test_unreferenced_assumptions_cover_only_the_owning_manifest\nFAILED tests/cli/test_report_trust_boundaries.py::test_duplicate_local_ids_across_manifests_stay_distinct\nFAILED tests/cli/test_report_trust_boundaries.py::test_overloads_replacements_and_reordering_preserve_scope\nFAILED tests/cli/test_report_trust_boundaries.py::test_task_exclusions_and_early_failures_preserve_selected_boundaries\nFAILED tests/cli/test_report_trust_boundaries.py::test_text_and_json_distinguish_checks_observations_and_assumptions\nFAILED tests/cli/test_report_trust_boundaries.py::test_passive_v3_replay_rejects_drift_stripping_and_downgrades\nFAILED tests/cli/test_report_trust_boundaries.py::test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior\nFAILED tests/cli/test_report_trust_boundaries.py::test_inspection_without_report_links_pending_checks_without_execution\nFAILED tests/cli/test_report_trust_boundaries.py::test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner\nFAILED tests/cli/test_report_trust_boundaries.py::test_live_replacement_and_replay_never_widen_retired_links\nFAILED tests/cli/test_report_trust_boundaries.py::test_duplicate_declarations_and_path_aliases_preserve_gate_and_links\nFAILED tests/cli/test_report_trust_boundaries.py::test_invalid_artifact_paths_retain_existing_verification_errors\nFAILED tests/cli/test_report_trust_boundaries.py::test_global_links_are_identical_on_fail_fast_and_delivery\nFAILED tests/cli/test_report_trust_boundaries.py::test_unrepresentable_acceptance_does_not_block_ordinary_checks\nFAILED tests/cli/test_report_trust_boundaries.py::test_nonrepresentable_owner_preserves_the_live_verdict_and_packet\n16 failed, 10 passed in 9.32s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/124-01-declare-trust-assumptions.lock.json",
+      ".maid/plan-locks/124-03-include-trust-boundaries-in-failure-packets.lock.json",
+      "docs/reference/examples.rst",
+      "maid_runner/cli/commands/plan.py",
+      "maid_runner/core/failure_packet.py",
+      "maid_runner/core/manifest.py",
+      "maid_runner/core/plan_lock.py",
+      "maid_runner/core/types.py",
+      "maid_runner/schemas/manifest.v2.schema.json",
+      "manifests/124-01-declare-trust-assumptions.manifest.yaml",
+      "manifests/124-03-include-trust-boundaries-in-failure-packets.manifest.yaml",
+      "manifests/drafts/124-01-declare-trust-assumptions.manifest.yaml",
+      "manifests/drafts/124-03-include-trust-boundaries-in-failure-packets.manifest.yaml",
+      "tests/cli/test_include_trust_boundaries_in_failure_packets.py",
+      "tests/core/test_declare_trust_assumptions.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "maid_runner/core/result.py:attribute:VerificationResult.trust_boundaries",
+      "maid_runner/core/result.py:attribute:VerificationResult.trust_boundaries:kind=attribute",
+      "maid_runner/core/result.py:attribute:VerificationResult.trust_boundaries:of=VerificationResult",
+      "maid_runner/core/result.py:attribute:VerificationResult.trust_boundaries:type=tuple[TrustBoundary, ...]",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.artifact_keys",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.artifact_keys:kind=attribute",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.artifact_keys:of=TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.artifact_keys:type=tuple[tuple[str, str], ...]",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.assumption",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.assumption:kind=attribute",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.assumption:of=TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.assumption:type=Assumption",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.in_test_scope",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.in_test_scope:kind=attribute",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.in_test_scope:of=TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.in_test_scope:type=bool",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_path",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_path:kind=attribute",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_path:of=TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_path:type=str",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_wide",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_wide:kind=attribute",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_wide:of=TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.manifest_wide:type=bool",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.obligation_ids",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.obligation_ids:kind=attribute",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.obligation_ids:of=TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:attribute:TrustBoundary.obligation_ids:type=tuple[str, ...]",
+      "maid_runner/core/trust_boundaries.py:class:TrustBoundary",
+      "maid_runner/core/trust_boundaries.py:class:TrustBoundary:kind=class",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries:arg=effective_keys:type=tuple[tuple[str, str], ...]:default=None",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries:arg=in_test_scope:type=bool:default=None",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries:arg=manifest:type=Manifest:default=None",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries:arg=obligations:type=tuple[VerificationObligation, ...]:default=None",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries:kind=function",
+      "maid_runner/core/trust_boundaries.py:function:project_trust_boundaries:returns=tuple[TrustBoundary, ...]",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.trust_boundaries",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.trust_boundaries:kind=attribute",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.trust_boundaries:of=VerifySummary",
+      "maid_runner/core/verify_summary.py:attribute:VerifySummary.trust_boundaries:type=tuple[TrustBoundary, ...]",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_declarations_and_path_aliases_preserve_gate_and_links:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_local_ids_across_manifests_stay_distinct",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_local_ids_across_manifests_stay_distinct:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_local_ids_across_manifests_stay_distinct:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_local_ids_across_manifests_stay_distinct:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_duplicate_local_ids_across_manifests_stay_distinct:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery",
+      "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_global_links_are_identical_on_fail_fast_and_delivery:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_inspection_without_report_links_pending_checks_without_execution",
+      "tests/cli/test_report_trust_boundaries.py:test_inspection_without_report_links_pending_checks_without_execution:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_inspection_without_report_links_pending_checks_without_execution:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_inspection_without_report_links_pending_checks_without_execution:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_inspection_without_report_links_pending_checks_without_execution:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors",
+      "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_invalid_artifact_paths_retain_existing_verification_errors:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior",
+      "tests/cli/test_report_trust_boundaries.py:test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_live_replacement_and_replay_never_widen_retired_links",
+      "tests/cli/test_report_trust_boundaries.py:test_live_replacement_and_replay_never_widen_retired_links:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_live_replacement_and_replay_never_widen_retired_links:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_live_replacement_and_replay_never_widen_retired_links:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_live_replacement_and_replay_never_widen_retired_links:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers",
+      "tests/cli/test_report_trust_boundaries.py:test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner",
+      "tests/cli/test_report_trust_boundaries.py:test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet",
+      "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_nonrepresentable_owner_preserves_the_live_verdict_and_packet:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_overloads_replacements_and_reordering_preserve_scope",
+      "tests/cli/test_report_trust_boundaries.py:test_overloads_replacements_and_reordering_preserve_scope:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_passive_v3_replay_rejects_drift_stripping_and_downgrades",
+      "tests/cli/test_report_trust_boundaries.py:test_passive_v3_replay_rejects_drift_stripping_and_downgrades:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_passive_v3_replay_rejects_drift_stripping_and_downgrades:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_passive_v3_replay_rejects_drift_stripping_and_downgrades:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_passive_v3_replay_rejects_drift_stripping_and_downgrades:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_shared_gateway_and_rollback_have_exact_links_and_counts",
+      "tests/cli/test_report_trust_boundaries.py:test_shared_gateway_and_rollback_have_exact_links_and_counts:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_task_exclusions_and_early_failures_preserve_selected_boundaries",
+      "tests/cli/test_report_trust_boundaries.py:test_task_exclusions_and_early_failures_preserve_selected_boundaries:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_task_exclusions_and_early_failures_preserve_selected_boundaries:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_task_exclusions_and_early_failures_preserve_selected_boundaries:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_task_exclusions_and_early_failures_preserve_selected_boundaries:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_text_and_json_distinguish_checks_observations_and_assumptions",
+      "tests/cli/test_report_trust_boundaries.py:test_text_and_json_distinguish_checks_observations_and_assumptions:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_text_and_json_distinguish_checks_observations_and_assumptions:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_text_and_json_distinguish_checks_observations_and_assumptions:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_text_and_json_distinguish_checks_observations_and_assumptions:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_unreferenced_assumptions_cover_only_the_owning_manifest",
+      "tests/cli/test_report_trust_boundaries.py:test_unreferenced_assumptions_cover_only_the_owning_manifest:kind=test_function",
+      "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks",
+      "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:arg=capsys:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:arg=monkeypatch:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:arg=tmp_path:type=None:default=None",
+      "tests/cli/test_report_trust_boundaries.py:test_unrepresentable_acceptance_does_not_block_ordinary_checks:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "maid_runner/core/trust_boundaries.py",
+        "tests/cli/test_report_trust_boundaries.py"
+      ],
+      "edit": [
+        "maid_runner/core/result.py",
+        "maid_runner/core/verify_summary.py"
+      ],
+      "read": [
+        "maid_runner/core/chain.py",
+        "maid_runner/core/manifest.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/types.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/verification_requirements.py",
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml",
+        "tests/cli/test_verify_summary_cmd.py",
+        "tests/test_website_hero_refusal.py"
+      ],
+      "scope": [
+        "maid_runner/cli/commands/_format.py",
+        "maid_runner/cli/commands/obligations.py",
+        "maid_runner/cli/commands/verify.py",
+        "website/index.html"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "maid_runner/core/trust_boundaries.py",
+          "artifacts": [
+            {
+              "kind": "class",
+              "name": "TrustBoundary"
+            },
+            {
+              "kind": "attribute",
+              "name": "manifest_path",
+              "of": "TrustBoundary",
+              "type": "str"
+            },
+            {
+              "kind": "attribute",
+              "name": "assumption",
+              "of": "TrustBoundary",
+              "type": "Assumption"
+            },
+            {
+              "kind": "attribute",
+              "name": "manifest_wide",
+              "of": "TrustBoundary",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "in_test_scope",
+              "of": "TrustBoundary",
+              "type": "bool"
+            },
+            {
+              "kind": "attribute",
+              "name": "artifact_keys",
+              "of": "TrustBoundary",
+              "type": "tuple[tuple[str, str], ...]"
+            },
+            {
+              "kind": "attribute",
+              "name": "obligation_ids",
+              "of": "TrustBoundary",
+              "type": "tuple[str, ...]"
+            },
+            {
+              "kind": "function",
+              "name": "project_trust_boundaries",
+              "args": [
+                {
+                  "name": "manifest",
+                  "type": "Manifest"
+                },
+                {
+                  "name": "effective_keys",
+                  "type": "tuple[tuple[str, str], ...]"
+                },
+                {
+                  "name": "obligations",
+                  "type": "tuple[VerificationObligation, ...]"
+                },
+                {
+                  "name": "in_test_scope",
+                  "type": "bool"
+                }
+              ],
+              "returns": "tuple[TrustBoundary, ...]"
+            }
+          ]
+        },
+        {
+          "path": "tests/cli/test_report_trust_boundaries.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_shared_gateway_and_rollback_have_exact_links_and_counts"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unreferenced_assumptions_cover_only_the_owning_manifest"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_duplicate_local_ids_across_manifests_stay_distinct",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_overloads_replacements_and_reordering_preserve_scope"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_task_exclusions_and_early_failures_preserve_selected_boundaries",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_text_and_json_distinguish_checks_observations_and_assumptions",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_mocked_guarantees_never_change_policy_verdicts_or_schedule_producers",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_passive_v3_replay_rejects_drift_stripping_and_downgrades",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_legacy_v1_and_v2_inspection_preserves_absent_policy_behavior",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_inspection_without_report_links_pending_checks_without_execution",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_no_policy_replay_preserves_swapped_selection_with_unmatched_owner",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_live_replacement_and_replay_never_widen_retired_links",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_duplicate_declarations_and_path_aliases_preserve_gate_and_links",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_invalid_artifact_paths_retain_existing_verification_errors",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_global_links_are_identical_on_fail_fast_and_delivery",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_unrepresentable_acceptance_does_not_block_ordinary_checks",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_nonrepresentable_owner_preserves_the_live_verdict_and_packet",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "capsys"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "maid_runner/core/result.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "trust_boundaries",
+              "of": "VerificationResult",
+              "type": "tuple[TrustBoundary, ...]"
+            }
+          ]
+        },
+        {
+          "path": "maid_runner/core/verify_summary.py",
+          "artifacts": [
+            {
+              "kind": "attribute",
+              "name": "trust_boundaries",
+              "of": "VerifySummary",
+              "type": "tuple[TrustBoundary, ...]"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "tests/cli/test_verify_summary_cmd.py",
+        "tests/test_website_hero_refusal.py",
+        "manifests/drafts/124-00-trust-boundaries.epic.yaml",
+        "maid_runner/core/types.py",
+        "maid_runner/core/chain.py",
+        "maid_runner/core/verification_obligation.py",
+        "maid_runner/core/obligation_evidence.py",
+        "maid_runner/core/verification_requirements.py",
+        "maid_runner/core/requirement_verdict.py",
+        "maid_runner/core/manifest.py"
+      ],
+      "scope": [
+        {
+          "path": "website/index.html",
+          "reason": "Mirror the CLI absence label in the existing two-run terminal example."
+        },
+        {
+          "path": "maid_runner/cli/commands/verify.py",
+          "reason": "Collect active-owner projections through normal, scoped and early-return paths."
+        },
+        {
+          "path": "maid_runner/cli/commands/_format.py",
+          "reason": "Render distinct facts, observations, scoped declarations and deduplicated category totals."
+        },
+        {
+          "path": "maid_runner/cli/commands/obligations.py",
+          "reason": "Support passive no-report planning and provenance-bound v3 inspection while preserving legacy readers."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/cli/test_report_trust_boundaries.py",
+      "tests/cli/test_verify_summary_cmd.py",
+      "tests/test_website_hero_refusal.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/cli/test_report_trust_boundaries.py tests/cli/test_verify_summary_cmd.py tests/test_website_hero_refusal.py"
+    ],
+    "acceptance_commands": []
+  }
+}
