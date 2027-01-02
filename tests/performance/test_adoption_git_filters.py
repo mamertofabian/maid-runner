@@ -50,6 +50,9 @@ def test_only_the_lookup_that_machine_filters_cause_is_left_out():
     assert _starts(False, status, LOOKUP) == 3
     # Every other start counts on every machine.
     assert _starts(True, status, named) == 3
+    other = LOOKUP.replace('"filter"', '"text"')
+    assert _starts(True, other) == 2
+    assert _starts(True, other, LOOKUP) == 2
     # MAID looks once. A repeated lookup is work of the runner.
     assert _starts(True, status, LOOKUP, LOOKUP) == 3
 
@@ -60,6 +63,9 @@ def test_only_the_lookup_that_machine_filters_cause_is_left_out():
         ("filter.lfs.process", True),
         ("filter.lfs.clean", True),
         ("filter.lfs.smudge", False),
+        ("include.path", True),
+        ("include.home", False),
+        ("include.project", True),
         (None, False),
     ],
 )
@@ -69,7 +75,12 @@ def test_machine_filters_come_from_the_system_settings_alone(
     git = shutil.which("git")
     system = tmp_path / "system"
     system.touch()
-    if setting:
+    if setting == "include.path":
+        system.write_text("[include]\n\tpath = filters\n")
+        (tmp_path / "filters").write_text('[filter "lfs"]\n\tprocess = true\n')
+    elif setting == "include.home":
+        system.write_text("[include]\n\tpath = ~/.gitconfig\n")
+    elif setting:
         subprocess.run([git, "config", "--file", system, setting, "true"], check=True)
     # Runs of MAID have an empty home folder, so personal settings do not matter.
     home = tmp_path / "home"
@@ -88,5 +99,13 @@ def test_machine_filters_come_from_the_system_settings_alone(
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
 
     ctx = adoption._Context(tmp_path / "scratch", {"failures": []}, 1, False)
+
+    if setting == "include.project":
+        ctx.project.mkdir(parents=True)
+        subprocess.run([git, "init", "-q", ctx.project], check=True)
+        system.write_text(
+            f'[includeIf "gitdir:{ctx.project}/.git"]\n\tpath = filters\n'
+        )
+        (tmp_path / "filters").write_text('[filter "lfs"]\n\tclean = true\n')
 
     assert ctx.machine_filters is expected

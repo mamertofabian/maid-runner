@@ -1,0 +1,193 @@
+{
+  "manifest_path": "manifests/wait-for-daemon-ping-before-server-tests.manifest.yaml",
+  "manifest_hash": "sha256-contract:87ceed376cf54b5e26d97a82102f522c1e21ed356292422fbff424ba286394f3",
+  "test_hashes": {
+    "tests/daemon/test_server.py": "sha256-pyast:v2:05ffaf7e17c9e4da2b08d0cc1be25c6f584c82f4119af0247a0198afb8ce85d3"
+  },
+  "created_at": "2027-01-02T01:59:37.474773+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:1406d2b806bc63bba43b9bbabd07afef802deebf899612d01cf8f1d5e33cf71a",
+      "prior_test_hashes": {
+        "tests/daemon/test_server.py": "sha256-pyast:v2:71f99c44ed49989a6f4194cd0b559d64139e49b12dc458c64958b37363bad2bd"
+      },
+      "revised_at": "2027-01-02T01:59:38.806210+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/wait-for-daemon-ping-before-server-tests.manifest.yaml -> manifests/wait-for-daemon-ping-before-server-tests.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:87ceed376cf54b5e26d97a82102f522c1e21ed356292422fbff424ba286394f3",
+      "prior_test_hashes": {
+        "tests/daemon/test_server.py": "sha256-pyast:v2:71f99c44ed49989a6f4194cd0b559d64139e49b12dc458c64958b37363bad2bd"
+      },
+      "revised_at": "2027-01-02T02:03:19.970122+00:00",
+      "reason": "Keep the custom pidfile assertion and verify its child PID after readiness",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2027-01-02T02:03:26.005930+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/daemon/test_server.py",
+        "exit_code": 1,
+        "output_tail": "FAILED tests/daemon/test_server.py::test_startup_retries_only_missing_or_refused_connections\nFAILED tests/daemon/test_server.py::test_bad_startup_ping_fails_immediately[reply0]\nFAILED tests/daemon/test_server.py::test_bad_startup_ping_fails_immediately[reply1]\nFAILED tests/daemon/test_server.py::TestPidfileSocketIndependence::test_serve_with_distinct_socket_and_pidfile_basenames\nERROR tests/daemon/test_server.py::TestServerLifecycle::test_server_starts_and_accepts_connection_on_unix_socket\nERROR tests/daemon/test_server.py::TestServerLifecycle::test_sigterm_triggers_clean_shutdown_and_removes_pidfile_and_socket\nERROR tests/daemon/test_server.py::TestPing::test_ping_returns_pid_version_and_uptime\nERROR tests/daemon/test_server.py::TestValidateOverSocket::test_validate_request_returns_same_json_shape_as_cli_for_single_manifest\nERROR tests/daemon/test_server.py::TestValidateOverSocket::test_validate_request_returns_errors_for_invalid_manifest\nERROR tests/daemon/test_server.py::TestRobustness::test_malformed_request_returns_error_response_and_connection_stays_open\nERROR tests/daemon/test_server.py::TestRobustness::test_client_read_timeout_closes_slow_connection_but_keeps_daemon_running\nERROR tests/daemon/test_server.py::TestPidfileBehavior::test_double_launch_with_live_daemon_exits_non_zero\nERROR tests/daemon/test_server.py::TestConcurrentClients::test_idle_client_does_not_block_other_requests\nERROR tests/daemon/test_server.py::TestFrameSizeLimit::test_oversized_unterminated_request_is_rejected_and_daemon_survives\nERROR tests/daemon/test_server.py::TestSocketPermissions::test_socket_file_has_owner_only_permissions\nERROR tests/daemon/test_server.py::TestRequestErrorSemantics::test_path_escape_returns_ok_false_at_protocol_layer\nERROR tests/daemon/test_server.py::TestRequestErrorSemantics::test_missing_param_returns_ok_false_at_protocol_layer\nERROR tests/daemon/test_server.py::TestRequestErrorSemantics::test_bad_mode_returns_ok_false_at_protocol_layer\nERROR tests/daemon/test_server.py::TestRequestErrorSemantics::test_validation_failure_stays_ok_true_at_protocol_layer\n5 failed, 17 passed, 15 errors in 0.35s",
+        "classification": "red"
+      }
+    ],
+    "sibling_dirty_paths": [
+      ".maid/plan-locks/keep-machine-differences-out-of-hosted-checks.lock.json",
+      "manifests/keep-machine-differences-out-of-hosted-checks.manifest.yaml",
+      "tests/performance/test_adoption_git_filters.py",
+      "tools/measure_semantic_adoption.py"
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "snapshot-cli-commands--main-2",
+      "path": "tests/daemon/test_server.py",
+      "predecessor_hash": "sha256-pyast:v2:ee5b6e4a89cde9f9a4a02fe662cfbb60406396f3d87d2929d5339ebb8eb88e12",
+      "replacement_hash": "sha256-pyast:v2:05ffaf7e17c9e4da2b08d0cc1be25c6f584c82f4119af0247a0198afb8ce85d3"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/daemon/test_server.py:test_bad_startup_ping_fails_immediately",
+      "tests/daemon/test_server.py:test_bad_startup_ping_fails_immediately:arg=reply:type=None:default=None",
+      "tests/daemon/test_server.py:test_bad_startup_ping_fails_immediately:arg=tmp_path:type=None:default=None",
+      "tests/daemon/test_server.py:test_bad_startup_ping_fails_immediately:kind=test_function",
+      "tests/daemon/test_server.py:test_bound_socket_is_not_a_ready_daemon",
+      "tests/daemon/test_server.py:test_bound_socket_is_not_a_ready_daemon:arg=tmp_path:type=None:default=None",
+      "tests/daemon/test_server.py:test_bound_socket_is_not_a_ready_daemon:kind=test_function",
+      "tests/daemon/test_server.py:test_startup_retries_only_missing_or_refused_connections",
+      "tests/daemon/test_server.py:test_startup_retries_only_missing_or_refused_connections:arg=tmp_path:type=None:default=None",
+      "tests/daemon/test_server.py:test_startup_retries_only_missing_or_refused_connections:kind=test_function",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon:arg=pid:type=int:default=None",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon:arg=request:type=Callable:default=None",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon:arg=socket_path:type=Path:default=None",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon:arg=timeout:type=float:default=None",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon:kind=function",
+      "tests/support/daemon_readiness.py:function:wait_for_daemon:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/support/daemon_readiness.py"
+      ],
+      "edit": [
+        "tests/daemon/test_server.py"
+      ],
+      "read": [
+        "maid_runner/daemon/server.py"
+      ],
+      "scope": [],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/support/daemon_readiness.py",
+          "artifacts": [
+            {
+              "kind": "function",
+              "name": "wait_for_daemon",
+              "args": [
+                {
+                  "name": "socket_path",
+                  "type": "Path"
+                },
+                {
+                  "name": "pid",
+                  "type": "int"
+                },
+                {
+                  "name": "request",
+                  "type": "Callable"
+                },
+                {
+                  "name": "timeout",
+                  "type": "float"
+                }
+              ],
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tests/daemon/test_server.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_bound_socket_is_not_a_ready_daemon",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_startup_retries_only_missing_or_refused_connections",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_bad_startup_ping_fails_immediately",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "reply"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/daemon/server.py"
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "snapshot-cli-commands--main-2",
+        "path": "tests/daemon/test_server.py"
+      }
+    ],
+    "test_files": [
+      "tests/daemon/test_server.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/daemon/test_server.py"
+    ],
+    "acceptance_commands": []
+  }
+}

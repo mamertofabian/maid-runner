@@ -86,6 +86,12 @@ jobs:
             uv run playwright install --with-deps chromium
           fi
 
+      # Python -I ignores PYTHONPYCACHEPREFIX. Populate the wheel dependencies
+      # before knockout starts watching the shared environment for writes.
+      - name: Prepare isolated wheel imports
+        if: github.repository == 'mamertofabian/maid-runner'
+        run: .venv/bin/python -I -c "import jsonschema, yaml"
+
       - name: Run MAID test contract
         env:
           MANIFEST_DIR: ${{ inputs['manifest-dir'] || 'manifests/' }}

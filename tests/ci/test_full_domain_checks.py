@@ -257,3 +257,48 @@ def test_one_required_job_runs_the_checks_that_the_other_jobs_skip():
         )
     guide = (ROOT / "docs/github-actions.md").read_text()
     assert LISTED in guide and LOCAL in guide and SWITCH in guide
+
+
+def test_isolated_imports_are_ready_before_parallel_checks(tmp_path):
+    import venv
+
+    # Reproduce the isolated wheel process without touching the shared environment.
+    commands = set()
+    for workflow, job, gate in (
+        ("publish.yml", "test", "Run MAID validation"),
+        ("maid-test.yml", "maid-test", "Run MAID test contract"),
+        ("maid-validation.yml", "maid-validation", "Run MAID validation gate"),
+    ):
+        steps = _job(workflow, job)["steps"]
+        names = [step.get("name") for step in steps]
+        index = names.index("Prepare isolated wheel imports")
+        assert names.index("Install dependencies") < index < names.index(gate)
+        step = steps[index]
+        assert step.get("if") == REPOSITORY
+        assert "continue-on-error" not in step
+        commands.add(step["run"])
+
+    for index, command in enumerate(sorted(commands)):
+        root = tmp_path / str(index)
+        env = root / ".venv"
+        venv.EnvBuilder().create(env)
+        python = env / "bin/python"
+        site = next(env.glob("lib/python*/site-packages"))
+        # A cold environment with just the two imports made by the wheel CLI.
+        for name in ("yaml", "jsonschema"):
+            (site / f"{name}.py").write_text("VALUE = 1\n")
+        settings = dict(
+            os.environ, VIRTUAL_ENV=str(env), PYTHONPYCACHEPREFIX=str(root / "cache")
+        )
+        settings.pop("UV_PROJECT_ENVIRONMENT", None)
+        subprocess.run(
+            ["bash", "-e", "-c", command], cwd=root, env=settings, check=True
+        )
+        before = {p: p.stat().st_mtime_ns for p in site.rglob("*.pyc")}
+        subprocess.run(
+            [python, "-I", "-c", "import yaml, jsonschema"],
+            cwd=root,
+            env=settings,
+            check=True,
+        )
+        assert before == {p: p.stat().st_mtime_ns for p in site.rglob("*.pyc")}

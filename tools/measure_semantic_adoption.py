@@ -213,16 +213,26 @@ def _git(*args, cwd=_ROOT, env=None):
     return done.stdout
 
 
-def _machine_filters():
+def _machine_filters(home, cwd):
     """Whether system settings, such as those of Git LFS, define a content filter.
 
     MAID Runner drops all GIT_ variables and has an empty home folder here, so it
     sees these settings and no personal ones.
     """
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env["HOME"] = str(home)
     pattern = r"^filter\..*\.(clean|process)$"
     found = subprocess.run(
-        ["git", "config", "--system", "--name-only", "--get-regexp", pattern],
+        [
+            "git",
+            "config",
+            "--system",
+            "--includes",
+            "--name-only",
+            "--get-regexp",
+            pattern,
+        ],
+        cwd=cwd,
         env=env,
         capture_output=True,
         timeout=_TIMEOUT,
@@ -359,10 +369,16 @@ class _Context:
                 found = shutil.which(name)
             if found:
                 (tools / name).symlink_to(found)
-        self.machine_filters = _machine_filters()
         self.path = f"{Path(sys.executable).parent}{os.pathsep}{tools}"
         if not self.node and shutil.which("node", path=self.path):
             raise _Unavailable("node-on-path")
+
+    @property
+    def machine_filters(self) -> bool:
+        # Each workload recreates the project. Git resolves includeIf against
+        # that repository, so ask at trace analysis time, outside the trace.
+        cwd = self.project if self.project.is_dir() else self.scratch
+        return _machine_filters(self.stage / "home", cwd)
 
     def env(self, runner):
         return {
@@ -729,7 +745,10 @@ _CALLS = (
     "?access,faccessat,?faccessat2,?stat,?lstat,?newfstatat,?statx"
 )
 _LINE = re.compile(r"(\d+) +(.*)")
-_FILTER_LOOKUP = re.compile(r'execve\(.*, \["git", .*"check-attr", "-z", "--stdin", ')
+_FILTER_LOOKUP = re.compile(
+    r'execve\(.*, \["git", (?:"--[^"]+", |"-c", "[^"]+", )*'
+    r'"check-attr", "-z", "--stdin", "filter"\]'
+)
 # strace pads the result of an interrupted call with spaces.
 _OPENED = re.compile(r"(?:open|openat|openat2)\((.*)\) += \d+<(.*?)>(?:\(deleted\))?$")
 _STARTED = re.compile(r'execve(?:at)?\((?:[^"]*, )?"((?:[^"\\]|\\.)*)", \["?([^",\]]*)')

@@ -25,6 +25,13 @@ and Windows portability. Changes to the bootstrap installers or their workflow a
 Linux, macOS, and Windows installer smoke checks. Release tags run full CI before publishing. The **CI** check fails if
 any job selected for the change fails, is cancelled, or is unexpectedly skipped.
 
+### Isolated Python imports
+
+The Python matrix and MAID jobs in this repository import `jsonschema` and `yaml` with
+`python -I` before parallel checks. Isolated Python ignores `PYTHONPYCACHEPREFIX`.
+Preparing these imports keeps wheel tests from writing bytecode into the shared
+environment while knockout checks that its dependencies are unchanged.
+
 ### Full-size TypeScript checks
 
 Some tests execute all 65,536 cases of a TypeScript contract. Each such check needs about four cores
