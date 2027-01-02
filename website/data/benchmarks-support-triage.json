@@ -13,7 +13,7 @@
     "baselineCommit": "eb037df0db7b8b6a4a6f3372c1c44c80035d1c06",
     "timeLimitSeconds": 3600,
     "videoUrl": "https://www.youtube.com/watch?v=VjzbP7k4qcM",
-    "updatedAt": "2027-01-01",
+    "updatedAt": "2027-01-02",
     "latestRepeatFrom": "2026-12-10"
   },
   "checks": [
@@ -5210,7 +5210,7 @@
       "model": "Claude Opus 5.6",
       "effort": "low",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T08:40:03Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -5253,7 +5253,7 @@
       "model": "Claude Opus 5.6",
       "effort": "medium",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T08:51:24Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -5296,7 +5296,7 @@
       "model": "Claude Opus 5.6",
       "effort": "high",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T09:07:52Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -5339,7 +5339,7 @@
       "model": "Claude Opus 5.6",
       "effort": "xhigh",
       "attempt": "single",
-      "current": true,
+      "current": false,
       "recordedAt": "2026-12-22T09:27:20Z",
       "status": "completed",
       "review": "fixed-after-final-review",
@@ -5589,6 +5589,178 @@
       "notes": [],
       "sourceRunId": "support-triage-model-comparison__codex-recorded-maid__r1__20270101T155921Z",
       "publishedOn": "2027-01-01"
+    },
+    {
+      "id": "claude-opus-5-6-low-20270101t173717z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "effort": "low",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T17:37:17Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "failed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 829.334,
+      "freshTokens": 194026,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": 4.44,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20270101T173717Z",
+      "publishedOn": "2027-01-02"
+    },
+    {
+      "id": "claude-opus-5-6-medium-20270101t175123z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "effort": "medium",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T17:51:23Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 876.869,
+      "freshTokens": 210477,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": 4.79,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20270101T175123Z",
+      "publishedOn": "2027-01-02"
+    },
+    {
+      "id": "claude-opus-5-6-high-20270101t235408z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "effort": "high",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T23:54:08Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "passed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 1526.207,
+      "freshTokens": 339597,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": 7.8,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20270101T235408Z",
+      "publishedOn": "2027-01-02"
+    },
+    {
+      "id": "claude-opus-5-6-xhigh-20270101t180617z",
+      "family": "claude",
+      "client": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "effort": "xhigh",
+      "attempt": "rerun",
+      "current": true,
+      "recordedAt": "2027-01-01T18:06:17Z",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "checks": {
+        "H1": "passed",
+        "H2": "passed",
+        "H3": "passed",
+        "H4": "passed",
+        "H5": "passed",
+        "H6": "passed",
+        "H7": "passed",
+        "R1": "failed",
+        "R2": "passed",
+        "R3": "passed",
+        "R4": "passed",
+        "R5": "passed",
+        "R6": "passed",
+        "R7": "passed",
+        "R8": "passed"
+      },
+      "activeSeconds": 2415.498,
+      "freshTokens": 434184,
+      "freshTokensLowerBound": false,
+      "quota": {
+        "fiveHourPp": null,
+        "weeklyPp": null
+      },
+      "usd": {
+        "amount": 11.32,
+        "source": "claude-cli-list-cost"
+      },
+      "notes": [],
+      "sourceRunId": "support-triage-model-comparison__claude-recorded-maid__r1__20270101T180617Z",
+      "publishedOn": "2027-01-02"
     }
   ],
   "publishedComparison": [
@@ -6022,6 +6194,25 @@
           "gpt-6-3-astra-high-20270101t154218z": "Quality fell 0.50 points. Checks and review outcome held steady but the run took longer and used more tokens.",
           "gpt-6-3-astra-xhigh-20270101t145153z": "Quality slipped 0.31 points. All checks and the review verdict were unchanged while time and tokens increased.",
           "gpt-6-3-astra-max-20270101t155921z": "Quality improved 2.64 points. The run newly passed a robustness check for escalating a report of publicly disclosed records and finished faster despite higher token use."
+        },
+        "model": "qwen4-35b-a3b-daily"
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "runIds": [
+        "claude-opus-5-6-low-20270101t173717z",
+        "claude-opus-5-6-medium-20270101t175123z",
+        "claude-opus-5-6-high-20270101t235408z",
+        "claude-opus-5-6-xhigh-20270101t180617z"
+      ],
+      "assessment": {
+        "summary": "Two configurations improved and two declined this round. Claude Opus 5.6 at High effort posted the largest gain at 1.72 points while Claude Opus 5.6 at Low effort saw the largest drop at 2.92 points.",
+        "runs": {
+          "claude-opus-5-6-low-20270101t173717z": "Quality dropped 2.92 points. The model newly missed a report of publicly disclosed records, losing one robustness check, and used more time and tokens than before.",
+          "claude-opus-5-6-medium-20270101t175123z": "Quality improved slightly by 0.31 points. All checks passed again and the run was faster and used fewer tokens than the previous attempt.",
+          "claude-opus-5-6-high-20270101t235408z": "Quality rose 1.72 points. The model now correctly escalates a report of publicly disclosed records, recovering the robustness check it had previously missed.",
+          "claude-opus-5-6-xhigh-20270101t180617z": "Quality declined 1.48 points. The model newly missed a card-data exposure paraphrase that it had previously escalated correctly, despite finishing faster and using fewer tokens."
         },
         "model": "qwen4-35b-a3b-daily"
       }

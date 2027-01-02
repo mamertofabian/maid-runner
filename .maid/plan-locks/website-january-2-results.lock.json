@@ -1,0 +1,119 @@
+{
+  "manifest_path": "manifests/website-january-2-results.manifest.yaml",
+  "manifest_hash": "sha256-contract:2b15b25db5c49b6a8b041e368cc7fb0907e0f64c43a200565104132901db34a8",
+  "test_hashes": {
+    "tests/test_benchmarks_january_2.py": "sha256-pyast:v2:d2e80e964b66dda6fdf6f4738efc3cbcab22ecfe9074548921055be0aa054fb4"
+  },
+  "created_at": "2027-01-02T00:43:21.481505+00:00",
+  "revision": 2,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:ba1e29da942e194e031b04562a59baf92bde6f219cec9912f9df68bd94d2fe49",
+      "prior_test_hashes": {
+        "tests/test_benchmarks_january_2.py": "sha256-pyast:v2:d2e80e964b66dda6fdf6f4738efc3cbcab22ecfe9074548921055be0aa054fb4"
+      },
+      "revised_at": "2027-01-02T00:43:22.080197+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/website-january-2-results.manifest.yaml -> manifests/website-january-2-results.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2027-01-02T00:43:21.794741+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/test_benchmarks_january_2.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot",
+        "exit_code": 1,
+        "output_tail": "F..                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________ test_january_2_opus_reruns __________________________\n\n    def test_january_2_opus_reruns() -> None:\n        snapshot = json.loads(\n            Path(\"website/data/benchmarks-support-triage.json\").read_text()\n        )\n        edition = next(\n            (e for e in snapshot[\"weeklyRounds\"] if e[\"date\"] == \"2027-01-02\"), None\n        )\n>       assert edition and edition[\"assessment\"][\"summary\"]\nE       assert (None)\n\ntests/test_benchmarks_january_2.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_benchmarks_january_2.py::test_january_2_opus_reruns - asser...\n1 failed, 2 passed in 0.09s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/test_benchmarks_january_2.py:test_january_2_opus_reruns",
+      "tests/test_benchmarks_january_2.py:test_january_2_opus_reruns:kind=test_function",
+      "tests/test_benchmarks_january_2.py:test_january_2_opus_reruns:returns=None"
+    ],
+    "files": {
+      "create": [
+        "tests/test_benchmarks_january_2.py"
+      ],
+      "edit": [],
+      "read": [
+        "scripts/assess_benchmark_week.py",
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "website/README.md"
+      ],
+      "scope": [
+        "website/agents/benchmarks.json",
+        "website/benchmarks.md",
+        "website/benchmarks/index.html",
+        "website/data/benchmarks-support-triage.json",
+        "website/llms.txt"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/test_benchmarks_january_2.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_january_2_opus_reruns",
+              "returns": "None"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "scripts/import_benchmark_run.py",
+        "scripts/render_benchmarks_page.py",
+        "scripts/assess_benchmark_week.py",
+        "website/README.md"
+      ],
+      "scope": [
+        {
+          "path": "website/data/benchmarks-support-triage.json",
+          "reason": "Selected recordings and their assessed round."
+        },
+        {
+          "path": "website/benchmarks/index.html",
+          "reason": "Generated leaderboard."
+        },
+        {
+          "path": "website/benchmarks.md",
+          "reason": "Generated summary."
+        },
+        {
+          "path": "website/agents/benchmarks.json",
+          "reason": "Generated agent data."
+        },
+        {
+          "path": "website/llms.txt",
+          "reason": "Generated rankings."
+        }
+      ]
+    },
+    "test_files": [
+      "tests/test_benchmarks_january_2.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/test_benchmarks_january_2.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot"
+    ],
+    "acceptance_commands": []
+  }
+}

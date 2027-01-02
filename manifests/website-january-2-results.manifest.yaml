@@ -1,0 +1,60 @@
+# manifest-kind: implementation
+# MAID manifest - a machine-checked contract for one change.
+# Declares the intent, the files it may touch, and the commands that verify it.
+# Nothing here is needed to build or run this project; safe to ignore.
+# What it is: https://github.com/mamertofabian/maid-runner
+schema: "2"
+goal: Publish the January 2 Claude Opus 5.6 Support Triage reruns at all four efforts.
+type: feature
+created: "2027-01-02T00:43:22Z"
+metadata:
+  maid_task_base: 3689bcbcd0db385ad5b693c29d046db7208f26d2
+  tags: [website, benchmarks]
+description: |
+  Import four completed recordings into the January 2 round. Preserve previous
+  rounds, assess changes against December 22 and regenerate the site summaries.
+temptations:
+  - risk: Mixing Claude recordings into the January 1 GPT round based on UTC start times.
+    instead: Use the January 2 publication date for all four recordings and retain source timestamps.
+  - risk: Reusing previous scores or reviews.
+    instead: Check recording IDs, passed checks and review results for each effort.
+files:
+  create:
+    - path: tests/test_benchmarks_january_2.py
+      artifacts:
+        - {kind: test_function, name: test_january_2_opus_reruns, args: [], returns: None}
+  scope:
+    - {path: website/data/benchmarks-support-triage.json, reason: Selected recordings and their assessed round.}
+    - {path: website/benchmarks/index.html, reason: Generated leaderboard.}
+    - {path: website/benchmarks.md, reason: Generated summary.}
+    - {path: website/agents/benchmarks.json, reason: Generated agent data.}
+    - {path: website/llms.txt, reason: Generated rankings.}
+  read:
+    - scripts/import_benchmark_run.py
+    - scripts/render_benchmarks_page.py
+    - scripts/assess_benchmark_week.py
+    - website/README.md
+validate:
+  - uv run python -m pytest -q tests/test_benchmarks_january_2.py tests/test_website_benchmarks_page.py::test_published_page_matches_rendered_snapshot tests/test_website_agent_surfaces.py::test_published_agent_files_match_the_snapshot
+outcome:
+  status: completed
+  completed_at: "2027-01-02T00:50:02Z"
+  summary: Added four Claude Opus 5.6 reruns to the January 2 round. Medium led at 94.49 and High gained 1.72 points.
+  lessons:
+    - lesson_type: testing
+      summary: Check publication dates separately from UTC recording IDs when local runs cross a date boundary.
+      tags: [website, benchmarks]
+  review_notes:
+    - source: independent-implementation-review
+      severity: ready
+      summary: Independent review matched all four recordings to summaries and token usage and verified prior results and plan evidence. No blocking findings.
+  validation:
+    - command: [uv, run, maid, validate]
+      status: passed
+      summary: All 408 active manifests passed.
+    - command: [uv, run, maid, test]
+      status: passed
+      summary: All 344 commands passed. The website and benchmark suite passed 484 tests.
+    - command: [uv, run, maid, verify, --profile, deep, --manifest-dir, manifests, --file-tracking-scope, task, --plan-lock-scope, task, --test-scope, task, --require-plan-lock, --require-red-evidence, --since, 3689bcbc]
+      status: passed
+      summary: All 11 stages passed with the existing E307 warning for the TypeScript compiler resolver.
