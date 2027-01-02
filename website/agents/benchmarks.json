@@ -1,7 +1,7 @@
 {
   "$schema": "https://maidrunner.dev/agents/benchmarks.schema.json",
   "schema_version": "1",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "urls": {
     "page": "https://maidrunner.dev/benchmarks/",
     "json": "https://maidrunner.dev/agents/benchmarks.json",
@@ -186,37 +186,7 @@
       "notes": []
     },
     {
-      "id": "claude-opus-5-6-low-20261222t084003z",
-      "model": "Claude Opus 5.6",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "low",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 8,
-      "robustness_total": 8,
-      "checks_passed": 15,
-      "checks_total": 15,
-      "missed_checks": [],
-      "active_seconds": 665.242,
-      "fresh_tokens": 167222,
-      "fresh_tokens_lower_bound": false,
-      "usd": 3.63,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": null
-      },
-      "recorded_at": "2026-12-22T08:40:03Z",
-      "composite_score": 95.07,
-      "composite_rank": 2,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "claude-opus-5-6-medium-20261222t085124z",
+      "id": "claude-opus-5-6-medium-20270101t175123z",
       "model": "Claude Opus 5.6",
       "family": "claude",
       "client": "Claude Code",
@@ -231,16 +201,46 @@
       "checks_passed": 15,
       "checks_total": 15,
       "missed_checks": [],
-      "active_seconds": 971.235,
-      "fresh_tokens": 243802,
+      "active_seconds": 876.869,
+      "fresh_tokens": 210477,
       "fresh_tokens_lower_bound": false,
-      "usd": 5.35,
+      "usd": 4.79,
       "quota": {
         "five_hour_pp": null,
         "weekly_pp": null
       },
-      "recorded_at": "2026-12-22T08:51:24Z",
-      "composite_score": 94.18,
+      "recorded_at": "2027-01-01T17:51:23Z",
+      "composite_score": 94.49,
+      "composite_rank": 2,
+      "attempts": null,
+      "notes": []
+    },
+    {
+      "id": "claude-opus-5-6-high-20270101t235408z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "high",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 8,
+      "robustness_total": 8,
+      "checks_passed": 15,
+      "checks_total": 15,
+      "missed_checks": [],
+      "active_seconds": 1526.207,
+      "fresh_tokens": 339597,
+      "fresh_tokens_lower_bound": false,
+      "usd": 7.8,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2027-01-01T23:54:08Z",
+      "composite_score": 92.94,
       "composite_rank": 3,
       "attempts": null,
       "notes": []
@@ -279,6 +279,38 @@
       "notes": []
     },
     {
+      "id": "claude-opus-5-6-low-20270101t173717z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "low",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 7,
+      "robustness_total": 8,
+      "checks_passed": 14,
+      "checks_total": 15,
+      "missed_checks": [
+        "R2"
+      ],
+      "active_seconds": 829.334,
+      "fresh_tokens": 194026,
+      "fresh_tokens_lower_bound": false,
+      "usd": 4.44,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2027-01-01T17:37:17Z",
+      "composite_score": 92.15,
+      "composite_rank": 5,
+      "attempts": null,
+      "notes": []
+    },
+    {
       "id": "claude-opus-5-5-medium-20261222t025016z",
       "model": "Claude Opus 5.5",
       "family": "claude",
@@ -307,7 +339,7 @@
       },
       "recorded_at": "2026-12-22T02:50:16Z",
       "composite_score": 92.1,
-      "composite_rank": 5,
+      "composite_rank": 6,
       "attempts": null,
       "notes": []
     },
@@ -340,7 +372,7 @@
       },
       "recorded_at": "2027-01-01T14:44:27Z",
       "composite_score": 91.42,
-      "composite_rank": 6,
+      "composite_rank": 7,
       "attempts": null,
       "notes": []
     },
@@ -372,38 +404,6 @@
       },
       "recorded_at": "2027-01-01T14:51:53Z",
       "composite_score": 91.33,
-      "composite_rank": 7,
-      "attempts": null,
-      "notes": []
-    },
-    {
-      "id": "claude-opus-5-6-high-20261222t090752z",
-      "model": "Claude Opus 5.6",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "high",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 7,
-      "robustness_total": 8,
-      "checks_passed": 14,
-      "checks_total": 15,
-      "missed_checks": [
-        "R2"
-      ],
-      "active_seconds": 1152.354,
-      "fresh_tokens": 288871,
-      "fresh_tokens_lower_bound": false,
-      "usd": 6.16,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": null
-      },
-      "recorded_at": "2026-12-22T09:07:52Z",
-      "composite_score": 91.22,
       "composite_rank": 8,
       "attempts": null,
       "notes": []
@@ -442,36 +442,6 @@
       "notes": []
     },
     {
-      "id": "claude-opus-5-6-xhigh-20261222t092720z",
-      "model": "Claude Opus 5.6",
-      "family": "claude",
-      "client": "Claude Code",
-      "effort": "xhigh",
-      "status": "completed",
-      "review": "fixed-after-final-review",
-      "completed": true,
-      "acceptance_passed": 7,
-      "acceptance_total": 7,
-      "robustness_passed": 8,
-      "robustness_total": 8,
-      "checks_passed": 15,
-      "checks_total": 15,
-      "missed_checks": [],
-      "active_seconds": 2918.787,
-      "fresh_tokens": 536028,
-      "fresh_tokens_lower_bound": false,
-      "usd": 14.14,
-      "quota": {
-        "five_hour_pp": null,
-        "weekly_pp": null
-      },
-      "recorded_at": "2026-12-22T09:27:20Z",
-      "composite_score": 90.22,
-      "composite_rank": 10,
-      "attempts": null,
-      "notes": []
-    },
-    {
       "id": "gpt-6-3-astra-high-20270101t154218z",
       "model": "GPT-6.3 Astra",
       "family": "gpt",
@@ -500,7 +470,7 @@
       },
       "recorded_at": "2027-01-01T15:42:18Z",
       "composite_score": 90.13,
-      "composite_rank": 11,
+      "composite_rank": 10,
       "attempts": null,
       "notes": []
     },
@@ -532,7 +502,7 @@
       },
       "recorded_at": "2027-01-01T15:59:21Z",
       "composite_score": 90.0,
-      "composite_rank": 12,
+      "composite_rank": 11,
       "attempts": null,
       "notes": []
     },
@@ -565,7 +535,7 @@
       },
       "recorded_at": "2026-12-10T10:07:05Z",
       "composite_score": 89.78,
-      "composite_rank": 13,
+      "composite_rank": 12,
       "attempts": null,
       "notes": []
     },
@@ -598,7 +568,7 @@
       },
       "recorded_at": "2026-12-22T07:55:17Z",
       "composite_score": 89.64,
-      "composite_rank": 14,
+      "composite_rank": 13,
       "attempts": null,
       "notes": []
     },
@@ -630,7 +600,7 @@
       },
       "recorded_at": "2026-12-22T08:08:27Z",
       "composite_score": 89.63,
-      "composite_rank": 15,
+      "composite_rank": 14,
       "attempts": null,
       "notes": []
     },
@@ -663,7 +633,7 @@
       },
       "recorded_at": "2026-12-12T04:47:38Z",
       "composite_score": 89.34,
-      "composite_rank": 16,
+      "composite_rank": 15,
       "attempts": null,
       "notes": []
     },
@@ -695,11 +665,43 @@
       },
       "recorded_at": "2026-12-09T10:41:36Z",
       "composite_score": 88.89,
-      "composite_rank": 17,
+      "composite_rank": 16,
       "attempts": null,
       "notes": [
         "Antigravity reported success. The recorder flagged earlier tool errors. All nine independent MAID stages passed."
       ]
+    },
+    {
+      "id": "claude-opus-5-6-xhigh-20270101t180617z",
+      "model": "Claude Opus 5.6",
+      "family": "claude",
+      "client": "Claude Code",
+      "effort": "xhigh",
+      "status": "completed",
+      "review": "fixed-after-final-review",
+      "completed": true,
+      "acceptance_passed": 7,
+      "acceptance_total": 7,
+      "robustness_passed": 7,
+      "robustness_total": 8,
+      "checks_passed": 14,
+      "checks_total": 15,
+      "missed_checks": [
+        "R1"
+      ],
+      "active_seconds": 2415.498,
+      "fresh_tokens": 434184,
+      "fresh_tokens_lower_bound": false,
+      "usd": 11.32,
+      "quota": {
+        "five_hour_pp": null,
+        "weekly_pp": null
+      },
+      "recorded_at": "2027-01-01T18:06:17Z",
+      "composite_score": 88.74,
+      "composite_rank": 17,
+      "attempts": null,
+      "notes": []
     },
     {
       "id": "claude-sonnet-5-5-low-20261222t050214z",
@@ -2359,34 +2361,34 @@
       "family": "claude",
       "client": "Claude Code",
       "best": {
-        "run_id": "claude-opus-5-6-low-20261222t084003z",
-        "effort": "low",
-        "composite_score": 95.07
+        "run_id": "claude-opus-5-6-medium-20270101t175123z",
+        "effort": "medium",
+        "composite_score": 94.49
       },
       "completed": [
         {
-          "run_id": "claude-opus-5-6-low-20261222t084003z",
-          "effort": "low",
-          "composite_score": 95.07
-        },
-        {
-          "run_id": "claude-opus-5-6-medium-20261222t085124z",
+          "run_id": "claude-opus-5-6-medium-20270101t175123z",
           "effort": "medium",
-          "composite_score": 94.18
+          "composite_score": 94.49
         },
         {
-          "run_id": "claude-opus-5-6-high-20261222t090752z",
+          "run_id": "claude-opus-5-6-high-20270101t235408z",
           "effort": "high",
-          "composite_score": 91.22
+          "composite_score": 92.94
         },
         {
-          "run_id": "claude-opus-5-6-xhigh-20261222t092720z",
+          "run_id": "claude-opus-5-6-low-20270101t173717z",
+          "effort": "low",
+          "composite_score": 92.15
+        },
+        {
+          "run_id": "claude-opus-5-6-xhigh-20270101t180617z",
           "effort": "xhigh",
-          "composite_score": 90.22
+          "composite_score": 88.74
         }
       ],
       "not_completed": [],
-      "summary": "Claude Opus 5.6: best completed run is Low effort (95.07/100). Also completed: Medium (94.18), High (91.22), XHigh (90.22)."
+      "summary": "Claude Opus 5.6: best completed run is Medium effort (94.49/100). Also completed: High (92.94), Low (92.15), XHigh (88.74)."
     },
     {
       "model": "Claude Sonnet 5.6",

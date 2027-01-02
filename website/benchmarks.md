@@ -1,6 +1,6 @@
 # MAID benchmarks: Support Triage
 
-Last updated: 2027-01-01. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
+Last updated: 2027-01-02. Every run used the MAID workflow on one task and was graded on hidden checks. Generated from the leaderboard at https://maidrunner.dev/benchmarks/.
 
 ## What the MAID Benchmark is
 
@@ -20,7 +20,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 ## Best configuration per model
 
 - GPT-6.3 Astra: best completed run is Low effort (96.39/100). Also completed: Medium (91.42), XHigh (91.33), High (90.13), Max (90.00).
-- Claude Opus 5.6: best completed run is Low effort (95.07/100). Also completed: Medium (94.18), High (91.22), XHigh (90.22).
+- Claude Opus 5.6: best completed run is Medium effort (94.49/100). Also completed: High (92.94), Low (92.15), XHigh (88.74).
 - Claude Sonnet 5.6: best completed run is Low effort (92.78/100). Also completed: Medium (90.73), High (89.64), XHigh (89.63).
 - Claude Opus 5.5: best completed run is Medium effort (92.10/100). Also completed: High (84.44), Low (79.87). Did not complete: Max (timed out), XHigh (timed out).
 - GPT-6.2 Astra: best completed run is XHigh effort (89.78/100). Also completed: Max (86.77), High (85.98).
@@ -44,15 +44,14 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Model | Effort | Outcome | Checks | Composite | Active time | Fresh tokens | Run id |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.3 Astra | Low | Ready | 14/15 | 96.39 | 4m 30s | 39,688 | gpt-6-3-astra-low-20270101t143940z |
-| Claude Opus 5.6 | Low | Fixed after final review | 15/15 | 95.07 | 11m 05s | 167,222 | claude-opus-5-6-low-20261222t084003z |
-| Claude Opus 5.6 | Medium | Fixed after final review | 15/15 | 94.18 | 16m 11s | 243,802 | claude-opus-5-6-medium-20261222t085124z |
+| Claude Opus 5.6 | Medium | Fixed after final review | 15/15 | 94.49 | 14m 37s | 210,477 | claude-opus-5-6-medium-20270101t175123z |
+| Claude Opus 5.6 | High | Fixed after final review | 15/15 | 92.94 | 25m 26s | 339,597 | claude-opus-5-6-high-20270101t235408z |
 | Claude Sonnet 5.6 | Low | Ready | 13/15 | 92.78 | 6m 56s | 123,213 | claude-sonnet-5-6-low-20261222t074021z |
+| Claude Opus 5.6 | Low | Fixed after final review | 14/15 | 92.15 | 13m 49s | 194,026 | claude-opus-5-6-low-20270101t173717z |
 | Claude Opus 5.5 | Medium | Ready | 13/15 | 92.10 | 12m 20s | 142,400 | claude-opus-5-5-medium-20261222t025016z |
 | GPT-6.3 Astra | Medium | Fixed after final review | 13/15 | 91.42 | 7m 10s | 55,456 | gpt-6-3-astra-medium-20270101t144427z |
 | GPT-6.3 Astra | XHigh | Fixed after final review | 14/15 | 91.33 | 23m 03s | 174,134 | gpt-6-3-astra-xhigh-20270101t145153z |
-| Claude Opus 5.6 | High | Fixed after final review | 14/15 | 91.22 | 19m 12s | 288,871 | claude-opus-5-6-high-20261222t090752z |
 | Claude Sonnet 5.6 | Medium | Fixed after final review | 13/15 | 90.73 | 7m 28s | 123,614 | claude-sonnet-5-6-medium-20261222t074733z |
-| Claude Opus 5.6 | XHigh | Fixed after final review | 15/15 | 90.22 | 48m 39s | 536,028 | claude-opus-5-6-xhigh-20261222t092720z |
 | GPT-6.3 Astra | High | Fixed after final review | 13/15 | 90.13 | 13m 59s | 117,011 | gpt-6-3-astra-high-20270101t154218z |
 | GPT-6.3 Astra | Max | Fixed after final review | 14/15 | 90.00 | 32m 54s | 245,775 | gpt-6-3-astra-max-20270101t155921z |
 | GPT-6.2 Astra | XHigh | Fixed after final review | 13/15 | 89.78 | 18m 19s | 106,980 | gpt-6-2-astra-xhigh-20261210t100705z |
@@ -60,6 +59,7 @@ Source: https://maidrunner.dev/benchmarks/#what-makes-it-different
 | Claude Sonnet 5.6 | XHigh | Fixed after final review | 14/15 | 89.63 | 31m 19s | 435,811 | claude-sonnet-5-6-xhigh-20261222t080827z |
 | Claude Haiku 5.5 | High | Ready | 13/15 | 89.34 | 29m 40s | 412,107 | claude-haiku-5-5-high-20261212t044738z |
 | Gemini 4 Hydrogen | XHigh | Fixed after final review | 14/15 | 88.89 | 33m 29s | 880,284 | gemini-4-hydrogen-xhigh-20261209t104136z |
+| Claude Opus 5.6 | XHigh | Fixed after final review | 14/15 | 88.74 | 40m 15s | 434,184 | claude-opus-5-6-xhigh-20270101t180617z |
 | Claude Sonnet 5.5 | Low | Ready | 11/15 | 88.61 | 3m 14s | 72,852 | claude-sonnet-5-5-low-20261222t050214z |
 | Gemini 4 Carbon | Low | Ready | 12/15 | 88.53 | 17m 52s | 240,432 | gemini-4-carbon-low-20261205t232659z |
 | Gemini 4 Hydrogen | High | Ready | 12/15 | 88.35 | 16m 39s | 326,440 | gemini-hydrogen-high |
