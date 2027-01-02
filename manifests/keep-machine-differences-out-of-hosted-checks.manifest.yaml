@@ -103,8 +103,15 @@ outcome:
     paths: [maid_runner/core/worktree.py, tools/measure_semantic_adoption.py]
   review_notes:
   - source: maid-plan-review
+    severity: resolved
     summary: Asked for the real filter command in the test, for a case with one missing list and for
       corrected workflow comments. All were applied before implementation.
   - source: maid-implementation-review
+    severity: advisory
     summary: The independent review was still running when the maintainer asked for this commit. Its verdict
       is not recorded here.
+  validation:
+  - command: [uv, run, maid, verify, --profile, handoff, --since, HEAD, --summary]
+    status: passed
+    summary: All 9 stages passed without blocking findings, before this Outcome was added.
+  completed_at: '2027-01-02T01:00:00+00:00'
