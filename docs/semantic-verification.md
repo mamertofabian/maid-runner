@@ -135,6 +135,12 @@ in source order. Integers use `number` with explicit safe initial bounds.
 A `boolean` field needs no bounds. The combined product of fields and
 other parameters must fit 65,536 cases before filtering.
 
+A verification must finish within 30 seconds. An object with many fields and
+a product near 65,536 cases can exceed that on a slower machine with four
+cores. In one test with 16 fields, hosted runners took between 22 and 38
+seconds. A run that exceeds the limit fails. It never counts as satisfied.
+Reduce the bounds or split the object if this happens.
+
 Preconditions use the initial record. In postconditions use
 `old(account.balance)` for its original value and `account.balance` for
 the final value. Each eligible invocation receives a fresh object.
@@ -373,6 +379,9 @@ history with an explicit `git fetch`.
 - `increases` lists extra work since a baseline with its cause and limit.
   The maintainer accepted these amounts. The limits keep the extra work
   from growing unnoticed.
+  If the system settings of Git define a `clean` or `process` filter, as Git
+  LFS does, MAID asks Git once whether a file uses it. `process_starts` leaves
+  that one start out, because it depends on the machine.
   `findings` lists workloads whose first series was slower. These are
   measured a second time. Only `slower_again` in the comparison tells
   whether that series was slower too.

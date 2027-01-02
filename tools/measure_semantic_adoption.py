@@ -213,6 +213,23 @@ def _git(*args, cwd=_ROOT, env=None):
     return done.stdout
 
 
+def _machine_filters():
+    """Whether system settings, such as those of Git LFS, define a content filter.
+
+    MAID Runner drops all GIT_ variables and has an empty home folder here, so it
+    sees these settings and no personal ones.
+    """
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    pattern = r"^filter\..*\.(clean|process)$"
+    found = subprocess.run(
+        ["git", "config", "--system", "--name-only", "--get-regexp", pattern],
+        env=env,
+        capture_output=True,
+        timeout=_TIMEOUT,
+    )
+    return found.returncode == 0
+
+
 # --- prerequisites and runner snapshots ------------------------------------
 
 
@@ -342,6 +359,7 @@ class _Context:
                 found = shutil.which(name)
             if found:
                 (tools / name).symlink_to(found)
+        self.machine_filters = _machine_filters()
         self.path = f"{Path(sys.executable).parent}{os.pathsep}{tools}"
         if not self.node and shutil.which("node", path=self.path):
             raise _Unavailable("node-on-path")
@@ -711,6 +729,7 @@ _CALLS = (
     "?access,faccessat,?faccessat2,?stat,?lstat,?newfstatat,?statx"
 )
 _LINE = re.compile(r"(\d+) +(.*)")
+_FILTER_LOOKUP = re.compile(r'execve\(.*, \["git", .*"check-attr", "-z", "--stdin", ')
 # strace pads the result of an interrupted call with spaces.
 _OPENED = re.compile(r"(?:open|openat|openat2)\((.*)\) += \d+<(.*?)>(?:\(deleted\))?$")
 _STARTED = re.compile(r'execve(?:at)?\((?:[^"]*, )?"((?:[^"\\]|\\.)*)", \["?([^",\]]*)')
@@ -773,6 +792,8 @@ def _count(ctx, workload, runner, lines, status):
         return programs.get(pid, "")
 
     starts, nodes, attempts, opens = 0, 0, 0, 0
+    # MAID asks once whether a file uses a filter that the machine defines.
+    excused = ctx.machine_filters
     scans: Counter[str] = Counter()
     copies: dict[str, Counter[str]] = defaultdict(Counter)
     ours, elsewhere = set(), 0
@@ -787,7 +808,10 @@ def _count(ctx, workload, runner, lines, status):
             # Node is off PATH, so a launch would fail here but not elsewhere.
             attempts += node
             if text.endswith(" = 0"):
-                starts += 1
+                if excused and _FILTER_LOOKUP.match(text):
+                    excused = False
+                else:
+                    starts += 1
                 nodes += node
                 programs[pid] = name
             continue

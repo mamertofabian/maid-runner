@@ -75,9 +75,13 @@ amounts, and the comparison tool fails anything above them:
 
 ## Known limits
 
-* Nothing in this epic ran on x64 hardware. The `graph` and `consumers`
-  workloads have no baseline on arm64, because `1b9b29d4` pins x64 packages
-  only.
+* The timings in this epic come from arm64. Hosted CI runs the tests, the
+  full-size checks and the small Python comparison on x64, but not the full
+  comparisons. The `graph` and `consumers` workloads have no baseline on arm64,
+  because `1b9b29d4` pins x64 packages only.
+* A transition with 16 fields over all 65,536 cases took 22 to 38 s on hosted
+  four-core runners, so it can miss the 30 s limit there. GitHub skips this
+  check. See [the CI guide](github-actions.md#full-size-typescript-checks).
 * Several limits are sensitive to load: 30 s for a verification worker, 300 s
   for a knockout command and 600 s for a `maid test` command. The hosted jobs of
   this repository allow 2,400 s for the last one.

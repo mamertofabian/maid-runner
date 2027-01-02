@@ -36,7 +36,17 @@ the variable unset and run every test, and so do forks and callers in other repo
 add a test of this size, add it to the list and update the count in
 `tests/ci/test_full_domain_checks.py`.
 
-The list also holds the resource budget tests in
+No hosted job runs the checks in `tests/support/local_only_tests.txt`. Jobs with
+`MAID_FULL_DOMAIN_CHECKS=separate` skip them too, with a reason of their own. The list has one
+entry, a transition of an object with 16 fields over all 65,536 cases. It took 22 to 29 seconds on
+some hosted processors and 34 to 38 seconds on others, so its result depended on the processor that
+GitHub assigned. Run it locally after a change to TypeScript execution:
+
+```bash
+uv run python -m pytest @tests/support/local_only_tests.txt
+```
+
+`full_domain_tests.txt` also holds the resource budget tests in
 `tests/performance/test_typescript_verification_budgets.py`. They are smaller, but they watch the
 memory of every worker process, and parallel tests can keep them from seeing a short-lived worker.
 

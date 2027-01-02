@@ -1,0 +1,1 @@
+tests/core/test_execute_typescript_transitions.py::test_maximum_product_uses_bounded_ordered_batches

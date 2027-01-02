@@ -1,0 +1,256 @@
+{
+  "manifest_path": "manifests/keep-machine-differences-out-of-hosted-checks.manifest.yaml",
+  "manifest_hash": "sha256-contract:51268ce67a8f8f9a37948047c5d10c7df1206027e3fbff6973ecbf63498d49e7",
+  "test_hashes": {
+    "tests/performance/test_adoption_git_filters.py": "sha256-pyast:v2:2f4a57d279154369a4da52741967fcd13441f69d3afddb5c35614fe05aa37993",
+    "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:09da7a886f52b5cae02cefc3ea9a3b8bbe264adf7294199f6086f0527fea0334"
+  },
+  "created_at": "2027-01-02T00:18:48.106356+00:00",
+  "revision": 3,
+  "revisions": [
+    {
+      "prior_manifest_hash": "sha256-contract:fa7e6ba0d6879694e1b39db24f7f0019fda275fd107ceb2386003a3125604f3a",
+      "prior_test_hashes": {
+        "tests/performance/test_adoption_git_filters.py": "sha256-pyast:v2:2f4a57d279154369a4da52741967fcd13441f69d3afddb5c35614fe05aa37993",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:09da7a886f52b5cae02cefc3ea9a3b8bbe264adf7294199f6086f0527fea0334"
+      },
+      "revised_at": "2027-01-02T00:18:50.371354+00:00",
+      "reason": "Migrated by maid manifest promote: manifests/drafts/keep-machine-differences-out-of-hosted-checks.manifest.yaml -> manifests/keep-machine-differences-out-of-hosted-checks.manifest.yaml",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    },
+    {
+      "prior_manifest_hash": "sha256-contract:02651bfba73066fda2b6af8d7376741279b7efba6e5a3e9041d8566662436986",
+      "prior_test_hashes": {
+        "tests/performance/test_adoption_git_filters.py": "sha256-pyast:v2:2f4a57d279154369a4da52741967fcd13441f69d3afddb5c35614fe05aa37993",
+        "tests/ci/test_full_domain_checks.py": "sha256-pyast:v2:09da7a886f52b5cae02cefc3ea9a3b8bbe264adf7294199f6086f0527fea0334"
+      },
+      "revised_at": "2027-01-02T00:19:12.852491+00:00",
+      "reason": "apply plan review: name the system settings, the documentation and the workflow comments",
+      "agent": null,
+      "contract_delta": {
+        "artifacts_added": [],
+        "artifacts_removed": [],
+        "files_added": [
+          "scope:.github/workflows/maid-test.yml",
+          "scope:.github/workflows/maid-validation.yml",
+          "scope:.github/workflows/publish.yml"
+        ],
+        "files_removed": [],
+        "validate_commands_added": [],
+        "validate_commands_removed": []
+      }
+    }
+  ],
+  "red_evidence": {
+    "red": true,
+    "captured_at": "2027-01-02T00:18:50.098698+00:00",
+    "commands": [
+      {
+        "command": "uv run python -m pytest -q tests/ci/test_full_domain_checks.py tests/performance/test_adoption_git_filters.py",
+        "exit_code": 1,
+        "output_tail": "    \n        ctx = adoption._Context(tmp_path / \"scratch\", {\"failures\": []}, 1, False)\n    \n>       assert ctx.machine_filters is expected\n               ^^^^^^^^^^^^^^^^^^^\nE       AttributeError: '_Context' object has no attribute 'machine_filters'\n\ntests/performance/test_adoption_git_filters.py:92: AttributeError\n=========================== short test summary info ============================\nFAILED tests/ci/test_full_domain_checks.py::test_checks_that_no_hosted_job_runs_say_so\nFAILED tests/ci/test_full_domain_checks.py::test_the_hook_marks_exactly_the_listed_checks\nFAILED tests/ci/test_full_domain_checks.py::test_missing_list_hides_nothing\nFAILED tests/ci/test_full_domain_checks.py::test_every_listed_check_exists_once\nFAILED tests/ci/test_full_domain_checks.py::test_one_required_job_runs_the_checks_that_the_other_jobs_skip\nFAILED tests/performance/test_adoption_git_filters.py::test_only_the_lookup_that_machine_filters_cause_is_left_out\nFAILED tests/performance/test_adoption_git_filters.py::test_machine_filters_come_from_the_system_settings_alone[filter.lfs.process-True]\nFAILED tests/performance/test_adoption_git_filters.py::test_machine_filters_come_from_the_system_settings_alone[filter.lfs.clean-True]\nFAILED tests/performance/test_adoption_git_filters.py::test_machine_filters_come_from_the_system_settings_alone[filter.lfs.smudge-False]\nFAILED tests/performance/test_adoption_git_filters.py::test_machine_filters_come_from_the_system_settings_alone[None-False]\n10 failed, 2 passed in 1.75s",
+        "classification": "red"
+      }
+    ]
+  },
+  "legacy_baseline": null,
+  "agent": null,
+  "test_pin_replacements": [
+    {
+      "owner": "stop-three-false-alarms-in-hosted-test-runs",
+      "path": "tests/ci/test_full_domain_checks.py",
+      "predecessor_hash": "sha256-pyast:v2:d03ee534928643125a3653f420b69690d2131aa6e171180f8cf31b311c0cfb1e",
+      "replacement_hash": "sha256-pyast:v2:09da7a886f52b5cae02cefc3ea9a3b8bbe264adf7294199f6086f0527fea0334"
+    }
+  ],
+  "_manifest_contract": {
+    "artifacts": [
+      "tests/ci/test_full_domain_checks.py:test_checks_that_no_hosted_job_runs_say_so",
+      "tests/ci/test_full_domain_checks.py:test_checks_that_no_hosted_job_runs_say_so:arg=tmp_path:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_checks_that_no_hosted_job_runs_say_so:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once",
+      "tests/ci/test_full_domain_checks.py:test_every_listed_check_exists_once:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_missing_list_hides_nothing",
+      "tests/ci/test_full_domain_checks.py:test_missing_list_hides_nothing:arg=tmp_path:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_missing_list_hides_nothing:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_one_required_job_runs_the_checks_that_the_other_jobs_skip",
+      "tests/ci/test_full_domain_checks.py:test_one_required_job_runs_the_checks_that_the_other_jobs_skip:kind=test_function",
+      "tests/ci/test_full_domain_checks.py:test_the_hook_marks_exactly_the_listed_checks",
+      "tests/ci/test_full_domain_checks.py:test_the_hook_marks_exactly_the_listed_checks:arg=monkeypatch:type=None:default=None",
+      "tests/ci/test_full_domain_checks.py:test_the_hook_marks_exactly_the_listed_checks:kind=test_function",
+      "tests/performance/test_adoption_git_filters.py:test_machine_filters_come_from_the_system_settings_alone",
+      "tests/performance/test_adoption_git_filters.py:test_machine_filters_come_from_the_system_settings_alone:arg=expected:type=None:default=None",
+      "tests/performance/test_adoption_git_filters.py:test_machine_filters_come_from_the_system_settings_alone:arg=monkeypatch:type=None:default=None",
+      "tests/performance/test_adoption_git_filters.py:test_machine_filters_come_from_the_system_settings_alone:arg=setting:type=None:default=None",
+      "tests/performance/test_adoption_git_filters.py:test_machine_filters_come_from_the_system_settings_alone:arg=tmp_path:type=None:default=None",
+      "tests/performance/test_adoption_git_filters.py:test_machine_filters_come_from_the_system_settings_alone:kind=test_function",
+      "tests/performance/test_adoption_git_filters.py:test_only_the_lookup_that_machine_filters_cause_is_left_out",
+      "tests/performance/test_adoption_git_filters.py:test_only_the_lookup_that_machine_filters_cause_is_left_out:kind=test_function"
+    ],
+    "files": {
+      "create": [
+        "tests/performance/test_adoption_git_filters.py"
+      ],
+      "edit": [
+        "tests/ci/test_full_domain_checks.py"
+      ],
+      "read": [
+        "maid_runner/core/worktree.py"
+      ],
+      "scope": [
+        ".github/workflows/maid-test.yml",
+        ".github/workflows/maid-validation.yml",
+        ".github/workflows/publish.yml",
+        "docs/epic-135-handoff.md",
+        "docs/github-actions.md",
+        "docs/semantic-verification.md",
+        "tests/conftest.py",
+        "tests/support/full_domain_tests.txt",
+        "tests/support/local_only_tests.txt",
+        "tools/measure_semantic_adoption.py"
+      ],
+      "delete": [],
+      "snapshot": []
+    },
+    "file_contract": {
+      "create": [
+        {
+          "path": "tests/performance/test_adoption_git_filters.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_only_the_lookup_that_machine_filters_cause_is_left_out"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_machine_filters_come_from_the_system_settings_alone",
+              "args": [
+                {
+                  "name": "tmp_path"
+                },
+                {
+                  "name": "monkeypatch"
+                },
+                {
+                  "name": "setting"
+                },
+                {
+                  "name": "expected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "edit": [
+        {
+          "path": "tests/ci/test_full_domain_checks.py",
+          "artifacts": [
+            {
+              "kind": "test_function",
+              "name": "test_checks_that_no_hosted_job_runs_say_so",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_the_hook_marks_exactly_the_listed_checks",
+              "args": [
+                {
+                  "name": "monkeypatch"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_missing_list_hides_nothing",
+              "args": [
+                {
+                  "name": "tmp_path"
+                }
+              ]
+            },
+            {
+              "kind": "test_function",
+              "name": "test_every_listed_check_exists_once"
+            },
+            {
+              "kind": "test_function",
+              "name": "test_one_required_job_runs_the_checks_that_the_other_jobs_skip"
+            }
+          ]
+        }
+      ],
+      "read": [
+        "maid_runner/core/worktree.py"
+      ],
+      "scope": [
+        {
+          "path": "tools/measure_semantic_adoption.py",
+          "reason": "Ask for the filters of the machine and leave out the lookup they cause."
+        },
+        {
+          "path": "tests/conftest.py",
+          "reason": "Skip the second list with a reason of its own."
+        },
+        {
+          "path": "tests/support/full_domain_tests.txt",
+          "reason": "Remove the check with 16 fields."
+        },
+        {
+          "path": "tests/support/local_only_tests.txt",
+          "reason": "List the check that no hosted job runs."
+        },
+        {
+          "path": ".github/workflows/maid-test.yml",
+          "reason": "Correct the comment on the skipped checks."
+        },
+        {
+          "path": ".github/workflows/maid-validation.yml",
+          "reason": "Correct the comment on the skipped checks."
+        },
+        {
+          "path": ".github/workflows/publish.yml",
+          "reason": "Correct the comment on the skipped checks."
+        },
+        {
+          "path": "docs/github-actions.md",
+          "reason": "Describe the second list."
+        },
+        {
+          "path": "docs/semantic-verification.md",
+          "reason": "State that large contracts can time out, and how filters are counted."
+        },
+        {
+          "path": "docs/epic-135-handoff.md",
+          "reason": "Bring the known limits up to date."
+        }
+      ]
+    },
+    "replaces_test_pins": [
+      {
+        "owner": "stop-three-false-alarms-in-hosted-test-runs",
+        "path": "tests/ci/test_full_domain_checks.py"
+      }
+    ],
+    "test_files": [
+      "tests/ci/test_full_domain_checks.py",
+      "tests/performance/test_adoption_git_filters.py"
+    ],
+    "validate_commands": [
+      "uv run python -m pytest -q tests/ci/test_full_domain_checks.py tests/performance/test_adoption_git_filters.py"
+    ],
+    "acceptance_commands": []
+  }
+}

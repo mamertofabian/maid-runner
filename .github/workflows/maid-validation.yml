@@ -50,7 +50,8 @@ jobs:
     env:
       UV_LINK_MODE: copy
       UV_PYTHON: ${{ inputs['python-version'] || '3.12' }}
-      # The full-domain-checks job of maid-test.yml runs the checks skipped here.
+      # The full-domain-checks job of maid-test.yml runs the checks skipped here,
+      # except those in tests/support/local_only_tests.txt.
       MAID_FULL_DOMAIN_CHECKS: ${{ github.repository == 'mamertofabian/maid-runner' && 'separate' || '' }}
     permissions:
       contents: read

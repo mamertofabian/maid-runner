@@ -33,21 +33,26 @@ _GIT_CONFIG_ISOLATION = {
 }
 
 
-_FULL_DOMAIN_TESTS = _project_root / "tests" / "support" / "full_domain_tests.txt"
+# Full-size checks that hosted jobs skip, with the reason for each list.
+_SKIPPED_WHEN_HOSTED = {
+    "full_domain_tests.txt": "a separate CI job runs this full-size check",
+    "local_only_tests.txt": "too slow for hosted runners, so it runs only locally",
+}
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Skip the listed full-size checks where a separate CI job runs them."""
+    """Skip the listed full-size checks in the CI jobs that ask for it."""
     if os.environ.get("MAID_FULL_DOMAIN_CHECKS") != "separate":
         return
-    # Projects that copy this file have no list and keep all their tests.
-    if not _FULL_DOMAIN_TESTS.is_file():
-        return
-    listed = set(_FULL_DOMAIN_TESTS.read_text(encoding="utf-8").split())
-    skip = pytest.mark.skip(reason="a separate CI job runs this full-size check")
-    for item in items:
-        if item.nodeid.split("[", 1)[0] in listed:
-            item.add_marker(skip)
+    for name, reason in _SKIPPED_WHEN_HOSTED.items():
+        path = _project_root / "tests" / "support" / name
+        # Projects that copy this file have no list and keep all their tests.
+        if not path.is_file():
+            continue
+        listed = set(path.read_text(encoding="utf-8").split())
+        for item in items:
+            if item.nodeid.split("[", 1)[0] in listed:
+                item.add_marker(pytest.mark.skip(reason=reason))
 
 
 def load_git_project_template_factory() -> type[GitProjectTemplateFactory] | None:
